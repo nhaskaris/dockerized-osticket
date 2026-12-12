@@ -80,7 +80,11 @@ if __name__ == '__main__':
     if cmd == 'list':
         print(json.dumps({k: sorted(v) for k, v in sorted(strs.items())}, ensure_ascii=False, indent=1))
     elif cmd == 'check':
-        have = base_keys() | set(custom())
+        base = base_keys()
+        have = base | set(custom())
+        notbuilt = sorted(k for k in custom() if k not in base)
+        for k in notbuilt:
+            print('NOTBUILT  ' + k.replace('\0', ' | ') + '   (in el.json but not in languages/el.phar: run dev/i18n.sh build)')
         missing = sorted(k for k in strs if k not in have)
         stale = sorted(k for k in custom() if k not in strs)
         ph = lambda t: sorted(re.findall(r'%(?:\d+\$)?[sd]', t))
@@ -95,7 +99,7 @@ if __name__ == '__main__':
             print('MISSING  ' + k.replace('\0', ' | ') + '   [' + ', '.join(sorted(strs[k])) + ']')
         for k in stale:
             print('UNUSED   ' + k.replace('\0', ' | '))
-        print('%d texts found, %d without a Greek translation, %d unused translations, %d with mismatched placeholders' % (len(strs), len(missing), len(stale), len(bad)))
-        sys.exit(1 if (missing or bad) else 0)
+        print('%d texts found, %d without a Greek translation, %d unused translations, %d with mismatched placeholders, %d not yet built into the pack' % (len(strs), len(missing), len(stale), len(bad), len(notbuilt)))
+        sys.exit(1 if (missing or bad or notbuilt) else 0)
     else:
         print(__doc__); sys.exit(2)

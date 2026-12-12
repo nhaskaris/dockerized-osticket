@@ -184,3 +184,7 @@ The pages this fork adds (status page, Issues, dashboard analytics, Appearance, 
 - After editing `el.json`: `dev/i18n.sh build` merges it into `languages/el.phar`; `dev/i18n.sh install` also copies it into the local Docker site (then run `docker exec osticket-web apachectl graceful`)
 - A new page's file must be added to the `FILES` list in `dev/i18n.py` so its texts are checked.
 - English needs nothing: the English wording is the source text.
+
+### Translation check before every push
+
+A git hook (`.githooks/pre-push`) runs `dev/i18n.py check` and cancels the push if any text has no Greek translation or `languages/el.phar` is out of date. It needs the Docker stack running. On a fresh clone enable it once with `git config core.hooksPath .githooks`. In an emergency, `git push --no-verify` skips it.

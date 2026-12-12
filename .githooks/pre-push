@@ -1,0 +1,17 @@
+#!/bin/bash
+# Blocks a push when any text of the new pages has no Greek translation (or the Greek pack
+# is out of date). Fix with: edit languages/custom/el.json, then dev/i18n.sh build.
+# Needs the Docker stack running (it reads the pack through PHP). Emergency bypass: git push --no-verify
+cd "$(git rev-parse --show-toplevel)" || exit 1
+echo "pre-push: checking translations..."
+if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qx "${WEB_CONTAINER:-osticket-web}"; then
+    echo "pre-push: the web container is not running, so translations cannot be checked."
+    echo "          Start it with 'docker compose up -d', or push with --no-verify."
+    exit 1
+fi
+if ! python3 dev/i18n.py check; then
+    echo
+    echo "pre-push: push cancelled. Add the missing translations to languages/custom/el.json,"
+    echo "          run dev/i18n.sh build, commit, and push again."
+    exit 1
+fi
