@@ -35,6 +35,21 @@ $sevBadge = function($sev) use ($h) {
 </form>
 <?php } ?>
 
+<?php if ($thisstaff->isAdmin()) { $cnt = Issue::subscriberCounts(); $lm = Issue::lastMail(); ?>
+<form method="post" action="issues.php" class="issue-card issue-visibility issue-mailcheck">
+    <?php csrf_token(); ?>
+    <input type="hidden" name="do" value="notify-test">
+    <strong><?php echo __('Email notifications'); ?></strong>
+    <span class="issue-vis-note"><?php
+        echo sprintf(__('%1$d confirmed subscriptions (%2$d addresses), %3$d waiting for confirmation.'), $cnt['confirmed'], $cnt['addresses'], $cnt['pending']);
+        if (!empty($lm['time'])) echo ' '.($lm['ok'] ? sprintf(__('Last email sent %s.'), $h($when(date('Y-m-d H:i:s', $lm['time']))))
+            : '<span class="error">'.sprintf(__('Last email failed %s: %s'), $h($when(date('Y-m-d H:i:s', $lm['time']))), $h($lm['error'] ?? '')).'</span>');
+        else echo ' '.__('No email has been sent yet.'); ?></span>
+    <button type="submit" class="action-button"><?php echo __('Send a test email to me'); ?></button>
+    <span class="issue-vis-note"><?php echo __('Uses the same mail settings as the notifications. If it fails, try Admin Panel › Emails › Diagnostic.'); ?></span>
+</form>
+<?php } ?>
+
 <?php if ($a == 'new') { ?>
 <form method="post" action="issues.php" class="issue-card issue-form">
     <?php csrf_token(); ?>

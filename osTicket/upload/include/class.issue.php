@@ -154,7 +154,10 @@ class Issue {
         $id = db_insert_id();
         foreach ($serviceIds as $sid)
             db_query(sprintf("INSERT IGNORE INTO %s SET issue_id=%d, service_id=%d", self::t('issue_service'), $id, (int)$sid));
-        self::notify($id, sprintf(__('New issue: %s'), $title), trim((string) $description));
+        // With a description the caller posts it as the first public update, which notifies
+        // subscribers; only send the "new issue" mail here when there is nothing else to send
+        if (trim((string) $description) === '')
+            self::notify($id, sprintf(__('New issue: %s'), $title), '');
         return $id;
     }
 
@@ -352,14 +355,41 @@ class Issue {
     }
 
     static function mail($to, $subject, $body) {
+        $ok = false; $err = '';
         try {
             require_once INCLUDE_DIR.'class.mailer.php';
             $mailer = new \osTicket\Mail\Mailer();
-            return $mailer->send($to, $subject, $body, array('text' => true));
+            $ok = (bool) $mailer->send($to, $subject, $body, array('text' => true));
+            if (!$ok) $err = 'The mail system refused the message (see Admin Panel > Dashboard > System Logs)';
         } catch (Throwable $e) {
+            $err = $e->getMessage();
             error_log('Issue mail failed: '.$e->getMessage());
-            return false;
         }
+        self::noteMail($ok, $err);
+        return $ok;
+    }
+
+    /** Remember the latest outcome so administrators can see whether notifications leave the server */
+    static function noteMail($ok, $err='') {
+        global $ost;
+        if (!$ost) return;
+        $n = json_decode((string) $ost->getConfig()->get('notify_last'), true) ?: array();
+        $n['time'] = time();
+        $n['ok'] = $ok ? 1 : 0;
+        $n['error'] = $ok ? '' : substr($err, 0, 300);
+        $n['sent'] = ($n['sent'] ?? 0) + ($ok ? 1 : 0);
+        $n['failed'] = ($n['failed'] ?? 0) + ($ok ? 0 : 1);
+        $ost->getConfig()->update('notify_last', json_encode($n));
+    }
+
+    static function lastMail() {
+        global $ost;
+        return $ost ? (json_decode((string) $ost->getConfig()->get('notify_last'), true) ?: array()) : array();
+    }
+
+    static function subscriberCounts() {
+        $r = self::row("SELECT SUM(confirmed=1) c, SUM(confirmed=0) p, COUNT(DISTINCT CASE WHEN confirmed=1 THEN email END) e FROM ".self::t('issue_subscriber'));
+        return array('confirmed' => (int) ($r['c'] ?? 0), 'pending' => (int) ($r['p'] ?? 0), 'addresses' => (int) ($r['e'] ?? 0));
     }
 
     /** All issues, newest first, optionally filtered by stage (public history) */

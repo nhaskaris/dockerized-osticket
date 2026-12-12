@@ -31,6 +31,15 @@ if ($_POST) {
     }
     $do = $_POST['do'] ?? '';
     switch ($do) {
+    case 'notify-test':
+        if ($thisstaff->isAdmin()) {
+            $to = $thisstaff->getEmail();
+            if (Issue::mail($to, __('Test: status notifications'), __("This is a test of the status page email notifications. If you can read it, subscribers can be emailed too.")))
+                $msg = sprintf(__('A test email was handed to the mail system for %s. Check that inbox (and spam).'), $to);
+            else
+                $errors['err'] = sprintf(__('The test email could not be sent: %s'), Issue::lastMail()['error'] ?? '');
+        }
+        break;
     case 'visibility':
         if ($thisstaff->isAdmin()) {
             Issue::setPublic(!empty($_POST['status_public']));
