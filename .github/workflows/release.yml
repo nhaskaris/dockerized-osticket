@@ -1,6 +1,6 @@
 # Publishes a GitHub Release whenever osTicket/upload/include/fork-version.txt changes.
 # To ship a release: edit that file (e.g. 2.1.0), commit, push. The release is named v<version>,
-# its notes are generated from the commits since the previous release, and a zip of
+# its notes list the commit messages since the previous release (grouped as New / Fixes / Other), and a zip of
 # osTicket/upload is attached. Nothing happens if that release already exists.
 name: Release
 
@@ -42,8 +42,39 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if gh release view "${{ steps.v.outputs.tag }}" >/dev/null 2>&1; then
-            echo "Release ${{ steps.v.outputs.tag }} already exists, nothing to do."
+            echo "Release ${{ steps.v.outputs.tag }} already exists: only its notes are refreshed."
             echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Write the release notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.v.outputs.tag }}
+        run: |
+          prev=$(gh release list --exclude-drafts --limit 10 --json tagName --jq '.[].tagName' | grep -vx "$TAG" | head -1 || true)
+          end=HEAD
+          git rev-parse -q --verify "refs/tags/$TAG" >/dev/null && end="$TAG"
+          if [ -n "$prev" ] && git rev-parse -q --verify "refs/tags/$prev" >/dev/null; then
+            git log --no-merges --format=%s "$prev..$end" > subjects.txt
+          else
+            git log --no-merges --format=%s -n 30 "$end" > subjects.txt
+          fi
+          grep -Eiv '^chore: version ' subjects.txt > subjects2.txt || true
+          strip() { sed -E 's/^[a-z]+(\([^)]*\))?: //' | sed -E 's/^(.)/\U\1/' | sed 's/^/- /'; }
+          {
+            new=$(grep -E '^feat(\(|:)' subjects2.txt | strip || true)
+            fix=$(grep -E '^fix(\(|:)' subjects2.txt | strip || true)
+            other=$(grep -Ev '^(feat|fix)(\(|:)' subjects2.txt | strip || true)
+            [ -n "$new" ] && printf '## New\n%s\n\n' "$new"
+            [ -n "$fix" ] && printf '## Fixes\n%s\n\n' "$fix"
+            [ -n "$other" ] && printf '## Other\n%s\n\n' "$other"
+            [ -n "$prev" ] && printf 'Full changelog: https://github.com/${{ github.repository }}/compare/%s...%s\n' "$prev" "$TAG"
+            true
+          } > notes.md
+          [ -s notes.md ] || echo "No notable changes." > notes.md
+          cat notes.md
+          if [ -n "${{ steps.exists.outputs.skip }}" ]; then
+            gh release edit "$TAG" --notes-file notes.md
           fi
 
       - name: Package the helpdesk files
@@ -61,4 +92,4 @@ jobs:
           # a version like 2.1.0-beta.1 is published as a pre-release (the update notice ignores those)
           case "${{ steps.v.outputs.version }}" in *-*) flags="--prerelease" ;; esac
           gh release create "${{ steps.v.outputs.tag }}" "osticket-${{ steps.v.outputs.tag }}.zip" \
-            --target "$GITHUB_SHA" --title "${{ steps.v.outputs.tag }}" --generate-notes $flags
+            --target "$GITHUB_SHA" --title "${{ steps.v.outputs.tag }}" --notes-file notes.md $flags

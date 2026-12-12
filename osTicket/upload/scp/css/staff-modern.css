@@ -2272,3 +2272,13 @@ html[data-theme="dark"] input[type="file"]::file-selector-button {
 }
 html[data-theme="dark"] input[type="file"]::file-selector-button:hover { background: var(--st-hover); }
 html[data-theme="dark"] .error, html[data-theme="dark"] font.error, html[data-theme="dark"] .error-text { color: #fca5a5; }
+
+/* Update dialog: the release notes as a readable list */
+.upd-notes { max-height: 260px; }
+.upd-notes h3 { margin: 0 0 6px; font-size: 14px; }
+.upd-notes h4 { margin: 10px 0 4px; font-size: 13px; color: var(--st-muted); text-transform: uppercase; letter-spacing: .04em; }
+.upd-notes h4:first-of-type { margin-top: 0; }
+.upd-notes ul { margin: 0; padding-left: 18px; list-style: disc; }
+.upd-notes li { margin: 0 0 4px; }
+.upd-notes p { margin: 8px 0 0; color: var(--st-muted); word-break: break-all; }
+.upd-notes a { color: var(--st-primary); }

@@ -4,8 +4,29 @@ if (!is_object($thisstaff) || !$thisstaff->isAdmin()) return;
 require_once INCLUDE_DIR.'class.updatecheck.php';
 if (!($new = UpdateCheck::available())) return;
 $h = function($s) { return Format::htmlchars((string) $s); };
-$notes = trim((string) $new['notes']);
-if (function_exists('mb_strimwidth') && mb_strlen($notes) > 1500) $notes = mb_substr($notes, 0, 1500).'…';
+$notes = trim(str_replace("\r", '', (string) $new['notes']));
+if (function_exists('mb_strlen') && mb_strlen($notes) > 3000) $notes = mb_substr($notes, 0, 3000).'…';
+// The release notes are plain Markdown ("## heading", "- item", links); show those few things as HTML
+$notesHtml = '';
+$inList = false;
+foreach (explode("\n", $notes) as $line) {
+    $line = rtrim($line);
+    $isItem = (bool) preg_match('/^\s*[-*]\s+(.*)$/', $line, $m);
+    if ($inList && !$isItem) { $notesHtml .= '</ul>'; $inList = false; }
+    if ($line === '') continue;
+    $text = $h($isItem ? $m[1] : $line);
+    $text = preg_replace('/\*\*(.+?)\*\*/', '<strong>$1</strong>', $text);
+    $text = preg_replace('#(https?://[^\s<]+)#', '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>', $text);
+    if ($isItem) {
+        if (!$inList) { $notesHtml .= '<ul>'; $inList = true; }
+        $notesHtml .= '<li>'.$text.'</li>';
+    } elseif (preg_match('/^#{1,6}\s+(.*)$/', $line, $hm)) {
+        $notesHtml .= '<h4>'.$h($hm[1]).'</h4>';
+    } else {
+        $notesHtml .= '<p>'.$text.'</p>';
+    }
+}
+if ($inList) $notesHtml .= '</ul>';
 ?>
 <dialog id="update-dialog" class="update-dialog" data-tag="<?php echo $h($new['tag']); ?>" aria-labelledby="upd-title">
     <div class="upd-head">
@@ -14,7 +35,7 @@ if (function_exists('mb_strimwidth') && mb_strlen($notes) > 1500) $notes = mb_su
     </div>
     <p class="upd-versions"><?php echo sprintf(__('You have %s. The latest release is %s.'),
         '<strong>'.$h(UpdateCheck::version()).'</strong>', '<strong>'.$h($new['tag']).'</strong>'); ?></p>
-    <?php if ($notes !== '') { ?><div class="upd-notes"><?php echo nl2br($h($notes)); ?></div><?php } ?>
+    <?php if ($notesHtml !== '') { ?><div class="upd-notes"><h3><?php echo __('What changed'); ?></h3><?php echo $notesHtml; ?></div><?php } ?>
     <h3><?php echo __('How to update'); ?></h3>
     <ol class="upd-steps">
         <li><?php echo __('Back up the database and the helpdesk files.'); ?></li>
