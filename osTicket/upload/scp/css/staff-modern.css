@@ -2458,6 +2458,8 @@ html[data-theme="dark"] .thread-entry .thread-body { background-color: var(--st-
     html[data-density="compact"] .views-main table.list.queue tbody td,
     html[data-density="compact"] .views-main table.list.queue tbody tr:nth-child(2n+1) td { padding: 4px 8px; font-size: 12.5px; line-height: 1.3; }
     html[data-density="compact"] .views-main table.list.queue thead th { padding: 7px 8px; }
-    html[data-density="compact"] .views-main table.list.queue tbody td .truncate { max-width: 420px !important; }
+    /* keep the subject on one line (icons beside it, not above) so the table is never wider than the normal one */
+    html[data-density="compact"] .views-main table.list.queue tbody td.c-cdata-subject { white-space: nowrap; }
+    html[data-density="compact"] .views-main table.list.queue tbody td.c-cdata-subject .truncate { max-width: 260px !important; }
     html[data-density="compact"] .views-main table.list.queue tbody td > div { line-height: 1.3; }
 }
