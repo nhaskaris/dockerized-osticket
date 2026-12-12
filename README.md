@@ -172,6 +172,6 @@ docker compose up -d --build
 
 ## Update notice
 
-Administrators see a "new version available" pop-up when GitHub has a newer release of this build than `osTicket/upload/include/fork-version.txt` (notify only; nothing is installed). Switch it off under Settings → System → Updates. **To ship a release:** bump `fork-version.txt`, commit, and publish a GitHub Release whose tag matches (e.g. `v2.1.0`).
+Administrators see a "new version available" pop-up when GitHub has a newer release of this build than `osTicket/upload/include/fork-version.txt` (notify only; nothing is installed). Switch it off under Settings → System → Updates. **To ship a release:** change the number in `fork-version.txt` (e.g. `2.1.0`), commit and push to `v2`. The `Release` GitHub Action then publishes release `v2.1.0` with notes generated from the commits and a zip of `osTicket/upload` attached (see `.github/workflows/release.yml`). Use a version like `2.1.0-beta.1` for a pre-release, which the update notice ignores.
 
 Test it locally with the Docker stack: `dev/update-test.sh newer|same|broken|reset`, then press "Check now" in Settings → System.

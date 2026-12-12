@@ -1,0 +1,64 @@
+# Publishes a GitHub Release whenever osTicket/upload/include/fork-version.txt changes.
+# To ship a release: edit that file (e.g. 2.1.0), commit, push. The release is named v<version>,
+# its notes are generated from the commits since the previous release, and a zip of
+# osTicket/upload is attached. Nothing happens if that release already exists.
+name: Release
+
+on:
+  push:
+    branches: [v2, main]
+    paths:
+      - osTicket/upload/include/fork-version.txt
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Read version
+        id: v
+        run: |
+          version=$(tr -d '[:space:]' < osTicket/upload/include/fork-version.txt)
+          if ! echo "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$'; then
+            echo "::error::fork-version.txt must look like 2.1.0 (got '$version')"; exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+
+      - name: Already released?
+        id: exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "${{ steps.v.outputs.tag }}" >/dev/null 2>&1; then
+            echo "Release ${{ steps.v.outputs.tag }} already exists, nothing to do."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Package the helpdesk files
+        if: steps.exists.outputs.skip != 'true'
+        run: |
+          git archive --format=zip --prefix="osticket-${{ steps.v.outputs.tag }}/" \
+            -o "osticket-${{ steps.v.outputs.tag }}.zip" HEAD:osTicket/upload
+
+      - name: Create the release
+        if: steps.exists.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          flags=""
+          # a version like 2.1.0-beta.1 is published as a pre-release (the update notice ignores those)
+          case "${{ steps.v.outputs.version }}" in *-*) flags="--prerelease" ;; esac
+          gh release create "${{ steps.v.outputs.tag }}" "osticket-${{ steps.v.outputs.tag }}.zip" \
+            --target "$GITHUB_SHA" --title "${{ steps.v.outputs.tag }}" --generate-notes $flags
