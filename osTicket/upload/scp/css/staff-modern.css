@@ -2235,3 +2235,7 @@ html[data-theme="dark"] .jb-overflowmenu-menu-primary div.customQ-dropdown { bor
 #kb li:hover { background-color: var(--st-hover); }
 #kb li h4 span { color: var(--st-muted); }
 #kb li p { color: var(--st-muted); margin: 0; }
+
+/* FAQ preview, FAQ pages and other places that show rich text: the old white box behind the text */
+html[data-theme="dark"] .thread-body { background-color: transparent; }
+html[data-theme="dark"] .tip_content .thread-body { background-color: var(--st-surface2); border-radius: 6px; padding: 4px 12px; }
