@@ -1964,7 +1964,7 @@ html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-mo
 /* ---- Sub-menu: swaps in for the left rail's contents --------------------- */
 #nav > li.rail-sub, #nav > li.rail-back { display: none; }
 #nav.sub-mode > li.rail-sub.on, #nav.sub-mode > li.rail-back.on { display: block; }
-#nav.sub-mode > li:not(.on):not(.nav-user) { display: none; }
+#nav.sub-mode > li:not(.on):not(.nav-user):not(.nav-switch) { display: none; }
 #nav > li.rail-back { margin-bottom: 6px; padding-bottom: 6px; border-bottom: 1px solid rgba(199, 212, 238, .25); }
 #nav > li.rail-back { border-radius: 0; }
 #nav > li.rail-back > a { flex-direction: row; justify-content: center; gap: 4px; font-weight: 700; color: #fff; font-size: 12px; min-width: 0; }
@@ -2058,3 +2058,12 @@ html[data-theme="dark"] #bar.error { background: #3b2a12; color: #fbbf24; }
 .upd-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
 .upd-actions > * { padding: 9px 16px; border-radius: 8px; border: 1px solid var(--st-border); background: var(--st-surface2); color: var(--st-text); font: inherit; font-size: 14px; cursor: pointer; text-decoration: none; }
 .upd-actions .upd-primary { background: var(--st-primary); border-color: var(--st-primary); color: #fff; font-weight: 600; }
+
+/* Admin Panel / Agent Panel switch at the top of the rail (admins only) */
+#nav > li.nav-switch { margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid rgba(199, 212, 238, .25); }
+#nav > li.nav-switch > a { background: rgba(255, 255, 255, .08); }
+#nav > li.nav-switch > a:hover { background: var(--st-navy-hover); }
+@media (max-width: 760px) {
+    /* the old links in the top bar already switch panels on phones */
+    #nav > li.nav-switch { display: none; }
+}

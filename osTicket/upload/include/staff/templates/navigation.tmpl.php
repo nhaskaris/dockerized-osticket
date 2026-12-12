@@ -1,5 +1,15 @@
 <?php
 if($nav && ($tabs=$nav->getTabs()) && is_array($tabs)){
+    // Switch between the Agent Panel and the Admin Panel: a button at the top of the rail, admins only
+    global $thisstaff;
+    if ($thisstaff && $thisstaff->isAdmin()) {
+        $toAdmin = !defined('ADMINPAGE');
+        echo sprintf('<li class="nav-switch"><a class="no-pjax" href="%s" title="%s"><i class="%s" aria-hidden="true"></i><span>%s</span></a></li>',
+            ROOT_PATH.'scp/'.($toAdmin ? 'admin.php' : 'index.php'),
+            Format::htmlchars($toAdmin ? __('Switch to the Admin Panel') : __('Switch to the Agent Panel')),
+            $toAdmin ? 'icon-cog' : 'icon-inbox',
+            $toAdmin ? __('Admin') : __('Agent'));
+    }
     foreach($tabs as $name =>$tab) {
         if ($tab['href'][0] != '/')
             $tab['href'] = ROOT_PATH . 'scp/' . $tab['href'];
@@ -46,7 +56,6 @@ if($nav && ($tabs=$nav->getTabs()) && is_array($tabs)){
     if ($thisstaff && is_object($ost)) {
         $acctName = trim($thisstaff->getName() ?: $thisstaff->getFirstName());
         $acctInitial = Format::htmlchars(mb_strtoupper(mb_substr($acctName, 0, 1)) ?: '?');
-        $switchAdmin = $thisstaff->isAdmin() && !defined('ADMINPAGE');
         ?>
 <li class="nav-user">
   <button type="button" class="nav-user-btn" aria-haspopup="true" aria-expanded="false"
@@ -62,11 +71,6 @@ if($nav && ($tabs=$nav->getTabs()) && is_array($tabs)){
       <button type="button" data-theme-set="system" title="<?php echo __('System'); ?>" aria-label="<?php echo __('System'); ?>"><i class="icon-desktop" aria-hidden="true"></i></button>
     </div>
     <a role="menuitem" href="<?php echo ROOT_PATH; ?>scp/profile.php"><i class="icon-user" aria-hidden="true"></i> <?php echo __('Profile'); ?></a>
-<?php if ($switchAdmin) { ?>
-    <a role="menuitem" class="no-pjax" href="<?php echo ROOT_PATH; ?>scp/admin.php"><i class="icon-cog" aria-hidden="true"></i> <?php echo __('Admin Panel'); ?></a>
-<?php } else { ?>
-    <a role="menuitem" class="no-pjax" href="<?php echo ROOT_PATH; ?>scp/index.php"><i class="icon-inbox" aria-hidden="true"></i> <?php echo __('Agent Panel'); ?></a>
-<?php } ?>
     <a role="menuitem" class="no-pjax" href="<?php echo ROOT_PATH; ?>scp/logout.php?auth=<?php echo $ost->getLinkToken(); ?>"><i class="icon-signout" aria-hidden="true"></i> <?php echo __('Log Out'); ?></a>
   </div>
 </li>
