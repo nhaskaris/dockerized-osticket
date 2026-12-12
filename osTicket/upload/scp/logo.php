@@ -28,6 +28,16 @@ if (isset($_GET['backdrop'])) {
     header('Pragma: private');
     Http::redirect('images/login-headquarters.jpg');
 }
+elseif (isset($_GET['dark'])) {
+    if (($logo = $ost->getConfig()->getStaffDarkLogo()))
+        $logo->display(false, $ttl);
+    // No dark logo chosen: fall back to the normal one
+    if (($logo = $ost->getConfig()->getStaffLogo()))
+        $logo->display(false, $ttl);
+    header("Cache-Control: private, max-age=$ttl");
+    header('Pragma: private');
+    Http::redirect('images/ost-logo.png');
+}
 elseif (($logo = $ost->getConfig()->getStaffLogo())) {
     $logo->display(false, $ttl);
 }

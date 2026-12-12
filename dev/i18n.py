@@ -21,7 +21,7 @@ include/staff/issues.inc.php include/staff/dashboard.inc.php include/staff/profi
 include/staff/update-dialog.inc.php include/staff/header.inc.php include/staff/settings-system.inc.php
 include/staff/templates/navigation.tmpl.php include/staff/templates/subnav-icons.php
 include/class.nav.php include/class.cron.php include/staff/footer.inc.php include/client/footer.inc.php
-status.php scp/issues.php scp/updates.php scp/dashboard.php
+status.php scp/issues.php scp/updates.php scp/dashboard.php include/staff/settings-pages.inc.php
 """.split()
 
 # Texts that come from data and are translated when shown (channel names on the dashboard)

@@ -1569,9 +1569,13 @@ html[data-theme="dark"] .thread-body blockquote { border-color: var(--st-border-
    orange kangaroo stay recognisable, then lift the brightness a little. No box
    behind it, and a logo with a solid white backdrop turns near-black, which
    blends into the dark header. */
-html[data-theme="dark"] #logo img {
+html[data-theme="dark"] #logo:not(.has-dark-logo) img {
     filter: invert(1) hue-rotate(180deg) brightness(1.6) saturate(1.5);
 }
+/* A logo made for the dark theme is used as it is, with no filter */
+#logo .logo-dark { display: none; }
+html[data-theme="dark"] #logo.has-dark-logo .logo-light { display: none; }
+html[data-theme="dark"] #logo.has-dark-logo .logo-dark { display: inline; }
 
 /* Editor: quill-modern.css forces light colours with !important */
 html[data-theme="dark"] .quill-container,

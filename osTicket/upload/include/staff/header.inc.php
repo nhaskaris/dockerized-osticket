@@ -137,9 +137,13 @@ if (osTicket::is_ie())
             | <a href="<?php echo ROOT_PATH ?>scp/profile.php"><?php echo __('Profile'); ?></a>
             | <a href="<?php echo ROOT_PATH ?>scp/logout.php?auth=<?php echo $ost->getLinkToken(); ?>" class="no-pjax"><?php echo __('Log Out'); ?></a>
         </p>
-        <a href="<?php echo ROOT_PATH ?>scp/index.php" class="no-pjax" id="logo">
+        <?php $darkLogo = $cfg->getStaffDarkLogoId(); ?>
+        <a href="<?php echo ROOT_PATH ?>scp/index.php" class="no-pjax<?php if ($darkLogo) echo ' has-dark-logo'; ?>" id="logo">
             <span class="valign-helper"></span>
-            <img src="<?php echo ROOT_PATH ?>scp/logo.php?<?php echo strtotime($cfg->lastModified('staff_logo_id')); ?>" alt="osTicket &mdash; <?php echo __('Customer Support System'); ?>"/>
+            <img class="logo-light" src="<?php echo ROOT_PATH ?>scp/logo.php?<?php echo strtotime($cfg->lastModified('staff_logo_id')); ?>" alt="osTicket &mdash; <?php echo __('Customer Support System'); ?>"/>
+            <?php if ($darkLogo) { ?>
+            <img class="logo-dark" src="<?php echo ROOT_PATH ?>scp/logo.php?dark&amp;<?php echo strtotime($cfg->lastModified('staff_dark_logo_id')); ?>" alt="" aria-hidden="true"/>
+            <?php } ?>
         </a>
     </div>
     <div id="pjax-container" class="<?php if ($_POST) echo 'no-pjax'; ?>">

@@ -1662,6 +1662,13 @@ class OsticketConfig extends Config {
     function getStaffLogo() {
         return $this->getLogo('staff');
     }
+    /** Optional logo shown instead of the staff logo when the dark theme is on */
+    function getStaffDarkLogoId() {
+        return $this->getLogoId('staff_dark');
+    }
+    function getStaffDarkLogo() {
+        return $this->getLogo('staff_dark');
+    }
 
     function getStaffLoginBackdropId() {
         return $this->get("staff_backdrop_id", false);
@@ -1719,6 +1726,8 @@ class OsticketConfig extends Config {
         if (isset($vars['delete-logo']))
             foreach ($vars['delete-logo'] as $id)
                 if (($vars['selected-logo'] != $id)
+                        && ($vars['selected-logo-scp'] != $id)
+                        && ($vars['selected-logo-dark'] != $id)
                         && ($f = AttachmentFile::lookup((int) $id)))
                     $f->delete();
 
@@ -1738,6 +1747,9 @@ class OsticketConfig extends Config {
             'staff_logo_id' => (
                 (is_numeric($vars['selected-logo-scp']) && $vars['selected-logo-scp'])
                 ? $vars['selected-logo-scp'] : false),
+            'staff_dark_logo_id' => (
+                (is_numeric($vars['selected-logo-dark']) && $vars['selected-logo-dark'])
+                ? $vars['selected-logo-dark'] : false),
             'staff_backdrop_id' => (
                 (is_numeric($vars['selected-backdrop']) && $vars['selected-backdrop'])
                 ? $vars['selected-backdrop'] : false),

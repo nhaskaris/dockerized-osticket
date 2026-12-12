@@ -125,6 +125,7 @@ $pages = Page::getPages();
                         <tr>
                             <th>Client</th>
                             <th>Staff</th>
+                            <th><?php echo __('Staff (dark theme)'); ?></th>
                             <th>Logo</th>
                         </tr>
                     </thead>
@@ -143,6 +144,13 @@ $pages = Page::getPages();
                                             echo 'checked="checked"'; ?>/>
                             </td>
                             <td>
+                                <input type="radio" name="selected-logo-dark" value="0"
+                                       style="margin-left: 1em"
+                                       title="<?php echo __('Automatic: the staff logo is recoloured for the dark theme'); ?>"
+                                       <?php if (!$ost->getConfig()->getStaffDarkLogoId())
+                                            echo 'checked="checked"'; ?>/>
+                            </td>
+                            <td>
                                 <img src="<?php echo ROOT_PATH; ?>assets/default/images/logo.png"
                                      alt="Default Logo" valign="middle"
                                      style="box-shadow: 0 0 0.5em rgba(0,0,0,0.5);
@@ -156,13 +164,14 @@ $pages = Page::getPages();
                             </td>
                         </tr>
                         <tr>
-                            <th colspan="3">
+                            <th colspan="4">
                                 <em><?php echo __('Use a custom logo'); ?>&nbsp;<i class="help-tip icon-question-sign" href="#upload_a_new_logo"></i></em>
                             </th>
                         </tr>
                         <?php
                         $current = $ost->getConfig()->getClientLogoId();
                         $currentScp = $ost->getConfig()->getStaffLogoId();
+                        $currentDark = $ost->getConfig()->getStaffDarkLogoId();
                         foreach (AttachmentFile::allLogos() as $logo) { ?>
                         <tr>
                             <td>
@@ -180,12 +189,19 @@ $pages = Page::getPages();
                                 echo 'checked="checked"'; ?>/>
                             </td>
                             <td>
+                                <input type="radio" name="selected-logo-dark"
+                                       style="margin-left: 1em" value="<?php
+                            echo $logo->getId(); ?>" <?php
+                            if ($logo->getId() == $currentDark)
+                                echo 'checked="checked"'; ?>/>
+                            </td>
+                            <td>
                                 <img src="<?php echo $logo->getDownloadUrl(); ?>"
                                      alt="Custom Logo" valign="middle"
                                      style="box-shadow: 0 0 0.5em rgba(0,0,0,0.5);
                                             margin: 0.5em; height: 5em;
                                             vertical-align: middle;"/>
-                                <?php if ($logo->getId() != $current && $logo->getId() != $currentScp) { ?>
+                                <?php if ($logo->getId() != $current && $logo->getId() != $currentScp && $logo->getId() != $currentDark) { ?>
                                 <label class="checkbox inline">
                                     <input type="checkbox" name="delete-logo[]" value="<?php
                                     echo $logo->getId(); ?>"/> <?php echo __('Delete'); ?>
@@ -199,6 +215,7 @@ $pages = Page::getPages();
                 <b><?php echo __('Upload a new logo'); ?>:</b>
                 <input type="file" name="logo[]" size="30" value="" /><br/>
                 <font class="error"><?php echo $errors['logo']; ?></font>
+                <div class="faded" style="margin-top:6px"><?php echo __('Dark theme logo: choose a logo made for dark backgrounds (for example light text on a transparent background). It is shown in the staff panel when the dark theme is on. With "Automatic" the staff logo is recoloured instead.'); ?></div>
             </td>
         </tr>
     </tbody>
