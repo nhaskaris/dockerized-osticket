@@ -2175,3 +2175,36 @@ html[data-theme="dark"] .dialog table.fixed th {
 html[data-theme="dark"] .dialog table th em,
 html[data-theme="dark"] .dialog table th strong,
 html[data-theme="dark"] .dialog table th b { color: var(--st-text); }
+
+/* ---- Top sub-menu (queues, New Ticket): line icons that follow the link colour, and a themed dropdown ---- */
+.jb-overflowmenu-menu-primary div.customQ-dropdown, .customQ-dropdown { background: var(--st-card); color: var(--st-text); }
+.customQ-dropdown li.personalQ { background-color: var(--st-card); border-bottom-color: var(--st-border); }
+html[data-theme="dark"] .jb-overflowmenu-menu-primary div.customQ-dropdown { border-color: var(--st-border-strong); box-shadow: 0 12px 28px rgba(0, 0, 0, .5); }
+#sub_nav a.Ticket, #sub_nav a.newTicket, #sub_nav a.assignedTickets, #sub_nav a.overdueTickets,
+#sub_nav a.answeredTickets, #sub_nav a.closedTickets,
+#customQ_nav a.Ticket, #customQ_nav a.newTicket {
+    background-image: none !important;
+    position: relative;
+    padding-left: 26px;
+}
+#sub_nav a.Ticket::before, #sub_nav a.newTicket::before, #sub_nav a.assignedTickets::before, #sub_nav a.overdueTickets::before,
+#sub_nav a.answeredTickets::before, #sub_nav a.closedTickets::before,
+#customQ_nav a.Ticket::before, #customQ_nav a.newTicket::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 50%;
+    width: 17px;
+    height: 17px;
+    margin-top: -8px;
+    background-color: currentColor;
+    -webkit-mask: var(--sn-shape) center / contain no-repeat;
+    mask: var(--sn-shape) center / contain no-repeat;
+}
+#sub_nav a.Ticket, #customQ_nav a.Ticket { --sn-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 13l3-8h12l3 8M3 13v6a1 1 0 001 1h16a1 1 0 001-1v-6M3 13h5l1 3h6l1-3h5'/%3E%3C/svg%3E"); }
+#sub_nav a.newTicket, #customQ_nav a.newTicket { --sn-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z'/%3E%3Cpath d='M14 3v5h5M12 11v6M9 14h6'/%3E%3C/svg%3E"); }
+#sub_nav a.assignedTickets, #customQ_nav a.assignedTickets { --sn-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='4'/%3E%3Cpath d='M2 21a7 7 0 0114 0M16 11l2 2 4-4'/%3E%3C/svg%3E"); }
+#sub_nav a.overdueTickets, #customQ_nav a.overdueTickets { --sn-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E"); }
+#sub_nav a.answeredTickets, #customQ_nav a.answeredTickets { --sn-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a8 8 0 01-11.6 7.1L4 20l1.1-4.6A8 8 0 1121 12z'/%3E%3Cpath d='M9 12l2 2 4-4'/%3E%3C/svg%3E"); }
+#sub_nav a.closedTickets, #customQ_nav a.closedTickets { --sn-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M8 12l3 3 5-6'/%3E%3C/svg%3E"); }
+#sub_nav a.Ticket[href="#"], #customQ_nav a.Ticket[href="#"] { --sn-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E"); }
