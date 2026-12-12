@@ -2208,3 +2208,30 @@ html[data-theme="dark"] .jb-overflowmenu-menu-primary div.customQ-dropdown { bor
 #sub_nav a.answeredTickets, #customQ_nav a.answeredTickets { --sn-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a8 8 0 01-11.6 7.1L4 20l1.1-4.6A8 8 0 1121 12z'/%3E%3Cpath d='M9 12l2 2 4-4'/%3E%3C/svg%3E"); }
 #sub_nav a.closedTickets, #customQ_nav a.closedTickets { --sn-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M8 12l3 3 5-6'/%3E%3C/svg%3E"); }
 #sub_nav a.Ticket[href="#"], #customQ_nav a.Ticket[href="#"] { --sn-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E"); }
+
+/* ---- Knowledgebase categories: cards with a line folder icon instead of the old white image strips ---- */
+#kb { padding: 0; }
+#kb li {
+    position: relative;
+    margin: 0 0 10px;
+    padding: 14px 16px 14px 62px;
+    background-image: none;
+    background-color: var(--st-card);
+    border: 1px solid var(--st-border);
+    border-radius: var(--st-radius);
+}
+#kb li:last-child { border-bottom: 1px solid var(--st-border); }
+#kb li::before {
+    content: "";
+    position: absolute;
+    left: 18px;
+    top: 16px;
+    width: 30px;
+    height: 30px;
+    background-color: var(--st-primary);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+#kb li:hover { background-color: var(--st-hover); }
+#kb li h4 span { color: var(--st-muted); }
+#kb li p { color: var(--st-muted); margin: 0; }
