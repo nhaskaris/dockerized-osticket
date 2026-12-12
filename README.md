@@ -94,7 +94,7 @@ The script will:
 - Clear cache
 
 **Manual Installation Requirements:**
-- PHP 8.2 or higher (8.3 recommended). The script also refuses PHP branches past
+- PHP 8.2 or higher (8.3 and 8.5 are tested; 8.5 is what the Docker image uses). On PHP 8.4 and later the `imap` extension is no longer part of PHP and has to be installed separately. The script also refuses PHP branches past
   their security end-of-life and builds that are behind the latest patch release
   (distro packages are checked for pending `php*` updates instead, since they
   backport fixes). Override with `SKIP_PHP_CHECK=1` / `PHP_PATCH_CHECK=off`.
@@ -150,7 +150,7 @@ archive. Restart or rebuild the osTicket container after replacing the plugin.
 **Configuration & Customization**
 
 - To change PHP settings, edit `php.ini` before building the image.
-- The `Dockerfile` pins the PHP patch release (`FROM php:8.3.x-apache-bookworm`). Bump it when a new
+- The `Dockerfile` pins the PHP patch release (`FROM php:8.5.x-apache-bookworm`). Bump it when a new
   patch ships (`manual-update.sh` flags an outdated PHP) and rebuild with `docker compose up -d --build`.
 - Test ticket generation in the staff queue UI is disabled by default. To enable it, set `OST_ENABLE_TEST_TICKET_GENERATION=true` on the app container environment.
 

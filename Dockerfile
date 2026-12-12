@@ -1,4 +1,4 @@
-FROM php:8.3.37-apache-bookworm
+FROM php:8.5.13-apache-bookworm
 
 # Install system dependencies
 RUN apt-get update && apt-get install -y \
@@ -19,7 +19,6 @@ RUN apt-get update && apt-get install -y \
     && rm -rf /var/lib/apt/lists/*
 
 RUN docker-php-ext-configure gd --with-freetype --with-jpeg \
-    && docker-php-ext-configure imap --with-kerberos --with-imap-ssl \
     && docker-php-ext-configure ldap --with-libdir=lib/$(uname -m)-linux-gnu/ \
     && docker-php-ext-install -j$(nproc) \
         intl \
@@ -30,12 +29,12 @@ RUN docker-php-ext-configure gd --with-freetype --with-jpeg \
         mbstring \
         xml \
         zip \
-        imap \
-        ldap \
-        opcache
+        ldap
 
-# Install APCu
+# APCu, and IMAP (removed from core PHP in 8.4, so it comes from PECL; the defaults build it with SSL and Kerberos).
+# OPcache is part of PHP itself since 8.5, nothing to install.
 RUN pecl install apcu && docker-php-ext-enable apcu
+RUN printf '\n\n\n' | pecl install imap && docker-php-ext-enable imap
 
 # Enable Apache Rewrite Module
 RUN a2enmod rewrite
