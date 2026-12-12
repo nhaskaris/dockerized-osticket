@@ -2239,3 +2239,16 @@ html[data-theme="dark"] .jb-overflowmenu-menu-primary div.customQ-dropdown { bor
 /* FAQ preview, FAQ pages and other places that show rich text: the old white box behind the text */
 html[data-theme="dark"] .thread-body { background-color: transparent; }
 html[data-theme="dark"] .tip_content .thread-body { background-color: var(--st-surface2); border-radius: 6px; padding: 4px 12px; }
+
+/* Breadcrumb bar (FAQ pages): themed card instead of the pale blue strip */
+#breadcrumbs {
+    margin: 0 0 14px;
+    padding: 10px 14px;
+    background: var(--st-card);
+    border: 1px solid var(--st-border);
+    border-radius: var(--st-radius);
+    color: var(--st-text);
+}
+#breadcrumbs a { color: var(--st-muted); }
+#breadcrumbs a:hover { color: var(--st-primary); }
+#breadcrumbs small, #breadcrumbs .faded { color: var(--st-muted); }
