@@ -2128,3 +2128,50 @@ html[data-theme="dark"] #msg_warning a, html[data-theme="dark"] #msg_notice a, h
     width: 16px; padding-left: 0; margin-right: 6px;
 }
 td:has(> div > .Icon:empty) { white-space: nowrap; }
+
+/* ---- Dark theme leftovers: multi-select (Cc), section bars and info banner in dialogs ---- */
+html[data-theme="dark"] .select2-container--default .select2-selection--multiple {
+    background: var(--st-card);
+    border-color: var(--st-border-strong);
+    color: var(--st-text);
+}
+html[data-theme="dark"] .select2-container--default.select2-container--focus .select2-selection--multiple,
+html[data-theme="dark"] .select2-container--default .select2-selection--multiple:focus-within {
+    border-color: var(--st-primary);
+}
+html[data-theme="dark"] .select2-container--default .select2-selection--multiple .select2-selection__choice {
+    background: var(--st-sel);
+    border-color: var(--st-border-strong);
+    color: var(--st-text);
+}
+html[data-theme="dark"] .select2-container--default .select2-selection--multiple .select2-selection__choice__remove { color: var(--st-muted); }
+html[data-theme="dark"] .select2-container--default .select2-selection--multiple .select2-selection__choice__remove:hover { color: var(--st-text); }
+html[data-theme="dark"] .select2-container--default .select2-search--inline .select2-search__field { background: transparent; color: var(--st-text); border-color: transparent; }
+
+/* "Create New User:" style bars inside forms and dialogs */
+html[data-theme="dark"] div.section-break {
+    background: var(--st-surface2);
+    border-color: var(--st-border);
+    color: var(--st-text);
+}
+html[data-theme="dark"] div.section-break h3,
+html[data-theme="dark"] div.section-break em,
+html[data-theme="dark"] div.section-break b { color: var(--st-text); }
+
+/* The blue information banner at the top of dialogs */
+html[data-theme="dark"] #msg_info {
+    background: rgba(59, 130, 246, .16);
+    border-color: rgba(96, 165, 250, .45);
+    color: #bfdbfe;
+}
+html[data-theme="dark"] #msg_info a { color: #93c5fd; }
+/* Section header cells inside dialogs ("Create New User:") kept the light grey of the old theme */
+html[data-theme="dark"] .dialog table th,
+html[data-theme="dark"] .dialog table.fixed th {
+    background: var(--st-surface2);
+    border-color: var(--st-border);
+    color: var(--st-text);
+}
+html[data-theme="dark"] .dialog table th em,
+html[data-theme="dark"] .dialog table th strong,
+html[data-theme="dark"] .dialog table th b { color: var(--st-text); }
