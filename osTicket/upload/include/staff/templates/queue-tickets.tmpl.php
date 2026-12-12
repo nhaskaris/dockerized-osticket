@@ -205,6 +205,11 @@ return false;">
                     ?>
                 </h2>
             </div>
+            <button type="button" class="list-density" data-density-toggle
+                data-l-compact="<?php echo Format::htmlchars(__('Compact list')); ?>"
+                data-l-comfy="<?php echo Format::htmlchars(__('Comfortable list')); ?>"
+                title="<?php echo Format::htmlchars(__('Compact list')); ?>"
+                aria-label="<?php echo Format::htmlchars(__('Compact list')); ?>"><i class="icon-align-justify" aria-hidden="true"></i></button>
             <div class="configureQ">
                 <i class="icon-cog"></i>
                 <div class="noclick-dropdown anchor-left">
@@ -323,6 +328,30 @@ foreach ($tickets as $T) {
     </tr>
   </tfoot>
 </table>
+<script type="text/javascript">
++function() {
+  // compact / comfortable rows, remembered in this browser (the choice is applied before paint in the page header)
+  function paint() {
+    var compact = document.documentElement.getAttribute('data-density') === 'compact';
+    $('[data-density-toggle]').each(function() {
+      var l = compact ? this.getAttribute('data-l-comfy') : this.getAttribute('data-l-compact');
+      this.title = l; this.setAttribute('aria-label', l);
+      this.classList.toggle('on', compact);
+      this.setAttribute('aria-pressed', compact ? 'true' : 'false');
+    });
+  }
+  paint();
+  if (window.__densityBound) return;
+  window.__densityBound = true;
+  $(document).on('click', '[data-density-toggle]', function() {
+    var next = document.documentElement.getAttribute('data-density') === 'compact' ? 'comfortable' : 'compact';
+    document.documentElement.setAttribute('data-density', next);
+    try { localStorage.setItem('st-density', next); } catch (e) {}
+    paint();
+  });
+  $(document).on('pjax:end', paint);
+}();
+</script>
 
 <?php
     if ($count > 0) { //if we actually had any tickets returned.

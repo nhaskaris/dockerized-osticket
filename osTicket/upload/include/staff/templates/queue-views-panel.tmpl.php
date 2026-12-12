@@ -7,14 +7,27 @@ global $thisstaff;
 
 $currentId = $queue ? $queue->getId() : 0;
 
-$renderView = function($q, $children, $depth) use (&$renderView, $currentId) {
+// One line under the stock queues saying what is in them (queue ids of a standard install)
+$viewHints = array(
+    1 => __('All open tickets'),
+    3 => __('Waiting for the customer'),
+    4 => __('Past their due date'),
+    5 => __('Assigned to you or your teams'),
+    6 => __('Assigned to you'),
+    7 => __('Assigned to your teams'),
+    8 => __('Resolved and closed'),
+);
+
+$renderView = function($q, $children, $depth) use (&$renderView, $currentId, $viewHints) {
     $selected = ($q->getId() == $currentId);
     ?>
     <li class="view-item depth-<?php echo (int) $depth; ?><?php if ($selected) echo ' active'; ?>">
       <a href="<?php echo $q->getHref(); ?>"
          title="<?php echo Format::htmlchars($q->getName()); ?>"
          <?php if ($selected) echo 'aria-current="page"'; ?>>
-        <span class="view-name"><?php echo Format::htmlchars($q->getName()); ?></span>
+        <span class="view-name"><?php echo Format::htmlchars($q->getName()); ?><?php
+            if (isset($viewHints[$q->getId()]) && !$q->isPrivate())
+                echo '<small class="view-hint">'.Format::htmlchars($viewHints[$q->getId()]).'</small>'; ?></span>
         <span class="view-count queue-count" data-queue-id="<?php echo $q->getId(); ?>"></span>
       </a>
     </li>
