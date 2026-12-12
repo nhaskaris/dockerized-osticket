@@ -2463,3 +2463,72 @@ html[data-theme="dark"] .thread-entry .thread-body { background-color: var(--st-
     html[data-density="compact"] .views-main table.list.queue tbody td.c-cdata-subject .truncate { max-width: 260px !important; }
     html[data-density="compact"] .views-main table.list.queue tbody td > div { line-height: 1.3; }
 }
+
+/* ======================================================================
+   Split view (wide screens): the list becomes a column of cards and the clicked ticket opens beside it
+   ====================================================================== */
+html.embedded #nav, html.embedded #header, html.embedded #footer, html.embedded #sub_nav, html.embedded nav#sub_nav_wrap,
+html.embedded #error_bar, html.embedded #warning_bar, html.embedded #notice_bar { display: none !important; }
+html.embedded #container { margin: 0; }
+html.embedded body { padding: 0; }
+html.embedded #content .sticky.bar, html.embedded .sticky.bar { position: static !important; width: auto !important; }
+html.embedded #content { padding-top: 8px; }
+/* pop-up dialogs must fit the narrow pane instead of being centred on a width they do not have */
+html.embedded .dialog { width: calc(100% - 24px) !important; max-width: 650px; left: 50% !important; transform: translateX(-50%); }
+.list-split, #split-pane { display: none; }
+@media (min-width: 1281px) {
+    .list-split { display: inline-grid; }
+    html[data-split="on"] .list-density:not(.list-split) { display: none; }
+    /* the toolbar stays inside the list column */
+    html[data-split="on"] #content .sticky.bar, html[data-split="on"] #content .sticky.bar .content { width: auto !important; max-width: 100%; }
+    html[data-split="on"] #content .sticky.bar .content { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; height: auto; }
+    html[data-split="on"] #content .sticky.bar .content > * { float: none !important; margin: 0; }
+    html[data-split="on"] #content .sticky.bar .content .pull-left { flex: 1 0 100%; }
+    html[data-split="on"] #content .sticky.bar .content .pull-right { flex: 1 0 100%; display: flex; flex-wrap: wrap; gap: 6px; }
+    html[data-split="on"] #content .sticky.bar .content .pull-right > * { float: none !important; }
+    html[data-split="on"] .list-split { order: 5; margin-left: auto; }
+    html[data-split="on"] .views-main { display: grid; grid-template-columns: minmax(330px, 390px) minmax(0, 1fr); column-gap: 14px; align-items: start; overflow: visible; }
+    html[data-split="on"] .views-main > * { grid-column: 1; min-width: 0; }
+    html[data-split="on"] .views-main > #split-pane {
+        grid-column: 2; grid-row: 1 / span 40; position: sticky; top: 12px; height: calc(100vh - 28px);
+        display: flex; flex-direction: column; border: 1px solid var(--st-border); border-radius: var(--st-radius);
+        background: var(--st-card); box-shadow: var(--st-shadow); overflow: hidden;
+    }
+    #split-pane .sp-bar { display: flex; align-items: center; justify-content: space-between; padding: 6px 10px; border-bottom: 1px solid var(--st-border); background: var(--st-surface2); }
+    #split-pane .sp-full { font-size: 12.5px; }
+    #split-pane .sp-close { border: 0; background: transparent; color: var(--st-muted); font-size: 20px; line-height: 1; cursor: pointer; padding: 2px 8px; border-radius: 6px; }
+    #split-pane .sp-close:hover { background: var(--st-hover); color: var(--st-text); }
+    #split-pane iframe { flex: 1 1 auto; width: 100%; border: 0; background: var(--st-card); }
+    #split-pane .sp-empty { margin: auto; padding: 24px; color: var(--st-muted); text-align: center; font-size: 14px; }
+    html[data-split="on"] table.queue tbody tr.split-sel { border-color: var(--st-primary); box-shadow: 0 0 0 2px var(--st-primary); }
+        html[data-split="on"] .views-main table.list.queue,
+        html[data-split="on"] .views-main table.list.queue > tbody { display: block; width: auto !important; min-width: 0 !important; max-width: 100%; border: 0; background: transparent; box-shadow: none; }
+        html[data-split="on"] .views-main table.list.queue > thead { display: none; }
+        html[data-split="on"] .views-main table.list.queue > tbody > tr {
+            display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
+            margin: 0 0 10px; padding: 12px 14px;
+            border: 1px solid var(--st-border); border-radius: var(--st-radius);
+            background: var(--st-card); box-shadow: var(--st-shadow);
+        }
+        html[data-split="on"] .views-main table.list.queue > tbody > tr:hover { background: var(--st-hover); }
+        html[data-split="on"] .views-main table.list.queue > tbody > tr > td,
+        html[data-split="on"] .views-main table.list.queue > tbody > tr:nth-child(2n+1) > td,
+        html[data-split="on"] .views-main table.list.queue > tbody > tr:hover > td {
+            display: block; order: 4; width: auto !important; padding: 0; border: 0; background: transparent;
+            font-size: 12px; color: var(--st-muted); text-align: left;
+        }
+        html[data-split="on"] .views-main table.list.queue > tbody > tr > td:empty { display: none; }
+        html[data-split="on"] .views-main table.list.queue > tbody > tr > td:first-child:has(> input.ckb) { order: 0; }
+        html[data-split="on"] .views-main table.list.queue > tbody > td.c-number, html[data-split="on"] .views-main table.list.queue > tbody > tr > td.c-number { order: 1; font-size: 14px; }
+        html[data-split="on"] .views-main table.list.queue > tbody > tr > td.c-lastupdate { order: 2; margin-left: auto; font-size: 12px; }
+        html[data-split="on"] .views-main table.list.queue > tbody > tr > td.c-cdata-subject {
+            order: 3; flex: 1 0 100%; font-size: 15px; line-height: 1.35; color: var(--st-text);
+        }
+        html[data-split="on"] .views-main table.list.queue > tbody > tr > td.c-cdata-subject .truncate { max-width: none !important; white-space: normal; display: inline; }
+        /* the other columns: "Label: value" on one wrapped line under the subject */
+        html[data-split="on"] .views-main table.list.queue > tbody > tr > td[data-label]:not(.c-number):not(.c-lastupdate):not(.c-cdata-subject)::before {
+            content: attr(data-label) ": "; color: var(--st-muted); opacity: .85;
+        }
+        html[data-split="on"] .views-main table.list.queue > tbody > tr > td[data-label]:not(.c-number):not(.c-lastupdate):not(.c-cdata-subject) div { display: inline; }
+        html[data-split="on"] .views-main table.list.queue > tfoot, html[data-split="on"] .views-main table.list.queue > tfoot > tr, html[data-split="on"] .views-main table.list.queue > tfoot > tr > td { display: block; }
+}

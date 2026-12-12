@@ -210,6 +210,14 @@ return false;">
                 data-l-comfy="<?php echo Format::htmlchars(__('Comfortable list')); ?>"
                 title="<?php echo Format::htmlchars(__('Compact list')); ?>"
                 aria-label="<?php echo Format::htmlchars(__('Compact list')); ?>"><i class="icon-align-justify" aria-hidden="true"></i></button>
+            <button type="button" class="list-density list-split" data-split-toggle
+                data-l-on="<?php echo Format::htmlchars(__('Split view')); ?>"
+                data-l-off="<?php echo Format::htmlchars(__('Single list')); ?>"
+                data-l-empty="<?php echo Format::htmlchars(__('Select a ticket to read it here')); ?>"
+                data-l-full="<?php echo Format::htmlchars(__('Open in full page')); ?>"
+                data-l-close="<?php echo Format::htmlchars(__('Close')); ?>"
+                title="<?php echo Format::htmlchars(__('Split view')); ?>"
+                aria-label="<?php echo Format::htmlchars(__('Split view')); ?>"><i class="icon-columns" aria-hidden="true"></i></button>
             <div class="configureQ">
                 <i class="icon-cog"></i>
                 <div class="noclick-dropdown anchor-left">
@@ -341,6 +349,65 @@ foreach ($tickets as $T) {
     });
   }
   paint();
+  // ---- split view: the ticket you click opens beside the list (wide screens only) ----
+  function splitOn() { return document.documentElement.getAttribute('data-split') === 'on' && window.innerWidth >= 1281; }
+  function paintSplit() {
+    var on = document.documentElement.getAttribute('data-split') === 'on';
+    $('[data-split-toggle]').each(function() {
+      var l = on ? this.getAttribute('data-l-off') : this.getAttribute('data-l-on');
+      this.title = l; this.setAttribute('aria-label', l);
+      this.classList.toggle('on', on); this.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (!on) $('#split-pane').remove();
+  }
+  function ensurePane() {
+    var $p = $('#split-pane');
+    if ($p.length) return $p;
+    var b = $('[data-split-toggle]').get(0);
+    $p = $('<div id="split-pane"><div class="sp-bar"><a class="sp-full" target="_blank" rel="noopener"></a>' +
+      '<button type="button" class="sp-close"></button></div><div class="sp-empty"></div></div>');
+    $p.find('.sp-full').text(b.getAttribute('data-l-full'));
+    $p.find('.sp-close').text('×').attr({title: b.getAttribute('data-l-close'), 'aria-label': b.getAttribute('data-l-close')});
+    $p.find('.sp-empty').text(b.getAttribute('data-l-empty'));
+    $p.find('.sp-bar').hide();
+    $('.views-main').first().append($p);
+    return $p;
+  }
+  function openInPane(a) {
+    var $p = ensurePane();
+    $('table.queue tbody tr.split-sel').removeClass('split-sel');
+    $(a).closest('tr').addClass('split-sel');
+    $p.find('.sp-empty').remove();
+    $p.find('iframe').remove();
+    $p.find('.sp-full').attr('href', a.href);
+    $p.find('.sp-bar').show();
+    $('<iframe title="" loading="eager"></iframe>').attr('src', a.href).appendTo($p);
+  }
+  if (document.documentElement.getAttribute('data-split') === 'on' && window.innerWidth >= 1281) ensurePane();
+  paintSplit();
+  if (!window.__splitBound) {
+    window.__splitBound = true;
+    document.addEventListener('click', function(e) {
+      if (!splitOn() || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      var a = e.target.closest && e.target.closest('table.queue tbody a[href*="tickets.php?id="]');
+      if (!a) return;
+      e.preventDefault(); e.stopPropagation();
+      openInPane(a);
+    }, true);
+    $(document).on('click', '[data-split-toggle]', function() {
+      var next = document.documentElement.getAttribute('data-split') === 'on' ? 'off' : 'on';
+      document.documentElement.setAttribute('data-split', next);
+      try { localStorage.setItem('st-split', next); } catch (e) {}
+      if (next === 'on' && window.innerWidth >= 1281) ensurePane();
+      paintSplit();
+    });
+    $(document).on('click', '#split-pane .sp-close', function() {
+      $('#split-pane iframe').remove(); $('#split-pane .sp-bar').hide();
+      $('table.queue tbody tr.split-sel').removeClass('split-sel');
+      $('#split-pane').append($('<div class="sp-empty"></div>').text($('[data-split-toggle]').attr('data-l-empty')));
+    });
+    $(document).on('pjax:end', function() { paintSplit(); if (splitOn()) ensurePane(); });
+  }
   if (window.__densityBound) return;
   window.__densityBound = true;
   $(document).on('click', '[data-density-toggle]', function() {

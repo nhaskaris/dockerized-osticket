@@ -76,6 +76,8 @@ if (osTicket::is_ie())
         d.setAttribute('data-motion', get('st-motion', osReduce ? 'reduce' : 'full'));
       }
       try { d.setAttribute('data-rail', localStorage.getItem('st-rail') || (window.innerWidth >= 1181 ? 'wide' : 'narrow')); } catch (e) { d.setAttribute('data-rail', 'narrow'); }
+      try { if (window.top !== window.self) d.classList.add('embedded'); } catch (e) { d.classList.add('embedded'); }
+      try { d.setAttribute('data-split', localStorage.getItem('st-split') === 'on' ? 'on' : 'off'); } catch (e) {}
       try { d.setAttribute('data-density', localStorage.getItem('st-density') === 'compact' ? 'compact' : 'comfortable'); } catch (e) {}
       window.stSetTheme = function(p) { try { localStorage.setItem('st-theme', p); } catch (e) {} apply(); };
       window.stSetPref = function(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} apply(); };
