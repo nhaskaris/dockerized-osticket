@@ -305,6 +305,8 @@
  "you@example.com": "you@example.com",
  "What changed": "Τι άλλαξε",
  "Collapse all": "Σύμπτυξη όλων",
+ "Collapse menu": "Σύμπτυξη μενού",
+ "Expand menu": "Ανάπτυξη μενού",
  "Expand all": "Ανάπτυξη όλων",
  "Show or hide this message": "Εμφάνιση ή απόκρυψη αυτού του μηνύματος"
 }

@@ -10,6 +10,11 @@ if($nav && ($tabs=$nav->getTabs()) && is_array($tabs)){
             $toAdmin ? 'icon-cog' : 'icon-inbox',
             $toAdmin ? __('Admin') : __('Agent'));
     }
+    // One clear "New Ticket" button at the top of the sidebar (the old top bar no longer repeats it)
+    if ($thisstaff && isset($tabs['tickets']) && !defined('ADMINPAGE') && $thisstaff->hasPerm(Ticket::PERM_CREATE, false)) {
+        echo sprintf('<li class="nav-new"><a href="%s" title="%s"><i class="icon-plus" aria-hidden="true"></i><span>%s</span></a></li>',
+            ROOT_PATH.'scp/tickets.php?a=open', Format::htmlchars(__('Open a New Ticket')), Format::htmlchars(__('New Ticket')));
+    }
     foreach($tabs as $name =>$tab) {
         if ($tab['href'][0] != '/')
             $tab['href'] = ROOT_PATH . 'scp/' . $tab['href'];
@@ -39,6 +44,8 @@ if($nav && ($tabs=$nav->getTabs()) && is_array($tabs)){
                 if ($item['href'][0] != '/')
                     $item['href'] = ROOT_PATH . 'scp/' . $item['href'];
                 $cur = (isset($tab['active']) && $nav->getActiveMenu() == $k + 1) ? ' current server' : '';
+                // links of the section we are in show under it in the wide sidebar ("New Ticket" has its own button)
+                if (isset($tab['active']) && strpos($item['href'], 'a=open') === false) $cur .= ' act';
                 echo sprintf('<li class="rail-sub%s" data-for="%s"><a href="%s" title="%s"><i aria-hidden="true">%s</i><span>%s</span></a></li>',
                     $cur, $dn, $item['href'], Format::htmlchars($item['title'] ?? ''), st_sub_icon($item['desc']), $item['desc']);
             }
@@ -50,6 +57,10 @@ if($nav && ($tabs=$nav->getTabs()) && is_array($tabs)){
     if (defined('ADMINPAGE') && $thisstaff && $thisstaff->isAdmin()) {
         echo '<li class="inactive"><a href="' . ROOT_PATH . 'scp/admin-upload.php" target="_blank" title="Custom Asset Upload"><i class="icon-upload" aria-hidden="true"></i><span>Assets</span></a></li>';
     }
+
+    // Wide sidebar <-> compact icon rail (the choice is remembered in this browser)
+    echo sprintf('<li class="nav-collapse"><button type="button" data-rail-toggle data-l-collapse="%s" data-l-expand="%s"><i class="icon-chevron-left" aria-hidden="true"></i><span>%s</span></button></li>',
+        Format::htmlchars(__('Collapse menu')), Format::htmlchars(__('Expand menu')), Format::htmlchars(__('Collapse menu')));
 
     // Account menu at the bottom of the navigation rail (staff-modern.css)
     global $ost;
@@ -105,19 +116,59 @@ if($nav && ($tabs=$nav->getTabs()) && is_array($tabs)){
     items(name).forEach(function (li) { li.classList.remove('current'); });
     if (hit) { hit.classList.add('current'); if (rail.scrollWidth > rail.clientWidth) rail.scrollLeft = hit.offsetLeft - (rail.clientWidth - hit.offsetWidth) / 2; }
   }
-  // keep the sub-menu showing across page loads while the user stays in that section
+  var root = document.documentElement;
+  var phone = window.matchMedia ? matchMedia('(max-width: 760px)') : { matches: false };
+  // the link of the open section that matches this page (same file and the most matching query parameters)
+  function markCurrent() {
+    var here = location.pathname.split('/').pop(), q = new URLSearchParams(location.search), hit = null, best = -1;
+    [].forEach.call(rail.querySelectorAll('li.rail-sub.act'), function (li) {
+      var u = new URL(li.querySelector('a').href, location.href);
+      if (u.pathname.split('/').pop() !== here) return;
+      var score = 0, ok = true;
+      u.searchParams.forEach(function (v, k) { if (q.get(k) === v) score++; else ok = false; });
+      if (ok && score > best) { best = score; hit = li; }
+    });
+    // keep the entry the server marked when no link matches this exact address
+    if (hit) { [].forEach.call(rail.querySelectorAll('li.rail-sub.act'), function (li) { li.classList.remove('current'); }); hit.classList.add('current'); }
+  }
+  markCurrent();
+  // phones keep the strip with the swapped-in sub-menu; wider screens show the sections' links in the sidebar
   try {
     var saved = sessionStorage.getItem('st-rail-sub'), act = rail.querySelector('li.active[data-tab]');
-    if (saved && act && act.getAttribute('data-tab') === saved) setSub(saved); else if (saved) setSub(null);
+    if (!phone.matches && railState() === 'wide') { if (saved) sessionStorage.removeItem('st-rail-sub'); }
+    else if (saved && act && act.getAttribute('data-tab') === saved) setSub(saved); else if (saved) setSub(null);
   } catch (e) {}
+  // wide sidebar <-> compact rail
+  function railState() { return root.getAttribute('data-rail') === 'narrow' ? 'narrow' : 'wide'; }
+  function paintToggle() {
+    var b = rail.querySelector('[data-rail-toggle]'); if (!b) return;
+    var narrow = railState() === 'narrow', l = narrow ? b.getAttribute('data-l-expand') : b.getAttribute('data-l-collapse');
+    b.title = l; b.setAttribute('aria-label', l); b.querySelector('span').textContent = l;
+    b.querySelector('i').className = narrow ? 'icon-chevron-right' : 'icon-chevron-left';
+  }
+  paintToggle();
   window.__railSetSub = setSub;
   if (window.__railBound) {} else {
     window.__railBound = true;
     document.addEventListener('click', function (e) {
+      var tg = e.target.closest('[data-rail-toggle]');
+      if (tg) {
+        var next = root.getAttribute('data-rail') === 'narrow' ? 'wide' : 'narrow';
+        root.setAttribute('data-rail', next);
+        if (next === 'wide' && window.__railSetSub) window.__railSetSub(null);
+        try { localStorage.setItem('st-rail', next); } catch (x) {}
+        var b = document.querySelector('#nav [data-rail-toggle]');
+        if (b) { var nr = next === 'narrow', l = nr ? b.getAttribute('data-l-expand') : b.getAttribute('data-l-collapse');
+          b.title = l; b.setAttribute('aria-label', l); b.querySelector('span').textContent = l;
+          b.querySelector('i').className = nr ? 'icon-chevron-right' : 'icon-chevron-left'; }
+        return;
+      }
       var back = e.target.closest('[data-rail-back]');
       if (back) { e.preventDefault(); window.__railSetSub(null); return; }
       var tab = e.target.closest('#nav > li[data-tab] > a');
       if (!tab) return;
+      // wide sidebar on a desktop: the section's links already show under it, a click just goes to the section
+      if (root.getAttribute('data-rail') !== 'narrow' && !(window.matchMedia && matchMedia('(max-width: 760px)').matches)) return;
       var name = tab.parentNode.getAttribute('data-tab');
       var first = document.querySelector('#nav li.rail-sub[data-for="' + name + '"] > a');
       if (first) {

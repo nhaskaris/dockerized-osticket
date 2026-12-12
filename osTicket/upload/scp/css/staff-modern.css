@@ -2333,3 +2333,71 @@ table.ticket_info + br + table.ticket_info {
 html[data-theme="dark"] .thread-entry .thread-body { background-color: var(--st-card); }
 #thread-items { position: relative; z-index: 0; }
 .thread-entry .header time { color: inherit; }
+
+/* ======================================================================
+   Wide sidebar: every section visible, the open one lists its own links
+   (no more swapping the menu for a sub-menu). Compact icon rail = the old look.
+   ====================================================================== */
+#nav > li.nav-new, #nav > li.nav-collapse { display: none; }
+@media (min-width: 761px) {
+    #nav > li.nav-collapse { display: block; }
+    #nav > li.nav-collapse > button {
+        display: flex; flex-direction: column; align-items: center; gap: 5px; width: 100%;
+        padding: 8px 4px; border: 0; border-radius: var(--st-radius); background: transparent;
+        color: var(--st-on-navy); font: inherit; font-size: 10.5px; cursor: pointer; opacity: .8;
+    }
+    #nav > li.nav-collapse > button:hover { background: var(--st-navy-hover); color: #fff; opacity: 1; }
+    #nav > li.nav-collapse > button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+
+    html[data-rail="wide"] { --st-rail-w: 244px; }
+    html[data-rail="wide"] #nav { padding: 14px 12px; gap: 3px; overflow-y: auto; overflow-x: hidden; }
+    html[data-rail="wide"] #nav > li,
+    html[data-rail="wide"] #nav > li.active,
+    html[data-rail="wide"] #nav > li.inactive { margin: 0; text-align: left; flex: 0 0 auto; }
+    html[data-rail="wide"] #nav > li > a,
+    html[data-rail="wide"] #nav > li.active > a,
+    html[data-rail="wide"] #nav > li.inactive > a {
+        flex-direction: row; align-items: center; gap: 12px;
+        padding: 10px 12px; font-size: 14px; line-height: 1.25;
+    }
+    html[data-rail="wide"] #nav > li > a > i { width: 22px; font-size: 18px; text-align: center; flex: 0 0 22px; }
+    html[data-rail="wide"] #nav > li > a > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* the panel switch and the New Ticket button */
+    html[data-rail="wide"] #nav > li.nav-switch { margin-bottom: 4px; padding-bottom: 8px; }
+    html[data-rail="wide"] #nav > li.nav-new { display: block; margin: 2px 0 10px; }
+    html[data-rail="wide"] #nav > li.nav-new > a {
+        justify-content: center; background: var(--st-primary); color: #fff; font-weight: 600;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, .25);
+    }
+    html[data-rail="wide"] #nav > li.nav-new > a:hover { filter: brightness(1.1); background: var(--st-primary); }
+    html[data-rail="wide"] #nav > li.nav-new > a > i { flex: 0 0 auto; width: auto; }
+
+    /* the open section lists its links under it */
+    html[data-rail="wide"] #nav > li.rail-back { display: none; }
+    html[data-rail="wide"] #nav > li.rail-sub.act { display: block; margin: 0; }
+    html[data-rail="wide"] #nav > li.rail-sub.act > a {
+        flex-direction: row; gap: 0; padding: 7px 12px 7px 46px; font-size: 13px; font-weight: 500;
+        color: var(--st-on-navy); border-radius: 8px;
+    }
+    html[data-rail="wide"] #nav > li.rail-sub.act > a > i { display: none; }
+    html[data-rail="wide"] #nav > li.rail-sub.act.current > a { background: rgba(255, 255, 255, .14); color: #fff; font-weight: 600; }
+    html[data-rail="wide"] #nav > li.rail-sub.act:hover > a { background: var(--st-navy-hover); color: #fff; }
+
+    /* the account button and the collapse button */
+    html[data-rail="wide"] #nav > li.nav-collapse > button { flex-direction: row; justify-content: flex-start; gap: 12px; padding: 9px 12px; font-size: 13px; }
+    html[data-rail="wide"] #nav > li.nav-collapse > button i { width: 22px; text-align: center; }
+    html[data-rail="wide"] .nav-user-btn { flex-direction: row; gap: 12px; padding: 10px 12px; font-size: 14px; text-align: left; }
+    html[data-rail="wide"] .nav-user-menu { left: 0; right: 0; width: auto; min-width: 0; }
+}
+
+/* The wide sidebar has its own New Ticket button: the top bar no longer repeats it */
+@media (min-width: 761px) {
+    html[data-rail="wide"] #sub_nav > li:has(> a[href*="a=open"]) { display: none; }
+}
+
+/* Collapse button and account menu sit together at the bottom of the sidebar */
+@media (min-width: 761px) {
+    html #nav > li.nav-collapse { margin-top: auto; }
+    html #nav > li.nav-user { margin-top: 0; }
+}
