@@ -2072,3 +2072,54 @@ html[data-theme="dark"] #bar.error { background: #3b2a12; color: #fbbf24; }
    caret in fixed light grey, which shows as a white line in the dark theme. Use the theme's border colour. */
 .action-button i.icon-caret-down { border-left-color: var(--st-border-strong); }
 html[data-theme="dark"] .action-button i.icon-caret-down { border-left-color: var(--st-border-strong); opacity: 1; }
+
+/* ---- Ticket icons: crisp SVG shapes that follow the theme instead of the old GIFs ---- */
+.Icon.webTicket, .Icon.emailTicket, .Icon.phoneTicket, .Icon.apiTicket, .Icon.otherTicket,
+.Icon.overdueTicket, .Icon.assignedTicket, .Icon.lockedTicket {
+    background-image: none !important;
+    position: relative;
+    padding-left: 22px;
+}
+.Icon.webTicket::before, .Icon.emailTicket::before, .Icon.phoneTicket::before, .Icon.apiTicket::before,
+.Icon.otherTicket::before, .Icon.overdueTicket::before, .Icon.assignedTicket::before, .Icon.lockedTicket::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 16px;
+    height: 16px;
+    margin-top: -8px;
+    background-color: var(--tk-icon, var(--st-muted));
+    -webkit-mask: var(--tk-shape) center / contain no-repeat;
+    mask: var(--tk-shape) center / contain no-repeat;
+}
+.Icon.webTicket { --tk-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z'/%3E%3C/svg%3E"); }
+.Icon.emailTicket { --tk-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='M3 7l9 6 9-6'/%3E%3C/svg%3E"); }
+.Icon.phoneTicket { --tk-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z'/%3E%3C/svg%3E"); }
+.Icon.apiTicket { --tk-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14'/%3E%3C/svg%3E"); }
+.Icon.otherTicket { --tk-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14'/%3E%3C/svg%3E"); }
+.Icon.overdueTicket { --tk-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E"); }
+.Icon.assignedTicket { --tk-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='4'/%3E%3Cpath d='M2 21a7 7 0 0114 0M16 11l2 2 4-4'/%3E%3C/svg%3E"); }
+.Icon.lockedTicket { --tk-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 018 0v3'/%3E%3C/svg%3E"); }
+.Icon.overdueTicket { --tk-icon: #dc2626; }
+.Icon.lockedTicket { --tk-icon: #b45309; }
+.Icon.assignedTicket { --tk-icon: var(--st-primary); }
+html[data-theme="dark"] .Icon.overdueTicket { --tk-icon: #f87171; }
+html[data-theme="dark"] .Icon.lockedTicket { --tk-icon: #fbbf24; }
+/* inside the yellow banners the text stays dark and the icons keep their strong colours */
+html[data-theme="dark"] #msg_warning .Icon.overdueTicket { --tk-icon: #dc2626; }
+html[data-theme="dark"] #msg_warning .Icon.lockedTicket { --tk-icon: #b45309; }
+
+/* Dark theme: text inside the pale notice banners (e.g. "Marked overdue!" in the ticket preview)
+   inherited the light text colour and disappeared on the yellow */
+html[data-theme="dark"] #msg_warning *, html[data-theme="dark"] #msg_notice *, html[data-theme="dark"] #msg_error *,
+html[data-theme="dark"] #warning_bar *, html[data-theme="dark"] #notice_bar *, html[data-theme="dark"] #error_bar * { color: inherit; }
+/* Ticket preview popup: action links and their separators */
+html[data-theme="dark"] ul.tip_menu { border-top-color: var(--st-border-strong); }
+html[data-theme="dark"] ul.tip_menu a { border-right-color: var(--st-border-strong); }
+html[data-theme="dark"] #msg_warning a, html[data-theme="dark"] #msg_notice a, html[data-theme="dark"] #msg_error a { color: #1e3a8a; }
+/* In the ticket list the source icon is an empty span in front of the number: keep them on one line */
+.Icon.webTicket:empty, .Icon.emailTicket:empty, .Icon.phoneTicket:empty, .Icon.apiTicket:empty, .Icon.otherTicket:empty {
+    width: 16px; padding-left: 0; margin-right: 6px;
+}
+td:has(> div > .Icon:empty) { white-space: nowrap; }
