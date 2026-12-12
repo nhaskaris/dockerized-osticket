@@ -514,11 +514,8 @@ $uc = UpdateCheck::cached(); $ucNew = UpdateCheck::available();
             <td width="180"><?php echo __('Version'); ?>:</td>
             <td>
                 <?php echo sprintf(__('Installed: %s'), '<strong>'.Format::htmlchars(UpdateCheck::version()).'</strong>'); ?>
-                <?php if (!empty($uc['tag'])) echo ' &middot; '.sprintf(__('Latest release: %s'), '<strong>'.Format::htmlchars($uc['tag']).'</strong>')
-                    .($ucNew ? ' <span class="issue-badge sev-major">'.__('Update available').'</span>' : ' <span class="issue-badge stage-resolved">'.__('Up to date').'</span>'); ?>
-                &nbsp;<button type="button" class="action-button" id="update-check-now"><?php echo __('Check now'); ?></button>
-                <?php if (!empty($uc['checked'])) { ?><div class="faded"><?php echo sprintf(__('Last checked %s'), Format::datetime($uc['checked']));
-                    if (!empty($uc['error'])) echo ' &middot; <span class="error">'.Format::htmlchars(UpdateCheck::errorText($uc['error'])).'</span>'; ?></div><?php } ?>
+                <?php if ($ucNew) echo ' <span class="issue-badge sev-major">'.__('Update available').'</span>'; ?>
+                &middot; <a href="system.php#helpdesk-version"><?php echo __('Version details and Check now are on the About page'); ?></a>
             </td>
         </tr>
     </tbody>
@@ -557,10 +554,6 @@ $(function () {
     $('#update-check-on').on('change', function () {
         var box = $(this).prop('disabled', true);
         send({do: 'save', update_check: this.checked ? '1' : ''}, function () { box.prop('disabled', false); });
-    });
-    $('#update-check-now').on('click', function () {
-        var b = $(this).prop('disabled', true).text('...');
-        send({do: 'check'}, function () { window.location.reload(); });
     });
 });
 </script>

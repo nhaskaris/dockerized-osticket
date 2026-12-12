@@ -19,4 +19,6 @@ if ($_POST) {
         break;
     }
 }
+if (($_POST['back'] ?? '') == 'about')
+    Http::redirect('system.php#helpdesk-version');
 Http::redirect('settings.php?t=system#update-check');

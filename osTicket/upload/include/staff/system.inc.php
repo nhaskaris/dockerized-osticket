@@ -101,6 +101,20 @@ if (!$lv) { ?>
 }
 ?>
     </td></tr>
+<?php require_once INCLUDE_DIR.'class.updatecheck.php'; $uc = UpdateCheck::cached(); $ucNew = UpdateCheck::available(); ?>
+    <tr id="helpdesk-version"><td><?php echo __('Helpdesk Version'); ?></td>
+        <td><span class="ltr"><strong><?php echo Format::htmlchars(UpdateCheck::version()); ?></strong></span>
+<?php if (!empty($uc['tag'])) { ?>
+            &middot; <?php echo sprintf(__('Latest release: %s'), '<span class="ltr"><strong>'.Format::htmlchars($uc['tag']).'</strong></span>'); ?>
+            <?php echo $ucNew ? '<span class="issue-badge sev-major">'.__('Update available').'</span>'
+                : '<span class="issue-badge stage-resolved">'.__('Up to date').'</span>'; ?>
+<?php } ?>
+            <button type="button" class="action-button pull-right" id="update-check-now"><?php echo __('Check now'); ?></button>
+<?php if (!empty($uc['checked'])) { ?>
+            <div class="faded"><?php echo sprintf(__('Last checked %s'), Format::datetime($uc['checked']));
+                if (!empty($uc['error'])) echo ' &middot; <span class="error">'.Format::htmlchars(UpdateCheck::errorText($uc['error'])).'</span>'; ?></div>
+<?php } ?>
+        </td></tr>
     <tr><td><?php echo __('Web Server Software'); ?></td>
         <td><span class="ltr"><?php echo $_SERVER['SERVER_SOFTWARE']; ?></span></td></tr>
     <tr><td><?php echo __('MySQL Version'); ?></td>
@@ -216,3 +230,13 @@ if (!$lv) { ?>
 <?php
     } ?>
 </div>
+
+<script type="text/javascript">
+$(function () {
+    $('#update-check-now').on('click', function () {
+        var b = $(this).prop('disabled', true).text('...');
+        $.post('updates.php', {do: 'check', back: 'about', __CSRFToken__: <?php echo JsonDataEncoder::encode($ost->getCSRF()->getToken()); ?>})
+            .always(function () { window.location.reload(); });
+    });
+});
+</script>
