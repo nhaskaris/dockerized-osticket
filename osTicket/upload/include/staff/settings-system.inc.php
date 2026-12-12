@@ -2,6 +2,8 @@
 if(!defined('OSTADMININC') || !$thisstaff || !$thisstaff->isAdmin() || !$config) die('Access Denied');
 
 $gmtime = Misc::gmtime();
+require_once INCLUDE_DIR.'class.updatecheck.php';
+$uc = UpdateCheck::cached(); $ucNew = UpdateCheck::available();
 ?>
 <h2><?php echo __('System Settings and Preferences');?> <small>— <span class="ltr">osTicket (<?php echo $cfg->getVersion(); ?>)</span></small></h2>
 <form action="settings.php?t=system" method="post" class="save">
@@ -495,6 +497,30 @@ $gmtime = Misc::gmtime();
                 <i class="help-tip icon-question-sign" href="#files_req_auth"></i>
             </td>
         </tr>
+        <tr>
+            <th colspan="2">
+                <em><b><?php echo __('Updates'); ?></b></em>
+            </th>
+        </tr>
+        <tr id="update-check">
+            <td width="180"><?php echo __('New Version Notice'); ?>:</td>
+            <td>
+                <label><input type="checkbox" id="update-check-on" <?php echo UpdateCheck::enabled() ? 'checked="checked"' : ''; ?>>
+                    <?php echo __('Tell administrators when a new version is available'); ?></label>
+                <div class="faded"><?php echo sprintf(__('About twice a day this server asks GitHub (%s) for the latest release. Nothing is sent about your helpdesk and nothing is installed automatically. This option saves as soon as you change it.'), Format::htmlchars(UpdateCheck::REPO)); ?></div>
+            </td>
+        </tr>
+        <tr>
+            <td width="180"><?php echo __('Version'); ?>:</td>
+            <td>
+                <?php echo sprintf(__('Installed: %s'), '<strong>'.Format::htmlchars(UpdateCheck::version()).'</strong>'); ?>
+                <?php if (!empty($uc['tag'])) echo ' &middot; '.sprintf(__('Latest release: %s'), '<strong>'.Format::htmlchars($uc['tag']).'</strong>')
+                    .($ucNew ? ' <span class="issue-badge sev-major">'.__('Update available').'</span>' : ' <span class="issue-badge stage-resolved">'.__('Up to date').'</span>'); ?>
+                &nbsp;<button type="button" class="action-button" id="update-check-now"><?php echo __('Check now'); ?></button>
+                <?php if (!empty($uc['checked'])) { ?><div class="faded"><?php echo sprintf(__('Last checked %s'), Format::datetime($uc['checked']));
+                    if (!empty($uc['error'])) echo ' &middot; <span class="error">'.Format::htmlchars($uc['error']).'</span>'; ?></div><?php } ?>
+            </td>
+        </tr>
     </tbody>
 </table>
 <p style="text-align:center;">
@@ -521,23 +547,20 @@ $(function() {
     });
 });
 </script>
-<?php
-require_once INCLUDE_DIR.'class.updatecheck.php';
-$uc = UpdateCheck::cached(); $ucNew = UpdateCheck::available(); ?>
-<form method="post" action="updates.php" class="issue-card update-card" id="update-check">
-    <?php csrf_token(); ?>
-    <input type="hidden" name="do" value="save">
-    <h3><?php echo __('Updates'); ?></h3>
-    <label><input type="checkbox" name="update_check" value="1" <?php echo UpdateCheck::enabled() ? 'checked' : ''; ?> onchange="this.form.submit()">
-        <strong><?php echo __('Tell administrators when a new version is available'); ?></strong></label>
-    <p class="faded"><?php echo sprintf(__('About twice a day this server asks GitHub (%s) for the latest release. Nothing is sent about your helpdesk and nothing is installed automatically.'), Format::htmlchars(UpdateCheck::REPO)); ?></p>
-    <p>
-        <?php echo sprintf(__('Installed version: %s'), '<strong>'.Format::htmlchars(UpdateCheck::version()).'</strong>'); ?>
-        <?php if (!empty($uc['tag'])) echo ' · '.sprintf(__('Latest release: %s'), '<strong>'.Format::htmlchars($uc['tag']).'</strong>')
-            .($ucNew ? ' <span class="issue-badge sev-major">'.__('Update available').'</span>' : ' <span class="issue-badge stage-resolved">'.__('Up to date').'</span>'); ?>
-    </p>
-    <?php if (!empty($uc['checked'])) { ?><p class="faded"><?php echo sprintf(__('Last checked %s'), Format::datetime($uc['checked']));
-        if (!empty($uc['error'])) echo ' · <span class="error">'.Format::htmlchars($uc['error']).'</span>'; ?></p><?php } ?>
-    <button type="submit" name="do" value="check" class="action-button" formnovalidate><?php echo __('Check now'); ?></button>
-    <noscript><button type="submit" class="action-button"><?php echo __('Save'); ?></button></noscript>
-</form>
+<script type="text/javascript">
+$(function () {
+    // These two actions save on their own (they are not part of the form's Save button)
+    function send(data, done) {
+        data.__CSRFToken__ = $('input[name=__CSRFToken__]').first().val();
+        $.post('updates.php', data).always(done);
+    }
+    $('#update-check-on').on('change', function () {
+        var box = $(this).prop('disabled', true);
+        send({do: 'save', update_check: this.checked ? '1' : ''}, function () { box.prop('disabled', false); });
+    });
+    $('#update-check-now').on('click', function () {
+        var b = $(this).prop('disabled', true).text('...');
+        send({do: 'check'}, function () { window.location.reload(); });
+    });
+});
+</script>
