@@ -2327,3 +2327,9 @@ table.ticket_info + br + table.ticket_info {
 }
 .sig-preview[hidden], .sig-preview > [hidden] { display: none; }
 .sig-preview p { margin: 0 0 4px; }
+
+/* Message bodies are solid cards again (the FAQ-preview rule above had made them see-through,
+   so the dotted timeline showed behind the text); the timeline stays behind the entries */
+html[data-theme="dark"] .thread-entry .thread-body { background-color: var(--st-card); }
+#thread-items { position: relative; z-index: 0; }
+.thread-entry .header time { color: inherit; }
