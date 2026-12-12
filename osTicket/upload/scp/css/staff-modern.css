@@ -1120,8 +1120,13 @@ table.ticket_info td { font-size: 13px; padding: 4px 0; }
 /* ---- Priority chips ----------------------------------------------------- */
 /* The priority column paints the whole cell (inline style on the td and on a
    div inside it). Keep each priority's own colour, but show it as a pill. */
+/* The cell itself follows the row (normal and hover); only the pill inside keeps the priority colour.
+   Transparent here let the page behind show through as a lighter block next to the tinted row. */
 .views-main table.list.queue tbody td[style*="background-color"] {
-    background-color: transparent !important;
+    background-color: var(--st-card) !important;
+}
+.views-main table.list.queue tbody tr:hover td[style*="background-color"] {
+    background-color: var(--st-hover) !important;
 }
 .views-main table.list.queue tbody td > div[style*="background-color"] {
     display: inline-block;
