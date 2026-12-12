@@ -1962,7 +1962,9 @@ html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-mo
 #nav.sub-mode > li.rail-sub.on, #nav.sub-mode > li.rail-back.on { display: block; }
 #nav.sub-mode > li:not(.on):not(.nav-user) { display: none; }
 #nav > li.rail-back { margin-bottom: 6px; padding-bottom: 6px; border-bottom: 1px solid rgba(199, 212, 238, .25); }
-#nav > li.rail-back > a { flex-direction: row; justify-content: center; gap: 6px; font-weight: 700; color: #fff; }
+#nav > li.rail-back { border-radius: 0; }
+#nav > li.rail-back > a { flex-direction: row; justify-content: center; gap: 4px; font-weight: 700; color: #fff; font-size: 12px; min-width: 0; }
+#nav > li.rail-back > a span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; max-width: 72px; }
 #nav > li.rail-back > a i { display: grid; place-items: center; }
 #nav > li.rail-sub > a > i { display: grid; place-items: center; }
 #nav > li.rail-back svg, #nav > li.rail-sub svg { width: 22px; height: 22px; }
