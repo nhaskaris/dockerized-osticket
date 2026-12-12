@@ -17,7 +17,7 @@ header(
         "https://cdn.jsdelivr.net " .
         "https://fonts.googleapis.com; " . // ALLOWS GOOGLE FONT CSS
     "font-src 'self' data: https://fonts.gstatic.com; " . // ALLOWS THE ACTUAL FONT FILES
-    "frame-src " .
+    "frame-src 'self' " . // 'self': the split view shows a ticket page in a frame
         "https://www.google.com " .
         "https://www.recaptcha.net " .
         "https://challenges.cloudflare.com; " .
