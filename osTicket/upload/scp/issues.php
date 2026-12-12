@@ -41,6 +41,8 @@ if ($_POST) {
         $title = trim($_POST['title'] ?? '');
         if ($title === '')
             $errors['title'] = __('A title is required');
+        elseif (Issue::services() && !array_filter((array) ($_POST['services'] ?? array())))
+            $errors['services'] = __('Choose the system this issue affects');
         else {
             $nid = Issue::create($title, trim($_POST['description'] ?? ''),
                 $_POST['severity'] ?? 'minor', $thisstaff->getId(),
@@ -103,11 +105,14 @@ if ($_POST) {
     case 'service-add':
     case 'service-state':
     case 'service-delete':
+    case 'service-move':
         if ($thisstaff->isAdmin()) {
             if ($do == 'service-add' && trim($_POST['name'] ?? '') !== '')
                 Issue::addService(trim($_POST['name']), trim($_POST['description'] ?? ''));
             elseif ($do == 'service-state')
                 Issue::setServiceState((int) $_POST['service_id'], $_POST['state'] ?? '');
+            elseif ($do == 'service-move')
+                Issue::moveService((int) $_POST['service_id'], ($_POST['dir'] ?? '') == 'up' ? -1 : 1);
             elseif ($do == 'service-delete')
                 Issue::deleteService((int) $_POST['service_id']);
         }

@@ -188,9 +188,21 @@ class Issue {
     }
 
     static function addService($name, $description='') {
-        db_query(sprintf("INSERT IGNORE INTO %s SET name=%s, description=%s, state='operational', updated=NOW()",
-            self::t('service'), db_input($name), db_input($description)));
+        $max = self::row("SELECT MAX(`sort`) m FROM ".self::t('service'));
+        db_query(sprintf("INSERT IGNORE INTO %s SET name=%s, description=%s, state='operational', `sort`=%d, updated=NOW()",
+            self::t('service'), db_input($name), db_input($description), (int) ($max['m'] ?? 0) + 1));
         return db_insert_id();
+    }
+
+    /** Move a service one place up (-1) or down (+1) in the custom order. */
+    static function moveService($id, $dir) {
+        $ids = array_map(function($r) { return (int) $r['id']; }, self::services());
+        $i = array_search((int) $id, $ids, true);
+        $j = $i === false ? false : $i + ($dir < 0 ? -1 : 1);
+        if ($i === false || $j < 0 || $j >= count($ids)) return;
+        $t = $ids[$i]; $ids[$i] = $ids[$j]; $ids[$j] = $t;
+        foreach ($ids as $pos => $sid)
+            db_query(sprintf("UPDATE %s SET `sort`=%d WHERE id=%d", self::t('service'), $pos + 1, $sid));
     }
 
     static function setServiceState($id, $state) {

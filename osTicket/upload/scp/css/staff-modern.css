@@ -2004,3 +2004,34 @@ nav:not(#customQ_nav):has(> ul#sub_nav) { display: none; }
     #content table.form_table > tbody > tr > td.multi-line, #content table.two-column > tbody > tr > td:first-child { padding-bottom: 2px; font-weight: 600; }
     #content table.form_table > tbody > tr > td + td, #content table.two-column > tbody > tr > td + td { padding-top: 2px; padding-bottom: 10px; }
 }
+
+/* Service ordering arrows */
+.svc-order { display: inline-flex; flex-direction: column; vertical-align: middle; margin-right: 8px; line-height: 1; }
+.svc-order form { display: block; margin: 0; }
+.svc-order .mv { display: block; border: 0; background: none; padding: 1px 4px; font-size: 10px; color: var(--st-muted); cursor: pointer; line-height: 1.1; }
+.svc-order button.mv:hover { color: var(--st-text); }
+.svc-order .mv.off { opacity: .25; }
+.issue-list .issue-chip { white-space: nowrap; }
+
+/* Dark theme: tooltips, help popovers, upgrader */
+html[data-theme="dark"] .tip_content { background: var(--st-card); color: var(--st-text); border-color: var(--st-border); }
+html[data-theme="dark"] .tip_content h1, html[data-theme="dark"] .tip_content h2, html[data-theme="dark"] .tip_content h3,
+html[data-theme="dark"] .tip_content p, html[data-theme="dark"] .tip_content div, html[data-theme="dark"] .tip_content em,
+html[data-theme="dark"] .tip_content strong, html[data-theme="dark"] .tip_content b, html[data-theme="dark"] .tip_content span { color: var(--st-text); }
+html[data-theme="dark"] .tip_content .links, html[data-theme="dark"] .tip_content hr { border-color: var(--st-border); background: var(--st-border); color: var(--st-border); }
+html[data-theme="dark"] .tip_content .links a, html[data-theme="dark"] .tip_content a { color: var(--st-primary); }
+html[data-theme="dark"] .tip_arrow { filter: brightness(.35) saturate(.6); }
+html[data-theme="dark"] .tip_shadow { background: transparent; box-shadow: none; }
+html[data-theme="dark"] .tip_menu li a:hover { background: var(--st-sel2); }
+html[data-theme="dark"] .tooltip-inner { background: var(--st-surface2); color: var(--st-text); border: 1px solid var(--st-border); }
+html[data-theme="dark"] .sidebar { background: var(--st-card); border-color: var(--st-border); color: var(--st-text); }
+html[data-theme="dark"] .sidebar h3 { color: var(--st-primary); }
+html[data-theme="dark"] .sidebar p, html[data-theme="dark"] .sidebar li, html[data-theme="dark"] .sidebar div { color: var(--st-muted); }
+html[data-theme="dark"] #upgrader #main, html[data-theme="dark"] #upgrader #main p, html[data-theme="dark"] #upgrader #main div { color: var(--st-text); }
+html[data-theme="dark"] #upgrader #main h1, html[data-theme="dark"] #upgrader #main h3 { color: var(--st-text); }
+html[data-theme="dark"] #upgrader #main div#intro, html[data-theme="dark"] #bar { border-color: var(--st-border); }
+html[data-theme="dark"] ul.progress li, html[data-theme="dark"] ul.progress li small { color: var(--st-text); }
+html[data-theme="dark"] ul.progress li small { color: var(--st-muted); }
+html[data-theme="dark"] ul.progress li.yes small { color: #4ade80; }
+html[data-theme="dark"] ul.progress li.no small { color: #f87171; }
+html[data-theme="dark"] #bar.error { background: #3b2a12; color: #fbbf24; }

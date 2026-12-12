@@ -60,7 +60,7 @@ $sevBadge = function($sev) use ($h) {
         <?php } foreach ($services as $s) { ?>
             <label class="check"><input type="checkbox" name="services[]" value="<?php echo (int) $s['id']; ?>"
                 <?php if (in_array($s['id'], (array) ($_POST['services'] ?? array()))) echo 'checked'; ?>> <?php echo $h($s['name']); ?></label>
-        <?php } ?>
+        <?php } if (!empty($errors['services'])) echo '<span class="error">'.$h($errors['services']).'</span>'; ?>
     </fieldset>
     <div class="issue-actions">
         <button type="submit" class="action-button"><?php echo __('Create issue'); ?></button>
@@ -75,9 +75,19 @@ $sevBadge = function($sev) use ($h) {
     <table class="issue-table">
         <thead><tr><th><?php echo __('Service'); ?></th><th><?php echo __('Status'); ?></th><th><?php echo __('Check'); ?></th><th></th></tr></thead>
         <tbody>
-        <?php foreach ($services as $s) { ?>
+        <?php foreach ($services as $n => $s) { ?>
             <tr>
-                <td><strong><?php echo $h($s['name']); ?></strong>
+                <td><?php if ($thisstaff->isAdmin() && count($services) > 1) { ?>
+                    <span class="svc-order" title="<?php echo __('Change the display order'); ?>">
+                    <?php foreach (array('up' => '▲', 'down' => '▼') as $dir => $ch) {
+                        if (($dir == 'up' && $n == 0) || ($dir == 'down' && $n == count($services) - 1)) { echo '<span class="mv off">'.$ch.'</span>'; continue; } ?>
+                        <form method="post" action="issues.php?a=services" class="inline"><?php csrf_token(); ?>
+                            <input type="hidden" name="do" value="service-move"><input type="hidden" name="dir" value="<?php echo $dir; ?>">
+                            <input type="hidden" name="service_id" value="<?php echo (int) $s['id']; ?>">
+                            <button type="submit" class="mv" aria-label="<?php echo $dir == 'up' ? __('Move up') : __('Move down'); ?>"><?php echo $ch; ?></button></form>
+                    <?php } ?></span>
+                    <?php } ?>
+                    <strong><?php echo $h($s['name']); ?></strong>
                     <?php if ($s['description']) echo '<div class="faded">'.$h($s['description']).'</div>'; ?></td>
                 <td>
                     <?php if ($thisstaff->isAdmin()) { ?>
@@ -291,16 +301,19 @@ $sevBadge = function($sev) use ($h) {
 </div>
 <div class="issue-card">
     <table class="issue-table issue-list">
-        <thead><tr><th><?php echo __('Issue'); ?></th><th><?php echo __('Severity'); ?></th><th><?php echo __('Stage'); ?></th><th><?php echo __('Updated'); ?></th></tr></thead>
+        <thead><tr><th><?php echo __('Issue'); ?></th><th><?php echo __('Affected system'); ?></th><th><?php echo __('Severity'); ?></th><th><?php echo __('Stage'); ?></th><th><?php echo __('Updated'); ?></th></tr></thead>
         <tbody>
         <?php foreach ($issues as $i) { ?>
             <tr>
                 <td><a href="issues.php?id=<?php echo (int) $i['id']; ?>"><strong><?php echo $h($i['title']); ?></strong></a></td>
+                <td><?php $sv = Issue::issueServices($i['id']);
+                    foreach ($sv as $x) echo '<span class="issue-chip">'.$h($x['name']).'</span> ';
+                    if (!$sv) echo '<span class="faded">&mdash;</span>'; ?></td>
                 <td><?php echo $sevBadge($i['severity']); ?></td>
                 <td><?php echo $stageBadge($i['stage']); ?></td>
                 <td class="faded"><?php echo $h($when($i['updated'])); ?></td>
             </tr>
-        <?php } if (!$issues) echo '<tr><td colspan="4" class="faded">'.__('No issues have been reported.').'</td></tr>'; ?>
+        <?php } if (!$issues) echo '<tr><td colspan="5" class="faded">'.__('No issues have been reported.').'</td></tr>'; ?>
         </tbody>
     </table>
 </div>
