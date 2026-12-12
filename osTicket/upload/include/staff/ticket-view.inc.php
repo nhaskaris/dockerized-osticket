@@ -1084,6 +1084,28 @@ if ($errors['err'] && isset($_POST['a'])) {
                         <?php echo sprintf(__('Department Signature (%s)'), Format::htmlchars($dept->getName())); ?></label>
                     <?php
                     } ?>
+                    <div class="sig-preview" id="sig-preview" hidden>
+                    <?php if ($thisstaff->getSignature()) { ?>
+                        <div data-sig="mine" hidden><?php echo Format::safe_html(Format::viewableImages($thisstaff->getSignature())); ?></div>
+                    <?php }
+                    if ($dept && $dept->canAppendSignature() && $dept->getSignature()) { ?>
+                        <div data-sig="dept" hidden><?php echo Format::safe_html(Format::viewableImages($dept->getSignature())); ?></div>
+                    <?php } ?>
+                    </div>
+                    <script type="text/javascript">
+                    $(function () {
+                        var $box = $('#sig-preview');
+                        function show() {
+                            var v = $('input[name=signature]:checked').val();
+                            $box.children().prop('hidden', true);
+                            var $m = $box.children('[data-sig="' + v + '"]');
+                            $m.prop('hidden', false);
+                            $box.prop('hidden', !$m.length);
+                        }
+                        $(document).off('change.sigprev').on('change.sigprev', 'input[name=signature]', show);
+                        show();
+                    });
+                    </script>
                 </td>
             </tr>
             <tr>

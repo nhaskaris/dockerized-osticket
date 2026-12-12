@@ -2312,3 +2312,18 @@ table.ticket_info + br + table.ticket_info {
     border-top-left-radius: 0;
     border-top-right-radius: 0;
 }
+
+/* Reply form: preview of the chosen signature */
+.sig-preview {
+    margin: 8px 0 2px;
+    padding: 8px 12px;
+    border: 1px dashed var(--st-border-strong);
+    border-left: 3px solid var(--st-primary);
+    border-radius: 6px;
+    background: var(--st-surface2);
+    color: var(--st-muted);
+    font-size: 13px;
+    max-width: 560px;
+}
+.sig-preview[hidden], .sig-preview > [hidden] { display: none; }
+.sig-preview p { margin: 0 0 4px; }
