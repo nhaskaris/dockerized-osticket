@@ -521,3 +521,23 @@ $(function() {
     });
 });
 </script>
+<?php
+require_once INCLUDE_DIR.'class.updatecheck.php';
+$uc = UpdateCheck::cached(); $ucNew = UpdateCheck::available(); ?>
+<form method="post" action="updates.php" class="issue-card update-card" id="update-check">
+    <?php csrf_token(); ?>
+    <input type="hidden" name="do" value="save">
+    <h3><?php echo __('Updates'); ?></h3>
+    <label><input type="checkbox" name="update_check" value="1" <?php echo UpdateCheck::enabled() ? 'checked' : ''; ?> onchange="this.form.submit()">
+        <strong><?php echo __('Tell administrators when a new version is available'); ?></strong></label>
+    <p class="faded"><?php echo sprintf(__('About twice a day this server asks GitHub (%s) for the latest release. Nothing is sent about your helpdesk and nothing is installed automatically.'), Format::htmlchars(UpdateCheck::REPO)); ?></p>
+    <p>
+        <?php echo sprintf(__('Installed version: %s'), '<strong>'.Format::htmlchars(UpdateCheck::version()).'</strong>'); ?>
+        <?php if (!empty($uc['tag'])) echo ' · '.sprintf(__('Latest release: %s'), '<strong>'.Format::htmlchars($uc['tag']).'</strong>')
+            .($ucNew ? ' <span class="issue-badge sev-major">'.__('Update available').'</span>' : ' <span class="issue-badge stage-resolved">'.__('Up to date').'</span>'); ?>
+    </p>
+    <?php if (!empty($uc['checked'])) { ?><p class="faded"><?php echo sprintf(__('Last checked %s'), Format::datetime($uc['checked']));
+        if (!empty($uc['error'])) echo ' · <span class="error">'.Format::htmlchars($uc['error']).'</span>'; ?></p><?php } ?>
+    <button type="submit" name="do" value="check" class="action-button" formnovalidate><?php echo __('Check now'); ?></button>
+    <noscript><button type="submit" class="action-button"><?php echo __('Save'); ?></button></noscript>
+</form>

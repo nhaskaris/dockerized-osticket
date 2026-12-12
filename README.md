@@ -169,3 +169,9 @@ docker compose up -d --build
 
 - This repository includes osTicket code and is subject to the upstream license. See the top-level `LICENSE` file for repository licensing.
 
+
+## Update notice
+
+Administrators see a "new version available" pop-up when GitHub has a newer release of this build than `osTicket/upload/include/fork-version.txt` (notify only; nothing is installed). Switch it off under Settings → System → Updates. **To ship a release:** bump `fork-version.txt`, commit, and publish a GitHub Release whose tag matches (e.g. `v2.1.0`).
+
+Test it locally with the Docker stack: `dev/update-test.sh newer|same|broken|reset`, then press "Check now" in Settings → System.

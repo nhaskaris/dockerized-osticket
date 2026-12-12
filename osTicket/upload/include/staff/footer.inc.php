@@ -71,6 +71,7 @@ if ($thisstaff
     <script type="text/javascript" src="ajax.php/i18n/<?php
         echo $thisstaff->getLanguage(); ?>/js"></script>
 <?php } ?>
+<?php include STAFFINC_DIR.'update-dialog.inc.php'; ?>
 </body>
 </html>
 <?php } # endif X_PJAX ?>

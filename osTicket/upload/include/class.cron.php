@@ -21,6 +21,7 @@ require_once INCLUDE_DIR.'class.signal.php';
 require_once INCLUDE_DIR.'class.webhook.php';
 // Registers the service health checks of Issues & System Status
 require_once INCLUDE_DIR.'class.issue.php';
+require_once INCLUDE_DIR.'class.updatecheck.php';
 
 class Cron {
 
