@@ -2298,3 +2298,17 @@ html[data-theme="dark"] .error, html[data-theme="dark"] font.error, html[data-th
 .thread-entry.folded .header { border-radius: var(--st-radius); }
 .thread-entry.folded .header .faded.title { display: none; }
 @media (prefers-reduced-motion: reduce) { .thread-entry .entry-fold { transition: none; } }
+
+/* Ticket workspace: the two detail blocks read as one card, so the thread starts higher on the page */
+table.ticket_info + br { display: none; }
+table.ticket_info:has(+ br + table.ticket_info) {
+    margin-bottom: 0;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    box-shadow: none;
+}
+table.ticket_info + br + table.ticket_info {
+    border-top: 1px solid var(--st-line);
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+}
