@@ -21,6 +21,39 @@ DB_BACKUP=""
 WEB_USER="www-data"
 WEB_GROUP="www-data"
 
+# Refresh language packs from the repo's languages/ folder.
+#  - every language pack already installed on the site is replaced by the repo's copy of the
+#    same language, unless the installed one is newer (compared by the pack's own Version)
+#  - languages with project translations (languages/custom/<lang>.json) are always installed
+# Usage: install_language_packs <repo dir> <web root>
+install_language_packs() {
+    local repo="$1" web="$2" dest="$2/include/i18n" f code src
+    [ -d "$repo/languages" ] && [ -d "$dest" ] || return 0
+    pack_version() {
+        command -v php >/dev/null 2>&1 || { echo -1; return; }
+        php -r '$m = @include "phar://".$argv[1]."/MANIFEST.php"; echo is_array($m) ? (int) ($m["Version"] ?? 0) : -1;' "$1" 2>/dev/null || echo -1
+    }
+    for src in "$repo"/languages/*.phar; do
+        [ -e "$src" ] || continue
+        code=$(basename "$src" .phar)
+        f="$dest/$code.phar"
+        if [ -f "$f" ]; then
+            local have want
+            have=$(pack_version "$f"); want=$(pack_version "$src")
+            # unknown versions (no php, odd file): trust the repo copy
+            if [ "$have" -gt "$want" ] 2>/dev/null && [ "$want" -ge 0 ]; then
+                echo "  - Kept installed $code language pack (newer than the repo copy)"
+                continue
+            fi
+        elif [ ! -f "$repo/languages/custom/$code.json" ]; then
+            continue   # not installed here and no project translations: leave it out
+        fi
+        cp -f "$src" "$f"
+        chown "$WEB_USER:$WEB_GROUP" "$f" 2>/dev/null || true
+        echo "  ✓ Updated $code language pack from languages/"
+    done
+}
+
 # Detect OS and set appropriate web user
 if [ -f /etc/redhat-release ]; then
     WEB_USER="apache"
@@ -563,17 +596,7 @@ if [ -d "$BACKUP_DIR/i18n" ]; then
     echo "  ✓ Restored i18n/"
 fi
 
-# Language packs that carry this project's own translations (languages/custom/<lang>.json
-# merged into languages/<lang>.phar) replace the restored copy, so new texts appear translated
-for custom_json in "$SCRIPT_DIR"/languages/custom/*.json; do
-    [ -e "$custom_json" ] || continue
-    lang_code=$(basename "$custom_json" .json)
-    if [ -f "$SCRIPT_DIR/languages/$lang_code.phar" ]; then
-        cp -f "$SCRIPT_DIR/languages/$lang_code.phar" "$WEB_ROOT/include/i18n/$lang_code.phar"
-        chown "$WEB_USER:$WEB_GROUP" "$WEB_ROOT/include/i18n/$lang_code.phar" 2>/dev/null || true
-        echo "  ✓ Installed $lang_code language pack with project translations"
-    fi
-done
+install_language_packs "$SCRIPT_DIR" "$WEB_ROOT"
 
 if [ -d "$BACKUP_DIR/attachments" ]; then
     cp -a "$BACKUP_DIR/attachments/." "$WEB_ROOT/attachments/"
