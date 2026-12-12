@@ -122,10 +122,18 @@ if($nav && ($tabs=$nav->getTabs()) && is_array($tabs)){
       var first = document.querySelector('#nav li.rail-sub[data-for="' + name + '"] > a');
       if (first) {
         e.preventDefault(); e.stopPropagation();
-        window.__railSetSub(name);
-        // a section always opens on its first page
-        var u = new URL(first.href, location.href), here = new URL(location.href);
-        if (u.pathname !== here.pathname || u.search !== here.search) first.click();
+        var home = new URL(tab.href, location.href), here = new URL(location.href);
+        // on one of the section's list pages the sub-menu opens in place; from an open ticket, a form or any other
+        // page the section opens on its own start page (for Tickets: the ticket list), not on that page's first sub-link
+        var onList = home.pathname === here.pathname && !here.searchParams.has('id') && !here.searchParams.get('a');
+        if (onList) {
+          window.__railSetSub(name);
+          var u = new URL(first.href, location.href);
+          if (u.pathname !== here.pathname || u.search !== here.search) first.click();
+        } else {
+          try { sessionStorage.setItem('st-rail-sub', name); } catch (x) {}
+          location.href = home.href;
+        }
       }
     }, true);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.getElementById('nav').classList.contains('sub-mode')) window.__railSetSub(null); });
