@@ -264,8 +264,8 @@ check_prerequisites() {
     else
         echo "  ✓ PHP version OK (>= $min_php)"
         case "$php_ver" in
-            8.2.*|8.3.*) ;;
-            *) echo -e "  ${YELLOW}⚠ This build is tested on PHP 8.3; $php_ver should work but is untested.${NC}" ;;
+            8.2.*|8.3.*|8.5.*) ;;
+            *) echo -e "  ${YELLOW}⚠ This build is tested on PHP 8.3 and 8.5; $php_ver should work but is untested.${NC}" ;;
         esac
         check_php_patched "$php_bin" "$php_ver" || failed=1
     fi
