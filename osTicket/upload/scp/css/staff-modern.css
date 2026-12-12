@@ -2067,3 +2067,8 @@ html[data-theme="dark"] #bar.error { background: #3b2a12; color: #fbbf24; }
     /* the old links in the top bar already switch panels on phones */
     #nav > li.nav-switch { display: none; }
 }
+
+/* Split buttons (status / assign / ...): osTicket's dropdown.css draws the divider before the
+   caret in fixed light grey, which shows as a white line in the dark theme. Use the theme's border colour. */
+.action-button i.icon-caret-down { border-left-color: var(--st-border-strong); }
+html[data-theme="dark"] .action-button i.icon-caret-down { border-left-color: var(--st-border-strong); opacity: 1; }
