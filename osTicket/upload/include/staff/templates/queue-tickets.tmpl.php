@@ -292,11 +292,14 @@ foreach ($tickets as $T) {
     }
     foreach ($columns as $C) {
         list($contents, $styles) = $C->render($T);
+        // label and column kind: the phone layout shows each row as a card (staff-modern.css)
+        $attrs = sprintf('data-label="%s" class="c-%s"', Format::htmlchars($C->getLocalHeading()),
+            preg_replace('/[^a-z0-9]+/', '-', strtolower((string) $C->primary)));
         if ($style = $styles ? 'style="'.$styles.'"' : '') {
-            echo "<td $style><div $style>$contents</div></td>";
+            echo "<td $attrs $style><div $style>$contents</div></td>";
         }
         else {
-            echo "<td>$contents</td>";
+            echo "<td $attrs>$contents</td>";
         }
     }
     echo '</tr>';

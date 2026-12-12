@@ -2401,3 +2401,39 @@ html[data-theme="dark"] .thread-entry .thread-body { background-color: var(--st-
     html #nav > li.nav-collapse { margin-top: auto; }
     html #nav > li.nav-user { margin-top: 0; }
 }
+
+/* ======================================================================
+   Phones: each ticket in the list is a card instead of a sideways-scrolling table row
+   ====================================================================== */
+@media (max-width: 760px) {
+    .views-main table.list.queue,
+    .views-main table.list.queue > tbody { display: block; width: auto !important; min-width: 0 !important; max-width: 100%; border: 0; background: transparent; box-shadow: none; }
+    .views-main table.list.queue > thead { display: none; }
+    .views-main table.list.queue > tbody > tr {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
+        margin: 0 0 10px; padding: 12px 14px;
+        border: 1px solid var(--st-border); border-radius: var(--st-radius);
+        background: var(--st-card); box-shadow: var(--st-shadow);
+    }
+    .views-main table.list.queue > tbody > tr:hover { background: var(--st-hover); }
+    .views-main table.list.queue > tbody > tr > td,
+    .views-main table.list.queue > tbody > tr:nth-child(2n+1) > td,
+    .views-main table.list.queue > tbody > tr:hover > td {
+        display: block; order: 4; width: auto !important; padding: 0; border: 0; background: transparent;
+        font-size: 12px; color: var(--st-muted); text-align: left;
+    }
+    .views-main table.list.queue > tbody > tr > td:empty { display: none; }
+    .views-main table.list.queue > tbody > tr > td:first-child:has(> input.ckb) { order: 0; }
+    .views-main table.list.queue > tbody > td.c-number, .views-main table.list.queue > tbody > tr > td.c-number { order: 1; font-size: 14px; }
+    .views-main table.list.queue > tbody > tr > td.c-lastupdate { order: 2; margin-left: auto; font-size: 12px; }
+    .views-main table.list.queue > tbody > tr > td.c-cdata-subject {
+        order: 3; flex: 1 0 100%; font-size: 15px; line-height: 1.35; color: var(--st-text);
+    }
+    .views-main table.list.queue > tbody > tr > td.c-cdata-subject .truncate { max-width: none !important; white-space: normal; display: inline; }
+    /* the other columns: "Label: value" on one wrapped line under the subject */
+    .views-main table.list.queue > tbody > tr > td[data-label]:not(.c-number):not(.c-lastupdate):not(.c-cdata-subject)::before {
+        content: attr(data-label) ": "; color: var(--st-muted); opacity: .85;
+    }
+    .views-main table.list.queue > tbody > tr > td[data-label]:not(.c-number):not(.c-lastupdate):not(.c-cdata-subject) div { display: inline; }
+    .views-main table.list.queue > tfoot, .views-main table.list.queue > tfoot > tr, .views-main table.list.queue > tfoot > tr > td { display: block; }
+}
