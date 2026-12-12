@@ -435,12 +435,65 @@ if [ ! -d "$SCRIPT_DIR/osTicket/upload" ]; then
     exit 1
 fi
 
-# Prompt for web root
-echo -e "${YELLOW}Enter web root directory [default: $WEB_ROOT]:${NC}"
-read -r input_web_root
-if [ -n "$input_web_root" ]; then
-    WEB_ROOT="$input_web_root"
+# Find osTicket installations on this server: a folder counts when it has include/ost-config.php.
+# Looks in the usual web locations, the folders Apache/nginx serve, and skips this repo's own copy.
+# Usage: find_installs   (prints one path per line)
+find_installs() {
+    local dirs=() d c
+    for d in /var/www /srv /opt /usr/share/nginx /usr/local/www "$WEB_ROOT"; do
+        [ -d "$d" ] && dirs+=("$d")
+    done
+    # document roots named in the web server configuration
+    for d in $(grep -rhsiE '^[[:space:]]*(DocumentRoot|root)[[:space:]]+' /etc/apache2/sites-enabled /etc/httpd/conf.d /etc/nginx/sites-enabled /etc/nginx/conf.d 2>/dev/null \
+            | sed -E 's/^[[:space:]]*(DocumentRoot|root)[[:space:]]+//I; s/[";]//g' | awk '{print $1}'); do
+        [ -d "$d" ] && dirs+=("$d")
+    done
+    {
+        for d in "${dirs[@]}"; do
+            find "$d" -maxdepth 5 -path '*/include/ost-config.php' 2>/dev/null
+        done
+    } | sed 's#/include/ost-config.php$##' | while read -r c; do
+        c=$(cd "$c" 2>/dev/null && pwd) || continue
+        # never offer this repository's own osTicket/upload folder
+        [ "$c" = "$SCRIPT_DIR/osTicket/upload" ] && continue
+        echo "$c"
+    done | sort -u
+}
+
+# Pick the web root: a path given as the first argument, else the install found on this server
+if [ -n "$1" ]; then
+    WEB_ROOT="$1"
+else
+    INSTALLS=()
+    while IFS= read -r line; do [ -n "$line" ] && INSTALLS+=("$line"); done < <(find_installs)
+    if [ "${#INSTALLS[@]}" -eq 1 ]; then
+        WEB_ROOT="${INSTALLS[0]}"
+        echo -e "${GREEN}Found the osTicket installation: $WEB_ROOT${NC}"
+        echo -e "${YELLOW}Press Enter to use it, or type another web root directory:${NC}"
+        read -r input_web_root
+        [ -n "$input_web_root" ] && WEB_ROOT="$input_web_root"
+    elif [ "${#INSTALLS[@]}" -gt 1 ]; then
+        echo -e "${YELLOW}Several osTicket installations were found:${NC}"
+        i=1
+        for c in "${INSTALLS[@]}"; do echo "  $i) $c"; i=$((i + 1)); done
+        echo -e "${YELLOW}Enter the number to update, or type a web root directory [default: 1]:${NC}"
+        read -r input_web_root
+        if [ -z "$input_web_root" ]; then
+            WEB_ROOT="${INSTALLS[0]}"
+        elif [[ "$input_web_root" =~ ^[0-9]+$ ]] && [ "$input_web_root" -ge 1 ] && [ "$input_web_root" -le "${#INSTALLS[@]}" ]; then
+            WEB_ROOT="${INSTALLS[$((input_web_root - 1))]}"
+        else
+            WEB_ROOT="$input_web_root"
+        fi
+    else
+        echo -e "${YELLOW}No existing osTicket installation was found automatically.${NC}"
+        echo -e "${YELLOW}Enter web root directory [default: $WEB_ROOT]:${NC}"
+        read -r input_web_root
+        [ -n "$input_web_root" ] && WEB_ROOT="$input_web_root"
+    fi
 fi
+WEB_ROOT="${WEB_ROOT%/}"
+echo "Using web root: $WEB_ROOT"
 
 # Check if web root exists
 if [ ! -d "$WEB_ROOT" ]; then

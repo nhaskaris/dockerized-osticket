@@ -78,8 +78,11 @@ chmod +x manual-update.sh
 sudo ./manual-update.sh
 ```
 
-The script prompts for the web root directory. Press Enter to use the default
-`/var/www/html`, or enter the path to an existing osTicket web root.
+The script looks for your installation by itself: it searches the usual web folders
+(`/var/www`, `/srv`, `/opt`, ...) and the document roots named in the Apache/nginx
+configuration for a folder with `include/ost-config.php`, and never offers this repository's
+own copy. With one match, press Enter to use it. With several, pick one by number. With none,
+type the web root directory. You can also pass it directly: `sudo ./manual-update.sh /var/www/osTicket/upload`.
 
 The script will:
 - Backup your existing osTicket files (config, plugins, languages, attachments)
