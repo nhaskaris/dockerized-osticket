@@ -24,7 +24,7 @@ WEB_GROUP="www-data"
 # Refresh language packs from the repo's languages/ folder.
 #  - every language pack already installed on the site is replaced by the repo's copy of the
 #    same language, unless the installed one is newer (compared by the pack's own Version)
-#  - languages with project translations (languages/custom/<lang>.json) are always installed
+#  - a language that is not installed on the site is never added
 # Usage: install_language_packs <repo dir> <web root>
 install_language_packs() {
     local repo="$1" web="$2" dest="$2/include/i18n" f code src
@@ -45,8 +45,8 @@ install_language_packs() {
                 echo "  - Kept installed $code language pack (newer than the repo copy)"
                 continue
             fi
-        elif [ ! -f "$repo/languages/custom/$code.json" ]; then
-            continue   # not installed here and no project translations: leave it out
+        else
+            continue   # not installed on this site: leave it out
         fi
         cp -f "$src" "$f"
         chown "$WEB_USER:$WEB_GROUP" "$f" 2>/dev/null || true

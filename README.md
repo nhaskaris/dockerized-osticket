@@ -178,7 +178,7 @@ Test it locally with the Docker stack: `dev/update-test.sh newer|same|broken|res
 
 ## Translations (Greek)
 
-The pages this fork adds (status page, Issues, dashboard analytics, Appearance, update notice) are translated into Greek in `languages/custom/el.json` (English text → Greek text). `manual-update.sh` refreshes language packs from `languages/`: every language already installed on the site is replaced by the repo's copy (unless the installed pack is newer), and Greek is always installed because it carries project translations. Apache is restarted afterwards, which also clears PHP's cache of the old pack.
+The pages this fork adds (status page, Issues, dashboard analytics, Appearance, update notice) are translated into Greek in `languages/custom/el.json` (English text → Greek text). `manual-update.sh` refreshes language packs from `languages/`: every language already installed on the site is replaced by the repo's copy (unless the installed pack is newer). A language that is not installed is never added, Greek included. Apache is restarted afterwards, which also clears PHP's cache of the old pack.
 
 - Check for texts without a translation: `dev/i18n.sh check` (run it before a release)
 - After editing `el.json`: `dev/i18n.sh build` merges it into `languages/el.phar`; `dev/i18n.sh install` also copies it into the local Docker site (then run `docker exec osticket-web apachectl graceful`)
