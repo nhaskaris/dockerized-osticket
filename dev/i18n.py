@@ -100,6 +100,6 @@ if __name__ == '__main__':
         for k in stale:
             print('UNUSED   ' + k.replace('\0', ' | '))
         print('%d texts found, %d without a Greek translation, %d unused translations, %d with mismatched placeholders, %d not yet built into the pack' % (len(strs), len(missing), len(stale), len(bad), len(notbuilt)))
-        sys.exit(1 if (missing or bad or notbuilt) else 0)
+        sys.exit(1 if (missing or bad or (notbuilt and '--pre-build' not in sys.argv)) else 0)
     else:
         print(__doc__); sys.exit(2)

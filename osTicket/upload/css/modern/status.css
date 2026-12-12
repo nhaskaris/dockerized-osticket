@@ -200,3 +200,34 @@
 .status-dialog .status-subscribe button { width: 100%; }
 .status-dialog .status-flash { margin: 0 0 14px; }
 @media (min-width: 481px) { .status-dialog .status-subscribe .row { flex-direction: row; } .status-dialog .status-subscribe button { width: auto; } }
+
+/* Many systems: compact rows, a summary line, and a "show more" fold */
+.svc-summary { margin: 0 0 10px; color: var(--muted); font-size: .9rem; }
+.svc { margin-bottom: 8px; }
+.svc summary { padding: 12px 16px; }
+.svc-more > summary { list-style: none; cursor: pointer; padding: 11px 16px; margin-bottom: 8px; text-align: center; border: 1px dashed var(--line); border-radius: 14px; color: var(--muted); font-weight: 500; min-height: 44px; display: flex; align-items: center; justify-content: center; }
+.svc-more > summary::-webkit-details-marker { display: none; }
+.svc-more > summary:hover { background: #f1f5f9; }
+.svc-more .when-open { display: none; }
+.svc-more[open] .when-open { display: inline; }
+.svc-more[open] .when-closed { display: none; }
+.chips-more { display: inline; }
+.chips-more > summary { display: inline-block; cursor: pointer; margin: 0 4px; padding: 1px 9px; border-radius: 999px; border: 1px dashed #a5b4fc; color: #3730a3; font-size: .78rem; font-weight: 600; list-style: none; }
+.chips-more > summary::-webkit-details-marker { display: none; }
+.chips-more[open] > summary { display: none; }
+
+/* With many systems the list moves under the incidents and flows into columns */
+.status-cols.many { grid-template-columns: minmax(0, 1fr); }
+.status-cols.many .status-col-side { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 0 14px; align-items: start; }
+.status-cols.many .status-col-side > .status-h2, .status-cols.many .svc-summary, .status-cols.many .svc-more { grid-column: 1 / -1; }
+.status-cols.many .svc-more[open] { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 0 14px; align-items: start; }
+.status-cols.many .svc-more[open] > summary { grid-column: 1 / -1; }
+
+/* Long names stay readable: wrap on word boundaries, and on phones the state sits under the name */
+.svc .svc-name { overflow-wrap: break-word; }
+@media (max-width: 560px) {
+    .svc summary { flex-wrap: wrap; row-gap: 2px; }
+    .svc .svc-name { flex: 1 1 0; }
+    .svc summary .ico { order: 3; }
+    .svc .svc-state { order: 4; flex: 0 0 100%; padding-left: 22px; }
+}

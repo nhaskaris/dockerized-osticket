@@ -19,7 +19,7 @@ build() {
 }
 case "${1:-check}" in
 check)   python3 dev/i18n.py check ;;
-build)   python3 dev/i18n.py check >/dev/null || { python3 dev/i18n.py check | tail -5; echo "Fix the above first."; exit 1; }; build ;;
+build)   python3 dev/i18n.py check --pre-build >/dev/null || { python3 dev/i18n.py check --pre-build | tail -5; echo "Fix the above first."; exit 1; }; build ;;
 install) "$0" build
          docker cp languages/el.phar "$WEB":/var/www/html/include/i18n/el.phar
          docker exec "$WEB" chown www-data:www-data /var/www/html/include/i18n/el.phar

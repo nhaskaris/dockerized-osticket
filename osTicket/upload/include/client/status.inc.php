@@ -49,7 +49,16 @@ $subscribeForm = function($issueId=0) use ($h) { $fid = 'sub-email-'.(int) $issu
         </div>
     </form>
 <?php };
-$issueRow = function($i, $showResolved=false) use ($h, $when) {
+$chips = function($sv) use ($h) {
+    $out = '';
+    foreach (array_values($sv) as $n => $s) {
+        if ($n == 6 && count($sv) > 7)
+            $out .= '<details class="chips-more"><summary>'.sprintf(__('+%d more'), count($sv) - 6).'</summary>';
+        $out .= '<span class="status-chip">'.$h($s['name']).'</span>';
+    }
+    return count($sv) > 7 ? $out.'</details>' : $out;
+};
+$issueRow = function($i, $showResolved=false) use ($h, $when, $chips) {
     $u = Issue::latestPublicUpdate($i['id']);
     $sv = Issue::issueServices($i['id']); ?>
     <div class="status-issue st-<?php echo $h($i['stage']); ?> sv-<?php echo $h($i['severity']); ?>">
@@ -61,7 +70,7 @@ $issueRow = function($i, $showResolved=false) use ($h, $when) {
             </span>
         </div>
         <?php if ($sv) { ?><div class="status-affects"><?php echo __('Affects'); ?>:
-            <?php foreach ($sv as $s) echo '<span class="status-chip">'.$h($s['name']).'</span>'; ?></div><?php } ?>
+            <?php echo $chips($sv); ?></div><?php } ?>
         <?php if ($u) { ?>
             <p class="status-update"><?php echo nl2br($h($u['body'])); ?></p>
             <div class="status-time"><?php echo $h($when($u['created'])); ?></div>
@@ -93,7 +102,7 @@ elseif ($view == 'issue') {
         <div class="status-time"><?php echo sprintf(__('Opened %s'), $h($when($issue['created']))); ?>
             <?php if ($issue['resolved']) echo ' · '.sprintf(__('Resolved %s'), $h($when($issue['resolved']))); ?></div>
         <?php if ($sv) { ?><div class="status-affects"><?php echo __('Affects'); ?>:
-            <?php foreach ($sv as $s) echo '<span class="status-chip">'.$h($s['name']).'</span>'; ?></div><?php } ?>
+            <?php echo $chips($sv); ?></div><?php } ?>
     </div>
     <div class="status-card">
         <h2><?php echo __('Updates'); ?></h2>
@@ -169,7 +178,7 @@ else { // overview
         <p class="bar-summary"><?php echo $bad ? sprintf(_N('%d day with an incident in the last 90 days', '%d days with incidents in the last 90 days', $bad), $bad) : __('No incidents in the last 90 days'); ?></p>
     </div>
 
-    <div class="status-cols">
+    <div class="status-cols<?php echo count($services) > 8 ? ' many' : ''; ?>">
         <div class="status-col-main">
             <h2 class="status-h2 sr-only-sm"><?php echo __('Active incidents'); ?></h2>
             <div class="status-card <?php echo $active ? '' : 'empty-ok'; ?>">
@@ -185,7 +194,15 @@ else { // overview
         <div class="status-col-side" id="services">
             <h2 class="status-h2"><?php echo __('System Status'); ?></h2>
             <?php if (!$services) echo '<div class="status-card"><p class="status-empty">'.__('No services are listed yet.').'</p></div>'; ?>
-            <?php foreach ($services as $sv) { $mine = Issue::activeForService($sv['id']); ?>
+            <?php
+            // With many systems, keep the page short: everything that is not operational stays
+            // visible, plus the first few operational ones; the rest sit behind "show more".
+            $capOk = 6; $okSeen = 0; $shown = array(); $more = array(); $cnt = array('operational' => 0, 'degraded' => 0, 'outage' => 0);
+            foreach ($services as $sv) {
+                $cnt[$sv['state']] = ($cnt[$sv['state']] ?? 0) + 1;
+                if ($sv['state'] != 'operational' || ++$okSeen <= $capOk) $shown[] = $sv; else $more[] = $sv;
+            }
+            $svcRow = function($sv) use ($h, $icon) { $mine = Issue::activeForService($sv['id']); ?>
             <details class="svc">
                 <summary>
                     <span class="svc-dot state-<?php echo $h($sv['state']); ?>"></span>
@@ -198,6 +215,18 @@ else { // overview
                     <?php foreach ($mine as $m) echo '<p><a href="status.php?id='.(int) $m['id'].'">'.$h($m['title']).'</a> <span class="status-badge stage-'.$h($m['stage']).'">'.$h(Issue::stageLabel($m['stage'])).'</span></p>'; ?>
                     <?php if (!$sv['description'] && !$mine) echo '<p class="status-empty">'.__('No known issues.').'</p>'; ?>
                 </div>
+            </details>
+            <?php };
+            if (count($services) > 8) { $withIssues = count($services) - $cnt['operational']; ?>
+                <p class="svc-summary"><?php echo sprintf(_N('%d system', '%d systems', count($services)), count($services)); ?> &middot;
+                    <?php echo sprintf(__('%1$d operational'), $cnt['operational']); ?><?php if ($withIssues) echo ' &middot; '.sprintf(__('%1$d with issues'), $withIssues); ?></p>
+            <?php }
+            foreach ($shown as $sv) $svcRow($sv);
+            if ($more) { ?>
+            <details class="svc-more">
+                <summary><span class="when-closed"><?php echo sprintf(_N('Show %d more system', 'Show %d more systems', count($more)), count($more)); ?></span>
+                    <span class="when-open"><?php echo __('Show fewer'); ?></span></summary>
+                <?php foreach ($more as $sv) $svcRow($sv); ?>
             </details>
             <?php } ?>
         </div>
