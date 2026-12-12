@@ -518,7 +518,7 @@ $uc = UpdateCheck::cached(); $ucNew = UpdateCheck::available();
                     .($ucNew ? ' <span class="issue-badge sev-major">'.__('Update available').'</span>' : ' <span class="issue-badge stage-resolved">'.__('Up to date').'</span>'); ?>
                 &nbsp;<button type="button" class="action-button" id="update-check-now"><?php echo __('Check now'); ?></button>
                 <?php if (!empty($uc['checked'])) { ?><div class="faded"><?php echo sprintf(__('Last checked %s'), Format::datetime($uc['checked']));
-                    if (!empty($uc['error'])) echo ' &middot; <span class="error">'.Format::htmlchars($uc['error']).'</span>'; ?></div><?php } ?>
+                    if (!empty($uc['error'])) echo ' &middot; <span class="error">'.Format::htmlchars(UpdateCheck::errorText($uc['error'])).'</span>'; ?></div><?php } ?>
             </td>
         </tr>
     </tbody>

@@ -71,7 +71,7 @@ class UpdateCheck {
     /** @return array(release|null, error message) */
     static function fetch($url) {
         if (!function_exists('curl_init'))
-            return array(null, __('PHP curl is not available'));
+            return array(null, 'PHP curl is not available');
         $ch = curl_init($url);
         curl_setopt_array($ch, array(
             CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => true, CURLOPT_MAXREDIRS => 3,
@@ -83,12 +83,19 @@ class UpdateCheck {
         $code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
         $err = curl_error($ch);
         curl_close($ch);
-        if ($body === false || !$code) return array(null, $err ?: __('No response'));
-        if ($code == 404) return array(null, __('No release has been published yet'));
-        if ($code != 200) return array(null, sprintf(__('GitHub answered HTTP %d'), $code));
+        if ($body === false || !$code) return array(null, $err ?: 'No response');
+        if ($code == 404) return array(null, 'No release has been published yet');
+        if ($code != 200) return array(null, 'GitHub answered HTTP '.$code);
         $j = json_decode($body, true);
-        if (!is_array($j) || empty($j['tag_name'])) return array(null, __('Unexpected answer'));
+        if (!is_array($j) || empty($j['tag_name'])) return array(null, 'Unexpected answer');
         return array($j, '');
+    }
+
+    /** Error stored with the check (in English, so it reads right in any agent's language) */
+    static function errorText($e) {
+        if (preg_match('/^GitHub answered HTTP (\d+)$/', (string) $e, $m))
+            return sprintf(__('GitHub answered HTTP %d'), (int) $m[1]);
+        return __((string) $e);
     }
 
     static function onCron($o=null, &$data=null) {

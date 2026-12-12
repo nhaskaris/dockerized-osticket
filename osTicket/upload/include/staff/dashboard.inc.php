@@ -135,7 +135,7 @@ $days = array(__('Mon'), __('Tue'), __('Wed'), __('Thu'), __('Fri'), __('Sat'), 
     <div class="dash-card">
         <div class="dash-card-head"><h2><?php echo __('Tickets by status'); ?></h2></div>
         <?php foreach ($statuses as $r) { ?>
-        <div class="hbar"><span class="hb-name"><?php echo $h($r['name']); ?></span>
+        <div class="hbar"><span class="hb-name"><?php echo $h(__($r['name'])); ?></span>
             <span class="hb-track"><span class="hb-fill st-<?php echo $h($r['state']); ?>" style="width:<?php echo round(100 * $r['n'] / $maxStatus); ?>%"></span></span>
             <span class="hb-val"><?php echo (int) $r['n']; ?></span></div>
         <?php } if (!$statuses) echo '<p class="dash-sub">'.__('No tickets yet.').'</p>'; ?>
@@ -163,7 +163,7 @@ $days = array(__('Mon'), __('Tue'), __('Wed'), __('Thu'), __('Fri'), __('Sat'), 
     <div class="dash-card">
         <div class="dash-card-head"><h2><?php echo __('Tickets by channel'); ?></h2></div>
         <?php foreach ($sources as $r) { ?>
-        <div class="hbar"><span class="hb-name"><?php echo $h($r['name']); ?></span>
+        <div class="hbar"><span class="hb-name"><?php echo $h(__($r['name'])); ?></span>
             <span class="hb-track"><span class="hb-fill st-open" style="width:<?php echo round(100 * $r['n'] / $maxSrc); ?>%"></span></span>
             <span class="hb-val"><?php echo (int) $r['n']; ?></span></div>
         <?php } if (!$sources) echo '<p class="dash-sub">'.sprintf(__('No tickets created in the last %d days.'), $range).'</p>'; ?>

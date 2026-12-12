@@ -175,3 +175,12 @@ docker compose up -d --build
 Administrators see a "new version available" pop-up when GitHub has a newer release of this build than `osTicket/upload/include/fork-version.txt` (notify only; nothing is installed). Switch it off under Settings → System → Updates. **To ship a release:** change the number in `fork-version.txt` (e.g. `2.1.0`), commit and push to `v2`. The `Release` GitHub Action then publishes release `v2.1.0` with notes generated from the commits and a zip of `osTicket/upload` attached (see `.github/workflows/release.yml`). Use a version like `2.1.0-beta.1` for a pre-release, which the update notice ignores.
 
 Test it locally with the Docker stack: `dev/update-test.sh newer|same|broken|reset`, then press "Check now" in Settings → System.
+
+## Translations (Greek)
+
+The pages this fork adds (status page, Issues, dashboard analytics, Appearance, update notice) are translated into Greek in `languages/custom/el.json` (English text → Greek text). `manual-update.sh` installs the merged `languages/el.phar` for you; Apache is restarted afterwards, which also clears PHP's cache of the old pack.
+
+- Check for texts without a translation: `dev/i18n.sh check` (run it before a release)
+- After editing `el.json`: `dev/i18n.sh build` merges it into `languages/el.phar`; `dev/i18n.sh install` also copies it into the local Docker site (then run `docker exec osticket-web apachectl graceful`)
+- A new page's file must be added to the `FILES` list in `dev/i18n.py` so its texts are checked.
+- English needs nothing: the English wording is the source text.

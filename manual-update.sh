@@ -563,6 +563,18 @@ if [ -d "$BACKUP_DIR/i18n" ]; then
     echo "  ✓ Restored i18n/"
 fi
 
+# Language packs that carry this project's own translations (languages/custom/<lang>.json
+# merged into languages/<lang>.phar) replace the restored copy, so new texts appear translated
+for custom_json in "$SCRIPT_DIR"/languages/custom/*.json; do
+    [ -e "$custom_json" ] || continue
+    lang_code=$(basename "$custom_json" .json)
+    if [ -f "$SCRIPT_DIR/languages/$lang_code.phar" ]; then
+        cp -f "$SCRIPT_DIR/languages/$lang_code.phar" "$WEB_ROOT/include/i18n/$lang_code.phar"
+        chown "$WEB_USER:$WEB_GROUP" "$WEB_ROOT/include/i18n/$lang_code.phar" 2>/dev/null || true
+        echo "  ✓ Installed $lang_code language pack with project translations"
+    fi
+done
+
 if [ -d "$BACKUP_DIR/attachments" ]; then
     cp -a "$BACKUP_DIR/attachments/." "$WEB_ROOT/attachments/"
     echo "  ✓ Restored attachments/"
