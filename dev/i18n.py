@@ -19,7 +19,7 @@ include/class.issue.php include/class.dashstats.php include/class.updatecheck.ph
 include/client/status.inc.php include/client/header.inc.php
 include/staff/issues.inc.php include/staff/dashboard.inc.php include/staff/profile.inc.php
 include/staff/update-dialog.inc.php include/staff/header.inc.php include/staff/settings-system.inc.php
-include/staff/templates/navigation.tmpl.php include/staff/templates/subnav-icons.php
+include/staff/templates/navigation.tmpl.php include/staff/templates/subnav-icons.php include/staff/templates/thread-entries.tmpl.php
 include/class.nav.php include/class.cron.php include/staff/footer.inc.php include/client/footer.inc.php
 status.php scp/issues.php scp/updates.php scp/dashboard.php include/staff/settings-pages.inc.php include/staff/system.inc.php
 """.split()

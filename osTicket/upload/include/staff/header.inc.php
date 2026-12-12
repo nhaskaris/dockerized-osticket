@@ -83,7 +83,7 @@ if (osTicket::is_ie())
     })();
     </script>
     <link rel="stylesheet" href="<?php echo ROOT_PATH ?>scp/css/scp.css?53339df" media="all"/>
-    <link rel="stylesheet" href="<?php echo ROOT_PATH ?>scp/css/staff-modern.css?v=2" media="all"/>
+    <link rel="stylesheet" href="<?php echo ROOT_PATH ?>scp/css/staff-modern.css?v=<?php echo @filemtime(ROOT_DIR.'scp/css/staff-modern.css') ?: 2; ?>" media="all"/>
     <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
     <link rel="stylesheet" href="<?php echo ROOT_PATH; ?>css/quill-modern.css?53339df" media="screen"/>
     <link rel="stylesheet" href="<?php echo ROOT_PATH ?>css/typeahead.css?53339df" media="screen"/>

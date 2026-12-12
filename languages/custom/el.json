@@ -303,5 +303,8 @@
  "selected image\u0000selected images": "επιλεγμένη εικόνα\u0000επιλεγμένες εικόνες",
  "vs previous": "έναντι προηγούμενης",
  "you@example.com": "you@example.com",
- "What changed": "Τι άλλαξε"
+ "What changed": "Τι άλλαξε",
+ "Collapse all": "Σύμπτυξη όλων",
+ "Expand all": "Ανάπτυξη όλων",
+ "Show or hide this message": "Εμφάνιση ή απόκρυψη αυτού του μηνύματος"
 }

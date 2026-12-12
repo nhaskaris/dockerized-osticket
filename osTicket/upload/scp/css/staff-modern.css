@@ -2282,3 +2282,19 @@ html[data-theme="dark"] .error, html[data-theme="dark"] font.error, html[data-th
 .upd-notes li { margin: 0 0 4px; }
 .upd-notes p { margin: 8px 0 0; color: var(--st-muted); word-break: break-all; }
 .upd-notes a { color: var(--st-primary); }
+
+/* ---- Ticket workspace: folded thread entries ---- */
+.thread-fold-bar { margin: 0 0 8px; text-align: right; font-size: 12.5px; color: var(--st-muted); }
+.thread-fold-bar a { color: var(--st-muted); }
+.thread-fold-bar a:hover { color: var(--st-primary); }
+.thread-entry > .header[data-fold] { cursor: pointer; }
+.thread-entry .entry-fold { margin-right: 6px; color: var(--st-muted); transition: transform .15s; }
+.thread-entry.folded .entry-fold { transform: rotate(-90deg); }
+.thread-entry .entry-snippet { display: none; margin-left: 10px; color: var(--st-muted); font-weight: 400; }
+.thread-entry.folded .entry-snippet {
+    display: inline-block; max-width: 55%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; vertical-align: bottom;
+}
+.thread-entry.folded .thread-body { display: none; }
+.thread-entry.folded .header { border-radius: var(--st-radius); }
+.thread-entry.folded .header .faded.title { display: none; }
+@media (prefers-reduced-motion: reduce) { .thread-entry .entry-fold { transition: none; } }
