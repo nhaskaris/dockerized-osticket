@@ -1,0 +1,36 @@
+name: backend
+
+on:
+  push:
+    paths: ["backend/**", ".github/workflows/backend.yml"]
+  pull_request:
+    paths: ["backend/**", ".github/workflows/backend.yml"]
+  schedule:
+    - cron: "17 5 * * 1"   # weekly: new advisories for the pinned packages appear without a code change
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: sudo apt-get update && sudo apt-get install -y gcc pkg-config default-libmysqlclient-dev
+      - run: pip install --require-hashes -r requirements.txt -r requirements-dev.txt
+      - run: ruff check .
+      - run: bandit -q -r config core -c pyproject.toml
+      - run: pip-audit -r requirements.txt --require-hashes --disable-pip
+      - run: python -m pytest -q
+      - name: Django deployment checks (production settings)
+        env:
+          DB_NAME: x
+          DB_USER: x
+          DB_PASSWORD: x
+        run: DJANGO_SECRET_KEY=$(python -c "import secrets;print(secrets.token_urlsafe(64))") python manage.py check --deploy --fail-level WARNING

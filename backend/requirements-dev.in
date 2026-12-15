@@ -1,0 +1,6 @@
+-c requirements.txt
+pytest>=8
+pytest-django>=4.9
+ruff>=0.8
+bandit>=1.8
+pip-audit>=2.7

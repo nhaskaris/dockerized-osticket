@@ -1,0 +1,7 @@
+# Direct runtime dependencies. requirements.txt is generated from this file (see README.md) and pins every
+# package, including indirect ones, with hashes; the Docker build installs it with --require-hashes.
+Django>=5.2,<5.3          # LTS, security fixes until April 2028
+djangorestframework>=3.16
+mysqlclient>=2.2
+gunicorn>=23
+argon2-cffi>=23.1         # password hashing

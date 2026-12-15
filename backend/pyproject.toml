@@ -1,0 +1,17 @@
+[tool.ruff]
+line-length = 110
+target-version = "py313"
+
+[tool.ruff.lint]
+# E/F pyflakes+pycodestyle, I imports, B bugbear, S security (flake8-bandit), DJ django, UP modern syntax
+select = ["E", "F", "I", "B", "S", "DJ", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/*" = ["S101"]   # assert is how pytest tests are written
+
+[tool.bandit]
+exclude_dirs = ["tests", ".venv"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings_test"
+python_files = ["test_*.py"]
