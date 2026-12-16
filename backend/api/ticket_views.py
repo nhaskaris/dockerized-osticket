@@ -1,13 +1,26 @@
 """Ticket actions: change status or assignee, post a reply or an internal note, change many tickets at once."""
 
+from urllib.parse import quote
+
 from django.db import transaction
+from django.http import HttpResponse
 from rest_framework import serializers, status
+from rest_framework.parsers import MultiPartParser
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from osticket.models import CannedResponse, Department, ThreadEntry, Ticket, TicketCdata, TicketStatus, User
+from osticket.models import (
+    Attachment,
+    CannedResponse,
+    Department,
+    ThreadEntry,
+    Ticket,
+    TicketCdata,
+    TicketStatus,
+    User,
+)
 
-from . import actions, fields, merge
+from . import actions, fields, files, merge
 from . import permissions as perm
 from .clientip import client_ip
 from .mail import notices
@@ -134,6 +147,8 @@ class EntryInput(serializers.Serializer):
     status = serializers.IntegerField(min_value=1, required=False, allow_null=True, default=None)
     reply_to = serializers.ChoiceField(choices=["all", "user", "none"], required=False, default="all")
     signature = serializers.ChoiceField(choices=["none", "mine", "dept"], required=False, default="none")
+    format = serializers.ChoiceField(choices=["text", "html"], required=False, default="text")
+    attachments = serializers.ListField(child=serializers.CharField(max_length=120), required=False, default=list, max_length=20)
 
 
 class TicketEntries(APIView):
@@ -150,9 +165,10 @@ class TicketEntries(APIView):
             if new_status is None:
                 raise Problem(422, "invalid-status", "Unknown status")
         kind = "response" if data.validated_data["type"] == "response" else "note"
+        uploads = files.by_tokens(data.validated_data["attachments"])
         entry = actions.post_entry(
             ticket, kind, data.validated_data["body"], data.validated_data["title"], new_status, staff,
-            ticket_permissions(staff, ticket), client_ip(request))
+            ticket_permissions(staff, ticket), client_ip(request), fmt=data.validated_data["format"], files=uploads)
         entry = ThreadEntry.objects.select_related("staff", "user", "thread").get(pk=entry.pk)
         mailed = None
         if kind == "response" and data.validated_data["reply_to"] != "none":
@@ -163,6 +179,44 @@ class TicketEntries(APIView):
                              "mail": {"sent": mailed}},
                             status=status.HTTP_201_CREATED)
         response["Location"] = f"/api/v1/tickets/{ticket_id}"
+        return response
+
+
+class Uploads(APIView):
+    """POST /uploads (multipart, field "file", one or more): stores the files and hands out a token for each; the
+    token goes into "attachments" of an entry (or of a new ticket)."""
+
+    parser_classes = [MultiPartParser]
+
+    def post(self, request):
+        sent = request.FILES.getlist("file")
+        if not sent or len(sent) > 20:
+            raise Problem(422, "invalid", "Send between 1 and 20 files in the field \"file\"")
+        out = []
+        with transaction.atomic():
+            for upload in sent:
+                if upload.size > files.max_size():
+                    raise Problem(413, "too-large", f"{upload.name} is too large (the limit is {files.max_size()} bytes)")
+                stored = files.store(upload.name, upload.read(), upload.content_type)
+                out.append({"token": files.token(stored), "name": stored.name, "size": stored.size, "type": stored.type})
+        return Response({"results": out}, status=status.HTTP_201_CREATED)
+
+
+class AttachmentDownload(APIView):
+    """GET /tickets/{id}/attachments/{attachment_id}: the file, always as a download."""
+
+    def get(self, request, ticket_id: int, attachment_id: int):
+        staff = request.user.staff
+        ticket = visible_ticket(staff, ticket_id)
+        att = Attachment.objects.filter(pk=attachment_id, type=files.ENTRY).select_related("file").first()
+        thread = actions.thread_of(ticket)
+        if att is None or not ThreadEntry.objects.filter(pk=att.object_id, thread=thread).exists():
+            raise Problem(404, "not-found", "No such attachment")
+        name = att.name or att.file.name
+        response = HttpResponse(files.content(att.file), content_type=att.file.type or "application/octet-stream")
+        response["Content-Disposition"] = "attachment; filename*=UTF-8''" + quote(name)
+        response["X-Content-Type-Options"] = "nosniff"
+        response["Content-Security-Policy"] = "sandbox"
         return response
 
 

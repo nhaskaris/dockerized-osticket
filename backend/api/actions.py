@@ -39,8 +39,9 @@ from osticket.models import (
     User,
 )
 
-from . import locks
+from . import locks, richtext
 from . import permissions as perm
+from .files import attach as attach_files
 from .problems import Problem
 from .visibility import department_ids
 
@@ -312,13 +313,19 @@ def _poster_name(staff: Staff) -> str:
 
 @transaction.atomic
 def post_entry(ticket: Ticket, kind: str, text: str, title: str, status: TicketStatus | None, staff: Staff,
-               permissions: set[str], ip: str) -> ThreadEntry:
+               permissions: set[str], ip: str, *, fmt: str = "text", files: list | None = None) -> ThreadEntry:
     """Ticket::postReply() (kind "response") and Ticket::postNote() (kind "note")."""
     if locks.enabled() and locks.acquire(ticket, staff) is None:
         raise Problem(409, "locked", "Action Denied. Ticket is locked by someone else!")
     thread = thread_of(ticket)
     now = timezone.now()
-    body = plain_body(text)
+    if fmt == "html":
+        text_clean = richtext.clean(text)
+        body = text_clean
+        if richtext.is_blank(text_clean):
+            text = ""
+    else:
+        body = plain_body(text)
     title = html.escape((title or "").strip(), quote=True)[:255]
     if kind == "response":
         require(permissions, perm.REPLY)
@@ -337,8 +344,10 @@ def post_entry(ticket: Ticket, kind: str, text: str, title: str, status: TicketS
         pid = None
     entry = ThreadEntry.objects.create(
         thread=thread, pid_id=pid, staff=staff, user=None, type=ThreadEntry.RESPONSE if kind == "response" else ThreadEntry.NOTE,
-        flags=0, poster=_poster_name(staff), source="", title=title, body=body or "-", format="text",
+        flags=0, poster=_poster_name(staff), source="", title=title, body=body or "-", format=fmt,
         ip_address=ip, created=now, updated=now)
+    if files:
+        attach_files(entry.pk, files)
     if kind == "response":
         thread.lastresponse = now
         thread.save()

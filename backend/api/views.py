@@ -13,7 +13,7 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from osticket.models import Config, Department, Staff, Thread, ThreadEntry, Ticket, TicketPriority
+from osticket.models import Attachment, Config, Department, Staff, Thread, ThreadEntry, Ticket, TicketPriority
 
 from . import locks, throttle
 from .auth import StaffSessionAuthentication, enforce_csrf, fingerprint, sign_in, sign_out
@@ -285,8 +285,19 @@ class TicketList(APIView):
 ENTRY_TYPES = {ThreadEntry.MESSAGE: "message", ThreadEntry.RESPONSE: "response", ThreadEntry.NOTE: "note"}
 
 
-def entry_payload(e: ThreadEntry) -> dict:
+def attachments_of(entry_ids: list[int]) -> dict[int, list[dict]]:
+    out: dict[int, list[dict]] = {}
+    for a in Attachment.objects.filter(type="H", object_id__in=entry_ids).select_related("file"):
+        out.setdefault(a.object_id, []).append({"id": a.pk, "name": a.name or a.file.name, "size": a.file.size,
+                                                "type": a.file.type, "inline": bool(a.inline)})
+    return out
+
+
+def entry_payload(e: ThreadEntry, attachments: list[dict] | None = None) -> dict:
+    if attachments is None:
+        attachments = attachments_of([e.pk]).get(e.pk, [])
     return {
+        "attachments": attachments,
         "id": e.pk,
         "type": ENTRY_TYPES.get(e.type, e.type),
         "poster": e.poster,
@@ -312,9 +323,10 @@ class TicketDetail(APIView):
         out["lock"] = locks.info(ticket, request.user.staff)
         thread = Thread.objects.filter(object_id=ticket.pk, object_type__in=("T", "C")).first()
         entries = ThreadEntry.objects.filter(thread=thread).select_related("staff", "user").order_by("pk") if thread else []
+        att = attachments_of([e.pk for e in entries])
         out["thread"] = {
             "id": thread.pk if thread else None,
-            "entries": [entry_payload(e) for e in entries],
+            "entries": [entry_payload(e, att.get(e.pk, [])) for e in entries],
         }
         return Response(out)
 

@@ -10,6 +10,7 @@ from email.utils import formataddr, formatdate
 from django.conf import settings
 
 from osticket.models import (
+    Attachment,
     Config,
     Department,
     Email,
@@ -24,6 +25,7 @@ from osticket.models import (
     TicketCdata,
 )
 
+from .. import files
 from . import smtp
 from .messageid import access_token, message_id
 from .render import NameValue, Raw, render
@@ -175,4 +177,8 @@ def _send_reply(ticket: Ticket, entry: ThreadEntry, staff: Staff, *, signature: 
     message.set_content(html_to_text(body) + f"\nRef-Mid: {mid}\n")
     if config("enable_richtext", "1") not in ("0", ""):
         message.add_alternative(body, subtype="html")
+    for att in Attachment.objects.filter(type="H", object_id=entry.pk, inline=0).select_related("file"):
+        mime, _, sub = (att.file.type or "application/octet-stream").partition("/")
+        message.add_attachment(files.content(att.file), maintype=mime or "application", subtype=sub or "octet-stream",
+                               filename=att.name or att.file.name)
     return smtp.send(sender.pk, message, [a for _, a in to + cc], sender.email)
