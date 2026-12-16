@@ -44,10 +44,11 @@ INT = {"int", "bigint", "smallint", "tinyint", "mediumint"}
 TEXT = {"text", "mediumtext", "longtext", "tinytext"}
 CHAR = {"varchar", "char", "enum"}
 DATETIME = {"datetime", "timestamp"}
+BLOB = {"blob", "longblob", "mediumblob", "tinyblob"}
 
 
 def family(db_type):
-    for name, members in (("int", INT), ("text", TEXT), ("char", CHAR), ("datetime", DATETIME)):
+    for name, members in (("int", INT), ("text", TEXT), ("char", CHAR), ("datetime", DATETIME), ("blob", BLOB)):
         if db_type in members:
             return name
     return db_type
@@ -57,7 +58,9 @@ def model_family(field):
     kind = (field.target_field if field.is_relation else field).get_internal_type()
     if "Integer" in kind or kind in ("AutoField", "BooleanField", "BigAutoField"):
         return "int"
-    return {"CharField": "char", "TextField": "text", "DateTimeField": "datetime"}.get(kind, kind)
+    names = {"CharField": "char", "TextField": "text", "DateTimeField": "datetime", "BinaryField": "blob",
+             "DateField": "date", "TimeField": "time"}
+    return names.get(kind, kind)
 
 
 MODELS = list(apps.get_app_config("osticket").get_models())
@@ -115,3 +118,8 @@ def test_another_prefix_is_applied_from_the_environment():
     out = subprocess.run([sys.executable, "-c", code], env=env, cwd=BACKEND, capture_output=True, text=True,
                          check=True)
     assert out.stdout.split() == ["xx_ticket", "xx_thread_entry"]
+
+
+def test_django_system_checks_pass_for_the_models():
+    """pytest does not run the checks that catch e.g. null=True inside a composite key; the deployment does."""
+    call_command("check", "osticket", verbosity=0)

@@ -34,7 +34,7 @@ class User(LegacyModel):
 
 
 class UserEmail(LegacyModel):
-    user = models.ForeignKey(User, on_delete=models.DO_NOTHING, db_constraint=False, related_name="emails")
+    user = LegacyForeignKey(User, related_name="emails")
     flags = models.PositiveIntegerField()
     address = models.CharField(max_length=255, unique=True)
 
@@ -45,7 +45,7 @@ class UserEmail(LegacyModel):
 class UserAccount(LegacyModel):
     """The sign-in of a registered end user. `passwd` is a hash and never leaves the server."""
 
-    user = models.ForeignKey(User, on_delete=models.DO_NOTHING, db_constraint=False, related_name="accounts")
+    user = LegacyForeignKey(User, related_name="accounts")
     status = models.PositiveIntegerField()
     timezone = models.CharField(max_length=64, blank=True, null=True)
     lang = models.CharField(max_length=16, blank=True, null=True)
@@ -73,11 +73,11 @@ class Role(LegacyModel):
 
 class Department(LegacyModel):
     pid = reference("self", db_column="pid", null=True, blank=True)
-    tpl_id = models.PositiveIntegerField()
+    tpl = LegacyForeignKey("EmailTemplateGroup", db_column="tpl_id")
     sla = LegacyForeignKey("Sla", db_column="sla_id")
-    schedule_id = models.PositiveIntegerField()
-    email_id = models.PositiveIntegerField()
-    autoresp_email_id = models.PositiveIntegerField()
+    schedule = LegacyForeignKey("Schedule", db_column="schedule_id")
+    email = LegacyForeignKey("Email", db_column="email_id")
+    autoresp_email = LegacyForeignKey("Email", db_column="autoresp_email_id")
     manager = LegacyForeignKey("Staff", db_column="manager_id")
     flags = models.PositiveIntegerField()
     name = models.CharField(max_length=128)
@@ -141,9 +141,9 @@ class StaffDeptAccess(LegacyModel):
 
     pk = models.CompositePrimaryKey("staff", "dept")
     staff = models.ForeignKey(Staff, on_delete=models.DO_NOTHING, db_constraint=False, db_column="staff_id",
-                              related_name="dept_access")
+        related_name="dept_access")
     dept = models.ForeignKey(Department, on_delete=models.DO_NOTHING, db_constraint=False, db_column="dept_id",
-                             related_name="+")
+        related_name="+")
     role = LegacyForeignKey(Role, db_column="role_id")
     flags = models.PositiveIntegerField()
 
@@ -167,10 +167,67 @@ class Team(LegacyModel):
 class TeamMember(LegacyModel):
     pk = models.CompositePrimaryKey("team", "staff")
     team = models.ForeignKey(Team, on_delete=models.DO_NOTHING, db_constraint=False, db_column="team_id",
-                             related_name="members")
+        related_name="members")
     staff = models.ForeignKey(Staff, on_delete=models.DO_NOTHING, db_constraint=False, db_column="staff_id",
-                              related_name="team_memberships")
+        related_name="team_memberships")
     flags = models.PositiveIntegerField()
 
     class Meta(LegacyModel.Meta):
         db_table = "team_member"
+
+
+class Group(LegacyModel):
+    """Pre-1.7 agent groups; kept by osTicket for old installs."""
+
+    role = LegacyForeignKey("Role", db_column="role_id")
+    flags = models.PositiveIntegerField()
+    name = models.CharField(max_length=120)
+    notes = models.TextField(blank=True, null=True)
+    created = models.DateTimeField()
+    updated = models.DateTimeField()
+
+    class Meta(LegacyModel.Meta):
+        db_table = "group"
+
+
+class Note(LegacyModel):
+    """An internal note on an end user or an organization."""
+
+    pid = models.PositiveIntegerField(blank=True, null=True)
+    staff = LegacyForeignKey("Staff", db_column="staff_id")
+    ext_id = models.CharField(max_length=10, blank=True, null=True)
+    body = models.TextField(blank=True, null=True)
+    status = models.PositiveIntegerField()
+    sort = models.PositiveIntegerField()
+    created = models.DateTimeField()
+    updated = models.DateTimeField()
+
+    class Meta(LegacyModel.Meta):
+        db_table = "note"
+
+
+class OrganizationCdata(LegacyModel):
+    """Flat copy of an organization's custom form values."""
+
+    org = models.OneToOneField("Organization", primary_key=True, on_delete=models.DO_NOTHING, db_constraint=False, db_column="org_id", related_name="+")
+    name = models.TextField(blank=True, null=True)
+    address = models.TextField(blank=True, null=True)
+    phone = models.TextField(blank=True, null=True)
+    website = models.TextField(blank=True, null=True)
+    notes = models.TextField(blank=True, null=True)
+
+    class Meta(LegacyModel.Meta):
+        db_table = "organization__cdata"
+
+
+class UserCdata(LegacyModel):
+    """Flat copy of an end user's custom form values."""
+
+    user = models.OneToOneField("User", primary_key=True, on_delete=models.DO_NOTHING, db_constraint=False, db_column="user_id", related_name="+")
+    email = models.TextField(blank=True, null=True)
+    name = models.TextField(blank=True, null=True)
+    phone = models.TextField(blank=True, null=True)
+    notes = models.TextField(blank=True, null=True)
+
+    class Meta(LegacyModel.Meta):
+        db_table = "user__cdata"

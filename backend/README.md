@@ -28,10 +28,9 @@ curl http://127.0.0.1:8000/readyz      # {"status": "ok"} when the database answ
 
 ## Models of the existing tables
 
-`osticket/` holds Django models for the tables osTicket already has, so the backend reads and writes the same
-database. So far the ticket flow: tickets (with the subject from `ticket__cdata`), statuses, priorities, threads,
-entries, events, collaborators, users, organizations, agents, teams, roles, departments, help topics, SLA plans,
-forms and their answers, files and attachments (30 tables).
+`osticket/` holds Django models for every table of an osTicket 1.18.5 install with this fork's additions
+(79 tables, one module per area: `people`, `tickets`, `forms`, `tasks`, `knowledge`, `mail`, `queues`, `system`,
+`issues`), so the backend reads and writes the same database as the PHP site.
 
 - Every model is `managed = False`: Django never creates or alters these tables, the PHP site owns the schema.
   A test fails if a migration appears for them.
@@ -43,10 +42,11 @@ forms and their answers, files and attachments (30 tables).
 - `tests/fixtures/osticket-schema.sql` is a `mysqldump --no-data` of an installed osTicket; `tests/test_osticket_schema.py`
   checks every model column against it (name, kind, length, NULL, primary key) without a database.
   Regenerate it from a real install when the PHP schema changes.
-- Other tables (tasks, canned responses, queues, knowledge base, settings, ...) get their models when the routes
-  that need them move.
-- Dates are read as UTC, which is how osTicket writes them; this was not yet checked against a site whose
-  database time zone differs.
+- Rows can point at nothing (`0`) or at a deleted row, because there are no foreign keys. Every relation is a
+  `LegacyForeignKey`, which joins with LEFT JOIN, so `select_related` never drops such rows. Only members of a
+  composite primary key (Django forbids `null` there) are plain relations.
+- Dates are read as UTC (`USE_TZ`). On the test install the database and PHP both run in UTC; a site whose
+  database time zone differs would need `TIME_ZONE` set to it. Not yet checked on a real migrated site.
 
 ## Checks (also run by GitHub on every change and weekly)
 

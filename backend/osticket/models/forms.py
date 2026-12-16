@@ -3,7 +3,7 @@ custom fields are not columns of the ticket table."""
 
 from django.db import models
 
-from ..fields import reference
+from ..fields import LegacyForeignKey, reference
 from .base import LegacyModel
 
 
@@ -23,7 +23,7 @@ class Form(LegacyModel):
 
 
 class FormField(LegacyModel):
-    form = models.ForeignKey(Form, on_delete=models.DO_NOTHING, db_constraint=False, related_name="fields")
+    form = LegacyForeignKey(Form, related_name="fields")
     flags = models.PositiveIntegerField(blank=True, null=True)
     type = models.CharField(max_length=255)
     label = models.CharField(max_length=255)
@@ -41,7 +41,7 @@ class FormField(LegacyModel):
 class FormEntry(LegacyModel):
     """One filled-in form, attached to an object ('T' ticket, 'U' user, 'O' organization ...)."""
 
-    form = models.ForeignKey(Form, on_delete=models.DO_NOTHING, db_constraint=False, related_name="entries")
+    form = LegacyForeignKey(Form, related_name="entries")
     object_id = models.PositiveIntegerField(blank=True, null=True)
     object_type = models.CharField(max_length=1)
     sort = models.PositiveIntegerField()
@@ -56,9 +56,9 @@ class FormEntry(LegacyModel):
 class FormEntryValue(LegacyModel):
     pk = models.CompositePrimaryKey("entry", "field")
     entry = models.ForeignKey(FormEntry, on_delete=models.DO_NOTHING, db_constraint=False, db_column="entry_id",
-                              related_name="values")
+        related_name="values")
     field = models.ForeignKey(FormField, on_delete=models.DO_NOTHING, db_constraint=False, db_column="field_id",
-                              related_name="+")
+        related_name="+")
     value = models.TextField(blank=True, null=True)
     value_id = models.IntegerField(blank=True, null=True)
 
@@ -88,10 +88,65 @@ class Attachment(LegacyModel):
 
     object_id = models.PositiveIntegerField()
     type = models.CharField(max_length=1)
-    file = models.ForeignKey(File, on_delete=models.DO_NOTHING, db_constraint=False, related_name="attachments")
+    file = LegacyForeignKey(File, related_name="attachments")
     name = models.CharField(max_length=255, blank=True, null=True)
     inline = models.PositiveIntegerField()
     lang = models.CharField(max_length=16, blank=True, null=True)
 
     class Meta(LegacyModel.Meta):
         db_table = "attachment"
+
+
+class FileChunk(LegacyModel):
+    """A piece of a file stored in the database."""
+
+    pk = models.CompositePrimaryKey("file", "chunk_id")
+    file = models.ForeignKey("File", on_delete=models.DO_NOTHING, db_constraint=False, db_column="file_id", related_name="+")
+    chunk_id = models.IntegerField()
+    filedata = models.BinaryField()
+
+    class Meta(LegacyModel.Meta):
+        db_table = "file_chunk"
+
+
+class HelpTopicForm(LegacyModel):
+    """The extra forms a help topic adds to a new ticket."""
+
+    topic = LegacyForeignKey("HelpTopic", db_column="topic_id")
+    form = LegacyForeignKey("Form", db_column="form_id")
+    sort = models.PositiveIntegerField()
+    extra = models.TextField(blank=True, null=True)
+
+    class Meta(LegacyModel.Meta):
+        db_table = "help_topic_form"
+
+
+class List(LegacyModel):
+    """A custom list that forms can offer as choices."""
+
+    name = models.CharField(max_length=255)
+    name_plural = models.CharField(max_length=255, blank=True, null=True)
+    sort_mode = models.CharField(max_length=7)
+    masks = models.PositiveIntegerField()
+    type = models.CharField(max_length=16, blank=True, null=True)
+    configuration = models.TextField()
+    notes = models.TextField(blank=True, null=True)
+    created = models.DateTimeField()
+    updated = models.DateTimeField()
+
+    class Meta(LegacyModel.Meta):
+        db_table = "list"
+
+
+class ListItem(LegacyModel):
+    """One choice of a custom list."""
+
+    list = reference("List", db_column="list_id", null=True, blank=True)
+    status = models.PositiveIntegerField()
+    value = models.CharField(max_length=255)
+    extra = models.CharField(max_length=255, blank=True, null=True)
+    sort = models.IntegerField()
+    properties = models.TextField(blank=True, null=True)
+
+    class Meta(LegacyModel.Meta):
+        db_table = "list_items"

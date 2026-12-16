@@ -132,3 +132,13 @@ def test_a_user_with_no_organization_reads_none():
     u = User.objects.create(org=None, default_email=None, status=0, name="Ann", created=NOW, updated=NOW)
     assert stored("ost_user", "org_id", "id", u.pk) == 0
     assert User.objects.get(pk=u.pk).org is None
+
+
+def test_a_row_pointing_at_nothing_survives_select_related():
+    """osTicket has no foreign keys: an entry can point at a deleted thread, a queue column at staff 0."""
+    th = Thread.objects.create(object_id=1, object_type="T", created=NOW)
+    e = ThreadEntry.objects.create(thread=th, type="M", flags=0, poster="x", source="", body="b",
+                                   format="html", ip_address="", created=NOW, updated=NOW)
+    th.delete()  # the entry now points at a thread that does not exist
+    assert [x.pk for x in ThreadEntry.objects.select_related("thread")] == [e.pk]
+    assert ThreadEntry.objects.select_related("thread").get(pk=e.pk).thread is None

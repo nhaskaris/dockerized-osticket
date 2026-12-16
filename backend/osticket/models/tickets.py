@@ -35,7 +35,7 @@ class TicketPriority(LegacyModel):
 
 
 class Sla(LegacyModel):
-    schedule_id = models.PositiveIntegerField()
+    schedule = LegacyForeignKey("Schedule", db_column="schedule_id")
     flags = models.PositiveIntegerField()
     grace_period = models.PositiveIntegerField()
     name = models.CharField(max_length=64, unique=True)
@@ -59,8 +59,8 @@ class HelpTopic(LegacyModel):
     staff = LegacyForeignKey(Staff, db_column="staff_id")
     team = LegacyForeignKey(Team, db_column="team_id")
     sla = LegacyForeignKey(Sla, db_column="sla_id")
-    page_id = models.PositiveIntegerField()
-    sequence_id = models.PositiveIntegerField()
+    page = LegacyForeignKey("Content", db_column="page_id")
+    sequence = LegacyForeignKey("Sequence", db_column="sequence_id")
     sort = models.PositiveIntegerField()
     topic = models.CharField(max_length=128)
     number_format = models.CharField(max_length=32, blank=True, null=True)
@@ -100,7 +100,7 @@ class Ticket(LegacyModel):
     topic = LegacyForeignKey(HelpTopic, db_column="topic_id")
     staff = LegacyForeignKey(Staff, db_column="staff_id")  # the assigned agent
     team = LegacyForeignKey(Team, db_column="team_id")  # the assigned team
-    email_id = models.PositiveIntegerField()
+    email = LegacyForeignKey("Email", db_column="email_id")
     lock = LegacyForeignKey(Lock, db_column="lock_id")
     flags = models.PositiveIntegerField()
     sort = models.PositiveIntegerField()
@@ -164,7 +164,7 @@ class ThreadEntry(LegacyModel):
     NOTE = "N"  # internal
 
     pid = LegacyForeignKey("self", db_column="pid")  # the entry this one answers
-    thread = models.ForeignKey(Thread, on_delete=models.DO_NOTHING, db_constraint=False, related_name="entries")
+    thread = LegacyForeignKey(Thread, related_name="entries")
     staff = LegacyForeignKey(Staff, db_column="staff_id")
     user = LegacyForeignKey(User, db_column="user_id")
     type = models.CharField(max_length=1)
@@ -189,7 +189,7 @@ class ThreadEntry(LegacyModel):
 class ThreadEntryEmail(LegacyModel):
     thread_entry = models.ForeignKey(ThreadEntry, on_delete=models.DO_NOTHING, db_constraint=False,
                                      related_name="emails")
-    email_id = models.PositiveIntegerField(blank=True, null=True)
+    email = reference("Email", db_column="email_id", null=True, blank=True)
     mid = models.CharField(max_length=255)
     headers = models.TextField(blank=True, null=True)
 
@@ -210,7 +210,7 @@ class Event(LegacyModel):
 class ThreadEvent(LegacyModel):
     """What happened in a thread: the timeline shown under a ticket."""
 
-    thread = models.ForeignKey(Thread, on_delete=models.DO_NOTHING, db_constraint=False, related_name="events")
+    thread = LegacyForeignKey(Thread, related_name="events")
     thread_type = models.CharField(max_length=1)
     event = reference(Event, db_column="event_id", null=True, blank=True)
     staff = LegacyForeignKey(Staff, db_column="staff_id")
@@ -229,7 +229,7 @@ class ThreadEvent(LegacyModel):
 
 
 class ThreadReferral(LegacyModel):
-    thread = models.ForeignKey(Thread, on_delete=models.DO_NOTHING, db_constraint=False, related_name="referrals")
+    thread = LegacyForeignKey(Thread, related_name="referrals")
     object_id = models.PositiveIntegerField()
     object_type = models.CharField(max_length=1)
     created = models.DateTimeField()
@@ -242,10 +242,20 @@ class ThreadCollaborator(LegacyModel):
     flags = models.PositiveIntegerField()
     thread = models.ForeignKey(Thread, on_delete=models.DO_NOTHING, db_constraint=False,
                                related_name="collaborators")
-    user = models.ForeignKey(User, on_delete=models.DO_NOTHING, db_constraint=False, related_name="+")
+    user = LegacyForeignKey(User, related_name="+")
     role = models.CharField(max_length=1)
     created = models.DateTimeField()
     updated = models.DateTimeField()
 
     class Meta(LegacyModel.Meta):
         db_table = "thread_collaborator"
+
+
+class ThreadEntryMerge(LegacyModel):
+    """Which ticket a merged thread entry came from."""
+
+    thread_entry = LegacyForeignKey("ThreadEntry", db_column="thread_entry_id")
+    data = models.TextField(blank=True, null=True)
+
+    class Meta(LegacyModel.Meta):
+        db_table = "thread_entry_merge"
