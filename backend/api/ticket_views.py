@@ -10,6 +10,7 @@ from osticket.models import CannedResponse, Department, ThreadEntry, Ticket, Tic
 from . import actions
 from . import permissions as perm
 from .clientip import client_ip
+from .mail import notices
 from .permissions import ticket_permissions
 from .problems import Problem
 from .views import TicketDetail, can_payload, entry_payload, priorities, ticket_payload, visible_queryset
@@ -124,6 +125,8 @@ class EntryInput(serializers.Serializer):
     body = serializers.CharField(allow_blank=True, max_length=60000, trim_whitespace=False)
     title = serializers.CharField(allow_blank=True, required=False, max_length=255, default="")
     status = serializers.IntegerField(min_value=1, required=False, allow_null=True, default=None)
+    reply_to = serializers.ChoiceField(choices=["all", "user", "none"], required=False, default="all")
+    signature = serializers.ChoiceField(choices=["none", "mine", "dept"], required=False, default="none")
 
 
 class TicketEntries(APIView):
@@ -143,8 +146,14 @@ class TicketEntries(APIView):
         entry = actions.post_entry(
             ticket, kind, data.validated_data["body"], data.validated_data["title"], new_status, staff,
             ticket_permissions(staff, ticket), client_ip(request))
-        entry = ThreadEntry.objects.select_related("staff", "user").get(pk=entry.pk)
-        response = Response({"entry": entry_payload(entry), "ticket": fresh(staff, ticket_id)},
+        entry = ThreadEntry.objects.select_related("staff", "user", "thread").get(pk=entry.pk)
+        mailed = None
+        if kind == "response" and data.validated_data["reply_to"] != "none":
+            ticket = visible_ticket(staff, ticket_id)  # as it is now: status, assignee and so on
+            mailed = notices.send_reply(ticket, entry, staff, signature=data.validated_data["signature"],
+                                        reply_to=data.validated_data["reply_to"])
+        response = Response({"entry": entry_payload(entry), "ticket": fresh(staff, ticket_id),
+                             "mail": {"sent": mailed}},
                             status=status.HTTP_201_CREATED)
         response["Location"] = f"/api/v1/tickets/{ticket_id}"
         return response

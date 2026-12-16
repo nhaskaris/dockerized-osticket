@@ -106,13 +106,32 @@ Built so far, following `docs/rest-api.md` (errors are `application/problem+json
 - They write what the PHP writes: the thread entry, `thread.lastresponse`, the ticket columns (`isanswered`, `closed`,
   `reopened`, `lastupdate`, assignee/team, the closing agent), the timeline rows (`thread_event`, with the earlier
   `closed` event struck out on reopen), the referral to the previous assignee on close, and the draft clean-up.
-- **Not done yet, on purpose**: e-mail (notices to the user, collaborators and staff, auto-replies; nothing is sent, so
-  an agent's reply is stored but not mailed), the ticket lock is only respected (409 when someone else holds a live
+- **Not done yet, on purpose**: e-mail other than the reply (below), the ticket lock is only respected (409 when someone else holds a live
   one), not taken, rich-text bodies and attachments (bodies are plain text, stored as format `text`, like the React
   panel's plain mode), required-on-close custom fields, the recipients choice of a reply, plugin signals and webhooks.
   Transfer, merge, delete, field edits, requester and collaborators, and canned-response text are the next routes.
 - **Grants**: UPDATE on `ticket` and `thread`, INSERT on `thread_entry`, INSERT and UPDATE on `thread_event`, INSERT
   and DELETE on `thread_referral`, DELETE on `draft`.
+
+### E-mail (`api/mail/`)
+
+- A reply (`POST /tickets/{id}/entries`, `type: response`, with `reply_to` `all|user|none` and `signature`
+  `none|mine|dept`) is e-mailed like `Ticket::postReply()` does: the `ticket.reply` template of the department's
+  template group (variables `%{ticket.*}`, `%{recipient.name.first}`, `%{response}`, `%{signature}`, `%{company.name}`,
+  `%{recipient.ticket_link}` ...), To the user, Cc the active collaborators, From the department's address, Message-ID,
+  reply-separator and text/HTML parts as osTicket builds them. The answer carries `mail.sent` (`true`, `false` when
+  no SMTP account accepted it, `null` when none was wanted); a mail failure is logged and never undoes the stored reply.
+- **SMTP accounts** are the ones set in Admin Panel > Emails: the sending address's own account, then the default
+  one; basic and no authentication. OAuth2 accounts are skipped (logged). There is **no PHP `mail()` fallback**: with
+  no working SMTP account nothing is sent. The server certificate is verified (PHP does not); set
+  `OST_SMTP_VERIFY_CERT=0` for a self-signed relay.
+- **SECRET_SALT** is read from `ost-config.php`, mounted read-only (`OST_CONFIG_FILE`, default
+  `/var/osticket-config/ost-config.php`; compose mounts the `osticket_config` volume), or set as `OST_SECRET_SALT`.
+  It opens the stored SMTP passwords (`Crypto::decrypt`, checked against PHP-made ciphertext), signs Message-IDs
+  (so the PHP mail fetcher still threads the user's answers) and the client-portal links in the mail (checked: the PHP
+  accepts the tokens issued here). `OST_MAIL_ENABLED=0` stops all sending.
+- Not sent yet: auto-replies, collaborator notices, staff alerts (new note, assignment, transfer), attachments and
+  inline images, per-recipient copies; the recipients choice is not stored on the entry (`thread_entry.recipients`).
 
 ### Behind the web container (the reverse proxy)
 

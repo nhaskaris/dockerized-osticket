@@ -23,11 +23,15 @@ services:
       # Argon2id for agent passwords (old bcrypt ones are upgraded at the next sign-in). The web container of this
       # repository reads them; an older web image cannot, so leave this at 1 once agents have signed in here.
       - OST_ARGON2_PASSWORDS=${BACKEND_ARGON2_PASSWORDS:-1}
+      - OST_MAIL_ENABLED=${BACKEND_MAIL_ENABLED:-1}
       - DB_HOST=db
       - DB_NAME=${MYSQL_DATABASE}
       - DB_USER=${BACKEND_DB_USER:?set BACKEND_DB_USER in .env}
       - DB_PASSWORD=${BACKEND_DB_PASSWORD:?set BACKEND_DB_PASSWORD in .env}
       - TZ=${TZ}
+    # SECRET_SALT is read from here (read-only) to open the stored SMTP passwords and sign Message-IDs / ticket links
+    volumes:
+      - osticket_config:/var/osticket-config:ro
     # Only this machine can reach it directly (for tests); the public way in is the web container's /api/v1/
     ports:
       - "127.0.0.1:${BACKEND_PORT:-8000}:8000"

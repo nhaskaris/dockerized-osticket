@@ -71,6 +71,11 @@ DATABASES = {
 }
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 # osTicket's table prefix (migrate-to-docker.sh keeps the old site's; the Docker install uses ost_)
+# ost-config.php, mounted read-only, is where SECRET_SALT is read from (mail passwords and Message-IDs)
+OST_CONFIG_FILE = os.environ.get("OST_CONFIG_FILE", "/var/osticket-config/ost-config.php")
+OST_SECRET_SALT = os.environ.get("OST_SECRET_SALT", "")  # overrides the file
+OST_MAIL_ENABLED = env_bool("OST_MAIL_ENABLED", True)
+OST_SMTP_VERIFY_CERT = env_bool("OST_SMTP_VERIFY_CERT", True)
 OST_TABLE_PREFIX = os.environ.get("OST_TABLE_PREFIX", "ost_")
 
 AUTH_PASSWORD_VALIDATORS = [

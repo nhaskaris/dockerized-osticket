@@ -6,3 +6,4 @@ mysqlclient>=2.2
 gunicorn>=23
 argon2-cffi>=23.1         # password hashing
 bcrypt>=4.2               # checks the agents' existing osTicket password hashes ($2a$/$2y$), read-only
+cryptography>=44             # reads the SMTP passwords osTicket stores (AES-128-CBC), nothing else

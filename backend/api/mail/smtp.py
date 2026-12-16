@@ -1,0 +1,130 @@
+"""Sending through the SMTP accounts osTicket has configured (Admin Panel > Emails).
+
+Order, as Mailer::__construct() builds it: the SMTP account of the sending address, then the default one
+(Settings > Emails > default MTA). Basic and no authentication work; OAuth2 accounts are skipped with a log line.
+PHP does not verify the server certificate; here it is verified unless `OST_SMTP_VERIFY_CERT` is 0.
+"""
+
+import hashlib
+import logging
+import re
+import smtplib
+import ssl
+from dataclasses import dataclass
+from email.message import EmailMessage
+
+from django.conf import settings
+
+from osticket.models import Config, EmailAccount
+
+from .secrets import SecretMissing, decrypt
+
+log = logging.getLogger("api.mail")
+TIMEOUT = 30
+
+
+class Unsupported(Exception):
+    pass
+
+
+@dataclass
+class Account:
+    id: int
+    host: str
+    port: int
+    security: str | None  # "ssl", "tls" or None
+    username: str | None
+    password: str | None
+    allow_spoofing: bool
+    address: str
+
+
+def connection(host: str, port: int) -> tuple[str, str | None]:
+    """AccountSetting: a "ssl://" or "tls://" prefix wins, otherwise the standard ports decide."""
+    security = None
+    if found := re.match(r"^(ssl|tls|plain)://(.+)$", host, re.IGNORECASE):
+        scheme, host = found.group(1).lower(), found.group(2)
+        security = None if scheme == "plain" else scheme
+    elif port in (465, 993, 995):
+        security = "ssl"
+    elif port == 587:
+        security = "tls"
+    return host, security
+
+
+def _basic_credentials(holder: EmailAccount) -> tuple[str, str]:
+    namespace = f"email.{holder.email_id}.account.{holder.pk}"
+    values = dict(Config.objects.filter(namespace=namespace, key__in=["username", "passwd"]).values_list("key", "value"))
+    if "username" not in values or "passwd" not in values:
+        raise SecretMissing(f"no credentials stored for {namespace}")
+    # osTicket passes md5(username . namespace) as the sub key, and the key derivation hashes it once more
+    password = decrypt(values["passwd"], hashlib.md5((values["username"] + namespace).encode(), usedforsecurity=False).hexdigest())
+    if password is None:
+        raise SecretMissing(f"the password of {namespace} cannot be decrypted (is SECRET_SALT the site's?)")
+    return values["username"], password
+
+
+def load(account: EmailAccount) -> Account:
+    kind = (account.auth_bk or "").split(":")[0]
+    holder = account
+    if kind == "mailbox":
+        holder = EmailAccount.objects.filter(email_id=account.email_id, type="mailbox").first() or account
+        kind = (holder.auth_bk or "").split(":")[0]
+    username = password = None
+    if kind == "basic":
+        username, password = _basic_credentials(holder)
+    elif kind != "none":
+        raise Unsupported(f"sign-in method {account.auth_bk!r} is not supported yet")
+    host, security = connection(account.host, int(account.port or 0))
+    return Account(account.pk, host, int(account.port or 25), security, username, password,
+                   bool(account.allow_spoofing), account.email.email if account.email else "")
+
+
+def accounts_for(email_id: int | None) -> list[EmailAccount]:
+    found: dict[int, EmailAccount] = {}
+    wanted = EmailAccount.objects.filter(type="smtp", active=1).select_related("email")
+    if email_id and (own := wanted.filter(email_id=email_id).first()):
+        found[own.pk] = own
+    default_id = int(Config.objects.filter(namespace="core", key="default_smtp_id").values_list("value", flat=True).first() or 0)
+    if default_id and (default := wanted.filter(pk=default_id).first()):
+        found.setdefault(default.pk, default)
+    return list(found.values())
+
+
+def deliver(account: Account, message: EmailMessage, recipients: list[str], envelope_from: str) -> None:
+    context = ssl.create_default_context()
+    if not settings.OST_SMTP_VERIFY_CERT:
+        context.check_hostname = False
+        context.verify_mode = ssl.CERT_NONE
+    if account.security == "ssl":
+        client = smtplib.SMTP_SSL(account.host, account.port, timeout=TIMEOUT, context=context)
+    else:
+        client = smtplib.SMTP(account.host, account.port, timeout=TIMEOUT)
+    with client:
+        client.ehlo()
+        if account.security == "tls":
+            client.starttls(context=context)
+            client.ehlo()
+        if account.username:
+            client.login(account.username, account.password or "")
+        client.send_message(message, from_addr=envelope_from, to_addrs=recipients)
+
+
+def send(email_id: int | None, message: EmailMessage, recipients: list[str], envelope_from: str) -> bool:
+    """Try each account in turn; True when one accepted the message. Failures are logged, never raised."""
+    for row in accounts_for(email_id):
+        try:
+            account = load(row)
+            if not account.allow_spoofing and account.address and account.address.lower() != _address(message["From"]):
+                message["Sender"] = account.address
+            deliver(account, message, recipients, envelope_from)
+            return True
+        except (Unsupported, SecretMissing, OSError, smtplib.SMTPException) as exc:
+            log.error("Unable to email via SMTP %s: %s", row.host, exc)
+    log.error("No SMTP account could send the message %s", message["Message-ID"])
+    return False
+
+
+def _address(header) -> str:
+    found = re.search(r"<([^>]+)>", str(header))
+    return (found.group(1) if found else str(header)).lower()
