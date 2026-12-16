@@ -1,3 +1,10 @@
+import logging
+from datetime import UTC, datetime
+from types import SimpleNamespace
+
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError as DjangoValidationError
+from django.db import DatabaseError
 from django.db.models import Q
 from django.middleware.csrf import get_token
 from rest_framework import serializers, status
@@ -9,11 +16,13 @@ from rest_framework.views import APIView
 from osticket.models import Config, Department, Staff, Thread, ThreadEntry, Ticket, TicketPriority
 
 from . import throttle
-from .auth import StaffSessionAuthentication, enforce_csrf, sign_in, sign_out
+from .auth import StaffSessionAuthentication, enforce_csrf, fingerprint, sign_in, sign_out
 from .clientip import client_ip
-from .passwords import check_password
+from .passwords import hash_new, verify
 from .problems import Problem
 from .visibility import department_ids, visible_tickets
+
+log = logging.getLogger("api.auth")
 
 # ---------------------------------------------------------------- who am I
 
@@ -75,6 +84,17 @@ def unsupported_reason(staff: Staff) -> str | None:
     return None
 
 
+def upgrade_hash(staff: Staff, new_hash: str) -> None:
+    """Store the stronger hash of a password just proved right. Only if the stored hash is still the one that was
+    checked, so a password changed a moment ago is never overwritten. Failing to store it (the database user may
+    not be allowed to) must not stop the sign-in: the old hash simply stays and is tried again next time."""
+    try:
+        if Staff.objects.filter(pk=staff.pk, passwd=staff.passwd).update(passwd=new_hash):
+            staff.passwd = new_hash
+    except DatabaseError:
+        log.warning("could not store the upgraded password hash of agent %s", staff.pk, exc_info=True)
+
+
 class SessionCreate(APIView):
     """POST /auth/sessions: sign in with the agent's osTicket user name (or email) and password."""
 
@@ -92,8 +112,8 @@ class SessionCreate(APIView):
             if throttle.over_limit(throttle.counts(username, ip, window), maximum):
                 raise Problem(429, "too-many-attempts", "Maximum failed login attempts reached. Try again later.")
             staff = find_staff(username)
-            ok = check_password(password, staff.passwd if staff else None)
-            if not (ok and staff and staff.isactive):
+            verdict = verify(password, staff.passwd if staff else None)
+            if not (verdict.ok and staff and staff.isactive):
                 throttle.counts(username, ip, window, strike=True)
                 raise Problem(401, "invalid-credentials", "Invalid login")
             throttle.clear_account(username, ip, window)
@@ -101,6 +121,8 @@ class SessionCreate(APIView):
             raise Problem(503, "unavailable", "Sign-in is not available right now") from None
         if reason := unsupported_reason(staff):
             raise Problem(403, "sign-in-not-supported", reason + " Sign in on the classic panel for now.")
+        if verdict.new_hash:
+            upgrade_hash(staff, verdict.new_hash)
         sign_in(request._request, staff)
         response = Response(me_payload(staff), status=status.HTTP_201_CREATED)
         response["Location"] = "/api/v1/auth/sessions/current"
@@ -121,6 +143,52 @@ class SessionCurrent(APIView):
 class Me(APIView):
     def get(self, request):
         return Response(me_payload(request.user.staff))
+
+
+class PasswordInput(serializers.Serializer):
+    current_password = serializers.CharField(max_length=128, trim_whitespace=False)
+    new_password = serializers.CharField(max_length=128, trim_whitespace=False)
+
+
+class MePassword(APIView):
+    """PUT /me/password: the agent chooses a new password (hashed here with Argon2id)."""
+
+    def put(self, request):
+        data = PasswordInput(data=request.data)
+        data.is_valid(raise_exception=True)
+        current, new = data.validated_data["current_password"], data.validated_data["new_password"]
+        staff = request.user.staff
+        ip = client_ip(request)
+        try:
+            maximum, window = throttle.settings_from_admin()
+            if throttle.over_limit(throttle.counts(staff.username, ip, window), maximum):
+                raise Problem(429, "too-many-attempts", "Too many wrong passwords. Try again later.")
+            if not verify(current, staff.passwd).ok:
+                throttle.counts(staff.username, ip, window, strike=True)
+                raise serializers.ValidationError({"current_password": ["The current password is not right."]})
+        except throttle.ThrottleUnavailable:
+            raise Problem(503, "unavailable", "Changing the password is not available right now") from None
+        if new == current:
+            raise serializers.ValidationError({"new_password": ["Choose a password you do not use already."]})
+        who = SimpleNamespace(username=staff.username, first_name=staff.firstname, last_name=staff.lastname,
+                              email=staff.email)
+        try:
+            validate_password(new, user=who)
+        except DjangoValidationError as exc:
+            raise serializers.ValidationError({"new_password": list(exc.messages)}) from None
+        new_hash = hash_new(new)
+        now = datetime.now(UTC)
+        try:
+            changed = Staff.objects.filter(pk=staff.pk, passwd=staff.passwd).update(
+                passwd=new_hash, change_passwd=False, passwdreset=now, updated=now)
+        except DatabaseError:
+            log.exception("could not store the new password of agent %s", staff.pk)
+            raise Problem(503, "unavailable", "Changing the password is not available right now") from None
+        if not changed:
+            raise Problem(409, "conflict", "The password was changed in the meantime. Sign in again.")
+        staff.passwd = new_hash
+        request._request.session["fp"] = fingerprint(staff)  # this session stays valid, every other one ends
+        return Response(status=status.HTTP_204_NO_CONTENT)
 
 
 # ---------------------------------------------------------------- tickets

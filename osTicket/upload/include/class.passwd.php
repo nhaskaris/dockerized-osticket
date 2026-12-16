@@ -21,7 +21,13 @@ define('DEFAULT_WORK_FACTOR',8);
 class Passwd {
 
     static function cmp($passwd,$hash,$work_factor=0){
-        
+
+        // Argon2 hashes are written by the Django backend (backend/api/passwords.py). PHP reads them with its
+        // own password_verify(); new hashes made here stay bcrypt, the backend upgrades them at the next sign-in.
+        if (is_string($hash) && strncmp($hash, '$argon2', 7) === 0)
+            return is_string($passwd) && function_exists('password_verify')
+                && password_verify($passwd, $hash);
+
         if($work_factor < 4 || $work_factor > 31)
             $work_factor=DEFAULT_WORK_FACTOR;
 

@@ -58,23 +58,37 @@ Built so far, following `docs/rest-api.md` (errors are `application/problem+json
 | `POST /api/v1/auth/sessions` | sign in with `{"username", "password"}` (the user name or the email); 201 + the agent |
 | `DELETE /api/v1/auth/sessions/current` | sign out |
 | `GET /api/v1/me` | who is signed in, their departments |
+| `PUT /api/v1/me/password` | the agent chooses a new password: `{"current_password", "new_password"}`; 204 |
 | `GET /api/v1/tickets` | the tickets the agent may see; `?status=open\|closed\|any`, `assignee=me\|<id>`, `q=`, `ordering=-created`, `page`, `page_size` (at most 100) |
 | `GET /api/v1/tickets/{id}` | one ticket with its conversation; a ticket the agent may not see is a 404 |
 
 - **Passwords** are checked against the hashes osTicket already stores (bcrypt, `$2a$`/`$2y$`), so agents keep
-  their passwords. Nothing is written back: no re-hashing, no `lastlogin`. Other formats (old MD5, phpass portable)
-  are refused. Agents with two-factor, an external sign-in (LDAP, SSO) or a forced password change get a
+  their passwords, and **upgraded to Argon2id** (Django's hasher, the OWASP first choice) the first time the agent
+  signs in here: the hash is replaced only if it is still the one that was checked, and if the database refuses
+  the write the sign-in still works and the old hash stays. A new password (`PUT /me/password`) is always Argon2id,
+  checked with Django's validators (12 characters at least, not a common or all-numeric one, not like the user
+  name), and ends the agent's other sessions. Argon2 hashes with settings weaker than today's are renewed the same
+  way. Nothing else is written (no `lastlogin`). Other formats (old MD5, phpass portable) are refused. Agents with two-factor, an external sign-in (LDAP, SSO) or a forced password change get a
   `403 sign-in-not-supported` and keep using the classic panel for now.
 - **Session**: a signed cookie (`ost_api_session`, HttpOnly, Secure, SameSite=Lax) that holds only the agent id, the
   sign-in time and a fingerprint of the password hash. Every request reads the agent again, so a changed password or a
   locked account ends the session at once; it lasts 8 hours idle and 24 hours at most. There is no session table, so
   the database user needs no extra rights; the price is that a copy of a cookie taken before sign-out stays valid
   until then (a server-side session table can replace this later without changing the routes).
+- **Argon2 and the PHP panel**: the hash is stored as the standard `$argon2id$v=19$...` string (not with Django's
+  own `argon2` prefix), and `osTicket/upload/include/class.passwd.php` reads it with PHP's `password_verify()`, so an
+  agent whose hash was upgraded still signs in on the classic panel; a password changed there is written as bcrypt
+  again and upgraded at the next sign-in here. The switch is `OST_ARGON2_PASSWORDS` (compose: `BACKEND_ARGON2_PASSWORDS`,
+  on there; off in the code). **Going back to an older web image after agents signed in here locks those agents out
+  of the PHP panel** (their hash is Argon2 and that PHP cannot read it); then set a new password on them in the
+  database or keep the new image. Hashing needs about 100 MiB of memory per sign-in.
+- **Grants for this**: besides SELECT, the database user needs INSERT, UPDATE, DELETE on `config` and UPDATE on four
+  columns of the staff table:
+  `GRANT UPDATE (passwd, change_passwd, passwdreset, updated) ON <database>.<prefix>staff TO '<user>'@'%';`
 - **CSRF**: unsafe requests (and the sign-in) need the `X-CSRFToken` header with the token from `auth/config`.
 - **Failed sign-ins** are counted in osTicket's `config` table (namespace `security.login.api.staff.*`), with the
   limits from Admin Panel > Settings > Access, shared by all workers. If that table cannot be written the sign-in
-  is refused. **The database user therefore needs INSERT, UPDATE and DELETE on the `config` table**, besides SELECT:
-  `GRANT INSERT, UPDATE, DELETE ON <database>.<prefix>config TO '<user>'@'%';`
+  is refused (grants below).
 - **Who sees which ticket** follows `Staff::getTicketsVisibility()` of the PHP code: assigned to the agent or their
   team (open or closed), or in one of their departments (primary, extra, managed, and sub-departments), unless the
   agent is limited to assigned tickets. Tickets only visible through a *referral* are not shown yet, so the new list

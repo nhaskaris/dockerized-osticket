@@ -79,6 +79,10 @@ AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 ]
+# Agent passwords are written as Argon2id (api/passwords.py) once this is on. The PHP panel must then be the
+# version that reads Argon2 (it is, in this repository), so docker-compose.backend.yml turns it on and the
+# code itself defaults to off.
+ARGON2_PASSWORDS = env_bool("OST_ARGON2_PASSWORDS", False)
 PASSWORD_HASHERS = [
     "django.contrib.auth.hashers.Argon2PasswordHasher",
     "django.contrib.auth.hashers.PBKDF2PasswordHasher",  # accepted so older hashes can be upgraded on login
