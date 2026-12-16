@@ -1,0 +1,13 @@
+import pytest
+from django.apps import apps
+from django.db import connection
+
+
+@pytest.fixture(scope="session")
+def django_db_setup(django_db_setup, django_db_blocker):
+    """The osTicket models are managed = False, so Django does not create their tables. For the tests they
+    are created from the models in the throwaway SQLite database (the shape of the real tables is checked
+    separately against tests/fixtures/osticket-schema.sql)."""
+    with django_db_blocker.unblock(), connection.schema_editor() as editor:
+        for model in apps.get_app_config("osticket").get_models():
+            editor.create_model(model)

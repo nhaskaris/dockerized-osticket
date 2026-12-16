@@ -26,11 +26,33 @@ curl http://127.0.0.1:8000/healthz     # {"status": "ok"}
 curl http://127.0.0.1:8000/readyz      # {"status": "ok"} when the database answers
 ```
 
+## Models of the existing tables
+
+`osticket/` holds Django models for the tables osTicket already has, so the backend reads and writes the same
+database. So far the ticket flow: tickets (with the subject from `ticket__cdata`), statuses, priorities, threads,
+entries, events, collaborators, users, organizations, agents, teams, roles, departments, help topics, SLA plans,
+forms and their answers, files and attachments (30 tables).
+
+- Every model is `managed = False`: Django never creates or alters these tables, the PHP site owns the schema.
+  A test fails if a migration appears for them.
+- Table names are written without the prefix; `OST_TABLE_PREFIX` (default `ost_`) adds it, so a site migrated with
+  another prefix works.
+- osTicket has no database foreign keys and stores "no related row" as `0`. `LegacyForeignKey` hides that:
+  `ticket.staff` is `None` for an unassigned ticket, and setting it to `None` writes `0` again. Filter the
+  unassigned with `staff_id=0`, not `staff__isnull=True`.
+- `tests/fixtures/osticket-schema.sql` is a `mysqldump --no-data` of an installed osTicket; `tests/test_osticket_schema.py`
+  checks every model column against it (name, kind, length, NULL, primary key) without a database.
+  Regenerate it from a real install when the PHP schema changes.
+- Other tables (tasks, canned responses, queues, knowledge base, settings, ...) get their models when the routes
+  that need them move.
+- Dates are read as UTC, which is how osTicket writes them; this was not yet checked against a site whose
+  database time zone differs.
+
 ## Checks (also run by GitHub on every change and weekly)
 
 ```bash
 pip install --require-hashes -r requirements.txt -r requirements-dev.txt
-ruff check . && bandit -q -r config core tools -c pyproject.toml
+ruff check . && bandit -q -r config core osticket tools -c pyproject.toml
 pip-audit -r requirements.txt --require-hashes --disable-pip
 python -m pytest
 ```

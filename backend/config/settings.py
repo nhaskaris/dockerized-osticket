@@ -36,6 +36,7 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "rest_framework",
     "core",
+    "osticket",
 ]
 
 MIDDLEWARE = [
@@ -68,6 +69,8 @@ DATABASES = {
     }
 }
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+# osTicket's table prefix (migrate-to-docker.sh keeps the old site's; the Docker install uses ost_)
+OST_TABLE_PREFIX = os.environ.get("OST_TABLE_PREFIX", "ost_")
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
