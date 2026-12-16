@@ -142,7 +142,11 @@ def test_merge_folds_the_conversation_into_the_parent(w):
     assert Thread.objects.get(pk=w["th2"].pk).object_type == "C"
     assert ThreadCollaborator.objects.filter(thread=w["th1"], user=w["bob"]).exists()
     assert {e.event.name for e in ThreadEvent.objects.all()} >= {"merged"}
-    assert c.post(url(w["t1"], "/merge"), {"mode": "combine", "tickets": [w["t2"].number]}, format="json").status_code == 422
+    # sending the same child again changes nothing; a merged child cannot be moved to another parent
+    assert c.post(url(w["t1"], "/merge"), {"mode": "combine", "tickets": [w["t2"].number]}, format="json").status_code == 200
+    third = f.ticket("Third", w["support"], user=w["karen"])
+    assert c.post(url(third, "/merge"), {"mode": "link", "tickets": [w["t2"].number]}, format="json").status_code == 422
+    assert c.post(url(w["t2"], "/merge"), {"mode": "link", "tickets": [third.number]}, format="json").status_code == 422  # a child cannot lead
 
 
 def test_link_and_unlink(w):
@@ -270,3 +274,50 @@ def test_deleting_a_merged_child_and_then_the_parent(w):
     t1 = Ticket.objects.get(pk=w["t1"].pk)
     assert not t1.flags & 0x10 and ThreadEntry.objects.filter(thread=w["th1"], body="Other").exists()  # the parent keeps what was folded in
     assert c.delete(url(w["t1"])).status_code == 204
+
+
+def test_regrouping_existing_links_and_merges(w):
+    c = login(w["ann"])
+    t3 = f.ticket("Third", w["support"], user=w["karen"])
+    t4 = f.ticket("Fourth", w["support"], user=w["karen"])
+    for t in (t3, t4):
+        Thread.objects.create(object_id=t.pk, object_type="T", created=f.NOW)
+    link = lambda parent, nums: c.post(url(parent, "/merge"), {"mode": "link", "tickets": nums}, format="json")  # noqa: E731
+    assert link(w["t1"], [w["t2"].number]).status_code == 200
+    assert link(w["t1"], [t3.number]).status_code == 200  # adding to an existing group
+    assert sorted(Ticket.objects.filter(ticket_pid=w["t1"].pk).values_list("pk", flat=True)) == sorted([w["t2"].pk, t3.pk])
+    assert link(t4, [t3.number]).status_code == 200  # moving a linked ticket to another parent
+    assert Ticket.objects.get(pk=t3.pk).ticket_pid_id == t4.pk
+    assert [c.pk for c in Ticket.objects.filter(ticket_pid=w["t1"].pk)] == [w["t2"].pk]
+    assert link(w["t1"], [t4.number]).status_code == 422  # t4 leads a group of its own
+    # a link group becomes a merge: the old children come along
+    r = c.post(url(w["t1"], "/merge"), {"mode": "separate", "tickets": []}, format="json")
+    assert r.status_code == 200, r.content
+    t1, t2 = Ticket.objects.get(pk=w["t1"].pk), Ticket.objects.get(pk=w["t2"].pk)
+    assert t2.ticket_pid_id == t1.pk and t1.flags & 0x2 and t2.flags & 0x2 and not t1.flags & 0x8
+    assert ThreadEntry.objects.get(body="Other").thread_id == w["th1"].pk
+    # switching between separate and combine
+    assert c.post(url(w["t1"], "/merge"), {"mode": "combine", "tickets": []}, format="json").status_code == 200
+    t1.refresh_from_db()
+    t2.refresh_from_db()
+    assert t1.flags & 0x1 and not t1.flags & 0x2 and t2.flags & 0x1
+    # and a merged group cannot become links
+    assert link(w["t1"], []).status_code == 422
+    assert c.post(url(w["t1"], "/merge"), {"mode": "combine", "tickets": [t4.number]}, format="json").status_code == 422  # t4 leads a group
+
+
+def test_relations(w):
+    from osticket.models import Task, TaskCdata
+    c = login(w["ann"])
+    c.post(url(w["t1"], "/merge"), {"mode": "link", "tickets": [w["t2"].number]}, format="json")
+    task = Task.objects.create(object_id=w["t1"].pk, object_type="T", number="7", dept=w["support"], staff=w["ann"], team=None, lock=None,
+                               flags=1, duedate=None, closed=None, created=f.NOW, updated=f.NOW)
+    TaskCdata.objects.create(task=task, title="Call the customer")
+    ThreadCollaborator.objects.create(thread=w["th1"], user=w["bob"], flags=3, role="M", created=f.NOW, updated=f.NOW)
+    r = c.get(url(w["t1"], "/relations")).json()
+    assert r["family"]["type"] == "link" and [x["number"] for x in r["family"]["children"]] == [w["t2"].number] and r["family"]["parent"] is None
+    assert r["tasks"][0]["title"] == "Call the customer" and r["tasks"][0]["open"] and r["banned"] is False
+    assert r["can"]["merge"] and not r["can"]["overdue"] and [x["user"]["name"] for x in r["collaborators"]] == ["Bob Copy"]
+    child = c.get(url(w["t2"], "/relations")).json()
+    assert child["family"]["parent"]["number"] == w["t1"].number and child["family"]["children"] == []
+    assert c.get(url(w["t1"], "/relations").replace(str(w["t1"].pk), "9999")).status_code == 404

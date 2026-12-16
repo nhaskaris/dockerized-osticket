@@ -1,7 +1,11 @@
 """Merging and linking tickets (Ticket::merge(), Ticket::unlink()).
 
-Covers the usual case: tickets that are not yet part of a merge or a link. A ticket that already is must be
-unlinked first (answered with 422); the classic panel's re-parenting of existing groups is not ported.
+Also re-organises existing groups, as Ticket::manageMerge() does:
+  - more tickets can be added to a group's parent (the group takes the new mode),
+  - the mode of a merged group can be switched between combine and separate (send no tickets),
+  - a link group can be turned into a merge (its children are carried over),
+  - a ticket linked to another parent is moved to this one.
+A merged child (its conversation is folded into the parent) cannot be moved or turned back into a link: 422.
 """
 
 import json
@@ -36,10 +40,6 @@ def _set_type(ticket: Ticket, mode: str, *, parent: bool) -> None:
     ticket.save()
 
 
-def _in_relation(ticket: Ticket) -> bool:
-    return bool(ticket.ticket_pid_id) or bool(ticket.flags & FLAG_PARENT)
-
-
 def _label(ticket: Ticket) -> dict:
     return {"ticket": f"Ticket #{ticket.number}", "id": ticket.pk}
 
@@ -60,14 +60,33 @@ def merge(parent: Ticket, numbers: list[str], mode: str, participants: str, clos
             continue
         actions.require(ticket_permissions(staff, child), needed)
         children.append(child)
-    if not children:
+    group, was_link = _group(parent)
+    if parent.ticket_pid_id:
+        raise Problem(422, "already-related", f"Ticket #{parent.number} is a child of another ticket; unlink it first")
+    if group and was_link != (mode == "link"):
+        if not was_link:
+            raise Problem(422, "already-related", "A merged group cannot be turned into links")
+        # link -> merge: the old children come along, the links are dissolved first
+        children = group + [c for c in children if c.pk not in {g.pk for g in group}]
+        for old in group:
+            _detach(old, parent, staff)
+        group = []
+    carried = {c.pk for c in group}
+    fresh_children = [c for c in children if c.pk not in carried]
+    for child in fresh_children:
+        if child.flags & FLAG_PARENT:
+            raise Problem(422, "already-related", f"Ticket #{child.number} has tickets of its own; unlink it first")
+        if child.ticket_pid_id:
+            if child.flags & FLAG_LINKED:  # moving a linked ticket to this parent
+                _detach(child, Ticket.objects.get(pk=child.ticket_pid_id), staff)
+            else:
+                raise Problem(422, "already-related", f"Ticket #{child.number} is merged into another ticket")
+    if not fresh_children and not group:
         raise Problem(422, "invalid", "Select at least one ticket")
-    for ticket in [parent, *children]:
-        if _in_relation(ticket):
-            raise Problem(422, "already-related", f"Ticket #{ticket.number} is already merged or linked; unlink it first")
     event = "linked" if mode == "link" else "merged"
     parent_thread = thread_of(parent)
-    for index, child in enumerate(children, start=1):
+    start = max([c.sort for c in group] + [0]) + 1
+    for index, child in enumerate(fresh_children, start=start):
         log_event(parent, staff, event, _label(child))
         log_event(child, staff, event, _label(parent))
         child.ticket_pid_id = parent.pk
@@ -83,6 +102,30 @@ def merge(parent: Ticket, numbers: list[str], mode: str, participants: str, clos
             log_event(parent, staff, "referred", {"dept": child.dept_id})
         if mode != "link":
             _fold_thread(parent, child, parent_thread, participants, staff, close_status)
+    for old in group:  # an existing group takes the (possibly new) combine/separate type
+        _set_type(old, mode, parent=False)
+    _set_type(parent, mode, parent=True)
+
+
+def _group(parent: Ticket) -> tuple[list[Ticket], bool]:
+    """The children of a group parent, and whether it is a link group."""
+    if not parent.flags & FLAG_PARENT:
+        return [], False
+    return list(Ticket.objects.filter(ticket_pid=parent.pk)), bool(parent.flags & FLAG_LINKED)
+
+
+def _detach(child: Ticket, parent: Ticket, staff: Staff) -> None:
+    """Take one linked ticket out of its group; the parent stops being one when it has no children left."""
+    child.ticket_pid = None
+    child.sort = 1
+    child.flags &= ~FLAG_LINKED
+    child.save()
+    log_event(child, staff, "unlinked", _label(parent))
+    log_event(parent, staff, "unlinked", _label(child))
+    parent = Ticket.objects.get(pk=parent.pk)
+    if not Ticket.objects.filter(ticket_pid=parent.pk).exists():
+        parent.flags &= ~(FLAG_LINKED | FLAG_PARENT)
+        parent.save()
 
 
 def _fold_thread(parent: Ticket, child: Ticket, parent_thread: Thread, participants: str, staff: Staff,
@@ -122,12 +165,4 @@ def unlink(ticket: Ticket, staff: Staff) -> None:
     parent = ticket if ticket.flags & FLAG_PARENT else Ticket.objects.get(pk=ticket.ticket_pid_id)
     children = list(Ticket.objects.filter(ticket_pid=parent.pk)) if ticket.flags & FLAG_PARENT else [ticket]
     for child in children:
-        child.ticket_pid = None
-        child.sort = 1
-        child.flags &= ~FLAG_LINKED
-        child.save()
-        log_event(child, staff, "unlinked", _label(parent))
-        log_event(parent, staff, "unlinked", _label(child))
-    if not Ticket.objects.filter(ticket_pid=parent.pk).exists():
-        parent.flags &= ~(FLAG_LINKED | FLAG_PARENT)
-        parent.save()
+        _detach(child, parent, staff)

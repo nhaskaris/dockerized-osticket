@@ -111,8 +111,12 @@ Built so far, following `docs/rest-api.md` (errors are `application/problem+json
     `GET|POST /tickets/{id}/collaborators`, `DELETE /tickets/{id}/collaborators/{user}`, `PATCH` with `is_overdue: true`
     (department manager only).
   - `POST /tickets/{id}/merge` (`mode` `combine|separate|link`, `tickets` = numbers, `participants`, `close_children_status`)
-    and `DELETE /tickets/{id}/merge` (unlink). Only tickets that are not part of a merge or link yet; re-parenting an existing
-    group is answered with 422.
+    and `DELETE /tickets/{id}/merge` (unlink). Existing groups can be re-organised as in the classic panel: more tickets
+    added to a parent, a linked ticket moved to another parent, a link group turned into a merge (children carried over),
+    and a merged group switched between combine and separate (send `tickets: []`). A merged child cannot be moved, a
+    merged group cannot become links, and a child cannot lead a group (422).
+  - `GET /tickets/{id}/relations`: collaborators, the merge/link `family` (parent, children, type), `tasks` of the ticket,
+    the `banned` flag and what the agent may do (`can`: edit, merge, link, ban, overdue, task).
   - `GET /tickets/{id}/fields` and `PATCH /tickets/{id}/fields/{key}` (`topic`, `sla`, `source`, `duedate` or a form-field id;
     text, memo, yes/no, choices, date and the priority). File and list fields are listed as not editable.
   - `GET /tickets/{id}/canned-responses/{id}` (the text with `%{ticket.*}`, `%{staff.*}` ... filled in).

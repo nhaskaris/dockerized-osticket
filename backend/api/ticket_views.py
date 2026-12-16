@@ -23,7 +23,7 @@ from osticket.models import (
     User,
 )
 
-from . import actions, banlist, create, fields, files, merge
+from . import actions, banlist, create, fields, files, merge, relations
 from . import permissions as perm
 from .clientip import client_ip
 from .mail import notices
@@ -365,7 +365,7 @@ def collaborators(ticket_id: int) -> list[dict]:
 
 class MergeInput(serializers.Serializer):
     mode = serializers.ChoiceField(choices=["combine", "separate", "link"])
-    tickets = serializers.ListField(child=serializers.CharField(max_length=20), min_length=1, max_length=50)
+    tickets = serializers.ListField(child=serializers.CharField(max_length=20), min_length=0, max_length=50)
     participants = serializers.ChoiceField(choices=["parent", "all"], required=False, default="parent")
     close_children_status = serializers.IntegerField(min_value=1, required=False, allow_null=True, default=None)
 
@@ -391,6 +391,14 @@ class TicketMerge(APIView):
         staff = request.user.staff
         merge.unlink(visible_ticket(staff, ticket_id), staff)
         return Response(fresh(staff, ticket_id))
+
+
+class TicketRelations(APIView):
+    """GET /tickets/{id}/relations: collaborators, the merge/link family, tasks, the banned flag, what the agent may do."""
+
+    def get(self, request, ticket_id: int):
+        staff = request.user.staff
+        return Response(relations.payload(staff, visible_ticket(staff, ticket_id)))
 
 
 class TicketItem(TicketDetail, TicketChange, TicketDelete):
