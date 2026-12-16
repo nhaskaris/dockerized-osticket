@@ -101,6 +101,25 @@ def _custom(field: FormField, value, may_edit: bool) -> dict:
                  bool(flags & AGENT_REQUIRED))
 
 
+CLOSE_REQUIRED = 0x4
+
+
+def missing_required_fields(ticket: Ticket) -> list[FormField]:
+    """Ticket::getMissingRequiredFields(): fields marked "required to close" that have no value, leaving out the ones
+    the help topic switched off for this ticket (the "disable" list on the form entry)."""
+    missing = []
+    for entry in FormEntry.objects.filter(object_type="T", object_id=ticket.pk):
+        try:
+            off = {int(i) for i in (json.loads(entry.extra or "{}").get("disable") or [])}
+        except (ValueError, AttributeError):
+            off = set()
+        values = {v.field_id: v.value for v in FormEntryValue.objects.filter(entry=entry)}
+        for field in FormField.objects.filter(form=entry.form_id).order_by("sort", "pk"):
+            if (field.flags or 0) & CLOSE_REQUIRED and field.pk not in off and values.get(field.pk) is None:
+                missing.append(field)
+    return missing
+
+
 def listing(ticket: Ticket, staff: Staff, permissions: set[str]) -> dict:
     may = perm.EDIT in permissions
     head, forms = [], {}

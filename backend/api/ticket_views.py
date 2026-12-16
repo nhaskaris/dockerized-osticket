@@ -179,7 +179,8 @@ class TicketEntries(APIView):
         uploads = files.by_tokens(data.validated_data["attachments"])
         entry = actions.post_entry(
             ticket, kind, data.validated_data["body"], data.validated_data["title"], new_status, staff,
-            ticket_permissions(staff, ticket), client_ip(request), fmt=data.validated_data["format"], files=uploads)
+            ticket_permissions(staff, ticket), client_ip(request), fmt=data.validated_data["format"], files=uploads,
+            reply_to=data.validated_data["reply_to"])
         entry = ThreadEntry.objects.select_related("staff", "user", "thread").get(pk=entry.pk)
         mailed = None
         if kind == "response" and data.validated_data["reply_to"] != "none":
@@ -455,6 +456,10 @@ class NewTicket(serializers.Serializer):
     assignee = AssigneeField(required=False, allow_null=True, default=None)
     duedate = serializers.DateTimeField(required=False, allow_null=True, default=None)
     note = serializers.CharField(required=False, allow_blank=True, default="", max_length=60000)
+    response = serializers.CharField(required=False, allow_blank=True, default="", max_length=60000, trim_whitespace=False)
+    response_format = serializers.ChoiceField(choices=["text", "html"], required=False, default="text")
+    notify = serializers.BooleanField(required=False, default=False)
+    signature = serializers.ChoiceField(choices=["none", "mine", "dept"], required=False, default="none")
     fields = serializers.DictField(child=serializers.JSONField(), required=False, default=dict)
     attachments = serializers.ListField(child=serializers.CharField(max_length=120), required=False, default=list, max_length=20)
 
@@ -474,7 +479,14 @@ class TicketCollection(TicketList):
         if not create.can_create(staff):
             raise actions.denied()
         ticket = create.create(staff, data.validated_data, client_ip(request))
-        response = Response(fresh(staff, ticket.pk), status=status.HTTP_201_CREATED)
+        mailed = None
+        if ticket.reply_entry is not None and data.validated_data["notify"]:
+            entry = ThreadEntry.objects.select_related("staff", "user", "thread").get(pk=ticket.reply_entry.pk)
+            mailed = notices.send_reply(visible_ticket(staff, ticket.pk), entry, staff,
+                                        signature=data.validated_data["signature"], reply_to="all")
+        body = fresh(staff, ticket.pk)
+        body["mail"] = {"sent": mailed}
+        response = Response(body, status=status.HTTP_201_CREATED)
         response["Location"] = f"/api/v1/tickets/{ticket.pk}"
         return response
 

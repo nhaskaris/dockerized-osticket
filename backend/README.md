@@ -137,9 +137,27 @@ Built so far, following `docs/rest-api.md` (errors are `application/problem+json
     It is recomputed when a ticket is opened, reopened, moved to a department with its own SLA, or its SLA or due date
     is edited (which also clears the overdue flag, as `updateEstDueDate()` does). Checked against the 11 PHP-computed
     dates in the local database. A partly-closed holiday is subtracted exactly where the PHP rounds.
-- **Not done yet, on purpose**: e-mail other than the reply (below), required-on-close custom fields, the recipients choice
-  of a reply, plugin signals and webhooks, ticket filters (the ban list is only maintained here, the incoming-mail
-  fetcher still applies it), an organisation's automatic collaborators, the transfer alert, the `response` field of a new ticket.
+  - **Ticket filters** (`api/filters.py`): when an agent opens a ticket, the system ban list and then every active filter
+    with target "Any" or "Web" are applied in execution order (rules: equal, not equal, contains, does not contain, starts
+    with, ends with, regex; "match all" or "any"; "stop on match"). Actions: reject (403), department, help topic,
+    priority, SLA plan, status, agent, team, premade reply (posted as "SYSTEM (Canned Reply)", ticket stays unanswered),
+    no auto-response. What a filter changed is logged as an `edited` event ("Ticket Filter"). The rules see the name,
+    e-mail, subject, message and `field.<id>` values. Regex patterns are admin-written; the text they run against is cut
+    at 100,000 characters.
+  - **Organisations** (new tickets): a requester who is new gets the organisation mapped to their e-mail domain
+    (`example.org`, or `.example.org` for sub-domains); the organisation may add all members or the primary contacts as
+    collaborators (a `collab` event with the organisation) and its account manager may be assigned (after a filter's and
+    the help topic's choice). The help topic's default agent/team is also applied now.
+  - **`response` on a new ticket** (`response`, `response_format`, `notify`, `signature`): posted as the first reply when
+    the agent may reply; with `notify` it is mailed and the answer has `mail.sent`.
+  - **Recipients of a reply** are stored on the entry (`thread_entry.recipients`: `{"to": {user id: "Name <addr>"}, "cc":
+    {collaborator id: ...}}`, flags "reply all" or "reply to user"), as the PHP does.
+  - **Required on close**: fields marked so (and not switched off for the ticket by its help topic) must have a value
+    before a ticket can be closed; the ticket answer has `close_blocker` (the reason, or null).
+- **Not done yet, on purpose**: e-mail other than the reply (below), plugin signals and webhooks, the filter actions
+  "send an email" and "use Reply-To" (they belong to the mail fetcher), the new-ticket notice to the requester when
+  *Notify on new staff ticket* is on (a notified `response` is mailed as an ordinary reply), the transfer alert, `note`
+  with an `assignee` is posted as a note (the PHP keeps it as the assignment comment).
 - **Grants** (besides SELECT everywhere): INSERT, UPDATE, DELETE on `ticket`, `thread`, `thread_entry`,
   `thread_collaborator`, `thread_entry_merge`, `form_entry`, `form_entry_values`, `ticket__cdata`, `lock`; INSERT and
   DELETE on `attachment`; INSERT on `file`, `file_chunk`, `user_email`; INSERT and UPDATE on `user`, `thread_event`;

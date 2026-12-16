@@ -12,6 +12,7 @@ from django.db import transaction
 from django.utils import timezone
 
 from osticket.models import (
+    CannedResponse,
     Department,
     Form,
     FormEntry,
@@ -19,11 +20,13 @@ from osticket.models import (
     FormField,
     HelpTopic,
     HelpTopicForm,
+    Organization,
     Sequence,
     Sla,
     Staff,
     StaffDeptAccess,
     Thread,
+    ThreadCollaborator,
     ThreadEntry,
     Ticket,
     TicketCdata,
@@ -33,15 +36,19 @@ from osticket.models import (
     UserEmail,
 )
 
-from . import actions, files, locks, richtext
+from . import actions, files, filters, richtext
 from . import permissions as perm
 from . import sla as sla_module
 from .actions import core_config, log_event
 from .fields import AGENT_REQUIRED, AGENT_VIEW, EXT_STORED, KINDS, _choices
+from .mail import notices
+from .mail.render import NameValue, render
 from .permissions import _perms, ticket_permissions
 from .problems import Problem
 
 ORIGINAL_MESSAGE = 0x1
+ORG_COLLAB_MEMBERS, ORG_COLLAB_PRIMARY, ORG_ASSIGN_MANAGER = 0x1, 0x2, 0x4
+ORG_COLLAB_ANY = ORG_COLLAB_MEMBERS | ORG_COLLAB_PRIMARY
 TOPIC_ACTIVE = 0x2
 TOPIC_CUSTOM_NUMBERS = 0x1
 USER_FORM_ID = 1  # the "Contact Information" form every user has an entry of
@@ -121,7 +128,7 @@ def find_or_create_user(staff: Staff, uid: int | None, name: str, email: str) ->
     if not _staff_perm(staff, "user.create"):
         raise _fail("user", "You do not have permission to create users.")
     now = timezone.now()
-    user = User.objects.create(org=None, default_email=None, status=0, name=name.strip()[:128], created=now, updated=now)
+    user = User.objects.create(org=org_for_domain(email), default_email=None, status=0, name=name.strip()[:128], created=now, updated=now)
     mail = UserEmail.objects.create(user=user, flags=0, address=email)
     user.default_email = mail
     user.save()
@@ -136,12 +143,36 @@ def topic_forms(topic: HelpTopic) -> list[Form]:
     return [f for f in (Form.objects.filter(pk=i).first() for i in ids) if f and f.type != "T"]
 
 
-def _form_values(form: Form, given: dict) -> list[tuple[FormField, str]]:
+def disabled_fields(topic: HelpTopic) -> dict[int, list[int]]:
+    """form id -> ids of the fields this help topic switches off (the "disable" list of its form link)."""
+    out: dict[int, list[int]] = {}
+    for link in HelpTopicForm.objects.filter(topic=topic):
+        try:
+            ids = json.loads(link.extra or "{}").get("disable") or []
+        except (ValueError, AttributeError):
+            ids = []
+        out[link.form_id] = [int(i) for i in ids]
+    return out
+
+
+def org_for_domain(email: str) -> Organization | None:
+    """Organization::forDomain(): "example.org", or ".example.org" for every sub-domain."""
+    domain = email.rpartition("@")[2].lower()
+    if not domain:
+        return None
+    for org in Organization.objects.exclude(domain=""):
+        for mapped in (d.strip().lower() for d in org.domain.split(",")):
+            if mapped and ((mapped.startswith(".") and domain.endswith(mapped)) or domain == mapped):
+                return org
+    return None
+
+
+def _form_values(form: Form, given: dict, off: tuple | list = ()) -> list[tuple[FormField, str]]:
     out = []
     for field in FormField.objects.filter(form=form).order_by("sort", "pk"):
         flags = field.flags or 0
         kind = KINDS.get(field.type)
-        if not flags & AGENT_VIEW or flags & EXT_STORED or field.type in ("thread", "file") or kind is None:
+        if not flags & AGENT_VIEW or flags & EXT_STORED or field.type in ("thread", "file") or kind is None or field.pk in off:
             continue
         raw = given.get(str(field.pk))
         if kind == "bool":
@@ -168,6 +199,9 @@ def create(staff: Staff, data: dict, ip: str) -> Ticket:
         raise Problem(403, "forbidden", "You do not have permission to create tickets")
     if data["source"] not in dict(Ticket.SOURCES):
         raise _fail("source", f"Invalid source given - {data['source']}")
+    assignee = data.get("assignee")
+    if assignee and not any(perm.ASSIGN in p for p in all_role_perms(staff)):
+        raise _fail("assignee", "Action Denied. You are not allowed to assign/reassign tickets.")
     user = find_or_create_user(staff, data.get("user"), data.get("name", ""), data.get("email", ""))
     subject = data["subject"].strip()
     if not subject:
@@ -179,24 +213,44 @@ def create(staff: Staff, data: dict, ip: str) -> Ticket:
     due = data.get("duedate")
     if due and due <= timezone.now():
         raise _fail("duedate", "Due date must be in the future")
+    given = {str(k): v for k, v in (data.get("fields") or {}).items()}
+    ticket_form = Form.objects.filter(type="T").order_by("pk").first()
+    if data.get("priority") and not TicketPriority.objects.filter(pk=data["priority"]).exists():
+        raise _fail("priority", "Invalid selection")
+
+    # ticket filters see the name, address, subject, message and every field value that was typed in
+    address = user.default_email.address if user.default_email else data.get("email", "")
+    seen = {"name": user.name, "email": address, "subject": subject, "body": message.strip()}
+    off = disabled_fields(topic)
+    for form in ([ticket_form] if ticket_form else []) + topic_forms(topic):
+        for fld, text in _form_values(form, given, off.get(form.pk, ())):
+            seen[f"field.{fld.pk}"] = text
+    outcome = filters.evaluate(seen, address)
+    values = outcome.values
+    if "topic" in values and values["topic"] != topic.pk:
+        topic = HelpTopic.objects.get(pk=values["topic"])
+        off = disabled_fields(topic)
 
     now = timezone.now()
+    if "department" in values:
+        dept = Department.objects.get(pk=values["department"])
     dept = dept or (topic.dept if topic.dept_id else None) or Department.objects.get(pk=int(core_config("default_dept_id", 1)))
-    status = (topic.status if topic.status_id else None) or TicketStatus.objects.get(pk=int(core_config("default_ticket_status_id", 1)))
+    status_id = values.get("status") or (topic.status_id or None) or int(core_config("default_ticket_status_id", 1))
+    status = TicketStatus.objects.filter(pk=status_id).first() or TicketStatus.objects.get(pk=int(core_config("default_ticket_status_id", 1)))
     priority = None
-    if data.get("priority"):
-        priority = TicketPriority.objects.filter(pk=data["priority"]).first()
-        if priority is None:
-            raise _fail("priority", "Invalid selection")
+    if wanted_priority := values.get("priority") or data.get("priority"):
+        priority = TicketPriority.objects.filter(pk=wanted_priority).first()
     priority = priority or (topic.priority if topic.priority_id else None) or TicketPriority.objects.get(pk=int(core_config("default_priority_id", 2)))
-    chosen_sla = (dept.sla if dept.sla_id else None) or (topic.sla if topic.sla_id else None) \
-        or Sla.objects.filter(pk=int(core_config("default_sla_id", 0) or 0)).first()
+    # Ticket::create(): a plan from a filter, else the help topic's, wins; then the department's, the topic's, the default
+    trump = values.get("sla") or (topic.sla_id or None)
+    default_sla = Sla.objects.filter(pk=int(core_config("default_sla_id", 0) or 0)).first()
+    chosen_sla = (Sla.objects.filter(pk=trump).first() if trump else None) \
+        or (dept.sla if dept.sla_id else None) or (topic.sla if topic.sla_id else None) or default_sla
 
-    given = {str(k): v for k, v in (data.get("fields") or {}).items()}
-    extra_forms = [(form, _form_values(form, given)) for form in topic_forms(topic)]
-    ticket_form = Form.objects.filter(type="T").order_by("pk").first()
-    head_values = _form_values(ticket_form, given) if ticket_form else []
+    extra_forms = [(form, _form_values(form, given, off.get(form.pk, ())), off.get(form.pk, [])) for form in topic_forms(topic)]
+    head_values = _form_values(ticket_form, given, off.get(ticket_form.pk, ())) if ticket_form else []
     uploads = files.by_tokens(data.get("attachments") or [])
+    organisation = user.org
 
     ticket = Ticket.objects.create(
         number=new_number(topic), user=user, user_email=None, status=status, dept=dept, sla=chosen_sla, topic=topic, staff=None,
@@ -206,7 +260,9 @@ def create(staff: Staff, data: dict, ip: str) -> Ticket:
     thread = Thread.objects.create(object_id=ticket.pk, object_type="T", created=now)
 
     if ticket_form:
-        entry = FormEntry.objects.create(form=ticket_form, object_id=ticket.pk, object_type="T", sort=1, created=now, updated=now)
+        entry = FormEntry.objects.create(
+            form=ticket_form, object_id=ticket.pk, object_type="T", sort=1, created=now, updated=now,
+            extra=json.dumps({"disable": off.get(ticket_form.pk, [])}, separators=(",", ":")))
         for field in FormField.objects.filter(form=ticket_form).order_by("sort", "pk"):
             if field.name == "subject":
                 FormEntryValue.objects.create(entry=entry, field=field, value=subject)
@@ -216,12 +272,22 @@ def create(staff: Staff, data: dict, ip: str) -> Ticket:
             if field.name not in ("subject", "priority"):
                 FormEntryValue.objects.create(entry=entry, field=field, value=text)
     TicketCdata.objects.create(ticket=ticket, subject=subject, priority=str(priority.pk))
-    for index, (form, values) in enumerate(extra_forms, start=2):
-        entry = FormEntry.objects.create(form=form, object_id=ticket.pk, object_type="T", sort=index, created=now, updated=now)
-        for field, text in values:
+    for index, (form, form_values, disabled) in enumerate(extra_forms, start=2):
+        entry = FormEntry.objects.create(form=form, object_id=ticket.pk, object_type="T", sort=index, created=now, updated=now,
+                                         extra=json.dumps({"disable": disabled}, separators=(",", ":")))
+        for field, text in form_values:
             FormEntryValue.objects.create(entry=entry, field=field, value=text)
 
     log_event(ticket, staff, "created")
+    if organisation and organisation.status & ORG_COLLAB_ANY:
+        added = False
+        for member in User.objects.filter(org=organisation).exclude(pk=ticket.user_id):
+            primary = bool(member.status & 1)
+            if organisation.status & ORG_COLLAB_MEMBERS or (organisation.status & ORG_COLLAB_PRIMARY and primary):
+                ThreadCollaborator.objects.create(thread=thread, user=member, flags=3, role="M", created=now, updated=now)
+                added = True
+        if added:
+            log_event(ticket, staff, "collab", {"org": organisation.pk})
     first = ThreadEntry.objects.create(
         thread=thread, pid_id=None, staff=None, user=user, type=ThreadEntry.MESSAGE, flags=ORIGINAL_MESSAGE, poster=user.name,
         source=data["source"], title=subject[:255], body=message, format=fmt, ip_address=ip[:64], created=now, updated=now)
@@ -229,15 +295,73 @@ def create(staff: Staff, data: dict, ip: str) -> Ticket:
     thread.lastmessage = now
     thread.save()
 
-    permissions = ticket_permissions(staff, ticket)
-    assignee = data.get("assignee")
-    if assignee and status.state == "open":
-        if not any(perm.ASSIGN in p for p in all_role_perms(staff)):
-            raise _fail("assignee", "Action Denied. You are not allowed to assign/reassign tickets.")
-        permissions = permissions | {perm.ASSIGN}
-        actions.assign(ticket, "staff" if "staff" in assignee else "team", assignee.get("staff") or assignee.get("team"), staff,
-                       permissions)
-    if (note := (data.get("note") or "").strip()):
+    for filter_row, actions_list in outcome.matched:
+        for action in actions_list:
+            note = filters.describe(action, filter_row.name)
+            if note:
+                log_event(ticket, staff, "edited", note, username="Ticket Filter")
+        if filter_row.stop_onmatch:
+            break
+
+    permissions = ticket_permissions(staff, ticket) | {perm.ASSIGN}
+    if status.state == "open":
+        if assignee:
+            actions.assign(ticket, "staff" if "staff" in assignee else "team", assignee.get("staff") or assignee.get("team"), staff,
+                           permissions)
+        else:
+            _default_assignment(ticket, staff, permissions, values, topic, organisation)
+    reply = None
+    if (response := data.get("response") or "").strip() and perm.REPLY in ticket_permissions(staff, ticket):
+        response_fmt = data.get("response_format") or "text"
+        if not (richtext.is_blank(response) if response_fmt == "html" else not response.strip()):
+            reply = actions.post_entry(ticket, "response", response, "", None, staff, ticket_permissions(staff, ticket), ip,
+                                       fmt=response_fmt, reply_to="all" if data.get("notify") else "none")
+    if note := (data.get("note") or "").strip():
         actions.post_entry(ticket, "note", note, "New Ticket", None, staff, permissions, ip)
-    locks.release(ticket, staff)
-    return Ticket.objects.get(pk=ticket.pk)
+    if values.get("canned"):
+        _canned_reply(ticket, first, staff, values["canned"], ip)
+    done = Ticket.objects.get(pk=ticket.pk)
+    done.reply_entry = reply  # the view mails it when the agent asked to notify the requester
+    return done
+
+
+def _default_assignment(ticket: Ticket, staff: Staff, permissions: set[str], values: dict, topic: HelpTopic, org) -> None:
+    """vars[staffId]/[teamId]: a filter's choice, else the help topic's, else the organisation's account manager."""
+    staff_id, team_id = values.get("staff"), values.get("team")
+    if staff_id is None and topic.staff_id:
+        staff_id = topic.staff_id
+    elif team_id is None and topic.team_id:
+        team_id = topic.team_id
+    if org and org.status & ORG_ASSIGN_MANAGER and org.manager:
+        code, who = org.manager[:1], org.manager[1:]
+        if who.isdigit():
+            if staff_id is None and code == "s":
+                staff_id = int(who)
+            elif team_id is None and code == "t":
+                team_id = int(who)
+    for kind, who in (("staff", staff_id), ("team", team_id)):
+        if who:
+            try:
+                actions.assign(ticket, kind, who, staff, permissions)
+            except Problem:
+                continue  # somebody who cannot take tickets in this department is skipped, as the PHP does
+
+
+def _canned_reply(ticket: Ticket, message: ThreadEntry, staff: Staff, canned_id: int, ip: str) -> None:
+    """Ticket::postCannedReply(): the premade reply is posted as a response, and the ticket stays unanswered."""
+    canned = CannedResponse.objects.filter(pk=canned_id, isenabled=1).first()
+    if canned is None:
+        return
+    owner = ticket.user
+    cdata = TicketCdata.objects.filter(ticket=ticket).first()
+    scope = notices.ticket_scope(ticket, owner, staff, owner.default_email.address if owner and owner.default_email else "",
+                                 ticket.dept, cdata)
+    scope["recipient"] = {"name": NameValue(owner.name if owner else "")}
+    text = render(canned.response, scope)
+    now = timezone.now()
+    ThreadEntry.objects.create(
+        thread=actions.thread_of(ticket), pid_id=message.pk, staff=staff, user=None, type=ThreadEntry.RESPONSE, flags=0,
+        poster="SYSTEM (Canned Reply)", source="", title="", body=richtext.clean(text), format="html", ip_address=ip[:64],
+        created=now, updated=now)
+    ticket.isanswered = False
+    ticket.save()

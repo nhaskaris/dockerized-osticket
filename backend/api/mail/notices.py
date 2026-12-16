@@ -81,6 +81,22 @@ def recipients_of(ticket: Ticket, thread: Thread, who: str):
     return owner, to, cc
 
 
+def recipient_map(ticket: Ticket, thread: Thread, who: str) -> dict | None:
+    """MailingList::getEmailAddresses(), the JSON osTicket keeps on a reply: {"to": {user id: "Name <address>"},
+    "cc": {collaborator id: "Name <address>"}}; None when nobody is addressed."""
+    owner = ticket.user
+    if who not in ("all", "user") or owner is None or owner.default_email is None:
+        return None
+    out = {"to": {str(owner.pk): f"{owner.name} <{owner.default_email.address}>"}}
+    if who == "all":
+        cc = {str(c.pk): f"{c.user.name} <{c.user.default_email.address}>"
+              for c in ThreadCollaborator.objects.filter(thread=thread).select_related("user", "user__default_email")
+              if c.flags & COLLAB_ACTIVE and c.user and c.user.default_email}
+        if cc:
+            out["cc"] = cc
+    return out
+
+
 def entry_html(entry: ThreadEntry) -> Raw:
     if entry.format == "text":
         return Raw(f'<div style="white-space:pre-wrap">{entry.body}</div>')

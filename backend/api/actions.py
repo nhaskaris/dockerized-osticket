@@ -46,6 +46,7 @@ from .problems import Problem
 from .visibility import department_ids
 
 DEPT_DISABLE_AUTO_CLAIM = 0x2
+REPLY_ALL, REPLY_USER = 0x100, 0x200  # thread_entry flags: who the reply was addressed to
 DEPT_ASSIGN_MEMBERS_ONLY = 0x1
 DEPT_ASSIGN_PRIMARY_ONLY = 0x10
 DEPT_DISABLE_REOPEN_AUTO_ASSIGN = 0x20
@@ -82,7 +83,8 @@ def thread_of(ticket: Ticket) -> Thread:
 # ------------------------------------------------------------------ timeline
 
 
-def log_event(ticket: Ticket, staff: Staff, state: str, data: dict | None = None, annul: str | None = None) -> None:
+def log_event(ticket: Ticket, staff: Staff, state: str, data: dict | None = None, annul: str | None = None, *,
+              username: str | None = None) -> None:
     """Thread::getEvents()->log(): one thread_event row, and earlier events of the `annul` kind are struck out."""
     thread = thread_of(ticket)
     event_id = Event.objects.filter(name=state).values_list("pk", flat=True).first()
@@ -95,7 +97,7 @@ def log_event(ticket: Ticket, staff: Staff, state: str, data: dict | None = None
         staff_id=ticket.staff_id or staff.pk,  # None is stored as 0
         team_id=ticket.team_id or None, dept_id=ticket.dept_id or None, topic_id=ticket.topic_id or None,
         data=json.dumps(data, separators=(",", ":")) if data else None,
-        username=staff.username, uid=staff.pk, uid_type="S", annulled=0, timestamp=timezone.now())
+        username=username or staff.username, uid=staff.pk, uid_type="S", annulled=0, timestamp=timezone.now())
 
 
 # ------------------------------------------------------------------ status
@@ -145,7 +147,11 @@ def clear_overdue(ticket: Ticket) -> None:
 
 
 def _close_blockers(ticket: Ticket) -> str | None:
-    """Ticket::isCloseable(), minus the required-on-close custom fields."""
+    """Ticket::isCloseable(): required-on-close fields, open tasks, the help topic."""
+    from . import fields  # a late import: fields uses this module too
+    if missing := fields.missing_required_fields(ticket):
+        names = ", ".join(f.label for f in missing)
+        return f"This ticket is missing data on one or more required fields ({names}) and cannot be closed"
     if Task.objects.filter(object_id=ticket.pk, object_type="T").extra(where=["flags & %s"], params=[TASK_OPEN]).exists():
         return "This ticket has open tasks and cannot be closed"
     if core_flag("require_topic_to_close", False) and not ticket.topic_id:
@@ -315,7 +321,8 @@ def _poster_name(staff: Staff) -> str:
 
 @transaction.atomic
 def post_entry(ticket: Ticket, kind: str, text: str, title: str, status: TicketStatus | None, staff: Staff,
-               permissions: set[str], ip: str, *, fmt: str = "text", files: list | None = None) -> ThreadEntry:
+               permissions: set[str], ip: str, *, fmt: str = "text", files: list | None = None,
+               reply_to: str = "none") -> ThreadEntry:
     """Ticket::postReply() (kind "response") and Ticket::postNote() (kind "note")."""
     if locks.enabled() and locks.acquire(ticket, staff) is None:
         raise Problem(409, "locked", "Action Denied. Ticket is locked by someone else!")
@@ -348,9 +355,16 @@ def post_entry(ticket: Ticket, kind: str, text: str, title: str, status: TicketS
             raise Problem(422, "invalid", "Note title or content is required",
                           errors={"body": ["Note title or content is required"]})
         pid = None
+    flags, recipients = 0, None
+    if kind == "response":
+        from .mail import notices  # a late import: the mail code needs the models only
+        listed = notices.recipient_map(ticket, thread, reply_to)
+        if listed:
+            recipients = json.dumps(listed, separators=(",", ":"), ensure_ascii=False)
+            flags = REPLY_ALL if sum(len(v) for v in listed.values()) > 1 else REPLY_USER
     entry = ThreadEntry.objects.create(
         thread=thread, pid_id=pid, staff=staff, user=None, type=ThreadEntry.RESPONSE if kind == "response" else ThreadEntry.NOTE,
-        flags=0, poster=_poster_name(staff), source="", title=title, body=body or "-", format=fmt,
+        recipients=recipients, flags=flags, poster=_poster_name(staff), source="", title=title, body=body or "-", format=fmt,
         ip_address=ip, created=now, updated=now)
     if files:
         attach_files(entry.pk, files)

@@ -293,6 +293,11 @@ def attachments_of(entry_ids: list[int]) -> dict[int, list[dict]]:
     return out
 
 
+def actions_close_blocker(ticket: Ticket) -> str | None:
+    from . import actions  # late: actions imports views' helpers' siblings
+    return None if ticket.status and ticket.status.state != "open" else actions._close_blockers(ticket)
+
+
 def entry_payload(e: ThreadEntry, attachments: list[dict] | None = None) -> dict:
     if attachments is None:
         attachments = attachments_of([e.pk]).get(e.pk, [])
@@ -323,6 +328,7 @@ class TicketDetail(APIView):
         out["lock"] = locks.info(ticket, request.user.staff)
         address = ticket.user.default_email.address if ticket.user and ticket.user.default_email else ""
         out["banned"] = banlist.includes(address)
+        out["close_blocker"] = actions_close_blocker(ticket)
         thread = Thread.objects.filter(object_id=ticket.pk, object_type__in=("T", "C")).first()
         entries = ThreadEntry.objects.filter(thread=thread).select_related("staff", "user").order_by("pk") if thread else []
         att = attachments_of([e.pk for e in entries])
