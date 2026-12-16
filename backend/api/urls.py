@@ -18,6 +18,8 @@ urlpatterns = [
     path("tickets/<int:ticket_id>/collaborators/<int:user_id>", ticket_views.TicketCollaborator.as_view(), name="ticket-collaborator"),
     path("tickets/<int:ticket_id>/merge", ticket_views.TicketMerge.as_view(), name="ticket-merge"),
     path("tickets/<int:ticket_id>/canned-responses/<int:canned_id>", ticket_views.CannedResponseText.as_view(), name="ticket-canned"),
+    path("tickets/<int:ticket_id>/fields", ticket_views.TicketFields.as_view(), name="ticket-fields"),
+    path("tickets/<int:ticket_id>/fields/<str:key>", ticket_views.TicketField.as_view(), name="ticket-field"),
     path("tickets/<int:ticket_id>/options", ticket_views.TicketOptions.as_view(), name="ticket-options"),
     path("tickets/<int:ticket_id>/reply-options", ticket_views.ReplyOptions.as_view(), name="ticket-reply-options"),
 ]

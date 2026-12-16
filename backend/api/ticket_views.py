@@ -7,7 +7,7 @@ from rest_framework.views import APIView
 
 from osticket.models import CannedResponse, Department, ThreadEntry, Ticket, TicketCdata, TicketStatus, User
 
-from . import actions, merge
+from . import actions, fields, merge
 from . import permissions as perm
 from .clientip import client_ip
 from .mail import notices
@@ -347,3 +347,30 @@ class CannedResponseText(APIView):
         scope["recipient"] = {"name": NameValue(owner.name if owner else "")}
         text = render(canned.response, scope)
         return Response({"html": text, "text": html_to_text(text)})
+
+
+class FieldValue(serializers.Serializer):
+    value = serializers.JSONField(allow_null=True)
+    comments = serializers.CharField(required=False, allow_blank=True, default="", max_length=20000)
+
+
+class TicketFields(APIView):
+    """GET /tickets/{id}/fields: head (subject, priority), core (topic, SLA, source, due date) and the form fields."""
+
+    def get(self, request, ticket_id: int):
+        staff = request.user.staff
+        ticket = visible_ticket(staff, ticket_id)
+        return Response(fields.listing(ticket, staff, ticket_permissions(staff, ticket)))
+
+
+class TicketField(APIView):
+    """PATCH /tickets/{id}/fields/{key} {value, comments?}: key is topic, sla, source, duedate or a form field id."""
+
+    def patch(self, request, ticket_id: int, key: str):
+        data = FieldValue(data=request.data)
+        data.is_valid(raise_exception=True)
+        staff = request.user.staff
+        ticket = visible_ticket(staff, ticket_id)
+        fields.change(ticket, key, data.validated_data["value"], data.validated_data["comments"], staff,
+                      ticket_permissions(staff, ticket))
+        return Response(fields.listing(Ticket.objects.get(pk=ticket_id), staff, ticket_permissions(staff, ticket)))

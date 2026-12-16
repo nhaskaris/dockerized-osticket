@@ -156,3 +156,56 @@ def test_link_and_unlink(w):
     t2.refresh_from_db()
     assert t2.ticket_pid_id is None and not t2.flags & 0x8 and not t1.flags & 0x18
     assert c.delete(url(w["t2"], "/merge")).status_code == 422
+
+
+def ticket_form(t, with_extra=True):
+    from osticket.models import Form, FormEntry, FormEntryValue, FormField
+    form = Form.objects.create(type="T", flags=1, title="Ticket Details", name="", created=f.NOW, updated=f.NOW)
+    mk = lambda name, type_, label, flags, sort, cfg=None: FormField.objects.create(  # noqa: E731
+        form=form, flags=flags, type=type_, label=label, name=name, configuration=cfg, sort=sort, created=f.NOW, updated=f.NOW)
+    view_edit = 0x01000 | 0x02000
+    subject = mk("subject", "text", "Issue Summary", view_edit | 1, 1)
+    prio = mk("priority", "priority", "Priority Level", view_edit | 1, 3)
+    room = mk("room", "text", "Room", view_edit | 1, 4)
+    ro = mk("secret", "text", "Read only", 0x01000 | 1, 5)
+    ok = mk("ok", "bool", "Resolved on site", view_edit | 1, 6)
+    kind = mk("kind", "choices", "Kind", view_edit | 1, 7, '{"choices":"a:Alpha\\nb:Beta"}')
+    entry = FormEntry.objects.create(form=form, object_id=t.pk, object_type="T", sort=1, created=f.NOW, updated=f.NOW)
+    for fld, val in ((subject, t.cdata.subject), (room, "B12"), (ro, "x")):
+        FormEntryValue.objects.create(entry=entry, field=fld, value=val)
+    return dict(subject=subject, prio=prio, room=room, ro=ro, ok=ok, kind=kind, entry=entry)
+
+
+def test_field_listing_and_editing(w):
+    from osticket.models import FormEntryValue, Sla
+    f.priority("High")
+    ff = ticket_form(w["t1"])
+    c = login(w["ann"])
+    body = c.get(url(w["t1"], "/fields")).json()
+    assert [x["key"] for x in body["core"]] == ["topic", "sla", "source", "duedate"]
+    assert [x["label"] for x in body["head"]] == ["Issue Summary", "Priority Level"]
+    labels = {x["label"]: x for x in body["forms"][0]["fields"]}
+    assert labels["Room"]["value"] == "B12" and labels["Room"]["editable"] is True and labels["Read only"]["editable"] is False
+    r = c.patch(url(w["t1"], f"/fields/{ff['room'].pk}"), {"value": "C3", "comments": "moved"}, format="json")
+    assert r.status_code == 200, r.content
+    assert FormEntryValue.objects.get(entry=ff["entry"], field=ff["room"]).value == "C3"
+    assert ThreadEvent.objects.filter(event__name="edited").exists() and ThreadEntry.objects.filter(title="Room updated").exists()
+    assert c.patch(url(w["t1"], f"/fields/{ff['room'].pk}"), {"value": "C3"}, format="json").status_code == 422  # unchanged
+    assert c.patch(url(w["t1"], f"/fields/{ff['ro'].pk}"), {"value": "y"}, format="json").status_code == 422
+    assert c.patch(url(w["t1"], f"/fields/{ff['kind'].pk}"), {"value": "zz"}, format="json").status_code == 422
+    c.patch(url(w["t1"], f"/fields/{ff['subject'].pk}"), {"value": "New subject"}, format="json")
+    assert TicketCdata.objects.get(ticket=w["t1"]).subject == "New subject"
+    assert c.patch(url(w["t1"], "/fields/source"), {"value": "Phone"}, format="json").status_code == 200
+    assert Ticket.objects.get(pk=w["t1"].pk).source == "Phone"
+    assert c.patch(url(w["t1"], "/fields/source"), {"value": "Fax"}, format="json").status_code == 422
+    sla = Sla.objects.create(schedule=None, flags=1, grace_period=4, name="Gold", created=f.NOW, updated=f.NOW)
+    assert c.patch(url(w["t1"], "/fields/sla"), {"value": sla.pk}, format="json").status_code == 200
+    assert Ticket.objects.get(pk=w["t1"].pk).sla_id == sla.pk
+    assert c.patch(url(w["t1"], "/fields/duedate"), {"value": "2001-01-01 10:00"}, format="json").status_code == 422
+    assert c.patch(url(w["t1"], "/fields/duedate"), {"value": "2999-01-01 10:00"}, format="json").status_code == 200
+
+
+def test_field_edit_needs_the_edit_permission(w):
+    from osticket.models import Staff
+    ticket_form(w["t1"])
+    assert login(Staff.objects.get(username="viewer")).patch(url(w["t1"], "/fields/source"), {"value": "Phone"}, format="json").status_code in (403, 404)
