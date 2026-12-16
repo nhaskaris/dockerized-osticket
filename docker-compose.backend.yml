@@ -1,6 +1,7 @@
 # The new Django backend, next to the existing site. Not part of docker-compose.yml on purpose: nothing of
 # the running site changes until this is used. With it, the web container sends /api/v1/... to the backend and
-# everything else stays with PHP (the reverse proxy of the step-by-step move to Django). Start it with:
+# everything else stays with PHP. A development aid while the routes are ported (production switches over only
+# when all of them are); not the final way to run. Start it with:
 #   docker compose -f docker-compose.yml -f docker-compose.backend.yml up -d --build backend
 # Needs in .env (see backend/README.md): BACKEND_SECRET_KEY, BACKEND_DB_USER, BACKEND_DB_PASSWORD
 services:

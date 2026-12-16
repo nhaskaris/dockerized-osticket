@@ -75,7 +75,7 @@ Built so far, following `docs/rest-api.md` (errors are `application/problem+json
   locked account ends the session at once; it lasts 8 hours idle and 24 hours at most. There is no session table, so
   the database user needs no extra rights; the price is that a copy of a cookie taken before sign-out stays valid
   until then (a server-side session table can replace this later without changing the routes).
-- **Argon2 and the PHP panel**: the hash is stored as the standard `$argon2id$v=19$...` string (not with Django's
+- **Argon2 and the PHP panel** (matters while both run, and for a rollback to the PHP site): the hash is stored as the standard `$argon2id$v=19$...` string (not with Django's
   own `argon2` prefix), and `osTicket/upload/include/class.passwd.php` reads it with PHP's `password_verify()`, so an
   agent whose hash was upgraded still signs in on the classic panel; a password changed there is written as bcrypt
   again and upgraded at the next sign-in here. The switch is `OST_ARGON2_PASSWORDS` (compose: `BACKEND_ARGON2_PASSWORDS`,
@@ -98,10 +98,13 @@ Built so far, following `docs/rest-api.md` (errors are `application/problem+json
 
 ### Behind the web container (the reverse proxy)
 
-`docker-compose.backend.yml` puts the backend behind the web container: Apache sends `/api/v1/...` to the backend
-and every other address stays with PHP, so one screen group can move at a time and the browser sees one site.
-The web container's entrypoint writes the proxy rules only when `OST_BACKEND_URL` is set (it must look like
-`http://backend:8000`), and strips any `X-Forwarded-Proto` and `Proxy` header a visitor sent. Set in `.env`:
+Plan: **everything is ported before this goes to production**; there is no period with PHP and Django side by side
+for real users. The proxy is therefore a development and testing aid, not the way production will run: it lets one
+site answer both while routes are being ported, and lets the new routes be compared with the old ones on the same
+data. `docker-compose.backend.yml` puts the backend behind the web container: Apache sends `/api/v1/...` to the
+backend and every other address stays with PHP. The web container's entrypoint writes the proxy rules only when
+`OST_BACKEND_URL` is set (it must look like `http://backend:8000`), and strips any `X-Forwarded-Proto` and `Proxy`
+header a visitor sent. Set in `.env`:
 
 - `BACKEND_ALLOWED_HOSTS`: the site's host name, as visitors type it (the proxy keeps the `Host` header).
 - `BACKEND_FORWARDED_PROTO=https` when TLS is ended in front of the web container (otherwise it is derived from the
@@ -109,10 +112,10 @@ The web container's entrypoint writes the proxy rules only when `OST_BACKEND_URL
   place in `X-Forwarded-For`. A wrong value here lets one visitor pretend to be another for the sign-in limits.
 - `BACKEND_CSRF_TRUSTED_ORIGINS` only if the site is reached under several names.
 
-Open design point: a person who signs in through `/api/v1/auth/sessions` has a backend session but **no PHP session**,
-so the old screens (still served by PHP) do not know them. Until the sign-in itself moves for good, the React panel
-keeps signing in with PHP, and the backend needs a way to accept that session (reading it from osTicket's `session`
-table is the candidate). That choice is not made yet; see the notes of this step.
+Consequences of "port first, then switch": the backend's sign-in is the only sign-in in production, so no bridge to
+PHP sessions is needed; agents get their Argon2 hash at their first sign-in after the switch, and the PHP change that
+reads Argon2 (`class.passwd.php`) only matters while both run during development, or if the switch has to be rolled
+back to the PHP site.
 
 ## Checks (also run by GitHub on every change and weekly)
 
