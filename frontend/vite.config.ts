@@ -12,10 +12,10 @@ export default defineConfig({
   build: {
     outDir: '../osTicket/upload/scp/app',
     emptyOutDir: true,
-    // the agent panel (index.html) and the support portal (client.html) are two pages of one build
-    rollupOptions: { input: { index: resolve(__dirname, 'index.html'), client: resolve(__dirname, 'client.html') } },
+    // the agent panel (index.html), the support portal (client.html) and the preview of the new backend (next.html)
+    rollupOptions: { input: { index: resolve(__dirname, 'index.html'), client: resolve(__dirname, 'client.html'), next: resolve(__dirname, 'next.html') } },
   },
   server: {
-    proxy: { '/scp/app-api.php': { target: OSTICKET, changeOrigin: true }, '/client-api.php': { target: OSTICKET, changeOrigin: true } },
+    proxy: { '/scp/app-api.php': { target: OSTICKET, changeOrigin: true }, '/api/v1': { target: OSTICKET, changeOrigin: true }, '/client-api.php': { target: OSTICKET, changeOrigin: true } },
   },
 })
