@@ -50,6 +50,10 @@ RUN a2enmod rewrite
 
 # Security headers (.htaccess) and server hardening (version hiding)
 RUN a2enmod headers
+
+# Reverse proxy to the Django backend. The module is only loaded; nothing is proxied (and ProxyRequests stays Off)
+# unless OST_BACKEND_URL is set, see docker-entrypoint.sh.
+RUN a2enmod proxy proxy_http
 COPY apache/zz-osticket-security.conf /etc/apache2/conf-available/zz-osticket-security.conf
 RUN a2enconf zz-osticket-security
 

@@ -11,3 +11,11 @@ def django_db_setup(django_db_setup, django_db_blocker):
     with django_db_blocker.unblock(), connection.schema_editor() as editor:
         for model in apps.get_app_config("osticket").get_models():
             editor.create_model(model)
+
+
+@pytest.fixture(autouse=True)
+def clear_request_counters():
+    """The per-client request limits live in the cache; every test starts with an empty one."""
+    from django.core.cache import cache
+
+    cache.clear()

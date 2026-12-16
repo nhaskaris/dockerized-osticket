@@ -37,6 +37,7 @@ INSTALLED_APPS = [
     "rest_framework",
     "core",
     "osticket",
+    "api",
 ]
 
 MIDDLEWARE = [
@@ -89,13 +90,20 @@ USE_I18N = True
 USE_TZ = True
 
 # Sessions and cookies
+# The session is a signed cookie holding only the agent id (api/auth.py): no session table to create.
+SESSION_ENGINE = "django.contrib.sessions.backends.signed_cookies"
+SESSION_COOKIE_NAME = "ost_api_session"
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"
-SESSION_COOKIE_AGE = 60 * 60 * 8
+SESSION_COOKIE_AGE = 60 * 60 * 8  # idle time: every response renews the cookie ...
+SESSION_SAVE_EVERY_REQUEST = True
+SESSION_ABSOLUTE_SECONDS = 60 * 60 * 24  # ... but nobody stays signed in longer than this
 CSRF_COOKIE_SAMESITE = "Lax"
 # TLS is ended by a reverse proxy in front (the Docker site speaks plain HTTP):
 # trust its forwarded-protocol header only when asked.
-if env_bool("DJANGO_BEHIND_PROXY", False):
+BEHIND_PROXY = env_bool("DJANGO_BEHIND_PROXY", False)
+PROXY_HOPS = int(os.environ.get("DJANGO_PROXY_HOPS", "1"))  # proxies in a row that append to X-Forwarded-For
+if BEHIND_PROXY:
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
 # HTTPS and browser protections (on unless DJANGO_DEBUG=1)
@@ -115,7 +123,6 @@ SECURE_REDIRECT_EXEMPT = [r"^healthz$", r"^readyz$"]
 
 # JSON API: nothing is public unless a view says so, no browsable HTML API, and a request limit per client
 REST_FRAMEWORK = {
-    "DEFAULT_AUTHENTICATION_CLASSES": ["rest_framework.authentication.SessionAuthentication"],
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
     "DEFAULT_PARSER_CLASSES": ["rest_framework.parsers.JSONParser"],
@@ -124,6 +131,9 @@ REST_FRAMEWORK = {
         "rest_framework.throttling.UserRateThrottle",
     ],
     "DEFAULT_THROTTLE_RATES": {"anon": "60/min", "user": "600/min"},
+    "NUM_PROXIES": PROXY_HOPS if BEHIND_PROXY else 0,
+    "EXCEPTION_HANDLER": "api.problems.exception_handler",
+    "DEFAULT_AUTHENTICATION_CLASSES": ["api.auth.StaffSessionAuthentication"],
 }
 
 LOGGING = {

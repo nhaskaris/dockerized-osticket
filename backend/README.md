@@ -48,11 +48,63 @@ curl http://127.0.0.1:8000/readyz      # {"status": "ok"} when the database answ
 - Dates are read as UTC (`USE_TZ`). On the test install the database and PHP both run in UTC; a site whose
   database time zone differs would need `TIME_ZONE` set to it. Not yet checked on a real migrated site.
 
+## The first routes (`api/`)
+
+Built so far, following `docs/rest-api.md` (errors are `application/problem+json`):
+
+| Route | What it does |
+| --- | --- |
+| `GET /api/v1/auth/config` | public; gives the CSRF token (also set as the `csrftoken` cookie) and `signed_in` |
+| `POST /api/v1/auth/sessions` | sign in with `{"username", "password"}` (the user name or the email); 201 + the agent |
+| `DELETE /api/v1/auth/sessions/current` | sign out |
+| `GET /api/v1/me` | who is signed in, their departments |
+| `GET /api/v1/tickets` | the tickets the agent may see; `?status=open\|closed\|any`, `assignee=me\|<id>`, `q=`, `ordering=-created`, `page`, `page_size` (at most 100) |
+| `GET /api/v1/tickets/{id}` | one ticket with its conversation; a ticket the agent may not see is a 404 |
+
+- **Passwords** are checked against the hashes osTicket already stores (bcrypt, `$2a$`/`$2y$`), so agents keep
+  their passwords. Nothing is written back: no re-hashing, no `lastlogin`. Other formats (old MD5, phpass portable)
+  are refused. Agents with two-factor, an external sign-in (LDAP, SSO) or a forced password change get a
+  `403 sign-in-not-supported` and keep using the classic panel for now.
+- **Session**: a signed cookie (`ost_api_session`, HttpOnly, Secure, SameSite=Lax) that holds only the agent id, the
+  sign-in time and a fingerprint of the password hash. Every request reads the agent again, so a changed password or a
+  locked account ends the session at once; it lasts 8 hours idle and 24 hours at most. There is no session table, so
+  the database user needs no extra rights; the price is that a copy of a cookie taken before sign-out stays valid
+  until then (a server-side session table can replace this later without changing the routes).
+- **CSRF**: unsafe requests (and the sign-in) need the `X-CSRFToken` header with the token from `auth/config`.
+- **Failed sign-ins** are counted in osTicket's `config` table (namespace `security.login.api.staff.*`), with the
+  limits from Admin Panel > Settings > Access, shared by all workers. If that table cannot be written the sign-in
+  is refused. **The database user therefore needs INSERT, UPDATE and DELETE on the `config` table**, besides SELECT:
+  `GRANT INSERT, UPDATE, DELETE ON <database>.<prefix>config TO '<user>'@'%';`
+- **Who sees which ticket** follows `Staff::getTicketsVisibility()` of the PHP code: assigned to the agent or their
+  team (open or closed), or in one of their departments (primary, extra, managed, and sub-departments), unless the
+  agent is limited to assigned tickets. Tickets only visible through a *referral* are not shown yet, so the new list
+  can show fewer tickets than the old panel, never more.
+- **Not done yet in these routes**: attachments and events in the conversation, custom form fields, queues and
+  saved searches, the `can` object, sanitising the HTML of a message (it is returned as stored).
+
+### Behind the web container (the reverse proxy)
+
+`docker-compose.backend.yml` puts the backend behind the web container: Apache sends `/api/v1/...` to the backend
+and every other address stays with PHP, so one screen group can move at a time and the browser sees one site.
+The web container's entrypoint writes the proxy rules only when `OST_BACKEND_URL` is set (it must look like
+`http://backend:8000`), and strips any `X-Forwarded-Proto` and `Proxy` header a visitor sent. Set in `.env`:
+
+- `BACKEND_ALLOWED_HOSTS`: the site's host name, as visitors type it (the proxy keeps the `Host` header).
+- `BACKEND_FORWARDED_PROTO=https` when TLS is ended in front of the web container (otherwise it is derived from the
+  connection); with such a proxy in front also `BACKEND_PROXY_HOPS=2`, so the client address is read from the right
+  place in `X-Forwarded-For`. A wrong value here lets one visitor pretend to be another for the sign-in limits.
+- `BACKEND_CSRF_TRUSTED_ORIGINS` only if the site is reached under several names.
+
+Open design point: a person who signs in through `/api/v1/auth/sessions` has a backend session but **no PHP session**,
+so the old screens (still served by PHP) do not know them. Until the sign-in itself moves for good, the React panel
+keeps signing in with PHP, and the backend needs a way to accept that session (reading it from osTicket's `session`
+table is the candidate). That choice is not made yet; see the notes of this step.
+
 ## Checks (also run by GitHub on every change and weekly)
 
 ```bash
 pip install --require-hashes -r requirements.txt -r requirements-dev.txt
-ruff check . && bandit -q -r config core osticket tools -c pyproject.toml
+ruff check . && bandit -q -r config core osticket api tools -c pyproject.toml
 pip-audit -r requirements.txt --require-hashes --disable-pip
 python -m pytest
 ```

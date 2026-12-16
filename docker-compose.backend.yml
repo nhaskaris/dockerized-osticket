@@ -1,5 +1,6 @@
 # The new Django backend, next to the existing site. Not part of docker-compose.yml on purpose: nothing of
-# the running site changes until this is used. Start it with:
+# the running site changes until this is used. With it, the web container sends /api/v1/... to the backend and
+# everything else stays with PHP (the reverse proxy of the step-by-step move to Django). Start it with:
 #   docker compose -f docker-compose.yml -f docker-compose.backend.yml up -d --build backend
 # Needs in .env (see backend/README.md): BACKEND_SECRET_KEY, BACKEND_DB_USER, BACKEND_DB_PASSWORD
 services:
@@ -12,14 +13,18 @@ services:
     environment:
       - DJANGO_SECRET_KEY=${BACKEND_SECRET_KEY:?set BACKEND_SECRET_KEY in .env}
       - DJANGO_ALLOWED_HOSTS=${BACKEND_ALLOWED_HOSTS:-localhost,127.0.0.1}
-      - DJANGO_BEHIND_PROXY=${BACKEND_BEHIND_PROXY:-0}
+      # the web container is the proxy in front of the backend: it adds the client address and protocol
+      - DJANGO_BEHIND_PROXY=${BACKEND_BEHIND_PROXY:-1}
+      # proxies in a row: 1 = only the web container; 2 when TLS is ended by another proxy in front of it
+      - DJANGO_PROXY_HOPS=${BACKEND_PROXY_HOPS:-1}
       - DJANGO_SSL_REDIRECT=${BACKEND_SSL_REDIRECT:-0}
+      - DJANGO_CSRF_TRUSTED_ORIGINS=${BACKEND_CSRF_TRUSTED_ORIGINS:-}
       - DB_HOST=db
       - DB_NAME=${MYSQL_DATABASE}
       - DB_USER=${BACKEND_DB_USER:?set BACKEND_DB_USER in .env}
       - DB_PASSWORD=${BACKEND_DB_PASSWORD:?set BACKEND_DB_PASSWORD in .env}
       - TZ=${TZ}
-    # Only this machine can reach it; a reverse proxy decides what is public
+    # Only this machine can reach it directly (for tests); the public way in is the web container's /api/v1/
     ports:
       - "127.0.0.1:${BACKEND_PORT:-8000}:8000"
     read_only: true
@@ -29,3 +34,12 @@ services:
       - ALL
     security_opt:
       - no-new-privileges:true
+
+  web:
+    environment:
+      - OST_BACKEND_URL=http://backend:8000
+      # "https" when the visitors reach the site over TLS ended in front of this container; empty = what this
+      # server sees itself
+      - OST_BACKEND_FORWARDED_PROTO=${BACKEND_FORWARDED_PROTO:-}
+    depends_on:
+      - backend

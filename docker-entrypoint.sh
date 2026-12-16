@@ -9,6 +9,38 @@ else
     echo "Cron daemon not started (OST_DISABLE_CRON=1)"
 fi
 
+# 1b. Send /api/v1/ to the Django backend when OST_BACKEND_URL is set (docker-compose.backend.yml); every other
+# address stays with PHP. Without it nothing is proxied and the Apache setup is the one of the plain image.
+BACKEND_CONF=zz-osticket-backend
+if [ -n "${OST_BACKEND_URL:-}" ]; then
+    if printf '%s' "$OST_BACKEND_URL" | grep -Eq '^https?://[A-Za-z0-9._-]+(:[0-9]{1,5})?$'; then
+        case "${OST_BACKEND_FORWARDED_PROTO:-}" in
+            "")    PROTO_LINE='RequestHeader set X-Forwarded-Proto "expr=%{REQUEST_SCHEME}"' ;;
+            http|https) PROTO_LINE="RequestHeader set X-Forwarded-Proto \"$OST_BACKEND_FORWARDED_PROTO\"" ;;
+            *) echo "OST_BACKEND_FORWARDED_PROTO must be http or https"; exit 1 ;;
+        esac
+        cat > /etc/apache2/conf-available/$BACKEND_CONF.conf <<CONF
+# Written by docker-entrypoint.sh from OST_BACKEND_URL. Do not edit: it is rewritten at every start.
+ProxyRequests Off
+ProxyPreserveHost On
+# a client-sent Proxy header must never reach the backend (httpoxy)
+RequestHeader unset Proxy early
+# never believe a forwarded protocol from the outside; the next line says what this server knows
+RequestHeader unset X-Forwarded-Proto
+$PROTO_LINE
+ProxyPass        /api/v1/ $OST_BACKEND_URL/api/v1/ timeout=60
+ProxyPassReverse /api/v1/ $OST_BACKEND_URL/api/v1/
+CONF
+        a2enconf $BACKEND_CONF >/dev/null
+        echo "Proxying /api/v1/ to $OST_BACKEND_URL"
+    else
+        echo "OST_BACKEND_URL must look like http://backend:8000 (no path, no spaces); the backend is NOT proxied."
+        a2disconf $BACKEND_CONF >/dev/null 2>&1 || true
+    fi
+else
+    a2disconf $BACKEND_CONF >/dev/null 2>&1 || true
+fi
+
 # 2. Wait for MySQL (Ensures the DB is ready before we attempt installation)
 echo "Waiting for MySQL (db:3306) to become available..."
 while ! timeout 1s bash -c "echo > /dev/tcp/db/3306" 2>/dev/null; do

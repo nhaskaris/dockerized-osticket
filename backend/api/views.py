@@ -1,0 +1,241 @@
+from django.db.models import Q
+from django.middleware.csrf import get_token
+from rest_framework import serializers, status
+from rest_framework.pagination import PageNumberPagination
+from rest_framework.permissions import AllowAny
+from rest_framework.response import Response
+from rest_framework.views import APIView
+
+from osticket.models import Config, Department, Staff, Thread, ThreadEntry, Ticket, TicketPriority
+
+from . import throttle
+from .auth import StaffSessionAuthentication, enforce_csrf, sign_in, sign_out
+from .clientip import client_ip
+from .passwords import check_password
+from .problems import Problem
+from .visibility import department_ids, visible_tickets
+
+# ---------------------------------------------------------------- who am I
+
+
+def person(staff) -> dict | None:
+    if staff is None:
+        return None
+    return {"id": staff.pk, "name": " ".join(filter(None, [staff.firstname, staff.lastname])) or staff.username}
+
+
+def me_payload(staff: Staff) -> dict:
+    depts = department_ids(staff)
+    return {
+        "id": staff.pk,
+        "username": staff.username,
+        "firstname": staff.firstname or "",
+        "lastname": staff.lastname or "",
+        "email": staff.email or "",
+        "is_admin": bool(staff.isadmin),
+        "assigned_only": bool(staff.assigned_only),
+        "language": staff.lang or "",
+        "timezone": staff.timezone or "",
+        "departments": [{"id": d.pk, "name": d.name} for d in Department.objects.filter(pk__in=depts).order_by("name")],
+    }
+
+
+class AuthConfig(APIView):
+    """Public: gives the screen its CSRF token (also set as a cookie) and says whether someone is signed in."""
+
+    authentication_classes = [StaffSessionAuthentication]
+    permission_classes = [AllowAny]
+
+    def get(self, request):
+        return Response({"csrf_token": get_token(request._request), "signed_in": request.user.is_authenticated})
+
+
+class SignInInput(serializers.Serializer):
+    username = serializers.CharField(max_length=255)
+    password = serializers.CharField(max_length=128, trim_whitespace=False)
+
+
+def find_staff(username: str) -> Staff | None:
+    username = username.strip()
+    if "@" in username:  # osTicket also lets an agent sign in with the email address
+        found = list(Staff.objects.filter(email__iexact=username)[:2])
+        return found[0] if len(found) == 1 else None
+    return Staff.objects.filter(username=username).first()
+
+
+def unsupported_reason(staff: Staff) -> str | None:
+    """Sign-in methods the new backend does not handle yet: those agents keep using the classic panel."""
+    if staff.backend not in (None, "", "local"):
+        return "This account signs in through an external service (LDAP or single sign-on)."
+    two_factor = Config.objects.filter(namespace=f"staff.{staff.pk}", key="default_2fa").values_list("value", flat=True)
+    if any(v for v in two_factor):
+        return "This account uses two-factor authentication."
+    if staff.change_passwd:
+        return "This account must change its password first."
+    return None
+
+
+class SessionCreate(APIView):
+    """POST /auth/sessions: sign in with the agent's osTicket user name (or email) and password."""
+
+    authentication_classes: list = []
+    permission_classes = [AllowAny]
+
+    def post(self, request):
+        enforce_csrf(request)
+        data = SignInInput(data=request.data)
+        data.is_valid(raise_exception=True)
+        username, password = data.validated_data["username"], data.validated_data["password"]
+        ip = client_ip(request)
+        try:
+            maximum, window = throttle.settings_from_admin()
+            if throttle.over_limit(throttle.counts(username, ip, window), maximum):
+                raise Problem(429, "too-many-attempts", "Maximum failed login attempts reached. Try again later.")
+            staff = find_staff(username)
+            ok = check_password(password, staff.passwd if staff else None)
+            if not (ok and staff and staff.isactive):
+                throttle.counts(username, ip, window, strike=True)
+                raise Problem(401, "invalid-credentials", "Invalid login")
+            throttle.clear_account(username, ip, window)
+        except throttle.ThrottleUnavailable:
+            raise Problem(503, "unavailable", "Sign-in is not available right now") from None
+        if reason := unsupported_reason(staff):
+            raise Problem(403, "sign-in-not-supported", reason + " Sign in on the classic panel for now.")
+        sign_in(request._request, staff)
+        response = Response(me_payload(staff), status=status.HTTP_201_CREATED)
+        response["Location"] = "/api/v1/auth/sessions/current"
+        return response
+
+
+class SessionCurrent(APIView):
+    """DELETE /auth/sessions/current: sign out. Allowed when nobody is signed in too (it is then a no-op)."""
+
+    authentication_classes = [StaffSessionAuthentication]
+    permission_classes = [AllowAny]
+
+    def delete(self, request):
+        sign_out(request._request)
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class Me(APIView):
+    def get(self, request):
+        return Response(me_payload(request.user.staff))
+
+
+# ---------------------------------------------------------------- tickets
+
+
+class Pagination(PageNumberPagination):
+    page_size = 25
+    page_size_query_param = "page_size"
+    max_page_size = 100
+
+
+ORDERING = {"created": "created", "updated": "updated", "number": "number", "due": "duedate", "closed": "closed"}
+STATUS = {"open": ("open",), "closed": ("closed",), "any": ("open", "closed")}
+
+
+def priorities() -> dict[int, TicketPriority]:
+    return {p.pk: p for p in TicketPriority.objects.all()}
+
+
+def ticket_payload(t: Ticket, prio: dict) -> dict:
+    cdata = getattr(t, "cdata", None)
+    try:
+        priority = prio.get(int(cdata.priority)) if cdata and cdata.priority else None
+    except ValueError:
+        priority = None
+    user = t.user
+    return {
+        "id": t.pk,
+        "number": t.number or "",
+        "subject": (cdata.subject if cdata else "") or "",
+        "status": {"id": t.status_id, "name": t.status.name, "state": t.status.state} if t.status else None,
+        "priority": {"id": priority.pk, "name": priority.priority_desc, "color": priority.priority_color}
+        if priority else None,
+        "department": {"id": t.dept_id, "name": t.dept.name} if t.dept else None,
+        "assignee": person(t.staff),
+        "team": {"id": t.team_id, "name": t.team.name} if t.team else None,
+        "user": {"id": user.pk, "name": user.name,
+                 "email": user.default_email.address if user.default_email else None} if user else None,
+        "source": (t.source or "").lower(),
+        "is_overdue": bool(t.isoverdue),
+        "is_answered": bool(t.isanswered),
+        "due_date": t.duedate,
+        "created": t.created,
+        "updated": t.updated,
+        "closed": t.closed,
+    }
+
+
+def visible_queryset(staff):
+    return (
+        Ticket.objects.filter(visible_tickets(staff))
+        .select_related("status", "dept", "staff", "team", "user", "user__default_email", "cdata")
+    )
+
+
+class TicketList(APIView):
+    """GET /tickets?status=open|closed|any&assignee=me|<id>&q=&ordering=-created&page=&page_size="""
+
+    def get(self, request):
+        staff = request.user.staff
+        params = request.query_params
+        state = params.get("status", "open")
+        if state not in STATUS:
+            raise serializers.ValidationError({"status": ["Use open, closed or any."]})
+        qs = visible_queryset(staff).filter(status__state__in=STATUS[state])
+        if (assignee := params.get("assignee")) is not None:
+            if assignee == "me":
+                qs = qs.filter(staff_id=staff.pk)
+            elif assignee.isdigit():
+                qs = qs.filter(staff_id=int(assignee))
+            else:
+                raise serializers.ValidationError({"assignee": ["Use me or an agent id."]})
+        if text := params.get("q", "").strip()[:200]:
+            qs = qs.filter(Q(number__startswith=text) | Q(cdata__subject__icontains=text))
+        ordering = params.get("ordering", "-created")
+        field = ORDERING.get(ordering.lstrip("-"))
+        if field is None:
+            raise serializers.ValidationError({"ordering": [f"Use one of: {', '.join(sorted(ORDERING))}, with - for descending."]})
+        qs = qs.order_by(("-" if ordering.startswith("-") else "") + field, "-ticket_id")
+        paginator = Pagination()
+        page = paginator.paginate_queryset(qs, request, view=self)
+        prio = priorities()
+        return paginator.get_paginated_response([ticket_payload(t, prio) for t in page])
+
+
+ENTRY_TYPES = {ThreadEntry.MESSAGE: "message", ThreadEntry.RESPONSE: "response", ThreadEntry.NOTE: "note"}
+
+
+class TicketDetail(APIView):
+    """GET /tickets/{id}: the ticket and its conversation. A ticket the agent may not see is a 404."""
+
+    def get(self, request, ticket_id: int):
+        ticket = visible_queryset(request.user.staff).filter(pk=ticket_id).first()
+        if ticket is None:
+            raise Problem(404, "not-found", "No such ticket")
+        out = ticket_payload(ticket, priorities())
+        thread = Thread.objects.filter(object_id=ticket.pk, object_type=Thread.TICKET).first()
+        entries = ThreadEntry.objects.filter(thread=thread).select_related("staff", "user").order_by("pk") if thread else []
+        out["thread"] = {
+            "id": thread.pk if thread else None,
+            "entries": [
+                {
+                    "id": e.pk,
+                    "type": ENTRY_TYPES.get(e.type, e.type),
+                    "poster": e.poster,
+                    "staff": person(e.staff),
+                    "user": {"id": e.user.pk, "name": e.user.name} if e.user else None,
+                    "title": e.title or "",
+                    "body": e.body,
+                    "format": e.format,
+                    "created": e.created,
+                    "updated": e.updated,
+                }
+                for e in entries
+            ],
+        }
+        return Response(out)
+
