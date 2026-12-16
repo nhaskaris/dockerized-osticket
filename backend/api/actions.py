@@ -9,25 +9,34 @@ attachments, and a few close checks that need custom forms (required-on-close fi
 import html
 import json
 import re
+from types import SimpleNamespace
 
 from django.db import transaction
 from django.utils import timezone
 
 from osticket.models import (
+    Attachment,
     Config,
     Department,
     Draft,
     Event,
+    FormEntry,
+    FormEntryValue,
     Staff,
     StaffDeptAccess,
     Task,
     Team,
     Thread,
+    ThreadCollaborator,
     ThreadEntry,
+    ThreadEntryEmail,
+    ThreadEntryMerge,
     ThreadEvent,
     ThreadReferral,
     Ticket,
+    TicketCdata,
     TicketStatus,
+    User,
 )
 
 from . import permissions as perm
@@ -62,7 +71,7 @@ def require(permissions: set[str], needed: str) -> None:
 
 
 def thread_of(ticket: Ticket) -> Thread:
-    thread = Thread.objects.filter(object_id=ticket.pk, object_type=Thread.TICKET).first()
+    thread = Thread.objects.filter(object_id=ticket.pk, object_type__in=("T", "C")).first()  # "C": a merged ticket
     if thread is None:
         raise Problem(409, "no-thread", "This ticket has no conversation to add to")
     return thread
@@ -143,7 +152,7 @@ def _close_blockers(ticket: Ticket) -> str | None:
 
 
 @transaction.atomic
-def set_status(ticket: Ticket, new: TicketStatus, staff: Staff, permissions: set[str]) -> None:
+def set_status(ticket: Ticket, new: TicketStatus, staff: Staff, permissions: set[str], *, force: bool = False) -> None:
     """Ticket::setStatus() for the open and closed states."""
     if new.state not in ("open", "closed"):
         raise Problem(422, "invalid-status", "Unknown status")
@@ -157,7 +166,7 @@ def set_status(ticket: Ticket, new: TicketStatus, staff: Staff, permissions: set
     refer_to: Staff | None = None
     event: tuple[str, dict | None, str] | None = None
     if new.state == "closed":
-        if (blocker := _close_blockers(ticket)):
+        if not force and (blocker := _close_blockers(ticket)):
             raise Problem(422, "cannot-close", blocker)
         refer_to = ticket.staff or staff
         ticket.closed = ticket.lastupdate = now
@@ -355,3 +364,140 @@ def post_entry(ticket: Ticket, kind: str, text: str, title: str, status: TicketS
         Draft.objects.filter(namespace=f"ticket.note.{ticket.pk}", staff_id=staff.pk).delete()
     return entry
 
+
+
+# ------------------------------------------------------------------ transfer and delete
+
+SLA_TRANSIENT = 0x8
+FLAG_COMBINE, FLAG_SEPARATE, FLAG_LINKED, FLAG_PARENT = 0x1, 0x2, 0x8, 0x10
+
+
+@transaction.atomic
+def transfer(ticket: Ticket, dept: Department, comments: str, refer: bool, staff: Staff, permissions: set[str], ip: str) -> None:
+    """Ticket::transfer(): the ticket moves to another department (and is reopened if it was closed)."""
+    require(permissions, perm.TRANSFER)
+    if dept.pk == ticket.dept_id:
+        raise Problem(422, "invalid", "Ticket already in the department", errors={"department": ["Ticket already in the department"]})
+    old = ticket.dept
+    ticket.dept = dept
+    if ticket.status.state == "open" and ticket.staff and dept.flags & DEPT_ASSIGN_MEMBERS_ONLY and not (
+            ticket.staff.dept_id == dept.pk or StaffDeptAccess.objects.filter(staff_id=ticket.staff_id, dept_id=dept.pk).exists()):
+        ticket.staff = None
+    ticket.updated = timezone.now()
+    ticket.save()
+    _reopen_after_assignment(ticket, staff, permissions)
+    if dept.sla_id and (not ticket.sla_id or (ticket.sla and ticket.sla.flags & SLA_TRANSIENT)):
+        ticket.sla_id = dept.sla_id
+        ticket.save()
+    log_event(ticket, staff, "transferred", {"dept": dept.name})
+    ThreadReferral.objects.filter(thread=thread_of(ticket), object_id=dept.pk, object_type="D").delete()
+    if comments.strip():
+        title = f"Ticket transferred from {old.name if old else ''} to {dept.name}"
+        post_entry(ticket, "note", comments, title, None, staff, permissions, ip)
+    if refer and old:
+        thread = thread_of(ticket)
+        if not ThreadReferral.objects.filter(thread=thread, object_id=old.pk, object_type="D").exists():
+            ThreadReferral.objects.create(thread=thread, object_id=old.pk, object_type="D", created=timezone.now())
+
+
+@transaction.atomic
+def delete_ticket(ticket: Ticket, staff: Staff, permissions: set[str]) -> None:
+    """Ticket::delete(): the ticket, its conversation, answers of its forms and drafts are removed for good."""
+    require(permissions, perm.DELETE)
+    thread = thread_of(ticket)
+    snapshot = SimpleNamespace(pk=ticket.pk, staff_id=ticket.staff_id, team_id=ticket.team_id, dept_id=ticket.dept_id,
+                               topic_id=ticket.topic_id)
+    # tickets merged into this one become ordinary tickets again
+    for child in Ticket.objects.filter(ticket_pid=ticket.pk):
+        child.ticket_pid = None
+        child.flags &= ~(FLAG_COMBINE | FLAG_SEPARATE | FLAG_LINKED | FLAG_PARENT)
+        child.save()
+        Thread.objects.filter(object_id=child.pk, object_type__in=("C", "T")).update(object_type="T")
+    if ticket.ticket_pid:
+        parent = Ticket.objects.filter(pk=ticket.ticket_pid).first()
+        if parent and parent.flags & FLAG_PARENT and not Ticket.objects.filter(ticket_pid=parent.pk).exclude(pk=ticket.pk).exists():
+            parent.flags &= ~(FLAG_COMBINE | FLAG_SEPARATE | FLAG_LINKED | FLAG_PARENT)
+            parent.save()
+    entries = ThreadEntry.objects.filter(thread=thread)
+    entry_ids = list(entries.values_list("pk", flat=True))
+    if not ticket.ticket_pid:  # a merged child's conversation belongs to the parent
+        Attachment.objects.filter(type="H", object_id__in=entry_ids).delete()
+        ThreadEntryEmail.objects.filter(thread_entry_id__in=entry_ids).delete()
+        ThreadEntryMerge.objects.filter(thread_entry_id__in=entry_ids).delete()
+        ThreadCollaborator.objects.filter(thread=thread).delete()
+        ThreadReferral.objects.filter(thread=thread).delete()
+        entries.delete()
+        ThreadEvent.objects.filter(thread=thread).update(thread=None)
+        Thread.objects.filter(pk=thread.pk).delete()
+    cdata_ids = list(FormEntry.objects.filter(object_type="T", object_id=ticket.pk).values_list("pk", flat=True))
+    FormEntryValue.objects.filter(entry_id__in=cdata_ids).delete()
+    FormEntry.objects.filter(pk__in=cdata_ids).delete()
+    Draft.objects.filter(namespace__regex=rf"^ticket\..*\.{ticket.pk}$").delete()
+    TicketCdata.objects.filter(ticket_id=ticket.pk).delete()
+    Ticket.objects.filter(pk=ticket.pk).delete()
+    event_id = Event.objects.filter(name="deleted").values_list("pk", flat=True).first()
+    if event_id:
+        ThreadEvent.objects.create(
+            thread_id=thread.pk, thread_type="T", event_id=event_id, staff_id=snapshot.staff_id or staff.pk,
+            team_id=snapshot.team_id or None, dept_id=snapshot.dept_id or None, topic_id=snapshot.topic_id or None,
+            data=None, username=staff.username, uid=staff.pk, uid_type="S", annulled=0, timestamp=timezone.now())
+
+
+# ------------------------------------------------------------------ people
+
+COLLAB_ACTIVE, COLLAB_CC = 0x1, 0x2
+
+
+@transaction.atomic
+def change_owner(ticket: Ticket, user: User, staff: Staff, permissions: set[str]) -> None:
+    """Ticket::changeOwner(): the new requester stops being a collaborator."""
+    require(permissions, perm.EDIT)
+    if ticket.user_id == user.pk:
+        raise Problem(422, "invalid", "That user is already the owner of the ticket")
+    ticket.user = user
+    ticket.updated = timezone.now()
+    ticket.save()
+    ThreadCollaborator.objects.filter(thread=thread_of(ticket), user_id=user.pk).delete()
+    log_event(ticket, staff, "edited", {"owner": user.pk, "fields": {"Ticket Owner": user.name}})
+
+
+@transaction.atomic
+def add_collaborator(ticket: Ticket, user: User, staff: Staff, permissions: set[str]) -> ThreadCollaborator:
+    require(permissions, perm.EDIT)
+    thread = thread_of(ticket)
+    if user.pk == ticket.user_id:
+        raise Problem(422, "invalid", "Ticket Owner cannot be a Collaborator")
+    if ThreadCollaborator.objects.filter(thread=thread, user_id=user.pk).exists():
+        raise Problem(409, "already-collaborator", f"{user.name} is already a collaborator")
+    now = timezone.now()
+    collab = ThreadCollaborator.objects.create(thread=thread, user=user, flags=COLLAB_ACTIVE | COLLAB_CC, role="M",
+                                               created=now, updated=now)
+    log_event(ticket, staff, "collab", {"add": {str(user.pk): {"name": user.name}}})
+    return collab
+
+
+@transaction.atomic
+def remove_collaborator(ticket: Ticket, user_id: int, staff: Staff, permissions: set[str]) -> None:
+    require(permissions, perm.EDIT)
+    rows = ThreadCollaborator.objects.filter(thread=thread_of(ticket), user_id=user_id).select_related("user")
+    collab = rows.first()
+    if collab is None:
+        raise Problem(404, "not-found", "No such collaborator")
+    name = collab.user.name if collab.user else ""
+    rows.delete()
+    log_event(ticket, staff, "collab", {"del": [name]})
+
+
+@transaction.atomic
+def mark_overdue(ticket: Ticket, staff: Staff) -> None:
+    """Only the department's manager may flag a ticket overdue (Dept::isManager)."""
+    if not ticket.dept or ticket.dept.manager_id != staff.pk:
+        raise Problem(403, "forbidden", "Permission Denied. You are not allowed to flag tickets overdue")
+    if ticket.status.state != "open":
+        raise Problem(422, "invalid", "Only open tickets can be marked overdue")
+    if ticket.isoverdue:
+        return
+    ticket.isoverdue = True
+    ticket.updated = timezone.now()
+    ticket.save()
+    log_event(ticket, staff, "overdue")

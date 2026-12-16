@@ -5,9 +5,9 @@ from rest_framework import serializers, status
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from osticket.models import CannedResponse, Department, ThreadEntry, Ticket, TicketStatus
+from osticket.models import CannedResponse, Department, ThreadEntry, Ticket, TicketStatus, User
 
-from . import actions
+from . import actions, merge
 from . import permissions as perm
 from .clientip import client_ip
 from .mail import notices
@@ -46,8 +46,11 @@ class ChangeInput(serializers.Serializer):
     status = serializers.IntegerField(min_value=1, required=False)
     assignee = AssigneeField(required=False, allow_null=True)
     is_answered = serializers.BooleanField(required=False)
+    is_overdue = serializers.BooleanField(required=False)
 
     def validate(self, attrs):
+        if attrs.get("is_overdue") is False:
+            raise serializers.ValidationError({"is_overdue": ["Only true is accepted: a ticket stops being overdue when it is closed."]})
         if not attrs:
             raise serializers.ValidationError("Nothing to change.")
         return attrs
@@ -73,6 +76,8 @@ def apply_changes(ticket: Ticket, changes: dict, staff) -> None:
                 actions.assign(ticket, kind, who_id, staff, permissions)
         if "is_answered" in changes:
             actions.set_answered(ticket, changes["is_answered"], ticket_permissions(staff, ticket))
+        if changes.get("is_overdue"):
+            actions.mark_overdue(ticket, staff)
 
 
 class TicketChange(APIView):
@@ -200,5 +205,125 @@ class ReplyOptions(APIView):
         })
 
 
-class TicketItem(TicketDetail, TicketChange):
-    """GET and PATCH /tickets/{id}."""
+class TransferInput(serializers.Serializer):
+    department = serializers.IntegerField(min_value=1)
+    comments = serializers.CharField(allow_blank=True, required=False, default="", max_length=60000, trim_whitespace=False)
+    refer = serializers.BooleanField(required=False, default=False)
+
+
+class TicketTransfer(APIView):
+    """POST /tickets/{id}/transfer {department, comments?, refer?}"""
+
+    def post(self, request, ticket_id: int):
+        data = TransferInput(data=request.data)
+        data.is_valid(raise_exception=True)
+        staff = request.user.staff
+        ticket = visible_ticket(staff, ticket_id)
+        dept = Department.objects.filter(pk=data.validated_data["department"]).first()
+        if dept is None:
+            raise Problem(422, "invalid", "Department selection required", errors={"department": ["Department selection required"]})
+        actions.transfer(ticket, dept, data.validated_data["comments"], data.validated_data["refer"], staff,
+                         ticket_permissions(staff, ticket), client_ip(request))
+        return Response(fresh(staff, ticket_id))
+
+
+class TicketDelete(APIView):
+    """DELETE /tickets/{id}: for good."""
+
+    def delete(self, request, ticket_id: int):
+        staff = request.user.staff
+        ticket = visible_ticket(staff, ticket_id)
+        actions.delete_ticket(ticket, staff, ticket_permissions(staff, ticket))
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class UserInput(serializers.Serializer):
+    user = serializers.IntegerField(min_value=1)
+
+
+def known_user(user_id: int) -> User:
+    user = User.objects.filter(pk=user_id).select_related("default_email").first()
+    if user is None:
+        raise Problem(422, "invalid", "Unknown user selected", errors={"user": ["Unknown user selected"]})
+    return user
+
+
+class TicketRequester(APIView):
+    """PUT /tickets/{id}/requester {user}"""
+
+    def put(self, request, ticket_id: int):
+        data = UserInput(data=request.data)
+        data.is_valid(raise_exception=True)
+        staff = request.user.staff
+        ticket = visible_ticket(staff, ticket_id)
+        actions.change_owner(ticket, known_user(data.validated_data["user"]), staff, ticket_permissions(staff, ticket))
+        return Response(fresh(staff, ticket_id))
+
+
+class TicketCollaborators(APIView):
+    """GET, POST /tickets/{id}/collaborators {user}"""
+
+    def get(self, request, ticket_id: int):
+        visible_ticket(request.user.staff, ticket_id)
+        return Response({"results": collaborators(ticket_id)})
+
+    def post(self, request, ticket_id: int):
+        data = UserInput(data=request.data)
+        data.is_valid(raise_exception=True)
+        staff = request.user.staff
+        ticket = visible_ticket(staff, ticket_id)
+        actions.add_collaborator(ticket, known_user(data.validated_data["user"]), staff, ticket_permissions(staff, ticket))
+        return Response({"results": collaborators(ticket_id)}, status=status.HTTP_201_CREATED)
+
+
+class TicketCollaborator(APIView):
+    """DELETE /tickets/{id}/collaborators/{user_id}"""
+
+    def delete(self, request, ticket_id: int, user_id: int):
+        staff = request.user.staff
+        ticket = visible_ticket(staff, ticket_id)
+        actions.remove_collaborator(ticket, user_id, staff, ticket_permissions(staff, ticket))
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+def collaborators(ticket_id: int) -> list[dict]:
+    from osticket.models import Thread, ThreadCollaborator
+    thread = Thread.objects.filter(object_id=ticket_id, object_type__in=("T", "C")).first()
+    rows = ThreadCollaborator.objects.filter(thread=thread).select_related("user", "user__default_email") if thread else []
+    return [{"user": {"id": c.user_id, "name": c.user.name if c.user else "",
+                      "email": c.user.default_email.address if c.user and c.user.default_email else None},
+             "active": bool(c.flags & 1)} for c in rows]
+
+
+class MergeInput(serializers.Serializer):
+    mode = serializers.ChoiceField(choices=["combine", "separate", "link"])
+    tickets = serializers.ListField(child=serializers.CharField(max_length=20), min_length=1, max_length=50)
+    participants = serializers.ChoiceField(choices=["parent", "all"], required=False, default="parent")
+    close_children_status = serializers.IntegerField(min_value=1, required=False, allow_null=True, default=None)
+
+
+class TicketMerge(APIView):
+    """POST /tickets/{id}/merge {mode, tickets: [numbers], participants?, close_children_status?}; DELETE unlinks."""
+
+    def post(self, request, ticket_id: int):
+        data = MergeInput(data=request.data)
+        data.is_valid(raise_exception=True)
+        staff = request.user.staff
+        parent = visible_ticket(staff, ticket_id)
+        close = None
+        if (wanted := data.validated_data["close_children_status"]) is not None:
+            close = TicketStatus.objects.filter(pk=wanted, state="closed").first()
+            if close is None:
+                raise Problem(422, "invalid-status", "Choose a closed status")
+        merge.merge(parent, data.validated_data["tickets"], data.validated_data["mode"], data.validated_data["participants"],
+                    close, staff, lambda pk: visible_queryset(staff).filter(pk=pk).first())
+        return Response(fresh(staff, ticket_id))
+
+    def delete(self, request, ticket_id: int):
+        staff = request.user.staff
+        merge.unlink(visible_ticket(staff, ticket_id), staff)
+        return Response(fresh(staff, ticket_id))
+
+
+class TicketItem(TicketDetail, TicketChange, TicketDelete):
+    """GET, PATCH and DELETE /tickets/{id}."""

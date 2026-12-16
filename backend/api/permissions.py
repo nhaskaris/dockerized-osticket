@@ -16,6 +16,8 @@ EDIT = "ticket.edit"
 TRANSFER = "ticket.transfer"
 DELETE = "ticket.delete"
 CREATE = "ticket.create"
+MERGE = "ticket.merge"
+LINK = "ticket.link"
 
 
 def _perms(role) -> set[str]:

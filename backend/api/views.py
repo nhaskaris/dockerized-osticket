@@ -309,7 +309,7 @@ class TicketDetail(APIView):
             raise Problem(404, "not-found", "No such ticket")
         out = ticket_payload(ticket, priorities())
         out["can"] = can_payload(request.user.staff, ticket)
-        thread = Thread.objects.filter(object_id=ticket.pk, object_type=Thread.TICKET).first()
+        thread = Thread.objects.filter(object_id=ticket.pk, object_type__in=("T", "C")).first()
         entries = ThreadEntry.objects.filter(thread=thread).select_related("staff", "user").order_by("pk") if thread else []
         out["thread"] = {
             "id": thread.pk if thread else None,

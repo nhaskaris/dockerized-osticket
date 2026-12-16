@@ -12,6 +12,11 @@ urlpatterns = [
     path("tickets/bulk", ticket_views.TicketBulk.as_view(), name="tickets-bulk"),
     path("tickets/<int:ticket_id>", ticket_views.TicketItem.as_view(), name="ticket"),
     path("tickets/<int:ticket_id>/entries", ticket_views.TicketEntries.as_view(), name="ticket-entries"),
+    path("tickets/<int:ticket_id>/transfer", ticket_views.TicketTransfer.as_view(), name="ticket-transfer"),
+    path("tickets/<int:ticket_id>/requester", ticket_views.TicketRequester.as_view(), name="ticket-requester"),
+    path("tickets/<int:ticket_id>/collaborators", ticket_views.TicketCollaborators.as_view(), name="ticket-collaborators"),
+    path("tickets/<int:ticket_id>/collaborators/<int:user_id>", ticket_views.TicketCollaborator.as_view(), name="ticket-collaborator"),
+    path("tickets/<int:ticket_id>/merge", ticket_views.TicketMerge.as_view(), name="ticket-merge"),
     path("tickets/<int:ticket_id>/options", ticket_views.TicketOptions.as_view(), name="ticket-options"),
     path("tickets/<int:ticket_id>/reply-options", ticket_views.ReplyOptions.as_view(), name="ticket-reply-options"),
 ]
