@@ -1,0 +1,357 @@
+"""What changes when an agent acts on a ticket: the rows osTicket's PHP writes, without the e-mail.
+
+Each function here mirrors the PHP method named in its docstring (class.ticket.php, class.thread.php), including
+the timeline events (thread_event) the ticket page shows. What is left out on purpose, and listed in the README:
+e-mail notices and auto-replies, plugin signals and webhooks, the ticket lock being taken, rich-text bodies,
+attachments, and a few close checks that need custom forms (required-on-close fields).
+"""
+
+import html
+import json
+import re
+
+from django.db import transaction
+from django.utils import timezone
+
+from osticket.models import (
+    Config,
+    Department,
+    Draft,
+    Event,
+    Staff,
+    StaffDeptAccess,
+    Task,
+    Team,
+    Thread,
+    ThreadEntry,
+    ThreadEvent,
+    ThreadReferral,
+    Ticket,
+    TicketStatus,
+)
+
+from . import permissions as perm
+from .problems import Problem
+from .visibility import department_ids
+
+DEPT_DISABLE_AUTO_CLAIM = 0x2
+DEPT_ASSIGN_MEMBERS_ONLY = 0x1
+DEPT_ASSIGN_PRIMARY_ONLY = 0x10
+DEPT_DISABLE_REOPEN_AUTO_ASSIGN = 0x20
+DEPT_ARCHIVED = 0x8
+TASK_OPEN = 0x1
+ENTRY_BALANCED = 0x40
+
+
+def core_config(key: str, default=None):
+    value = Config.objects.filter(namespace="core", key=key).values_list("value", flat=True).first()
+    return default if value is None else value
+
+
+def core_flag(key: str, default: bool) -> bool:
+    return str(core_config(key, "1" if default else "0")) not in ("0", "", "false")
+
+
+def denied() -> Problem:
+    return Problem(403, "forbidden", "Action denied. Contact admin for access")
+
+
+def require(permissions: set[str], needed: str) -> None:
+    if needed not in permissions:
+        raise denied()
+
+
+def thread_of(ticket: Ticket) -> Thread:
+    thread = Thread.objects.filter(object_id=ticket.pk, object_type=Thread.TICKET).first()
+    if thread is None:
+        raise Problem(409, "no-thread", "This ticket has no conversation to add to")
+    return thread
+
+
+# ------------------------------------------------------------------ timeline
+
+
+def log_event(ticket: Ticket, staff: Staff, state: str, data: dict | None = None, annul: str | None = None) -> None:
+    """Thread::getEvents()->log(): one thread_event row, and earlier events of the `annul` kind are struck out."""
+    thread = thread_of(ticket)
+    event_id = Event.objects.filter(name=state).values_list("pk", flat=True).first()
+    if event_id is None:
+        return
+    if annul and (annul_id := Event.objects.filter(name=annul).values_list("pk", flat=True).first()):
+        ThreadEvent.objects.filter(thread=thread, event_id=annul_id).update(annulled=1)
+    ThreadEvent.objects.create(
+        thread=thread, thread_type="T", event_id=event_id,
+        staff_id=ticket.staff_id or staff.pk,  # None is stored as 0
+        team_id=ticket.team_id or None, dept_id=ticket.dept_id or None, topic_id=ticket.topic_id or None,
+        data=json.dumps(data, separators=(",", ":")) if data else None,
+        username=staff.username, uid=staff.pk, uid_type="S", annulled=0, timestamp=timezone.now())
+
+
+# ------------------------------------------------------------------ status
+
+
+def _status_properties(status: TicketStatus) -> dict:
+    try:
+        data = json.loads(status.properties or "{}")
+    except ValueError:
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def _reopenable(ticket: Ticket) -> bool:
+    """Ticket::isReopenable(): the closed status allows it, the department and the help topic are not archived."""
+    status = ticket.status
+    props = _status_properties(status)
+    if status.state == "closed" and not (props.get("allowreopen") and props.get("reopenstatus")):
+        return False
+    if ticket.dept and ticket.dept.flags & DEPT_ARCHIVED:
+        return False
+    return not (ticket.topic and ticket.topic.flags & 0x8)  # help topic archived
+
+
+def _available(staff: Staff) -> bool:
+    return bool(staff.isactive and not staff.onvacation)
+
+
+def _can_access(staff: Staff, dept_id: int) -> bool:
+    return dept_id in department_ids(staff)
+
+
+def _last_respondent(ticket: Ticket) -> Staff | None:
+    entry = (ThreadEntry.objects.filter(thread__object_id=ticket.pk, thread__object_type=Thread.TICKET,
+                                        type=ThreadEntry.RESPONSE, staff__isnull=False)
+             .exclude(staff_id=0).order_by("-pk").select_related("staff").first())
+    return entry.staff if entry else None
+
+
+def clear_overdue(ticket: Ticket) -> None:
+    now = timezone.now()
+    ticket.isoverdue = False
+    if ticket.duedate and ticket.duedate <= now:
+        ticket.duedate = None
+    if ticket.est_duedate and ticket.est_duedate <= now:
+        ticket.est_duedate = None
+
+
+def _close_blockers(ticket: Ticket) -> str | None:
+    """Ticket::isCloseable(), minus the required-on-close custom fields."""
+    if Task.objects.filter(object_id=ticket.pk, object_type="T").extra(where=["flags & %s"], params=[TASK_OPEN]).exists():
+        return "This ticket has open tasks and cannot be closed"
+    if core_flag("require_topic_to_close", False) and not ticket.topic_id:
+        return "This ticket is missing a Help Topic and cannot be closed"
+    return None
+
+
+@transaction.atomic
+def set_status(ticket: Ticket, new: TicketStatus, staff: Staff, permissions: set[str]) -> None:
+    """Ticket::setStatus() for the open and closed states."""
+    if new.state not in ("open", "closed"):
+        raise Problem(422, "invalid-status", "Unknown status")
+    if new.state == "closed":
+        require(permissions, perm.CLOSE)
+    if ticket.status_id == new.pk:
+        return
+    now = timezone.now()
+    had_status = bool(ticket.status_id)
+    was_closed = ticket.status.state == "closed"
+    refer_to: Staff | None = None
+    event: tuple[str, dict | None, str] | None = None
+    if new.state == "closed":
+        if (blocker := _close_blockers(ticket)):
+            raise Problem(422, "cannot-close", blocker)
+        refer_to = ticket.staff or staff
+        ticket.closed = ticket.lastupdate = now
+        ticket.staff = staff
+        clear_overdue(ticket)
+        event = ("closed", {"status": [new.pk, new.name]}, "closed")
+    else:
+        if was_closed and _reopenable(ticket):
+            keeper = ticket.staff or _last_respondent(ticket)
+            if (not (ticket.dept and ticket.dept.flags & DEPT_DISABLE_REOPEN_AUTO_ASSIGN)
+                    and keeper and _available(keeper) and _can_access(keeper, ticket.dept_id)):
+                ticket.staff = keeper
+            else:
+                ticket.staff = None
+        if was_closed:
+            ticket.closed = None
+            ticket.lastupdate = ticket.reopened = now
+            event = ("reopened", None, "closed")
+            ticket.isanswered = False
+    ticket.status = new
+    ticket.updated = now
+    ticket.save()
+    if refer_to and core_flag("auto_refer_closed", True):
+        _refer(ticket, refer_to)
+    if event:
+        log_event(ticket, staff, event[0], event[1], event[2])
+        if new.state == "closed":
+            Draft.objects.filter(namespace__regex=rf"^ticket\..*\.{ticket.pk}$").delete()
+    elif had_status:
+        log_event(ticket, staff, "edited", {"status": new.pk})
+
+
+def _refer(ticket: Ticket, staff: Staff) -> None:
+    thread = thread_of(ticket)
+    if not ThreadReferral.objects.filter(thread=thread, object_id=staff.pk, object_type="S").exists():
+        ThreadReferral.objects.create(thread=thread, object_id=staff.pk, object_type="S", created=timezone.now())
+
+
+def _reopen_status(ticket: Ticket) -> TicketStatus | None:
+    """Ticket::reopen(): the closed status's own reopen status, else the default ticket status."""
+    props = _status_properties(ticket.status)
+    wanted = props.get("reopenstatus") if props.get("allowreopen") else None
+    wanted = wanted or core_config("default_ticket_status_id")
+    return TicketStatus.objects.filter(pk=int(wanted)).first() if wanted else None
+
+
+# ------------------------------------------------------------------ assignment
+
+
+def _dept_can_assign(dept: Department | None, who) -> bool:
+    if dept is None:
+        return False
+    if isinstance(who, Staff):
+        if dept.flags & DEPT_ASSIGN_PRIMARY_ONLY and who.dept_id != dept.pk:
+            return False
+        if dept.flags & DEPT_ASSIGN_MEMBERS_ONLY and not (
+                who.dept_id == dept.pk or StaffDeptAccess.objects.filter(staff_id=who.pk, dept_id=dept.pk).exists()):
+            return False
+        return _available(who)
+    return isinstance(who, Team) and bool(who.flags & 1)  # teams: enabled flag
+
+
+def assignable_agents(dept: Department) -> list[Staff]:
+    return [s for s in Staff.objects.filter(isactive=True, onvacation=False).order_by("firstname", "lastname")
+            if _dept_can_assign(dept, s)]
+
+
+def assignable_teams(dept: Department) -> list[Team]:
+    return [t for t in Team.objects.order_by("name") if _dept_can_assign(dept, t)]
+
+
+@transaction.atomic
+def unassign(ticket: Ticket) -> None:
+    """Ticket::unassign(): nothing to do for a closed or unassigned ticket."""
+    if ticket.status.state != "open" or not (ticket.staff_id or ticket.team_id):
+        return
+    ticket.staff = None
+    ticket.team = None
+    ticket.updated = timezone.now()
+    ticket.save()
+
+
+def _reopen_after_assignment(ticket: Ticket, staff: Staff, permissions: set[str]) -> None:
+    if ticket.status.state != "closed":
+        return
+    if (target := _reopen_status(ticket)) is None:
+        raise Problem(422, "cannot-reopen", "Unable to reopen the ticket")
+    set_status(ticket, target, staff, permissions | {perm.CLOSE})
+
+
+@transaction.atomic
+def assign(ticket: Ticket, kind: str, who_id: int, staff: Staff, permissions: set[str]) -> None:
+    """Ticket::assignToStaff() / assignToTeam(), as the panel's assignment menu calls them."""
+    require(permissions, perm.ASSIGN)
+    who = Staff.objects.filter(pk=who_id).first() if kind == "staff" else Team.objects.filter(pk=who_id).first()
+    if who is None or not _dept_can_assign(ticket.dept, who):
+        raise Problem(422, "cannot-assign", "Permission denied")
+    now = timezone.now()
+    if kind == "staff":
+        if ticket.team_id:
+            ticket.team = None
+        ticket.staff = who
+        ticket.updated = now
+        ticket.save()
+        _reopen_after_assignment(ticket, staff, permissions)
+        log_event(ticket, staff, "assigned", {"claim": True} if who.pk == staff.pk else {"staff": who.pk})
+    else:
+        if ticket.staff_id and ticket.status.state != "closed":
+            ticket.staff = None
+        ticket.team = who
+        if ticket.status.state == "closed":
+            ticket.staff = None
+        ticket.updated = now
+        ticket.save()
+        _reopen_after_assignment(ticket, staff, permissions)
+        log_event(ticket, staff, "assigned", {"team": who.pk})
+    thread = thread_of(ticket)
+    ThreadReferral.objects.filter(thread=thread, object_id=who.pk, object_type="S" if kind == "staff" else "E").delete()
+
+
+@transaction.atomic
+def set_answered(ticket: Ticket, answered: bool, permissions: set[str]) -> None:
+    require(permissions, perm.REPLY)
+    if ticket.isanswered != answered:
+        ticket.isanswered = answered
+        ticket.updated = timezone.now()
+        ticket.save()
+
+
+# ------------------------------------------------------------------ the conversation
+
+
+def plain_body(text: str) -> str:
+    """TextThreadEntryBody::getClean(): blank runs collapsed, the characters < > & " ' written as entities."""
+    text = re.sub(r"\n{3,}", "\n\n", (text or "").replace("\r\n", "\n").strip())
+    return html.escape(text, quote=True).replace("&#x27;", "&#039;")
+
+
+def _poster_name(staff: Staff) -> str:
+    return " ".join(filter(None, [staff.firstname, staff.lastname])) or staff.username
+
+
+def _guard_lock(ticket: Ticket, staff: Staff) -> None:
+    """Somebody else holding a live edit lock on the ticket stops the action, as in the classic panel."""
+    lock = ticket.lock
+    if lock and lock.staff_id and lock.staff_id != staff.pk and lock.expire and lock.expire > timezone.now():
+        raise Problem(409, "locked", "Action Denied. Ticket is locked by someone else!")
+
+
+@transaction.atomic
+def post_entry(ticket: Ticket, kind: str, text: str, title: str, status: TicketStatus | None, staff: Staff,
+               permissions: set[str], ip: str) -> ThreadEntry:
+    """Ticket::postReply() (kind "response") and Ticket::postNote() (kind "note")."""
+    _guard_lock(ticket, staff)
+    thread = thread_of(ticket)
+    now = timezone.now()
+    body = plain_body(text)
+    title = html.escape((title or "").strip(), quote=True)[:255]
+    if kind == "response":
+        require(permissions, perm.REPLY)
+        minimum = max(0, int(core_config("min_staff_reply_chars", 10) or 0))
+        if not text.strip():
+            raise Problem(422, "invalid", "Response required", errors={"body": ["Response required"]})
+        if minimum and len(text.strip()) < minimum:
+            msg = f"Response must be at least {minimum} characters"
+            raise Problem(422, "invalid", msg, errors={"body": [msg]})
+        pid = (ThreadEntry.objects.filter(thread=thread, type=ThreadEntry.MESSAGE).order_by("-pk")
+               .values_list("pk", flat=True).first())
+    else:
+        if not text.strip() and not title:
+            raise Problem(422, "invalid", "Note title or content is required",
+                          errors={"body": ["Note title or content is required"]})
+        pid = None
+    entry = ThreadEntry.objects.create(
+        thread=thread, pid_id=pid, staff=staff, user=None, type=ThreadEntry.RESPONSE if kind == "response" else ThreadEntry.NOTE,
+        flags=0, poster=_poster_name(staff), source="", title=title, body=body or "-", format="text",
+        ip_address=ip, created=now, updated=now)
+    if kind == "response":
+        thread.lastresponse = now
+        thread.save()
+        if status is not None and status.pk != ticket.status_id:
+            set_status(ticket, status, staff, permissions)
+        if (core_flag("auto_claim_tickets", True) and not (ticket.dept and ticket.dept.flags & DEPT_DISABLE_AUTO_CLAIM)
+                and ticket.status.state == "open" and not ticket.staff_id):
+            ticket.staff = staff
+        ticket.isanswered = True
+        ticket.updated = now
+        ticket.save()
+        Draft.objects.filter(namespace=f"ticket.response.{ticket.pk}", staff_id=staff.pk).delete()
+    else:
+        if status is not None and status.pk != ticket.status_id:
+            set_status(ticket, status, staff, permissions)
+        ticket.updated = now
+        ticket.save()
+        Draft.objects.filter(namespace=f"ticket.note.{ticket.pk}", staff_id=staff.pk).delete()
+    return entry
+

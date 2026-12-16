@@ -96,6 +96,24 @@ Built so far, following `docs/rest-api.md` (errors are `application/problem+json
 - **Not done yet in these routes**: attachments and events in the conversation, custom form fields, queues and
   saved searches, the `can` object, sanitising the HTML of a message (it is returned as stored).
 
+### Ticket actions (`api/actions.py`, `api/ticket_views.py`)
+
+- `PATCH /tickets/{id}` with `status` (a status id), `assignee` (`{"staff": id}`, `{"team": id}` or `null`) and
+  `is_answered`; `POST /tickets/bulk` (`ids`, then `status` or `assignee`; every ticket is checked on its own and the
+  answer lists the ones that failed); `POST /tickets/{id}/entries` (`type` `response` or `note`, `body`, `title`,
+  optional `status`); `GET /tickets/{id}/options` and `/reply-options`. A ticket's `can` object says what the agent
+  may do, from the roles (`api/permissions.py`: primary role, per-department roles, the primary role on assigned tickets).
+- They write what the PHP writes: the thread entry, `thread.lastresponse`, the ticket columns (`isanswered`, `closed`,
+  `reopened`, `lastupdate`, assignee/team, the closing agent), the timeline rows (`thread_event`, with the earlier
+  `closed` event struck out on reopen), the referral to the previous assignee on close, and the draft clean-up.
+- **Not done yet, on purpose**: e-mail (notices to the user, collaborators and staff, auto-replies; nothing is sent, so
+  an agent's reply is stored but not mailed), the ticket lock is only respected (409 when someone else holds a live
+  one), not taken, rich-text bodies and attachments (bodies are plain text, stored as format `text`, like the React
+  panel's plain mode), required-on-close custom fields, the recipients choice of a reply, plugin signals and webhooks.
+  Transfer, merge, delete, field edits, requester and collaborators, and canned-response text are the next routes.
+- **Grants**: UPDATE on `ticket` and `thread`, INSERT on `thread_entry`, INSERT and UPDATE on `thread_event`, INSERT
+  and DELETE on `thread_referral`, DELETE on `draft`.
+
 ### Behind the web container (the reverse proxy)
 
 Plan: **everything is ported before this goes to production**; there is no period with PHP and Django side by side

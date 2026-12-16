@@ -19,6 +19,7 @@ from . import throttle
 from .auth import StaffSessionAuthentication, enforce_csrf, fingerprint, sign_in, sign_out
 from .clientip import client_ip
 from .passwords import hash_new, verify
+from .permissions import ticket_permissions
 from .problems import Problem
 from .visibility import department_ids, visible_tickets
 
@@ -237,10 +238,17 @@ def ticket_payload(t: Ticket, prio: dict) -> dict:
     }
 
 
+def can_payload(staff, ticket) -> dict:
+    allowed = ticket_permissions(staff, ticket)
+    return {name: key in allowed for name, key in (
+        ("reply", "ticket.reply"), ("close", "ticket.close"), ("assign", "ticket.assign"),
+        ("edit", "ticket.edit"), ("transfer", "ticket.transfer"), ("delete", "ticket.delete"))}
+
+
 def visible_queryset(staff):
     return (
         Ticket.objects.filter(visible_tickets(staff))
-        .select_related("status", "dept", "staff", "team", "user", "user__default_email", "cdata")
+        .select_related("status", "dept", "staff", "team", "topic", "lock", "user", "user__default_email", "cdata")
     )
 
 
@@ -277,6 +285,21 @@ class TicketList(APIView):
 ENTRY_TYPES = {ThreadEntry.MESSAGE: "message", ThreadEntry.RESPONSE: "response", ThreadEntry.NOTE: "note"}
 
 
+def entry_payload(e: ThreadEntry) -> dict:
+    return {
+        "id": e.pk,
+        "type": ENTRY_TYPES.get(e.type, e.type),
+        "poster": e.poster,
+        "staff": person(e.staff),
+        "user": {"id": e.user.pk, "name": e.user.name} if e.user else None,
+        "title": e.title or "",
+        "body": e.body,
+        "format": e.format,
+        "created": e.created,
+        "updated": e.updated,
+    }
+
+
 class TicketDetail(APIView):
     """GET /tickets/{id}: the ticket and its conversation. A ticket the agent may not see is a 404."""
 
@@ -285,25 +308,12 @@ class TicketDetail(APIView):
         if ticket is None:
             raise Problem(404, "not-found", "No such ticket")
         out = ticket_payload(ticket, priorities())
+        out["can"] = can_payload(request.user.staff, ticket)
         thread = Thread.objects.filter(object_id=ticket.pk, object_type=Thread.TICKET).first()
         entries = ThreadEntry.objects.filter(thread=thread).select_related("staff", "user").order_by("pk") if thread else []
         out["thread"] = {
             "id": thread.pk if thread else None,
-            "entries": [
-                {
-                    "id": e.pk,
-                    "type": ENTRY_TYPES.get(e.type, e.type),
-                    "poster": e.poster,
-                    "staff": person(e.staff),
-                    "user": {"id": e.user.pk, "name": e.user.name} if e.user else None,
-                    "title": e.title or "",
-                    "body": e.body,
-                    "format": e.format,
-                    "created": e.created,
-                    "updated": e.updated,
-                }
-                for e in entries
-            ],
+            "entries": [entry_payload(e) for e in entries],
         }
         return Response(out)
 
