@@ -743,7 +743,7 @@ paths:
                   challenge: {}
                 additionalProperties: true
   /api/portal/statussubscribe:
-    get:
+    post:
       operationId: portal_statussubscribe
       tags:
       - Customer portal
@@ -756,6 +756,7 @@ paths:
       security:
       - {}
       - portalSession: []
+        csrf: []
       responses:
         '200':
           description: OK
@@ -764,6 +765,21 @@ paths:
               schema:
                 type: object
                 additionalProperties: true
+        '400':
+          description: the CSRF token is missing or wrong (plain text, not JSON)
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: Valid CSRF Token Required
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      x-method-fixed: the first generation read this as a GET; the code requires POST
   /api/portal/strings:
     get:
       operationId: portal_strings
@@ -1642,7 +1658,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
   /api/staff/adminassetupload:
-    get:
+    post:
       operationId: staff_adminassetupload
       tags:
       - Staff panel
@@ -1656,6 +1672,7 @@ paths:
       x-admin-only: true
       security:
       - staffSession: []
+      - csrf: []
       responses:
         '200':
           description: OK
@@ -1680,6 +1697,21 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+        '400':
+          description: the CSRF token is missing or wrong (plain text, not JSON)
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: Valid CSRF Token Required
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      x-method-fixed: the first generation read this as a GET; the code requires POST
   /api/staff/adminauditexport:
     get:
       operationId: staff_adminauditexport
@@ -2280,7 +2312,7 @@ paths:
                 type: string
                 example: Valid CSRF Token Required
   /api/staff/adminsystem:
-    post:
+    get:
       operationId: staff_adminsystem
       tags:
       - Staff panel
@@ -2290,18 +2322,9 @@ paths:
       description: 'Generated from reading the PHP code; names found there are listed, their types and the exact response are not yet
         confirmed (x-reviewed: false).'
       x-reviewed: false
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties: {}
-              additionalProperties: true
       x-admin-only: true
       security:
       - staffSession: []
-      - csrf: []
       responses:
         '200':
           description: OK
@@ -2328,13 +2351,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-        '400':
-          description: the CSRF token is missing or wrong (plain text, not JSON)
-          content:
-            text/plain:
-              schema:
-                type: string
-                example: Valid CSRF Token Required
+      x-method-fixed: the first generation read this as a POST (shared block); the code answers a GET
   /api/staff/adminsystemcheck:
     post:
       operationId: staff_adminsystemcheck
@@ -4730,7 +4747,7 @@ paths:
                 type: string
                 example: Valid CSRF Token Required
   /api/staff/managediagnostic:
-    post:
+    get:
       operationId: staff_managediagnostic
       tags:
       - Staff panel
@@ -4740,18 +4757,9 @@ paths:
       description: 'Generated from reading the PHP code; names found there are listed, their types and the exact response are not yet
         confirmed (x-reviewed: false).'
       x-reviewed: false
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties: {}
-              additionalProperties: true
       x-admin-only: true
       security:
       - staffSession: []
-      - csrf: []
       responses:
         '200':
           description: OK
@@ -4792,13 +4800,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-        '400':
-          description: the CSRF token is missing or wrong (plain text, not JSON)
-          content:
-            text/plain:
-              schema:
-                type: string
-                example: Valid CSRF Token Required
+      x-method-fixed: the first generation read this as a POST (shared block); the code answers a GET
   /api/staff/manageemailauth:
     post:
       operationId: staff_manageemailauth
@@ -5203,7 +5205,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
   /api/staff/managelistitemsmass:
-    get:
+    post:
       operationId: staff_managelistitemsmass
       tags:
       - Staff panel
@@ -5216,6 +5218,7 @@ paths:
       x-admin-only: true
       security:
       - staffSession: []
+      - csrf: []
       responses:
         '200':
           description: OK
@@ -5233,6 +5236,21 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+        '400':
+          description: the CSRF token is missing or wrong (plain text, not JSON)
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: Valid CSRF Token Required
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      x-method-fixed: the first generation read this as a GET; the code requires POST
   /api/staff/managelogodelete:
     post:
       operationId: staff_managelogodelete
@@ -5639,7 +5657,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
   /api/staff/managequeuepreview:
-    get:
+    post:
       operationId: staff_managequeuepreview
       tags:
       - Staff panel
@@ -5652,6 +5670,7 @@ paths:
       x-admin-only: true
       security:
       - staffSession: []
+      - csrf: []
       responses:
         '200':
           description: OK
@@ -5676,6 +5695,21 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+        '400':
+          description: the CSRF token is missing or wrong (plain text, not JSON)
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: Valid CSRF Token Required
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      x-method-fixed: the first generation read this as a GET; the code requires POST
   /api/staff/managequeuesave:
     post:
       operationId: staff_managequeuesave
@@ -6051,7 +6085,7 @@ paths:
                 type: string
                 example: Valid CSRF Token Required
   /api/staff/managesavefieldconfig:
-    get:
+    post:
       operationId: staff_managesavefieldconfig
       tags:
       - Staff panel
@@ -6064,6 +6098,7 @@ paths:
       x-admin-only: true
       security:
       - staffSession: []
+      - csrf: []
       responses:
         '200':
           description: OK
@@ -6097,6 +6132,21 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+        '400':
+          description: the CSRF token is missing or wrong (plain text, not JSON)
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: Valid CSRF Token Required
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      x-method-fixed: the first generation read this as a GET; the code requires POST
   /api/staff/managesavelistitem:
     post:
       operationId: staff_managesavelistitem
@@ -6292,7 +6342,7 @@ paths:
                 type: string
                 example: Valid CSRF Token Required
   /api/staff/managescheduleentry:
-    post:
+    get:
       operationId: staff_managescheduleentry
       tags:
       - Staff panel
@@ -6302,18 +6352,9 @@ paths:
       description: 'Generated from reading the PHP code; names found there are listed, their types and the exact response are not yet
         confirmed (x-reviewed: false).'
       x-reviewed: false
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties: {}
-              additionalProperties: true
       x-admin-only: true
       security:
       - staffSession: []
-      - csrf: []
       responses:
         '200':
           description: OK
@@ -6354,15 +6395,9 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-        '400':
-          description: the CSRF token is missing or wrong (plain text, not JSON)
-          content:
-            text/plain:
-              schema:
-                type: string
-                example: Valid CSRF Token Required
+      x-method-fixed: the first generation read this as a POST (shared block); the code answers a GET
   /api/staff/managetemplate:
-    post:
+    get:
       operationId: staff_managetemplate
       tags:
       - Staff panel
@@ -6372,18 +6407,9 @@ paths:
       description: 'Generated from reading the PHP code; names found there are listed, their types and the exact response are not yet
         confirmed (x-reviewed: false).'
       x-reviewed: false
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties: {}
-              additionalProperties: true
       x-admin-only: true
       security:
       - staffSession: []
-      - csrf: []
       responses:
         '200':
           description: OK
@@ -6424,13 +6450,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-        '400':
-          description: the CSRF token is missing or wrong (plain text, not JSON)
-          content:
-            text/plain:
-              schema:
-                type: string
-                example: Valid CSRF Token Required
+      x-method-fixed: the first generation read this as a POST (shared block); the code answers a GET
   /api/staff/merge:
     post:
       operationId: staff_merge

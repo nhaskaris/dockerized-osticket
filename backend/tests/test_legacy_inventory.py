@@ -1,4 +1,5 @@
-"""The API contract (openapi.yaml) against the code it describes: the PHP routes, and the routes the React
+"""The inventory of today's PHP API (legacy/legacy-api.yaml) against the code it describes: the PHP routes, and the
+routes the React
 screens call. It fails when a route is added, renamed or removed on either side without the contract following."""
 
 import importlib.util
@@ -8,7 +9,7 @@ import pytest
 import yaml
 
 BACKEND = Path(__file__).resolve().parents[1]
-SPEC = BACKEND / "openapi.yaml"
+SPEC = BACKEND / "legacy" / "legacy-api.yaml"
 
 spec_module = importlib.util.spec_from_file_location("extract_routes", BACKEND / "tools" / "extract_routes.py")
 extract = importlib.util.module_from_spec(spec_module)
@@ -50,12 +51,12 @@ def test_spec_is_valid_openapi():
 
 def test_every_php_route_is_in_the_contract(spec, php_routes):
     missing = sorted(php_routes - spec_routes(spec))
-    assert not missing, f"routes in the PHP code but not in openapi.yaml: {missing}"
+    assert not missing, f"routes in the PHP code but not in legacy-api.yaml: {missing}"
 
 
 def test_the_contract_invents_no_routes(spec, php_routes):
     invented = sorted(spec_routes(spec) - php_routes)
-    assert not invented, f"routes in openapi.yaml that no PHP code answers: {invented}"
+    assert not invented, f"routes in legacy-api.yaml that no PHP code answers: {invented}"
 
 
 def test_every_route_the_frontend_calls_is_in_the_contract(spec):
