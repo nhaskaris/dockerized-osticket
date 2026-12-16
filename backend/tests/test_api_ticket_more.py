@@ -261,3 +261,12 @@ def test_new_ticket_validation_and_permission(w):
     v = login(Staff.objects.get(username="viewer"))
     assert v.get("/api/v1/tickets/create-options").status_code == 403
     assert c.get("/api/v1/tickets/create-options").json()["topics"][0]["name"] == "Printing"
+
+
+def test_deleting_a_merged_child_and_then_the_parent(w):
+    c = login(w["ann"])
+    assert c.post(url(w["t1"], "/merge"), {"mode": "combine", "tickets": [w["t2"].number]}, format="json").status_code == 200
+    assert c.delete(url(w["t2"])).status_code == 204
+    t1 = Ticket.objects.get(pk=w["t1"].pk)
+    assert not t1.flags & 0x10 and ThreadEntry.objects.filter(thread=w["th1"], body="Other").exists()  # the parent keeps what was folded in
+    assert c.delete(url(w["t1"])).status_code == 204

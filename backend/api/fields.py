@@ -34,7 +34,7 @@ BUILTIN = ("topic", "sla", "source", "duedate")
 
 def _choices(field: FormField) -> list[dict]:
     if field.type == "priority":
-        return [{"key": str(p.pk), "name": p.priority} for p in TicketPriority.objects.order_by("priority_urgency")]
+        return [{"key": str(p.pk), "name": p.priority_desc} for p in TicketPriority.objects.order_by("priority_urgency")]
     if field.type == "choices":
         cfg = _config(field)
         rows = []

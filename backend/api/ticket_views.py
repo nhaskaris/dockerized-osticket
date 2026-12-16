@@ -489,7 +489,7 @@ class CreateOptions(APIView):
         topics = [{"id": t.pk, "name": t.topic} for t in HelpTopic.objects.order_by("topic") if (t.flags or 0) & create.TOPIC_ACTIVE]
         return Response({
             "topics": topics,
-            "priorities": [{"id": p.pk, "name": p.priority} for p in TicketPriority.objects.order_by("priority_urgency")],
+            "priorities": [{"id": p.pk, "name": p.priority_desc} for p in TicketPriority.objects.order_by("priority_urgency")],
             "sources": [{"key": k, "name": n} for k, n in Ticket.SOURCES],
             "departments": [{"id": d.pk, "name": d.name} for d in Department.objects.order_by("name") if not d.flags & actions.DEPT_ARCHIVED],
             "defaults": {"topic": int(actions.core_config("default_topic_id", 0) or 0) or None,

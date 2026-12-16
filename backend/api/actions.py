@@ -418,14 +418,14 @@ def delete_ticket(ticket: Ticket, staff: Staff, permissions: set[str]) -> None:
         child.flags &= ~(FLAG_COMBINE | FLAG_SEPARATE | FLAG_LINKED | FLAG_PARENT)
         child.save()
         Thread.objects.filter(object_id=child.pk, object_type__in=("C", "T")).update(object_type="T")
-    if ticket.ticket_pid:
-        parent = Ticket.objects.filter(pk=ticket.ticket_pid).first()
+    if ticket.ticket_pid_id:
+        parent = Ticket.objects.filter(pk=ticket.ticket_pid_id).first()
         if parent and parent.flags & FLAG_PARENT and not Ticket.objects.filter(ticket_pid=parent.pk).exclude(pk=ticket.pk).exists():
             parent.flags &= ~(FLAG_COMBINE | FLAG_SEPARATE | FLAG_LINKED | FLAG_PARENT)
             parent.save()
     entries = ThreadEntry.objects.filter(thread=thread)
     entry_ids = list(entries.values_list("pk", flat=True))
-    if not ticket.ticket_pid:  # a merged child's conversation belongs to the parent
+    if not ticket.ticket_pid_id:  # a merged child's conversation belongs to the parent
         Attachment.objects.filter(type="H", object_id__in=entry_ids).delete()
         ThreadEntryEmail.objects.filter(thread_entry_id__in=entry_ids).delete()
         ThreadEntryMerge.objects.filter(thread_entry_id__in=entry_ids).delete()

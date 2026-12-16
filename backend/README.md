@@ -106,12 +106,36 @@ Built so far, following `docs/rest-api.md` (errors are `application/problem+json
 - They write what the PHP writes: the thread entry, `thread.lastresponse`, the ticket columns (`isanswered`, `closed`,
   `reopened`, `lastupdate`, assignee/team, the closing agent), the timeline rows (`thread_event`, with the earlier
   `closed` event struck out on reopen), the referral to the previous assignee on close, and the draft clean-up.
-- **Not done yet, on purpose**: e-mail other than the reply (below), the ticket lock is only respected (409 when someone else holds a live
-  one), not taken, rich-text bodies and attachments (bodies are plain text, stored as format `text`, like the React
-  panel's plain mode), required-on-close custom fields, the recipients choice of a reply, plugin signals and webhooks.
-  Transfer, merge, delete, field edits, requester and collaborators, and canned-response text are the next routes.
-- **Grants**: UPDATE on `ticket` and `thread`, INSERT on `thread_entry`, INSERT and UPDATE on `thread_event`, INSERT
-  and DELETE on `thread_referral`, DELETE on `draft`.
+- **More routes** (each writes what the PHP writes, and logs the same `thread_event` rows):
+  - `POST /tickets/{id}/transfer` (`department`, `comments`, `refer`), `DELETE /tickets/{id}`, `PUT /tickets/{id}/requester`,
+    `GET|POST /tickets/{id}/collaborators`, `DELETE /tickets/{id}/collaborators/{user}`, `PATCH` with `is_overdue: true`
+    (department manager only).
+  - `POST /tickets/{id}/merge` (`mode` `combine|separate|link`, `tickets` = numbers, `participants`, `close_children_status`)
+    and `DELETE /tickets/{id}/merge` (unlink). Only tickets that are not part of a merge or link yet; re-parenting an existing
+    group is answered with 422.
+  - `GET /tickets/{id}/fields` and `PATCH /tickets/{id}/fields/{key}` (`topic`, `sla`, `source`, `duedate` or a form-field id;
+    text, memo, yes/no, choices, date and the priority). File and list fields are listed as not editable.
+  - `GET /tickets/{id}/canned-responses/{id}` (the text with `%{ticket.*}`, `%{staff.*}` ... filled in).
+  - `POST /tickets` (agent opens a ticket: `user` or `name`+`email`, `topic`, `subject`, `text` or `html`, `priority`,
+    `department`, `assignee`, `duedate`, `fields`, `note`, `attachments`), `GET /tickets/create-options`,
+    `GET /help-topics/{id}/form`. A new requester needs the `user.create` permission.
+  - `POST /uploads` (multipart `file`, up to 20) returns a token per file; the token goes into `attachments` of an entry or a
+    new ticket. Files are stored like osTicket stores them (`file` + `file_chunk`, backend `D`), checked against
+    *Maximum file size* and *Allowed file types*; `GET /tickets/{id}/attachments/{id}` downloads (always as an attachment,
+    `nosniff`, sandboxed). Attachments are added to the reply e-mail.
+  - **Rich text**: `format: "html"` on an entry or `html` on a new ticket; the HTML is cleaned with an allowlist
+    (`api/richtext.py`, nh3/Ammonia: no scripts, event handlers, `javascript:` links or style properties that load
+    resources). Plain `text` stays the default.
+  - **Ticket lock** (`api/locks.py`): taken while replying or noting (mode "on activity") and when the ticket is opened (mode
+    "on view"), released after the post; the ticket answer carries `lock`; another agent's live lock gives 409.
+- **Not done yet, on purpose**: e-mail other than the reply (below), required-on-close custom fields, the recipients choice
+  of a reply, plugin signals and webhooks, ticket filters, an organisation's automatic collaborators, the transfer alert and
+  the business-hours schedule of an SLA plan (a new ticket's estimated due date uses the plain grace period; changing the
+  SLA or due date on an existing ticket does not recompute `est_duedate`), the `response` field of a new ticket, ban/unban.
+- **Grants** (besides SELECT everywhere): INSERT, UPDATE, DELETE on `ticket`, `thread`, `thread_entry`,
+  `thread_collaborator`, `thread_entry_merge`, `form_entry`, `form_entry_values`, `ticket__cdata`, `lock`; INSERT and
+  DELETE on `attachment`; INSERT on `file`, `file_chunk`, `user_email`; INSERT and UPDATE on `user`, `thread_event`;
+  INSERT and DELETE on `thread_referral`; DELETE on `thread_entry_email` and `draft`; UPDATE on `sequence`.
 
 ### E-mail (`api/mail/`)
 

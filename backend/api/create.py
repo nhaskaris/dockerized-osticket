@@ -213,7 +213,7 @@ def create(staff: Staff, data: dict, ip: str) -> Ticket:
             if field.name == "subject":
                 FormEntryValue.objects.create(entry=entry, field=field, value=subject)
             elif field.name == "priority":
-                FormEntryValue.objects.create(entry=entry, field=field, value=priority.priority, value_id=priority.pk)
+                FormEntryValue.objects.create(entry=entry, field=field, value=priority.priority_desc, value_id=priority.pk)
         for field, text in head_values:
             if field.name not in ("subject", "priority"):
                 FormEntryValue.objects.create(entry=entry, field=field, value=text)
