@@ -5,3 +5,6 @@ __pycache__
 .ruff_cache
 requirements-dev*
 core/tests
+tests
+tools
+openapi.yaml
