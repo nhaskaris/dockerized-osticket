@@ -20,7 +20,7 @@ from osticket.models import (
     TicketPriority,
 )
 
-from . import actions
+from . import actions, sla
 from . import permissions as perm
 from .actions import log_event, require
 from .problems import Problem
@@ -126,6 +126,8 @@ def change(ticket: Ticket, key: str, value, comments: str, staff: Staff, permiss
         changes = _change_answer(ticket, key, value)
     ticket.lastupdate = timezone.now()
     ticket.save()
+    if key in ("sla", "duedate"):
+        sla.update_est_due_date(ticket)
     log_event(ticket, staff, "edited", changes)
     if comments.strip():
         actions.post_entry(ticket, "note", f"<p>{comments.strip()}</p>", f"{_label(ticket, key)} updated", None, staff,

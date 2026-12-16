@@ -128,14 +128,22 @@ Built so far, following `docs/rest-api.md` (errors are `application/problem+json
     resources). Plain `text` stays the default.
   - **Ticket lock** (`api/locks.py`): taken while replying or noting (mode "on activity") and when the ticket is opened (mode
     "on view"), released after the post; the ticket answer carries `lock`; another agent's live lock gives 409.
+  - **Ban list** (`api/banlist.py`): `PUT|DELETE /tickets/{id}/ban` adds or removes the requester's address as an
+    "email equals" rule of the filter SYSTEM BAN LIST (created if missing); needs the `emails.banlist` permission.
+    The ticket answer has `banned`, and a reply to a banned address is refused (422), as in the PHP.
+  - **SLA due dates** (`api/sla.py`): `est_duedate` is worked out as `Ticket::getSLADueDate()` does, counting the grace
+    period in working hours of the department's schedule, else the plan's, else the help desk's default schedule
+    (entries that repeat daily, on weekdays, weekly, monthly or yearly, minus the holiday calendars; schedule time zone).
+    It is recomputed when a ticket is opened, reopened, moved to a department with its own SLA, or its SLA or due date
+    is edited (which also clears the overdue flag, as `updateEstDueDate()` does). Checked against the 11 PHP-computed
+    dates in the local database. A partly-closed holiday is subtracted exactly where the PHP rounds.
 - **Not done yet, on purpose**: e-mail other than the reply (below), required-on-close custom fields, the recipients choice
-  of a reply, plugin signals and webhooks, ticket filters, an organisation's automatic collaborators, the transfer alert and
-  the business-hours schedule of an SLA plan (a new ticket's estimated due date uses the plain grace period; changing the
-  SLA or due date on an existing ticket does not recompute `est_duedate`), the `response` field of a new ticket, ban/unban.
+  of a reply, plugin signals and webhooks, ticket filters (the ban list is only maintained here, the incoming-mail
+  fetcher still applies it), an organisation's automatic collaborators, the transfer alert, the `response` field of a new ticket.
 - **Grants** (besides SELECT everywhere): INSERT, UPDATE, DELETE on `ticket`, `thread`, `thread_entry`,
   `thread_collaborator`, `thread_entry_merge`, `form_entry`, `form_entry_values`, `ticket__cdata`, `lock`; INSERT and
   DELETE on `attachment`; INSERT on `file`, `file_chunk`, `user_email`; INSERT and UPDATE on `user`, `thread_event`;
-  INSERT and DELETE on `thread_referral`; DELETE on `thread_entry_email` and `draft`; UPDATE on `sequence`.
+  INSERT and DELETE on `thread_referral`; DELETE on `thread_entry_email` and `draft`; UPDATE on `sequence`; INSERT and DELETE on `filter_rule`, INSERT on `filter` and `filter_action` (ban list).
 
 ### E-mail (`api/mail/`)
 

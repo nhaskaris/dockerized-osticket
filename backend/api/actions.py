@@ -39,7 +39,7 @@ from osticket.models import (
     User,
 )
 
-from . import locks, richtext
+from . import banlist, locks, richtext, sla
 from . import permissions as perm
 from .files import attach as attach_files
 from .problems import Problem
@@ -191,6 +191,8 @@ def set_status(ticket: Ticket, new: TicketStatus, staff: Staff, permissions: set
     ticket.status = new
     ticket.updated = now
     ticket.save()
+    if was_closed and new.state == "open":
+        sla.update_est_due_date(ticket)  # the grace period counts from the reopening
     if refer_to and core_flag("auto_refer_closed", True):
         _refer(ticket, refer_to)
     if event:
@@ -329,6 +331,10 @@ def post_entry(ticket: Ticket, kind: str, text: str, title: str, status: TicketS
     title = html.escape((title or "").strip(), quote=True)[:255]
     if kind == "response":
         require(permissions, perm.REPLY)
+        owner_email = ticket.user.default_email.address if ticket.user and ticket.user.default_email else ""
+        if banlist.is_banned(owner_email):
+            raise Problem(422, "banned", "Email is in banlist. Must be removed to reply.",
+                          errors={"body": ["Email is in banlist. Must be removed to reply."]})
         minimum = max(0, int(core_config("min_staff_reply_chars", 10) or 0))
         if not text.strip():
             raise Problem(422, "invalid", "Response required", errors={"body": ["Response required"]})
@@ -394,6 +400,7 @@ def transfer(ticket: Ticket, dept: Department, comments: str, refer: bool, staff
     if dept.sla_id and (not ticket.sla_id or (ticket.sla and ticket.sla.flags & SLA_TRANSIENT)):
         ticket.sla_id = dept.sla_id
         ticket.save()
+        sla.update_est_due_date(ticket)
     log_event(ticket, staff, "transferred", {"dept": dept.name})
     ThreadReferral.objects.filter(thread=thread_of(ticket), object_id=dept.pk, object_type="D").delete()
     if comments.strip():

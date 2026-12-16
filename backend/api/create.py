@@ -7,7 +7,6 @@ and the business-hours schedule of an SLA plan (the due date follows the plain g
 
 import json
 import random
-from datetime import timedelta
 
 from django.db import transaction
 from django.utils import timezone
@@ -36,6 +35,7 @@ from osticket.models import (
 
 from . import actions, files, locks, richtext
 from . import permissions as perm
+from . import sla as sla_module
 from .actions import core_config, log_event
 from .fields import AGENT_REQUIRED, AGENT_VIEW, EXT_STORED, KINDS, _choices
 from .permissions import _perms, ticket_permissions
@@ -189,7 +189,7 @@ def create(staff: Staff, data: dict, ip: str) -> Ticket:
         if priority is None:
             raise _fail("priority", "Invalid selection")
     priority = priority or (topic.priority if topic.priority_id else None) or TicketPriority.objects.get(pk=int(core_config("default_priority_id", 2)))
-    sla = (dept.sla if dept.sla_id else None) or (topic.sla if topic.sla_id else None) \
+    chosen_sla = (dept.sla if dept.sla_id else None) or (topic.sla if topic.sla_id else None) \
         or Sla.objects.filter(pk=int(core_config("default_sla_id", 0) or 0)).first()
 
     given = {str(k): v for k, v in (data.get("fields") or {}).items()}
@@ -199,12 +199,10 @@ def create(staff: Staff, data: dict, ip: str) -> Ticket:
     uploads = files.by_tokens(data.get("attachments") or [])
 
     ticket = Ticket.objects.create(
-        number=new_number(topic), user=user, user_email=None, status=status, dept=dept, sla=sla, topic=topic, staff=None,
+        number=new_number(topic), user=user, user_email=None, status=status, dept=dept, sla=chosen_sla, topic=topic, staff=None,
         team=None, email=None, lock=None, flags=0, sort=0, ip_address=ip[:64], source=data["source"], source_extra=None,
         isoverdue=False, isanswered=False, duedate=due, est_duedate=None, created=now, updated=now, lastupdate=now)
-    if sla and not sla.schedule_id:
-        ticket.est_duedate = now + timedelta(hours=sla.grace_period)
-        ticket.save()
+    sla_module.update_est_due_date(ticket)
     thread = Thread.objects.create(object_id=ticket.pk, object_type="T", created=now)
 
     if ticket_form:

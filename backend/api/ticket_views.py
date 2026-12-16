@@ -23,7 +23,7 @@ from osticket.models import (
     User,
 )
 
-from . import actions, create, fields, files, merge
+from . import actions, banlist, create, fields, files, merge
 from . import permissions as perm
 from .clientip import client_ip
 from .mail import notices
@@ -528,3 +528,29 @@ class TopicForm(APIView):
             if rows:
                 groups.append({"title": form.title, "fields": rows})
         return Response({"groups": groups})
+
+
+class TicketBan(APIView):
+    """PUT /tickets/{id}/ban adds the requester's address to the ban list; DELETE removes it."""
+
+    def _address(self, request, ticket_id: int) -> str:
+        staff = request.user.staff
+        if not create._staff_perm(staff, "emails.banlist"):
+            raise actions.denied()
+        ticket = visible_ticket(staff, ticket_id)
+        owner = ticket.user
+        return owner.default_email.address if owner and owner.default_email else ""
+
+    def put(self, request, ticket_id: int):
+        address = self._address(request, ticket_id)
+        if not address:
+            raise Problem(422, "invalid", "This ticket has no e-mail address")
+        if banlist.includes(address):
+            raise Problem(409, "already-banned", "Email already in banlist")
+        banlist.add(address)
+        return Response({"banned": True})
+
+    def delete(self, request, ticket_id: int):
+        if not banlist.remove(self._address(request, ticket_id)):
+            raise Problem(409, "not-banned", "Email is not in the banlist")
+        return Response({"banned": False})

@@ -15,7 +15,7 @@ from rest_framework.views import APIView
 
 from osticket.models import Attachment, Config, Department, Staff, Thread, ThreadEntry, Ticket, TicketPriority
 
-from . import locks, throttle
+from . import banlist, locks, throttle
 from .auth import StaffSessionAuthentication, enforce_csrf, fingerprint, sign_in, sign_out
 from .clientip import client_ip
 from .passwords import hash_new, verify
@@ -321,6 +321,8 @@ class TicketDetail(APIView):
         out = ticket_payload(ticket, priorities())
         out["can"] = can_payload(request.user.staff, ticket)
         out["lock"] = locks.info(ticket, request.user.staff)
+        address = ticket.user.default_email.address if ticket.user and ticket.user.default_email else ""
+        out["banned"] = banlist.includes(address)
         thread = Thread.objects.filter(object_id=ticket.pk, object_type__in=("T", "C")).first()
         entries = ThreadEntry.objects.filter(thread=thread).select_related("staff", "user").order_by("pk") if thread else []
         att = attachments_of([e.pk for e in entries])
