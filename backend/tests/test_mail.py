@@ -162,3 +162,48 @@ def test_a_mail_failure_does_not_undo_the_stored_reply(mailworld, monkeypatch):
     r = client(w["ann"]).post(f"/api/v1/tickets/{w['t'].pk}/entries", {"type": "response", "body": "Stored anyway"}, format="json")
     assert r.status_code == 201 and r.json()["mail"] == {"sent": False}
     assert ThreadEntry.objects.filter(type="R", body="Stored anyway").exists()
+
+
+def _topic(w):
+    from osticket.models import Config
+    from tests.test_api_ticket_more import topic_setup
+    topic = topic_setup({"support": w["support"], "open": f.status("Open", "open")})
+    Config.objects.filter(key="default_email_id").update(updated=f.NOW)
+    return topic
+
+
+def _notice(w, active):
+    from osticket.models import Config, EmailTemplate, EmailTemplateGroup
+    group = EmailTemplateGroup.objects.first()
+    EmailTemplate.objects.create(tpl=group, code_name="ticket.notice", subject="[#%{ticket.number}] %{ticket.subject}",
+                                 body="Hi %{recipient.name.first}: %{message} / %{response}", created=f.NOW, updated=f.NOW)
+    Config.objects.create(namespace="core", key="ticket_notice_active", value=active, updated=f.NOW)
+    from osticket.models import Role
+    Role.objects.filter(pk=w["ann"].role_id).update(permissions=json.dumps({"ticket.reply": 1, "ticket.create": 1}))
+
+
+def test_new_ticket_notice_mails_the_message_and_the_first_reply(mailworld):
+    w = mailworld
+    _notice(w, "1")
+    karen = w["t"].user
+    r = client(w["ann"]).post("/api/v1/tickets", {"user": karen.pk, "topic": _topic(w).pk, "subject": "Toner", "text": "need toner",
+                                                    "response": "On its way", "notify": True}, format="json")
+    assert r.status_code == 201, r.content
+    assert r.json()["mail"] == {"sent": True}
+    message, recipients, _ = w["sent"][0]
+    assert recipients == ["karen@example.org"] and message["Subject"].endswith("Toner")
+    text = message.get_body(("plain",)).get_content()
+    assert "need toner" in text and "On its way" in text and len(w["sent"]) == 1
+
+
+def test_new_ticket_without_the_notice_setting_mails_only_the_reply(mailworld):
+    w = mailworld
+    _notice(w, "0")
+    karen = w["t"].user
+    r = client(w["ann"]).post("/api/v1/tickets", {"user": karen.pk, "topic": _topic(w).pk, "subject": "Toner", "text": "need toner",
+                                                    "response": "On its way", "notify": True}, format="json")
+    assert r.json()["mail"] == {"sent": True} and w["sent"][0][0]["Subject"].startswith("Re: Toner")
+    w["sent"].clear()
+    r = client(w["ann"]).post("/api/v1/tickets", {"user": karen.pk, "topic": _topic(w).pk, "subject": "Quiet", "text": "no mail please"},
+                              format="json")
+    assert r.json()["mail"] == {"sent": None} and w["sent"] == []

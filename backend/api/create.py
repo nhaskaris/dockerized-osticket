@@ -322,6 +322,7 @@ def create(staff: Staff, data: dict, ip: str) -> Ticket:
         _canned_reply(ticket, first, staff, values["canned"], ip)
     done = Ticket.objects.get(pk=ticket.pk)
     done.reply_entry = reply  # the view mails it when the agent asked to notify the requester
+    done.first_message = first
     return done
 
 

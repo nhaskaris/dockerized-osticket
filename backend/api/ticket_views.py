@@ -480,10 +480,17 @@ class TicketCollection(TicketList):
             raise actions.denied()
         ticket = create.create(staff, data.validated_data, client_ip(request))
         mailed = None
-        if ticket.reply_entry is not None and data.validated_data["notify"]:
-            entry = ThreadEntry.objects.select_related("staff", "user", "thread").get(pk=ticket.reply_entry.pk)
-            mailed = notices.send_reply(visible_ticket(staff, ticket.pk), entry, staff,
-                                        signature=data.validated_data["signature"], reply_to="all")
+        # Ticket::open(): with *Notify on new staff ticket* on, the requester gets the "ticket.notice" mail (the
+        # message and any first reply); otherwise only a reply the agent asked to send is mailed.
+        if data.validated_data["notify"]:
+            current = visible_ticket(staff, ticket.pk)
+            first = ThreadEntry.objects.select_related("staff", "user", "thread").get(pk=ticket.first_message.pk)
+            reply = (ThreadEntry.objects.select_related("staff", "user", "thread").get(pk=ticket.reply_entry.pk)
+                     if ticket.reply_entry is not None else None)
+            if notices.config("ticket_notice_active", "0") not in ("0", ""):
+                mailed = notices.send_new_ticket_notice(current, first, reply, staff, signature=data.validated_data["signature"])
+            elif reply is not None:
+                mailed = notices.send_reply(current, reply, staff, signature=data.validated_data["signature"], reply_to="all")
         body = fresh(staff, ticket.pk)
         body["mail"] = {"sent": mailed}
         response = Response(body, status=status.HTTP_201_CREATED)

@@ -184,3 +184,24 @@ def test_required_on_close_filled_in_is_fine(w):
     FormField.objects.filter(pk=form["room"].pk).update(flags=0x01000 | 0x02000 | 0x4 | 1)
     closed = f.status("Closed", "closed")
     assert login(w["ann"]).patch(url(w["t1"]), {"status": closed.pk}, format="json").status_code == 200  # Room = "B12"
+
+
+def test_referrals_make_tickets_visible_to_the_agent_team_or_department(w):
+    from api.visibility import visible_tickets
+    from osticket.models import Thread, ThreadReferral
+    ticket = w["t1"]
+    thread = more.with_thread(ticket)
+    outsider = f.staff("zoe", f.dept("Elsewhere"), role=w["ann"].role)
+    assert not Ticket.objects.filter(visible_tickets(outsider), pk=ticket.pk).exists()
+    ref = ThreadReferral.objects.create(thread=thread, object_id=outsider.pk, object_type="S", created=f.NOW)
+    assert Ticket.objects.filter(visible_tickets(outsider), pk=ticket.pk).exists()
+    ref.delete()
+    ThreadReferral.objects.create(thread=thread, object_id=outsider.dept_id, object_type="D", created=f.NOW)
+    assert Ticket.objects.filter(visible_tickets(outsider), pk=ticket.pk).exists()
+    outsider.assigned_only = True  # an agent limited to assigned tickets does not get the department's referrals
+    assert not Ticket.objects.filter(visible_tickets(outsider), pk=ticket.pk).exists()
+    # a merged child: the referral sits on the child thread
+    ThreadReferral.objects.all().delete()
+    Thread.objects.filter(pk=thread.pk).update(object_type="C")
+    ThreadReferral.objects.create(thread=thread, object_id=outsider.pk, object_type="S", created=f.NOW)
+    assert Ticket.objects.filter(visible_tickets(outsider), pk=ticket.pk).exists()

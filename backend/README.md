@@ -91,8 +91,8 @@ Built so far, following `docs/rest-api.md` (errors are `application/problem+json
   is refused (grants below).
 - **Who sees which ticket** follows `Staff::getTicketsVisibility()` of the PHP code: assigned to the agent or their
   team (open or closed), or in one of their departments (primary, extra, managed, and sub-departments), unless the
-  agent is limited to assigned tickets. Tickets only visible through a *referral* are not shown yet, so the new list
-  can show fewer tickets than the old panel, never more.
+  agent is limited to assigned tickets. Tickets referred to the agent, to one of their teams, or (unless limited) to one
+  of their departments are visible too, also when the referral sits on the child conversation of a merged ticket.
 - **Not done yet in these routes**: attachments and events in the conversation, custom form fields, queues and
   saved searches, the `can` object, sanitising the HTML of a message (it is returned as stored).
 
@@ -150,13 +150,15 @@ Built so far, following `docs/rest-api.md` (errors are `application/problem+json
     the help topic's choice). The help topic's default agent/team is also applied now.
   - **`response` on a new ticket** (`response`, `response_format`, `notify`, `signature`): posted as the first reply when
     the agent may reply; with `notify` it is mailed and the answer has `mail.sent`.
+  - **New-ticket notice**: with `notify` and the setting *Notify on new staff ticket* on, the requester gets the
+    `ticket.notice` template (the message and any first reply, attachments per *Email attachments*); with the setting
+    off, only the first reply is mailed, as an ordinary reply.
   - **Recipients of a reply** are stored on the entry (`thread_entry.recipients`: `{"to": {user id: "Name <addr>"}, "cc":
     {collaborator id: ...}}`, flags "reply all" or "reply to user"), as the PHP does.
   - **Required on close**: fields marked so (and not switched off for the ticket by its help topic) must have a value
     before a ticket can be closed; the ticket answer has `close_blocker` (the reason, or null).
 - **Not done yet, on purpose**: e-mail other than the reply (below), plugin signals and webhooks, the filter actions
-  "send an email" and "use Reply-To" (they belong to the mail fetcher), the new-ticket notice to the requester when
-  *Notify on new staff ticket* is on (a notified `response` is mailed as an ordinary reply), the transfer alert, `note`
+  "send an email" and "use Reply-To" (they belong to the mail fetcher), the transfer alert, `note`
   with an `assignee` is posted as a note (the PHP keeps it as the assignment comment).
 - **Grants** (besides SELECT everywhere): INSERT, UPDATE, DELETE on `ticket`, `thread`, `thread_entry`,
   `thread_collaborator`, `thread_entry_merge`, `form_entry`, `form_entry_values`, `ticket__cdata`, `lock`; INSERT and

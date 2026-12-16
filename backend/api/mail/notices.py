@@ -132,27 +132,43 @@ def ticket_scope(ticket: Ticket, owner, staff: Staff, owner_email: str, dept, cd
 
 def send_reply(ticket: Ticket, entry: ThreadEntry, staff: Staff, *, signature: str, reply_to: str) -> bool:
     """Returns True when a message was handed to an SMTP server. Never raises: the reply is stored either way."""
+    return _safely("Reply", ticket, lambda: _deliver(
+        ticket, entry.thread, "ticket.reply", entry, staff, signature=signature, reply_to=reply_to,
+        scope_extra={"response": entry_html(entry)}, attachments_of=[entry]))
+
+
+def send_new_ticket_notice(ticket: Ticket, message: ThreadEntry, response: ThreadEntry | None, staff: Staff, *,
+                           signature: str, reply_to: str = "all") -> bool:
+    """The "ticket.notice" mail an agent's new ticket sends to the requester (Ticket::open(), *Notify on new staff
+    ticket*): the first message and, when there is one, the first reply."""
+    extra = {"message": entry_html(message), "response": entry_html(response) if response else Raw("")}
+    return _safely("New ticket notice", ticket, lambda: _deliver(
+        ticket, message.thread, "ticket.notice", message, staff, signature=signature, reply_to=reply_to,
+        scope_extra=extra, attachments_of=[e for e in (message, response) if e]))
+
+
+def _safely(what: str, ticket: Ticket, send) -> bool:
     if not settings.OST_MAIL_ENABLED:
         return False
     try:
-        return _send_reply(ticket, entry, staff, signature=signature, reply_to=reply_to)
+        return send()
     except (SecretMissing, smtp.Unsupported) as exc:
-        log.error("Reply to ticket %s not mailed: %s", ticket.pk, exc)
-    except Exception:  # noqa: BLE001 - a mail problem must never undo the stored reply
-        log.exception("Reply to ticket %s not mailed", ticket.pk)
+        log.error("%s of ticket %s not mailed: %s", what, ticket.pk, exc)
+    except Exception:  # noqa: BLE001 - a mail problem must never undo what was stored
+        log.exception("%s of ticket %s not mailed", what, ticket.pk)
     return False
 
 
-def _send_reply(ticket: Ticket, entry: ThreadEntry, staff: Staff, *, signature: str, reply_to: str) -> bool:
-    thread = entry.thread
+def _deliver(ticket: Ticket, thread: Thread, template_code: str, entry: ThreadEntry, staff: Staff, *, signature: str,
+             reply_to: str, scope_extra: dict, attachments_of: list[ThreadEntry]) -> bool:
     owner, to, cc = recipients_of(ticket, thread, reply_to)
     if not to:
         return False
     dept = ticket.dept
     sender = sending_address(dept)
-    template = template_for(dept, "ticket.reply")
+    template = template_for(dept, template_code)
     if sender is None or template is None:
-        log.error("Reply to ticket %s not mailed: no sending address or no ticket.reply template", ticket.pk)
+        log.error("Ticket %s not mailed: no sending address or no %s template", ticket.pk, template_code)
         return False
     from_name = sender.name
     kind = staff_extra(staff).get("default_from_name")
@@ -171,8 +187,8 @@ def _send_reply(ticket: Ticket, entry: ThreadEntry, staff: Staff, *, signature: 
     scope = ticket_scope(ticket, owner, staff, to[0][1], dept, cdata)
     scope.update({
         "recipient": {"name": NameValue(owner.name), "ticket_link": ticket_link(ticket, owner, with_token=token_ok)},
-        "response": entry_html(entry),
         "signature": Raw(sig),
+        **scope_extra,
     })
     subject = render(template.subject, scope, is_html=False)
     body = render(template.body, scope, is_html=True)
@@ -193,8 +209,9 @@ def _send_reply(ticket: Ticket, entry: ThreadEntry, staff: Staff, *, signature: 
     message.set_content(html_to_text(body) + f"\nRef-Mid: {mid}\n")
     if config("enable_richtext", "1") not in ("0", ""):
         message.add_alternative(body, subtype="html")
-    for att in Attachment.objects.filter(type="H", object_id=entry.pk, inline=0).select_related("file"):
-        mime, _, sub = (att.file.type or "application/octet-stream").partition("/")
-        message.add_attachment(files.content(att.file), maintype=mime or "application", subtype=sub or "octet-stream",
-                               filename=att.name or att.file.name)
+    if config("email_attachments", "1") not in ("0", ""):
+        for att in Attachment.objects.filter(type="H", object_id__in=[e.pk for e in attachments_of], inline=0).select_related("file"):
+            mime, _, sub = (att.file.type or "application/octet-stream").partition("/")
+            message.add_attachment(files.content(att.file), maintype=mime or "application", subtype=sub or "octet-stream",
+                                   filename=att.name or att.file.name)
     return smtp.send(sender.pk, message, [a for _, a in to + cc], sender.email)
