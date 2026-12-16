@@ -20,7 +20,7 @@ from tests import factories as f
 pytestmark = pytest.mark.django_db
 
 ALL = {p: 1 for p in ("ticket.reply", "ticket.close", "ticket.assign", "ticket.edit", "ticket.transfer", "ticket.delete",
-                      "ticket.merge", "ticket.link")}
+                      "ticket.merge", "ticket.link", "ticket.create")}
 
 
 def login(staff):
@@ -209,3 +209,55 @@ def test_field_edit_needs_the_edit_permission(w):
     from osticket.models import Staff
     ticket_form(w["t1"])
     assert login(Staff.objects.get(username="viewer")).patch(url(w["t1"], "/fields/source"), {"value": "Phone"}, format="json").status_code in (403, 404)
+
+
+def topic_setup(w, **kw):
+    from osticket.models import Config, HelpTopic
+    Config.objects.get_or_create(namespace="core", key="default_priority_id", defaults=dict(value=str(f.priority("Normal").pk), updated=f.NOW))
+    Config.objects.get_or_create(namespace="core", key="default_dept_id", defaults=dict(value=str(w["support"].pk), updated=f.NOW))
+    Config.objects.get_or_create(namespace="core", key="default_ticket_status_id", defaults=dict(value=str(w["open"].pk), updated=f.NOW))
+    Config.objects.get_or_create(namespace="core", key="default_sla_id", defaults=dict(value="0", updated=f.NOW))
+    return HelpTopic.objects.create(topic_pid=None, ispublic=1, noautoresp=0, flags=2, status=None, priority=None, dept=None, staff=None,
+                                    team=None, sla=None, page=None, sequence=None, sort=1, topic="Printing", created=f.NOW,
+                                    not_selectable=0, updated=f.NOW, **kw)
+
+
+def test_agent_opens_a_ticket_for_a_new_requester(w):
+    from osticket.models import FormEntry, UserEmail
+    t = topic_setup(w)
+    ticket_form(w["t1"])  # also gives the install a ticket form
+    c = login(w["ann"])
+    assert c.post("/api/v1/tickets", {"name": "Dora New", "email": "d@example.org", "topic": t.pk, "subject": "x", "text": "y"}, format="json").status_code == 422  # no user.create
+    w["ann"].permissions = '{"user.create": 1}'
+    w["ann"].save()
+    r = c.post("/api/v1/tickets", {"name": "Dora New", "email": "Dora@Example.org", "topic": t.pk, "subject": "Toner", "text": "It is empty",
+                                   "assignee": {"staff": w["ann"].pk}, "note": "phoned in"}, format="json")
+    assert r.status_code == 201, r.content
+    body = r.json()
+    ticket = Ticket.objects.get(pk=body["id"])
+    assert len(ticket.number) == 6 and ticket.source == "Phone" and ticket.dept_id == w["support"].pk and ticket.staff_id == w["ann"].pk
+    assert UserEmail.objects.get(address="dora@example.org").user.name == "Dora New"
+    th = Thread.objects.get(object_id=ticket.pk, object_type="T")
+    first = ThreadEntry.objects.get(thread=th, type="M")
+    assert first.flags & 1 and first.body == "It is empty" and first.poster == "Dora New" and th.lastmessage
+    assert TicketCdata.objects.get(ticket=ticket).subject == "Toner"
+    assert FormEntry.objects.filter(object_id=ticket.pk, object_type="T").exists()
+    assert {e.event.name for e in ThreadEvent.objects.filter(thread=th)} >= {"created", "assigned"}
+    assert ThreadEntry.objects.filter(thread=th, type="N", title="New Ticket").exists()
+    again = c.post("/api/v1/tickets", {"user": w["karen"].pk, "topic": t.pk, "subject": "Again", "html": "<p>Hi<script>x</script></p>"}, format="json")
+    assert again.status_code == 201 and ThreadEntry.objects.get(thread__object_id=again.json()["id"], type="M").body == "<p>Hi</p>"
+
+
+def test_new_ticket_validation_and_permission(w):
+    from osticket.models import Staff
+    t = topic_setup(w)
+    c = login(w["ann"])
+    assert c.post("/api/v1/tickets", {"user": w["karen"].pk, "topic": t.pk, "subject": "x", "text": " "}, format="json").status_code == 422
+    assert c.post("/api/v1/tickets", {"topic": t.pk, "subject": "x", "text": "y"}, format="json").status_code == 422
+    assert c.post("/api/v1/tickets", {"user": w["karen"].pk, "topic": 999, "subject": "x", "text": "y"}, format="json").status_code == 422
+    assert c.post("/api/v1/tickets", {"user": w["karen"].pk, "topic": t.pk, "subject": "x", "text": "y", "source": "Pigeon"}, format="json").status_code == 422
+    assert c.post("/api/v1/tickets", {"user": w["karen"].pk, "topic": t.pk, "subject": "x", "text": "y", "duedate": "2001-01-01T10:00:00Z"}, format="json").status_code == 422
+    assert Ticket.objects.count() == 2
+    v = login(Staff.objects.get(username="viewer"))
+    assert v.get("/api/v1/tickets/create-options").status_code == 403
+    assert c.get("/api/v1/tickets/create-options").json()["topics"][0]["name"] == "Printing"

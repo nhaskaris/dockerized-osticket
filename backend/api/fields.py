@@ -62,7 +62,7 @@ def _builtin(ticket: Ticket, key: str, may_edit: bool) -> dict:
     if key == "topic":
         topics = list(HelpTopic.objects.order_by("topic"))
         names = {t.pk: t.topic for t in topics}
-        choices = [{"key": str(t.pk), "name": t.topic} for t in topics if (t.flags or 0) & 1 or t.pk == ticket.topic_id]
+        choices = [{"key": str(t.pk), "name": t.topic} for t in topics if (t.flags or 0) & 2 or t.pk == ticket.topic_id]
         return _info("topic", "Help Topic", "choice", str(ticket.topic_id or ""), names.get(ticket.topic_id, ""), choices, may_edit)
     if key == "sla":
         slas = list(Sla.objects.order_by("name"))

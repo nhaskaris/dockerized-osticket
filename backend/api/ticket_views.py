@@ -13,14 +13,17 @@ from osticket.models import (
     Attachment,
     CannedResponse,
     Department,
+    FormField,
+    HelpTopic,
     ThreadEntry,
     Ticket,
     TicketCdata,
+    TicketPriority,
     TicketStatus,
     User,
 )
 
-from . import actions, fields, files, merge
+from . import actions, create, fields, files, merge
 from . import permissions as perm
 from .clientip import client_ip
 from .mail import notices
@@ -28,7 +31,15 @@ from .mail.render import NameValue, render
 from .mail.text import html_to_text
 from .permissions import ticket_permissions
 from .problems import Problem
-from .views import TicketDetail, can_payload, entry_payload, priorities, ticket_payload, visible_queryset
+from .views import (
+    TicketDetail,
+    TicketList,
+    can_payload,
+    entry_payload,
+    priorities,
+    ticket_payload,
+    visible_queryset,
+)
 
 MAX_BULK = 200
 
@@ -428,3 +439,92 @@ class TicketField(APIView):
         fields.change(ticket, key, data.validated_data["value"], data.validated_data["comments"], staff,
                       ticket_permissions(staff, ticket))
         return Response(fields.listing(Ticket.objects.get(pk=ticket_id), staff, ticket_permissions(staff, ticket)))
+
+
+class NewTicket(serializers.Serializer):
+    user = serializers.IntegerField(min_value=1, required=False)
+    name = serializers.CharField(max_length=128, required=False, allow_blank=True, default="")
+    email = serializers.CharField(max_length=255, required=False, allow_blank=True, default="")
+    topic = serializers.IntegerField(min_value=1)
+    department = serializers.IntegerField(min_value=1, required=False, allow_null=True, default=None)
+    source = serializers.CharField(max_length=5, required=False, default="Phone")
+    subject = serializers.CharField(max_length=50, trim_whitespace=True)
+    text = serializers.CharField(required=False, allow_blank=True, default="", max_length=60000, trim_whitespace=False)
+    html = serializers.CharField(required=False, allow_blank=True, default="", max_length=120000, trim_whitespace=False)
+    priority = serializers.IntegerField(min_value=1, required=False, allow_null=True, default=None)
+    assignee = AssigneeField(required=False, allow_null=True, default=None)
+    duedate = serializers.DateTimeField(required=False, allow_null=True, default=None)
+    note = serializers.CharField(required=False, allow_blank=True, default="", max_length=60000)
+    fields = serializers.DictField(child=serializers.JSONField(), required=False, default=dict)
+    attachments = serializers.ListField(child=serializers.CharField(max_length=120), required=False, default=list, max_length=20)
+
+    def validate(self, attrs):
+        if not attrs.get("user") and not attrs.get("email"):
+            raise serializers.ValidationError({"email": ["Valid email address is required"]})
+        return attrs
+
+
+class TicketCollection(TicketList):
+    """GET /tickets lists; POST /tickets opens a ticket for a requester (an existing user, or a new one by e-mail)."""
+
+    def post(self, request):
+        data = NewTicket(data=request.data)
+        data.is_valid(raise_exception=True)
+        staff = request.user.staff
+        if not create.can_create(staff):
+            raise actions.denied()
+        ticket = create.create(staff, data.validated_data, client_ip(request))
+        response = Response(fresh(staff, ticket.pk), status=status.HTTP_201_CREATED)
+        response["Location"] = f"/api/v1/tickets/{ticket.pk}"
+        return response
+
+
+class CreateOptions(APIView):
+    """GET /tickets/create-options: what the new-ticket form offers."""
+
+    def get(self, request):
+        staff = request.user.staff
+        if not create.can_create(staff):
+            raise actions.denied()
+        topics = [{"id": t.pk, "name": t.topic} for t in HelpTopic.objects.order_by("topic") if (t.flags or 0) & create.TOPIC_ACTIVE]
+        return Response({
+            "topics": topics,
+            "priorities": [{"id": p.pk, "name": p.priority} for p in TicketPriority.objects.order_by("priority_urgency")],
+            "sources": [{"key": k, "name": n} for k, n in Ticket.SOURCES],
+            "departments": [{"id": d.pk, "name": d.name} for d in Department.objects.order_by("name") if not d.flags & actions.DEPT_ARCHIVED],
+            "defaults": {"topic": int(actions.core_config("default_topic_id", 0) or 0) or None,
+                         "priority": int(actions.core_config("default_priority_id", 2) or 2), "source": "Phone"},
+            "rich_text": actions.core_flag("enable_richtext", True),
+            "can_assign": any(perm.ASSIGN in actions_perms for actions_perms in create.all_role_perms(staff)),
+        })
+
+
+class TopicForm(APIView):
+    """GET /help-topics/{id}/form: the extra fields a new ticket for this topic asks for."""
+
+    def get(self, request, topic_id: int):
+        staff = request.user.staff
+        if not create.can_create(staff):
+            raise actions.denied()
+        topic = HelpTopic.objects.filter(pk=topic_id).first()
+        if topic is None:
+            raise Problem(404, "not-found", "No such help topic")
+        groups = []
+        ticket_form = create.Form.objects.filter(type="T").order_by("pk").first()
+        forms = ([ticket_form] if ticket_form else []) + create.topic_forms(topic)
+        for form in forms:
+            rows = []
+            for field in FormField.objects.filter(form=form).order_by("sort", "pk"):
+                flags = field.flags or 0
+                if (form.type == "T" and field.name in ("email", "name", "subject", "message", "priority")) or field.type in ("thread", "file"):
+                    continue
+                if not flags & fields.AGENT_VIEW or flags & fields.EXT_STORED or not (flags & fields.AGENT_EDIT):
+                    continue
+                if field.type not in fields.KINDS:
+                    continue
+                info = fields._custom(field, None, True)
+                info["editable"] = True
+                rows.append(info)
+            if rows:
+                groups.append({"title": form.title, "fields": rows})
+        return Response({"groups": groups})
