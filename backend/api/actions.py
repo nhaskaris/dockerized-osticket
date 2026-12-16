@@ -39,6 +39,7 @@ from osticket.models import (
     User,
 )
 
+from . import locks
 from . import permissions as perm
 from .problems import Problem
 from .visibility import department_ids
@@ -309,18 +310,12 @@ def _poster_name(staff: Staff) -> str:
     return " ".join(filter(None, [staff.firstname, staff.lastname])) or staff.username
 
 
-def _guard_lock(ticket: Ticket, staff: Staff) -> None:
-    """Somebody else holding a live edit lock on the ticket stops the action, as in the classic panel."""
-    lock = ticket.lock
-    if lock and lock.staff_id and lock.staff_id != staff.pk and lock.expire and lock.expire > timezone.now():
-        raise Problem(409, "locked", "Action Denied. Ticket is locked by someone else!")
-
-
 @transaction.atomic
 def post_entry(ticket: Ticket, kind: str, text: str, title: str, status: TicketStatus | None, staff: Staff,
                permissions: set[str], ip: str) -> ThreadEntry:
     """Ticket::postReply() (kind "response") and Ticket::postNote() (kind "note")."""
-    _guard_lock(ticket, staff)
+    if locks.enabled() and locks.acquire(ticket, staff) is None:
+        raise Problem(409, "locked", "Action Denied. Ticket is locked by someone else!")
     thread = thread_of(ticket)
     now = timezone.now()
     body = plain_body(text)
@@ -362,6 +357,7 @@ def post_entry(ticket: Ticket, kind: str, text: str, title: str, status: TicketS
         ticket.updated = now
         ticket.save()
         Draft.objects.filter(namespace=f"ticket.note.{ticket.pk}", staff_id=staff.pk).delete()
+    locks.release(ticket, staff)
     return entry
 
 

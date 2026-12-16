@@ -140,7 +140,9 @@ def test_a_ticket_locked_by_someone_else_stops_a_reply(world):
 
     from django.utils import timezone
 
-    from osticket.models import Lock
+    from osticket.models import Config, Lock
+    for key, value in (("autolock_minutes", "3"), ("ticket_lock", "2")):
+        Config.objects.create(namespace="core", key=key, value=value, updated=f.NOW)
     lock = Lock.objects.create(staff=world["bob"], expire=timezone.now() + timedelta(minutes=5), code="x", created=f.NOW)
     Ticket.objects.filter(pk=world["t"].pk).update(lock=lock)
     r = login(world["ann"]).post(url(world["t"], "/entries"), {"type": "note", "body": "hello"}, format="json")
@@ -159,3 +161,33 @@ def test_nothing_changes_without_csrf(world):
     c = login(world["ann"])
     c.credentials()
     assert c.patch(url(world["t"]), {"status": world["closed"].pk}, format="json").status_code == 403
+
+
+def test_the_lock_is_taken_while_replying_and_let_go_after(world):
+    from osticket.models import Config, Lock
+    for key, value in (("autolock_minutes", "3"), ("ticket_lock", "2")):
+        Config.objects.create(namespace="core", key=key, value=value, updated=f.NOW)
+    assert login(world["ann"]).post(url(world["t"], "/entries"), {"type": "note", "body": "hello"}, format="json").status_code == 201
+    assert not Lock.objects.exists() and Ticket.objects.get(pk=world["t"].pk).lock_id is None
+
+
+def test_opening_a_ticket_takes_the_lock_in_on_view_mode_and_shows_it(world):
+    from osticket.models import Config
+    for key, value in (("autolock_minutes", "3"), ("ticket_lock", "1")):
+        Config.objects.create(namespace="core", key=key, value=value, updated=f.NOW)
+    body = login(world["ann"]).get(url(world["t"])).json()
+    assert body["lock"]["mine"] is True and body["lock"]["by"] == "Ann Agent"
+    other = login(world["bob"]).get(url(world["t"])).json()
+    assert other["lock"]["mine"] is False
+
+
+def test_canned_response_gets_the_ticket_variables(world):
+    from osticket.models import CannedResponse
+    c = CannedResponse.objects.create(dept=None, isenabled=1, title="Hi", response="Hello %{ticket.name.first}, ticket #%{ticket.number} - %{staff.name}",
+                                      lang="en_US", created=f.NOW, updated=f.NOW)
+    user = f.end_user("Karen Customer", "karen@example.org")
+    world["t"].user = user
+    world["t"].save()
+    r = login(world["ann"]).get(url(world["t"], f"/canned-responses/{c.pk}")).json()
+    assert r["text"] == f"Hello Karen, ticket #{world['t'].number} - Ann Agent"
+    assert login(world["ann"]).get(url(world["t"], "/canned-responses/9999")).status_code == 404

@@ -5,12 +5,14 @@ from rest_framework import serializers, status
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from osticket.models import CannedResponse, Department, ThreadEntry, Ticket, TicketStatus, User
+from osticket.models import CannedResponse, Department, ThreadEntry, Ticket, TicketCdata, TicketStatus, User
 
 from . import actions, merge
 from . import permissions as perm
 from .clientip import client_ip
 from .mail import notices
+from .mail.render import NameValue, render
+from .mail.text import html_to_text
 from .permissions import ticket_permissions
 from .problems import Problem
 from .views import TicketDetail, can_payload, entry_payload, priorities, ticket_payload, visible_queryset
@@ -327,3 +329,21 @@ class TicketMerge(APIView):
 
 class TicketItem(TicketDetail, TicketChange, TicketDelete):
     """GET, PATCH and DELETE /tickets/{id}."""
+
+
+class CannedResponseText(APIView):
+    """GET /tickets/{id}/canned-responses/{canned_id}: the premade reply with this ticket's variables filled in."""
+
+    def get(self, request, ticket_id: int, canned_id: int):
+        staff = request.user.staff
+        ticket = visible_ticket(staff, ticket_id)
+        canned = CannedResponse.objects.filter(pk=canned_id, isenabled=1, dept_id__in=[0, ticket.dept_id]).first()
+        if canned is None or not actions.core_flag("enable_canned_responses", True):
+            raise Problem(404, "not-found", "No such premade reply")
+        owner = ticket.user
+        email = owner.default_email.address if owner and owner.default_email else ""
+        cdata = TicketCdata.objects.filter(ticket=ticket).first()
+        scope = notices.ticket_scope(ticket, owner, staff, email, ticket.dept, cdata)
+        scope["recipient"] = {"name": NameValue(owner.name if owner else "")}
+        text = render(canned.response, scope)
+        return Response({"html": text, "text": html_to_text(text)})

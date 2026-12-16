@@ -15,7 +15,7 @@ from rest_framework.views import APIView
 
 from osticket.models import Config, Department, Staff, Thread, ThreadEntry, Ticket, TicketPriority
 
-from . import throttle
+from . import locks, throttle
 from .auth import StaffSessionAuthentication, enforce_csrf, fingerprint, sign_in, sign_out
 from .clientip import client_ip
 from .passwords import hash_new, verify
@@ -309,6 +309,7 @@ class TicketDetail(APIView):
             raise Problem(404, "not-found", "No such ticket")
         out = ticket_payload(ticket, priorities())
         out["can"] = can_payload(request.user.staff, ticket)
+        out["lock"] = locks.info(ticket, request.user.staff)
         thread = Thread.objects.filter(object_id=ticket.pk, object_type__in=("T", "C")).first()
         entries = ThreadEntry.objects.filter(thread=thread).select_related("staff", "user").order_by("pk") if thread else []
         out["thread"] = {

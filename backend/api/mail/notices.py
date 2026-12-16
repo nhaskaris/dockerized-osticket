@@ -97,6 +97,21 @@ def full_name(staff: Staff) -> str:
     return " ".join(filter(None, [staff.firstname, staff.lastname])) or staff.username
 
 
+def ticket_scope(ticket: Ticket, owner, staff: Staff, owner_email: str, dept, cdata) -> dict:
+    """The variables most templates and canned responses use: %{ticket.*}, %{staff.*}, %{company.*}."""
+    return {
+        "company": company(),
+        "staff": {"name": NameValue(full_name(staff)), "email": staff.email or "", "phone": staff.phone or ""},
+        "poster": {"name": NameValue(full_name(staff))},
+        "ticket": {
+            "id": ticket.pk, "number": ticket.number or "", "subject": (cdata.subject if cdata else "") or "",
+            "name": NameValue(owner.name if owner else ""), "email": owner_email,
+            "status": ticket.status.name if ticket.status else "", "dept": {"name": dept.name if dept else ""},
+            "source": ticket.source or "",
+        },
+    }
+
+
 def send_reply(ticket: Ticket, entry: ThreadEntry, staff: Staff, *, signature: str, reply_to: str) -> bool:
     """Returns True when a message was handed to an SMTP server. Never raises: the reply is stored either way."""
     if not settings.OST_MAIL_ENABLED:
@@ -135,19 +150,12 @@ def _send_reply(ticket: Ticket, entry: ThreadEntry, staff: Staff, *, signature: 
     cdata = TicketCdata.objects.filter(ticket=ticket).first()
     has_collabs = bool(cc) or ThreadCollaborator.objects.filter(thread=thread).exists()
     token_ok = (not has_collabs) or (len(to) + len(cc) == 1)
-    scope = {
+    scope = ticket_scope(ticket, owner, staff, to[0][1], dept, cdata)
+    scope.update({
         "recipient": {"name": NameValue(owner.name), "ticket_link": ticket_link(ticket, owner, with_token=token_ok)},
         "response": entry_html(entry),
         "signature": Raw(sig),
-        "company": company(),
-        "staff": {"name": NameValue(full_name(staff))},
-        "poster": {"name": NameValue(full_name(staff))},
-        "ticket": {
-            "id": ticket.pk, "number": ticket.number or "", "subject": (cdata.subject if cdata else "") or "",
-            "name": NameValue(owner.name), "email": to[0][1], "status": ticket.status.name if ticket.status else "",
-            "dept": {"name": dept.name if dept else ""},
-        },
-    }
+    })
     subject = render(template.subject, scope, is_html=False)
     body = render(template.body, scope, is_html=True)
     mid = message_id(sender.email, utype="M", user_id=0, entry_id=entry.pk, thread_id=thread.pk)
