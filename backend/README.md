@@ -96,14 +96,6 @@ Built so far, following `docs/rest-api.md` (errors are `application/problem+json
 - **Not done yet in these routes**: attachments and events in the conversation, custom form fields, queues and
   saved searches, the `can` object, sanitising the HTML of a message (it is returned as stored).
 
-### Trying it in a browser
-
-With the stack started (`docker compose -f docker-compose.yml -f docker-compose.backend.yml up -d --build`),
-`http://localhost:8080/scp/app/next.html` is a preview of the screens that already run on this backend: sign-in,
-the ticket list (status, assigned to me, search, sorting, paging), one ticket with its conversation, and changing the
-password. It is a separate page (`frontend/src/next/`), so the real agent panel at `/scp/` keeps working on PHP
-until every screen is ported. Message HTML is cleaned in the browser (`safeHtml.ts`) until the server does it.
-
 ### Behind the web container (the reverse proxy)
 
 Plan: **everything is ported before this goes to production**; there is no period with PHP and Django side by side
