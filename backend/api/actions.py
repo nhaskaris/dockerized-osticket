@@ -268,7 +268,8 @@ def _reopen_after_assignment(ticket: Ticket, staff: Staff, permissions: set[str]
 
 
 @transaction.atomic
-def assign(ticket: Ticket, kind: str, who_id: int, staff: Staff, permissions: set[str]) -> None:
+def assign(ticket: Ticket, kind: str, who_id: int, staff: Staff, permissions: set[str], *, comments: str = "",
+           ip: str = "") -> None:
     """Ticket::assignToStaff() / assignToTeam(), as the panel's assignment menu calls them."""
     require(permissions, perm.ASSIGN)
     who = Staff.objects.filter(pk=who_id).first() if kind == "staff" else Team.objects.filter(pk=who_id).first()
@@ -295,6 +296,12 @@ def assign(ticket: Ticket, kind: str, who_id: int, staff: Staff, permissions: se
         log_event(ticket, staff, "assigned", {"team": who.pk})
     thread = thread_of(ticket)
     ThreadReferral.objects.filter(thread=thread, object_id=who.pk, object_type="S" if kind == "staff" else "E").delete()
+    if comments and not richtext.is_blank(richtext.clean(comments)):
+        if kind == "staff" and who.pk == staff.pk:
+            title = f"Ticket claimed by {_poster_name(staff)}"
+        else:
+            title = f"Ticket Assigned to {_poster_name(who) if kind == 'staff' else who.name}"
+        post_entry(ticket, "note", comments, title, None, staff, permissions, ip, fmt="html")
 
 
 @transaction.atomic

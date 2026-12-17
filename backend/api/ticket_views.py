@@ -73,16 +73,17 @@ class ChangeInput(serializers.Serializer):
     assignee = AssigneeField(required=False, allow_null=True)
     is_answered = serializers.BooleanField(required=False)
     is_overdue = serializers.BooleanField(required=False)
+    comments = serializers.CharField(required=False, allow_blank=True, default="", max_length=60000, trim_whitespace=False)
 
     def validate(self, attrs):
         if attrs.get("is_overdue") is False:
             raise serializers.ValidationError({"is_overdue": ["Only true is accepted: a ticket stops being overdue when it is closed."]})
-        if not attrs:
+        if not any(key != "comments" for key in attrs):
             raise serializers.ValidationError("Nothing to change.")
         return attrs
 
 
-def apply_changes(ticket: Ticket, changes: dict, staff) -> None:
+def apply_changes(ticket: Ticket, changes: dict, staff, ip: str = "") -> None:
     """The same steps the classic panel takes: status first, then who it is assigned to."""
     permissions = ticket_permissions(staff, ticket)
     with transaction.atomic():
@@ -99,7 +100,7 @@ def apply_changes(ticket: Ticket, changes: dict, staff) -> None:
                 actions.unassign(ticket)
             else:
                 kind, who_id = next(iter(who.items()))
-                actions.assign(ticket, kind, who_id, staff, permissions)
+                actions.assign(ticket, kind, who_id, staff, permissions, comments=changes.get("comments", ""), ip=ip)
         if "is_answered" in changes:
             actions.set_answered(ticket, changes["is_answered"], ticket_permissions(staff, ticket))
         if changes.get("is_overdue"):
@@ -114,7 +115,7 @@ class TicketChange(APIView):
         data.is_valid(raise_exception=True)
         staff = request.user.staff
         ticket = visible_ticket(staff, ticket_id)
-        apply_changes(ticket, data.validated_data, staff)
+        apply_changes(ticket, data.validated_data, staff, client_ip(request))
         return Response(fresh(staff, ticket_id))
 
 
@@ -144,7 +145,7 @@ class TicketBulk(APIView):
                 failed.append({"id": ticket_id, "number": "", "detail": "No such ticket"})
                 continue
             try:
-                apply_changes(ticket, changes, staff)
+                apply_changes(ticket, changes, staff, client_ip(request))
                 done += 1
             except Problem as problem:
                 failed.append({"id": ticket_id, "number": ticket.number or "", "detail": str(problem.detail)})

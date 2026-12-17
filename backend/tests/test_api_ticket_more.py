@@ -247,7 +247,7 @@ def test_agent_opens_a_ticket_for_a_new_requester(w):
     assert TicketCdata.objects.get(ticket=ticket).subject == "Toner"
     assert FormEntry.objects.filter(object_id=ticket.pk, object_type="T").exists()
     assert {e.event.name for e in ThreadEvent.objects.filter(thread=th)} >= {"created", "assigned"}
-    assert ThreadEntry.objects.filter(thread=th, type="N", title="New Ticket").exists()
+    assert ThreadEntry.objects.filter(thread=th, type="N", title__startswith="Ticket claimed by").exists()
     again = c.post("/api/v1/tickets", {"user": w["karen"].pk, "topic": t.pk, "subject": "Again", "html": "<p>Hi<script>x</script></p>"}, format="json")
     assert again.status_code == 201 and ThreadEntry.objects.get(thread__object_id=again.json()["id"], type="M").body == "<p>Hi</p>"
 

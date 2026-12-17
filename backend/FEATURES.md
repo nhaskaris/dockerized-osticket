@@ -25,7 +25,7 @@ Read this first when picking the work up again. Details are in `README.md`; rout
 |   |     field edits (topic, sla, source, duedate, custom form fields), ticket lock
 |   +-- Conversation         actions.py (post_entry), richtext.py, files.py
 |   |     reply / note, html sanitiser (nh3), uploads, attachments + download, recipients stored on a reply
-|   |     canned-response text, min reply length, banned-owner reply refused
+|   |     assignment comment note, canned-response text, min reply length, banned-owner reply refused
 |   +-- People               actions.py, banlist.py
 |   |     requester, collaborators, ban / unban
 |   +-- Groups               merge.py, relations.py
@@ -41,7 +41,6 @@ Read this first when picking the work up again. Details are in `README.md`; rout
 ```
 
 ## Not done yet
-- Ticket: assignee note kept as the assignment comment.
 - E-mail: auto-replies, collaborator notices, staff alerts, transfer alert, filter actions "send an email" / "use Reply-To", plugin signals, webhooks.
 - Areas: tasks, users and organizations, knowledge base + canned-response management, admin and settings, issues, profile and avatar, client portal.
 - Cross-cutting: openapi.yaml + drift test, React screens on /api/v1, language handling (error codes, per-user language), the single production switch.

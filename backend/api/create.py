@@ -307,7 +307,7 @@ def create(staff: Staff, data: dict, ip: str) -> Ticket:
     if status.state == "open":
         if assignee:
             actions.assign(ticket, "staff" if "staff" in assignee else "team", assignee.get("staff") or assignee.get("team"), staff,
-                           permissions)
+                           permissions, comments=data.get("note") or "", ip=ip)
         else:
             _default_assignment(ticket, staff, permissions, values, topic, organisation)
     reply = None
@@ -316,7 +316,7 @@ def create(staff: Staff, data: dict, ip: str) -> Ticket:
         if not (richtext.is_blank(response) if response_fmt == "html" else not response.strip()):
             reply = actions.post_entry(ticket, "response", response, "", None, staff, ticket_permissions(staff, ticket), ip,
                                        fmt=response_fmt, reply_to="all" if data.get("notify") else "none")
-    if note := (data.get("note") or "").strip():
+    if (note := (data.get("note") or "").strip()) and not (assignee and status.state == "open"):
         actions.post_entry(ticket, "note", note, "New Ticket", None, staff, permissions, ip)
     if values.get("canned"):
         _canned_reply(ticket, first, staff, values["canned"], ip)

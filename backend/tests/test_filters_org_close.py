@@ -205,3 +205,23 @@ def test_referrals_make_tickets_visible_to_the_agent_team_or_department(w):
     Thread.objects.filter(pk=thread.pk).update(object_type="C")
     ThreadReferral.objects.create(thread=thread, object_id=outsider.pk, object_type="S", created=f.NOW)
     assert Ticket.objects.filter(visible_tickets(outsider), pk=ticket.pk).exists()
+
+
+def test_assignment_comment_is_logged_as_a_note(w):
+    c = login(w["ann"])
+    r = c.patch(url(w["t1"]), {"assignee": {"staff": w["ann"].pk}, "comments": "<p>Taking this one</p>"}, format="json")
+    assert r.status_code == 200, r.content
+    note = ThreadEntry.objects.get(thread__object_id=w["t1"].pk, type="N")
+    assert note.title == "Ticket claimed by " + " ".join(filter(None, [w["ann"].firstname, w["ann"].lastname])) and "Taking this one" in note.body
+    c.patch(url(w["t1"]), {"assignee": {"staff": w["ann"].pk}, "comments": "<p> </p>"}, format="json")
+    assert ThreadEntry.objects.filter(thread__object_id=w["t1"].pk, type="N").count() == 1
+
+
+def test_new_ticket_note_becomes_the_assignment_comment(w):
+    t = topic_setup(w)
+    r = post(login(w["ann"]), w, t, assignee={"staff": w["ann"].pk}, note="Mine, please check")
+    ticket = Ticket.objects.get(pk=r.json()["id"])
+    notes = ThreadEntry.objects.filter(thread__object_id=ticket.pk, type="N")
+    assert ticket.staff_id == w["ann"].pk and [n.title for n in notes] == ["Ticket claimed by " + " ".join(filter(None, [w["ann"].firstname, w["ann"].lastname]))]
+    r = post(login(w["ann"]), w, t, note="Just a note")
+    assert [n.title for n in ThreadEntry.objects.filter(thread__object_id=r.json()["id"], type="N")] == ["New Ticket"]

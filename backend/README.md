@@ -154,6 +154,8 @@ Built so far, following `docs/rest-api.md` (errors are `application/problem+json
     the help topic's choice). The help topic's default agent/team is also applied now.
   - **`response` on a new ticket** (`response`, `response_format`, `notify`, `signature`): posted as the first reply when
     the agent may reply; with `notify` it is mailed and the answer has `mail.sent`.
+  - **Assignment comment**: `comments` on `PATCH /tickets/{id}` with an assignee, and `note` on a new ticket with an
+    `assignee`, are posted as a note titled "Ticket claimed by ..." or "Ticket Assigned to ..." (HTML, as the PHP does).
   - **New-ticket notice**: with `notify` and the setting *Notify on new staff ticket* on, the requester gets the
     `ticket.notice` template (the message and any first reply, attachments per *Email attachments*); with the setting
     off, only the first reply is mailed, as an ordinary reply.
@@ -162,8 +164,7 @@ Built so far, following `docs/rest-api.md` (errors are `application/problem+json
   - **Required on close**: fields marked so (and not switched off for the ticket by its help topic) must have a value
     before a ticket can be closed; the ticket answer has `close_blocker` (the reason, or null).
 - **Not done yet, on purpose**: e-mail other than the reply (below), plugin signals and webhooks, the filter actions
-  "send an email" and "use Reply-To" (they belong to the mail fetcher), the transfer alert, `note`
-  with an `assignee` is posted as a note (the PHP keeps it as the assignment comment).
+  "send an email" and "use Reply-To" (they belong to the mail fetcher) and the transfer alert.
 - **Grants** (besides SELECT everywhere): INSERT, UPDATE, DELETE on `ticket`, `thread`, `thread_entry`,
   `thread_collaborator`, `thread_entry_merge`, `form_entry`, `form_entry_values`, `ticket__cdata`, `lock`; INSERT and
   DELETE on `attachment`; INSERT on `file`, `file_chunk`, `user_email`; INSERT and UPDATE on `user`, `thread_event`;
