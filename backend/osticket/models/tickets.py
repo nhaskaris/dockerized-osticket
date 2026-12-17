@@ -180,8 +180,7 @@ class ThreadEntry(LegacyModel):
 
 
 class ThreadEntryEmail(LegacyModel):
-    thread_entry = models.ForeignKey(ThreadEntry, on_delete=models.DO_NOTHING, db_constraint=False,
-                                     related_name="emails")
+    thread_entry = LegacyForeignKey(ThreadEntry, related_name="emails")
     email = reference("Email", db_column="email_id", null=True, blank=True)
     mid = models.CharField(max_length=255)
     headers = models.TextField(blank=True, null=True)

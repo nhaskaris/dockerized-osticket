@@ -226,3 +226,26 @@ def new_ticket(ticket: Ticket, actor: Staff, message: ThreadEntry) -> None:
         return sent
 
     _safely("New ticket alert", ticket, job)
+
+
+def new_message(ticket: Ticket, actor: Staff, message: ThreadEntry) -> None:
+    def job():
+        dept = ticket.dept
+        if not on("message_alert_active") or not dept_members(dept):
+            return
+        recipients = []
+        if on("message_alert_laststaff") and (last := last_respondent(ticket)):
+            recipients.append(last)
+        if on("message_alert_assigned"):
+            if ticket.staff_id:
+                recipients.append(ticket.staff)
+            elif ticket.team_id:
+                recipients += team_members(ticket.team)
+        if on("message_alert_dept_manager") and dept.manager_id:
+            recipients.append(dept.manager)
+        if on("message_alert_acct_manager"):
+            recipients += account_manager(ticket)
+        extra = {"message": entry_html(message), "poster": {"name": NameValue(message.poster or "")}}
+        deliver(ticket, "message.alert", recipients, actor, extra, message)
+
+    _safely("New message alert", ticket, job)

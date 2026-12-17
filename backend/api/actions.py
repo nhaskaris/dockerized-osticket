@@ -84,7 +84,7 @@ def log_event(ticket: Ticket, staff: Staff, state: str, data: dict | None = None
         ThreadEvent.objects.filter(thread=thread, event_id=annul_id).update(annulled=1)
     ThreadEvent.objects.create(
         thread=thread, thread_type="T", event_id=event_id,
-        staff_id=ticket.staff_id or staff.pk,  # None is stored as 0
+        staff_id=ticket.staff_id or staff.pk or None,  # None is stored as 0
         team_id=ticket.team_id or None, dept_id=ticket.dept_id or None, topic_id=ticket.topic_id or None,
         data=json.dumps(data, separators=(",", ":")) if data else None,
         username=username or staff.username, uid=staff.pk, uid_type="S", annulled=0, timestamp=timezone.now())

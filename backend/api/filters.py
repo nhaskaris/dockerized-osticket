@@ -80,13 +80,16 @@ def _config(action: FilterAction) -> dict:
     return data if isinstance(data, dict) else {}
 
 
-def evaluate(what: dict, address: str) -> Outcome:
+def evaluate(what: dict, address: str, *, target: str = "Web", email_id: int | None = None) -> Outcome:
     from osticket.models import Department, HelpTopic
 
     if banlist.is_banned(address):
         raise Problem(403, "rejected", "This help desk is for use by authorized users only")
     out = Outcome()
-    for flt in Filter.objects.filter(isactive=1, target__in=("Any", "Web")).order_by("execorder", "pk"):
+    candidates = Filter.objects.filter(isactive=1, target__in=("Any", target))
+    if email_id:
+        candidates = candidates.filter(email_id__in=(0, email_id))
+    for flt in candidates.order_by("execorder", "pk"):
         if flt.name == banlist.NAME:
             continue  # handled above, and it only has a "reject" action
         rules = list(FilterRule.objects.filter(filter=flt, isactive=1).order_by("pk"))
@@ -121,6 +124,15 @@ def evaluate(what: dict, address: str) -> Outcome:
                 out.values["canned"] = int(cfg["canned_id"])
             elif kind == "noresp":
                 out.values["autorespond"] = False
+            elif kind == "replyto":
+                wanted = (what.get("reply-to") or "").strip()
+                if wanted and what.get("email") and wanted.lower() != str(what["email"]).lower():
+                    changed = {**what, "email": wanted}
+                    if what.get("reply-to-name"):
+                        changed["name"] = what["reply-to-name"]
+                    again = evaluate(changed, wanted, target=target, email_id=email_id)
+                    again.values["email"], again.values["name"] = wanted, changed.get("name", "")
+                    return again
         if flt.stop_onmatch:
             break
     return out

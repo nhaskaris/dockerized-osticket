@@ -173,13 +173,39 @@ Built so far, following `docs/rest-api.md` (errors are `application/problem+json
     headers; a close that comes with a reply is sent after the reply. Failed deliveries are kept in `webhook_delivery`
     and retried by `python manage.py process_webhooks` (`--loop 60` keeps it running); this takes over from the PHP cron
     and must run in production.
-- **Not done on purpose, they need the client portal or the mail fetcher**: auto-replies to the requester, the notice to
-  collaborators about a user's message, `client.reply` webhooks, the filter actions "send an email" and "use Reply-To".
-  Plugin signals have no counterpart here. Still open: the overdue alert (a cron job in the PHP code).
+- **Not done on purpose**: the notice to collaborators about a user's message and the "ticket limit reached" notice to
+  the requester. Plugin signals have no counterpart here. Still open: the overdue alert (a cron job in the PHP code).
 - **Grants** (besides SELECT everywhere): INSERT, UPDATE, DELETE on `ticket`, `thread`, `thread_entry`,
   `thread_collaborator`, `thread_entry_merge`, `form_entry`, `form_entry_values`, `ticket__cdata`, `lock`; INSERT and
   DELETE on `attachment`; INSERT on `file`, `file_chunk`, `user_email`; INSERT and UPDATE on `user`, `thread_event`;
-  INSERT and DELETE on `thread_referral`; DELETE on `thread_entry_email` and `draft`; UPDATE on `sequence`; INSERT, UPDATE and DELETE on `webhook_delivery`; INSERT and DELETE on `filter_rule`, INSERT on `filter` and `filter_action` (ban list).
+  INSERT and DELETE on `thread_referral`; DELETE on `thread_entry_email` and `draft`; UPDATE on `sequence`; INSERT, UPDATE and DELETE on `webhook_delivery`; INSERT and DELETE on `filter_rule`, INSERT on `filter` and `filter_action` (ban list); INSERT on `thread_entry_email`; UPDATE on `email_account` (mail fetching); INSERT on `user_email`, `user`, `form_entry`, `form_entry_values` for senders that are new.
+
+### Incoming e-mail (`api/mail/fetch.py`, `intake.py`, `parse.py`, `mailbox.py`, `autoreply.py`)
+
+The port of osTicket's mail fetcher (`class.mailfetch.php`, `TicketApiController::processEmail`). It replaces the PHP cron
+job: run `python manage.py fetch_mail --loop 60` (one pass without `--loop`; `--force` ignores the polling switch and the
+fetch frequency) as a second process next to the backend.
+
+- **Which mailboxes**: active `mailbox` accounts when Admin Panel > Emails > Settings has polling on, not fetched within
+  their `fetchfreq` minutes, and, after 5 failures in a row, only every 10 minutes. IMAP (SSL, STARTTLS or plain) and POP3;
+  password sign-in only. The password is decrypted like the SMTP one. Each pass reads the newest `fetchmax` (30 if empty)
+  messages, marks them seen, then archives them (IMAP, folder set) or deletes them (`postfetch`). A fifth consecutive failure
+  mails the admin address. Mail the intake refuses (banned, filter reject, ticket limit, unregistered sender) counts as
+  processed, so it leaves the mailbox; an unreadable mail stays.
+- **Finding the ticket**: a message-id this help desk signed (HMAC, the same `C...` ids the reply mail uses), any message-id
+  seen before (passive threading, no auto-reply), the `Ref-Mid:` marker in the body, then `#number` in the subject when the
+  sender is the owner or a collaborator. Only the owner, a collaborator or an agent who can see the ticket continues it;
+  anybody else starts a new ticket. A closed ticket that cannot be reopened also starts a new one.
+- **Continuing**: the owner or a collaborator adds a message (reopens a closed ticket, clears "answered", `client.reply`
+  webhook, the New Message Alert to staff, the new-message auto-reply). An agent's mail becomes an internal note.
+- **A new ticket**: the sender (new users and their `user` rows are created), the filters for the Email target and the
+  receiving address (including "Use Reply-To" and "Send an Email"), the receiving address's department, topic and priority,
+  else the help topic's and the defaults, number, SLA, forms, organisation collaborators, assignment from a filter, topic or
+  account manager, a canned reply from a filter, `ticket.created` webhook, the new-ticket alert, and the `ticket.autoresp`
+  auto-reply. Bounces, `Auto-Submitted`/`Precedence` mail and mail from one of the help desk's own addresses get no auto-reply.
+- **Duplicates**: the `Message-ID` is stored in `thread_entry_email`, so a mail read twice is filed once.
+- **Not done**: a reply to a merged child ticket stays on the child; inline images arrive as ordinary attachments;
+  OAuth mailboxes; plain-text only "reply above this line" stripping.
 
 ### E-mail (`api/mail/`)
 

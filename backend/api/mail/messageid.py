@@ -33,6 +33,27 @@ def message_id(from_email: str, *, utype: str, user_id: int, entry_id: int, thre
     return f"C{sysid}-{rand}-{token}@{domain}"
 
 
+def decode(mid: str, salt: str | None = None) -> dict | None:
+    """Mailer::decodeMessageId() for version "C": the ids packed into a message-id this help desk sent, or None."""
+    salt = secret_salt() if salt is None else salt
+    parts = mid.strip("<> ").split("@", 1)[0].split("-", 2)
+    if len(parts) != 3 or not parts[0].startswith("C") or parts[0][1:] != system_code(salt):
+        return None
+    sysid, rand, token = parts[0][1:], parts[1], parts[2]
+    try:
+        raw = base64.b64decode(token + "=" * (-len(token) % 4), validate=True)
+    except ValueError:
+        return None
+    if len(raw) != 29:
+        return None
+    tag, mac = raw[:13], raw[13:]
+    wanted = hmac.new(salt.encode(), b"C" + tag + rand.encode() + sysid.encode(), hashlib.sha256).digest()[:16]
+    if not hmac.compare_digest(mac, wanted):
+        return None
+    user_id, entry_id, thread_id = struct.unpack("<III", tag[:12])
+    return {"user_id": user_id, "entry_id": entry_id, "thread_id": thread_id, "user_class": tag[12:13].decode("latin-1")}
+
+
 def base32(data: bytes) -> str:
     bits = "".join(f"{b:08b}" for b in data)
     bits += "0" * (-len(bits) % 5)

@@ -34,6 +34,10 @@ log = logging.getLogger("api.mail")
 COLLAB_ACTIVE = 0x1
 
 
+def system_actor() -> Staff:
+    return Staff(pk=0, username="SYSTEM", firstname="SYSTEM", lastname="", email="", isactive=True, onvacation=False, isadmin=True)
+
+
 def config(key: str, default: str = "") -> str:
     value = Config.objects.filter(namespace="core", key=key).values_list("value", flat=True).first()
     return default if value is None else value

@@ -34,7 +34,8 @@ from . import permissions as perm
 from . import sla as sla_module
 from .actions import core_config, log_event
 from .fields import AGENT_REQUIRED, AGENT_VIEW, EXT_STORED, KINDS, _choices
-from .mail import notices
+from .hooks import after_commit
+from .mail import autoreply, notices
 from .mail.render import NameValue, render
 from .permissions import _perms, ticket_permissions
 from .problems import Problem
@@ -178,6 +179,54 @@ def _form_values(form: Form, given: dict, off: tuple | list = ()) -> list[tuple[
     return out
 
 
+def store_forms(ticket: Ticket, subject: str, priority: TicketPriority, topic: HelpTopic | None, given: dict, now) -> None:
+    ticket_form = Form.objects.filter(type="T").order_by("pk").first()
+    off = disabled_fields(topic) if topic else {}
+    if ticket_form:
+        entry = FormEntry.objects.create(
+            form=ticket_form, object_id=ticket.pk, object_type="T", sort=1, created=now, updated=now,
+            extra=json.dumps({"disable": off.get(ticket_form.pk, [])}, separators=(",", ":")))
+        for field in FormField.objects.filter(form=ticket_form).order_by("sort", "pk"):
+            if field.name == "subject":
+                FormEntryValue.objects.create(entry=entry, field=field, value=subject)
+            elif field.name == "priority":
+                FormEntryValue.objects.create(entry=entry, field=field, value=priority.priority_desc, value_id=priority.pk)
+        for field, text in _form_values(ticket_form, given, off.get(ticket_form.pk, ())):
+            if field.name not in ("subject", "priority"):
+                FormEntryValue.objects.create(entry=entry, field=field, value=text)
+    TicketCdata.objects.create(ticket=ticket, subject=subject, priority=str(priority.pk))
+    for index, form in enumerate(topic_forms(topic) if topic else [], start=2):
+        disabled = off.get(form.pk, [])
+        entry = FormEntry.objects.create(form=form, object_id=ticket.pk, object_type="T", sort=index, created=now, updated=now,
+                                         extra=json.dumps({"disable": disabled}, separators=(",", ":")))
+        for field, text in _form_values(form, given, disabled):
+            FormEntryValue.objects.create(entry=entry, field=field, value=text)
+
+
+def add_org_collaborators(ticket: Ticket, thread: Thread, user: User, staff: Staff, now) -> None:
+    organisation = user.org
+    if not (organisation and organisation.status & ORG_COLLAB_ANY):
+        return
+    added = False
+    for member in User.objects.filter(org=organisation).exclude(pk=ticket.user_id):
+        primary = bool(member.status & 1)
+        if organisation.status & ORG_COLLAB_MEMBERS or (organisation.status & ORG_COLLAB_PRIMARY and primary):
+            ThreadCollaborator.objects.create(thread=thread, user=member, flags=3, role="M", created=now, updated=now)
+            added = True
+    if added:
+        log_event(ticket, staff, "collab", {"org": organisation.pk})
+
+
+def log_filter_events(ticket: Ticket, staff: Staff, outcome) -> None:
+    for filter_row, actions_list in outcome.matched:
+        for action in actions_list:
+            note = filters.describe(action, filter_row.name)
+            if note:
+                log_event(ticket, staff, "edited", note, username="Ticket Filter")
+        if filter_row.stop_onmatch:
+            break
+
+
 def create(staff: Staff, data: dict, ip: str) -> Ticket:
     with transaction.atomic(), webhooks.held():
         ticket = _create(staff, data, ip)
@@ -244,8 +293,6 @@ def _create(staff: Staff, data: dict, ip: str) -> Ticket:
     chosen_sla = (Sla.objects.filter(pk=trump).first() if trump else None) \
         or (dept.sla if dept.sla_id else None) or (topic.sla if topic.sla_id else None) or default_sla
 
-    extra_forms = [(form, _form_values(form, given, off.get(form.pk, ())), off.get(form.pk, [])) for form in topic_forms(topic)]
-    head_values = _form_values(ticket_form, given, off.get(ticket_form.pk, ())) if ticket_form else []
     uploads = files.by_tokens(data.get("attachments") or [])
     organisation = user.org
 
@@ -256,35 +303,10 @@ def _create(staff: Staff, data: dict, ip: str) -> Ticket:
     sla_module.update_est_due_date(ticket)
     thread = Thread.objects.create(object_id=ticket.pk, object_type="T", created=now)
 
-    if ticket_form:
-        entry = FormEntry.objects.create(
-            form=ticket_form, object_id=ticket.pk, object_type="T", sort=1, created=now, updated=now,
-            extra=json.dumps({"disable": off.get(ticket_form.pk, [])}, separators=(",", ":")))
-        for field in FormField.objects.filter(form=ticket_form).order_by("sort", "pk"):
-            if field.name == "subject":
-                FormEntryValue.objects.create(entry=entry, field=field, value=subject)
-            elif field.name == "priority":
-                FormEntryValue.objects.create(entry=entry, field=field, value=priority.priority_desc, value_id=priority.pk)
-        for field, text in head_values:
-            if field.name not in ("subject", "priority"):
-                FormEntryValue.objects.create(entry=entry, field=field, value=text)
-    TicketCdata.objects.create(ticket=ticket, subject=subject, priority=str(priority.pk))
-    for index, (form, form_values, disabled) in enumerate(extra_forms, start=2):
-        entry = FormEntry.objects.create(form=form, object_id=ticket.pk, object_type="T", sort=index, created=now, updated=now,
-                                         extra=json.dumps({"disable": disabled}, separators=(",", ":")))
-        for field, text in form_values:
-            FormEntryValue.objects.create(entry=entry, field=field, value=text)
+    store_forms(ticket, subject, priority, topic, given, now)
 
     log_event(ticket, staff, "created")
-    if organisation and organisation.status & ORG_COLLAB_ANY:
-        added = False
-        for member in User.objects.filter(org=organisation).exclude(pk=ticket.user_id):
-            primary = bool(member.status & 1)
-            if organisation.status & ORG_COLLAB_MEMBERS or (organisation.status & ORG_COLLAB_PRIMARY and primary):
-                ThreadCollaborator.objects.create(thread=thread, user=member, flags=3, role="M", created=now, updated=now)
-                added = True
-        if added:
-            log_event(ticket, staff, "collab", {"org": organisation.pk})
+    add_org_collaborators(ticket, thread, user, staff, now)
     first = ThreadEntry.objects.create(
         thread=thread, pid_id=None, staff=None, user=user, type=ThreadEntry.MESSAGE, flags=ORIGINAL_MESSAGE, poster=user.name,
         source=data["source"], title=subject[:255], body=message, format=fmt, ip_address=ip[:64], created=now, updated=now)
@@ -292,13 +314,8 @@ def _create(staff: Staff, data: dict, ip: str) -> Ticket:
     thread.lastmessage = now
     thread.save()
 
-    for filter_row, actions_list in outcome.matched:
-        for action in actions_list:
-            note = filters.describe(action, filter_row.name)
-            if note:
-                log_event(ticket, staff, "edited", note, username="Ticket Filter")
-        if filter_row.stop_onmatch:
-            break
+    log_filter_events(ticket, staff, outcome)
+    after_commit(lambda: autoreply.filter_emails(outcome, ticket, user.name, address))
 
     permissions = ticket_permissions(staff, ticket) | {perm.ASSIGN}
     if status.state == "open":
@@ -323,12 +340,12 @@ def _create(staff: Staff, data: dict, ip: str) -> Ticket:
     return done
 
 
-def _default_assignment(ticket: Ticket, staff: Staff, permissions: set[str], values: dict, topic: HelpTopic, org) -> None:
+def _default_assignment(ticket: Ticket, staff: Staff, permissions: set[str], values: dict, topic: HelpTopic | None, org) -> None:
     """vars[staffId]/[teamId]: a filter's choice, else the help topic's, else the organisation's account manager."""
     staff_id, team_id = values.get("staff"), values.get("team")
-    if staff_id is None and topic.staff_id:
+    if staff_id is None and topic and topic.staff_id:
         staff_id = topic.staff_id
-    elif team_id is None and topic.team_id:
+    elif team_id is None and topic and topic.team_id:
         team_id = topic.team_id
     if org and org.status & ORG_ASSIGN_MANAGER and org.manager:
         code, who = org.manager[:1], org.manager[1:]
@@ -357,7 +374,7 @@ def _canned_reply(ticket: Ticket, message: ThreadEntry, staff: Staff, canned_id:
     text = render(canned.response, scope)
     now = timezone.now()
     ThreadEntry.objects.create(
-        thread=actions.thread_of(ticket), pid_id=message.pk, staff=staff, user=None, type=ThreadEntry.RESPONSE, flags=0,
+        thread=actions.thread_of(ticket), pid_id=message.pk, staff=staff if staff.pk else None, user=None, type=ThreadEntry.RESPONSE, flags=0,
         poster="SYSTEM (Canned Reply)", source="", title="", body=richtext.clean(text), format="html", ip_address=ip[:64],
         created=now, updated=now)
     ticket.isanswered = False
