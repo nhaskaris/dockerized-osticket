@@ -1,10 +1,3 @@
-"""What an agent may do with a ticket: osTicket's roles, as Staff::getRole() and Ticket::getRole() resolve them.
-
-An agent has a primary role (for the primary department), an optional role per extra department, and, for a ticket
-assigned to them (or to their team) in another department, the primary role again unless the agent's
-"def_assn_role" setting switches that off. Anything else gets the "create only" role.
-"""
-
 import json
 
 from osticket.models import StaffDeptAccess, TeamMember

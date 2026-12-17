@@ -1,5 +1,3 @@
-"""Uploaded files: the same rows osTicket writes (file, file_chunk with backend "D", attachment)."""
-
 import base64
 import fnmatch
 import hashlib
@@ -13,7 +11,7 @@ from osticket.models import Attachment, Config, File, FileChunk
 from .problems import Problem
 
 CHUNK_SIZE = 500 * 1024  # the same as osTicket's CHUNK_SIZE
-ENTRY = "H"  # attachment.type of a thread entry
+ENTRY = "H"
 
 
 def _cfg(key: str, default: str = "") -> str:
@@ -29,7 +27,6 @@ def _url_safe(text: str) -> str:
 
 
 def key_and_signature(data: bytes) -> tuple[str, str]:
-    """AttachmentFile::_getKeyAndHash(): a unique key for the content and a hash of it."""
     sha1 = hashlib.sha1(data, usedforsecurity=False).digest()  # noqa: S324 (osTicket's file naming, not security)
     md5 = hashlib.md5(data, usedforsecurity=False).digest()  # noqa: S324
     prefix = base64.b64encode(hashlib.sha1(str(time.time()).encode(), usedforsecurity=False).digest()).decode()
@@ -73,7 +70,6 @@ def token(file: File) -> str:
 
 
 def by_tokens(tokens: list[str]) -> list[File]:
-    """The files an upload handed out, by token ("id.key"); an unknown or altered token is refused."""
     files = []
     for item in tokens:
         ident, _, key = item.partition(".")

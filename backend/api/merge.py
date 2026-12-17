@@ -47,7 +47,6 @@ def _label(ticket: Ticket) -> dict:
 @transaction.atomic
 def merge(parent: Ticket, numbers: list[str], mode: str, participants: str, close_status: TicketStatus | None,
           staff: Staff, lookup) -> None:
-    """`lookup(ticket_id)` returns a visible ticket for the agent; `numbers` are the children's ticket numbers."""
     needed = perm.LINK if mode == "link" else perm.MERGE
     actions.require(ticket_permissions(staff, parent), needed)
     children: list[Ticket] = []
@@ -77,7 +76,7 @@ def merge(parent: Ticket, numbers: list[str], mode: str, participants: str, clos
         if child.flags & FLAG_PARENT:
             raise Problem(422, "already-related", f"Ticket #{child.number} has tickets of its own; unlink it first")
         if child.ticket_pid_id:
-            if child.flags & FLAG_LINKED:  # moving a linked ticket to this parent
+            if child.flags & FLAG_LINKED:
                 _detach(child, Ticket.objects.get(pk=child.ticket_pid_id), staff)
             else:
                 raise Problem(422, "already-related", f"Ticket #{child.number} is merged into another ticket")
@@ -102,20 +101,18 @@ def merge(parent: Ticket, numbers: list[str], mode: str, participants: str, clos
             log_event(parent, staff, "referred", {"dept": child.dept_id})
         if mode != "link":
             _fold_thread(parent, child, parent_thread, participants, staff, close_status)
-    for old in group:  # an existing group takes the (possibly new) combine/separate type
+    for old in group:
         _set_type(old, mode, parent=False)
     _set_type(parent, mode, parent=True)
 
 
 def _group(parent: Ticket) -> tuple[list[Ticket], bool]:
-    """The children of a group parent, and whether it is a link group."""
     if not parent.flags & FLAG_PARENT:
         return [], False
     return list(Ticket.objects.filter(ticket_pid=parent.pk)), bool(parent.flags & FLAG_LINKED)
 
 
 def _detach(child: Ticket, parent: Ticket, staff: Staff) -> None:
-    """Take one linked ticket out of its group; the parent stops being one when it has no children left."""
     child.ticket_pid = None
     child.sort = 1
     child.flags &= ~FLAG_LINKED

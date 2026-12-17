@@ -27,8 +27,6 @@ def team_ids(staff) -> list[int]:
 
 
 def referred_to(kind: str, ids: list[int]) -> Q:
-    """Tickets whose thread (or merged child thread) has a referral to one of these agents ("S"), teams ("E") or
-    departments ("D")."""
     threads = ThreadReferral.objects.filter(object_type=kind, object_id__in=ids).values("thread_id")
     return Q(pk__in=Thread.objects.filter(pk__in=threads, object_type__in=("T", "C")).values("object_id"))
 

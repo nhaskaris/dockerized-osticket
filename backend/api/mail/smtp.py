@@ -1,10 +1,3 @@
-"""Sending through the SMTP accounts osTicket has configured (Admin Panel > Emails).
-
-Order, as Mailer::__construct() builds it: the SMTP account of the sending address, then the default one
-(Settings > Emails > default MTA). Basic and no authentication work; OAuth2 accounts are skipped with a log line.
-PHP does not verify the server certificate; here it is verified unless `OST_SMTP_VERIFY_CERT` is 0.
-"""
-
 import hashlib
 import logging
 import re
@@ -32,7 +25,7 @@ class Account:
     id: int
     host: str
     port: int
-    security: str | None  # "ssl", "tls" or None
+    security: str | None
     username: str | None
     password: str | None
     allow_spoofing: bool

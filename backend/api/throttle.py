@@ -27,7 +27,6 @@ class ThrottleUnavailable(Exception):
 
 
 def settings_from_admin() -> tuple[int, int]:
-    """(failures allowed, window in seconds), as set in Admin Panel > Settings > Access."""
     rows = dict(
         Config.objects.filter(namespace="core", key__in=["staff_max_logins", "staff_login_timeout"])
         .values_list("key", "value")
@@ -79,7 +78,7 @@ def counts(username: str, ip: str, window: int, *, strike: bool = False) -> dict
             total = Config.objects.filter(namespace=namespace, key__in=_keys(now, window, subject)) \
                 .annotate(n=Cast("value", IntegerField())).aggregate(t=Sum("n"))["t"]
             out[scope] = int(total or 0)
-        if strike and int(now) % 997 == 0:  # now and then remove what is far past any window
+        if strike and int(now) % 997 == 0:
             old = _key(int((now - 2 * 3600) // BUCKET), "")[:14]
             Config.objects.filter(namespace__startswith=NAMESPACE, key__lt=old).delete()
     except DatabaseError as exc:

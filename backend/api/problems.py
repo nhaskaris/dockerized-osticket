@@ -1,5 +1,3 @@
-"""Errors as RFC 9457 problem details (application/problem+json), for every failure, including CSRF and 404s."""
-
 from rest_framework import exceptions, status
 from rest_framework.response import Response
 from rest_framework.views import exception_handler as drf_exception_handler
@@ -23,8 +21,6 @@ TITLES = {
 
 
 class Problem(exceptions.APIException):
-    """Raise from a view: Problem(401, "invalid-credentials", "The user name or the password is wrong")."""
-
     def __init__(self, status_code: int, code: str, detail: str, **extra):
         super().__init__(detail=detail)
         self.status_code = status_code
@@ -32,7 +28,6 @@ class Problem(exceptions.APIException):
         self.extra = extra
 
 
-# titles that say more than the status does
 CODE_TITLES = {
     "invalid-credentials": "Invalid credentials",
     "too-many-attempts": "Too many failed sign-ins",

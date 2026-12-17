@@ -1,11 +1,3 @@
-"""Estimated due dates from an SLA plan: Ticket::getSLADueDate(), Sla::addGracePeriod(), BusinessHours::addWorkingHours().
-
-The grace period is counted in working hours when a business-hours schedule applies: the department's, else the plan's,
-else the help desk's default one. Without a schedule (or with one that has no entries) the hours are plain hours.
-Entries repeat as in osTicket: once, daily, weekdays, weekends, weekly, monthly (day of month, or n-th weekday),
-yearly; holiday calendars listed in the schedule's configuration are taken out of the working time. One difference: a
-partly-closed holiday is subtracted exactly, where the PHP rounds."""
-
 import calendar
 import json
 from datetime import date, datetime, time, timedelta
@@ -17,7 +9,7 @@ from osticket.models import Config, Schedule, ScheduleEntry, Ticket
 
 SLA_ACTIVE = 0x1
 BIZHRS = 0x1
-MAX_DAYS = 1500  # how far ahead to look for working time before giving up
+MAX_DAYS = 1500
 
 
 def _core(key: str, default: str = "") -> str:
@@ -126,7 +118,6 @@ def add_working_hours(schedule: Schedule, start: datetime, hours: float) -> date
 
 
 def due_date(ticket: Ticket, now: datetime | None = None) -> datetime | None:
-    """Ticket::getSLADueDate(true): None without an active SLA plan."""
     sla = ticket.sla
     if sla is None or not sla.flags & SLA_ACTIVE:
         return None

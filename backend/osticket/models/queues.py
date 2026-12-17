@@ -1,5 +1,3 @@
-"""Ticket views (queues), their columns and sort orders."""
-
 from django.db import models
 
 from ..fields import LegacyForeignKey, reference
@@ -7,8 +5,6 @@ from .base import LegacyModel
 
 
 class Queue(LegacyModel):
-    """A ticket view (queue), saved search or custom view."""
-
     parent = LegacyForeignKey("self", db_column="parent_id")
     columns_id = models.PositiveIntegerField(blank=True, null=True)
     default_sort = reference("QueueSort", db_column="sort_id", null=True, blank=True)
@@ -28,8 +24,6 @@ class Queue(LegacyModel):
 
 
 class QueueColumn(LegacyModel):
-    """A column that views can show."""
-
     flags = models.PositiveIntegerField()
     name = models.CharField(max_length=64)
     primary = models.CharField(max_length=64)
@@ -45,8 +39,6 @@ class QueueColumn(LegacyModel):
 
 
 class QueueColumns(LegacyModel):
-    """A column of a view, per agent."""
-
     pk = models.CompositePrimaryKey("queue", "column", "staff")
     queue = models.ForeignKey("Queue", on_delete=models.DO_NOTHING, db_constraint=False, db_column="queue_id", related_name="+")
     column = models.ForeignKey("QueueColumn", on_delete=models.DO_NOTHING, db_constraint=False, db_column="column_id", related_name="+")
@@ -61,8 +53,6 @@ class QueueColumns(LegacyModel):
 
 
 class QueueConfig(LegacyModel):
-    """Per-agent settings of a saved search."""
-
     pk = models.CompositePrimaryKey("queue", "staff")
     queue = models.ForeignKey("Queue", on_delete=models.DO_NOTHING, db_constraint=False, db_column="queue_id", related_name="+")
     staff = models.ForeignKey("Staff", on_delete=models.DO_NOTHING, db_constraint=False, db_column="staff_id", related_name="+")
@@ -74,8 +64,6 @@ class QueueConfig(LegacyModel):
 
 
 class QueueExport(LegacyModel):
-    """The columns a view exports."""
-
     queue = LegacyForeignKey("Queue", db_column="queue_id")
     path = models.CharField(max_length=64)
     heading = models.CharField(max_length=64, blank=True, null=True)
@@ -86,8 +74,6 @@ class QueueExport(LegacyModel):
 
 
 class QueueSort(LegacyModel):
-    """A sort order that views offer."""
-
     root = models.CharField(max_length=32, blank=True, null=True)
     name = models.CharField(max_length=64)
     columns = models.TextField(blank=True, null=True)
@@ -98,8 +84,6 @@ class QueueSort(LegacyModel):
 
 
 class QueueSorts(LegacyModel):
-    """The sort orders of a view."""
-
     pk = models.CompositePrimaryKey("queue", "queue_sort")
     queue = models.ForeignKey("Queue", on_delete=models.DO_NOTHING, db_constraint=False, db_column="queue_id", related_name="+")
     queue_sort = models.ForeignKey("QueueSort", on_delete=models.DO_NOTHING, db_constraint=False, db_column="sort_id", related_name="+")

@@ -1,5 +1,3 @@
-"""The ticket flow: tickets, their statuses and priorities, threads and their entries, locks."""
-
 from django.db import models
 from django.utils.functional import cached_property
 
@@ -49,7 +47,7 @@ class Sla(LegacyModel):
 
 class HelpTopic(LegacyModel):
     topic_id = models.AutoField(primary_key=True)
-    topic_pid = LegacyForeignKey("self", db_column="topic_pid")  # the parent topic
+    topic_pid = LegacyForeignKey("self", db_column="topic_pid")
     ispublic = models.PositiveIntegerField()
     noautoresp = models.PositiveIntegerField()
     flags = models.PositiveIntegerField(blank=True, null=True)
@@ -74,8 +72,6 @@ class HelpTopic(LegacyModel):
 
 
 class Lock(LegacyModel):
-    """The edit lock an agent holds on a ticket while working on it."""
-
     lock_id = models.AutoField(primary_key=True)
     staff = LegacyForeignKey(Staff, db_column="staff_id")
     expire = models.DateTimeField(blank=True, null=True)
@@ -98,8 +94,8 @@ class Ticket(LegacyModel):
     dept = LegacyForeignKey(Department, db_column="dept_id")
     sla = LegacyForeignKey(Sla, db_column="sla_id")
     topic = LegacyForeignKey(HelpTopic, db_column="topic_id")
-    staff = LegacyForeignKey(Staff, db_column="staff_id")  # the assigned agent
-    team = LegacyForeignKey(Team, db_column="team_id")  # the assigned team
+    staff = LegacyForeignKey(Staff, db_column="staff_id")
+    team = LegacyForeignKey(Team, db_column="team_id")
     email = LegacyForeignKey("Email", db_column="email_id")
     lock = LegacyForeignKey(Lock, db_column="lock_id")
     flags = models.PositiveIntegerField()
@@ -122,7 +118,6 @@ class Ticket(LegacyModel):
 
     @cached_property
     def thread(self):
-        """The conversation of this ticket (the thread table points at it with object_type 'T')."""
         return Thread.objects.filter(object_id=self.pk, object_type=Thread.TICKET).first()
 
 
@@ -157,13 +152,11 @@ class Thread(LegacyModel):
 
 
 class ThreadEntry(LegacyModel):
-    """One message, agent response or internal note of a thread."""
-
     MESSAGE = "M"  # from the end user
     RESPONSE = "R"  # from an agent
     NOTE = "N"  # internal
 
-    pid = LegacyForeignKey("self", db_column="pid")  # the entry this one answers
+    pid = LegacyForeignKey("self", db_column="pid")
     thread = LegacyForeignKey(Thread, related_name="entries")
     staff = LegacyForeignKey(Staff, db_column="staff_id")
     user = LegacyForeignKey(User, db_column="user_id")
@@ -198,8 +191,6 @@ class ThreadEntryEmail(LegacyModel):
 
 
 class Event(LegacyModel):
-    """The kinds of thing that can happen to a ticket (created, assigned, closed ...)."""
-
     name = models.CharField(max_length=60, unique=True)
     description = models.CharField(max_length=60, blank=True, null=True)
 
@@ -208,8 +199,6 @@ class Event(LegacyModel):
 
 
 class ThreadEvent(LegacyModel):
-    """What happened in a thread: the timeline shown under a ticket."""
-
     thread = LegacyForeignKey(Thread, related_name="events")
     thread_type = models.CharField(max_length=1)
     event = reference(Event, db_column="event_id", null=True, blank=True)
@@ -217,7 +206,7 @@ class ThreadEvent(LegacyModel):
     team = LegacyForeignKey(Team, db_column="team_id")
     dept = LegacyForeignKey(Department, db_column="dept_id")
     topic = LegacyForeignKey(HelpTopic, db_column="topic_id")
-    data = models.CharField(max_length=1024, blank=True, null=True)  # encoded differences
+    data = models.CharField(max_length=1024, blank=True, null=True)
     username = models.CharField(max_length=128)
     uid = models.PositiveIntegerField(blank=True, null=True)
     uid_type = models.CharField(max_length=1)
@@ -252,8 +241,6 @@ class ThreadCollaborator(LegacyModel):
 
 
 class ThreadEntryMerge(LegacyModel):
-    """Which ticket a merged thread entry came from."""
-
     thread_entry = LegacyForeignKey("ThreadEntry", db_column="thread_entry_id")
     data = models.TextField(blank=True, null=True)
 

@@ -1,11 +1,3 @@
-"""What changes when an agent acts on a ticket: the rows osTicket's PHP writes, without the e-mail.
-
-Each function here mirrors the PHP method named in its docstring (class.ticket.php, class.thread.php), including
-the timeline events (thread_event) the ticket page shows. What is left out on purpose, and listed in the README:
-e-mail notices and auto-replies, plugin signals and webhooks, the ticket lock being taken, rich-text bodies,
-attachments, and a few close checks that need custom forms (required-on-close fields).
-"""
-
 import html
 import json
 import re
@@ -46,7 +38,7 @@ from .problems import Problem
 from .visibility import department_ids
 
 DEPT_DISABLE_AUTO_CLAIM = 0x2
-REPLY_ALL, REPLY_USER = 0x100, 0x200  # thread_entry flags: who the reply was addressed to
+REPLY_ALL, REPLY_USER = 0x100, 0x200
 DEPT_ASSIGN_MEMBERS_ONLY = 0x1
 DEPT_ASSIGN_PRIMARY_ONLY = 0x10
 DEPT_DISABLE_REOPEN_AUTO_ASSIGN = 0x20
@@ -80,9 +72,6 @@ def thread_of(ticket: Ticket) -> Thread:
     return thread
 
 
-# ------------------------------------------------------------------ timeline
-
-
 def log_event(ticket: Ticket, staff: Staff, state: str, data: dict | None = None, annul: str | None = None, *,
               username: str | None = None) -> None:
     """Thread::getEvents()->log(): one thread_event row, and earlier events of the `annul` kind are struck out."""
@@ -100,9 +89,6 @@ def log_event(ticket: Ticket, staff: Staff, state: str, data: dict | None = None
         username=username or staff.username, uid=staff.pk, uid_type="S", annulled=0, timestamp=timezone.now())
 
 
-# ------------------------------------------------------------------ status
-
-
 def _status_properties(status: TicketStatus) -> dict:
     try:
         data = json.loads(status.properties or "{}")
@@ -112,7 +98,6 @@ def _status_properties(status: TicketStatus) -> dict:
 
 
 def _reopenable(ticket: Ticket) -> bool:
-    """Ticket::isReopenable(): the closed status allows it, the department and the help topic are not archived."""
     status = ticket.status
     props = _status_properties(status)
     if status.state == "closed" and not (props.get("allowreopen") and props.get("reopenstatus")):
@@ -147,7 +132,6 @@ def clear_overdue(ticket: Ticket) -> None:
 
 
 def _close_blockers(ticket: Ticket) -> str | None:
-    """Ticket::isCloseable(): required-on-close fields, open tasks, the help topic."""
     from . import fields  # a late import: fields uses this module too
     if missing := fields.missing_required_fields(ticket):
         names = ", ".join(f.label for f in missing)
@@ -161,7 +145,6 @@ def _close_blockers(ticket: Ticket) -> str | None:
 
 @transaction.atomic
 def set_status(ticket: Ticket, new: TicketStatus, staff: Staff, permissions: set[str], *, force: bool = False) -> None:
-    """Ticket::setStatus() for the open and closed states."""
     if new.state not in ("open", "closed"):
         raise Problem(422, "invalid-status", "Unknown status")
     if new.state == "closed":
@@ -223,9 +206,6 @@ def _reopen_status(ticket: Ticket) -> TicketStatus | None:
     return TicketStatus.objects.filter(pk=int(wanted)).first() if wanted else None
 
 
-# ------------------------------------------------------------------ assignment
-
-
 def _dept_can_assign(dept: Department | None, who) -> bool:
     if dept is None:
         return False
@@ -250,7 +230,6 @@ def assignable_teams(dept: Department) -> list[Team]:
 
 @transaction.atomic
 def unassign(ticket: Ticket) -> None:
-    """Ticket::unassign(): nothing to do for a closed or unassigned ticket."""
     if ticket.status.state != "open" or not (ticket.staff_id or ticket.team_id):
         return
     ticket.staff = None
@@ -270,7 +249,6 @@ def _reopen_after_assignment(ticket: Ticket, staff: Staff, permissions: set[str]
 @transaction.atomic
 def assign(ticket: Ticket, kind: str, who_id: int, staff: Staff, permissions: set[str], *, comments: str = "",
            ip: str = "") -> None:
-    """Ticket::assignToStaff() / assignToTeam(), as the panel's assignment menu calls them."""
     require(permissions, perm.ASSIGN)
     who = Staff.objects.filter(pk=who_id).first() if kind == "staff" else Team.objects.filter(pk=who_id).first()
     if who is None or not _dept_can_assign(ticket.dept, who):
@@ -313,9 +291,6 @@ def set_answered(ticket: Ticket, answered: bool, permissions: set[str]) -> None:
         ticket.save()
 
 
-# ------------------------------------------------------------------ the conversation
-
-
 def plain_body(text: str) -> str:
     """TextThreadEntryBody::getClean(): blank runs collapsed, the characters < > & " ' written as entities."""
     text = re.sub(r"\n{3,}", "\n\n", (text or "").replace("\r\n", "\n").strip())
@@ -330,7 +305,6 @@ def _poster_name(staff: Staff) -> str:
 def post_entry(ticket: Ticket, kind: str, text: str, title: str, status: TicketStatus | None, staff: Staff,
                permissions: set[str], ip: str, *, fmt: str = "text", files: list | None = None,
                reply_to: str = "none") -> ThreadEntry:
-    """Ticket::postReply() (kind "response") and Ticket::postNote() (kind "note")."""
     if locks.enabled() and locks.acquire(ticket, staff) is None:
         raise Problem(409, "locked", "Action Denied. Ticket is locked by someone else!")
     thread = thread_of(ticket)
@@ -397,16 +371,12 @@ def post_entry(ticket: Ticket, kind: str, text: str, title: str, status: TicketS
     return entry
 
 
-
-# ------------------------------------------------------------------ transfer and delete
-
 SLA_TRANSIENT = 0x8
 FLAG_COMBINE, FLAG_SEPARATE, FLAG_LINKED, FLAG_PARENT = 0x1, 0x2, 0x8, 0x10
 
 
 @transaction.atomic
 def transfer(ticket: Ticket, dept: Department, comments: str, refer: bool, staff: Staff, permissions: set[str], ip: str) -> None:
-    """Ticket::transfer(): the ticket moves to another department (and is reopened if it was closed)."""
     require(permissions, perm.TRANSFER)
     if dept.pk == ticket.dept_id:
         raise Problem(422, "invalid", "Ticket already in the department", errors={"department": ["Ticket already in the department"]})
@@ -435,7 +405,6 @@ def transfer(ticket: Ticket, dept: Department, comments: str, refer: bool, staff
 
 @transaction.atomic
 def delete_ticket(ticket: Ticket, staff: Staff, permissions: set[str]) -> None:
-    """Ticket::delete(): the ticket, its conversation, answers of its forms and drafts are removed for good."""
     require(permissions, perm.DELETE)
     thread = thread_of(ticket)
     snapshot = SimpleNamespace(pk=ticket.pk, staff_id=ticket.staff_id, team_id=ticket.team_id, dept_id=ticket.dept_id,
@@ -476,14 +445,11 @@ def delete_ticket(ticket: Ticket, staff: Staff, permissions: set[str]) -> None:
             data=None, username=staff.username, uid=staff.pk, uid_type="S", annulled=0, timestamp=timezone.now())
 
 
-# ------------------------------------------------------------------ people
-
 COLLAB_ACTIVE, COLLAB_CC = 0x1, 0x2
 
 
 @transaction.atomic
 def change_owner(ticket: Ticket, user: User, staff: Staff, permissions: set[str]) -> None:
-    """Ticket::changeOwner(): the new requester stops being a collaborator."""
     require(permissions, perm.EDIT)
     if ticket.user_id == user.pk:
         raise Problem(422, "invalid", "That user is already the owner of the ticket")

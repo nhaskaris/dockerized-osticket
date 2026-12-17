@@ -1,5 +1,3 @@
-"""Rich-text bodies (the editor's HTML) are cleaned on the way in, with an allowlist: osTicket's Format::sanitize()."""
-
 import nh3
 
 TAGS = {
@@ -35,5 +33,4 @@ def clean(html: str) -> str:
 
 
 def is_blank(html: str) -> bool:
-    """True when nothing but tags and white space is left (an empty paragraph)."""
     return not nh3.clean(html, tags=set()).replace("&nbsp;", " ").strip()

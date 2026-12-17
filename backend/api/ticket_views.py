@@ -1,5 +1,3 @@
-"""Ticket actions: change status or assignee, post a reply or an internal note, change many tickets at once."""
-
 from urllib.parse import quote
 
 from django.db import transaction
@@ -84,7 +82,6 @@ class ChangeInput(serializers.Serializer):
 
 
 def apply_changes(ticket: Ticket, changes: dict, staff, ip: str = "") -> None:
-    """The same steps the classic panel takes: status first, then who it is assigned to."""
     permissions = ticket_permissions(staff, ticket)
     with transaction.atomic():
         if "status" in changes:
@@ -108,8 +105,6 @@ def apply_changes(ticket: Ticket, changes: dict, staff, ip: str = "") -> None:
 
 
 class TicketChange(APIView):
-    """PATCH /tickets/{id} {status, assignee, is_answered}: returns the ticket as it is afterwards."""
-
     def patch(self, request, ticket_id: int):
         data = ChangeInput(data=request.data)
         data.is_valid(raise_exception=True)
@@ -131,8 +126,6 @@ class BulkInput(serializers.Serializer):
 
 
 class TicketBulk(APIView):
-    """POST /tickets/bulk {ids, status | assignee}: every ticket is checked and changed on its own."""
-
     def post(self, request):
         data = BulkInput(data=request.data)
         data.is_valid(raise_exception=True)
@@ -164,8 +157,6 @@ class EntryInput(serializers.Serializer):
 
 
 class TicketEntries(APIView):
-    """POST /tickets/{id}/entries {type: response|note, body, title?, status?}: plain text only for now."""
-
     def post(self, request, ticket_id: int):
         data = EntryInput(data=request.data)
         data.is_valid(raise_exception=True)
@@ -185,7 +176,7 @@ class TicketEntries(APIView):
         entry = ThreadEntry.objects.select_related("staff", "user", "thread").get(pk=entry.pk)
         mailed = None
         if kind == "response" and data.validated_data["reply_to"] != "none":
-            ticket = visible_ticket(staff, ticket_id)  # as it is now: status, assignee and so on
+            ticket = visible_ticket(staff, ticket_id)
             mailed = notices.send_reply(ticket, entry, staff, signature=data.validated_data["signature"],
                                         reply_to=data.validated_data["reply_to"])
         response = Response({"entry": entry_payload(entry), "ticket": fresh(staff, ticket_id),
@@ -196,9 +187,6 @@ class TicketEntries(APIView):
 
 
 class Uploads(APIView):
-    """POST /uploads (multipart, field "file", one or more): stores the files and hands out a token for each; the
-    token goes into "attachments" of an entry (or of a new ticket)."""
-
     parser_classes = [MultiPartParser]
 
     def post(self, request):
@@ -216,8 +204,6 @@ class Uploads(APIView):
 
 
 class AttachmentDownload(APIView):
-    """GET /tickets/{id}/attachments/{attachment_id}: the file, always as a download."""
-
     def get(self, request, ticket_id: int, attachment_id: int):
         staff = request.user.staff
         ticket = visible_ticket(staff, ticket_id)
@@ -234,8 +220,6 @@ class AttachmentDownload(APIView):
 
 
 class TicketOptions(APIView):
-    """GET /tickets/{id}/options: the statuses, agents and teams this ticket allows for the agent."""
-
     def get(self, request, ticket_id: int):
         staff = request.user.staff
         ticket = visible_ticket(staff, ticket_id)
@@ -255,8 +239,6 @@ class TicketOptions(APIView):
 
 
 class ReplyOptions(APIView):
-    """GET /tickets/{id}/reply-options: what the reply box offers."""
-
     def get(self, request, ticket_id: int):
         staff = request.user.staff
         ticket = visible_ticket(staff, ticket_id)
@@ -281,8 +263,6 @@ class TransferInput(serializers.Serializer):
 
 
 class TicketTransfer(APIView):
-    """POST /tickets/{id}/transfer {department, comments?, refer?}"""
-
     def post(self, request, ticket_id: int):
         data = TransferInput(data=request.data)
         data.is_valid(raise_exception=True)
@@ -297,8 +277,6 @@ class TicketTransfer(APIView):
 
 
 class TicketDelete(APIView):
-    """DELETE /tickets/{id}: for good."""
-
     def delete(self, request, ticket_id: int):
         staff = request.user.staff
         ticket = visible_ticket(staff, ticket_id)
@@ -318,8 +296,6 @@ def known_user(user_id: int) -> User:
 
 
 class TicketRequester(APIView):
-    """PUT /tickets/{id}/requester {user}"""
-
     def put(self, request, ticket_id: int):
         data = UserInput(data=request.data)
         data.is_valid(raise_exception=True)
@@ -330,8 +306,6 @@ class TicketRequester(APIView):
 
 
 class TicketCollaborators(APIView):
-    """GET, POST /tickets/{id}/collaborators {user}"""
-
     def get(self, request, ticket_id: int):
         visible_ticket(request.user.staff, ticket_id)
         return Response({"results": collaborators(ticket_id)})
@@ -346,8 +320,6 @@ class TicketCollaborators(APIView):
 
 
 class TicketCollaborator(APIView):
-    """DELETE /tickets/{id}/collaborators/{user_id}"""
-
     def delete(self, request, ticket_id: int, user_id: int):
         staff = request.user.staff
         ticket = visible_ticket(staff, ticket_id)
@@ -372,8 +344,6 @@ class MergeInput(serializers.Serializer):
 
 
 class TicketMerge(APIView):
-    """POST /tickets/{id}/merge {mode, tickets: [numbers], participants?, close_children_status?}; DELETE unlinks."""
-
     def post(self, request, ticket_id: int):
         data = MergeInput(data=request.data)
         data.is_valid(raise_exception=True)
@@ -395,8 +365,6 @@ class TicketMerge(APIView):
 
 
 class TicketRelations(APIView):
-    """GET /tickets/{id}/relations: collaborators, the merge/link family, tasks, the banned flag, what the agent may do."""
-
     def get(self, request, ticket_id: int):
         staff = request.user.staff
         return Response(relations.payload(staff, visible_ticket(staff, ticket_id)))
@@ -407,8 +375,6 @@ class TicketItem(TicketDetail, TicketChange, TicketDelete):
 
 
 class CannedResponseText(APIView):
-    """GET /tickets/{id}/canned-responses/{canned_id}: the premade reply with this ticket's variables filled in."""
-
     def get(self, request, ticket_id: int, canned_id: int):
         staff = request.user.staff
         ticket = visible_ticket(staff, ticket_id)
@@ -430,8 +396,6 @@ class FieldValue(serializers.Serializer):
 
 
 class TicketFields(APIView):
-    """GET /tickets/{id}/fields: head (subject, priority), core (topic, SLA, source, due date) and the form fields."""
-
     def get(self, request, ticket_id: int):
         staff = request.user.staff
         ticket = visible_ticket(staff, ticket_id)
@@ -439,8 +403,6 @@ class TicketFields(APIView):
 
 
 class TicketField(APIView):
-    """PATCH /tickets/{id}/fields/{key} {value, comments?}: key is topic, sla, source, duedate or a form field id."""
-
     def patch(self, request, ticket_id: int, key: str):
         data = FieldValue(data=request.data)
         data.is_valid(raise_exception=True)
@@ -479,8 +441,6 @@ class NewTicket(serializers.Serializer):
 
 
 class TicketCollection(TicketList):
-    """GET /tickets lists; POST /tickets opens a ticket for a requester (an existing user, or a new one by e-mail)."""
-
     def post(self, request):
         data = NewTicket(data=request.data)
         data.is_valid(raise_exception=True)
@@ -508,8 +468,6 @@ class TicketCollection(TicketList):
 
 
 class CreateOptions(APIView):
-    """GET /tickets/create-options: what the new-ticket form offers."""
-
     def get(self, request):
         staff = request.user.staff
         if not create.can_create(staff):
@@ -528,8 +486,6 @@ class CreateOptions(APIView):
 
 
 class TopicForm(APIView):
-    """GET /help-topics/{id}/form: the extra fields a new ticket for this topic asks for."""
-
     def get(self, request, topic_id: int):
         staff = request.user.staff
         if not create.can_create(staff):
@@ -559,8 +515,6 @@ class TopicForm(APIView):
 
 
 class TicketBan(APIView):
-    """PUT /tickets/{id}/ban adds the requester's address to the ban list; DELETE removes it."""
-
     def _address(self, request, ticket_id: int) -> str:
         staff = request.user.staff
         if not create._staff_perm(staff, "emails.banlist"):

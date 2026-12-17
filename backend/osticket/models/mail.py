@@ -1,5 +1,3 @@
-"""Email addresses, templates and ticket filters."""
-
 from django.db import models
 
 from ..fields import LegacyForeignKey
@@ -7,8 +5,6 @@ from .base import LegacyModel
 
 
 class Email(LegacyModel):
-    """An email address the help desk sends from or fetches mail at."""
-
     email_id = models.AutoField(primary_key=True)
     noautoresp = models.PositiveIntegerField()
     priority = LegacyForeignKey("TicketPriority", db_column="priority_id")
@@ -25,8 +21,6 @@ class Email(LegacyModel):
 
 
 class EmailAccount(LegacyModel):
-    """The mailbox and SMTP credentials of an address; secrets stay on the server."""
-
     email = LegacyForeignKey("Email", db_column="email_id")
     type = models.CharField(max_length=7)
     auth_bk = models.CharField(max_length=128)
@@ -54,8 +48,6 @@ class EmailAccount(LegacyModel):
 
 
 class EmailTemplate(LegacyModel):
-    """One notice or alert text of a template set."""
-
     tpl = LegacyForeignKey("EmailTemplateGroup", db_column="tpl_id")
     code_name = models.CharField(max_length=32)
     subject = models.CharField(max_length=255)
@@ -69,8 +61,6 @@ class EmailTemplate(LegacyModel):
 
 
 class EmailTemplateGroup(LegacyModel):
-    """A set of email templates (one language or style)."""
-
     tpl_id = models.AutoField(primary_key=True)
     isactive = models.PositiveIntegerField()
     name = models.CharField(max_length=32)
@@ -84,8 +74,6 @@ class EmailTemplateGroup(LegacyModel):
 
 
 class Filter(LegacyModel):
-    """A ticket filter: rules that route or reject new tickets."""
-
     execorder = models.PositiveIntegerField()
     isactive = models.PositiveIntegerField()
     flags = models.PositiveIntegerField(blank=True, null=True)
@@ -104,8 +92,6 @@ class Filter(LegacyModel):
 
 
 class FilterAction(LegacyModel):
-    """One thing a ticket filter does."""
-
     filter = LegacyForeignKey("Filter", db_column="filter_id")
     sort = models.PositiveIntegerField()
     type = models.CharField(max_length=24)
@@ -117,8 +103,6 @@ class FilterAction(LegacyModel):
 
 
 class FilterRule(LegacyModel):
-    """One condition of a ticket filter."""
-
     filter = LegacyForeignKey("Filter", db_column="filter_id")
     what = models.CharField(max_length=32)
     how = models.CharField(max_length=10)

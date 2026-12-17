@@ -1,5 +1,3 @@
-"""A plain-text version of an HTML mail (the text part of the multipart message)."""
-
 import html
 import re
 from html.parser import HTMLParser

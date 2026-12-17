@@ -1,7 +1,3 @@
-"""Settings. Everything that differs between machines comes from environment variables; there are no
-secrets and no insecure defaults in this file (a missing DJANGO_SECRET_KEY stops the process instead of
-falling back)."""
-
 import os
 from pathlib import Path
 
@@ -52,8 +48,6 @@ MIDDLEWARE = [
 ROOT_URLCONF = "config.urls"
 WSGI_APPLICATION = "config.wsgi.application"
 
-# Database: the same MySQL 8.4 server osTicket uses. The backend has its own database user with only the
-# rights it needs (never the root user).
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.mysql",
@@ -70,7 +64,6 @@ DATABASES = {
     }
 }
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
-# osTicket's table prefix (migrate-to-docker.sh keeps the old site's; the Docker install uses ost_)
 # ost-config.php, mounted read-only, is where SECRET_SALT is read from (mail passwords and Message-IDs)
 OST_CONFIG_FILE = os.environ.get("OST_CONFIG_FILE", "/var/osticket-config/ost-config.php")
 OST_SECRET_SALT = os.environ.get("OST_SECRET_SALT", "")  # overrides the file
@@ -98,8 +91,6 @@ TIME_ZONE = "UTC"
 USE_I18N = True
 USE_TZ = True
 
-# Sessions and cookies
-# The session is a signed cookie holding only the agent id (api/auth.py): no session table to create.
 SESSION_ENGINE = "django.contrib.sessions.backends.signed_cookies"
 SESSION_COOKIE_NAME = "ost_api_session"
 SESSION_COOKIE_HTTPONLY = True
@@ -115,7 +106,6 @@ PROXY_HOPS = int(os.environ.get("DJANGO_PROXY_HOPS", "1"))  # proxies in a row t
 if BEHIND_PROXY:
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
-# HTTPS and browser protections (on unless DJANGO_DEBUG=1)
 SECURE_SSL_REDIRECT = env_bool("DJANGO_SSL_REDIRECT", not DEBUG)
 SESSION_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_SECURE = not DEBUG
@@ -130,7 +120,6 @@ SILENCED_SYSTEM_CHECKS = ["security.W021"]
 # The health checks are called over plain HTTP by Docker and the proxy
 SECURE_REDIRECT_EXEMPT = [r"^healthz$", r"^readyz$"]
 
-# JSON API: nothing is public unless a view says so, no browsable HTML API, and a request limit per client
 REST_FRAMEWORK = {
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],

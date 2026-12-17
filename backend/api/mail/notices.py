@@ -1,5 +1,3 @@
-"""The e-mails an action sends. Ticket::postReply() is the first: the agent's answer goes to the user and the collaborators."""
-
 import html
 import json
 import logging
@@ -68,7 +66,6 @@ def ticket_link(ticket: Ticket, owner, *, with_token: bool) -> str:
 
 
 def recipients_of(ticket: Ticket, thread: Thread, who: str):
-    """Ticket::getRecipients(): the owner (To) and the active collaborators (Cc); `who` is all, user or none."""
     owner = ticket.user
     if who == "none" or owner is None or owner.default_email is None:
         return None, [], []
@@ -116,7 +113,6 @@ def full_name(staff: Staff) -> str:
 
 
 def ticket_scope(ticket: Ticket, owner, staff: Staff, owner_email: str, dept, cdata) -> dict:
-    """The variables most templates and canned responses use: %{ticket.*}, %{staff.*}, %{company.*}."""
     return {
         "company": company(),
         "staff": {"name": NameValue(full_name(staff)), "email": staff.email or "", "phone": staff.phone or ""},
@@ -139,8 +135,6 @@ def send_reply(ticket: Ticket, entry: ThreadEntry, staff: Staff, *, signature: s
 
 def send_new_ticket_notice(ticket: Ticket, message: ThreadEntry, response: ThreadEntry | None, staff: Staff, *,
                            signature: str, reply_to: str = "all") -> bool:
-    """The "ticket.notice" mail an agent's new ticket sends to the requester (Ticket::open(), *Notify on new staff
-    ticket*): the first message and, when there is one, the first reply."""
     extra = {"message": entry_html(message), "response": entry_html(response) if response else Raw("")}
     return _safely("New ticket notice", ticket, lambda: _deliver(
         ticket, message.thread, "ticket.notice", message, staff, signature=signature, reply_to=reply_to,

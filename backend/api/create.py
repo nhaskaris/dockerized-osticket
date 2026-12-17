@@ -1,10 +1,3 @@
-"""Opening a ticket as an agent (Ticket::open() -> Ticket::create() with the "staff" origin).
-
-Writes what osTicket writes: ticket, thread, the ticket form's entry (subject, priority) with the cdata row, the
-entries of the help topic's forms, the "created" event, the first message, the assignment and the first note.
-Not done yet: the ticket filters, the organisation's automatic collaborators, the auto-response and agent alerts,
-and the business-hours schedule of an SLA plan (the due date follows the plain grace period)."""
-
 import json
 import random
 
@@ -81,7 +74,6 @@ def _staff_perm(staff: Staff, key: str) -> bool:
 
 
 def new_number(topic: HelpTopic | None) -> str:
-    """Sequence::next() with the format of the help topic or of the help desk; random digits without a sequence."""
     custom = bool(topic and (topic.flags or 0) & TOPIC_CUSTOM_NUMBERS)
     seq_id = topic.sequence_id if custom and topic else int(core_config("ticket_sequence_id", 0) or 0)
     fmt = (topic.number_format if custom and topic and topic.number_format else core_config("ticket_number_format", "######")) or "######"
@@ -144,7 +136,6 @@ def topic_forms(topic: HelpTopic) -> list[Form]:
 
 
 def disabled_fields(topic: HelpTopic) -> dict[int, list[int]]:
-    """form id -> ids of the fields this help topic switches off (the "disable" list of its form link)."""
     out: dict[int, list[int]] = {}
     for link in HelpTopicForm.objects.filter(topic=topic):
         try:
@@ -218,7 +209,6 @@ def create(staff: Staff, data: dict, ip: str) -> Ticket:
     if data.get("priority") and not TicketPriority.objects.filter(pk=data["priority"]).exists():
         raise _fail("priority", "Invalid selection")
 
-    # ticket filters see the name, address, subject, message and every field value that was typed in
     address = user.default_email.address if user.default_email else data.get("email", "")
     seen = {"name": user.name, "email": address, "subject": subject, "body": message.strip()}
     off = disabled_fields(topic)
@@ -321,7 +311,7 @@ def create(staff: Staff, data: dict, ip: str) -> Ticket:
     if values.get("canned"):
         _canned_reply(ticket, first, staff, values["canned"], ip)
     done = Ticket.objects.get(pk=ticket.pk)
-    done.reply_entry = reply  # the view mails it when the agent asked to notify the requester
+    done.reply_entry = reply
     done.first_message = first
     return done
 
@@ -349,7 +339,6 @@ def _default_assignment(ticket: Ticket, staff: Staff, permissions: set[str], val
 
 
 def _canned_reply(ticket: Ticket, message: ThreadEntry, staff: Staff, canned_id: int, ip: str) -> None:
-    """Ticket::postCannedReply(): the premade reply is posted as a response, and the ticket stays unanswered."""
     canned = CannedResponse.objects.filter(pk=canned_id, isenabled=1).first()
     if canned is None:
         return

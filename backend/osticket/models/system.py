@@ -1,5 +1,3 @@
-"""Settings, plugins, schedules, logs, sessions, keys and webhooks."""
-
 from django.db import models
 
 from ..fields import LegacyForeignKey
@@ -7,8 +5,6 @@ from .base import LegacyModel
 
 
 class SearchIndex(LegacyModel):
-    """osTicket's full-text search index (MySQL FULLTEXT)."""
-
     pk = models.CompositePrimaryKey("object_type", "object_id")
     object_type = models.CharField(max_length=8)
     object_id = models.PositiveIntegerField()
@@ -20,8 +16,6 @@ class SearchIndex(LegacyModel):
 
 
 class ApiKey(LegacyModel):
-    """An API key for the ticket-creation API; the key itself stays on the server."""
-
     isactive = models.IntegerField()
     ipaddr = models.CharField(max_length=64)
     apikey = models.CharField(max_length=255)
@@ -51,8 +45,6 @@ class ApiKey(LegacyModel):
 
 
 class Config(LegacyModel):
-    """Settings, by namespace and key."""
-
     namespace = models.CharField(max_length=64)
     key = models.CharField(max_length=64)
     value = models.TextField()
@@ -63,8 +55,6 @@ class Config(LegacyModel):
 
 
 class Plugin(LegacyModel):
-    """An installed plugin."""
-
     name = models.CharField(max_length=255)
     install_path = models.CharField(max_length=60)
     isphar = models.IntegerField()
@@ -78,8 +68,6 @@ class Plugin(LegacyModel):
 
 
 class PluginInstance(LegacyModel):
-    """A configured instance of a plugin."""
-
     plugin = LegacyForeignKey("Plugin", db_column="plugin_id")
     flags = models.IntegerField()
     name = models.CharField(max_length=255)
@@ -92,8 +80,6 @@ class PluginInstance(LegacyModel):
 
 
 class Schedule(LegacyModel):
-    """A business-hours schedule or a holiday calendar."""
-
     flags = models.PositiveIntegerField()
     name = models.CharField(max_length=255)
     timezone = models.CharField(max_length=64, blank=True, null=True)
@@ -106,8 +92,6 @@ class Schedule(LegacyModel):
 
 
 class ScheduleEntry(LegacyModel):
-    """One entry of a schedule."""
-
     schedule = LegacyForeignKey("Schedule", db_column="schedule_id")
     flags = models.PositiveIntegerField()
     sort = models.PositiveIntegerField()
@@ -129,8 +113,6 @@ class ScheduleEntry(LegacyModel):
 
 
 class Sequence(LegacyModel):
-    """A number sequence (ticket, task, ... numbers)."""
-
     name = models.CharField(max_length=64, blank=True, null=True)
     flags = models.PositiveIntegerField(blank=True, null=True)
     next = models.PositiveBigIntegerField()
@@ -143,8 +125,6 @@ class Sequence(LegacyModel):
 
 
 class Session(LegacyModel):
-    """A PHP session of the old panel; the new backend keeps its own."""
-
     session_id = models.CharField(primary_key=True, max_length=255)
     session_data = models.BinaryField(blank=True, null=True)
     session_expire = models.DateTimeField(blank=True, null=True)
@@ -158,8 +138,6 @@ class Session(LegacyModel):
 
 
 class Syslog(LegacyModel):
-    """The system log."""
-
     log_id = models.AutoField(primary_key=True)
     log_type = models.CharField(max_length=7)
     title = models.CharField(max_length=255)
@@ -174,8 +152,6 @@ class Syslog(LegacyModel):
 
 
 class Translation(LegacyModel):
-    """A stored translation of a text."""
-
     object_hash = models.CharField(max_length=16, blank=True, null=True)
     type = models.CharField(max_length=8, blank=True, null=True)
     flags = models.PositiveIntegerField()
@@ -191,8 +167,6 @@ class Translation(LegacyModel):
 
 
 class Webhook(LegacyModel):
-    """A configured webhook."""
-
     status = models.PositiveIntegerField()
     name = models.CharField(max_length=255)
     url = models.CharField(max_length=2048)
@@ -214,8 +188,6 @@ class Webhook(LegacyModel):
 
 
 class WebhookDelivery(LegacyModel):
-    """One attempt to deliver a webhook."""
-
     webhook = LegacyForeignKey("Webhook", db_column="webhook_id")
     event = models.CharField(max_length=64)
     ticket_id = models.PositiveIntegerField()

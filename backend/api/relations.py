@@ -1,5 +1,3 @@
-"""GET /tickets/{id}/relations: the people, family and tasks around a ticket (app_relations() of the old panel)."""
-
 from osticket.models import Staff, Task, TaskCdata, Thread, Ticket, TicketCdata
 
 from . import banlist

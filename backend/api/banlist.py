@@ -1,6 +1,3 @@
-"""The system ban list (Banlist class): an e-mail address is banned by an "email equals" rule of the filter named
-SYSTEM BAN LIST, which rejects new tickets and messages from that address."""
-
 from django.utils import timezone
 
 from osticket.models import Filter, FilterAction, FilterRule

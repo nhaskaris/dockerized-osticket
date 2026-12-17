@@ -1,5 +1,3 @@
-"""The system-status issues of the status page (a fork addition)."""
-
 from django.db import models
 
 from ..fields import LegacyForeignKey
@@ -7,8 +5,6 @@ from .base import LegacyModel
 
 
 class Issue(LegacyModel):
-    """A system-status issue shown on the status page."""
-
     title = models.CharField(max_length=200)
     description = models.TextField(blank=True, null=True)
     severity = models.CharField(max_length=16)
@@ -23,8 +19,6 @@ class Issue(LegacyModel):
 
 
 class IssueService(LegacyModel):
-    """A service an issue can affect."""
-
     pk = models.CompositePrimaryKey("issue", "service")
     issue = models.ForeignKey("Issue", on_delete=models.DO_NOTHING, db_constraint=False, db_column="issue_id", related_name="+")
     service = models.ForeignKey("Service", on_delete=models.DO_NOTHING, db_constraint=False, db_column="service_id", related_name="+")
@@ -34,8 +28,6 @@ class IssueService(LegacyModel):
 
 
 class IssueSubscriber(LegacyModel):
-    """A person subscribed to updates of an issue."""
-
     email = models.CharField(max_length=255)
     issue = LegacyForeignKey("Issue", db_column="issue_id")
     service = LegacyForeignKey("Service", db_column="service_id")
@@ -48,8 +40,6 @@ class IssueSubscriber(LegacyModel):
 
 
 class IssueUpdate(LegacyModel):
-    """One update posted on an issue."""
-
     issue = LegacyForeignKey("Issue", db_column="issue_id")
     staff = LegacyForeignKey("Staff", db_column="staff_id")
     body = models.TextField()
@@ -62,8 +52,6 @@ class IssueUpdate(LegacyModel):
 
 
 class Service(LegacyModel):
-    """A monitored service."""
-
     name = models.CharField(max_length=120)
     description = models.CharField(max_length=255)
     state = models.CharField(max_length=16)

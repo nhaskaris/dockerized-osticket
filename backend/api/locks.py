@@ -1,5 +1,3 @@
-"""The edit lock on a ticket (Ticket::acquireLock(), releaseLock(), Lock): one agent writes at a time."""
-
 import secrets
 import string
 from datetime import timedelta
@@ -33,7 +31,6 @@ def current(ticket: Ticket) -> Lock | None:
 
 
 def acquire(ticket: Ticket, staff) -> Lock | None:
-    """The agent's lock (new or renewed), or None when somebody else holds it or locking is off."""
     if not enabled():
         return None
     now = timezone.now()
@@ -59,7 +56,6 @@ def release(ticket: Ticket, staff) -> None:
 
 
 def info(ticket: Ticket, staff) -> dict | None:
-    """What the ticket page shows: who holds the lock; opening a ticket takes it in the "on view" mode."""
     if not enabled():
         return None
     lock = current(ticket)

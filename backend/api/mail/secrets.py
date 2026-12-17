@@ -42,7 +42,6 @@ def _key(salt: str, subkey: str, iv: bytes) -> bytes:
 
 
 def decrypt(stored: str, subkey: str, salt: str | None = None) -> str | None:
-    """Crypto::decrypt(): the plain text, or None when it cannot be read."""
     try:
         if not stored or stored[0] != "$":
             return None

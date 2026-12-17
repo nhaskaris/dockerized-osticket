@@ -25,8 +25,6 @@ from .visibility import department_ids, visible_tickets
 
 log = logging.getLogger("api.auth")
 
-# ---------------------------------------------------------------- who am I
-
 
 def person(staff) -> dict | None:
     if staff is None:
@@ -51,8 +49,6 @@ def me_payload(staff: Staff) -> dict:
 
 
 class AuthConfig(APIView):
-    """Public: gives the screen its CSRF token (also set as a cookie) and says whether someone is signed in."""
-
     authentication_classes = [StaffSessionAuthentication]
     permission_classes = [AllowAny]
 
@@ -74,7 +70,6 @@ def find_staff(username: str) -> Staff | None:
 
 
 def unsupported_reason(staff: Staff) -> str | None:
-    """Sign-in methods the new backend does not handle yet: those agents keep using the classic panel."""
     if staff.backend not in (None, "", "local"):
         return "This account signs in through an external service (LDAP or single sign-on)."
     two_factor = Config.objects.filter(namespace=f"staff.{staff.pk}", key="default_2fa").values_list("value", flat=True)
@@ -97,8 +92,6 @@ def upgrade_hash(staff: Staff, new_hash: str) -> None:
 
 
 class SessionCreate(APIView):
-    """POST /auth/sessions: sign in with the agent's osTicket user name (or email) and password."""
-
     authentication_classes: list = []
     permission_classes = [AllowAny]
 
@@ -131,8 +124,6 @@ class SessionCreate(APIView):
 
 
 class SessionCurrent(APIView):
-    """DELETE /auth/sessions/current: sign out. Allowed when nobody is signed in too (it is then a no-op)."""
-
     authentication_classes = [StaffSessionAuthentication]
     permission_classes = [AllowAny]
 
@@ -152,8 +143,6 @@ class PasswordInput(serializers.Serializer):
 
 
 class MePassword(APIView):
-    """PUT /me/password: the agent chooses a new password (hashed here with Argon2id)."""
-
     def put(self, request):
         data = PasswordInput(data=request.data)
         data.is_valid(raise_exception=True)
@@ -190,9 +179,6 @@ class MePassword(APIView):
         staff.passwd = new_hash
         request._request.session["fp"] = fingerprint(staff)  # this session stays valid, every other one ends
         return Response(status=status.HTTP_204_NO_CONTENT)
-
-
-# ---------------------------------------------------------------- tickets
 
 
 class Pagination(PageNumberPagination):
@@ -253,8 +239,6 @@ def visible_queryset(staff):
 
 
 class TicketList(APIView):
-    """GET /tickets?status=open|closed|any&assignee=me|<id>&q=&ordering=-created&page=&page_size="""
-
     def get(self, request):
         staff = request.user.staff
         params = request.query_params
@@ -317,8 +301,6 @@ def entry_payload(e: ThreadEntry, attachments: list[dict] | None = None) -> dict
 
 
 class TicketDetail(APIView):
-    """GET /tickets/{id}: the ticket and its conversation. A ticket the agent may not see is a 404."""
-
     def get(self, request, ticket_id: int):
         ticket = visible_queryset(request.user.staff).filter(pk=ticket_id).first()
         if ticket is None:

@@ -26,13 +26,13 @@ log = logging.getLogger("api.auth")
 
 BCRYPT = (b"$2a$", b"$2y$", b"$2b$")
 ARGON2 = "$argon2"  # as stored: "$argon2id$v=19$..."; Django wants "argon2" in front of it
-BCRYPT_COST_NEW = 12  # only used when Argon2 is switched off
+BCRYPT_COST_NEW = 12
 
 
 @dataclass
 class Verdict:
     ok: bool
-    new_hash: str | None = None  # a stronger hash of the same password, when one should be stored
+    new_hash: str | None = None
 
 
 @cache
@@ -54,12 +54,10 @@ def _spend_argon2() -> None:
 
 
 def hash_argon2(password: str) -> str:
-    """The Argon2id hash in the form stored in the staff table (standard string, no Django prefix)."""
     return make_password(password, hasher="argon2").removeprefix("argon2")
 
 
 def hash_new(password: str) -> str:
-    """The hash for a password chosen now."""
     if settings.ARGON2_PASSWORDS:
         return hash_argon2(password)
     return bcrypt.hashpw(password.encode()[:72], bcrypt.gensalt(rounds=BCRYPT_COST_NEW, prefix=b"2b")).replace(
@@ -76,7 +74,7 @@ def verify(password: str, stored: str | None) -> Verdict:
         except ValueError:
             ok = False
         if ok and settings.ARGON2_PASSWORDS:
-            return Verdict(True, hash_argon2(password))  # this was the Argon2 computation
+            return Verdict(True, hash_argon2(password))
         _spend_argon2()
         return Verdict(ok)
     if raw.startswith(ARGON2):

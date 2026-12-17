@@ -1,7 +1,3 @@
-"""Editing one field of a ticket (Ticket::getField(), Ticket::updateField()): the built-in fields (help topic, SLA
-plan, source, due date) and the fields of the ticket form (subject, priority, text, memo, yes/no, choices, date).
-Fields that hold files, or lists the panel cannot show, are listed as not editable."""
-
 import json
 from datetime import datetime
 
@@ -77,7 +73,6 @@ def _builtin(ticket: Ticket, key: str, may_edit: bool) -> dict:
 
 
 def _answers(ticket: Ticket):
-    """(FormField, FormEntryValue or None, FormEntry) for every field of the ticket's forms."""
     for entry in FormEntry.objects.filter(object_type="T", object_id=ticket.pk).order_by("sort", "pk"):
         values = {v.field_id: v for v in FormEntryValue.objects.filter(entry=entry)}
         for field in FormField.objects.filter(form=entry.form_id).order_by("sort", "pk"):

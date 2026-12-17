@@ -1,12 +1,3 @@
-"""Who is signed in: a cookie session that holds only the agent's id, and the agent is read again on every request.
-
-The session is a signed cookie (no session table, so the backend's database user needs no extra rights). It holds
-the agent id, the time of sign-in and a fingerprint of the stored password hash: a changed password or a locked
-account therefore ends every session at once, and a session older than SESSION_ABSOLUTE_SECONDS is refused however
-active. Signing out removes the cookie; a copy of the cookie kept elsewhere lives until its age or the next
-password change, which is the price of having no session table.
-"""
-
 import hashlib
 import hmac
 import time
@@ -28,8 +19,6 @@ def fingerprint(staff: Staff) -> str:
 
 @dataclass
 class Principal:
-    """What a request knows about the agent (DRF's request.user)."""
-
     staff: Staff
     is_authenticated: bool = True
     is_anonymous: bool = False
@@ -60,8 +49,6 @@ def enforce_csrf(request) -> None:
 
 
 class StaffSessionAuthentication(SessionAuthentication):
-    """Session cookie + CSRF token (unsafe methods need X-CSRFToken), as docs/rest-api.md says."""
-
     def authenticate(self, request):
         session = request._request.session
         staff_id = session.get("staff_id")

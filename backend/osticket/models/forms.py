@@ -1,6 +1,3 @@
-"""Dynamic forms and files. A form's answers live in generic rows (form entry -> values), which is why a ticket's
-custom fields are not columns of the ticket table."""
-
 from django.db import models
 
 from ..fields import LegacyForeignKey, reference
@@ -39,8 +36,6 @@ class FormField(LegacyModel):
 
 
 class FormEntry(LegacyModel):
-    """One filled-in form, attached to an object ('T' ticket, 'U' user, 'O' organization ...)."""
-
     form = LegacyForeignKey(Form, related_name="entries")
     object_id = models.PositiveIntegerField(blank=True, null=True)
     object_type = models.CharField(max_length=1)
@@ -67,8 +62,6 @@ class FormEntryValue(LegacyModel):
 
 
 class File(LegacyModel):
-    """A stored file. The bytes are in the database (file_chunk) or on disk, by `bk`; this is only the record."""
-
     ft = models.CharField(max_length=1)
     bk = models.CharField(max_length=1)
     type = models.CharField(max_length=255)
@@ -84,8 +77,6 @@ class File(LegacyModel):
 
 
 class Attachment(LegacyModel):
-    """A file attached to an object (a thread entry, a canned response, a FAQ ...) by object_id and type."""
-
     object_id = models.PositiveIntegerField()
     type = models.CharField(max_length=1)
     file = LegacyForeignKey(File, related_name="attachments")
@@ -98,8 +89,6 @@ class Attachment(LegacyModel):
 
 
 class FileChunk(LegacyModel):
-    """A piece of a file stored in the database."""
-
     pk = models.CompositePrimaryKey("file", "chunk_id")
     file = models.ForeignKey("File", on_delete=models.DO_NOTHING, db_constraint=False, db_column="file_id", related_name="+")
     chunk_id = models.IntegerField()
@@ -110,8 +99,6 @@ class FileChunk(LegacyModel):
 
 
 class HelpTopicForm(LegacyModel):
-    """The extra forms a help topic adds to a new ticket."""
-
     topic = LegacyForeignKey("HelpTopic", db_column="topic_id")
     form = LegacyForeignKey("Form", db_column="form_id")
     sort = models.PositiveIntegerField()
@@ -122,8 +109,6 @@ class HelpTopicForm(LegacyModel):
 
 
 class List(LegacyModel):
-    """A custom list that forms can offer as choices."""
-
     name = models.CharField(max_length=255)
     name_plural = models.CharField(max_length=255, blank=True, null=True)
     sort_mode = models.CharField(max_length=7)
@@ -139,8 +124,6 @@ class List(LegacyModel):
 
 
 class ListItem(LegacyModel):
-    """One choice of a custom list."""
-
     list = reference("List", db_column="list_id", null=True, blank=True)
     status = models.PositiveIntegerField()
     value = models.CharField(max_length=255)

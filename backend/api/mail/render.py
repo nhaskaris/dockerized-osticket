@@ -1,9 +1,3 @@
-"""Template variables: %{ticket.number}, %{recipient.name.first} ... as VariableReplacer fills them in.
-
-Values are looked up in nested dicts (or callables); an unknown variable becomes an empty string, as in PHP.
-Plain values are HTML-escaped when the template is HTML; wrap trusted markup in Raw().
-"""
-
 import html
 import re
 
@@ -24,8 +18,6 @@ def name_parts(full: str) -> dict:
 
 
 class NameValue(str):
-    """A name that is the full name by itself and has .first, .last, .short below it."""
-
     def __new__(cls, full: str):
         obj = super().__new__(cls, full)
         obj.parts = name_parts(full)

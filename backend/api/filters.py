@@ -1,10 +1,3 @@
-"""Ticket filters (Filter, TicketFilter and the FilterAction classes) for a ticket an agent opens.
-
-The rules of every active filter whose target is "Any" or "Web" are checked in execution order; a matching filter
-applies its actions (reject, department, help topic, priority, SLA plan, status, agent, team, premade reply, no
-auto-response) and the filter may stop the rest. The "send an email" action and the "use Reply-To" action belong to the
-mail fetcher and are not applied here. The system ban list is checked first."""
-
 import json
 import re
 from dataclasses import dataclass, field
@@ -20,10 +13,8 @@ MAX_SUBJECT = 100_000  # the longest text a pattern is run against (regex patter
 
 @dataclass
 class Outcome:
-    """What the matching filters decided (the keys osTicket puts into $vars) and which of them matched."""
-
     values: dict = field(default_factory=dict)
-    matched: list = field(default_factory=list)  # (Filter, [FilterAction])
+    matched: list = field(default_factory=list)
 
 
 def _preg(subject: str, pattern: str):
@@ -90,7 +81,6 @@ def _config(action: FilterAction) -> dict:
 
 
 def evaluate(what: dict, address: str) -> Outcome:
-    """Banlist::isBanned() and then TicketFilter::apply() for the "Web" target."""
     from osticket.models import Department, HelpTopic
 
     if banlist.is_banned(address):
@@ -137,7 +127,6 @@ def evaluate(what: dict, address: str) -> Outcome:
 
 
 def describe(action: FilterAction, filter_name: str) -> dict | None:
-    """FilterAction::getEventDescription(): the "edited" event data that tells what a filter changed."""
     from osticket.models import Department, HelpTopic, Sla, Staff, Team, TicketPriority, TicketStatus
 
     cfg = _config(action)
