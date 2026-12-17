@@ -39,3 +39,5 @@ osTicket/upload/include/plugins/*
 frontend/node_modules
 osTicket/upload/scp/app/
 frontend/public/strings.json
+__pycache__/
+*.pyc
