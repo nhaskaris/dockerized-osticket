@@ -121,7 +121,7 @@ def ticket_scope(ticket: Ticket, owner, staff: Staff, owner_email: str, dept, cd
             "id": ticket.pk, "number": ticket.number or "", "subject": (cdata.subject if cdata else "") or "",
             "name": NameValue(owner.name if owner else ""), "email": owner_email,
             "status": ticket.status.name if ticket.status else "", "dept": {"name": dept.name if dept else ""},
-            "source": ticket.source or "",
+            "source": ticket.source or "", "staff_link": f"{config('helpdesk_url').rstrip('/')}/scp/tickets.php?id={ticket.pk}",
         },
     }
 

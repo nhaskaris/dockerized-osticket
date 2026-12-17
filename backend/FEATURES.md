@@ -32,15 +32,17 @@ Read this first when picking the work up again. Details are in `README.md`; rout
 |   |     merge (combine / separate), link, unlink, re-organise groups, GET relations (family, tasks, banned, can)
 |   +-- Move / delete        transfer (+SLA recompute), delete (incl. merged children)
 |
++-- Staff alerts, webhooks   api/mail/alerts.py, webhooks.py, hooks.py (manage.py process_webhooks retries)
+|     new ticket, assignment, transfer, note/reply activity; ticket.created/closed, staff.reply/note
 +-- E-mail                   api/mail/
 |     reply mail + new-ticket notice (ticket.reply / ticket.notice templates), attachments, SMTP send,
 |     osTicket Message-IDs and access-token links, template variables
 |
 +-- Data model               osticket/models/  (every ost_ table; LegacyForeignKey: 0 = none, write None not 0)
-+-- Tests                    tests/  (sqlite via config.settings_test; 313 passing)
++-- Tests                    tests/  (sqlite via config.settings_test; 324 passing)
 ```
 
 ## Not done yet
-- E-mail: auto-replies, collaborator notices, staff alerts, transfer alert, filter actions "send an email" / "use Reply-To", plugin signals, webhooks.
+- E-mail: overdue alert (cron). Auto-replies, collaborator notices, client.reply webhook, filter "send an email" / "use Reply-To" wait for the client portal and mail fetcher.
 - Areas: tasks, users and organizations, knowledge base + canned-response management, admin and settings, issues, profile and avatar, client portal.
 - Cross-cutting: openapi.yaml + drift test, React screens on /api/v1, language handling (error codes, per-user language), the single production switch.

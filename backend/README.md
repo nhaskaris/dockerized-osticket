@@ -163,12 +163,23 @@ Built so far, following `docs/rest-api.md` (errors are `application/problem+json
     {collaborator id: ...}}`, flags "reply all" or "reply to user"), as the PHP does.
   - **Required on close**: fields marked so (and not switched off for the ticket by its help topic) must have a value
     before a ticket can be closed; the ticket answer has `close_blocker` (the reason, or null).
-- **Not done yet, on purpose**: e-mail other than the reply (below), plugin signals and webhooks, the filter actions
-  "send an email" and "use Reply-To" (they belong to the mail fetcher) and the transfer alert.
+  - **Staff alerts** (`api/mail/alerts.py`), sent from the alert address with the department's `*.alert` templates and the
+    recipient rules and *Alerts* settings of the classic panel: new ticket (`ticket.alert`: department members while
+    unassigned, manager, account manager, admin), assignment (`assigned.alert`: the agent, or the team's members or lead;
+    not for a claim), transfer (`transfer.alert`: assignee or department members, manager) and activity on a new note or
+    reply (`note.alert`: last respondent, assignee and team, manager; never the poster). They go out after the change is
+    committed and a failure never undoes it.
+  - **Webhooks** (`api/webhooks.py`): `ticket.created`, `ticket.closed`, `staff.reply`, `staff.note` with the PHP payload and
+    headers; a close that comes with a reply is sent after the reply. Failed deliveries are kept in `webhook_delivery`
+    and retried by `python manage.py process_webhooks` (`--loop 60` keeps it running); this takes over from the PHP cron
+    and must run in production.
+- **Not done on purpose, they need the client portal or the mail fetcher**: auto-replies to the requester, the notice to
+  collaborators about a user's message, `client.reply` webhooks, the filter actions "send an email" and "use Reply-To".
+  Plugin signals have no counterpart here. Still open: the overdue alert (a cron job in the PHP code).
 - **Grants** (besides SELECT everywhere): INSERT, UPDATE, DELETE on `ticket`, `thread`, `thread_entry`,
   `thread_collaborator`, `thread_entry_merge`, `form_entry`, `form_entry_values`, `ticket__cdata`, `lock`; INSERT and
   DELETE on `attachment`; INSERT on `file`, `file_chunk`, `user_email`; INSERT and UPDATE on `user`, `thread_event`;
-  INSERT and DELETE on `thread_referral`; DELETE on `thread_entry_email` and `draft`; UPDATE on `sequence`; INSERT and DELETE on `filter_rule`, INSERT on `filter` and `filter_action` (ban list).
+  INSERT and DELETE on `thread_referral`; DELETE on `thread_entry_email` and `draft`; UPDATE on `sequence`; INSERT, UPDATE and DELETE on `webhook_delivery`; INSERT and DELETE on `filter_rule`, INSERT on `filter` and `filter_action` (ban list).
 
 ### E-mail (`api/mail/`)
 

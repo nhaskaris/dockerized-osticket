@@ -31,9 +31,10 @@ from osticket.models import (
     User,
 )
 
-from . import banlist, locks, richtext, sla
+from . import banlist, locks, richtext, sla, webhooks
 from . import permissions as perm
 from .files import attach as attach_files
+from .hooks import after_commit
 from .problems import Problem
 from .visibility import department_ids
 
@@ -190,6 +191,8 @@ def set_status(ticket: Ticket, new: TicketStatus, staff: Staff, permissions: set
             Draft.objects.filter(namespace__regex=rf"^ticket\..*\.{ticket.pk}$").delete()
     elif had_status:
         log_event(ticket, staff, "edited", {"status": new.pk})
+    if new.state == "closed":
+        webhooks.send("ticket.closed", ticket)
 
 
 def _refer(ticket: Ticket, staff: Staff) -> None:
@@ -248,7 +251,7 @@ def _reopen_after_assignment(ticket: Ticket, staff: Staff, permissions: set[str]
 
 @transaction.atomic
 def assign(ticket: Ticket, kind: str, who_id: int, staff: Staff, permissions: set[str], *, comments: str = "",
-           ip: str = "") -> None:
+           ip: str = "", alert: bool = True) -> None:
     require(permissions, perm.ASSIGN)
     who = Staff.objects.filter(pk=who_id).first() if kind == "staff" else Team.objects.filter(pk=who_id).first()
     if who is None or not _dept_can_assign(ticket.dept, who):
@@ -274,12 +277,15 @@ def assign(ticket: Ticket, kind: str, who_id: int, staff: Staff, permissions: se
         log_event(ticket, staff, "assigned", {"team": who.pk})
     thread = thread_of(ticket)
     ThreadReferral.objects.filter(thread=thread, object_id=who.pk, object_type="S" if kind == "staff" else "E").delete()
+    note = None
     if comments and not richtext.is_blank(richtext.clean(comments)):
         if kind == "staff" and who.pk == staff.pk:
             title = f"Ticket claimed by {_poster_name(staff)}"
         else:
             title = f"Ticket Assigned to {_poster_name(who) if kind == 'staff' else who.name}"
-        post_entry(ticket, "note", comments, title, None, staff, permissions, ip, fmt="html")
+        note = post_entry(ticket, "note", comments, title, None, staff, permissions, ip, fmt="html", alert=False)
+    if alert and not (kind == "staff" and who.pk == staff.pk):
+        notify_staff("assignment", ticket, staff, who, note)
 
 
 @transaction.atomic
@@ -301,8 +307,29 @@ def _poster_name(staff: Staff) -> str:
     return " ".join(filter(None, [staff.firstname, staff.lastname])) or staff.username
 
 
-@transaction.atomic
 def post_entry(ticket: Ticket, kind: str, text: str, title: str, status: TicketStatus | None, staff: Staff,
+               permissions: set[str], ip: str, *, alert: bool = True, **options) -> ThreadEntry:
+    with webhooks.held():
+        entry = _post_entry(ticket, kind, text, title, status, staff, permissions, ip, **options)
+        if kind == "response":
+            webhooks.send("staff.reply", ticket, entry)
+        elif entry.staff_id:
+            webhooks.send("staff.note", ticket, entry)
+    if alert:
+        notify_staff("activity", ticket, staff, entry, "New Response" if kind == "response" else "New Internal Note")
+    return entry
+
+
+def notify_staff(name: str, *args) -> None:
+    def job():
+        from .mail import alerts
+        getattr(alerts, name)(*args)
+
+    after_commit(job)
+
+
+@transaction.atomic
+def _post_entry(ticket: Ticket, kind: str, text: str, title: str, status: TicketStatus | None, staff: Staff,
                permissions: set[str], ip: str, *, fmt: str = "text", files: list | None = None,
                reply_to: str = "none") -> ThreadEntry:
     if locks.enabled() and locks.acquire(ticket, staff) is None:
@@ -394,9 +421,11 @@ def transfer(ticket: Ticket, dept: Department, comments: str, refer: bool, staff
         sla.update_est_due_date(ticket)
     log_event(ticket, staff, "transferred", {"dept": dept.name})
     ThreadReferral.objects.filter(thread=thread_of(ticket), object_id=dept.pk, object_type="D").delete()
+    note = None
     if comments.strip():
         title = f"Ticket transferred from {old.name if old else ''} to {dept.name}"
-        post_entry(ticket, "note", comments, title, None, staff, permissions, ip)
+        note = post_entry(ticket, "note", comments, title, None, staff, permissions, ip, alert=False)
+    notify_staff("transfer", ticket, staff, note)
     if refer and old:
         thread = thread_of(ticket)
         if not ThreadReferral.objects.filter(thread=thread, object_id=old.pk, object_type="D").exists():

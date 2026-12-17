@@ -29,7 +29,7 @@ from osticket.models import (
     UserEmail,
 )
 
-from . import actions, files, filters, richtext
+from . import actions, files, filters, richtext, webhooks
 from . import permissions as perm
 from . import sla as sla_module
 from .actions import core_config, log_event
@@ -178,8 +178,15 @@ def _form_values(form: Form, given: dict, off: tuple | list = ()) -> list[tuple[
     return out
 
 
-@transaction.atomic
 def create(staff: Staff, data: dict, ip: str) -> Ticket:
+    with transaction.atomic(), webhooks.held():
+        ticket = _create(staff, data, ip)
+        webhooks.send("ticket.created", ticket, ticket.first_message)
+        actions.notify_staff("new_ticket", ticket, staff, ticket.first_message)
+    return ticket
+
+
+def _create(staff: Staff, data: dict, ip: str) -> Ticket:
     topic = HelpTopic.objects.filter(pk=data["topic"]).first()
     if topic is None or not (topic.flags or 0) & TOPIC_ACTIVE:
         raise _fail("topic", "Help topic selection is required")
@@ -305,9 +312,9 @@ def create(staff: Staff, data: dict, ip: str) -> Ticket:
         response_fmt = data.get("response_format") or "text"
         if not (richtext.is_blank(response) if response_fmt == "html" else not response.strip()):
             reply = actions.post_entry(ticket, "response", response, "", None, staff, ticket_permissions(staff, ticket), ip,
-                                       fmt=response_fmt, reply_to="all" if data.get("notify") else "none")
+                                       fmt=response_fmt, reply_to="all" if data.get("notify") else "none", alert=False)
     if (note := (data.get("note") or "").strip()) and not (assignee and status.state == "open"):
-        actions.post_entry(ticket, "note", note, "New Ticket", None, staff, permissions, ip)
+        actions.post_entry(ticket, "note", note, "New Ticket", None, staff, permissions, ip, alert=False)
     if values.get("canned"):
         _canned_reply(ticket, first, staff, values["canned"], ip)
     done = Ticket.objects.get(pk=ticket.pk)
