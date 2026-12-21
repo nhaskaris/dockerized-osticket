@@ -66,7 +66,6 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
   nothing tested yet on a large or migrated database or with non-UTC database time zones.
 
 **Tickets and sign-in**
-- Dashboard: `GET /dashboard` and `/dashboard/export` (the report engine and statistics).
 - Queue editor routes (admin): `/queues/{id}`, `POST/PATCH /queues`, `/queues/preview`, columns and sorts.
 - Queue criteria not supported yet (custom-form fields, date comparisons other than periods): those queues answer 422.
   Keywords use `LIKE`, not osTicket's search index. Custom-form columns in the CSV export come out empty.
@@ -88,4 +87,4 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 - `openapi.yaml` + drift test, error codes and per-user language, moving each React screen from `app-api.php` to
   `/api/v1`, the single production switch, then removing the PHP code.
 
-Suggested order: compose services, dashboard, tasks, users/orgs, knowledge base, admin, portal.
+Suggested order: tasks, users/orgs, knowledge base, admin, portal.
