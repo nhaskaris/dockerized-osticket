@@ -53,7 +53,35 @@ Read this first when picking the work up again. Details are in `README.md`; rout
 +-- Tests                    tests/  (sqlite via config.settings_test; 421 passing)
 ```
 
-## Not done yet
-- E-mail: nothing planned is missing; the collaborator notice only fires for messages that do not come by mail (portal/API, not ported).
-- Areas: tasks, users and organizations, knowledge base + canned-response management, admin and settings, issues, client portal.
-- Cross-cutting: openapi.yaml + drift test, React screens on /api/v1, language handling (error codes, per-user language), the single production switch.
+## Not done yet (about 150 of ~190 planned routes; `legacy/rest-map.yaml` is the full checklist)
+
+**Run it for real**
+- Compose services for the background jobs (`fetch_mail`, `process_webhooks`, `check_overdue`); the rest of the PHP cron
+  housekeeping (purging old logs and drafts) is not ported; no tool to reset agents locked out of the PHP panel after an
+  Argon2 rollback; nothing tested yet on a large or migrated database or with non-UTC database time zones.
+
+**Tickets and sign-in**
+- Dashboard: `GET /dashboard` and `/dashboard/export` (the report engine and statistics).
+- Queue editor routes (admin): `/queues/{id}`, `POST/PATCH /queues`, `/queues/preview`, columns and sorts.
+- Queue criteria not supported yet (custom-form fields, date comparisons other than periods): those queues answer 422.
+  Keywords use `LIKE`, not osTicket's search index. Custom-form columns in the CSV export come out empty.
+- Sign-in: two-factor, password-reset mail and token flow, `/translations`; agents with 2FA, LDAP/SSO or a forced
+  password change still get `403 sign-in-not-supported`.
+- Gaps in built routes: a reply to a merged child stays on the child; inline images arrive as ordinary attachments;
+  PDF is plain text; ZIP lacks custom-form uploads; phone numbers stored as typed; language list shows codes.
+
+**Areas not started**
+- Tasks (~10 routes): list, detail, create, entries, close/reopen, assign/claim/transfer/delete, fields, bulk, print, alerts.
+- Users and organizations (~17): CRUD, lock/unlock, password reset, notes, import, members, lookups.
+- Knowledge base and canned responses (~16).
+- Issues (~9): CRUD, updates, notification tests, services.
+- Admin (~45): agents, teams, roles, departments (full CRUD and bulk), logs, assets, system status, audit export, generic
+  manage and settings routes, API keys, schedules, email accounts and OAuth, forms, plugins, templates, `PUT /settings/{group}`.
+- Client portal (27): home, pages, public KB, sign-in/register, profile, tickets, open a ticket, status check. (The
+  collaborator notice only fires for portal/API messages, so it stays inert until then.)
+
+**Cross-cutting**
+- `openapi.yaml` + drift test, error codes and per-user language, moving each React screen from `app-api.php` to
+  `/api/v1`, the single production switch, then removing the PHP code.
+
+Suggested order: compose services, dashboard, tasks, users/orgs, knowledge base, admin, portal.
