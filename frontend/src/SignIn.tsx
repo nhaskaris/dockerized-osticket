@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { t } from './i18n'
 import { Html } from './Html'
-import { djangoCode, djangoSignIn } from './django'
+import { djangoCode, djangoSignIn, djangoSignOut } from './django'
 
 /* The sign-in and password reset screens. Nobody is signed in yet, so they talk to signin-api.php. */
 type Config = {
@@ -12,17 +12,9 @@ type Config = {
 type Reply = { status?: string; redirect?: string; message?: string; showReset?: boolean; reload?: boolean }
 const API = '/scp/signin-api.php'
 
-// The agent signs in to PHP (this page) and, with the same password, to the Django backend that serves the ported routes.
-// If the second one does not work the screens use the PHP routes: nothing is lost. The password is kept in memory only,
-// from the password step to the second-factor step.
-let remembered: { user: string; pass: string } | null = null
-async function alsoDjango(code = ''): Promise<void> {
-  const who = remembered
-  remembered = null
-  if (!who) return
-  if ((await djangoSignIn(who.user, who.pass)) === 'code' && code) await djangoCode(code)
-}
-
+// The agent signs in to the Django backend first (it serves the ported routes and asks for the second factor) and then, with
+// the same password, to PHP. Without a Django session (LDAP/SSO, backend down) PHP alone signs in and the screens use the PHP
+// routes. If Django asks for a code it is asked here before PHP is touched.
 async function call(route: string, csrf?: string, form?: HTMLFormElement | Record<string, string>): Promise<{ code: number; body: Reply & Partial<Config> }> {
   const init: RequestInit = { credentials: 'same-origin', headers: { Accept: 'application/json' }, cache: 'no-store' }
   if (form) {
@@ -103,24 +95,47 @@ function Login({ cfg, reload }: { cfg: Config; reload: () => void }) {
   const [shake, setShake] = useState(false)
   useEffect(() => { setCsrf(cfg.csrf) }, [cfg.csrf])
   const second = !!cfg.twofa
+  const [dj, setDj] = useState<Record<string, string> | null>(null) // the form values, while Django waits for its code
+  const [djCode, setDjCode] = useState('')
+
+  // what PHP answered to the password (or its own code)
+  function afterPhp(body: Reply & Partial<Config>, form?: HTMLFormElement | null): boolean {
+    if (body.status === 'ok' && body.redirect) { location.href = body.redirect; return true }
+    if (body.status === 'twofa' || body.reload) { reload(); return true }
+    void djangoSignOut() // PHP said no: no half-signed-in Django session stays behind
+    setDj(null); setDjCode('')
+    setMsg(body.message || t('Invalid login')); setBad(true); setShake(true)
+    if (body.showReset) setReset(true)
+    const pw = form?.elements.namedItem('passwd') as HTMLInputElement | null | undefined
+    if (pw) { pw.value = ''; pw.focus() }
+    // bot-check tokens are single use
+    ;(window as unknown as { stTurnstileReset?: () => void }).stTurnstileReset?.()
+    return false
+  }
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     const form = e.currentTarget
     setBusy(true)
     try {
-      const field = (name: string) => (form.elements.namedItem(name) as HTMLInputElement | null)?.value ?? ''
-      if (!second) remembered = { user: field('userid'), pass: field('passwd') }
+      const values = Object.fromEntries(new FormData(form) as unknown as Iterable<[string, string]>)
+      if (!second && (await djangoSignIn(values.userid ?? '', values.passwd ?? '')) === 'code') {
+        setDj(values); setMsg(t('Enter the verification code from your two-factor method.')); setBad(false); setBusy(false)
+        return
+      }
       const { body } = await call(second ? 'twofa' : 'login', csrf, form)
-      if (body.status === 'ok' && body.redirect) { await alsoDjango(second ? field(cfg.twofa!.fields[0]?.name ?? '') : ''); location.href = body.redirect; return }
-      if (body.status === 'twofa' || body.reload) { reload(); return }
-      if (!second) remembered = null
-      setMsg(body.message || t('Invalid login')); setBad(true); setShake(true)
-      if (body.showReset) setReset(true)
-      const pw = form.elements.namedItem('passwd') as HTMLInputElement | null
-      if (pw) { pw.value = ''; pw.focus() }
-      // bot-check tokens are single use
-      ;(window as unknown as { stTurnstileReset?: () => void }).stTurnstileReset?.()
+      if (afterPhp(body, form)) return
+    } catch { setMsg(t('Something went wrong')); setBad(true) }
+    setBusy(false)
+  }
+
+  async function submitDjCode(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    setBusy(true)
+    try {
+      if (!(await djangoCode(djCode.trim()))) { setMsg(t('Invalid Code')); setBad(true); setShake(true); setDjCode(''); setBusy(false); return }
+      const { body } = await call('login', csrf, dj ?? {})
+      if (afterPhp(body)) return
     } catch { setMsg(t('Something went wrong')); setBad(true) }
     setBusy(false)
   }
@@ -129,6 +144,15 @@ function Login({ cfg, reload }: { cfg: Config; reload: () => void }) {
     <>
       <Callout bad={bad}>{msg}</Callout>
       {cfg.banner && <Html html={cfg.banner} className="signin-banner" />}
+      {dj ? (
+        <form onSubmit={submitDjCode} autoComplete="off" className={shake ? 'shake' : undefined} onAnimationEnd={() => setShake(false)}>
+          <label>{t('Verification Code')}
+            <Field icon="key" type="text" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={djCode} onChange={(e) => setDjCode(e.target.value.replace(/\D/g, ''))} autoFocus autoCorrect="off" autoCapitalize="off" />
+            <small>{t('The code from your authenticator app, or the one we emailed you.')}</small>
+          </label>
+          <button className="signin-btn" type="submit" disabled={busy || djCode.length !== 6}>{t('Verify')}</button>
+        </form>
+      ) : (
       <form onSubmit={submit} autoComplete="on" className={shake ? 'shake' : undefined} onAnimationEnd={() => setShake(false)}>
         {second ? (
           <>
@@ -152,7 +176,8 @@ function Login({ cfg, reload }: { cfg: Config; reload: () => void }) {
           </>
         )}
       </form>
-      {!second && cfg.external.length > 0 && (
+      )}
+      {!second && !dj && cfg.external.length > 0 && (
         <div className="signin-ext"><hr />{cfg.external.map((h, i) => <Html key={i} html={h} className="signin-extlink" />)}</div>
       )}
     </>
