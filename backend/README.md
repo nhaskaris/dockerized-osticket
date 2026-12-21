@@ -405,7 +405,7 @@ fetch frequency) as a second process next to the backend.
 - **Inline images**: a picture the HTML body shows with `cid:` (PNG, JPEG, GIF, WebP, BMP; never SVG) is stored as an inline
   attachment, the body then points at the stored file's key, and the thread shows it through the attachment download.
 - **Quoted replies**: with Settings > Emails > "Strip quoted reply" on, everything from the reply separator on is dropped (plain and HTML bodies, only when text precedes it), together with pictures that were only in the dropped part.
-- **Not done**: OAuth mailboxes.
+- **Not needed here**: OAuth mailboxes (no mailbox of this help desk uses OAuth; such an account is skipped and logged).
 
 ### E-mail (`api/mail/`)
 
