@@ -120,6 +120,35 @@ two fetchers on one mailbox can open a ticket twice. Without the profile nothing
   area), update check (admin area), search indexing (PHP search), and the creation of missing custom-form data tables
   (`ensureCdataTables`, a DDL job the database user must never do). The first two come with the issues and admin areas.
 
+### Second factor, forgotten password, translations (`api/twofa.py`, `signin.py`, `translations.py`)
+
+- **Two-factor** (agents of both osTicket backends: *Email* `2fa-email`, and *Authenticator* `auth.agent` of the auth-2fa
+  plugin, read from the `staff.<id>` rows of `config`). `POST /auth/sessions` with the right password answers
+  **202** `{status: "two-factor-required", method: "email"|"authenticator", expires_in: 360, csrf_token}` and the session
+  holds only a *pending* step (no route works yet; the CSRF token changes, use the one in the answer). For e-mail 2FA the six-digit
+  code is mailed from the alert address with the `email2fa-staff` template. `POST /auth/sessions/two-factor {token}` finishes
+  the sign-in (**201** + the agent, like the password sign-in). The code is good for 6 minutes and the attempt ends after 3 wrong
+  codes (401 `two-factor-expired`: sign in again). Wrong codes are also counted in the `config` table with the sign-in
+  failures (the cookie is readable and replayable, so it cannot be the only counter); the count is cleared only when the
+  second factor is passed. A mailed code is kept in the cookie only as a keyed hash. The TOTP is RFC 6238 (SHA-1, 6 digits,
+  30 s, one step either side), no extra package.
+  Still `403 sign-in-not-supported`: a 2FA method that is not set up, an unknown one, and *Require 2FA for agents* with no method
+  chosen (set it up on the classic panel first). Setting 2FA up and resetting it are not ported.
+- **Forgotten password**: `POST /auth/password-resets {username}` (username or e-mail) always answers **202**, whether or not the
+  account exists, takes about 1.4-1.65 s like the PHP, writes a `pwreset` row (the 48-character token, the agent's id) and mails the
+  `pwreset-staff` template (`%{reset_link}` is `<helpdesk url>/scp/pwreset.php?token=...`, the PHP page that forwards to the React
+  reset screen), and puts a warning in the system log. Nothing is sent for unknown, inactive, password-less or LDAP/SSO agents.
+  Counted per account and address (too many requests: 429). `PUT /auth/password-resets/{token} {username, new_password}` checks the
+  token (right agent, newer than *Password reset window*), applies the password rules, stores the new hash, deletes every reset
+  token of the agent and answers 204; then the agent signs in (so a second factor still applies). **Not the same as the PHP**,
+  which signed the agent in at once and then forced a password change. Disabled by *Allow password resets* off (403). Wrong tokens
+  are throttled (400, then 429).
+- **`GET /translations`** (signed in or not): `{language, strings}`: the English text -> translation of the user's language:
+  `?lang=`, else the agent's own language, else `Accept-Language`, else the help desk's system language. The packs are osTicket's
+  `<code>.phar` files, read without PHP from `OST_LANGUAGES_DIR` (compose mounts `./languages` at `/languages`); untranslated texts
+  are left out and English needs none. `OST_STRINGS_FILE` can point at the build's `strings.json` to send only the texts the
+  React code uses; without it all texts of the pack are sent.
+
 ### Database rights (`api/grants.py`)
 
 osTicket owns the schema, so the backend's database user gets `SELECT` on everything and write rights only on the tables (and,

@@ -14,9 +14,9 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from osticket.models import Attachment, Config, Department, Staff, Thread, ThreadEntry, Ticket, TicketPriority
+from osticket.models import Attachment, Department, Staff, Thread, ThreadEntry, Ticket, TicketPriority
 
-from . import banlist, locks, throttle
+from . import banlist, locks, throttle, twofa
 from .auth import StaffSessionAuthentication, enforce_csrf, fingerprint, sign_in, sign_out
 from .clientip import client_ip
 from .passwords import hash_new, verify
@@ -73,9 +73,8 @@ def find_staff(username: str) -> Staff | None:
 def unsupported_reason(staff: Staff) -> str | None:
     if staff.backend not in (None, "", "local"):
         return "This account signs in through an external service (LDAP or single sign-on)."
-    two_factor = Config.objects.filter(namespace=f"staff.{staff.pk}", key="default_2fa").values_list("value", flat=True)
-    if any(v for v in two_factor):
-        return "This account uses two-factor authentication."
+    if reason := twofa.problem(staff):
+        return reason
     if staff.change_passwd:
         return "This account must change its password first."
     return None
@@ -111,13 +110,17 @@ class SessionCreate(APIView):
             if not (verdict.ok and staff and staff.isactive):
                 throttle.counts(username, ip, window, strike=True)
                 raise Problem(401, "invalid-credentials", "Invalid login")
-            throttle.clear_account(username, ip, window)
+            if not twofa.backend_id(staff):  # with a second factor the count is cleared once that is passed
+                throttle.clear_account(username, ip, window)
         except throttle.ThrottleUnavailable:
             raise Problem(503, "unavailable", "Sign-in is not available right now") from None
         if reason := unsupported_reason(staff):
             raise Problem(403, "sign-in-not-supported", reason + " Sign in on the classic panel for now.")
         if verdict.new_hash:
             upgrade_hash(staff, verdict.new_hash)
+        if method := twofa.backend_id(staff):
+            started = twofa.begin(request._request, staff, method)
+            return Response({**started, "csrf_token": get_token(request._request)}, status=status.HTTP_202_ACCEPTED)
         sign_in(request._request, staff)
         response = Response(me_payload(staff), status=status.HTTP_201_CREATED)
         response["Location"] = "/api/v1/auth/sessions/current"

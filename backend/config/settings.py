@@ -69,6 +69,9 @@ OST_CONFIG_FILE = os.environ.get("OST_CONFIG_FILE", "/var/osticket-config/ost-co
 OST_SECRET_SALT = os.environ.get("OST_SECRET_SALT", "")  # overrides the file
 OST_MAIL_ENABLED = env_bool("OST_MAIL_ENABLED", True)
 OST_SMTP_VERIFY_CERT = env_bool("OST_SMTP_VERIFY_CERT", True)
+# osTicket language packs (<code>.phar) and the list of texts the React code uses (empty: every text)
+OST_LANGUAGES_DIR = os.environ.get("OST_LANGUAGES_DIR", "/languages")
+OST_STRINGS_FILE = os.environ.get("OST_STRINGS_FILE", "")
 OST_TABLE_PREFIX = os.environ.get("OST_TABLE_PREFIX", "ost_")
 _root = os.environ.get("OST_ROOT_PATH", "").strip("/")
 OST_ROOT_PATH = f"/{_root}/" if _root else "/"  # where osTicket is served: "/" or "/support/"

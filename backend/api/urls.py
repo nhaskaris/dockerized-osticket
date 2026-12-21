@@ -1,11 +1,15 @@
 from django.urls import path
 
-from . import exports, lookups, profile, queue_views, ticket_views, views
+from . import exports, lookups, profile, queue_views, signin, ticket_views, translations, views
 
 urlpatterns = [
     path("auth/config", views.AuthConfig.as_view(), name="auth-config"),
     path("auth/sessions", views.SessionCreate.as_view(), name="auth-sessions"),
     path("auth/sessions/current", views.SessionCurrent.as_view(), name="auth-session-current"),
+    path("auth/sessions/two-factor", signin.TwoFactor.as_view(), name="auth-two-factor"),
+    path("auth/password-resets", signin.PasswordResets.as_view(), name="auth-password-resets"),
+    path("auth/password-resets/<str:token>", signin.PasswordReset.as_view(), name="auth-password-reset"),
+    path("translations", translations.Translations.as_view(), name="translations"),
     path("me", views.Me.as_view(), name="me"),
     path("me/profile", profile.Profile.as_view(), name="me-profile"),
     path("me/avatar", profile.Avatar.as_view(), name="me-avatar"),

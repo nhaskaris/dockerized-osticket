@@ -32,6 +32,8 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 |   |     merge (combine / separate), link, unlink, re-organise groups, GET relations (family, tasks, banned, can)
 |   +-- Move / delete        transfer (+SLA recompute), delete (incl. merged children)
 |
++-- Sign-in steps            api/twofa.py, signin.py, translations.py, mail/system.py
+|     POST /auth/sessions/two-factor (email + authenticator), /auth/password-resets (+ PUT {token}), GET /translations
 +-- My profile               api/profile.py
 |     GET/PATCH /me/profile (settings + picker options), PUT /me/avatar
 +-- Queues and look-ups     api/queues.py, queue_views.py, lookups.py
@@ -52,10 +54,10 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 |
 +-- Database rights          api/grants.py (the one list), manage.py check_grants [--sql|--warn], tools/apply-grants.sh
 +-- Data model               osticket/models/  (every ost_ table; LegacyForeignKey: 0 = none, write None not 0)
-+-- Tests                    tests/  (sqlite via config.settings_test; 428 passing)
++-- Tests                    tests/  (sqlite via config.settings_test; 449 passing)
 ```
 
-## Not done yet (149 of 188 routes todo, 36 ported, 3 retired, see `legacy/ported.yaml`; `legacy/rest-map.yaml` is the full checklist)
+## Not done yet (144 of 188 routes todo, 41 ported, 3 retired, see `legacy/ported.yaml`; `legacy/rest-map.yaml` is the full checklist)
 
 **Run it for real**
 - Cron plugin signals (service health checks, update check) come with the issues and admin areas; `ensureCdataTables`
@@ -68,8 +70,8 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 - Queue editor routes (admin): `/queues/{id}`, `POST/PATCH /queues`, `/queues/preview`, columns and sorts.
 - Queue criteria not supported yet (custom-form fields, date comparisons other than periods): those queues answer 422.
   Keywords use `LIKE`, not osTicket's search index. Custom-form columns in the CSV export come out empty.
-- Sign-in: two-factor, password-reset mail and token flow, `/translations`; agents with 2FA, LDAP/SSO or a forced
-  password change still get `403 sign-in-not-supported`.
+- Sign-in: setting 2FA up / resetting it, `PATCH /me` language; agents with LDAP/SSO or a forced password change still get
+  `403 sign-in-not-supported`.
 - Gaps in built routes: a reply to a merged child stays on the child; inline images arrive as ordinary attachments;
   PDF is plain text; ZIP lacks custom-form uploads; phone numbers stored as typed; language list shows codes.
 

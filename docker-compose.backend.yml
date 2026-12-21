@@ -39,6 +39,8 @@ x-backend-base: &backend
     # SECRET_SALT is read from here (read-only) to open the stored SMTP passwords and sign Message-IDs / ticket links
     volumes:
       - osticket_config:/var/osticket-config:ro
+      # the language packs (<code>.phar) that GET /translations reads
+      - ./languages:/languages:ro
     read_only: true
     tmpfs:
       - /tmp
