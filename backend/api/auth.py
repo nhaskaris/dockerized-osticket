@@ -6,14 +6,18 @@ from dataclasses import dataclass
 from django.conf import settings
 from django.middleware.csrf import rotate_token
 from rest_framework.authentication import SessionAuthentication
+from rest_framework.permissions import IsAuthenticated
 
-from osticket.models import Staff
+from osticket.models import Config, Staff
 
 KEYS = ("staff_id", "fp", "login_at")
 
 
 def fingerprint(staff: Staff) -> str:
-    material = f"{staff.pk}:{staff.passwd or ''}:{int(bool(staff.isactive))}"
+    """What a session is bound to: the password, the active flag and the chosen second factor, so changing any of them
+    (also from another session or by an administrator) ends the sessions that were opened before."""
+    second = (Config.objects.filter(namespace=f"staff.{staff.pk}", key="default_2fa").values_list("value", flat=True).first() or "")
+    material = f"{staff.pk}:{staff.passwd or ''}:{int(bool(staff.isactive))}:{second}"
     return hmac.new(settings.SECRET_KEY.encode(), material.encode(), hashlib.sha256).hexdigest()[:32]
 
 
@@ -46,6 +50,19 @@ def sign_out(request) -> None:
 
 def enforce_csrf(request) -> None:
     SessionAuthentication().enforce_csrf(request)
+
+
+class SignedIn(IsAuthenticated):
+    """Signed in and, when the help desk requires two-factor authentication, with it set up: an agent who signed in only to
+    set it up (session flag `enrol`) may use the views marked `enrolment_ok = True` and nothing else."""
+
+    def has_permission(self, request, view):
+        from .problems import Problem  # late: DRF imports this module while it is itself being imported
+
+        allowed = super().has_permission(request, view)
+        if allowed and request._request.session.get("enrol") and not getattr(view, "enrolment_ok", False):
+            raise Problem(403, "two-factor-setup-required", "Set up two-factor authentication first (My Profile).")
+        return allowed
 
 
 class StaffSessionAuthentication(SessionAuthentication):

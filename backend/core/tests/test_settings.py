@@ -24,4 +24,4 @@ def test_production_defaults_are_secure(monkeypatch):
     assert s.SESSION_COOKIE_SECURE is True and s.CSRF_COOKIE_SECURE is True
     assert s.SECURE_SSL_REDIRECT is True
     assert s.SECURE_HSTS_SECONDS >= 31536000
-    assert s.REST_FRAMEWORK["DEFAULT_PERMISSION_CLASSES"] == ["rest_framework.permissions.IsAuthenticated"]
+    assert s.REST_FRAMEWORK["DEFAULT_PERMISSION_CLASSES"] == ["api.auth.SignedIn"]

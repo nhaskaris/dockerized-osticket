@@ -294,6 +294,23 @@ queue's own columns as text cells, which Django does not render yet), the ticket
 dates and avatars that `GET /tickets/{id}` does not give), and everything that returns the ticket page's state (replies,
 status/assignee changes, transfer, people, merge, fields, create). Those need the matching Django additions first.
 
+### Two-factor authentication: mandatory, set up and reset (`api/twofa.py`, `twofa_views.py`)
+
+- **Mandatory**: `BACKEND_REQUIRE_2FA` (default `1`) makes it required for every agent; with `0` the admin setting "Require agents
+  to turn on 2FA" decides. An agent who has none (or never finished choosing) signs in with the password and gets a session
+  that may only set it up: every other route answers `403 two-factor-setup-required` until it is done (`GET /me` and
+  `/me/two-factor` still work; `/me` shows `two_factor: {enabled, setup_required}`). To make the PHP panel require it as well,
+  run `python manage.py two_factor require on` (it writes that admin setting).
+- `GET /me/two-factor` (state, methods, `required`), `POST /me/two-factor {method: authenticator|email, password}` (the
+  password is asked again; gives `{secret, otpauth_uri}` for the app, or mails a code) and `PUT /me/two-factor {code}` to
+  confirm: only then is anything saved (`default_2fa` and the backend's row, as the PHP does), and the agent's **other sessions
+  end** (the session fingerprint now includes the chosen method). Three wrong codes or 6 minutes end the attempt. `DELETE
+  /me/two-factor {password}` turns it off, refused with `403 two-factor-required` while it is required.
+- `DELETE /agents/{id}/two-factor` (administrators): removes an agent's second factor; the agent sets it up again at the next
+  sign-in. Lost phone and no administrator left: `python manage.py two_factor reset <username>` (also `status`).
+- The Authenticator method is a standard TOTP (SHA-1, 6 digits, 30 s). No QR image is drawn: the screen shows the key and an
+  `otpauth://` link.
+
 ### Queues, searches and look-ups (`api/queues.py`, `queue_views.py`, `lookups.py`)
 
 - `GET /queues`: the tree of queues the agent navigates by (`{id, name, hint, private, children}`: public queues, the agent's

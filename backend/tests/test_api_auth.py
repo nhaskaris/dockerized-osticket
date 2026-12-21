@@ -111,7 +111,7 @@ def test_a_good_sign_in_clears_the_strikes(client):
 def test_accounts_the_new_backend_cannot_handle_yet_are_told_so(client, change):
     s = f.staff("agent", f.dept(), backend="ldap" if change == "ldap" else None, change_passwd=change == "change_passwd")
     if change == "two_factor":
-        Config.objects.create(namespace=f"staff.{s.pk}", key="default_2fa", value="otp:email", updated=f.NOW)
+        Config.objects.create(namespace=f"staff.{s.pk}", key="default_2fa", value="2fa-sms", updated=f.NOW)
     body = problem(sign_in(client), 403, "sign-in-not-supported")
     assert "classic panel" in body["detail"]
     problem(client.get("/api/v1/me"), 401, "not-signed-in")

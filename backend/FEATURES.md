@@ -69,7 +69,7 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 - Queue editor routes (admin): `/queues/{id}`, `POST/PATCH /queues`, `/queues/preview`, columns and sorts.
 - Queue criteria not supported yet (custom-form fields, date comparisons other than periods): those queues answer 422.
   Keywords use `LIKE`, not osTicket's search index. Custom-form columns in the CSV export come out empty.
-- Sign-in: setting 2FA up / resetting it, `PATCH /me` language; agents with LDAP/SSO or a forced password change still get
+- Sign-in: `PATCH /me` language; agents with LDAP/SSO or a forced password change still get
   `403 sign-in-not-supported`.
 - Gaps in built routes: italics print upright in the PDF.
 

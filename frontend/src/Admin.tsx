@@ -1,3 +1,4 @@
+import { django } from './django'
 import { ActionsMenu, type MenuItem } from './ActionsMenu'
 import { useEffect, useState } from 'react'
 import { Dialog } from './Actions'
@@ -261,7 +262,7 @@ export function AgentPage({ id }: { id?: number }) {
     setPwErr('')
     try { const r = await adminSend<Res>('adminagentpasswd', d.csrf, { id, passwd1: p1, passwd2: p2, change_passwd: force, welcome_email: welcome }); setInfo(r.message ?? ''); setPw(false); setP1(''); setP2('') } catch (e) { fail(e, setPwErr) }
   }
-  async function reset2fa() { try { await adminSend('adminagentreset2fa', d.csrf, { id }); setInfo(t('Two factor authentication was reset.')); } catch (e) { fail(e, setPwErr) } }
+  async function reset2fa() { try { if ((await django<null>('DELETE', `/agents/${id}/two-factor`)) === undefined) await adminSend('adminagentreset2fa', d.csrf, { id }); setInfo(t('Two factor authentication was reset.')); } catch (e) { fail(e, setPwErr) } }
   return (
     <FormPage title={d.isNew ? t('Add New Agent') : d.name} back="#/admin/agents" err={f.err} note={info} busy={f.busy} onSave={save} saveLabel={d.isNew ? t('Create Agent') : t('Save Changes')}>
       {d.audit && !d.isNew && <p><button type="button" className="btn" onClick={() => setAudit(true)}>{t('View Audit Log')}</button></p>}

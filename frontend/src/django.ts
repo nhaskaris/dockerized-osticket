@@ -48,7 +48,11 @@ export async function django<T>(method: string, path: string, body?: unknown): P
   if (!(await hasSession())) return undefined
   const res = await raw(method, path, body)
   if (res.status === 401) { session = false; return undefined }
-  if (res.status === 403 && (await res.clone().json().catch(() => null))?.code === 'sign-in-not-supported') return undefined
+  if (res.status === 403) {
+    const type = String((await res.clone().json().catch(() => null))?.type ?? '')
+    // an account Django cannot sign in, or one that must set up two-factor authentication first: PHP serves the screen meanwhile
+    if (type.endsWith('/sign-in-not-supported') || type.endsWith('/two-factor-setup-required')) return undefined
+  }
   if (!res.ok) throw await problem(res)
   return res.status === 204 ? (null as T) : ((await res.json()) as T)
 }
@@ -79,3 +83,22 @@ export async function djangoSignOut(): Promise<void> {
     await fetch(BASE + '/auth/sessions/current', { method: 'DELETE', credentials: 'same-origin', keepalive: true, headers: { 'X-CSRFToken': decodeURIComponent(cookie('csrftoken')) } })
   } catch { /* the PHP sign-out goes on */ }
 }
+
+// ---- two-factor authentication of the agent (My Profile) ---------------------------------------------------------
+
+export type TwoFactor = {
+  method: 'email' | 'authenticator' | null; enabled: boolean; required: boolean; setup_required: boolean
+  methods: { id: 'authenticator' | 'email'; name: string }[]; pending: string | null
+}
+export type TwoFactorStart = { method: 'email' | 'authenticator'; secret?: string; otpauth_uri?: string; sent_to?: string; expires_in: number }
+
+async function twoFactor<T>(method: string, body?: unknown): Promise<T | undefined> {
+  if (!(await hasSession())) return undefined
+  const res = await raw(method, '/me/two-factor', body)
+  if (!res.ok) throw await problem(res)
+  return res.status === 204 ? (null as T) : ((await res.json()) as T)
+}
+export const twoFactorStatus = () => twoFactor<TwoFactor>('GET').catch(() => undefined)
+export const twoFactorStart = (method: 'email' | 'authenticator', password: string) => twoFactor<TwoFactorStart>('POST', { method, password })
+export const twoFactorConfirm = (code: string) => twoFactor<TwoFactor>('PUT', { code })
+export const twoFactorOff = (password: string) => twoFactor<null>('DELETE', { password })

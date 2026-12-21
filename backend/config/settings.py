@@ -68,6 +68,8 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 OST_CONFIG_FILE = os.environ.get("OST_CONFIG_FILE", "/var/osticket-config/ost-config.php")
 OST_SECRET_SALT = os.environ.get("OST_SECRET_SALT", "")  # overrides the file
 OST_MAIL_ENABLED = env_bool("OST_MAIL_ENABLED", True)
+# Two-factor authentication is mandatory for agents; BACKEND_REQUIRE_2FA=0 leaves it to the admin setting
+REQUIRE_AGENT_2FA = env_bool("BACKEND_REQUIRE_2FA", True)
 OST_SMTP_VERIFY_CERT = env_bool("OST_SMTP_VERIFY_CERT", True)
 # osTicket language packs (<code>.phar) and the list of texts the React code uses (empty: every text)
 OST_LANGUAGES_DIR = os.environ.get("OST_LANGUAGES_DIR", "/languages")
@@ -126,7 +128,7 @@ SILENCED_SYSTEM_CHECKS = ["security.W021"]
 SECURE_REDIRECT_EXEMPT = [r"^healthz$", r"^readyz$"]
 
 REST_FRAMEWORK = {
-    "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
+    "DEFAULT_PERMISSION_CLASSES": ["api.auth.SignedIn"],
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
     "DEFAULT_PARSER_CLASSES": ["rest_framework.parsers.JSONParser"],
     "DEFAULT_THROTTLE_CLASSES": [

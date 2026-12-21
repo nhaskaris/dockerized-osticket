@@ -18,9 +18,11 @@ import json
 import secrets
 import struct
 import time
+from urllib.parse import quote
 
 from django.conf import settings
 from django.middleware.csrf import rotate_token
+from django.utils import timezone
 
 from osticket.models import Config, Staff
 
@@ -51,17 +53,34 @@ def _stored(staff: Staff, key: str):
         return raw
 
 
-def problem(staff: Staff) -> str | None:
-    """Why this agent cannot sign in here yet because of two-factor settings (None: nothing in the way)."""
+def required() -> bool:
+    """Is two-factor authentication mandatory for agents? Always, unless BACKEND_REQUIRE_2FA=0 and the admin setting
+    (Admin Panel > Settings > Agents > Multifactor Authentication) is off."""
+    if settings.REQUIRE_AGENT_2FA:
+        return True
+    value = Config.objects.filter(namespace="core", key="require_agent_2fa").values_list("value", flat=True).first()
+    return (value or "") not in ("", "0")
+
+
+def configured(staff: Staff) -> bool:
     chosen = backend_id(staff)
-    required = (Config.objects.filter(namespace="core", key="require_agent_2fa").values_list("value", flat=True).first()
-                or "") not in ("", "0")
-    if not chosen:
-        return "This help desk requires two-factor authentication: set it up on the classic panel first." if required else None
-    if chosen not in METHODS:
+    return chosen in METHODS and bool(_stored(staff, chosen))
+
+
+def needs_setup(staff: Staff) -> bool:
+    """The agent must set up a second factor before using anything else: it is required and there is none yet, or one was
+    chosen and never finished."""
+    chosen = backend_id(staff)
+    if chosen and chosen not in METHODS:
+        return False  # a method this backend cannot run: problem() says so
+    return (required() and not chosen) or (bool(chosen) and not configured(staff))
+
+
+def problem(staff: Staff) -> str | None:
+    """Why this agent cannot sign in here because of two-factor settings (None: nothing in the way)."""
+    chosen = backend_id(staff)
+    if chosen and chosen not in METHODS:
         return "This account uses a two-factor method that is not supported here yet."
-    if not _stored(staff, chosen):
-        return "This account has not finished setting up two-factor authentication. Do that on the classic panel first."
     return None
 
 
@@ -111,3 +130,80 @@ def check(pending: dict, staff: Staff, code: str) -> bool:
     if pending["method"] == EMAIL:
         return hmac.compare_digest(_mac(staff.pk, pending.get("nonce", ""), code), pending.get("mac", ""))
     return totp_valid(secret_of(staff), code)
+
+
+# ---- setting it up, changing it, resetting it ----------------------------------------------------------------------
+
+SETUP = "tfa_setup"  # the session's pending enrolment: the method and what the code is checked against
+
+
+def _save(staff: Staff, key: str, value: str) -> None:
+    namespace, now = f"staff.{staff.pk}", timezone.now()
+    if not Config.objects.filter(namespace=namespace, key=key).update(value=value, updated=now):
+        Config.objects.create(namespace=namespace, key=key, value=value, updated=now)
+
+
+def issuer() -> str:
+    return Config.objects.filter(namespace="core", key="helpdesk_title").values_list("value", flat=True).first() or "osTicket"
+
+
+def otpauth_uri(staff: Staff, secret: str) -> str:
+    label = quote(f"{issuer()}:{staff.email or staff.username}")
+    return f"otpauth://totp/{label}?secret={secret}&issuer={quote(issuer())}&algorithm=SHA1&digits={DIGITS}&period={STEP}"
+
+
+def new_secret() -> str:
+    return base64.b32encode(secrets.token_bytes(20)).decode().rstrip("=")
+
+
+def start_setup(request, staff: Staff, method: str) -> dict:
+    """Begin choosing `method` ("email" or "authenticator"): nothing is saved until finish_setup() has seen a right code."""
+    pending = {"method": method, "started": int(time.time()), "strikes": 0}
+    if method == "authenticator":
+        pending["secret"] = new_secret()
+        answer = {"method": method, "secret": pending["secret"], "otpauth_uri": otpauth_uri(staff, pending["secret"])}
+    else:
+        code = f"{secrets.randbelow(10**DIGITS):0{DIGITS}d}"
+        pending["nonce"] = secrets.token_hex(8)
+        pending["mac"] = _mac(staff.pk, pending["nonce"], code)
+        if not staff.email or not system.send_template(staff, "email2fa-staff", {"otp": code}):
+            raise Problem(503, "unavailable", "The verification code could not be e-mailed. Try again later.")
+        answer = {"method": method, "sent_to": mask(staff.email)}
+    request.session[SETUP] = pending
+    return {**answer, "expires_in": LIFETIME}
+
+
+def mask(address: str) -> str:
+    name, _, domain = address.partition("@")
+    return f"{name[:1]}{'*' * max(len(name) - 1, 1)}@{domain}"
+
+
+def finish_setup(request, staff: Staff, code: str) -> None:
+    """Check the first code; right: the method becomes the agent's second factor and other sessions end."""
+    pending = request.session.get(SETUP)
+    if not pending:
+        raise Problem(409, "no-setup", "Choose a method first.")
+    if time.time() - pending["started"] > LIFETIME or pending["strikes"] >= STRIKES:
+        request.session.pop(SETUP, None)
+        raise Problem(409, "two-factor-expired", "The code expired or there were too many wrong ones. Start again.")
+    if pending["method"] == "authenticator":
+        ok = totp_valid(pending["secret"], code)
+    else:
+        ok = hmac.compare_digest(_mac(staff.pk, pending.get("nonce", ""), code), pending.get("mac", ""))
+    if not ok:
+        request.session[SETUP] = {**pending, "strikes": pending["strikes"] + 1}
+        raise Problem(401, "invalid-code", "Invalid Code")
+    if pending["method"] == "authenticator":
+        backend, value = APP, {"config": {"key": pending["secret"], "external2fa": True}}
+    else:
+        backend, value = EMAIL, {"config": {"email": staff.email}}
+    _save(staff, backend, json.dumps(value, separators=(",", ":")))
+    _save(staff, "default_2fa", backend)
+    request.session.pop(SETUP, None)
+    request.session.pop("enrol", None)
+    request.session["fp"] = fingerprint(staff)  # this session goes on; the others (bound to the old setting) end
+
+
+def clear(staff: Staff) -> None:
+    """Remove the agent's second factor (the agent sets it up again at the next sign-in when it is required)."""
+    Config.objects.filter(namespace=f"staff.{staff.pk}", key__in=[EMAIL, APP, "default_2fa"]).delete()

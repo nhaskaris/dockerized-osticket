@@ -150,16 +150,15 @@ def test_there_is_nothing_to_finish_without_a_password_step(world):
     assert anonymous().post("/api/v1/auth/sessions/two-factor", {"token": "abc"}, format="json").status_code == 422
 
 
-def test_an_unfinished_or_unknown_setup_is_still_refused(world):
+def test_an_unknown_method_is_refused_and_an_unfinished_one_is_set_up_first(world):
     sam = world["sam"]
-    set_config(f"staff.{sam.pk}", "default_2fa", "auth.agent")  # chosen, never set up
-    assert sign_in(anonymous()).status_code == 403
     set_config(f"staff.{sam.pk}", "default_2fa", "2fa-sms")
     assert sign_in(anonymous()).status_code == 403
+    set_config(f"staff.{sam.pk}", "default_2fa", "auth.agent")  # chosen, never set up: only setting it up is allowed
+    c = anonymous()
+    assert sign_in(c).status_code == 201 and c.get("/api/v1/me").json()["two_factor"]["setup_required"] is True
+    assert c.get("/api/v1/tickets").status_code == 403
     set_config(f"staff.{sam.pk}", "default_2fa", "")
-    set_config("core", "require_agent_2fa", "1")
-    assert sign_in(anonymous()).status_code == 403
-    set_config("core", "require_agent_2fa", "0")
     assert sign_in(anonymous()).status_code == 201
 
 
@@ -305,3 +304,114 @@ def test_the_real_greek_pack_of_the_repository_reads(settings):
     strings = APIClient().get("/api/v1/translations?lang=el").json()["strings"]
     assert len(strings) > 1000 and strings["View all"] == "Προβολή όλων"
     assert translations.pack_for("el_GR") == REAL
+
+
+# ---- setting two-factor up, changing it, resetting it ---------------------------------------------------------------
+
+ME2FA = "/api/v1/me/two-factor"
+
+
+def signed_in(world):
+    c = anonymous()
+    assert sign_in(c).status_code == 201
+    return csrf(c)
+
+
+def test_a_required_second_factor_limits_a_new_session_to_setting_it_up(world, settings):
+    settings.REQUIRE_AGENT_2FA = True
+    c = anonymous()
+    r = sign_in(c)
+    assert r.status_code == 201 and r.json()["two_factor"] == {"enabled": False, "setup_required": True}
+    csrf(c)
+    blocked = c.get("/api/v1/tickets")
+    assert blocked.status_code == 403 and blocked.json()["type"].endswith("/two-factor-setup-required")
+    assert c.get("/api/v1/me").status_code == 200 and c.get(ME2FA).json()["setup_required"] is True
+    assert c.get("/api/v1/translations").status_code == 200
+
+
+def test_the_authenticator_is_set_up_with_the_password_and_a_right_code(world, settings):
+    settings.REQUIRE_AGENT_2FA = True
+    c = csrf_client = anonymous()
+    sign_in(c)
+    csrf(c)
+    assert c.post(ME2FA, {"method": "authenticator", "password": "wrong"}, format="json").status_code == 422
+    started = c.post(ME2FA, {"method": "authenticator", "password": f.PASSWORD}, format="json")
+    assert started.status_code == 201
+    secret = started.json()["secret"]
+    assert started.json()["otpauth_uri"].startswith("otpauth://totp/") and f"secret={secret}" in started.json()["otpauth_uri"]
+    assert not Config.objects.filter(namespace=f"staff.{world['sam'].pk}", key="default_2fa").exists()  # nothing saved yet
+    assert c.put(ME2FA, {"code": "000000"}, format="json").status_code == 401
+    done = c.put(ME2FA, {"code": twofa.totp(secret, int(time.time() // 30))}, format="json")
+    assert done.status_code == 200 and done.json()["method"] == "authenticator" and done.json()["setup_required"] is False
+    assert csrf_client.get("/api/v1/tickets").status_code == 200  # this session carries on
+    # the next sign-in asks for the code
+    assert sign_in(anonymous()).status_code == 202
+
+
+def test_the_email_method_mails_a_code_that_confirms_it(world, settings):
+    c = signed_in(world)
+    started = c.post(ME2FA, {"method": "email", "password": f.PASSWORD}, format="json")
+    assert started.status_code == 201 and started.json()["sent_to"] == "s**@example.com"
+    assert c.put(ME2FA, {"code": code_from(world)}, format="json").json()["method"] == "email"
+    assert Config.objects.get(namespace=f"staff.{world['sam'].pk}", key="default_2fa").value == twofa.EMAIL
+
+
+def test_three_wrong_codes_end_the_setup(world):
+    c = signed_in(world)
+    secret = c.post(ME2FA, {"method": "authenticator", "password": f.PASSWORD}, format="json").json()["secret"]
+    for _ in range(3):
+        assert c.put(ME2FA, {"code": "000000"}, format="json").status_code == 401
+    right = c.put(ME2FA, {"code": twofa.totp(secret, int(time.time() // 30))}, format="json")
+    assert right.status_code == 409 and right.json()["type"].endswith("/two-factor-expired")
+
+
+def test_changing_the_second_factor_ends_the_other_sessions(world):
+    other, mine = signed_in(world), signed_in(world)
+    secret = mine.post(ME2FA, {"method": "authenticator", "password": f.PASSWORD}, format="json").json()["secret"]
+    mine.put(ME2FA, {"code": twofa.totp(secret, int(time.time() // 30))}, format="json")
+    assert mine.get("/api/v1/me").status_code == 200 and other.get("/api/v1/me").status_code == 401
+
+
+def test_it_can_be_turned_off_only_where_it_is_not_required(world, settings):
+    app_2fa(world["sam"])
+    c = anonymous()
+    sign_in(c)
+    csrf(c)
+    c.post("/api/v1/auth/sessions/two-factor", {"token": twofa.totp(SECRET, int(time.time() // 30))}, format="json")
+    csrf(c)  # the token changes when the sign-in completes
+    settings.REQUIRE_AGENT_2FA = True
+    refused = c.delete(ME2FA, {"password": f.PASSWORD}, format="json")
+    assert refused.status_code == 403 and refused.json()["type"].endswith("/two-factor-required")
+    settings.REQUIRE_AGENT_2FA = False
+    assert c.delete(ME2FA, {"password": "nope"}, format="json").status_code == 422
+    assert c.delete(ME2FA, {"password": f.PASSWORD}, format="json").status_code == 204
+    assert not Config.objects.filter(namespace=f"staff.{world['sam'].pk}", key__in=["default_2fa", twofa.APP]).exists()
+    assert c.get("/api/v1/me").status_code == 200  # the session that did it stays
+
+
+def test_an_administrator_resets_an_agents_second_factor(world):
+    app_2fa(world["sam"])
+    boss = f.staff("boss", world["support"], isadmin=1)
+    c = anonymous()
+    c.post(URL, {"username": "boss", "password": f.PASSWORD}, format="json")
+    csrf(c)
+    assert c.delete(f"/api/v1/agents/{world['sam'].pk}/two-factor").status_code == 204
+    assert sign_in(anonymous()).status_code == 201  # nothing asked any more (and not required in this test)
+    assert c.delete("/api/v1/agents/99999/two-factor").status_code == 404
+    plain = signed_in(world)
+    assert plain.delete(f"/api/v1/agents/{boss.pk}/two-factor").status_code == 403
+
+
+def test_the_command_switches_the_admin_setting_and_resets_an_agent(world):
+    from io import StringIO
+
+    from django.core.management import call_command
+    out = StringIO()
+    call_command("two_factor", "require", "on", stdout=out)
+    assert Config.objects.get(namespace="core", key="require_agent_2fa").value == "1" and twofa.required()
+    call_command("two_factor", "require", "off", stdout=out)
+    assert not twofa.required()
+    app_2fa(world["sam"])
+    call_command("two_factor", "reset", "sam", stdout=out)
+    call_command("two_factor", "status", stdout=out)
+    assert not twofa.configured(world["sam"]) and "sam" in out.getvalue()

@@ -103,7 +103,7 @@ staff:adminagents: {status: todo}
 staff:adminagent: {status: todo}
 staff:adminagentsave: {status: todo}
 staff:adminagentpasswd: {status: todo}
-staff:adminagentreset2fa: {status: todo}
+staff:adminagentreset2fa: {status: ported, react: moved, where: 'api/twofa_views.py: AgentTwoFactorReset'}
 staff:adminagentmass: {status: todo}
 staff:adminagentexport: {status: todo}
 staff:adminteams: {status: todo}

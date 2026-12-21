@@ -47,6 +47,7 @@ def me_payload(staff: Staff) -> dict:
         "language": staff.lang or "",
         "timezone": staff.timezone or "",
         "departments": [{"id": d.pk, "name": d.name} for d in Department.objects.filter(pk__in=depts).order_by("name")],
+        "two_factor": {"enabled": twofa.configured(staff), "setup_required": twofa.needs_setup(staff)},
     }
 
 
@@ -111,7 +112,7 @@ class SessionCreate(APIView):
             if not (verdict.ok and staff and staff.isactive):
                 throttle.counts(username, ip, window, strike=True)
                 raise Problem(401, "invalid-credentials", "Invalid login")
-            if not twofa.backend_id(staff):  # with a second factor the count is cleared once that is passed
+            if not twofa.configured(staff):  # with a second factor the count is cleared once that is passed
                 throttle.clear_account(username, ip, window)
         except throttle.ThrottleUnavailable:
             raise Problem(503, "unavailable", "Sign-in is not available right now") from None
@@ -119,10 +120,12 @@ class SessionCreate(APIView):
             raise Problem(403, "sign-in-not-supported", reason + " Sign in on the classic panel for now.")
         if verdict.new_hash:
             upgrade_hash(staff, verdict.new_hash)
-        if method := twofa.backend_id(staff):
-            started = twofa.begin(request._request, staff, method)
+        if twofa.configured(staff):
+            started = twofa.begin(request._request, staff, twofa.backend_id(staff))
             return Response({**started, "csrf_token": get_token(request._request)}, status=status.HTTP_202_ACCEPTED)
         sign_in(request._request, staff)
+        if twofa.needs_setup(staff):  # required, and not set up yet: this session may only be used to set it up
+            request._request.session["enrol"] = True
         response = Response(me_payload(staff), status=status.HTTP_201_CREATED)
         response["Location"] = "/api/v1/auth/sessions/current"
         return response
@@ -138,6 +141,8 @@ class SessionCurrent(APIView):
 
 
 class Me(APIView):
+    enrolment_ok = True
+
     def get(self, request):
         return Response(me_payload(request.user.staff))
 

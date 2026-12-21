@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Dialog } from './Actions'
+import { twoFactorConfirm, twoFactorOff, twoFactorStart, twoFactorStatus, type TwoFactor, type TwoFactorStart } from './django'
 import { AuthError, changeAvatar, changePassword, fetchDirectory, fetchProfile, saveProfile, type DirPage, type Profile as ProfileData, type ProfileValues } from './api'
 import RichEditor from './RichEditor'
 import { t } from './i18n'
@@ -138,6 +139,56 @@ function Appearance({ onTheme }: { onTheme: (v: string) => void }) {
   )
 }
 
+/* ---- two-factor authentication (served by the Django backend) ---- */
+function TwoFactorBox() {
+  const [st, setSt] = useState<TwoFactor | null | undefined>(undefined)
+  const [start, setStart] = useState<TwoFactorStart | null>(null)
+  const [method, setMethod] = useState<'authenticator' | 'email'>('authenticator')
+  const [password, setPassword] = useState('')
+  const [code, setCode] = useState('')
+  const [err, setErr] = useState('')
+  const [busy, setBusy] = useState(false)
+  const load = () => twoFactorStatus().then((s) => setSt(s ?? null))
+  useEffect(() => { load() }, [])
+  if (!st) return null // no Django session: the PHP profile has no such box
+  const run = async (fn: () => Promise<void>) => { setBusy(true); setErr(''); try { await fn() } catch (e) { setErr(msg(e)) } setBusy(false) }
+  const names = { authenticator: t('Authenticator app'), email: t('Email') }
+  return (
+    <>
+      <h3>{t('Two-factor authentication')}</h3>
+      {st.setup_required && <div className="state err" role="alert">{t('Two-factor authentication is required. Set it up to continue.')}</div>}
+      {err && <div className="state err" role="alert">{err}</div>}
+      {st.enabled && !start && (
+        <p>{t('On')}: <strong>{st.method ? names[st.method] : ''}</strong>{' '}
+          {!st.required && <button type="button" className="btn" disabled={busy || !password} onClick={() => run(async () => { await twoFactorOff(password); setPassword(''); await load() })}>{t('Turn off')}</button>}
+          {!st.required && <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder={t('Password')} aria-label={t('Password')} autoComplete="current-password" />}
+        </p>
+      )}
+      {!start && (
+        <div className="dfield">
+          <span>{st.enabled ? t('Change the method') : t('Choose a method')}</span>
+          <select value={method} onChange={(e) => setMethod(e.target.value as 'authenticator' | 'email')}>{st.methods.map((m) => <option key={m.id} value={m.id}>{names[m.id]}</option>)}</select>
+          <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder={t('Your password')} aria-label={t('Your password')} autoComplete="current-password" />
+          <button type="button" className="btn" disabled={busy || !password} onClick={() => run(async () => { setStart((await twoFactorStart(method, password)) ?? null); setPassword('') })}>{t('Continue')}</button>
+        </div>
+      )}
+      {start && (
+        <div className="dfield">
+          {start.method === 'authenticator' ? (
+            <>
+              <p>{t('Add this key to your authenticator app (or open the link on your phone), then enter the 6-digit code it shows.')}</p>
+              <p><code>{start.secret}</code> · <a href={start.otpauth_uri}>{t('Open in the app')}</a></p>
+            </>
+          ) : <p>{t('A code was sent to %s. Enter it here.', start.sent_to ?? '')}</p>}
+          <input type="text" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={code} onChange={(e) => setCode(e.target.value)} placeholder={t('Verification Code')} aria-label={t('Verification Code')} />
+          <button type="button" className="btn" disabled={busy || code.length !== 6} onClick={() => run(async () => { await twoFactorConfirm(code); setStart(null); setCode(''); await load() })}>{t('Verify')}</button>
+          <button type="button" className="btn" onClick={() => { setStart(null); setCode('') }}>{t('Cancel')}</button>
+        </div>
+      )}
+    </>
+  )
+}
+
 /* ---- my profile ---- */
 type Tab = 'account' | 'appearance' | 'preferences' | 'signature'
 export function MyProfile({ onTheme }: { onTheme: (v: string) => void }) {
@@ -191,6 +242,7 @@ export function MyProfile({ onTheme }: { onTheme: (v: string) => void }) {
             {v.backend && <p><strong>{t('Backend')}:</strong> {v.backend}</p>}
             <p><strong>{t('Username')}:</strong> {v.username}</p>
             {v.passwd && <p><button type="button" className="btn" onClick={() => setPw(true)}>⟳ {t('Change Password')}</button></p>}
+            <TwoFactorBox />
             <h3>{t('Status and Settings')}</h3>
             <label className="check"><input type="checkbox" checked={v.onvacation} onChange={(e) => set('onvacation', e.target.checked)} /> {t('Vacation Mode')}</label>
           </>

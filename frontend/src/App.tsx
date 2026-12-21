@@ -17,7 +17,7 @@ import { setPref } from './theme'
 import { Directory, MyProfile } from './Profile'
 import AdvSearch from './AdvSearch'
 import { Dialog } from './Actions'
-import { djangoSignOut } from './django'
+import { djangoSignOut, twoFactorStatus } from './django'
 import { AuthError, send, bulkChange, fetchCounts, fetchOptions, fetchQueueData, deleteSearch, saveSearch, type Adv, type SavedSearch, fetchShell, fetchTickets, type Options, type QueueNode, type Shell, type Row, type TicketList } from './api'
 import { t } from './i18n'
 import TicketPage from './TicketPage'
@@ -478,6 +478,8 @@ function MainApp() {
 
   useEffect(() => {
     fetchShell().then((sh) => { setShell(sh); if (sh.force && !location.hash.startsWith('#/profile')) location.hash = '#/profile' }).catch(fail)
+    // two-factor authentication is mandatory: an agent without it can only open My Profile, where it is set up
+    twoFactorStatus().then((s) => { if (s?.setup_required && !location.hash.startsWith('#/profile')) location.hash = '#/profile' })
     fetchQueueData().then((d) => { setQueues(d.queues); setSaved(d.saved) }).catch(fail)
     fetchCounts().then(setCounts).catch(() => {})
   }, [])
