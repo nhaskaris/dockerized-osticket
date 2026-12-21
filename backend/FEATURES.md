@@ -72,8 +72,7 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
   Keywords use `LIKE`, not osTicket's search index. Custom-form columns in the CSV export come out empty.
 - Sign-in: setting 2FA up / resetting it, `PATCH /me` language; agents with LDAP/SSO or a forced password change still get
   `403 sign-in-not-supported`.
-- Gaps in built routes: a reply to a merged child stays on the child; inline images arrive as ordinary attachments;
-  PDF is plain text; ZIP lacks custom-form uploads; phone numbers stored as typed; language list shows codes.
+- Gaps in built routes: the PDF has no logo (and italics print upright).
 
 **Areas not started**
 - Tasks (~10 routes): list, detail, create, entries, close/reopen, assign/claim/transfer/delete, fields, bulk, print, alerts.

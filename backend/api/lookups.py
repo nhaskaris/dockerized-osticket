@@ -8,6 +8,7 @@ from rest_framework.views import APIView
 from osticket.models import Department, Staff, StaffDeptAccess, User
 
 from . import actions, create
+from .phone import format_phone
 from .problems import Problem
 from .visibility import department_ids
 
@@ -85,8 +86,8 @@ class AgentDirectory(APIView):
         page = paginator.paginate_queryset(agents.order_by(*[prefix + c for c in columns], "staff_id"), request, view=self)
         response = paginator.get_paginated_response([
             {"id": a.pk, "name": " ".join(filter(None, [a.firstname, a.lastname])) or a.username,
-             "department": a.dept.name if a.dept else "", "email": a.email or "", "phone": a.phone or "",
-             "ext": a.phone_ext or "", "mobile": a.mobile or ""} for a in page])
+             "department": a.dept.name if a.dept else "", "email": a.email or "", "phone": format_phone(a.phone),
+             "ext": a.phone_ext or "", "mobile": format_phone(a.mobile)} for a in page])
         visible = set(department_ids(staff))
         see_all = create._staff_perm(staff, "visibility.departments") or not visible
         response.data["departments"] = [{"id": d.pk, "name": d.name} for d in active_departments() if see_all or d.pk in visible]

@@ -1,10 +1,13 @@
 """Ticket extras: the CSV export of a list, a ticket printed as a PDF, and a ticket as a ZIP archive
 (PHP: export, print, zip). Same permissions as reading the ticket: only tickets the agent may see."""
 
+import base64
 import csv
 import io
+import json
 import re
 import zipfile
+import zlib
 from datetime import UTC, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -13,12 +16,16 @@ from django.conf import settings
 from django.db.models import Count, Min
 from django.http import HttpResponse, StreamingHttpResponse
 from fpdf import FPDF
+from fpdf.fonts import FontFace
 from rest_framework import serializers
 from rest_framework.views import APIView
 
 from osticket.models import (
     Attachment,
     Config,
+    FormEntry,
+    FormEntryValue,
+    FormField,
     Staff,
     Task,
     TaskCdata,
@@ -28,7 +35,7 @@ from osticket.models import (
     Ticket,
 )
 
-from . import fields, files, queues
+from . import fields, files, queues, richtext
 from .actions import FLAG_COMBINE, FLAG_LINKED, FLAG_SEPARATE
 from .mail.text import html_to_text
 from .permissions import ticket_permissions
@@ -210,6 +217,8 @@ class TicketPDF(FPDF):
             if regular.is_file() and bold.is_file():
                 self.add_font("Body", "", str(regular))
                 self.add_font("Body", "B", str(bold))
+                self.add_font("Body", "I", str(regular))  # no slanted face is shipped: italics are drawn upright
+                self.add_font("Body", "BI", str(bold))
                 return True
         return False
 
@@ -253,6 +262,17 @@ class TicketPDF(FPDF):
                 self.cell(half - 26, 6, self.text_of(value)[:60])
             self.set_y(y + 6.5)
 
+    def rich(self, html: str, size: int = 10) -> None:
+        """An HTML message body with its bold, lists, tables, links and pictures; plain text if it cannot be drawn."""
+        self.font("", size)
+        try:
+            self.write_html(html, tag_styles=RICH_STYLES)
+        except Exception:  # fpdf2 raises on markup it cannot lay out; the printout must still be made
+            self.set_x(self.l_margin)
+            self.paragraph(html_to_text(html), size)
+        self.set_x(self.l_margin)
+        self.ln(1)
+
     def paragraph(self, text: str, size: int = 10) -> None:
         self.font("", size)
         self.multi_cell(0, 5, self.text_of(text), new_x="LMARGIN", new_y="NEXT")
@@ -267,6 +287,37 @@ def thread_entries(thread: Thread | None, with_notes: bool):
         return []
     types = ["M", "R"] + (["N"] if with_notes else [])
     return list(ThreadEntry.objects.filter(thread=thread, type__in=types).select_related("staff", "user").order_by("created", "pk"))
+
+
+RICH_STYLES = {"a": FontFace(color=(0, 0, 200), emphasis="UNDERLINE")}
+DRAWABLE = {"image/png", "image/jpeg", "image/gif"}
+IMG_TAG = re.compile(r"<img\b[^>]*>", re.I)
+IMG_SRC = re.compile(r"""\ssrc\s*=\s*(["'])(.*?)\1""", re.I | re.S)
+MAX_IMAGE_PX = 380
+
+
+def printable_html(entry: ThreadEntry) -> str:
+    """The entry's HTML with only pictures of its own attachments (inline, as data) left: a printout never fetches anything."""
+    from PIL import Image
+
+    inline = {a.file.key: a.file for a in
+              Attachment.objects.filter(type="H", object_id=entry.pk, inline=1).select_related("file")
+              if a.file.type in DRAWABLE}
+
+    def picture(tag: re.Match) -> str:
+        src = IMG_SRC.search(tag.group(0))
+        key = src.group(2)[4:] if src and src.group(2).lower().startswith("cid:") else ""
+        file = inline.get(key)
+        if file is None:
+            return ""
+        data = files.content(file)
+        try:
+            width = Image.open(io.BytesIO(data)).width
+        except Exception:
+            return ""
+        return f'<img src="data:{file.type};base64,{base64.b64encode(data).decode()}" width="{min(width, MAX_IMAGE_PX)}">'
+
+    return IMG_TAG.sub(picture, richtext.clean(entry.body or ""))
 
 
 def body_text(entry: ThreadEntry) -> str:
@@ -298,7 +349,10 @@ def draw_thread(pdf: TicketPDF, thread: Thread | None, staff: Staff, with_notes:
         poster = (agent_name(entry.staff) if entry.staff else entry.user.name if entry.user else entry.poster) or entry.poster
         pdf.multi_cell(0, 6, pdf.text_of(f"{stamp(entry.created, staff)}   {NAMES.get(entry.type, '')}   {poster}   {entry.title or ''}"[:200]),
                        fill=True, new_x="LMARGIN", new_y="NEXT")
-        pdf.paragraph(body_text(entry).strip(), 10)
+        if entry.format == "html":
+            pdf.rich(printable_html(entry), 10)
+        else:
+            pdf.paragraph(body_text(entry).strip(), 10)
         for a in attachments.get(entry.pk, []):
             if not a.inline:
                 pdf.set_text_color(100, 100, 100)
@@ -398,6 +452,23 @@ def thread_attachments(thread: Thread | None):
     return sorted(found, key=lambda a: (order[a.object_id], a.pk))
 
 
+def form_uploads(object_type: str, object_id: int) -> list[Attachment]:
+    """The files uploaded to the file fields of the custom forms of a ticket (type "T") or task ("A"): the attachment's owner
+    key is crc32("E" + field id + entry id) and the saved answer lists the file ids that belong to it (FileUploadField)."""
+    found: list[Attachment] = []
+    for entry in FormEntry.objects.filter(object_type=object_type, object_id=object_id).order_by("sort", "pk"):
+        for field in FormField.objects.filter(form=entry.form_id, type="files").order_by("sort", "pk"):
+            value = FormEntryValue.objects.filter(entry=entry, field=field).values_list("value", flat=True).first()
+            try:
+                ids = [int(k) for k in json.loads(value or "{}")]
+            except (ValueError, TypeError):
+                continue
+            if ids:
+                key = zlib.crc32(f"E{field.pk}{entry.pk}".encode())
+                found += Attachment.objects.filter(type="E", object_id=key, file_id__in=ids).select_related("file").order_by("pk")
+    return found
+
+
 def task_pdf(task: Task, staff: Staff, paper: str, with_notes: bool) -> bytes:
     title = TaskCdata.objects.filter(task=task).values_list("title", flat=True).first() or ""
     pdf = TicketPDF(task, staff, paper, f"Task #{task.number} printed by {staff.username} on {now_text(staff)}")
@@ -430,11 +501,15 @@ class TicketArchive(APIView):
             thread = Thread.objects.filter(object_id=ticket.pk, object_type__in=("T", "C")).first()
             for a in thread_attachments(thread):
                 archive.writestr(unique(used, f"{number}/{safe_name(a.name or a.file.name)}"), files.content(a.file))
+            for a in form_uploads("T", ticket.pk):
+                archive.writestr(unique(used, f"{number}/{safe_name(a.name or a.file.name)}"), files.content(a.file))
             if with_tasks:
                 for task in Task.objects.filter(object_id=ticket.pk, object_type="T").select_related("dept", "staff", "team").order_by("pk"):
                     prefix = f"{number}/tasks/{safe_name(task.number)}"
                     archive.writestr(unique(used, f"{number}/tasks/{safe_name(task.number)}.pdf"), task_pdf(task, staff, paper, notes))
                     task_thread = Thread.objects.filter(object_id=task.pk, object_type="A").first()
                     for a in thread_attachments(task_thread):
+                        archive.writestr(unique(used, f"{prefix}/{safe_name(a.name or a.file.name)}"), files.content(a.file))
+                    for a in form_uploads("A", task.pk):
                         archive.writestr(unique(used, f"{prefix}/{safe_name(a.name or a.file.name)}"), files.content(a.file))
         return download(f"ticket-{number}.zip", "application/zip", buffer.getvalue())

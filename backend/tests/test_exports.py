@@ -92,6 +92,8 @@ def test_the_pdf_text_has_the_ticket_and_notes_only_when_asked(world, monkeypatc
     seen = []
     original = exports.TicketPDF.paragraph
     monkeypatch.setattr(exports.TicketPDF, "paragraph", lambda self, text, size=10: (seen.append(text), original(self, text, size))[1])
+    rich = exports.TicketPDF.rich
+    monkeypatch.setattr(exports.TicketPDF, "rich", lambda self, html, size=10: (seen.append(exports.html_to_text(html)), rich(self, html, size))[1])
     c = login(world["ann"])
     c.get(url(world["t"], "/print"))
     assert "Help" in seen and "secret note" not in seen
@@ -123,9 +125,53 @@ def test_zip_has_the_pdf_attachments_and_tasks(world):
     assert full.read(f"{t.number}.pdf").startswith(b"%PDF")
 
 
+def test_zip_has_the_files_uploaded_to_custom_form_fields(world):
+    import json
+    import zlib
+
+    from osticket.models import Form, FormEntry, FormEntryValue, FormField
+    t = world["t"]
+    form = Form.objects.create(type="U", flags=1, title="Extra", instructions="", notes="", created=f.NOW, updated=f.NOW)
+    field = FormField.objects.create(form=form, type="files", label="Proof", name="proof", sort=1, created=f.NOW, updated=f.NOW)
+    entry = FormEntry.objects.create(form=form, object_type="T", object_id=t.pk, sort=1, created=f.NOW, updated=f.NOW)
+    mine, other = store("proof.pdf", b"mine"), store("not-listed.pdf", b"other")
+    key = zlib.crc32(f"E{field.pk}{entry.pk}".encode())
+    for file in (mine, other):
+        Attachment.objects.create(object_id=key, type="E", file=file, name=file.name, inline=0, lang=None)
+    FormEntryValue.objects.create(entry=entry, field=field, value=json.dumps({str(mine.pk): "proof.pdf"}))
+    zipped = zipfile.ZipFile(io.BytesIO(login(world["ann"]).get(url(t, "/archive")).content))
+    assert zipped.read(f"{t.number}/proof.pdf") == b"mine" and f"{t.number}/not-listed.pdf" not in zipped.namelist()
+
+
 def test_helpers():
     assert exports.safe_name("../../etc/passwd") == "passwd" and exports.safe_name("a\x00b\\c.txt") == "c.txt"
     assert exports.safe_name("..") == "attachment" and exports.safe_name(None) == "attachment"
     assert exports.safe_cell("  =HYPERLINK()") .startswith("'") and exports.safe_cell("plain") == "plain" and exports.safe_cell(None) == ""
     used = set()
     assert [exports.unique(used, "d/a.txt") for _ in range(3)] == ["d/a.txt", "d/a (2).txt", "d/a (3).txt"]
+
+
+def test_the_pdf_draws_html_bodies_with_their_own_pictures_only(world, monkeypatch):
+    from PIL import Image
+
+    from api import exports as ex
+    monkeypatch.setattr(ex.TicketPDF, "_load_fonts", lambda self: False)
+    buffer = io.BytesIO()
+    Image.new("RGB", (60, 40), (200, 30, 30)).save(buffer, "PNG")
+    png = buffer.getvalue()
+    entry = ThreadEntry.objects.get(thread=world["thread"])
+    entry.format = "html"
+    file = store("pic.png", png)
+    entry.body = (f'<p>Hello <b>bold</b></p><ul><li>one</li></ul><img src="cid:{file.key}">'
+                  '<img src="http://169.254.169.254/x.png"><script>alert(1)</script>')
+    entry.save()
+    Attachment.objects.create(object_id=entry.pk, type="H", file=file, name="pic.png", inline=1, lang=None)
+    html = ex.printable_html(entry)
+    assert "data:image/png;base64," in html and "169.254" not in html and "script" not in html and "<b>bold</b>" in html
+    drawn = []
+    original = ex.TicketPDF.write_html
+    monkeypatch.setattr(ex.TicketPDF, "write_html", lambda self, *a, **k: (drawn.append(1), original(self, *a, **k))[1])
+    pdf = ex.ticket_pdf(world["t"], world["ann"], "Letter", False, False)
+    assert pdf.startswith(b"%PDF") and drawn  # drawn as HTML, not through the plain-text fallback
+    plain = ex.ticket_pdf(world["t"], world["ann"], "Letter", False, False)  # without the DejaVu fonts (Helvetica)
+    assert plain.startswith(b"%PDF")

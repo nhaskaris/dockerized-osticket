@@ -293,3 +293,75 @@ def test_json_of_the_filter_event_is_logged_for_mail(desk):
     FilterAction.objects.create(filter=flt, sort=1, type="dept", configuration=json.dumps({"dept_id": sales.pk}), updated=f.NOW)
     result = intake.process(raw(), desk["email_id"])
     assert result.ticket.dept_id == sales.pk
+
+
+@pytest.mark.parametrize("flag", [0x1, 0x2])  # combined and separate threads
+def test_a_message_for_a_merged_child_goes_to_the_parent(desk, flag):
+    from osticket.models import Thread, ThreadCollaborator, ThreadEntryMerge
+    w = desk
+    parent = w["t"]
+    other = f.end_user("Erin Other", "erin@example.org")
+    child = f.ticket("Same printer", w["support"], user=other, ticket_pid=parent, flags=flag | 0x0, status_=w["open"])
+    child_thread = Thread.objects.create(object_id=child.pk, object_type="C", created=f.NOW)
+    closed = f.status("Closed", "closed")
+    parent.status = closed
+    parent.isanswered = True
+    parent.save()
+    closed.properties = json.dumps({"allowreopen": 1, "reopenstatus": w["open"].pk})
+    closed.save()
+    result = intake.process(raw("erin@example.org", f"Re: [#{child.number}] Same printer", "Me too", "<c1@client.test>"), w["email_id"])
+    assert result.kind == "message" and result.ticket.pk == parent.pk
+    entry = ThreadEntry.objects.get(pk=result.entry.pk)
+    assert entry.thread_id == w["thread"].pk and entry.flags & 0x400 and entry.user_id == other.pk
+    assert json.loads(ThreadEntryMerge.objects.get(thread_entry_id=entry.pk).data) == {"thread": child_thread.pk}
+    assert ThreadCollaborator.objects.filter(thread=w["thread"], user_id=other.pk).exists()  # the child's owner joins the parent
+    assert ThreadEntry.objects.filter(thread=child_thread).count() == 0  # nothing lands in the child's own conversation
+    refreshed = Ticket.objects.get(pk=parent.pk)
+    assert refreshed.isanswered is False and refreshed.status.state == "open"
+    assert Ticket.objects.get(pk=child.pk).status.state == "open"  # the child itself is left alone
+
+
+PNG = bytes.fromhex("89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d49444154789c6360000002000001e221bc330000000049454e44ae426082")
+
+
+def html_mail(cid="logo123", extra_image=None):
+    msg = EmailMessage()
+    msg["From"], msg["To"], msg["Subject"], msg["Message-ID"] = "karen@example.org", "support@example.com", "Re: [#X] Printer", "<img1@client.test>"
+    msg.set_content("see picture")
+    msg.add_alternative(f'<p>see <img src="cid:{cid}"> and <img src="cid:other"></p>', subtype="html")
+    msg.get_payload()[1].add_related(PNG, "image", "png", cid=f"<{cid}>", filename="shot.png")
+    if extra_image:
+        msg.add_attachment(extra_image, maintype="image", subtype="svg+xml", filename="logo.svg")
+    return msg
+
+
+def test_a_picture_shown_by_the_body_is_an_inline_attachment_the_agent_can_see(desk):
+    from api.mail import intake as intake_module
+    from osticket.models import Attachment
+    from tests.test_mail import client as signed_in
+    w = desk
+    msg = html_mail()
+    msg.replace_header("Subject", f"Re: [#{w['t'].number}] Printer")
+    result = intake_module.process(msg.as_bytes(), w["email_id"])
+    entry = ThreadEntry.objects.get(pk=result.entry.pk)
+    att = Attachment.objects.get(object_id=entry.pk, type="H")
+    assert att.inline == 1 and att.file.type == "image/png"
+    assert f"cid:{att.file.key}" in entry.body and "cid:logo123" not in entry.body and "cid:other" in entry.body
+    body = signed_in(w["ann"]).get(f"/api/v1/tickets/{w['t'].pk}").json()
+    shown = next(e for e in body["thread"]["entries"] if e["id"] == entry.pk)
+    assert f'src="/api/v1/tickets/{w["t"].pk}/attachments/{att.pk}"' in shown["body"]
+    assert shown["attachments"] == [{"id": att.pk, "name": "shot.png", "size": len(PNG), "type": "image/png", "inline": True}]
+    assert signed_in(w["ann"]).get(f"/api/v1/tickets/{w['t'].pk}/attachments/{att.pk}").content == PNG
+
+
+def test_a_picture_the_body_does_not_show_or_that_is_not_a_safe_image_stays_an_ordinary_file(desk):
+    from osticket.models import Attachment
+    w = desk
+    msg = html_mail(cid="unused")
+    msg.replace_header("Subject", f"Re: [#{w['t'].number}] Printer")
+    # the body above shows cid:unused (the picture) and cid:other; add an SVG shown by cid too
+    svg = b"<svg xmlns='http://www.w3.org/2000/svg'/>"
+    msg.get_payload()[1].add_related(svg, "image", "svg+xml", cid="<other>", filename="a.svg")
+    result = intake.process(msg.as_bytes(), w["email_id"])
+    rows = {a.name or a.file.name: a.inline for a in Attachment.objects.filter(object_id=result.entry.pk, type="H").select_related("file")}
+    assert rows["shot.png"] == 1 and rows["a.svg"] == 0  # an SVG is never shown inline

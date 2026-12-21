@@ -19,6 +19,11 @@ class Attachment:
     name: str
     mime: str
     data: bytes
+    cid: str = ""  # Content-ID without the angle brackets: what an <img src="cid:..."> in the body refers to
+
+
+def _cid(part) -> str:
+    return str(part.get("Content-ID") or "").strip().strip("<>").strip()
 
 
 @dataclass
@@ -125,10 +130,20 @@ def parse(raw: bytes) -> Incoming:
             continue
         data = part.get_payload(decode=True) or b""
         if data:
-            out.attachments.append(Attachment(part.get_filename() or "attachment", part.get_content_type(), data))
+            out.attachments.append(Attachment(part.get_filename() or "attachment", part.get_content_type(), data, _cid(part)))
     for part in msg.walk():
-        if part.get_content_disposition() == "inline" and part.get_content_maintype() == "image" and part.get_filename():
-            data = part.get_payload(decode=True) or b""
-            if data and not any(a.data == data for a in out.attachments):
-                out.attachments.append(Attachment(part.get_filename(), part.get_content_type(), data))
+        # pictures of an HTML body live inside multipart/related, which iter_attachments() takes for part of the body
+        if part.get_content_maintype() != "image" or not (part.get_filename() or _cid(part)):
+            continue
+        if part.get_content_disposition() != "inline" and not _cid(part):
+            continue
+        data = part.get_payload(decode=True) or b""
+        if data and not any(a.data == data for a in out.attachments):
+            ext = part.get_content_subtype().split("+")[0].replace("jpeg", "jpg")
+            out.attachments.append(Attachment(part.get_filename() or f"image-{len(out.attachments) + 1}.{ext}",
+                                              part.get_content_type(), data, _cid(part)))
+        elif data:
+            for a in out.attachments:  # already listed as a plain attachment: remember its Content-ID
+                if a.data == data and not a.cid:
+                    a.cid = _cid(part)
     return out

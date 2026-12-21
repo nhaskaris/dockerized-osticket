@@ -17,7 +17,9 @@ from rest_framework.views import APIView
 
 from osticket.models import Config, Email, Queue, Staff
 
+from . import languages as languages_of
 from . import richtext
+from .phone import format_phone
 from .problems import Problem
 
 PAPERS = ("Letter", "Legal", "A4", "A3")
@@ -82,9 +84,9 @@ def profile_payload(staff: Staff) -> dict:
         "firstname": staff.firstname or "",
         "lastname": staff.lastname or "",
         "email": staff.email or "",
-        "phone": staff.phone or "",
+        "phone": format_phone(staff.phone),
         "phone_ext": staff.phone_ext or "",
-        "mobile": staff.mobile or "",
+        "mobile": format_phone(staff.mobile),
         "signature": staff.signature or "",
         "on_vacation": bool(staff.onvacation),
         "avatar": {"url": avatar_url(staff), "changeable": avatar_source()[0] == "local"},
@@ -119,7 +121,7 @@ def options_payload(staff: Staff) -> dict:
     languages = sorted(configured_languages())
     return {
         "queues": [{"id": q.pk, "name": full_name(q)} for q in sorted(visible, key=full_name)],
-        "languages": languages if len(languages) > 1 else [],
+        "languages": [{"code": c, "name": languages_of.describe(c)} for c in languages] if len(languages) > 1 else [],
         "paper_sizes": list(PAPERS),
         "timezones": sorted(available_timezones()),
         "system_page_size": system_page_size(),
@@ -191,7 +193,7 @@ class ProfileInput(serializers.Serializer):
         digits = PHONE_STRIP.sub("", value)
         if value and not (digits.isdigit() and 7 <= len(digits) <= 16):
             raise serializers.ValidationError("Enter a valid phone number.")
-        return value
+        return format_phone(value)  # as Staff::updateProfile() stores it
 
     validate_phone = validate_mobile = _phone
 

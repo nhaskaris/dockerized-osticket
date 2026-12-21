@@ -88,7 +88,7 @@ def test_validation(world):
 def test_a_second_language_can_be_chosen_when_it_is_enabled(world):
     Config.objects.create(namespace="core", key="secondary_langs", value="el", updated=f.NOW)
     c = login(world["ann"])
-    assert c.get(URL).json()["options"]["languages"] == ["el", "en_US"]
+    assert c.get(URL).json()["options"]["languages"] == [{"code": "el", "name": "Ελληνικά (Greek, Modern)"}, {"code": "en_US", "name": "English - US (English)"}]
     assert c.patch(URL, {"language": "el"}, format="json").status_code == 200
     assert Staff.objects.get(pk=world["ann"].pk).lang == "el"
 
@@ -105,3 +105,16 @@ def test_avatar_is_changed_only_with_the_built_in_source(world):
     assert len(code) == 21 and c.get(URL).json()["avatar"]["url"] == r.json()["url"]
     c.put("/api/v1/me/avatar")
     assert json.loads(Staff.objects.get(pk=world["ann"].pk).extra)["avatar"] != code
+
+
+def test_phone_numbers_are_stored_formatted_like_the_php():
+    from api.phone import format_phone
+    assert [format_phone(v) for v in ("5551234", "555.123.4567", "+1 555 123 4567", "", None)] == [
+        "555-1234", "(555) 123-4567", "+1 555 123 4567", "", ""]
+    assert format_phone("(210) 123-4567 ") == "(210) 123-4567"
+
+
+def test_language_names_follow_the_php_fallback():
+    from api import languages
+    assert languages.describe("pt_BR") == "Português - BR (Portuguese)" and languages.describe("el") == "Ελληνικά (Greek, Modern)"
+    assert languages.describe("xx_YY") == "xx_YY" and languages.is_rtl("ar_EG") and not languages.is_rtl("el")

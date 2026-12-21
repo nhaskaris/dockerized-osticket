@@ -275,8 +275,9 @@ Without a right, the feature that needs it answers an error or, for logs, skips 
 - `PUT /me/avatar` draws a new random avatar (a new code in the `extra` JSON of the staff row, as the PHP does). It
   works only when Admin Panel > Settings > Agent avatar source is the built-in one; with Gravatar it answers 409.
   The picture itself is still served by `avatar.php` of the PHP site (set `OST_ROOT_PATH` if osTicket is not at `/`).
-- Not the same as the PHP: phone numbers are stored as typed (PHP reformats them with its phone formatter), and the language
-  picker lists codes, not names.
+- Phone numbers are stored the way `Format::phone()` does: 7 digits as `555-1234`, 10 as `(555) 123-4567`, anything else as
+  typed. The language picker lists `{code, name}` such as `Ελληνικά (Greek, Modern)` or `Português - BR (Portuguese)`; the names
+  are osTicket's own `langs.php`, copied to `api/langs.json` (the PHP shows the same without its `intl` extension).
 
 ### Queues, searches and look-ups (`api/queues.py`, `queue_views.py`, `lookups.py`)
 
@@ -307,7 +308,7 @@ Without a right, the feature that needs it answers an error or, for logs, skips 
   or e-mail while typing a requester (two characters at least; needs the right to create tickets or the user directory).
   `GET /directory/agents?q=&dept=&sort=name|email|dept|phone|mobile|ext&dir=asc|desc`: the agents of the departments the
   agent sees (all of them with the "agents" visibility right), paged, with `departments` for the filter. Phone numbers are
-  as stored, not reformatted.
+  formatted as above.
 - **Not done yet**: the dashboard (`/dashboard`, its export), and the queue editor (admin).
 
 ### Ticket extras (`api/exports.py`)
@@ -325,10 +326,11 @@ Without a right, the feature that needs it answers an error or, for logs, skips 
   forms, and the conversation, with the internal notes and the timeline only when asked. `psize` is Letter, Legal, A4 or A3;
   without it the agent's default paper size is used. The PDF is drawn by fpdf2 (pure Python) with DejaVu Sans, which the image
   installs (`fonts-dejavu-core`), so Greek and other scripts print. Without that font (a local run) the PDF falls back to a
-  built-in Latin font and other characters become `?`. **Not the same as the PHP**: messages are printed as text (bold,
-  lists and inline pictures are not drawn), and there is no logo.
+  built-in Latin font and other characters become `?`. HTML messages keep their bold, lists, tables, links
+  and the pictures of their own attachments (drawn from the stored file, never fetched; anything else is dropped). If a
+  body cannot be laid out it is printed as text. **Not the same as the PHP**: there is no logo, and italics print upright.
 - `GET /tickets/{id}/archive?notes=1&tasks=1`: a ZIP (`ticket-<number>.zip`) with `<number>.pdf`, the ticket's attachments
-  (not the inline pictures) in `<number>/`, and with `tasks=1` each task of the ticket as a PDF with its attachments under
+  (not the inline pictures) and the files uploaded to the file fields of its custom forms in `<number>/`, and with `tasks=1` each task of the ticket as a PDF with its attachments under
   `<number>/tasks/`. File names are reduced to a single plain name and a repeated name gets ` (2)`.
   **Not done**: the files uploaded into custom-form fields.
 - Both need only the right to see the ticket (a ticket the agent may not see is a 404), as in the PHP.
@@ -357,8 +359,12 @@ fetch frequency) as a second process next to the backend.
   account manager, a canned reply from a filter, `ticket.created` webhook, the new-ticket alert, and the `ticket.autoresp`
   auto-reply. Bounces, `Auto-Submitted`/`Precedence` mail and mail from one of the help desk's own addresses get no auto-reply.
 - **Duplicates**: the `Message-ID` is stored in `thread_entry_email`, so a mail read twice is filed once.
-- **Not done**: a reply to a merged child ticket stays on the child; inline images arrive as ordinary attachments;
-  OAuth mailboxes; plain-text only "reply above this line" stripping.
+- **Merged tickets**: a message for a child that was merged with combined or separate threads is filed on the parent (as
+  `Ticket::postMessage()` does), marked as coming from the child's thread; its sender joins the parent as a collaborator. A
+  linked (visual) child keeps its own messages.
+- **Inline images**: a picture the HTML body shows with `cid:` (PNG, JPEG, GIF, WebP, BMP; never SVG) is stored as an inline
+  attachment, the body then points at the stored file's key, and the thread shows it through the attachment download.
+- **Not done**: OAuth mailboxes; plain-text only "reply above this line" stripping.
 
 ### E-mail (`api/mail/`)
 

@@ -80,9 +80,13 @@ def by_tokens(tokens: list[str]) -> list[File]:
     return files
 
 
-def attach(entry_id: int, files: list[File]) -> None:
+INLINE_IMAGES = {"image/png", "image/jpeg", "image/gif", "image/webp", "image/bmp"}  # passive pictures; never SVG
+
+
+def attach(entry_id: int, files: list[File], inline: frozenset[int] | set[int] = frozenset()) -> None:
+    """Attach files to a thread entry; those whose id is in `inline` are pictures the entry's text shows (not listed as files)."""
     for file in dict.fromkeys(files):
-        Attachment.objects.create(object_id=entry_id, type=ENTRY, file=file, name=None, inline=0, lang=None)
+        Attachment.objects.create(object_id=entry_id, type=ENTRY, file=file, name=None, inline=int(file.pk in inline), lang=None)
 
 
 def content(file: File) -> bytes:

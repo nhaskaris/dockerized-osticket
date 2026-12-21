@@ -1,5 +1,6 @@
 """Incoming e-mail: TicketApiController::processEmail(), Thread::postEmail() and Ticket::create() for the "Email" origin."""
 
+import json
 import logging
 import re
 from dataclasses import dataclass
@@ -17,6 +18,7 @@ from osticket.models import (
     ThreadCollaborator,
     ThreadEntry,
     ThreadEntryEmail,
+    ThreadEntryMerge,
     Ticket,
     TicketPriority,
     TicketStatus,
@@ -24,7 +26,7 @@ from osticket.models import (
     UserEmail,
 )
 
-from .. import actions, banlist, create, files, filters, syslog, webhooks
+from .. import actions, banlist, create, files, filters, merge, syslog, webhooks
 from .. import permissions as perm
 from .. import sla as sla_module
 from ..problems import Problem
@@ -145,19 +147,38 @@ def _is_system_address(address: str) -> bool:
     return bool(address) and Email.objects.filter(email__iexact=address).exists()
 
 
+CID_IMAGE = re.compile(r"""(<img\b[^>]*?\ssrc\s*=\s*)(["'])cid:([^"']+)\2""", re.I | re.S)
+
+
 def _store_files(entry: ThreadEntry, inc: Incoming) -> None:
-    stored = []
+    """Keep the mail's attachments. A picture the HTML body shows by Content-ID is stored as an *inline* attachment (not a
+    file in the list) and the body points at the stored file's key, as the PHP does (Thread::addEntry)."""
+    shown = {m.group(3).strip().lower() for m in CID_IMAGE.finditer(entry.body or "")} if entry.format == "html" else set()
+    stored, inline, keys = [], set(), {}
     for item in inc.attachments:
         try:
-            stored.append(files.store(item.name, item.data, item.mime))
+            file = files.store(item.name, item.data, item.mime)
         except Problem as exc:
             log.warning("Attachment %s of %s skipped: %s", item.name, inc.mid, exc.detail)
-    files.attach(entry.pk, stored)
+            continue
+        stored.append(file)
+        if item.cid and item.cid.lower() in shown and file.type in files.INLINE_IMAGES:
+            inline.add(file.pk)
+            keys[item.cid.lower()] = file.key
+    files.attach(entry.pk, stored, inline)
+    if keys:
+        entry.body = CID_IMAGE.sub(
+            lambda m: f"{m.group(1)}{m.group(2)}cid:{keys.get(m.group(3).strip().lower(), m.group(3))}{m.group(2)}", entry.body)
+        entry.save()
 
 
 def _continue(ticket: Ticket, parent: ThreadEntry | None, sender: dict, passive: bool, inc: Incoming,
               email_id: int | None) -> Result | None:
     """Thread::postEmail(): a message from the owner or a collaborator, a note from an agent."""
+    folded_from = None  # Ticket::postMessage(): a message for a merged child (combine or separate) goes to its parent
+    if sender["kind"] != "staff" and ticket.ticket_pid_id and ticket.flags & (actions.FLAG_COMBINE | actions.FLAG_SEPARATE):
+        if target := Ticket.objects.filter(pk=ticket.ticket_pid_id).select_related("status").first():
+            folded_from, ticket = actions.thread_of(ticket), target
     if ticket.status.state == "closed" and sender["kind"] != "staff" and not actions._reopenable(ticket):
         return None
     system = system_actor()
@@ -182,6 +203,13 @@ def _continue(ticket: Ticket, parent: ThreadEntry | None, sender: dict, passive:
         thread=thread, pid_id=parent.pk if parent else None, staff=None, user=user, type=ThreadEntry.MESSAGE,
         flags=COLLABORATOR if sender["kind"] == "collab" else 0, poster=(inc.name or user.name or inc.email)[:128], source="Email",
         title=(inc.subject or "")[:255], body=inc.body or "-", format=fmt, ip_address="", created=now, updated=now)
+    if folded_from is not None:
+        # the entry stays in the parent's conversation, marked as coming from the child's (ThreadEntry::setExtra)
+        ThreadEntryMerge.objects.create(thread_entry=entry, data=json.dumps({"thread": folded_from.pk}))
+        entry.flags |= merge.ENTRY_CHILD
+        entry.save()
+        if user.pk != ticket.user_id:
+            merge._collaborate(ticket, thread, user.pk, now)
     _store_files(entry, inc)
     _remember(entry, inc, email_id)
     thread.lastmessage = now

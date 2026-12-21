@@ -1,5 +1,6 @@
 import json
 import logging
+import re
 from datetime import UTC, datetime
 from types import SimpleNamespace
 
@@ -305,7 +306,7 @@ def attachments_of(entry_ids: list[int]) -> dict[int, list[dict]]:
     out: dict[int, list[dict]] = {}
     for a in Attachment.objects.filter(type="H", object_id__in=entry_ids).select_related("file"):
         out.setdefault(a.object_id, []).append({"id": a.pk, "name": a.name or a.file.name, "size": a.file.size,
-                                                "type": a.file.type, "inline": bool(a.inline)})
+                                                "type": a.file.type, "inline": bool(a.inline), "_key": a.file.key})
     return out
 
 
@@ -314,18 +315,28 @@ def actions_close_blocker(ticket: Ticket) -> str | None:
     return None if ticket.status and ticket.status.state != "open" else actions._close_blockers(ticket)
 
 
-def entry_payload(e: ThreadEntry, attachments: list[dict] | None = None) -> dict:
+CID_SOURCE = re.compile(r"""(<img\b[^>]*?\ssrc\s*=\s*)(["'])cid:([\w.-]{32})\2""", re.I | re.S)
+
+
+def show_inline_images(body: str, attachments: list[dict], ticket_id: int) -> str:
+    """The text of an entry shows its pictures as cid:<file key>; point them at the attachment download of the ticket."""
+    urls = {a["_key"]: f"/api/v1/tickets/{ticket_id}/attachments/{a['id']}" for a in attachments if a["inline"]}
+    return CID_SOURCE.sub(lambda m: f"{m.group(1)}{m.group(2)}{urls[m.group(3)]}{m.group(2)}" if m.group(3) in urls else m.group(0), body)
+
+
+def entry_payload(e: ThreadEntry, attachments: list[dict] | None = None, ticket_id: int | None = None) -> dict:
     if attachments is None:
         attachments = attachments_of([e.pk]).get(e.pk, [])
+    body = show_inline_images(e.body, attachments, ticket_id) if ticket_id and e.format == "html" and "cid:" in (e.body or "") else e.body
     return {
-        "attachments": attachments,
+        "attachments": [{k: v for k, v in a.items() if not k.startswith("_")} for a in attachments],
         "id": e.pk,
         "type": ENTRY_TYPES.get(e.type, e.type),
         "poster": e.poster,
         "staff": person(e.staff),
         "user": {"id": e.user.pk, "name": e.user.name} if e.user else None,
         "title": e.title or "",
-        "body": e.body,
+        "body": body,
         "format": e.format,
         "created": e.created,
         "updated": e.updated,
@@ -348,7 +359,7 @@ class TicketDetail(APIView):
         att = attachments_of([e.pk for e in entries])
         out["thread"] = {
             "id": thread.pk if thread else None,
-            "entries": [entry_payload(e, att.get(e.pk, [])) for e in entries],
+            "entries": [entry_payload(e, att.get(e.pk, []), ticket.pk) for e in entries],
         }
         return Response(out)
 
