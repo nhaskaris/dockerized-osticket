@@ -6,6 +6,7 @@
 
 signin:config: {status: ported, where: 'api/views.py: AuthConfig'}
 signin:login: {status: ported, where: 'api/views.py: SessionCreate'}
+signin:handoff: {status: retired}
 signin:twofa: {status: ported, where: 'api/signin.py: TwoFactor'}
 signin:resetmail: {status: ported, where: 'api/signin.py: PasswordResets'}
 signin:resetpass: {status: ported, where: 'api/signin.py: PasswordReset'}

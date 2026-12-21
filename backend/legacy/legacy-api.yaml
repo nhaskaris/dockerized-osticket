@@ -1002,6 +1002,42 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+  /api/signin/handoff:
+    post:
+      operationId: signin_handoff
+      tags:
+      - Staff sign-in
+      x-legacy: /scp/signin-api.php?r=handoff
+      x-source: scp/signin-api.php
+      summary: handoff
+      description: 'Generated from reading the PHP code; names found there are listed, their types and the exact response are not yet
+        confirmed (x-reviewed: false).'
+      x-reviewed: false
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties: {}
+              additionalProperties: true
+      security: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: {}
+                additionalProperties: true
+        '401':
+          description: error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
   /api/signin/resetmail:
     post:
       operationId: signin_resetmail

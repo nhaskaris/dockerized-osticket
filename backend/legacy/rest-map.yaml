@@ -6,6 +6,7 @@
 # ---- signing in, who am I
 signin:config: "GET /api/v1/auth/config"
 signin:login: "POST /api/v1/auth/sessions"
+signin:handoff: "retire: only a bridge that gives the classic panel a session for an agent Django signed in; goes with the PHP panel"
 signin:twofa: "POST /api/v1/auth/sessions/two-factor"
 signin:resetmail: "POST /api/v1/auth/password-resets"
 signin:resetpass: "PUT /api/v1/auth/password-resets/{token}"
