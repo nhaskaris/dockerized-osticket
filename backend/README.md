@@ -279,6 +279,21 @@ Without a right, the feature that needs it answers an error or, for logs, skips 
   typed. The language picker lists `{code, name}` such as `Ελληνικά (Greek, Modern)` or `Português - BR (Portuguese)`; the names
   are osTicket's own `langs.php`, copied to `api/langs.json` (the PHP shows the same without its `intl` extension).
 
+### Half and half: the React screens on this backend
+
+`frontend/src/django.ts` is the client of `/api/v1`. The sign-in screen signs in to PHP as before and then, with the same
+password, to Django (a mailed 2FA code is asked again by Django; if it does not match, or the agent signs in through
+LDAP/SSO, there is simply no Django session). Every moved call first asks Django and, **without a Django session, uses the
+PHP route** as it did; a 401 from Django does the same. `localStorage.setItem('ost.api', 'php')` turns the Django calls off
+in one browser. Moved so far (`react: moved` in `legacy/ported.yaml`): translations, queues, counts, advanced-search options,
+saved searches, departments, user lookup, dashboard (+ export), agent directory, and My Profile (read, save, password,
+avatar; the locale list and the "hide staff name" setting still come from the PHP route).
+
+Not moved yet, because the Django answer is not a drop-in for what the screen draws: the ticket list (the screen shows the
+queue's own columns as text cells, which Django does not render yet), the ticket page (its thread has event lines, formatted
+dates and avatars that `GET /tickets/{id}` does not give), and everything that returns the ticket page's state (replies,
+status/assignee changes, transfer, people, merge, fields, create). Those need the matching Django additions first.
+
 ### Queues, searches and look-ups (`api/queues.py`, `queue_views.py`, `lookups.py`)
 
 - `GET /queues`: the tree of queues the agent navigates by (`{id, name, hint, private, children}`: public queues, the agent's
