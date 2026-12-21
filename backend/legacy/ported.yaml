@@ -48,15 +48,15 @@ staff:act: {status: ported, where: 'api/ticket_views.py: TicketTransfer; api/tic
 staff:merge: {status: ported, where: 'api/ticket_views.py: TicketMerge'}
 staff:print: {status: ported, where: 'api/exports.py: TicketPrint'}
 staff:zip: {status: ported, where: 'api/exports.py: TicketArchive'}
-staff:tasklist: {status: todo}
-staff:task: {status: todo}
-staff:taskcreate: {status: todo}
-staff:taskpost: {status: todo}
-staff:taskact: {status: todo}
-staff:taskset: {status: todo}
-staff:taskfields: {status: todo}
-staff:taskbulk: {status: todo}
-staff:taskprint: {status: todo}
+staff:tasklist: {status: ported, where: 'api/task_views.py: TaskList'}
+staff:task: {status: ported, where: 'api/task_views.py: TaskDetail'}
+staff:taskcreate: {status: ported, where: 'api/task_views.py: TaskList'}
+staff:taskpost: {status: ported, where: 'api/task_views.py: TaskEntries'}
+staff:taskact: {status: ported, where: 'api/task_views.py: TaskDetail; api/task_views.py: TaskTransfer'}
+staff:taskset: {status: ported, where: 'api/task_views.py: TaskFields'}
+staff:taskfields: {status: ported, where: 'api/task_views.py: TaskFields'}
+staff:taskbulk: {status: ported, where: 'api/task_views.py: TaskBulk'}
+staff:taskprint: {status: ported, where: 'api/task_views.py: TaskPrint'}
 staff:userlist: {status: todo}
 staff:user: {status: todo}
 staff:useradd: {status: todo}

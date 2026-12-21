@@ -32,6 +32,9 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 |   |     merge (combine / separate), link, unlink, re-organise groups, GET relations (family, tasks, banned, can)
 |   +-- Move / delete        transfer (+SLA recompute), delete (incl. merged children)
 |
++-- Tasks                    api/tasks.py, task_views.py, mail/task_alerts.py
+|     list (queues, search, sort, stats) + CSV, detail, create, reply/note, close/reopen (notes the ticket), assign, claim,
+|     transfer, delete, custom fields, bulk, PDF, attachments, the four task alerts, agents' replies by e-mail
 +-- Sign-in steps            api/twofa.py, signin.py, translations.py, mail/system.py
 |     POST /auth/sessions/two-factor (email + authenticator), /auth/password-resets (+ PUT {token}), GET /translations
 +-- My profile               api/profile.py
@@ -54,10 +57,10 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 |
 +-- Database rights          api/grants.py (the one list), manage.py check_grants [--sql|--warn], tools/apply-grants.sh
 +-- Data model               osticket/models/  (every ost_ table; LegacyForeignKey: 0 = none, write None not 0)
-+-- Tests                    tests/  (sqlite via config.settings_test; 449 passing)
++-- Tests                    tests/  (sqlite via config.settings_test; 496 passing)
 ```
 
-## Not done yet (144 of 188 routes todo, 41 ported, 3 retired, see `legacy/ported.yaml`; `legacy/rest-map.yaml` is the full checklist)
+## Not done yet (131 of 189 routes todo, 54 ported, 4 retired, see `legacy/ported.yaml`; `legacy/rest-map.yaml` is the full checklist)
 
 **Run it for real**
 - Cron plugin signals (service health checks, update check) come with the issues and admin areas; `ensureCdataTables`
@@ -65,7 +68,8 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 - No tool to reset agents locked out of the PHP panel after an Argon2 rollback (only matters if PHP is ever used again);
   nothing tested yet on a large or migrated database or with non-UTC database time zones.
 
-**Tickets and sign-in**
+**Tickets, tasks and sign-in**
+- Tasks: nothing flags a task overdue or sends the overdue alert (the overdue worker only handles tickets).
 - Queue editor routes (admin): `/queues/{id}`, `POST/PATCH /queues`, `/queues/preview`, columns and sorts.
 - Queue criteria not supported yet (custom-form fields, date comparisons other than periods): those queues answer 422.
   Keywords use `LIKE`, not osTicket's search index. Custom-form columns in the CSV export come out empty.
@@ -74,7 +78,6 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 - Gaps in built routes: italics print upright in the PDF.
 
 **Areas not started**
-- Tasks (~10 routes): list, detail, create, entries, close/reopen, assign/claim/transfer/delete, fields, bulk, print, alerts.
 - Users and organizations (~17): CRUD, lock/unlock, password reset, notes, import, members, lookups.
 - Knowledge base and canned responses (~16).
 - Issues (~9): CRUD, updates, notification tests, services.
@@ -87,4 +90,4 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 - `openapi.yaml` + drift test, error codes and per-user language, moving each React screen from `app-api.php` to
   `/api/v1`, the single production switch, then removing the PHP code.
 
-Suggested order: tasks, users/orgs, knowledge base, admin, portal.
+Suggested order: users/orgs, knowledge base, admin, portal.

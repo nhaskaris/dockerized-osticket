@@ -78,6 +78,11 @@ def new_number(topic: HelpTopic | None) -> str:
     custom = bool(topic and (topic.flags or 0) & TOPIC_CUSTOM_NUMBERS)
     seq_id = topic.sequence_id if custom and topic else int(core_config("ticket_sequence_id", 0) or 0)
     fmt = (topic.number_format if custom and topic and topic.number_format else core_config("ticket_number_format", "######")) or "######"
+    return next_number(seq_id, fmt, lambda number: Ticket.objects.filter(number=number).exists())
+
+
+def next_number(seq_id: int, fmt: str, taken) -> str:
+    """Sequence::next(): the sequence when there is one, else a random number, in the given format."""
     slots = fmt.count("#") or 6
     for _ in range(100):
         if seq_id and (seq := Sequence.objects.select_for_update().filter(pk=seq_id).first()):
@@ -89,9 +94,9 @@ def new_number(topic: HelpTopic | None) -> str:
             digits = max(6, slots)
             number = str(random.SystemRandom().randrange(10 ** (digits - 1), 10 ** digits))
         formatted = _apply_format(fmt, number)
-        if not Ticket.objects.filter(number=formatted).exists():
+        if not taken(formatted):
             return formatted
-    raise Problem(500, "number", "Could not find a free ticket number")
+    raise Problem(500, "number", "Could not find a free number")
 
 
 def _apply_format(fmt: str, number: str) -> str:

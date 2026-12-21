@@ -200,16 +200,9 @@ def _change_builtin(ticket: Ticket, key: str, value) -> dict:
     return {"duedate": [old.strftime(fmt) if old else None, due.strftime(fmt) if due else None]}
 
 
-def _change_answer(ticket: Ticket, key: str, value) -> dict:
-    target = next(((e, f, v) for e, f, v in _answers(ticket) if str(f.pk) == str(key)), None)
-    if target is None:
-        raise Problem(404, "not-found", "No such field")
-    entry, field, current = target
-    flags = field.flags or 0
-    kind = KINDS.get(field.type)
-    if kind is None or flags & EXT_STORED or not (flags & AGENT_EDIT or field.type == "priority" or field.name == "subject"):
-        raise _invalid(f"{field.label} can not be edited")
-    stored_id = None
+def convert(field: FormField, value) -> tuple[str, int | None]:
+    """What a submitted value is stored as: (text, value_id)."""
+    kind, flags, stored_id = KINDS.get(field.type), field.flags or 0, None
     if kind == "bool":
         text = "1" if value in (True, 1, "1", "true") else "0"
     elif kind == "choice":
@@ -231,6 +224,19 @@ def _change_answer(ticket: Ticket, key: str, value) -> dict:
             text = text if text.startswith("<") else f"<p>{text}</p>" if text else ""
     if flags & AGENT_REQUIRED and not text:
         raise _invalid(f"{field.label} is required")
+    return text, stored_id
+
+
+def _change_answer(ticket: Ticket, key: str, value) -> dict:
+    target = next(((e, f, v) for e, f, v in _answers(ticket) if str(f.pk) == str(key)), None)
+    if target is None:
+        raise Problem(404, "not-found", "No such field")
+    entry, field, current = target
+    flags = field.flags or 0
+    kind = KINDS.get(field.type)
+    if kind is None or flags & EXT_STORED or not (flags & AGENT_EDIT or field.type == "priority" or field.name == "subject"):
+        raise _invalid(f"{field.label} can not be edited")
+    text, stored_id = convert(field, value)
     old = current.value if current else None
     if (old or "") == text and (field.type != "priority" or (current and current.value_id == stored_id)):
         raise _invalid(f"{field.label} is already assigned this value")

@@ -32,6 +32,8 @@ TABLES: dict[str, tuple[str, ...]] = {
     "queue_sorts": ("DELETE",),
     "sequence": ("UPDATE",),
     "syslog": ("INSERT", "DELETE"),
+    "task": ALL_WRITES,
+    "task__cdata": ALL_WRITES,
     "thread": ALL_WRITES,
     "thread_collaborator": ALL_WRITES,
     "thread_entry": ALL_WRITES,

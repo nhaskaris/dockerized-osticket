@@ -15,6 +15,7 @@ from osticket.models import (
     HelpTopic,
     Sla,
     Staff,
+    Task,
     Thread,
     ThreadCollaborator,
     ThreadEntry,
@@ -27,7 +28,7 @@ from osticket.models import (
     UserEmail,
 )
 
-from .. import actions, banlist, create, files, filters, merge, richtext, syslog, webhooks
+from .. import actions, banlist, create, files, filters, merge, richtext, syslog, tasks, webhooks
 from .. import permissions as perm
 from .. import sla as sla_module
 from ..problems import Problem
@@ -98,8 +99,10 @@ def _process(inc: Incoming, email_id: int | None) -> Result:
     if inc.email and banlist.is_banned(inc.email):
         raise Denied(f"Email from banned address denied: {inc.email}")
     if found := locate(inc):
-        ticket, entry, sender, passive = found
-        if result := _continue(ticket, entry, sender, passive, inc, email_id):
+        target, entry, sender, passive = found
+        if isinstance(target, Task):
+            return _task_note(target, entry, sender["staff"], inc, email_id)
+        if result := _continue(target, entry, sender, passive, inc, email_id):
             return result
     return _open(inc, email_id)
 
@@ -143,13 +146,13 @@ def locate(inc: Incoming):
     for mid in candidates:
         info = decode(mid)
         entry = ThreadEntry.objects.filter(pk=info["entry_id"], thread_id=info["thread_id"]).first() if info and info["entry_id"] else None
-        if entry and (ticket := _ticket_of(entry.thread)) and (sender := sender_of(ticket, entry.thread, inc.email)):
-            return ticket, entry, sender, False
+        if entry and (found := _reply_target(entry, inc.email)):
+            return found[0], entry, found[1], False
     if candidates:
         known = ThreadEntryEmail.objects.filter(mid__in=[f"<{m}>" for m in candidates]).exclude(thread_entry_id=0).first()
         entry = ThreadEntry.objects.filter(pk=known.thread_entry_id).select_related("thread").first() if known else None
-        if entry and (ticket := _ticket_of(entry.thread)) and (sender := sender_of(ticket, entry.thread, inc.email)):
-            return ticket, entry, sender, True
+        if entry and (found := _reply_target(entry, inc.email)):
+            return found[0], entry, found[1], True
     number = TICKET_NUMBER.search(inc.subject or "")
     ticket = Ticket.objects.filter(number=number.group(1)).first() if number and inc.email else None
     if ticket:
@@ -159,6 +162,35 @@ def locate(inc: Incoming):
             last = ThreadEntry.objects.filter(thread=thread, type=ThreadEntry.MESSAGE).order_by("-pk").first()
             return ticket, last, sender, False
     return None
+
+
+def _reply_target(entry: ThreadEntry, address: str):
+    """(ticket or task, sender) when this address may continue the entry's conversation."""
+    thread = entry.thread
+    if thread.object_type == tasks.OBJECT:
+        # a task has no requester: only an agent who may see it can add to it by mail
+        task = Task.objects.filter(pk=thread.object_id).first()
+        staff = Staff.objects.filter(email__iexact=address, isactive=True).first() if address else None
+        if task and staff and Task.objects.filter(tasks.visible_tasks(staff), pk=task.pk).exists():
+            return task, {"kind": "staff", "staff": staff}
+        return None
+    if (ticket := _ticket_of(thread)) and (sender := sender_of(ticket, thread, address)):
+        return ticket, sender
+    return None
+
+
+def _task_note(task: Task, parent: ThreadEntry, staff: Staff, inc: Incoming, email_id: int | None) -> Result:
+    entry = tasks.add_entry(task, ThreadEntry.NOTE, inc.body or "-", inc.subject or "", staff,
+                            fmt="html" if inc.html else "text")
+    entry.pid, entry.source = parent, "Email"
+    entry.save()
+    _store_files(entry, inc)
+    _remember(entry, inc, email_id)
+    task.updated = timezone.now()
+    task.save()
+    assignee = task.staff if task.staff_id else None
+    tasks.send_alert("activity", task, staff, entry, "New Internal Note", assignee)
+    return Result("note", None, entry)
 
 
 def _ticket_of(thread: Thread) -> Ticket | None:

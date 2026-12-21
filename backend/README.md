@@ -262,6 +262,16 @@ Without a right, the feature that needs it answers an error or, for logs, skips 
   `ticket.overlimit` mail and the admin a second "Overlimit Notice". A mail refused for being over the limit is written to
   the system log as "Ticket denied - <address>" (no mail to the admin).
 
+### Tasks (`api/tasks.py`, `api/task_views.py`, `api/mail/task_alerts.py`)
+
+- `GET /tasks?queue=open|assigned|overdue|closed&q=&ordering=` (a search looks in every queue) with `stats` and `can`;
+  `GET /tasks/export` is the same list as CSV.
+- `POST /tasks` (optional `ticket`, `assignee`, `due`, `attachments`), `GET/PATCH/DELETE /tasks/{id}` (PATCH takes one of
+  `status`, `assignee`, `claim`, plus `comments`), `/tasks/{id}/entries`, `/transfer`, `/fields`, `/print`, `POST /tasks/bulk`.
+- Permissions are those of the agent's role in the task's department; being assigned lets an agent see and comment on a
+  task but gives no permission by itself. Closing and reopening a ticket's task leaves a note on the ticket.
+- An agent's e-mail reply to a task alert becomes an internal note on the task.
+
 ### My profile (`api/profile.py`)
 
 - `GET /me/profile`: the agent's own settings (name, email, phones, signature, vacation, page size, auto refresh, default

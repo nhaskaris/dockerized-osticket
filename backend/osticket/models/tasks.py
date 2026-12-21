@@ -23,7 +23,7 @@ class Task(LegacyModel):
 
 
 class TaskCdata(LegacyModel):
-    task = models.OneToOneField("Task", primary_key=True, on_delete=models.DO_NOTHING, db_constraint=False, db_column="task_id", related_name="+")
+    task = models.OneToOneField("Task", primary_key=True, on_delete=models.DO_NOTHING, db_constraint=False, db_column="task_id", related_name="cdata")
     title = models.TextField(blank=True, null=True)
 
     class Meta(LegacyModel.Meta):
