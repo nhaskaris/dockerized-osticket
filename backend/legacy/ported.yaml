@@ -1,0 +1,194 @@
+# Which PHP routes (legacy/rest-map.yaml keys) already exist in Django. GENERATED from api/urls.py by
+#   python manage.py ported_routes --write
+# and checked by tests/test_rest_map.py, so it cannot drift. A route marked `ported` is done: do not read its PHP again,
+# the behaviour is in the module named in `where`. `react` and `php` are filled in by hand later: `moved` once the React
+# screen calls /api/v1 instead of app-api.php, `removed` once the PHP handler is deleted (commands keep them).
+
+signin:config: {status: ported, where: 'api/views.py: AuthConfig'}
+signin:login: {status: ported, where: 'api/views.py: SessionCreate'}
+signin:twofa: {status: todo}
+signin:resetmail: {status: todo}
+signin:resetpass: {status: todo}
+signin:strings: {status: todo}
+staff:shell: {status: ported, where: 'api/views.py: Me'}
+staff:langset: {status: todo}
+staff:strings: {status: todo}
+staff:profile: {status: ported, where: 'api/profile.py: Profile'}
+staff:profilesave: {status: ported, where: 'api/profile.py: Profile'}
+staff:profilepasswd: {status: ported, where: 'api/views.py: MePassword'}
+staff:profileavatar: {status: ported, where: 'api/profile.py: Avatar'}
+staff:queues: {status: ported, where: 'api/queue_views.py: Queues'}
+staff:counts: {status: ported, where: 'api/queue_views.py: QueueCounts'}
+staff:tickets: {status: ported, where: 'api/ticket_views.py: TicketCollection'}
+staff:searchopts: {status: ported, where: 'api/queue_views.py: SearchOptions'}
+staff:savesearch: {status: ported, where: 'api/queue_views.py: SavedSearches'}
+staff:delsearch: {status: ported, where: 'api/queue_views.py: SavedSearchItem'}
+staff:export: {status: ported, where: 'api/exports.py: TicketExport'}
+staff:dashboard: {status: todo}
+staff:dashexport: {status: todo}
+staff:directory: {status: ported, where: 'api/lookups.py: AgentDirectory'}
+staff:ticket: {status: ported, where: 'api/ticket_views.py: TicketItem'}
+staff:create: {status: ported, where: 'api/ticket_views.py: TicketCollection'}
+staff:createopts: {status: ported, where: 'api/ticket_views.py: CreateOptions'}
+staff:topicform: {status: ported, where: 'api/ticket_views.py: TopicForm'}
+staff:users: {status: ported, where: 'api/lookups.py: UserLookup'}
+staff:depts: {status: ported, where: 'api/lookups.py: Departments'}
+staff:change: {status: ported, where: 'api/ticket_views.py: TicketItem'}
+staff:bulk: {status: ported, where: 'api/ticket_views.py: TicketBulk'}
+staff:options: {status: ported, where: 'api/ticket_views.py: TicketOptions'}
+staff:fields: {status: ported, where: 'api/ticket_views.py: TicketFields'}
+staff:field: {status: ported, where: 'api/ticket_views.py: TicketField'}
+staff:post: {status: ported, where: 'api/ticket_views.py: TicketEntries'}
+staff:replyopts: {status: ported, where: 'api/ticket_views.py: ReplyOptions'}
+staff:canned: {status: ported, where: 'api/ticket_views.py: CannedResponseText'}
+staff:relations: {status: ported, where: 'api/ticket_views.py: TicketRelations'}
+staff:people: {status: ported, where: 'api/ticket_views.py: TicketRequester; api/ticket_views.py: TicketCollaborators; api/ticket_views.py: TicketCollaborator; api/ticket_views.py: TicketItem'}
+staff:act: {status: ported, where: 'api/ticket_views.py: TicketTransfer; api/ticket_views.py: TicketItem'}
+staff:merge: {status: ported, where: 'api/ticket_views.py: TicketMerge'}
+staff:print: {status: ported, where: 'api/exports.py: TicketPrint'}
+staff:zip: {status: ported, where: 'api/exports.py: TicketArchive'}
+staff:tasklist: {status: todo}
+staff:task: {status: todo}
+staff:taskcreate: {status: todo}
+staff:taskpost: {status: todo}
+staff:taskact: {status: todo}
+staff:taskset: {status: todo}
+staff:taskfields: {status: todo}
+staff:taskbulk: {status: todo}
+staff:taskprint: {status: todo}
+staff:userlist: {status: todo}
+staff:user: {status: todo}
+staff:useradd: {status: todo}
+staff:userset: {status: todo}
+staff:useraccount: {status: todo}
+staff:useract: {status: todo}
+staff:userorg: {status: todo}
+staff:usernote: {status: todo}
+staff:userimport: {status: todo}
+staff:orgs: {status: todo}
+staff:orglist: {status: todo}
+staff:org: {status: todo}
+staff:orgnew: {status: todo}
+staff:orgadd: {status: todo}
+staff:orgset: {status: todo}
+staff:orgact: {status: todo}
+staff:orgusers: {status: todo}
+staff:orgnote: {status: todo}
+staff:kb: {status: todo}
+staff:catlist: {status: todo}
+staff:cat: {status: todo}
+staff:catsave: {status: todo}
+staff:catact: {status: todo}
+staff:faq: {status: todo}
+staff:faqform: {status: todo}
+staff:faqsave: {status: todo}
+staff:faqact: {status: todo}
+staff:faqprint: {status: todo}
+staff:cannedlist: {status: todo}
+staff:cannedget: {status: todo}
+staff:cannedsave: {status: todo}
+staff:cannedact: {status: todo}
+staff:issues: {status: todo}
+staff:issue: {status: todo}
+staff:issuesave: {status: todo}
+staff:issuedelete: {status: todo}
+staff:issuevis: {status: todo}
+staff:issueupdate: {status: todo}
+staff:issueupdateedit: {status: todo}
+staff:issueupdatedel: {status: todo}
+staff:issuenotifytest: {status: todo}
+staff:issueservices: {status: todo}
+staff:issueservice: {status: todo}
+staff:adminagents: {status: todo}
+staff:adminagent: {status: todo}
+staff:adminagentsave: {status: todo}
+staff:adminagentpasswd: {status: todo}
+staff:adminagentreset2fa: {status: todo}
+staff:adminagentmass: {status: todo}
+staff:adminagentexport: {status: todo}
+staff:adminteams: {status: todo}
+staff:adminteam: {status: todo}
+staff:adminteamsave: {status: todo}
+staff:adminteammass: {status: todo}
+staff:adminroles: {status: todo}
+staff:adminrole: {status: todo}
+staff:adminrolesave: {status: todo}
+staff:adminrolemass: {status: todo}
+staff:admindepts: {status: ported, where: 'api/lookups.py: Departments'}
+staff:admindept: {status: todo}
+staff:admindeptsave: {status: todo}
+staff:admindeptmass: {status: todo}
+staff:admindeptexport: {status: todo}
+staff:adminlogs: {status: todo}
+staff:adminlog: {status: todo}
+staff:adminlogmass: {status: todo}
+staff:adminassets: {status: todo}
+staff:adminassetupload: {status: todo}
+staff:adminassetdelete: {status: todo}
+staff:adminsystem: {status: todo}
+staff:adminsystemcheck: {status: todo}
+staff:adminauditexport: {status: todo}
+staff:managelist: {status: todo}
+staff:manageitem: {status: todo}
+staff:managesave: {status: todo}
+staff:managemass: {status: todo}
+staff:manageapikeyrotate: {status: todo}
+staff:managediagnostic: {status: todo}
+staff:managescheduleentries: {status: todo}
+staff:managescheduleentry: {status: todo}
+staff:managesaveentry: {status: todo}
+staff:manageemailauth: {status: todo}
+staff:managesaveemailauth: {status: todo}
+staff:manageemailtoken: {status: todo}
+staff:managefieldconfig: {status: todo}
+staff:managesavefieldconfig: {status: todo}
+staff:managelistitems: {status: todo}
+staff:managelistitem: {status: todo}
+staff:managesavelistitem: {status: todo}
+staff:managelistitemsmass: {status: todo}
+staff:managelistimport: {status: todo}
+staff:managelogoupload: {status: todo}
+staff:managelogodelete: {status: todo}
+staff:manageplugininstall: {status: todo}
+staff:manageplugininstance: {status: todo}
+staff:managepluginsaveinstance: {status: todo}
+staff:managepluginmass: {status: todo}
+staff:managetemplate: {status: todo}
+staff:managesavetemplate: {status: todo}
+staff:managequeueitem: {status: todo}
+staff:managequeuesave: {status: todo}
+staff:managequeuepreview: {status: todo}
+staff:managequeuecolumn: {status: todo}
+staff:managequeuesavecolumn: {status: todo}
+staff:managequeuesort: {status: todo}
+staff:managequeuesavesort: {status: todo}
+staff:upgradestate: {status: retired}
+staff:upgradeprereq: {status: retired}
+staff:upgradestep: {status: retired}
+portal:home: {status: todo}
+portal:page: {status: todo}
+portal:strings: {status: todo}
+portal:kb: {status: todo}
+portal:kbcat: {status: todo}
+portal:kbsearch: {status: todo}
+portal:faq: {status: todo}
+portal:login: {status: todo}
+portal:logininfo: {status: todo}
+portal:session: {status: todo}
+portal:register: {status: todo}
+portal:accountconfirmed: {status: todo}
+portal:profile: {status: todo}
+portal:emailchange: {status: todo}
+portal:pwsend: {status: todo}
+portal:pwtoken: {status: todo}
+portal:pwreset: {status: todo}
+portal:tickets: {status: todo}
+portal:ticket: {status: todo}
+portal:reply: {status: todo}
+portal:ticketedit: {status: todo}
+portal:openinfo: {status: todo}
+portal:topicform: {status: todo}
+portal:open: {status: todo}
+portal:status: {status: todo}
+portal:statussubscribe: {status: todo}
+portal:statuschallenge: {status: todo}

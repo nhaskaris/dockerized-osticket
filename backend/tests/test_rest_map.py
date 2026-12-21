@@ -70,3 +70,17 @@ def test_reading_routes_map_to_get_and_writing_routes_do_not():
             assert verbs <= {"GET"}, f"{route}: a PHP read answered with {verbs}"
         else:
             assert verbs - {"GET"}, f"{route}: a PHP write mapped to GET only"
+
+
+def test_ported_yaml_matches_the_routes_that_exist():
+    """legacy/ported.yaml is generated (manage.py ported_routes --write); a route added without refreshing it fails here."""
+    from api.management.commands.ported_routes import PORTED, status
+
+    recorded = yaml.safe_load(PORTED.read_text(encoding="utf-8"))
+    current = status()
+    assert set(recorded) == set(MAP)
+    stale = [k for k in MAP if {x: recorded[k][x] for x in ("status", "where") if x in recorded[k]} != current[k]]
+    assert not stale, f"run: python manage.py ported_routes --write ({stale[:5]}...)"
+    for key, info in recorded.items():
+        if info.get("php") == "removed":
+            assert info["status"] == "ported" and info.get("react") == "moved", f"{key}: remove PHP only after the screen moved"

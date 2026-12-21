@@ -1,6 +1,6 @@
 # What the Django backend does today (map, keep it current)
 
-Read this first when picking the work up again. Details are in `README.md`; routes are in `api/urls.py`.
+Read this first when picking the work up again. **`legacy/ported.yaml` says which PHP routes are already ported (do not read their PHP again) and which are todo**; refresh it with `python manage.py ported_routes --write [--todo]` (a test fails if it is stale). Details are in `README.md`; routes are in `api/urls.py`.
 
 ```
 /api/v1  (Django 5.2 + DRF, managed=False models on the osTicket tables, problem+json errors)
@@ -55,7 +55,7 @@ Read this first when picking the work up again. Details are in `README.md`; rout
 +-- Tests                    tests/  (sqlite via config.settings_test; 428 passing)
 ```
 
-## Not done yet (about 150 of ~190 planned routes; `legacy/rest-map.yaml` is the full checklist)
+## Not done yet (149 of 188 routes todo, 36 ported, 3 retired, see `legacy/ported.yaml`; `legacy/rest-map.yaml` is the full checklist)
 
 **Run it for real**
 - Cron plugin signals (service health checks, update check) come with the issues and admin areas; `ensureCdataTables`
