@@ -496,3 +496,17 @@ cookies and HSTS are on unless `DJANGO_DEBUG=1`; passwords use Argon2 with a 12-
 route requires a login unless it says otherwise, JSON only, with request limits; the container runs as a
 non-root user with a read-only filesystem and no extra capabilities, and publishes its port on 127.0.0.1 only.
 The request limits count per worker process (three of them), not across all.
+
+## Sign-in extras: forced password change, language, single sign-on
+
+- **Forced password change**: an agent flagged `change_passwd` signs in, but the session is limited (`403 password-change-required`)
+  to `GET /me` and `PUT /me/password`; a successful change lifts the limit and clears the flag. The React app shows a full-page
+  "choose a new password" screen first, then the two-factor setup if that is still due.
+- **`PATCH /me {language}`**: the user menu's language switch; only the languages the help desk offers.
+- **Single sign-on** (`api/sso.py`): the OAuth2/OpenID Connect plugin's providers for agents. `GET /auth/external` lists them,
+  `/auth/external/{id}/start` redirects (state + PKCE), `/auth/external/{id}/callback` signs in the active agent whose username
+  (or email) matches what the provider returns. Nothing is created. Register `<host>/api/v1/auth/external/{id}/callback` at the
+  provider. Two-factor rules are the same as the password sign-in. The React sign-in still uses the PHP buttons: a Django-only
+  session is not enough while the other screens still need PHP, so that switch waits for the rest of the port.
+- **LDAP**: not implemented. This help desk has no LDAP plugin installed; it would need an LDAP client library (a new pinned
+  dependency) and the plugin's bind settings. Such agents sign in on the classic panel.

@@ -11,7 +11,7 @@ signin:resetmail: {status: ported, where: 'api/signin.py: PasswordResets'}
 signin:resetpass: {status: ported, where: 'api/signin.py: PasswordReset'}
 signin:strings: {react: moved, status: ported, where: 'api/translations.py: Translations'}
 staff:shell: {status: ported, where: 'api/views.py: Me'}
-staff:langset: {status: ported, react: moved, where: 'api/views.py: Me'}
+staff:langset: {react: moved, status: ported, where: 'api/views.py: Me'}
 staff:strings: {react: moved, status: ported, where: 'api/translations.py: Translations'}
 staff:profile: {react: moved, status: ported, where: 'api/profile.py: Profile'}
 staff:profilesave: {react: moved, status: ported, where: 'api/profile.py: Profile'}
