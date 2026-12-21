@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import exports, profile, ticket_views, views
+from . import exports, lookups, profile, queue_views, ticket_views, views
 
 urlpatterns = [
     path("auth/config", views.AuthConfig.as_view(), name="auth-config"),
@@ -10,6 +10,14 @@ urlpatterns = [
     path("me/profile", profile.Profile.as_view(), name="me-profile"),
     path("me/avatar", profile.Avatar.as_view(), name="me-avatar"),
     path("me/password", views.MePassword.as_view(), name="me-password"),
+    path("queues", queue_views.Queues.as_view(), name="queues"),
+    path("queues/counts", queue_views.QueueCounts.as_view(), name="queue-counts"),
+    path("tickets/search-options", queue_views.SearchOptions.as_view(), name="ticket-search-options"),
+    path("saved-searches", queue_views.SavedSearches.as_view(), name="saved-searches"),
+    path("saved-searches/<int:search_id>", queue_views.SavedSearchItem.as_view(), name="saved-search"),
+    path("departments", lookups.Departments.as_view(), name="departments"),
+    path("users/lookup", lookups.UserLookup.as_view(), name="users-lookup"),
+    path("directory/agents", lookups.AgentDirectory.as_view(), name="directory-agents"),
     path("tickets", ticket_views.TicketCollection.as_view(), name="tickets"),
     path("tickets/create-options", ticket_views.CreateOptions.as_view(), name="ticket-create-options"),
     path("help-topics/<int:topic_id>/form", ticket_views.TopicForm.as_view(), name="topic-form"),

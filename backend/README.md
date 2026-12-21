@@ -224,6 +224,38 @@ Without a right, the feature that needs it answers an error or, for logs, skips 
 - Not the same as the PHP: phone numbers are stored as typed (PHP reformats them with its phone formatter), and the language
   picker lists codes, not names.
 
+### Queues, searches and look-ups (`api/queues.py`, `queue_views.py`, `lookups.py`)
+
+- `GET /queues`: the tree of queues the agent navigates by (`{id, name, hint, private, children}`: public queues, the agent's
+  own, sub-queues nested, disabled ones hidden, in osTicket's order) and `saved`: the agent's own saved searches.
+  `GET /queues/counts`: `{counts: {"<queue id>": number | null}}` for every queue and saved search, counted for the tickets
+  the agent may see in one query. `null` is a queue whose count is not available (keyword searches, as osTicket shows "-",
+  and queues with criteria not supported yet). Each worker caches the numbers 30 seconds (osTicket: 5 minutes);
+  `?fresh=1` skips that.
+- `GET /tickets?queue=<id>` lists a queue: its criteria and those it inherits from its parents (the `config` JSON of the
+  `queue` row), without merged children (a linked child stays), in the queue's default sort unless `ordering` is given;
+  `status` is applied on top only when sent. `GET /tickets?adv=<json>` does the same for the advanced-search dialog
+  (`keywords`, `state`, `status`, `dept`, `topic`, `priority`, `source`, `agent`, `team` as id lists, `overdue`,
+  `answered`, `assigned` as `set`/`nset`, `created`, `updated`, `closed`, `due` as a period such as `td`, `lw`, `tq`). Values
+  that are not in the choices are dropped, as in the PHP. `GET /tickets/search-options` lists the choices.
+- **Supported criteria**: status state/id, department, help topic, priority, source, agent, team, assignee (me, my teams,
+  an agent, a team, assigned/unassigned, includes or not), overdue, answered, assigned, the four dates by named period,
+  number, and keywords. A queue with any other criterion (custom-form fields, date comparisons other than periods, ...) is
+  listed, but its tickets answer 422 and its count is `null`; nothing is guessed. **Not the same as the PHP**: keywords
+  search the number, subject, user, and message title/text with `LIKE` (the PHP uses its search index); queue conditions
+  (row colouring) and column layouts are not part of the list (the list returns tickets, not cells); `lw` on a Monday
+  goes back to the Monday before, as the PHP does. The help desk's time zone (Admin Panel) sets the periods; the database
+  is assumed to be in UTC.
+- `POST /saved-searches {name, adv}` stores a private saved search (a `queue` row, title HTML-escaped as the PHP writes it);
+  422 for a name already used or no criteria. `DELETE /saved-searches/{id}` deletes one of the agent's own (404 for anything
+  else, so a shared queue cannot be deleted here). Both need the grants in `api/grants.py` (`tools/apply-grants.sh`).
+- `GET /departments`: the active departments (the transfer targets). `GET /users/lookup?q=`: up to 8 known users by name
+  or e-mail while typing a requester (two characters at least; needs the right to create tickets or the user directory).
+  `GET /directory/agents?q=&dept=&sort=name|email|dept|phone|mobile|ext&dir=asc|desc`: the agents of the departments the
+  agent sees (all of them with the "agents" visibility right), paged, with `departments` for the filter. Phone numbers are
+  as stored, not reformatted.
+- **Not done yet**: the dashboard (`/dashboard`, its export), and the queue editor (admin).
+
 ### Ticket extras (`api/exports.py`)
 
 - `GET /tickets/export`: the same list as `GET /tickets` (same `status`, `assignee`, `q`, `ordering`, only tickets the agent
@@ -232,8 +264,9 @@ Without a right, the feature that needs it answers an error or, for logs, skips 
   the agent's time zone. A cell that starts like a formula (`=`, `+`, `-`, `@`) gets a leading apostrophe, as in the PHP.
   The columns are osTicket's standard export columns (number, first message, dates, subject, from, priority, department,
   topic, source, status, SLA, due and closed dates, overdue, merged, linked, answered, agent, team, thread, reopen,
-  attachment and task counts). **Not done**: the per-queue column choice (queues are not ported yet) and the extra
-  custom-form columns.
+  attachment and task counts). With `?queue=<id>` the columns are those the queue exports (its `queue_export` rows, or its
+  parent's when it inherits them), as in the PHP. **Not done**: custom-form columns (a custom column of a queue gives an empty
+  column, the heading is kept).
 - `GET /tickets/{id}/print?psize=A4&notes=1&events=1`: the ticket as a PDF (`Ticket-<number>.pdf`): the details, the custom
   forms, and the conversation, with the internal notes and the timeline only when asked. `psize` is Letter, Legal, A4 or A3;
   without it the agent's default paper size is used. The PDF is drawn by fpdf2 (pure Python) with DejaVu Sans, which the image

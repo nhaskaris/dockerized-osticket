@@ -1,3 +1,4 @@
+import json
 import logging
 from datetime import UTC, datetime
 from types import SimpleNamespace
@@ -239,11 +240,34 @@ def visible_queryset(staff):
 
 
 def list_queryset(staff, params):
-    """The tickets a list request (status, assignee, q, ordering) asks for, in order; the list and its export share it."""
-    state = params.get("status", "open")
-    if state not in STATUS:
+    """The tickets a list request (status, assignee, q, queue, adv, ordering) asks for, in order; the list and its
+    export share it. A queue or an advanced search (adv: the search dialog's answers as JSON) decides by itself
+    which tickets are open or closed; status is applied on top only when it is given."""
+    from . import queues  # late: queues imports the visibility rules next to this module
+
+    scope, default_order = None, []
+    if params.get("queue") not in (None, ""):
+        if not str(params["queue"]).isdigit():
+            raise serializers.ValidationError({"queue": ["Use a queue id."]})
+        queue = queues.find(staff, int(params["queue"]))
+        scope, default_order = queues.queue_filter(staff, queue), queues.default_ordering(staff, queue)
+    elif params.get("adv") not in (None, ""):
+        try:
+            answers = json.loads(params["adv"])
+        except ValueError:
+            raise serializers.ValidationError({"adv": ["Send the search as JSON."]}) from None
+        criteria = queues.adv_to_criteria(staff, answers)
+        if not criteria:
+            raise serializers.ValidationError({"adv": ["No criteria specified."]})
+        scope = queues.search_q(staff, criteria)
+    state = params.get("status", None if scope is not None else "open")
+    if state is not None and state not in STATUS:
         raise serializers.ValidationError({"status": ["Use open, closed or any."]})
-    qs = visible_queryset(staff).filter(status__state__in=STATUS[state])
+    qs = visible_queryset(staff)
+    if scope is not None:
+        qs = qs.filter(scope)
+    if state is not None:
+        qs = qs.filter(status__state__in=STATUS[state])
     if (assignee := params.get("assignee")) is not None:
         if assignee == "me":
             qs = qs.filter(staff_id=staff.pk)
@@ -253,6 +277,8 @@ def list_queryset(staff, params):
             raise serializers.ValidationError({"assignee": ["Use me or an agent id."]})
     if text := params.get("q", "").strip()[:200]:
         qs = qs.filter(Q(number__startswith=text) | Q(cdata__subject__icontains=text))
+    if "ordering" not in params and default_order:
+        return qs.order_by(*default_order, "-ticket_id")
     ordering = params.get("ordering", "-created")
     field = ORDERING.get(ordering.lstrip("-"))
     if field is None:

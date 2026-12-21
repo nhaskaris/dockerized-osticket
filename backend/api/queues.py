@@ -1,0 +1,446 @@
+"""Queues, saved searches and the ticket search behind them.
+
+osTicket stores a queue as a row of `queue` whose `config` column holds its criteria: a list of
+[field, method, value] triples, for example ["status__state", "includes", {"open": "Open"}]. Sub-queues inherit the
+criteria of their parent. A saved search is the same thing owned by one agent. This module turns the criteria into
+a Django filter, so a queue, a saved search and the advanced search of the ticket list all use one code path.
+
+Criteria this module does not know (custom-form fields, date comparisons other than periods, ...) are never guessed:
+the queue is still listed, but asking for its tickets answers 422 and its count is null.
+"""
+
+import calendar
+import html
+import json
+from datetime import date, datetime, time, timedelta
+from zoneinfo import ZoneInfo
+
+from django.core.cache import cache
+from django.db import transaction
+from django.db.models import Count, F, IntegerField, OuterRef, Q, Subquery
+from django.db.models.functions import Cast
+from django.db.models.lookups import GreaterThan
+from django.utils import timezone
+from rest_framework import serializers
+
+from osticket.models import (
+    Config,
+    Department,
+    HelpTopic,
+    Queue,
+    QueueColumns,
+    QueueConfig,
+    QueueExport,
+    QueueSort,
+    QueueSorts,
+    Staff,
+    Team,
+    Thread,
+    ThreadEntry,
+    Ticket,
+    TicketPriority,
+    TicketStatus,
+)
+
+from .problems import Problem
+from .visibility import team_ids, visible_tickets
+
+FLAG_PUBLIC = 0x1  # shows up in everyone's saved searches
+FLAG_QUEUE = 0x2  # shows up in the queue navigation
+FLAG_DISABLED = 0x4
+FLAG_INHERIT_CRITERIA = 0x8
+FLAG_INHERIT_COLUMNS = 0x10
+FLAG_INHERIT_DEF_SORT = 0x40
+FLAG_INHERIT_EXPORT = 0x80
+TICKET_LINKED = 0x80  # Ticket::FLAG_LINKED: a linked child still shows in the queues
+
+# the line osTicket's own queues carry under their name (queue ids of a standard install)
+HINTS = {1: "All open tickets", 3: "Waiting for the customer", 4: "Past their due date",
+         5: "Assigned to you or your teams", 6: "Assigned to you", 7: "Assigned to your teams", 8: "Resolved and closed"}
+
+PERIODS = {"td": "Today", "yd": "Yesterday", "tw": "This Week", "tm": "This Month", "tq": "This Quarter",
+           "ty": "This Year", "lw": "Last Week", "lm": "Last Month", "lq": "Last Quarter", "ly": "Last Year"}
+
+COUNTS_SECONDS = 30  # osTicket caches the numbers next to the queues for 5 minutes; each worker here keeps them 30 s
+
+
+class Unsupported(Exception):
+    """A criterion this module cannot evaluate."""
+
+
+# ---------------------------------------------------------------------------------------------- the queues an agent has
+
+def _bits(qs):
+    return qs.annotate(is_public=F("flags").bitand(FLAG_PUBLIC), is_queue=F("flags").bitand(FLAG_QUEUE),
+                       is_disabled=F("flags").bitand(FLAG_DISABLED))
+
+
+def available(staff) -> list[Queue]:
+    """The queues the agent navigates by (public ones and the agent's own), not the disabled ones."""
+    qs = _bits(Queue.objects.all()).filter(
+        Q(staff_id=0, is_public__gt=0) | Q(is_queue__gt=0) | Q(staff_id=staff.pk), is_disabled=0)
+    return sorted(qs, key=lambda q: (q.parent_id or 0, q.sort or 999, q.title or ""))
+
+
+def display_title(queue: Queue) -> str:
+    return html.unescape(queue.title or "")  # titles are stored as HTML, like the PHP panel writes them
+
+
+def tree(staff) -> list[dict]:
+    rows = available(staff)
+    children: dict[int, list[Queue]] = {}
+    for q in rows:
+        children.setdefault(q.parent_id or 0, []).append(q)
+
+    def node(q: Queue) -> dict:
+        private = not q.flags & FLAG_QUEUE and bool(q.staff_id)
+        return {"id": q.pk, "name": display_title(q), "hint": "" if private else HINTS.get(q.pk, ""), "private": private,
+                "children": [node(c) for c in children.get(q.pk, [])]}
+
+    return [node(q) for q in children.get(0, []) if q.flags & FLAG_QUEUE]
+
+
+def saved_searches(staff) -> list[dict]:
+    rows = _bits(Queue.objects.filter(staff_id=staff.pk)).filter(is_queue=0).order_by("title")
+    return [{"id": q.pk, "name": display_title(q)} for q in rows]
+
+
+def find(staff, queue_id: int) -> Queue:
+    queue = next((q for q in available(staff) if q.pk == queue_id), None)
+    if queue is None:
+        raise Problem(404, "not-found", "No such queue")
+    return queue
+
+
+# ----------------------------------------------------------------------------------------------------------- criteria
+
+def _own_criteria(queue: Queue) -> list:
+    try:
+        data = json.loads(queue.config) if queue.config else {}
+    except ValueError:
+        raise Unsupported("unreadable configuration") from None
+    items = data.get("criteria", []) if isinstance(data, dict) else []
+    if not isinstance(items, list):
+        raise Unsupported("unreadable configuration")
+    return items
+
+
+def criteria_of(queue: Queue, everything: dict[int, Queue]) -> list:
+    """The queue's criteria, after those it inherits from its parents."""
+    inherited = []
+    parent = everything.get(queue.parent_id or 0)
+    if queue.flags & FLAG_INHERIT_CRITERIA and parent is not None and parent.pk != queue.pk:
+        inherited = criteria_of(parent, everything)
+    return inherited + _own_criteria(queue)
+
+
+def period_bounds(code: str, today: date) -> tuple[date, date]:
+    """Misc::date_range(): the first and last day of a named period, in the help desk's time zone."""
+    def month(y: int, m: int) -> tuple[date, date]:
+        return date(y, m, 1), date(y, m, calendar.monthrange(y, m)[1])
+
+    def back(y: int, m: int, n: int) -> tuple[int, int]:
+        index = y * 12 + (m - 1) - n
+        return index // 12, index % 12 + 1
+
+    def quarter(y: int, m: int) -> tuple[date, date]:
+        first = date(y, m, 1)
+        return first, month(*back(y, m, -2))[1]
+
+    y, m = today.year, today.month
+    if code == "td":
+        return today, today
+    if code == "yd":
+        return today - timedelta(1), today - timedelta(1)
+    if code == "tw":
+        start = today - timedelta(today.weekday())
+        return start, start + timedelta(6)
+    if code == "tm":
+        return month(y, m)
+    if code == "tq":
+        return quarter(y, m - (m - 1) % 3)
+    if code == "ty":
+        return date(y, 1, 1), date(y, 12, 31)
+    if code == "lw":
+        week_ago = today - timedelta(7)
+        start = week_ago - timedelta(week_ago.weekday() or 7)  # "last monday": strictly before, as PHP does
+        return start, start + timedelta(6)
+    if code == "lm":
+        return month(*back(y, m, 1))
+    if code == "lq":
+        return quarter(*back(y, m - (m - 1) % 3, 3))
+    if code == "ly":
+        return date(y - 1, 1, 1), date(y - 1, 12, 31)
+    raise Unsupported(f"period {code}")
+
+
+def help_desk_zone() -> ZoneInfo:
+    name = Config.objects.filter(namespace="core", key="default_timezone").values_list("value", flat=True).first()
+    try:
+        return ZoneInfo(name or "UTC")
+    except (KeyError, ValueError):
+        return ZoneInfo("UTC")
+
+
+def _period_q(field: str, code: str) -> Q:
+    zone = help_desk_zone()
+    first, last = period_bounds(code, timezone.now().astimezone(zone).date())
+    return Q(**{f"{field}__range": (datetime.combine(first, time.min, zone), datetime.combine(last, time(23, 59, 59), zone))})
+
+
+def _members(value) -> list[str]:
+    if not isinstance(value, dict):
+        raise Unsupported("a list of choices was expected")
+    return [str(k) for k in value]
+
+
+def _words(text: str) -> Q:
+    q = Q()
+    for word in str(text).split():
+        hits = ThreadEntry.objects.filter(Q(body__icontains=word) | Q(title__icontains=word)).values("thread_id")
+        threads = Thread.objects.filter(object_type="T", pk__in=hits).values("object_id")
+        q &= (Q(number__icontains=word) | Q(cdata__subject__icontains=word) | Q(user__name__icontains=word)
+              | Q(user__default_email__address__icontains=word) | Q(pk__in=threads))
+    return q
+
+
+def _assignee(staff, method: str, value) -> Q:
+    if method in ("assigned", "!assigned"):
+        none = Q(team_id=0, staff_id=0)
+        return ~none if method == "assigned" else none
+    if method not in ("includes", "!includes"):
+        raise Unsupported(f"assignee {method}")
+    agents, teams = [], []
+    for key in _members(value):
+        if key[0] == "M":
+            agents.append(staff.pk)
+        elif key[0] == "s" and key[1:].isdigit():
+            agents.append(int(key[1:]))
+        elif key[0] == "T":
+            teams += team_ids(staff)
+        elif key[0] == "t" and key[1:].isdigit():
+            teams.append(int(key[1:]))
+    wanted = Q(pk__in=[])
+    if teams:
+        wanted = Q(team_id__in=teams)
+    if agents:
+        wanted = (wanted | Q(staff_id__in=agents)) if teams else Q(staff_id__in=agents)
+    return ~wanted if method == "!includes" else wanted
+
+
+CHOICES = {"status__id": "status_id", "dept_id": "dept_id", "topic_id": "topic_id", "staff_id": "staff_id",
+           "team_id": "team_id", "source": "source", "priority": "cdata__priority", "status__state": "status__state"}
+INTEGERS = {"status_id", "dept_id", "topic_id", "staff_id", "team_id"}
+FLAGS = {"isoverdue": "isoverdue", "isanswered": "isanswered"}
+DATES = {"created": "created", "lastupdate": "lastupdate", "closed": "closed", "duedate": "duedate"}
+
+
+def criterion_q(staff, name: str, method: str | None, value) -> Q:
+    if name == ":keywords":
+        return _words(value)
+    if name in CHOICES:
+        if method not in ("includes", "!includes"):
+            raise Unsupported(f"{name} {method}")
+        column = CHOICES[name]
+        members = _members(value)
+        if column in INTEGERS:
+            if not all(m.isdigit() for m in members):
+                raise Unsupported(name)
+            members = [int(m) for m in members]
+        q = Q(**{f"{column}__in": members})
+        return ~q if method == "!includes" else q
+    if name == "assignee":
+        return _assignee(staff, method or "", value)
+    if name in FLAGS and method in ("set", "nset"):
+        return Q(**{FLAGS[name]: method == "set"})
+    if name == "isassigned" and method in ("set", "nset"):
+        return ~Q(team_id=0, staff_id=0) if method == "set" else Q(team_id=0, staff_id=0)
+    if name in DATES and method == "period" and value in PERIODS:
+        return _period_q(DATES[name], value)
+    if name == "number" and method in ("contains", "equal"):
+        return Q(number__icontains=str(value)) if method == "contains" else Q(number=str(value))
+    raise Unsupported(f"{name} {method}")
+
+
+def criteria_q(staff, criteria: list) -> Q:
+    q = Q()
+    for item in criteria:
+        if not isinstance(item, (list, tuple)) or len(item) != 3 or not isinstance(item[0], str):
+            raise Unsupported("unreadable criterion")
+        q &= criterion_q(staff, item[0], item[1], item[2])
+    return q
+
+
+def regular_tickets() -> Q:
+    """A queue lists a merged ticket's parent, not its children (a linked child still shows)."""
+    return Q(ticket_pid=None) | Q(GreaterThan(F("flags").bitand(TICKET_LINKED), 0))
+
+
+def queue_q(staff, queue: Queue) -> Q:
+    everything = {q.pk: q for q in available(staff)}
+    return criteria_q(staff, criteria_of(queue, everything)) & regular_tickets()
+
+
+# ---------------------------------------------------------------------------------------------------------- sorting
+
+SORT_FIELDS = {"created": "created", "lastupdate": "lastupdate", "updated": "updated", "closed": "closed",
+               "est_duedate": "est_duedate", "duedate": "duedate", "number": "number"}
+
+
+def default_ordering(staff, queue: Queue) -> list:
+    """The queue's default sort (a queue_sort row, maybe the parent's) as order_by() arguments."""
+    everything = {q.pk: q for q in available(staff)}
+    current = queue
+    while current.flags & FLAG_INHERIT_DEF_SORT and everything.get(current.parent_id or 0):
+        current = everything[current.parent_id]
+    sort = QueueSort.objects.filter(pk=current.default_sort_id).first() if current.default_sort_id else None
+    try:
+        names = json.loads(sort.columns) if sort and sort.columns else []
+    except ValueError:
+        names = []
+    out = []
+    for name in names:
+        descending, field = name.startswith("-"), name.lstrip("-")
+        if field == "cdata__priority":  # stored as the priority id in text; descending puts the most urgent first
+            urgency = Subquery(TicketPriority.objects.filter(pk=Cast(OuterRef("cdata__priority"), IntegerField()))
+                               .values("priority_urgency")[:1])
+            out.append(urgency.asc(nulls_last=True) if descending else urgency.desc(nulls_first=True))
+        elif field in SORT_FIELDS:
+            out.append(("-" if descending else "") + SORT_FIELDS[field])
+    return out
+
+
+def export_columns(staff, queue_id: int) -> list[tuple[str, str]] | None:
+    """The export columns (path, heading) of a queue: its own queue_export rows, or its parent's when it inherits
+    them. None means the standard export."""
+    from .exports import FIELDS  # late: exports imports this module
+
+    everything = {q.pk: q for q in available(staff)}
+    current = find(staff, queue_id)
+    while current.flags & FLAG_INHERIT_EXPORT and everything.get(current.parent_id or 0):
+        current = everything[current.parent_id]
+    standard = dict(FIELDS)
+    rows = QueueExport.objects.filter(queue_id=current.pk).order_by("sort", "pk")
+    return [(r.path, html.unescape(r.heading) if r.heading else standard.get(r.path, r.path)) for r in rows] or None
+
+
+# ----------------------------------------------------------------------------------------------- counts
+
+def counts(staff, fresh: bool = False) -> dict[str, int | None]:
+    key = f"queue-counts.{staff.pk}"
+    if not fresh and (hit := cache.get(key)) is not None:
+        return hit
+    rows = [q for q in available(staff) if q.flags & FLAG_QUEUE or q.staff_id == staff.pk]
+    everything = {q.pk: q for q in available(staff)}
+    aggregates, result = {}, {}
+    for q in rows:
+        try:
+            criteria = criteria_of(q, everything)
+            if any(c[0] == ":keywords" for c in criteria):  # osTicket shows these as "-" too
+                raise Unsupported("keywords")
+            aggregates[f"q{q.pk}"] = Count("pk", filter=criteria_q(staff, criteria) & regular_tickets(), distinct=True)
+        except Unsupported:
+            result[str(q.pk)] = None
+    if aggregates:
+        found = Ticket.objects.filter(visible_tickets(staff)).aggregate(**aggregates)
+        result.update({k[1:]: v for k, v in found.items()})
+    cache.set(key, result, COUNTS_SECONDS)
+    return result
+
+
+# ------------------------------------------------------------------------------------- the advanced search dialog
+
+def choices(staff) -> dict:
+    """What the advanced-search dialog offers (SearchOptions)."""
+    from . import actions  # late: actions imports modules that import this one
+
+    topics = [{"id": t.pk, "name": t.topic} for t in HelpTopic.objects.order_by("topic")]
+    return {
+        "statuses": [{"id": s.pk, "name": s.name} for s in TicketStatus.objects.filter(state__in=("open", "closed")).order_by("sort", "name")],
+        "departments": [{"id": d.pk, "name": d.name} for d in Department.objects.order_by("name") if not d.flags & actions.DEPT_ARCHIVED],
+        "topics": topics,
+        "priorities": [{"id": p.pk, "name": p.priority_desc} for p in TicketPriority.objects.order_by("priority_urgency")],
+        "sources": [{"id": k, "name": n} for k, n in Ticket.SOURCES],
+        "agents": [{"id": s.pk, "name": " ".join(filter(None, [s.firstname, s.lastname])) or s.username}
+                   for s in Staff.objects.filter(isactive=True, onvacation=False).order_by("firstname", "lastname")],
+        "teams": [{"id": t.pk, "name": t.name} for t in Team.objects.annotate(enabled=F("flags").bitand(1)).filter(enabled=1).order_by("name")],
+        "periods": [{"id": k, "name": v} for k, v in PERIODS.items()],
+    }
+
+
+def adv_to_criteria(staff, adv) -> list:
+    """The dialog's answers as osTicket criteria, keeping only values that exist in the choices (as the PHP does)."""
+    if not isinstance(adv, dict):
+        return []
+    available_choices = choices(staff)
+    out: list = []
+
+    def pick(key: str, field: str, options: str) -> None:
+        wanted = adv.get(key)
+        if not isinstance(wanted, list):
+            return
+        names = {str(o["id"]): o["name"] for o in available_choices[options]}
+        values = {str(v): names[str(v)] for v in wanted if str(v) in names}
+        if values:
+            out.append([field, "includes", values])
+
+    if isinstance(adv.get("keywords"), str) and adv["keywords"].strip():
+        out.append([":keywords", None, adv["keywords"].strip()])
+    if adv.get("state") in ("open", "closed"):
+        out.append(["status__state", "includes", {adv["state"]: adv["state"].capitalize()}])
+    pick("status", "status__id", "statuses")
+    pick("dept", "dept_id", "departments")
+    pick("topic", "topic_id", "topics")
+    pick("priority", "priority", "priorities")
+    pick("source", "source", "sources")
+    pick("agent", "staff_id", "agents")
+    pick("team", "team_id", "teams")
+    for key, field in (("overdue", "isoverdue"), ("answered", "isanswered"), ("assigned", "isassigned")):
+        if adv.get(key) in ("set", "nset"):
+            out.append([field, adv[key], None])
+    for key, field in (("created", "created"), ("updated", "lastupdate"), ("closed", "closed"), ("due", "duedate")):
+        if adv.get(key) in PERIODS:
+            out.append([field, "period", adv[key]])
+    return out
+
+
+def search_q(staff, criteria: list) -> Q:
+    try:
+        return criteria_q(staff, criteria) & regular_tickets()
+    except Unsupported as why:
+        raise serializers.ValidationError({"queue": [f"This search uses a criterion that is not supported yet ({why})."]}) from None
+
+
+def queue_filter(staff, queue: Queue) -> Q:
+    try:
+        return queue_q(staff, queue)
+    except Unsupported as why:
+        raise serializers.ValidationError({"queue": [f"This queue uses a criterion that is not supported yet ({why})."]}) from None
+
+
+# ---------------------------------------------------------------------------------------------- saved searches
+
+def create_saved_search(staff, name: str, criteria: list) -> Queue:
+    title = html.escape(name, quote=True)
+    if Queue.objects.filter(title=title, parent_id=0, staff_id=staff.pk).exists():
+        raise serializers.ValidationError({"name": ["A saved search with this name exists."]})
+    now = timezone.now()
+    with transaction.atomic():
+        queue = Queue.objects.create(
+            parent=None, columns_id=None, default_sort=None, flags=FLAG_INHERIT_COLUMNS, staff=staff, sort=0, title=title,
+            config=json.dumps({"criteria": criteria, "conditions": []}), filter=None, root="T", path="", created=now, updated=now)
+        queue.path = str(queue.pk)
+        queue.save(update_fields=["path"])
+    return queue
+
+
+def delete_saved_search(staff, queue_id: int) -> None:
+    queue = _bits(Queue.objects.filter(pk=queue_id, staff_id=staff.pk)).filter(is_queue=0).first()
+    if queue is None:
+        raise Problem(404, "not-found", "No such saved search")
+    with transaction.atomic():
+        for model in (QueueColumns, QueueSorts, QueueConfig):
+            model.objects.filter(queue_id=queue.pk).delete()
+        QueueExport.objects.filter(queue_id=queue.pk).delete()
+        queue.delete()
+

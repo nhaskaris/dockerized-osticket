@@ -34,6 +34,9 @@ Read this first when picking the work up again. Details are in `README.md`; rout
 |
 +-- My profile               api/profile.py
 |     GET/PATCH /me/profile (settings + picker options), PUT /me/avatar
++-- Queues and look-ups     api/queues.py, queue_views.py, lookups.py
+|     GET /queues, /queues/counts, GET /tickets?queue=|adv=, /tickets/search-options, saved searches (POST/DELETE),
+|     per-queue CSV export columns, GET /departments, /users/lookup, /directory/agents
 +-- Ticket extras            api/exports.py
 |     GET /tickets/export (CSV of the list), /tickets/{id}/print (PDF, fpdf2), /tickets/{id}/archive (ZIP)
 +-- Staff alerts, webhooks   api/mail/alerts.py, webhooks.py, hooks.py (manage.py process_webhooks retries)
@@ -47,7 +50,7 @@ Read this first when picking the work up again. Details are in `README.md`; rout
 |
 +-- Database rights          api/grants.py (the one list), manage.py check_grants [--sql|--warn], tools/apply-grants.sh
 +-- Data model               osticket/models/  (every ost_ table; LegacyForeignKey: 0 = none, write None not 0)
-+-- Tests                    tests/  (sqlite via config.settings_test; 397 passing)
++-- Tests                    tests/  (sqlite via config.settings_test; 421 passing)
 ```
 
 ## Not done yet

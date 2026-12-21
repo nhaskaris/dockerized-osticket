@@ -28,7 +28,7 @@ from osticket.models import (
     Ticket,
 )
 
-from . import fields, files
+from . import fields, files, queues
 from .actions import FLAG_COMBINE, FLAG_LINKED, FLAG_SEPARATE
 from .mail.text import html_to_text
 from .permissions import ticket_permissions
@@ -78,10 +78,16 @@ def delimiter(request) -> str:
 
 # ---- CSV of a ticket list -------------------------------------------------------------------------------------
 
-HEADERS = ["Ticket Number", "First Message", "Date Created", "Subject", "From", "From Email", "Priority", "Department",
-           "Help Topic", "Source", "Current Status", "Last Updated", "SLA Due Date", "Due Date", "Closed Date", "Overdue",
-           "Merged", "Linked", "Answered", "Agent Assigned", "Team Assigned", "Thread Count", "Reopen Count",
-           "Attachment Count", "Task Count"]
+# the export fields of osTicket (path in the queue's export list -> heading), in the order of the standard export
+FIELDS = [("number", "Ticket Number"), ("first_message", "First Message"), ("created", "Date Created"),
+          ("cdata__subject", "Subject"), ("user__name", "From"), ("user__emails__address", "From Email"),
+          ("cdata__priority", "Priority"), ("dept_id", "Department"), ("topic_id", "Help Topic"), ("source", "Source"),
+          ("status__id", "Current Status"), ("lastupdate", "Last Updated"), ("est_duedate", "SLA Due Date"),
+          ("duedate", "Due Date"), ("closed", "Closed Date"), ("isoverdue", "Overdue"), ("merged", "Merged"),
+          ("linked", "Linked"), ("isanswered", "Answered"), ("staff_id", "Agent Assigned"), ("team_id", "Team Assigned"),
+          ("thread_count", "Thread Count"), ("reopen_count", "Reopen Count"), ("attachment_count", "Attachment Count"),
+          ("task_count", "Task Count")]
+HEADERS = [heading for _, heading in FIELDS]
 
 
 def counts(tickets: list[Ticket]) -> dict[str, dict[int, int | str]]:
@@ -108,7 +114,13 @@ def counts(tickets: list[Ticket]) -> dict[str, dict[int, int | str]]:
     return out
 
 
-def csv_rows(tickets: list[Ticket], staff: Staff):
+def yes(value) -> str:
+    return "Yes" if value else "No"
+
+
+def csv_rows(tickets: list[Ticket], staff: Staff, paths: list[str] | None = None):
+    """One list of cells per ticket, for the given export paths (default: the standard export). A path of a custom
+    form field (cdata__...) that is not modelled here gives an empty cell."""
     prio = priorities()
     extra = counts(tickets)
     for t in tickets:
@@ -118,17 +130,23 @@ def csv_rows(tickets: list[Ticket], staff: Staff):
         except ValueError:
             priority = None
         user = t.user
-        yield [
-            t.number or "", extra["first"].get(t.pk, ""), stamp(t.created, staff, True), (cdata.subject if cdata else "") or "",
-            user.name if user else "", user.default_email.address if user and user.default_email else "",
-            priority.priority_desc if priority else "", t.dept.name if t.dept else "", t.topic.topic if t.topic else "",
-            t.source or "", t.status.name if t.status else "", stamp(t.lastupdate, staff, True), stamp(t.est_duedate, staff, True),
-            stamp(t.duedate, staff, True), stamp(t.closed, staff, True), "Yes" if t.isoverdue else "No",
-            "Yes" if t.flags & (FLAG_COMBINE | FLAG_SEPARATE) else "No", "Yes" if t.flags & FLAG_LINKED else "No", "Yes" if t.isanswered else "No",
-            " ".join(filter(None, [t.staff.firstname, t.staff.lastname])) if t.staff else "", t.team.name if t.team else "",
-            extra["threads"].get(t.pk, 0), extra["reopen"].get(t.pk, 0), extra["attachments"].get(t.pk, 0),
-            extra["tasks"].get(t.pk, 0),
-        ]
+        values = {
+            "number": t.number or "", "first_message": extra["first"].get(t.pk, ""), "created": stamp(t.created, staff, True),
+            "cdata__subject": (cdata.subject if cdata else "") or "", "user__name": user.name if user else "",
+            "user__emails__address": user.default_email.address if user and user.default_email else "",
+            "cdata__priority": priority.priority_desc if priority else "", "dept_id": t.dept.name if t.dept else "",
+            "topic_id": t.topic.topic if t.topic else "", "source": t.source or "",
+            "status__id": t.status.name if t.status else "", "lastupdate": stamp(t.lastupdate, staff, True),
+            "est_duedate": stamp(t.est_duedate, staff, True), "duedate": stamp(t.duedate, staff, True),
+            "closed": stamp(t.closed, staff, True), "isoverdue": yes(t.isoverdue),
+            "merged": yes(t.flags & (FLAG_COMBINE | FLAG_SEPARATE)), "linked": yes(t.flags & FLAG_LINKED),
+            "isanswered": yes(t.isanswered),
+            "staff_id": " ".join(filter(None, [t.staff.firstname, t.staff.lastname])) if t.staff else "",
+            "team_id": t.team.name if t.team else "", "thread_count": extra["threads"].get(t.pk, 0),
+            "reopen_count": extra["reopen"].get(t.pk, 0), "attachment_count": extra["attachments"].get(t.pk, 0),
+            "task_count": extra["tasks"].get(t.pk, 0),
+        }
+        yield [values.get(path, "") for path in (paths or [p for p, _ in FIELDS])]
 
 
 class Echo:
@@ -136,26 +154,30 @@ class Echo:
         return value
 
 
-def csv_stream(qs, staff: Staff, sep: str):
+def csv_stream(qs, staff: Staff, sep: str, columns: list[tuple[str, str]] | None = None):
+    columns = columns or FIELDS
+    paths = [path for path, _ in columns]
     writer = csv.writer(Echo(), delimiter=sep, quoting=csv.QUOTE_MINIMAL)
-    yield "\ufeff" + writer.writerow(HEADERS)
+    yield "\ufeff" + writer.writerow([safe_cell(heading) for _, heading in columns])
     batch: list[Ticket] = []
     for ticket in qs.iterator(chunk_size=CHUNK):
         batch.append(ticket)
         if len(batch) == CHUNK:
-            yield from (writer.writerow([safe_cell(c) if isinstance(c, str) else c for c in row]) for row in csv_rows(batch, staff))
+            yield from (writer.writerow([safe_cell(c) if isinstance(c, str) else c for c in row]) for row in csv_rows(batch, staff, paths))
             batch = []
     if batch:
-        yield from (writer.writerow([safe_cell(c) if isinstance(c, str) else c for c in row]) for row in csv_rows(batch, staff))
+        yield from (writer.writerow([safe_cell(c) if isinstance(c, str) else c for c in row]) for row in csv_rows(batch, staff, paths))
 
 
 class TicketExport(APIView):
-    """GET /tickets/export: the list of GET /tickets (same status, assignee, q and ordering), every page, as CSV."""
+    """GET /tickets/export: the list of GET /tickets (same queue, adv, status, assignee, q and ordering), every page, as
+    CSV, with the export columns of the queue when one is given (else the standard ones)."""
 
     def get(self, request):
         staff = request.user.staff
         qs = list_queryset(staff, request.query_params)
-        response = StreamingHttpResponse(csv_stream(qs, staff, delimiter(request)), content_type="text/csv; charset=utf-8")
+        columns = queues.export_columns(staff, int(request.query_params["queue"])) if request.query_params.get("queue", "").isdigit() else None
+        response = StreamingHttpResponse(csv_stream(qs, staff, delimiter(request), columns), content_type="text/csv; charset=utf-8")
         response["Content-Disposition"] = f'attachment; filename="Tickets-{datetime.now(UTC):%Y%m%d}.csv"'
         response["X-Content-Type-Options"] = "nosniff"
         response["Cache-Control"] = "private, no-store"
