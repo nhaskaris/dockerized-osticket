@@ -529,3 +529,4 @@ def mark_overdue(ticket: Ticket, staff: Staff) -> None:
     ticket.updated = timezone.now()
     ticket.save()
     log_event(ticket, staff, "overdue")
+    notify_staff("overdue", ticket, staff)

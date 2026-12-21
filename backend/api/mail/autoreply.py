@@ -5,7 +5,8 @@ from email.utils import formataddr, formatdate, getaddresses
 
 from osticket.models import Email, Ticket, TicketCdata, User
 
-from . import smtp
+from .. import syslog
+from . import alerts, smtp
 from .messageid import message_id
 from .notices import (
     ThreadEntry,
@@ -31,7 +32,7 @@ def _from_address(ticket: Ticket) -> Email | None:
     return sending_address(dept)
 
 
-def _send(ticket: Ticket, code: str, recipient: User, entry: ThreadEntry, *, incoming: dict) -> bool:
+def _send(ticket: Ticket, code: str, recipient: User, entry: ThreadEntry | None, *, incoming: dict) -> bool:
     dept = ticket.dept
     sender, template = _from_address(ticket), template_for(dept, code)
     if sender is None or template is None or recipient.default_email is None:
@@ -42,10 +43,11 @@ def _send(ticket: Ticket, code: str, recipient: User, entry: ThreadEntry, *, inc
     scope.update({
         "recipient": {"name": NameValue(recipient.name), "ticket_link": ticket_link(ticket, recipient, with_token=True)},
         "signature": Raw((dept.signature or "") if dept and dept.ispublic else ""),
-        "message": entry_html(entry),
+        "message": entry_html(entry) if entry else Raw(""),
     })
     body = render(template.body, scope, is_html=True)
-    mid = message_id(sender.email, utype="U", user_id=recipient.pk, entry_id=entry.pk, thread_id=entry.thread_id)
+    mid = message_id(sender.email, utype="U", user_id=recipient.pk, entry_id=entry.pk if entry else 0,
+                     thread_id=entry.thread_id if entry else 0)
     message = EmailMessage()
     message["From"] = formataddr((sender.name, sender.email))
     message["To"] = formataddr((recipient.name, address))
@@ -112,3 +114,23 @@ def _filter_email(action, ticket: Ticket, name: str, address: str) -> bool:
         message.add_alternative(body, subtype="html")
         sent = smtp.send(sender.pk, message, [to], sender.email) or sent
     return sent
+
+
+def open_limit(ticket: Ticket, owner: User, limit: int, *, send_notice: bool) -> None:
+    """Ticket::onOpenLimit(): the requester just reached the most open tickets allowed. Always a warning in the system log
+    (and a mail to the admin); with "Overlimit notice" on, the requester is told too and the admin gets a second note."""
+    address = owner.default_email.address if owner.default_email else ""
+    syslog.warning(f"Maximum Open Tickets Limit ({address})", f"Maximum open tickets ({limit}) reached for {address}")
+    if not send_notice or config("overlimit_notice_active", "0") in ("0", ""):
+        return
+    _safely("Overlimit notice", ticket, lambda: _send(ticket, "ticket.overlimit", owner, None, incoming={}))
+    count = Ticket.objects.filter(user=owner, status__state="open").count()
+    alerts.alert_admin("Overlimit Notice", f"Maximum open tickets reached for {address}.\nOpen tickets: {count}\n"
+                       f"Max allowed: {limit}\n\nNotice sent to the user.")
+
+
+def check_open_limit(ticket: Ticket, owner: User, *, send_notice: bool) -> None:
+    """After a ticket is created: Ticket::create() notices when the owner has just reached the limit (not when over it)."""
+    limit = int(config("max_open_tickets", "0") or 0)
+    if limit > 0 and Ticket.objects.filter(user=owner, status__state="open").count() == limit:
+        open_limit(ticket, owner, limit, send_notice=send_notice)

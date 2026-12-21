@@ -39,15 +39,17 @@ Read this first when picking the work up again. Details are in `README.md`; rout
 +-- Staff alerts, webhooks   api/mail/alerts.py, webhooks.py, hooks.py (manage.py process_webhooks retries)
 |     new ticket, assignment, transfer, note/reply activity; ticket.created/closed, staff.reply/note
 +-- Incoming e-mail          api/mail/fetch.py, intake.py, parse.py, mailbox.py, autoreply.py (manage.py fetch_mail --loop 60)
+|     open-tickets limit (system log + overlimit notice), collaborator notice (api/mail/notices.py; for non-mail origins)
++-- Overdue                  api/overdue.py (manage.py check_overdue --loop 300), alert in api/mail/alerts.py, api/syslog.py
 +-- E-mail                   api/mail/
 |     reply mail + new-ticket notice (ticket.reply / ticket.notice templates), attachments, SMTP send,
 |     osTicket Message-IDs and access-token links, template variables
 |
 +-- Data model               osticket/models/  (every ost_ table; LegacyForeignKey: 0 = none, write None not 0)
-+-- Tests                    tests/  (sqlite via config.settings_test; 363 passing)
++-- Tests                    tests/  (sqlite via config.settings_test; 387 passing)
 ```
 
 ## Not done yet
-- E-mail: overdue alert (cron), collaborator notices about a user's message, "ticket limit reached" notice.
+- E-mail: nothing planned is missing; the collaborator notice only fires for messages that do not come by mail (portal/API, not ported).
 - Areas: tasks, users and organizations, knowledge base + canned-response management, admin and settings, issues, client portal.
 - Cross-cutting: openapi.yaml + drift test, React screens on /api/v1, language handling (error codes, per-user language), the single production switch.

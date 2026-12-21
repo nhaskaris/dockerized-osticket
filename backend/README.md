@@ -173,12 +173,28 @@ Built so far, following `docs/rest-api.md` (errors are `application/problem+json
     headers; a close that comes with a reply is sent after the reply. Failed deliveries are kept in `webhook_delivery`
     and retried by `python manage.py process_webhooks` (`--loop 60` keeps it running); this takes over from the PHP cron
     and must run in production.
-- **Not done on purpose**: the notice to collaborators about a user's message and the "ticket limit reached" notice to
-  the requester. Plugin signals have no counterpart here. Still open: the overdue alert (a cron job in the PHP code).
+- **Overdue** (`api/overdue.py`, `api/mail/alerts.py`): `python manage.py check_overdue --loop 300` (one pass without
+  `--loop`) replaces `Ticket::checkOverdue()` of the PHP cron: open tickets not flagged yet whose own due date, or without
+  one the SLA date, has passed get the overdue flag and an `overdue` event, at most 100 per pass. Then the "Stale Ticket
+  Alert" (`ticket.overdue` template) goes, from the department's address, to the assignee or the assigned team (the
+  department's members when nobody has the ticket) and the manager, following the `Overdue alert` settings of Admin
+  Panel > Settings > Alerts; an SLA with "disable overdue alerts" sends none. A manager flagging a ticket by hand
+  (`PATCH is_overdue`) sends the same alert. Run it as a second process like `fetch_mail`; it takes over from the PHP cron.
+- **Notice to collaborators** (`notices.notify_collaborators`, `collaborator_message_notice`): the `ticket.activity.notice`
+  mail to the owner and the other collaborators about a message, as `Ticket::notifyCollaborators()`; the writer is left out
+  and the owner is greeted by name unless they were on the original mail. It applies when "Notify collaborators on a new
+  message" is on and the message did **not** come by e-mail (the sender's mail program already copied them), so nothing
+  calls it yet: the incoming mail path checks the rule and does nothing. It starts to matter with the client portal or an
+  API that posts messages.
+- **Open tickets limit** (`autoreply.check_open_limit`): when a new ticket brings the requester to exactly the limit, a
+  warning is written to the system log (needs `log_level` 2 or more) and mailed to the admin address, and, with "Overlimit
+  notice" on and the ticket not opened by an agent or answered with a canned reply, the requester gets the
+  `ticket.overlimit` mail and the admin a second "Overlimit Notice". A mail refused for being over the limit is written to
+  the system log as "Ticket denied - <address>" (no mail to the admin).
 - **Grants** (besides SELECT everywhere): INSERT, UPDATE, DELETE on `ticket`, `thread`, `thread_entry`,
   `thread_collaborator`, `thread_entry_merge`, `form_entry`, `form_entry_values`, `ticket__cdata`, `lock`; INSERT and
   DELETE on `attachment`; INSERT on `file`, `file_chunk`, `user_email`; INSERT and UPDATE on `user`, `thread_event`;
-  INSERT and DELETE on `thread_referral`; DELETE on `thread_entry_email` and `draft`; UPDATE on `sequence`; INSERT, UPDATE and DELETE on `webhook_delivery`; INSERT and DELETE on `filter_rule`, INSERT on `filter` and `filter_action` (ban list); INSERT on `thread_entry_email`; UPDATE on `email_account` (mail fetching); INSERT on `user_email`, `user`, `form_entry`, `form_entry_values` for senders that are new.
+  INSERT and DELETE on `thread_referral`; DELETE on `thread_entry_email` and `draft`; UPDATE on `sequence`; INSERT, UPDATE and DELETE on `webhook_delivery`; INSERT and DELETE on `filter_rule`, INSERT on `filter` and `filter_action` (ban list); INSERT on `thread_entry_email`; INSERT on `syslog` (the system log); UPDATE on `email_account` (mail fetching); INSERT on `user_email`, `user`, `form_entry`, `form_entry_values` for senders that are new.
 
 ### My profile (`api/profile.py`)
 

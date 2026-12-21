@@ -3,6 +3,7 @@ import logging
 from email.message import EmailMessage
 from email.utils import formataddr, formatdate
 
+from django.conf import settings
 from django.db.models import Q
 
 from osticket.models import (
@@ -28,6 +29,7 @@ from .notices import (
     config,
     entry_html,
     full_name,
+    sending_address,
     template_for,
     ticket_scope,
 )
@@ -38,6 +40,7 @@ log = logging.getLogger("api.alerts")
 
 ALERTS_DISABLED, ALERTS_DEPT_AND_EXTENDED = 2, 1
 ACCESS_ALERTS, TEAM_NO_ALERTS, TEAM_MEMBER_ALERTS = 0x1, 0x2, 0x1
+SLA_NO_ALERTS = 0x4  # Sla::FLAG_NOALERTS: "disable overdue alerts"
 
 
 def on(key: str) -> bool:
@@ -89,8 +92,8 @@ def last_respondent(ticket: Ticket) -> Staff | None:
 
 
 def deliver(ticket: Ticket, code: str, recipients: list, actor: Staff, extra: dict, entry: ThreadEntry | None = None,
-            skip: set | None = None) -> int:
-    sender, template = alert_sender(), template_for(ticket.dept, code)
+            skip: set | None = None, sender: Email | None = None) -> int:
+    sender, template = sender or alert_sender(), template_for(ticket.dept, code)
     if sender is None or template is None:
         log.error("Alert %s of ticket %s not mailed: no alert address or template", code, ticket.pk)
         return 0
@@ -249,3 +252,42 @@ def new_message(ticket: Ticket, actor: Staff, message: ThreadEntry) -> None:
         deliver(ticket, "message.alert", recipients, actor, extra, message)
 
     _safely("New message alert", ticket, job)
+
+
+def overdue(ticket: Ticket, actor: Staff, comments: str = "") -> None:
+    """Ticket::onOverdue(): the "Stale Ticket Alert" to the assignee (or the department when nobody has the ticket) and
+    the manager. Sent from the department's address, not the alert address; an SLA can switch it off."""
+    def job():
+        sla, dept = ticket.sla, ticket.dept
+        if (sla is not None and sla.flags & SLA_NO_ALERTS) or not on("overdue_alert_active") or not dept_members(dept):
+            return
+        recipients = []
+        if (ticket.staff_id or ticket.team_id) and on("overdue_alert_assigned"):
+            recipients += [ticket.staff] if ticket.staff_id else team_members(ticket.team)
+        elif on("overdue_alert_dept_members") and not (ticket.staff_id or ticket.team_id):
+            recipients += dept_members(dept)
+        if on("overdue_alert_dept_manager") and dept.manager_id:
+            recipients.append(dept.manager)
+        deliver(ticket, "ticket.overdue", recipients, actor, {"comments": Raw(comments)}, sender=sending_address(dept))
+
+    _safely("Overdue alert", ticket, job)
+
+
+def alert_admin(subject: str, text: str) -> bool:
+    """osTicket::alertAdmin(): a plain-text mail to the admin address from the alert address."""
+    admin, sender = config("admin_email"), alert_sender()
+    if not admin or sender is None or not settings.OST_MAIL_ENABLED:
+        return False
+    message = EmailMessage()
+    message["From"] = formataddr((sender.name, sender.email))
+    message["To"] = admin
+    message["Subject"] = " ".join(subject.split())
+    message["Date"] = formatdate(localtime=False)
+    message["X-Mailer"] = "osTicket Mailer"
+    message["Auto-Submitted"] = "auto-generated"
+    message.set_content(f"{text}\n\n{config('helpdesk_url')}")
+    try:
+        return smtp.send(sender.pk, message, [admin], sender.email)
+    except Exception:  # noqa: BLE001 - an alert must never break what triggered it
+        log.exception("Could not mail the admin alert %r", subject)
+        return False

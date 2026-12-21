@@ -24,11 +24,11 @@ from osticket.models import (
     UserEmail,
 )
 
-from .. import actions, banlist, create, files, filters, webhooks
+from .. import actions, banlist, create, files, filters, syslog, webhooks
 from .. import permissions as perm
 from .. import sla as sla_module
 from ..problems import Problem
-from . import autoreply
+from . import autoreply, notices
 from .alerts import can_see
 from .messageid import decode
 from .notices import system_actor
@@ -41,7 +41,12 @@ TICKET_NUMBER = re.compile(r"#(\w[\w\-./]*\w|\w)")
 
 
 class Denied(Exception):
-    """The mail is refused on purpose; it still counts as processed so it leaves the mailbox."""
+    """The mail is refused on purpose; it still counts as processed so it leaves the mailbox. `log` is a (title, text)
+    for the system log, written after the failed transaction is rolled back."""
+
+    def __init__(self, message: str, log: tuple[str, str] | None = None):
+        super().__init__(message)
+        self.log = log
 
 
 @dataclass
@@ -56,8 +61,10 @@ def process(raw: bytes, email_id: int | None) -> Result:
     try:
         with transaction.atomic(), webhooks.held():
             return _process(inc, email_id)
-    except Denied:
+    except Denied as denied:
         _remember(None, inc, email_id)
+        if denied.log:
+            syslog.warning(*denied.log, alert=False)
         raise
 
 
@@ -189,6 +196,9 @@ def _continue(ticket: Ticket, parent: ThreadEntry | None, sender: dict, passive:
     if not (passive or inc.bounce or inc.auto_reply or _is_system_address(inc.email)):
         actions.after_commit(lambda: autoreply.new_message(ticket, entry, user, _headers(inc)))
         actions.notify_staff("new_message", ticket, system, entry)
+        # Ticket::postMessage() tells the collaborators of a message that came in some other way than e-mail; a mail already
+        # reached them from the sender's own program, so for this origin it does nothing
+        actions.after_commit(lambda: notices.collaborator_message_notice(ticket, entry, "email"))
     return Result("message", ticket, entry)
 
 
@@ -222,7 +232,8 @@ def _open(inc: Incoming, email_id: int | None) -> Result:
     existing = UserEmail.objects.filter(address__iexact=address).select_related("user").first()
     limit = int(actions.core_config("max_open_tickets", 0) or 0)
     if limit and existing and Ticket.objects.filter(user=existing.user, status__state="open").count() >= limit:
-        raise Denied(f"Max open tickets ({limit}) reached for {address}")
+        raise Denied(f"Max open tickets ({limit}) reached for {address}",
+                     log=(f"Ticket denied - {address}", f"Max open tickets ({limit}) reached for {address}"))
     if existing is None and not actions.core_flag("accept_unregistered_email", True) and not create.org_for_domain(address.split("@", 1)[1]):
         raise Denied(f"Ticket rejected ({address}) (unregistered client)")
     user = _user_for(inc, address, name)
@@ -284,4 +295,5 @@ def _open(inc: Incoming, email_id: int | None) -> Result:
     if not inc.bounce:
         actions.notify_staff("new_ticket", ticket, system, first)
     actions.after_commit(lambda: autoreply.filter_emails(outcome, ticket, name or user.name, address))
+    actions.after_commit(lambda: autoreply.check_open_limit(ticket, user, send_notice=autorespond))
     return Result("ticket", ticket, first)

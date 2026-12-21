@@ -337,6 +337,7 @@ def _create(staff: Staff, data: dict, ip: str) -> Ticket:
     done = Ticket.objects.get(pk=ticket.pk)
     done.reply_entry = reply
     done.first_message = first
+    after_commit(lambda: autoreply.check_open_limit(done, user, send_notice=False))  # an agent's ticket: logged, nobody is mailed
     return done
 
 

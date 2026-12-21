@@ -118,13 +118,16 @@ def full_name(staff: Staff) -> str:
 
 def ticket_scope(ticket: Ticket, owner, staff: Staff, owner_email: str, dept, cdata) -> dict:
     return {
+        "url": config("helpdesk_url").rstrip("/"),
         "company": company(),
         "staff": {"name": NameValue(full_name(staff)), "email": staff.email or "", "phone": staff.phone or ""},
         "poster": {"name": NameValue(full_name(staff))},
         "ticket": {
             "id": ticket.pk, "number": ticket.number or "", "subject": (cdata.subject if cdata else "") or "",
             "name": NameValue(owner.name if owner else ""), "email": owner_email,
-            "status": ticket.status.name if ticket.status else "", "dept": {"name": dept.name if dept else ""},
+            "status": ticket.status.name if ticket.status else "",
+            "dept": {"name": dept.name if dept else "",
+                     "manager": {"name": NameValue(full_name(dept.manager) if dept and dept.manager_id else "")}},
             "source": ticket.source or "", "staff_link": f"{config('helpdesk_url').rstrip('/')}/scp/tickets.php?id={ticket.pk}",
         },
     }
@@ -143,6 +146,83 @@ def send_new_ticket_notice(ticket: Ticket, message: ThreadEntry, response: Threa
     return _safely("New ticket notice", ticket, lambda: _deliver(
         ticket, message.thread, "ticket.notice", message, staff, signature=signature, reply_to=reply_to,
         scope_extra=extra, attachments_of=[e for e in (message, response) if e]))
+
+
+def collaborator_message_notice(ticket: Ticket, entry: ThreadEntry, origin: str, *, alerts: bool = True,
+                                autorespond: bool = True) -> bool:
+    """The check in Ticket::postMessage(): "Notify collaborators on a new message" is on, and the message did not
+    arrive by e-mail (the sender's own mail program already copied the collaborators)."""
+    if not (alerts and autorespond) or config("message_autoresponder_collabs", "0") in ("0", "") or origin.lower() == "email":
+        return False
+    return notify_collaborators(ticket, entry)
+
+
+def notify_collaborators(ticket: Ticket, entry: ThreadEntry, *, signature: str = "") -> bool:
+    """Ticket::notifyCollaborators(): tell the owner and the collaborators, except the person who wrote it, about a message
+    ("ticket.activity.notice"). Never raises."""
+    return _safely("Collaborator notice", ticket, lambda: _notify_collaborators(ticket, entry, signature))
+
+
+def _already_addressed(entry: ThreadEntry) -> set[str]:
+    try:
+        data = json.loads(entry.recipients or "{}")
+    except ValueError:
+        return set()
+    found = set()
+    for group in (data.values() if isinstance(data, dict) else []):
+        for text in (group.values() if isinstance(group, dict) else []):
+            found.add(text.rsplit("<", 1)[-1].strip(" >").lower())
+    return found
+
+
+def _notify_collaborators(ticket: Ticket, entry: ThreadEntry, signature: str) -> bool:
+    thread, dept, owner = entry.thread, ticket.dept, ticket.user
+    if owner is None or owner.default_email is None:
+        return False
+    sender, template = sending_address(dept), template_for(dept, "ticket.activity.notice")
+    if sender is None or template is None:
+        log.error("Ticket %s: collaborators not told: no sending address or no ticket.activity.notice template", ticket.pk)
+        return False
+    poster = entry.user
+    poster_address = (poster.default_email.address if poster and poster.default_email else "").lower()
+    skip = _already_addressed(entry)
+    to = [] if owner.pk == entry.user_id else [(owner.name, owner.default_email.address)]
+    cc = [(c.user.name, c.user.default_email.address)
+          for c in ThreadCollaborator.objects.filter(thread=thread).select_related("user", "user__default_email")
+          if c.flags & COLLAB_ACTIVE and c.user and c.user.default_email and c.user_id != entry.user_id]
+    if not to and not cc:
+        return True
+    owner_address = owner.default_email.address.lower()
+    greet_owner = owner_address != poster_address and owner_address not in skip
+    cdata = TicketCdata.objects.filter(ticket=ticket).first()
+    scope = ticket_scope(ticket, owner, system_actor(), owner.default_email.address, dept, cdata)
+    scope.update({
+        "poster": {"name": NameValue((poster.name if poster else "") or "A collaborator")},
+        "message": entry_html(entry),
+        "signature": Raw(signature),
+        "recipient": {"name": NameValue(owner.name if greet_owner else "Collaborator"),
+                      "ticket_link": ticket_link(ticket, owner, with_token=len(to) + len(cc) == 1)},
+    })
+    mid = message_id(sender.email, utype="M", user_id=0, entry_id=entry.pk, thread_id=thread.pk)
+    body = f'<div style="display:none"\n class="mid-{mid}"></div>' + render(template.body, scope, is_html=True)
+    message = EmailMessage()
+    message["From"] = formataddr((sender.name, sender.email))
+    message["To"] = ", ".join(formataddr(a) for a in (to or cc))
+    if to and cc:
+        message["Cc"] = ", ".join(formataddr(a) for a in cc)
+    message["Subject"] = " ".join(render(template.subject, scope, is_html=False).split())
+    message["Date"] = formatdate(localtime=False)
+    message["Message-ID"] = f"<{mid}>"
+    message["X-Mailer"] = "osTicket Mailer"
+    message.set_content(html_to_text(body) + f"\nRef-Mid: {mid}\n")
+    if config("enable_richtext", "1") not in ("0", ""):
+        message.add_alternative(body, subtype="html")
+    if config("email_attachments", "1") not in ("0", ""):
+        for att in Attachment.objects.filter(type="H", object_id=entry.pk, inline=0).select_related("file"):
+            mime, _, sub = (att.file.type or "application/octet-stream").partition("/")
+            message.add_attachment(files.content(att.file), maintype=mime or "application", subtype=sub or "octet-stream",
+                                   filename=att.name or att.file.name)
+    return smtp.send(sender.pk, message, [a for _, a in to + cc], sender.email)
 
 
 def _safely(what: str, ticket: Ticket, send) -> bool:
