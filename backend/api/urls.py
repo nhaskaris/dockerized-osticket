@@ -1,18 +1,23 @@
 from django.urls import path
 
-from . import ticket_views, views
+from . import exports, profile, ticket_views, views
 
 urlpatterns = [
     path("auth/config", views.AuthConfig.as_view(), name="auth-config"),
     path("auth/sessions", views.SessionCreate.as_view(), name="auth-sessions"),
     path("auth/sessions/current", views.SessionCurrent.as_view(), name="auth-session-current"),
     path("me", views.Me.as_view(), name="me"),
+    path("me/profile", profile.Profile.as_view(), name="me-profile"),
+    path("me/avatar", profile.Avatar.as_view(), name="me-avatar"),
     path("me/password", views.MePassword.as_view(), name="me-password"),
     path("tickets", ticket_views.TicketCollection.as_view(), name="tickets"),
     path("tickets/create-options", ticket_views.CreateOptions.as_view(), name="ticket-create-options"),
     path("help-topics/<int:topic_id>/form", ticket_views.TopicForm.as_view(), name="topic-form"),
+    path("tickets/export", exports.TicketExport.as_view(), name="tickets-export"),
     path("tickets/bulk", ticket_views.TicketBulk.as_view(), name="tickets-bulk"),
     path("tickets/<int:ticket_id>", ticket_views.TicketItem.as_view(), name="ticket"),
+    path("tickets/<int:ticket_id>/print", exports.TicketPrint.as_view(), name="ticket-print"),
+    path("tickets/<int:ticket_id>/archive", exports.TicketArchive.as_view(), name="ticket-archive"),
     path("tickets/<int:ticket_id>/entries", ticket_views.TicketEntries.as_view(), name="ticket-entries"),
     path("tickets/<int:ticket_id>/transfer", ticket_views.TicketTransfer.as_view(), name="ticket-transfer"),
     path("tickets/<int:ticket_id>/requester", ticket_views.TicketRequester.as_view(), name="ticket-requester"),

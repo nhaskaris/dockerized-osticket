@@ -24,6 +24,7 @@ services:
       # repository reads them; an older web image cannot, so leave this at 1 once agents have signed in here.
       - OST_ARGON2_PASSWORDS=${BACKEND_ARGON2_PASSWORDS:-1}
       - OST_MAIL_ENABLED=${BACKEND_MAIL_ENABLED:-1}
+      - OST_ROOT_PATH=${BACKEND_ROOT_PATH:-}
       - DB_HOST=db
       - DB_NAME=${MYSQL_DATABASE}
       - DB_USER=${BACKEND_DB_USER:?set BACKEND_DB_USER in .env}

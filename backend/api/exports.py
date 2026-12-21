@@ -1,0 +1,418 @@
+"""Ticket extras: the CSV export of a list, a ticket printed as a PDF, and a ticket as a ZIP archive
+(PHP: export, print, zip). Same permissions as reading the ticket: only tickets the agent may see."""
+
+import csv
+import io
+import re
+import zipfile
+from datetime import UTC, datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from django.conf import settings
+from django.db.models import Count, Min
+from django.http import HttpResponse, StreamingHttpResponse
+from fpdf import FPDF
+from rest_framework import serializers
+from rest_framework.views import APIView
+
+from osticket.models import (
+    Attachment,
+    Config,
+    Staff,
+    Task,
+    TaskCdata,
+    Thread,
+    ThreadEntry,
+    ThreadEvent,
+    Ticket,
+)
+
+from . import fields, files
+from .actions import FLAG_COMBINE, FLAG_LINKED, FLAG_SEPARATE
+from .mail.text import html_to_text
+from .permissions import ticket_permissions
+from .views import list_queryset, priorities
+
+CHUNK = 500
+PAPERS = {"Letter": "Letter", "Legal": "Legal", "A4": "A4", "A3": "A3"}
+# languages whose decimal separator is a comma: a spreadsheet there expects ";" between the cells
+SEMICOLON_LANGUAGES = {"bg", "cs", "da", "de", "el", "es", "et", "fi", "fr", "hr", "hu", "id", "it", "lt", "lv", "nb", "nl",
+                       "no", "pl", "pt", "ro", "ru", "sk", "sl", "sr", "sv", "tr", "uk", "vi"}
+FORMULA = re.compile(r"\A(?:[\x00-\x20]*[=+\-@]|[\t\r\n])")
+NAMES = {"M": "Message", "R": "Response", "N": "Note"}
+HEADER_COLOURS = {"M": (195, 217, 255), "R": (255, 224, 179), "N": (255, 255, 224)}
+
+
+def stamp(value, staff: Staff | None = None, seconds: bool = False) -> str:
+    """A date as text, in the agent's time zone when they chose one (the database holds UTC)."""
+    if value is None:
+        return ""
+    if value.tzinfo is None:
+        value = value.replace(tzinfo=UTC)
+    if staff is not None and staff.timezone:
+        try:
+            value = value.astimezone(ZoneInfo(staff.timezone))
+        except (KeyError, ValueError):
+            pass
+    return value.strftime("%Y-%m-%d %H:%M:%S" if seconds else "%Y-%m-%d %H:%M")
+
+
+def now_text(staff: Staff | None = None) -> str:
+    return stamp(datetime.now(UTC), staff)
+
+
+def safe_cell(value) -> str:
+    """Text a spreadsheet will not run: a cell that starts like a formula gets a leading apostrophe (as osTicket does)."""
+    text = "" if value is None else str(value)
+    return "'" + text if FORMULA.match(text) else text
+
+
+def delimiter(request) -> str:
+    asked = request.query_params.get("delimiter")
+    if asked in (",", ";"):
+        return asked
+    first = request.META.get("HTTP_ACCEPT_LANGUAGE", "").split(",")[0].split(";")[0].strip().lower()
+    return ";" if first.split("-")[0].split("_")[0] in SEMICOLON_LANGUAGES else ","
+
+
+# ---- CSV of a ticket list -------------------------------------------------------------------------------------
+
+HEADERS = ["Ticket Number", "First Message", "Date Created", "Subject", "From", "From Email", "Priority", "Department",
+           "Help Topic", "Source", "Current Status", "Last Updated", "SLA Due Date", "Due Date", "Closed Date", "Overdue",
+           "Merged", "Linked", "Answered", "Agent Assigned", "Team Assigned", "Thread Count", "Reopen Count",
+           "Attachment Count", "Task Count"]
+
+
+def counts(tickets: list[Ticket]) -> dict[str, dict[int, int | str]]:
+    """Per ticket: messages and responses, attachments, reopenings, tasks and the text of the first message."""
+    ids = [t.pk for t in tickets]
+    ticket_of = {t.pk: t.object_id for t in Thread.objects.filter(object_id__in=ids, object_type__in=("T", "C"))}
+    out: dict[str, dict] = {"threads": {}, "attachments": {}, "reopen": {}, "tasks": {}, "first": {}}
+    if ticket_of:
+        entry_ticket = {pk: ticket_of[thread_id] for pk, thread_id in
+                        ThreadEntry.objects.filter(thread_id__in=ticket_of, type__in=("M", "R")).values_list("pk", "thread_id")}
+        for ticket_id in entry_ticket.values():
+            out["threads"][ticket_id] = out["threads"].get(ticket_id, 0) + 1
+        for entry_id in Attachment.objects.filter(type="H", object_id__in=list(entry_ticket)).values_list("object_id", flat=True):
+            ticket_id = entry_ticket[entry_id]
+            out["attachments"][ticket_id] = out["attachments"].get(ticket_id, 0) + 1
+        firsts = ThreadEntry.objects.filter(thread_id__in=ticket_of, type="M").values("thread_id").annotate(first=Min("pk"))
+        for entry in ThreadEntry.objects.filter(pk__in=[row["first"] for row in firsts]):
+            out["first"][ticket_of[entry.thread_id]] = html_to_text(entry.body) if entry.format == "html" else entry.body
+        for row in (ThreadEvent.objects.filter(thread_id__in=ticket_of, event__name="reopened").values("thread_id")
+                    .annotate(n=Count("pk"))):
+            out["reopen"][ticket_of[row["thread_id"]]] = row["n"]
+    for row in Task.objects.filter(object_id__in=ids, object_type="T").values("object_id").annotate(n=Count("pk")):
+        out["tasks"][row["object_id"]] = row["n"]
+    return out
+
+
+def csv_rows(tickets: list[Ticket], staff: Staff):
+    prio = priorities()
+    extra = counts(tickets)
+    for t in tickets:
+        cdata = getattr(t, "cdata", None)
+        try:
+            priority = prio.get(int(cdata.priority)) if cdata and cdata.priority else None
+        except ValueError:
+            priority = None
+        user = t.user
+        yield [
+            t.number or "", extra["first"].get(t.pk, ""), stamp(t.created, staff, True), (cdata.subject if cdata else "") or "",
+            user.name if user else "", user.default_email.address if user and user.default_email else "",
+            priority.priority_desc if priority else "", t.dept.name if t.dept else "", t.topic.topic if t.topic else "",
+            t.source or "", t.status.name if t.status else "", stamp(t.lastupdate, staff, True), stamp(t.est_duedate, staff, True),
+            stamp(t.duedate, staff, True), stamp(t.closed, staff, True), "Yes" if t.isoverdue else "No",
+            "Yes" if t.flags & (FLAG_COMBINE | FLAG_SEPARATE) else "No", "Yes" if t.flags & FLAG_LINKED else "No", "Yes" if t.isanswered else "No",
+            " ".join(filter(None, [t.staff.firstname, t.staff.lastname])) if t.staff else "", t.team.name if t.team else "",
+            extra["threads"].get(t.pk, 0), extra["reopen"].get(t.pk, 0), extra["attachments"].get(t.pk, 0),
+            extra["tasks"].get(t.pk, 0),
+        ]
+
+
+class Echo:
+    def write(self, value):
+        return value
+
+
+def csv_stream(qs, staff: Staff, sep: str):
+    writer = csv.writer(Echo(), delimiter=sep, quoting=csv.QUOTE_MINIMAL)
+    yield "\ufeff" + writer.writerow(HEADERS)
+    batch: list[Ticket] = []
+    for ticket in qs.iterator(chunk_size=CHUNK):
+        batch.append(ticket)
+        if len(batch) == CHUNK:
+            yield from (writer.writerow([safe_cell(c) if isinstance(c, str) else c for c in row]) for row in csv_rows(batch, staff))
+            batch = []
+    if batch:
+        yield from (writer.writerow([safe_cell(c) if isinstance(c, str) else c for c in row]) for row in csv_rows(batch, staff))
+
+
+class TicketExport(APIView):
+    """GET /tickets/export: the list of GET /tickets (same status, assignee, q and ordering), every page, as CSV."""
+
+    def get(self, request):
+        staff = request.user.staff
+        qs = list_queryset(staff, request.query_params)
+        response = StreamingHttpResponse(csv_stream(qs, staff, delimiter(request)), content_type="text/csv; charset=utf-8")
+        response["Content-Disposition"] = f'attachment; filename="Tickets-{datetime.now(UTC):%Y%m%d}.csv"'
+        response["X-Content-Type-Options"] = "nosniff"
+        response["Cache-Control"] = "private, no-store"
+        return response
+
+
+# ---- a ticket as a PDF ----------------------------------------------------------------------------------------
+
+FONT_DIRS = [Path(p) for p in (getattr(settings, "OST_PDF_FONT_DIR", ""), "/usr/share/fonts/truetype/dejavu") if p]
+
+
+def company_name() -> str:
+    return Config.objects.filter(namespace="company", key="name").values_list("value", flat=True).first() or ""
+
+
+class TicketPDF(FPDF):
+    def __init__(self, ticket: Ticket, staff: Staff, paper: str, footer_text: str):
+        super().__init__(orientation="P", unit="mm", format=PAPERS.get(paper, "Letter"))
+        self.ticket, self.staff, self.footer_text = ticket, staff, footer_text
+        self.unicode = self._load_fonts()
+        self.set_auto_page_break(auto=True, margin=22)
+        self.set_margins(15, 28, 15)
+        self.set_title(f"Ticket #{ticket.number}")
+        self.set_creator("osTicket")
+        self.add_page()
+
+    def _load_fonts(self) -> bool:
+        for folder in FONT_DIRS:
+            regular, bold = folder / "DejaVuSans.ttf", folder / "DejaVuSans-Bold.ttf"
+            if regular.is_file() and bold.is_file():
+                self.add_font("Body", "", str(regular))
+                self.add_font("Body", "B", str(bold))
+                return True
+        return False
+
+    def font(self, style: str = "", size: int = 10) -> None:
+        self.set_font("Body" if self.unicode else "Helvetica", style, size)
+
+    def text_of(self, value) -> str:
+        value = "" if value is None else str(value)
+        return value if self.unicode else value.encode("latin-1", "replace").decode("latin-1")
+
+    def header(self):
+        self.font("B", 11)
+        self.set_y(10)
+        self.cell(0, 6, self.text_of(company_name()), align="L")
+        self.cell(0, 6, self.text_of(now_text(self.staff)), align="R", new_x="LMARGIN", new_y="NEXT")
+        self.line(15, 18, self.w - 15, 18)
+        self.set_y(24)
+
+    def footer(self):
+        self.set_y(-17)
+        self.line(15, self.get_y(), self.w - 15, self.get_y())
+        self.font("", 8)
+        self.cell(0, 8, self.text_of(self.footer_text), align="L")
+        self.cell(0, 8, f"Page {self.page_no()}", align="R")
+
+    def heading(self, text: str, size: int = 14) -> None:
+        self.font("B", size)
+        self.multi_cell(0, 7, self.text_of(text), new_x="LMARGIN", new_y="NEXT")
+
+    def pairs(self, rows: list[tuple[str, str, str, str]]) -> None:
+        for a, av, b, bv in rows:
+            y = self.get_y()
+            half = (self.w - 30) / 2
+            self.set_fill_color(221, 221, 221)
+            for index, (label, value) in enumerate(((a, av), (b, bv))):
+                left = 15 + index * half
+                self.set_xy(left, y)
+                self.font("B", 9)
+                self.cell(26, 6, self.text_of(label), fill=True)
+                self.font("", 9)
+                self.cell(half - 26, 6, self.text_of(value)[:60])
+            self.set_y(y + 6.5)
+
+    def paragraph(self, text: str, size: int = 10) -> None:
+        self.font("", size)
+        self.multi_cell(0, 5, self.text_of(text), new_x="LMARGIN", new_y="NEXT")
+
+
+def agent_name(staff) -> str:
+    return " ".join(filter(None, [staff.firstname, staff.lastname])) or staff.username if staff else ""
+
+
+def thread_entries(thread: Thread | None, with_notes: bool):
+    if thread is None:
+        return []
+    types = ["M", "R"] + (["N"] if with_notes else [])
+    return list(ThreadEntry.objects.filter(thread=thread, type__in=types).select_related("staff", "user").order_by("created", "pk"))
+
+
+def body_text(entry: ThreadEntry) -> str:
+    return html_to_text(entry.body) if entry.format == "html" else (entry.body or "")
+
+
+def draw_thread(pdf: TicketPDF, thread: Thread | None, staff: Staff, with_notes: bool, with_events: bool) -> None:
+    entries = thread_entries(thread, with_notes)
+    events = []
+    if with_events and thread is not None:
+        events = list(ThreadEvent.objects.filter(thread=thread, annulled=0).select_related("event", "staff").order_by("timestamp", "pk"))
+    attachments: dict[int, list[Attachment]] = {}
+    for a in Attachment.objects.filter(type="H", object_id__in=[e.pk for e in entries]).select_related("file"):
+        attachments.setdefault(a.object_id, []).append(a)
+
+    def event_line(event: ThreadEvent) -> None:
+        who = event.username or agent_name(event.staff)
+        pdf.set_text_color(100, 100, 100)
+        pdf.paragraph(f"{stamp(event.timestamp, staff)}  {event.event.name if event.event else ''}  {who}".strip(), 8)
+        pdf.set_text_color(0, 0, 0)
+
+    queue = list(events)
+    for entry in entries:
+        while queue and queue[0].timestamp <= entry.created:
+            event_line(queue.pop(0))
+        pdf.ln(2)
+        pdf.set_fill_color(*HEADER_COLOURS.get(entry.type, (255, 255, 224)))
+        pdf.font("B", 9)
+        poster = (agent_name(entry.staff) if entry.staff else entry.user.name if entry.user else entry.poster) or entry.poster
+        pdf.multi_cell(0, 6, pdf.text_of(f"{stamp(entry.created, staff)}   {NAMES.get(entry.type, '')}   {poster}   {entry.title or ''}"[:200]),
+                       fill=True, new_x="LMARGIN", new_y="NEXT")
+        pdf.paragraph(body_text(entry).strip(), 10)
+        for a in attachments.get(entry.pk, []):
+            if not a.inline:
+                pdf.set_text_color(100, 100, 100)
+                pdf.paragraph(f"[{a.name or a.file.name}  ({a.file.size} bytes)]", 8)
+                pdf.set_text_color(0, 0, 0)
+    for event in queue:
+        event_line(event)
+
+
+def ticket_pdf(ticket: Ticket, staff: Staff, paper: str, with_notes: bool, with_events: bool) -> bytes:
+    footer = f"Ticket #{ticket.number} printed by {staff.username} on {now_text(staff)}"
+    pdf = TicketPDF(ticket, staff, paper, footer)
+    cdata = getattr(ticket, "cdata", None)
+    user = ticket.user
+    prio = priorities()
+    try:
+        priority = prio.get(int(cdata.priority)).priority_desc if cdata and cdata.priority else ""
+    except (ValueError, AttributeError):
+        priority = ""
+    pdf.heading(f"Ticket #{ticket.number}", 16)
+    pdf.pairs([
+        ("Status", ticket.status.name if ticket.status else "", "Name", user.name if user else ""),
+        ("Priority", priority, "Email", user.default_email.address if user and user.default_email else ""),
+        ("Department", ticket.dept.name if ticket.dept else "", "Source", ticket.source or ""),
+        ("Created", stamp(ticket.created, staff), "Help Topic", ticket.topic.topic if ticket.topic else ""),
+        ("Assigned To", agent_name(ticket.staff) if ticket.staff else (ticket.team.name if ticket.team else ""),
+         "SLA Plan", ticket.sla.name if ticket.sla else ""),
+        ("Due Date", stamp(ticket.est_duedate, staff), "Last Update", stamp(ticket.lastupdate, staff)),
+    ])
+    for form in fields.listing(ticket, staff, ticket_permissions(staff, ticket))["forms"]:
+        pdf.ln(3)
+        pdf.heading(form["title"], 11)
+        for item in form["fields"]:
+            if item["display"] not in ("", None):
+                pdf.pairs([(item["label"][:14], str(item["display"]), "", "")])
+    pdf.ln(4)
+    pdf.heading((cdata.subject if cdata else "") or "", 13)
+    draw_thread(pdf, Thread.objects.filter(object_id=ticket.pk, object_type__in=("T", "C")).first(), staff, with_notes, with_events)
+    return bytes(pdf.output())
+
+
+def paper_of(request, staff: Staff) -> str:
+    asked = request.query_params.get("psize")
+    if asked is not None and asked not in PAPERS:
+        raise serializers.ValidationError({"psize": [f"Use one of: {', '.join(PAPERS)}."]})
+    return asked or (staff.default_paper_size if staff.default_paper_size in PAPERS else "Letter")
+
+
+def flag(request, name: str) -> bool:
+    return request.query_params.get(name, "").lower() in ("1", "true", "yes", "on")
+
+
+def download(name: str, mime: str, data: bytes) -> HttpResponse:
+    response = HttpResponse(data, content_type=mime)
+    response["Content-Disposition"] = f'attachment; filename="{name}"'
+    response["X-Content-Type-Options"] = "nosniff"
+    response["Cache-Control"] = "private, no-store"
+    return response
+
+
+class TicketPrint(APIView):
+    """GET /tickets/{id}/print?psize=A4&notes=1&events=1"""
+
+    def get(self, request, ticket_id: int):
+        from .ticket_views import visible_ticket
+
+        staff = request.user.staff
+        ticket = visible_ticket(staff, ticket_id)
+        data = ticket_pdf(ticket, staff, paper_of(request, staff), flag(request, "notes"), flag(request, "events"))
+        return download(f"Ticket-{safe_name(ticket.number)}.pdf", "application/pdf", data)
+
+
+# ---- a ticket as a ZIP ----------------------------------------------------------------------------------------
+
+def safe_name(name: str | None) -> str:
+    """A file name made of one plain component (no path, no control characters), as TicketZipExporter::archiveFilename."""
+    name = re.sub(r"[\x00-\x1f\x7f]", "_", str(name or "")).replace("\\", "/").rsplit("/", 1)[-1].strip()
+    return name if name not in ("", ".", "..") else "attachment"
+
+
+def unique(used: set[str], path: str) -> str:
+    candidate, n = path, 1
+    stem, dot, ext = path.rpartition(".")
+    while candidate in used:
+        n += 1
+        candidate = f"{stem} ({n}).{ext}" if dot else f"{path} ({n})"
+    used.add(candidate)
+    return candidate
+
+
+def thread_attachments(thread: Thread | None):
+    if thread is None:
+        return []
+    ids = list(ThreadEntry.objects.filter(thread=thread).order_by("created", "pk").values_list("pk", flat=True))
+    order = {pk: i for i, pk in enumerate(ids)}
+    found = list(Attachment.objects.filter(type="H", object_id__in=ids, inline=0).select_related("file"))
+    return sorted(found, key=lambda a: (order[a.object_id], a.pk))
+
+
+def task_pdf(task: Task, staff: Staff, paper: str, with_notes: bool) -> bytes:
+    title = TaskCdata.objects.filter(task=task).values_list("title", flat=True).first() or ""
+    pdf = TicketPDF(task, staff, paper, f"Task #{task.number} printed by {staff.username} on {now_text(staff)}")
+    pdf.heading(f"Task #{task.number}", 16)
+    pdf.pairs([("Status", "Open" if task.flags & 1 else "Closed", "Department", task.dept.name if task.dept else ""),
+               ("Created", stamp(task.created, staff), "Due Date", stamp(task.duedate, staff)),
+               ("Assigned To", agent_name(task.staff) if task.staff else (task.team.name if task.team else ""), "", "")])
+    pdf.ln(4)
+    pdf.heading(title, 13)
+    draw_thread(pdf, Thread.objects.filter(object_id=task.pk, object_type="A").first(), staff, with_notes, False)
+    return bytes(pdf.output())
+
+
+class TicketArchive(APIView):
+    """GET /tickets/{id}/archive?notes=1&tasks=1: a PDF of the ticket, its attachments, optionally its tasks."""
+
+    def get(self, request, ticket_id: int):
+        from .ticket_views import visible_ticket
+
+        staff = request.user.staff
+        ticket = visible_ticket(staff, ticket_id)
+        paper = paper_of(request, staff)
+        notes, with_tasks = flag(request, "notes"), flag(request, "tasks")
+        number = safe_name(ticket.number)
+        buffer = io.BytesIO()
+        used: set[str] = set()
+        with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:
+            archive.writestr(f"{number}.pdf", ticket_pdf(ticket, staff, paper, notes, False))
+            used.add(f"{number}.pdf")
+            thread = Thread.objects.filter(object_id=ticket.pk, object_type__in=("T", "C")).first()
+            for a in thread_attachments(thread):
+                archive.writestr(unique(used, f"{number}/{safe_name(a.name or a.file.name)}"), files.content(a.file))
+            if with_tasks:
+                for task in Task.objects.filter(object_id=ticket.pk, object_type="T").select_related("dept", "staff", "team").order_by("pk"):
+                    prefix = f"{number}/tasks/{safe_name(task.number)}"
+                    archive.writestr(unique(used, f"{number}/tasks/{safe_name(task.number)}.pdf"), task_pdf(task, staff, paper, notes))
+                    task_thread = Thread.objects.filter(object_id=task.pk, object_type="A").first()
+                    for a in thread_attachments(task_thread):
+                        archive.writestr(unique(used, f"{prefix}/{safe_name(a.name or a.file.name)}"), files.content(a.file))
+        return download(f"ticket-{number}.zip", "application/zip", buffer.getvalue())

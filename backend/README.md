@@ -180,6 +180,47 @@ Built so far, following `docs/rest-api.md` (errors are `application/problem+json
   DELETE on `attachment`; INSERT on `file`, `file_chunk`, `user_email`; INSERT and UPDATE on `user`, `thread_event`;
   INSERT and DELETE on `thread_referral`; DELETE on `thread_entry_email` and `draft`; UPDATE on `sequence`; INSERT, UPDATE and DELETE on `webhook_delivery`; INSERT and DELETE on `filter_rule`, INSERT on `filter` and `filter_action` (ban list); INSERT on `thread_entry_email`; UPDATE on `email_account` (mail fetching); INSERT on `user_email`, `user`, `form_entry`, `form_entry_values` for senders that are new.
 
+### My profile (`api/profile.py`)
+
+- `GET /me/profile`: the agent's own settings (name, email, phones, signature, vacation, page size, auto refresh, default
+  queue and signature type, paper size, thread order, reply redirect, image attachments, editor spacing, time zone, date
+  format, language, locale, the avatar `{url, changeable}`) and `options` for the pickers (the queues the agent may pick
+  as default, the enabled languages, paper sizes, time zones). `PATCH /me/profile` changes the fields sent and leaves the
+  rest; the result is the new profile. 422 lists what is wrong per field (the same rules as `Staff::updateProfile()`:
+  names required, a valid email that is not a system email or another agent's, phones of 7 to 16 digits, "my signature"
+  needs a signature). The signature is sanitised like a reply. The password has its own route (`PUT /me/password`), and
+  two-factor settings stay on the classic panel for now.
+- `PUT /me/avatar` draws a new random avatar (a new code in the `extra` JSON of the staff row, as the PHP does). It
+  works only when Admin Panel > Settings > Agent avatar source is the built-in one; with Gravatar it answers 409.
+  The picture itself is still served by `avatar.php` of the PHP site (set `OST_ROOT_PATH` if osTicket is not at `/`).
+- **Grants for this**: UPDATE on more columns of the staff table, and INSERT/UPDATE on `config` (already given for sign-in):
+  `GRANT UPDATE (firstname, lastname, email, phone, phone_ext, mobile, signature, onvacation, max_page_size, auto_refresh_rate,
+  default_signature_type, default_paper_size, timezone, lang, locale, extra, updated) ON <database>.<prefix>staff TO '<user>'@'%';`
+- Not the same as the PHP: phone numbers are stored as typed (PHP reformats them with its phone formatter), and the language
+  picker lists codes, not names.
+
+### Ticket extras (`api/exports.py`)
+
+- `GET /tickets/export`: the same list as `GET /tickets` (same `status`, `assignee`, `q`, `ordering`, only tickets the agent
+  may see, every page) as a CSV, streamed in batches of 500. UTF-8 with a byte order mark; the separator is `;` for languages
+  that write decimals with a comma (from `Accept-Language`) and `,` otherwise, or `?delimiter=,` / `?delimiter=;`. Dates are in
+  the agent's time zone. A cell that starts like a formula (`=`, `+`, `-`, `@`) gets a leading apostrophe, as in the PHP.
+  The columns are osTicket's standard export columns (number, first message, dates, subject, from, priority, department,
+  topic, source, status, SLA, due and closed dates, overdue, merged, linked, answered, agent, team, thread, reopen,
+  attachment and task counts). **Not done**: the per-queue column choice (queues are not ported yet) and the extra
+  custom-form columns.
+- `GET /tickets/{id}/print?psize=A4&notes=1&events=1`: the ticket as a PDF (`Ticket-<number>.pdf`): the details, the custom
+  forms, and the conversation, with the internal notes and the timeline only when asked. `psize` is Letter, Legal, A4 or A3;
+  without it the agent's default paper size is used. The PDF is drawn by fpdf2 (pure Python) with DejaVu Sans, which the image
+  installs (`fonts-dejavu-core`), so Greek and other scripts print. Without that font (a local run) the PDF falls back to a
+  built-in Latin font and other characters become `?`. **Not the same as the PHP**: messages are printed as text (bold,
+  lists and inline pictures are not drawn), and there is no logo.
+- `GET /tickets/{id}/archive?notes=1&tasks=1`: a ZIP (`ticket-<number>.zip`) with `<number>.pdf`, the ticket's attachments
+  (not the inline pictures) in `<number>/`, and with `tasks=1` each task of the ticket as a PDF with its attachments under
+  `<number>/tasks/`. File names are reduced to a single plain name and a repeated name gets ` (2)`.
+  **Not done**: the files uploaded into custom-form fields.
+- Both need only the right to see the ticket (a ticket the agent may not see is a 404), as in the PHP.
+
 ### Incoming e-mail (`api/mail/fetch.py`, `intake.py`, `parse.py`, `mailbox.py`, `autoreply.py`)
 
 The port of osTicket's mail fetcher (`class.mailfetch.php`, `TicketApiController::processEmail`). It replaces the PHP cron

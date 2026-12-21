@@ -32,6 +32,10 @@ Read this first when picking the work up again. Details are in `README.md`; rout
 |   |     merge (combine / separate), link, unlink, re-organise groups, GET relations (family, tasks, banned, can)
 |   +-- Move / delete        transfer (+SLA recompute), delete (incl. merged children)
 |
++-- My profile               api/profile.py
+|     GET/PATCH /me/profile (settings + picker options), PUT /me/avatar
++-- Ticket extras            api/exports.py
+|     GET /tickets/export (CSV of the list), /tickets/{id}/print (PDF, fpdf2), /tickets/{id}/archive (ZIP)
 +-- Staff alerts, webhooks   api/mail/alerts.py, webhooks.py, hooks.py (manage.py process_webhooks retries)
 |     new ticket, assignment, transfer, note/reply activity; ticket.created/closed, staff.reply/note
 +-- Incoming e-mail          api/mail/fetch.py, intake.py, parse.py, mailbox.py, autoreply.py (manage.py fetch_mail --loop 60)
@@ -40,10 +44,10 @@ Read this first when picking the work up again. Details are in `README.md`; rout
 |     osTicket Message-IDs and access-token links, template variables
 |
 +-- Data model               osticket/models/  (every ost_ table; LegacyForeignKey: 0 = none, write None not 0)
-+-- Tests                    tests/  (sqlite via config.settings_test; 341 passing)
++-- Tests                    tests/  (sqlite via config.settings_test; 363 passing)
 ```
 
 ## Not done yet
 - E-mail: overdue alert (cron), collaborator notices about a user's message, "ticket limit reached" notice.
-- Areas: tasks, users and organizations, knowledge base + canned-response management, admin and settings, issues, profile and avatar, client portal.
+- Areas: tasks, users and organizations, knowledge base + canned-response management, admin and settings, issues, client portal.
 - Cross-cutting: openapi.yaml + drift test, React screens on /api/v1, language handling (error codes, per-user language), the single production switch.

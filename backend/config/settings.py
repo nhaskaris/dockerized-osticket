@@ -70,6 +70,8 @@ OST_SECRET_SALT = os.environ.get("OST_SECRET_SALT", "")  # overrides the file
 OST_MAIL_ENABLED = env_bool("OST_MAIL_ENABLED", True)
 OST_SMTP_VERIFY_CERT = env_bool("OST_SMTP_VERIFY_CERT", True)
 OST_TABLE_PREFIX = os.environ.get("OST_TABLE_PREFIX", "ost_")
+_root = os.environ.get("OST_ROOT_PATH", "").strip("/")
+OST_ROOT_PATH = f"/{_root}/" if _root else "/"  # where osTicket is served: "/" or "/support/"
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},

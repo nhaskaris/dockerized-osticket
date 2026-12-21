@@ -238,28 +238,31 @@ def visible_queryset(staff):
     )
 
 
+def list_queryset(staff, params):
+    """The tickets a list request (status, assignee, q, ordering) asks for, in order; the list and its export share it."""
+    state = params.get("status", "open")
+    if state not in STATUS:
+        raise serializers.ValidationError({"status": ["Use open, closed or any."]})
+    qs = visible_queryset(staff).filter(status__state__in=STATUS[state])
+    if (assignee := params.get("assignee")) is not None:
+        if assignee == "me":
+            qs = qs.filter(staff_id=staff.pk)
+        elif assignee.isdigit():
+            qs = qs.filter(staff_id=int(assignee))
+        else:
+            raise serializers.ValidationError({"assignee": ["Use me or an agent id."]})
+    if text := params.get("q", "").strip()[:200]:
+        qs = qs.filter(Q(number__startswith=text) | Q(cdata__subject__icontains=text))
+    ordering = params.get("ordering", "-created")
+    field = ORDERING.get(ordering.lstrip("-"))
+    if field is None:
+        raise serializers.ValidationError({"ordering": [f"Use one of: {', '.join(sorted(ORDERING))}, with - for descending."]})
+    return qs.order_by(("-" if ordering.startswith("-") else "") + field, "-ticket_id")
+
+
 class TicketList(APIView):
     def get(self, request):
-        staff = request.user.staff
-        params = request.query_params
-        state = params.get("status", "open")
-        if state not in STATUS:
-            raise serializers.ValidationError({"status": ["Use open, closed or any."]})
-        qs = visible_queryset(staff).filter(status__state__in=STATUS[state])
-        if (assignee := params.get("assignee")) is not None:
-            if assignee == "me":
-                qs = qs.filter(staff_id=staff.pk)
-            elif assignee.isdigit():
-                qs = qs.filter(staff_id=int(assignee))
-            else:
-                raise serializers.ValidationError({"assignee": ["Use me or an agent id."]})
-        if text := params.get("q", "").strip()[:200]:
-            qs = qs.filter(Q(number__startswith=text) | Q(cdata__subject__icontains=text))
-        ordering = params.get("ordering", "-created")
-        field = ORDERING.get(ordering.lstrip("-"))
-        if field is None:
-            raise serializers.ValidationError({"ordering": [f"Use one of: {', '.join(sorted(ORDERING))}, with - for descending."]})
-        qs = qs.order_by(("-" if ordering.startswith("-") else "") + field, "-ticket_id")
+        qs = list_queryset(request.user.staff, request.query_params)
         paginator = Pagination()
         page = paginator.paginate_queryset(qs, request, view=self)
         prio = priorities()

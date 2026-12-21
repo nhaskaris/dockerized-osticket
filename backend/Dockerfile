@@ -9,7 +9,7 @@ RUN python -m venv /venv && /venv/bin/pip install --no-cache-dir --require-hashe
 
 # Stage 2: runtime, no compiler, no build tools, not root
 FROM python:3.13.18-slim-bookworm
-RUN apt-get update && apt-get install -y --no-install-recommends libmariadb3 \
+RUN apt-get update && apt-get install -y --no-install-recommends libmariadb3 fonts-dejavu-core \
     && rm -rf /var/lib/apt/lists/* \
     && useradd --system --uid 10001 --no-create-home --shell /usr/sbin/nologin app
 ENV PATH="/venv/bin:$PATH" PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 HOME=/tmp
