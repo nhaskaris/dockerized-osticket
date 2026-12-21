@@ -415,3 +415,50 @@ def test_the_command_switches_the_admin_setting_and_resets_an_agent(world):
     call_command("two_factor", "reset", "sam", stdout=out)
     call_command("two_factor", "status", stdout=out)
     assert not twofa.configured(world["sam"]) and "sam" in out.getvalue()
+
+
+# ---- a forced password change, and the language switcher --------------------------------------------------------------
+
+def test_an_agent_who_must_change_the_password_may_only_do_that(world):
+    from osticket.models import Staff
+    Staff.objects.filter(pk=world["sam"].pk).update(change_passwd=True)
+    c = anonymous()
+    r = sign_in(c)
+    assert r.status_code == 201
+    csrf(c)
+    assert c.get("/api/v1/me").json()["password_change_required"] is True
+    blocked = c.get("/api/v1/tickets")
+    assert blocked.status_code == 403 and blocked.json()["type"].endswith("/password-change-required")
+    assert c.get(ME2FA).status_code == 403  # setting 2FA up waits until the password is changed
+    wrong = c.put("/api/v1/me/password", {"current_password": "nope", "new_password": "a long new passphrase 42"}, format="json")
+    assert wrong.status_code == 422
+    done = c.put("/api/v1/me/password", {"current_password": f.PASSWORD, "new_password": "a long new passphrase 42"}, format="json")
+    assert done.status_code == 204
+    assert c.get("/api/v1/me").json()["password_change_required"] is False
+    assert c.get("/api/v1/tickets").status_code == 200  # this session goes on
+    assert Staff.objects.get(pk=world["sam"].pk).change_passwd is False
+    assert sign_in(anonymous(), "sam", "a long new passphrase 42").status_code == 201
+
+
+def test_the_forced_change_also_applies_after_the_second_factor(world):
+    from osticket.models import Staff
+    app_2fa(world["sam"])
+    Staff.objects.filter(pk=world["sam"].pk).update(change_passwd=True)
+    c = anonymous()
+    assert sign_in(c).status_code == 202
+    csrf(c)
+    assert c.post("/api/v1/auth/sessions/two-factor", {"token": twofa.totp(SECRET, int(time.time() // 30))}, format="json").status_code == 201
+    csrf(c)
+    assert c.get("/api/v1/tickets").status_code == 403
+
+
+def test_the_language_can_be_changed_to_one_the_help_desk_offers(world):
+    from osticket.models import Staff
+    set_config("core", "system_language", "en_US")
+    set_config("core", "secondary_langs", "el")
+    c = signed_in(world)
+    assert c.patch("/api/v1/me", {"language": "fr"}, format="json").status_code == 422
+    r = c.patch("/api/v1/me", {"language": "el"}, format="json")
+    assert r.status_code == 200 and r.json()["language"] == "el"
+    assert Staff.objects.get(pk=world["sam"].pk).lang == "el"
+    assert c.patch("/api/v1/me", {}, format="json").status_code == 422

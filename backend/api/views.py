@@ -75,11 +75,7 @@ def find_staff(username: str) -> Staff | None:
 def unsupported_reason(staff: Staff) -> str | None:
     if staff.backend not in (None, "", "local"):
         return "This account signs in through an external service (LDAP or single sign-on)."
-    if reason := twofa.problem(staff):
-        return reason
-    if staff.change_passwd:
-        return "This account must change its password first."
-    return None
+    return twofa.problem(staff)
 
 
 def upgrade_hash(staff: Staff, new_hash: str) -> None:
@@ -140,11 +136,29 @@ class SessionCurrent(APIView):
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
+class LanguageInput(serializers.Serializer):
+    language = serializers.CharField(max_length=16)
+
+
 class Me(APIView):
     enrolment_ok = True
+    password_ok = True
 
     def get(self, request):
-        return Response(me_payload(request.user.staff))
+        return Response({**me_payload(request.user.staff), "password_change_required": bool(request._request.session.get("force_pw"))})
+
+    def patch(self, request):
+        """The language switcher of the user menu: one of the languages the help desk offers (as the PHP `langset`)."""
+        from .profile import configured_languages
+
+        data = LanguageInput(data=request.data)
+        data.is_valid(raise_exception=True)
+        code = data.validated_data["language"]
+        if code not in configured_languages():
+            raise serializers.ValidationError({"language": ["Unknown language."]})
+        staff = request.user.staff
+        Staff.objects.filter(pk=staff.pk).update(lang=code, updated=datetime.now(UTC))
+        return Response(me_payload(Staff.objects.get(pk=staff.pk)))
 
 
 class PasswordInput(serializers.Serializer):
@@ -153,6 +167,8 @@ class PasswordInput(serializers.Serializer):
 
 
 class MePassword(APIView):
+    password_ok = True  # also the one thing an agent who must change the password may do
+
     def put(self, request):
         data = PasswordInput(data=request.data)
         data.is_valid(raise_exception=True)
@@ -188,6 +204,7 @@ class MePassword(APIView):
             raise Problem(409, "conflict", "The password was changed in the meantime. Sign in again.")
         staff.passwd = new_hash
         request._request.session["fp"] = fingerprint(staff)  # this session stays valid, every other one ends
+        request._request.session.pop("force_pw", None)
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 

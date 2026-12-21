@@ -102,3 +102,8 @@ export const twoFactorStatus = () => twoFactor<TwoFactor>('GET').catch(() => und
 export const twoFactorStart = (method: 'email' | 'authenticator', password: string) => twoFactor<TwoFactorStart>('POST', { method, password })
 export const twoFactorConfirm = (code: string) => twoFactor<TwoFactor>('PUT', { code })
 export const twoFactorOff = (password: string) => twoFactor<null>('DELETE', { password })
+
+/** Must the agent change the password before anything else? (a session Django limited to that; PHP has its own rule) */
+export async function passwordChangeRequired(): Promise<boolean> {
+  try { return (await django<{ password_change_required?: boolean }>('GET', '/me'))?.password_change_required === true } catch { return false }
+}

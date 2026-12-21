@@ -40,6 +40,8 @@ def sign_in(request, staff: Staff) -> None:
     request.session["staff_id"] = staff.pk
     request.session["fp"] = fingerprint(staff)
     request.session["login_at"] = int(time.time())
+    if staff.change_passwd:  # the password must be changed first: only PUT /me/password (and GET /me) work until then
+        request.session["force_pw"] = True
     rotate_token(request)
 
 
@@ -53,13 +55,15 @@ def enforce_csrf(request) -> None:
 
 
 class SignedIn(IsAuthenticated):
-    """Signed in and, when the help desk requires two-factor authentication, with it set up: an agent who signed in only to
-    set it up (session flag `enrol`) may use the views marked `enrolment_ok = True` and nothing else."""
+    """Signed in and, when it applies, with the password changed (session flag `force_pw`: only views marked
+    `password_ok = True`) and two-factor authentication set up (flag `enrol`: only views marked `enrolment_ok = True`)."""
 
     def has_permission(self, request, view):
         from .problems import Problem  # late: DRF imports this module while it is itself being imported
 
         allowed = super().has_permission(request, view)
+        if allowed and request._request.session.get("force_pw") and not getattr(view, "password_ok", False):
+            raise Problem(403, "password-change-required", "You must change your password first.")
         if allowed and request._request.session.get("enrol") and not getattr(view, "enrolment_ok", False):
             raise Problem(403, "two-factor-setup-required", "Set up two-factor authentication first (My Profile).")
         return allowed

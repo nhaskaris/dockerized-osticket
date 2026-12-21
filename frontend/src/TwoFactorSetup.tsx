@@ -2,7 +2,8 @@ import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import QRCode from 'qrcode'
 import { t } from './i18n'
 import { fetchShell } from './api'
-import { djangoSignOut, twoFactorConfirm, twoFactorStart, twoFactorStatus, type TwoFactor, type TwoFactorStart } from './django'
+import { changePassword } from './api'
+import { djangoSignOut, passwordChangeRequired, twoFactorConfirm, twoFactorStart, twoFactorStatus, type TwoFactor, type TwoFactorStart } from './django'
 
 /* Two-factor authentication is mandatory. Until it is set up this page is all an agent gets: the app behind it is not
    mounted, so nothing else is loaded or reachable from here. */
@@ -16,20 +17,20 @@ const MAIL = 'M3 6h18v12H3zM3 7l9 6 9-6'
 const LOCK = 'M7 11V8a5 5 0 0110 0v3M5 11h14v10H5z'
 const CHECK = 'M5 12l5 5 9-10'
 
-function Page({ step, children }: { step: 1 | 2; children: ReactNode }) {
+function Page({ step, children }: { step: 1 | 2 | 0; children: ReactNode }) {
   return (
     <div className="signin">
       <main className="signin-box tf-box">
         <header className="tf-head">
           <div className="tf-shield"><Ico d={SHIELD} size={26} /></div>
-          <h1>{t('Set up two-factor authentication')}</h1>
-          <p>{t('Your help desk requires an extra step at sign-in. Set it up once to continue.')}</p>
+          <h1>{step === 0 ? t('Choose a new password') : t('Set up two-factor authentication')}</h1>
+          <p>{step === 0 ? t('Your administrator requires you to change your password before you continue.') : t('Your help desk requires an extra step at sign-in. Set it up once to continue.')}</p>
         </header>
-        <ol className="tf-steps" aria-label={t('Progress')}>
+        {step !== 0 && <ol className="tf-steps" aria-label={t('Progress')}>
           <li className={step > 1 ? 'done' : undefined} aria-current={step === 1 ? 'step' : undefined}><span>{step > 1 ? <Ico d={CHECK} size={13} /> : '1'}</span>{t('Method')}</li>
           <i aria-hidden="true" />
           <li aria-current={step === 2 ? 'step' : undefined}><span>2</span>{t('Verify')}</li>
-        </ol>
+        </ol>}
         {children}
       </main>
     </div>
@@ -118,11 +119,46 @@ function Setup({ onDone }: { onDone: () => void }) {
   )
 }
 
+function ForcedPassword({ onDone }: { onDone: () => void }) {
+  const [f, setF] = useState({ current: '', passwd1: '', passwd2: '' })
+  const [err, setErr] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [logout, setLogout] = useState('/scp/login.php')
+  useEffect(() => { fetchShell().then((sh) => setLogout(sh.logout)).catch(() => {}) }, [])
+  const go = async (e: FormEvent) => {
+    e.preventDefault(); setBusy(true); setErr('')
+    try { await changePassword('', f); onDone() } catch (x) { setErr(x instanceof Error ? x.message : t('Something went wrong')) }
+    setBusy(false)
+  }
+  const field = (k: keyof typeof f, label: string, auto: string) => (
+    <div>
+      <label className="tf-label" htmlFor={'pw-' + k}>{label}</label>
+      <div className="signin-field"><span className="signin-fi"><Ico d={LOCK} size={18} /></span>
+        <input id={'pw-' + k} type="password" maxLength={128} autoComplete={auto} value={f[k]} onChange={(e) => setF({ ...f, [k]: e.target.value })} required autoFocus={k === 'current'} /></div>
+    </div>
+  )
+  return (
+    <Page step={0}>
+      {err && <div className="signin-callout" data-bad role="alert">{err}</div>}
+      <form className="tf-form" onSubmit={go}>
+        {field('current', t('Current Password'), 'current-password')}
+        {field('passwd1', t('Enter a new password'), 'new-password')}
+        {field('passwd2', t('Confirm new password'), 'new-password')}
+        <button className="signin-btn tf-btn" type="submit" disabled={busy || !f.current || !f.passwd1 || !f.passwd2}>{busy ? <><span className="signin-spin" aria-hidden="true" /> {t('Please wait')}</> : t('Change Password')}</button>
+      </form>
+      <p className="tf-foot"><a href={logout} onClick={() => { void djangoSignOut() }}>{t('Log Out')}</a></p>
+    </Page>
+  )
+}
+
 /** The app, once two-factor authentication is set up; the setup page until then. */
 export default function Gate({ children }: { children: ReactNode }) {
   const [state, setState] = useState<TwoFactor | null | undefined>(undefined)
-  useEffect(() => { twoFactorStatus().then((s) => setState(s ?? null)) }, [])
+  const [mustChange, setMustChange] = useState(false)
+  useEffect(() => { Promise.all([twoFactorStatus(), passwordChangeRequired()]).then(([s, p]) => { setMustChange(p); setState(s ?? null) }) }, [])
   if (state === undefined) return null
+  // first the new password (nothing else works until then), then the second factor
+  if (mustChange) return <ForcedPassword onDone={() => { setMustChange(false); twoFactorStatus().then((s) => setState(s ?? null)) }} />
   if (state?.setup_required) return <Setup onDone={() => setState({ ...state, setup_required: false, enabled: true })} />
   return <>{children}</>
 }
