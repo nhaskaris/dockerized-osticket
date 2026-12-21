@@ -1,13 +1,19 @@
+# The background jobs of osTicket's cron.php, in Django (profile "workers", off by default): mail fetching, webhook
+# retries, the overdue check and the clean-up jobs. The PHP site runs its own cron daemon in the web container, and the two
+# must not both fetch mail: start the workers only together with BACKEND_DISABLE_PHP_CRON=1 (see backend/README.md), which
+# switches the PHP cron off. Until every route is ported the PHP cron still does work not ported yet (service health checks,
+# update check), so this is for the cutover and for trying it. Start them with:
+#   BACKEND_DISABLE_PHP_CRON=1 docker compose -f docker-compose.yml -f docker-compose.backend.yml --profile workers up -d --build
+
 # The new Django backend, next to the existing site. Not part of docker-compose.yml on purpose: nothing of
 # the running site changes until this is used. With it, the web container sends /api/v1/... to the backend and
 # everything else stays with PHP. A development aid while the routes are ported (production switches over only
 # when all of them are); not the final way to run. Start it with:
 #   docker compose -f docker-compose.yml -f docker-compose.backend.yml up -d --build backend
 # Needs in .env (see backend/README.md): BACKEND_SECRET_KEY, BACKEND_DB_USER, BACKEND_DB_PASSWORD
-services:
-  backend:
+x-backend-base: &backend
     build: ./backend
-    container_name: osticket-backend
+    image: osticket-backend
     restart: always
     depends_on:
       - db
@@ -33,9 +39,6 @@ services:
     # SECRET_SALT is read from here (read-only) to open the stored SMTP passwords and sign Message-IDs / ticket links
     volumes:
       - osticket_config:/var/osticket-config:ro
-    # Only this machine can reach it directly (for tests); the public way in is the web container's /api/v1/
-    ports:
-      - "127.0.0.1:${BACKEND_PORT:-8000}:8000"
     read_only: true
     tmpfs:
       - /tmp
@@ -44,8 +47,48 @@ services:
     security_opt:
       - no-new-privileges:true
 
+
+services:
+  backend:
+    <<: *backend
+    container_name: osticket-backend
+    # Only this machine can reach it directly (for tests); the public way in is the web container's /api/v1/
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-8000}:8000"
+
+  # the workers: same image and settings, no port, no web health check; each one is a loop around a management command
+  mail:
+    <<: *backend
+    container_name: osticket-mail
+    profiles: ["workers"]
+    healthcheck: {disable: true}
+    command: ["python", "manage.py", "fetch_mail", "--loop", "${BACKEND_MAIL_SECONDS:-60}"]
+
+  webhooks:
+    <<: *backend
+    container_name: osticket-webhooks
+    profiles: ["workers"]
+    healthcheck: {disable: true}
+    command: ["python", "manage.py", "process_webhooks", "--loop", "60"]
+
+  overdue:
+    <<: *backend
+    container_name: osticket-overdue
+    profiles: ["workers"]
+    healthcheck: {disable: true}
+    command: ["python", "manage.py", "check_overdue", "--loop", "300"]
+
+  housekeeping:
+    <<: *backend
+    container_name: osticket-housekeeping
+    profiles: ["workers"]
+    healthcheck: {disable: true}
+    command: ["python", "manage.py", "housekeeping", "--loop"]
+
   web:
     environment:
+      # 1 = the PHP cron daemon stays off because the workers (profile "workers") do its jobs
+      - OST_DISABLE_CRON=${BACKEND_DISABLE_PHP_CRON:-0}
       - OST_BACKEND_URL=http://backend:8000
       # "https" when the visitors reach the site over TLS ended in front of this container; empty = what this
       # server sees itself

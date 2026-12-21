@@ -95,6 +95,32 @@ Built so far, following `docs/rest-api.md` (errors are `application/problem+json
 - **Not done yet in these routes**: attachments and events in the conversation, custom form fields, queues and
   saved searches, the `can` object, sanitising the HTML of a message (it is returned as stored).
 
+### Background jobs (the cron.php of the PHP site)
+
+osTicket's `cron.php` does ten things. Here they are management commands, run as their own containers (compose profile
+`workers`, one loop each, same image, no port, the same read-only hardening):
+
+| PHP job | Here | Container |
+|---|---|---|
+| mail fetcher | `manage.py fetch_mail --loop 60` | `osticket-mail` (`BACKEND_MAIL_SECONDS`) |
+| webhook retries (cron signal) | `manage.py process_webhooks --loop 60` | `osticket-webhooks` |
+| ticket monitor: overdue | `manage.py check_overdue --loop 300` | `osticket-overdue` |
+| ticket monitor: expired locks, purge drafts, purge old system logs, clean password-reset tokens, orphaned files | `manage.py housekeeping --loop` (`api/housekeeping.py`; each job at its own pace: locks and tokens 5 min, drafts and files hourly, logs daily; `housekeeping drafts files` runs just those once) | `osticket-housekeeping` |
+
+Start them with `BACKEND_DISABLE_PHP_CRON=1 docker compose -f docker-compose.yml -f docker-compose.backend.yml --profile workers up -d --build`.
+**The PHP cron must be off while they run** (`BACKEND_DISABLE_PHP_CRON=1` sets `OST_DISABLE_CRON=1` on the web container):
+two fetchers on one mailbox can open a ticket twice. Without the profile nothing changes: the PHP cron keeps doing everything.
+
+- Purges: system log entries older than *Log retention* (months, 0 = keep) from the settings; drafts not touched for 14 days
+  with their attachment rows; password-reset tokens older than the reset window; ticket files nothing refers to after a day,
+  only those stored in the database (a file in another storage backend is left and counted in the log, because deleting
+  its row would leave the bytes behind). Needs `DELETE` on `lock`, `syslog`, `file`, `file_chunk` (in `api/grants.py`).
+- **Not ported, on purpose**: PHP session clean-up (sessions here are signed cookies, nothing is stored); `OPTIMIZE TABLE`
+  (the database user may not, and InnoDB does not need it); the plugin signals of the cron job: service health checks (issues
+  area), update check (admin area), search indexing (PHP search), and the creation of missing custom-form data tables
+  (`ensureCdataTables`, a DDL job the database user must never do). **Until those areas are ported the PHP cron has to run
+  for them**, so on a site that uses them keep `BACKEND_DISABLE_PHP_CRON=0` and do not start the workers yet.
+
 ### Database rights (`api/grants.py`)
 
 osTicket owns the schema, so the backend's database user gets `SELECT` on everything and write rights only on the tables (and,

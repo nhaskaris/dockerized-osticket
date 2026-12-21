@@ -44,20 +44,22 @@ Read this first when picking the work up again. Details are in `README.md`; rout
 +-- Incoming e-mail          api/mail/fetch.py, intake.py, parse.py, mailbox.py, autoreply.py (manage.py fetch_mail --loop 60)
 |     open-tickets limit (system log + overlimit notice), collaborator notice (api/mail/notices.py; for non-mail origins)
 +-- Overdue                  api/overdue.py (manage.py check_overdue --loop 300), alert in api/mail/alerts.py, api/syslog.py
++-- Housekeeping             api/housekeeping.py (manage.py housekeeping --loop): locks, logs, drafts, files, reset tokens
++-- Workers (compose)        docker-compose.backend.yml profile 'workers': mail, webhooks, overdue, housekeeping containers
 +-- E-mail                   api/mail/
 |     reply mail + new-ticket notice (ticket.reply / ticket.notice templates), attachments, SMTP send,
 |     osTicket Message-IDs and access-token links, template variables
 |
 +-- Database rights          api/grants.py (the one list), manage.py check_grants [--sql|--warn], tools/apply-grants.sh
 +-- Data model               osticket/models/  (every ost_ table; LegacyForeignKey: 0 = none, write None not 0)
-+-- Tests                    tests/  (sqlite via config.settings_test; 421 passing)
++-- Tests                    tests/  (sqlite via config.settings_test; 428 passing)
 ```
 
 ## Not done yet (about 150 of ~190 planned routes; `legacy/rest-map.yaml` is the full checklist)
 
 **Run it for real**
-- Compose services for the background jobs (`fetch_mail`, `process_webhooks`, `check_overdue`); the rest of the PHP cron
-  housekeeping (purging old logs and drafts) is not ported; no tool to reset agents locked out of the PHP panel after an
+- Cron plugin signals not ported (service health checks, update check, `ensureCdataTables`): the PHP cron must keep
+  running for them until the issues and admin areas exist; make the workers the default at the production switch; no tool to reset agents locked out of the PHP panel after an
   Argon2 rollback; nothing tested yet on a large or migrated database or with non-UTC database time zones.
 
 **Tickets and sign-in**
