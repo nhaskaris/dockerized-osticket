@@ -1,5 +1,6 @@
 """Incoming e-mail: TicketApiController::processEmail(), Thread::postEmail() and Ticket::create() for the "Email" origin."""
 
+import html
 import json
 import logging
 import re
@@ -26,7 +27,7 @@ from osticket.models import (
     UserEmail,
 )
 
-from .. import actions, banlist, create, files, filters, merge, syslog, webhooks
+from .. import actions, banlist, create, files, filters, merge, richtext, syslog, webhooks
 from .. import permissions as perm
 from .. import sla as sla_module
 from ..problems import Problem
@@ -70,7 +71,28 @@ def process(raw: bytes, email_id: int | None) -> Result:
         raise
 
 
+def strip_quoted_reply(inc: Incoming) -> None:
+    """ThreadEntryBody::stripQuotedReply(): with the setting on, everything from the reply separator on is the quoted
+    conversation and is dropped (only when something precedes it). Pictures that were only in the dropped part go too."""
+    if notices.config("strip_quoted_reply", "0") in ("0", ""):
+        return
+    tag = notices.config("reply_separator")
+    if not tag or not inc.body:
+        return
+    for needle in dict.fromkeys((tag, html.escape(tag, quote=False), html.escape(tag))) if inc.html else (tag,):
+        if needle and needle in inc.body:
+            kept = inc.body.split(needle, 1)[0]
+            if re.sub(r"<[^>]*>|&nbsp;|\s", "", kept) if inc.html else kept.strip():
+                before = {m.group(3) for m in CID_IMAGE.finditer(inc.body)}
+                inc.body = richtext.clean(kept) if inc.html else kept
+                after = {m.group(3) for m in CID_IMAGE.finditer(inc.body)}
+                gone = {c.strip().lower() for c in before - after}
+                inc.attachments = [a for a in inc.attachments if not (a.cid and a.cid.lower() in gone)]
+            return
+
+
 def _process(inc: Incoming, email_id: int | None) -> Result:
+    strip_quoted_reply(inc)
     if inc.mid and ThreadEntryEmail.objects.filter(mid=inc.mid).exists():
         return Result("duplicate")
     if inc.email and banlist.is_banned(inc.email):

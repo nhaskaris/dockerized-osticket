@@ -309,7 +309,15 @@ Without a right, the feature that needs it answers an error or, for logs, skips 
   `GET /directory/agents?q=&dept=&sort=name|email|dept|phone|mobile|ext&dir=asc|desc`: the agents of the departments the
   agent sees (all of them with the "agents" visibility right), paged, with `departments` for the filter. Phone numbers are
   formatted as above.
-- **Not done yet**: the dashboard (`/dashboard`, its export), and the queue editor (admin).
+- `GET /dashboard?start=YYYY-MM-DD&period=now|+7 days|+14 days|+1 month|+3 months&range=7|30|90` and
+  `GET /dashboard/export?group=dept|topic|staff` (CSV, same period): activity per day, the KPI series, the performance
+  numbers of the last `range` days against the `range` before, tickets by status, overdue events by weekday, tickets by
+  source, the agents table and the three statistics tables (`api/dashboard.py`). Everything is limited to the agent's
+  departments; the staff table also to the agent and, with the "stats.agents" right or as a manager, the agents of those
+  departments. **Not the same as the PHP**: the plot counts only the agent's departments (the PHP counts all), the service
+  and response times in the tables are hours per closed ticket (the PHP weights them by replies), event names are not
+  translated.
+- **Not done yet**: the queue editor (admin).
 
 ### Ticket extras (`api/exports.py`)
 
@@ -328,7 +336,7 @@ Without a right, the feature that needs it answers an error or, for logs, skips 
   installs (`fonts-dejavu-core`), so Greek and other scripts print. Without that font (a local run) the PDF falls back to a
   built-in Latin font and other characters become `?`. HTML messages keep their bold, lists, tables, links
   and the pictures of their own attachments (drawn from the stored file, never fetched; anything else is dropped). If a
-  body cannot be laid out it is printed as text. **Not the same as the PHP**: there is no logo, and italics print upright.
+  body cannot be laid out it is printed as text. **Not the same as the PHP**: the header shows the agent-panel logo of Admin Panel > Settings > Company, which the PHP printout does not, and italics print upright.
 - `GET /tickets/{id}/archive?notes=1&tasks=1`: a ZIP (`ticket-<number>.zip`) with `<number>.pdf`, the ticket's attachments
   (not the inline pictures) and the files uploaded to the file fields of its custom forms in `<number>/`, and with `tasks=1` each task of the ticket as a PDF with its attachments under
   `<number>/tasks/`. File names are reduced to a single plain name and a repeated name gets ` (2)`.
@@ -364,7 +372,8 @@ fetch frequency) as a second process next to the backend.
   linked (visual) child keeps its own messages.
 - **Inline images**: a picture the HTML body shows with `cid:` (PNG, JPEG, GIF, WebP, BMP; never SVG) is stored as an inline
   attachment, the body then points at the stored file's key, and the thread shows it through the attachment download.
-- **Not done**: OAuth mailboxes; plain-text only "reply above this line" stripping.
+- **Quoted replies**: with Settings > Emails > "Strip quoted reply" on, everything from the reply separator on is dropped (plain and HTML bodies, only when text precedes it), together with pictures that were only in the dropped part.
+- **Not done**: OAuth mailboxes.
 
 ### E-mail (`api/mail/`)
 

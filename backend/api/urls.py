@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import exports, lookups, profile, queue_views, signin, ticket_views, translations, views
+from . import dashboard, exports, lookups, profile, queue_views, signin, ticket_views, translations, views
 
 urlpatterns = [
     path("auth/config", views.AuthConfig.as_view(), name="auth-config"),
@@ -21,6 +21,8 @@ urlpatterns = [
     path("saved-searches/<int:search_id>", queue_views.SavedSearchItem.as_view(), name="saved-search"),
     path("departments", lookups.Departments.as_view(), name="departments"),
     path("users/lookup", lookups.UserLookup.as_view(), name="users-lookup"),
+    path("dashboard", dashboard.Dashboard.as_view(), name="dashboard"),
+    path("dashboard/export", dashboard.DashboardExport.as_view(), name="dashboard-export"),
     path("directory/agents", lookups.AgentDirectory.as_view(), name="directory-agents"),
     path("tickets", ticket_views.TicketCollection.as_view(), name="tickets"),
     path("tickets/create-options", ticket_views.CreateOptions.as_view(), name="ticket-create-options"),

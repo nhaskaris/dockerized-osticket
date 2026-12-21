@@ -175,3 +175,21 @@ def test_the_pdf_draws_html_bodies_with_their_own_pictures_only(world, monkeypat
     assert pdf.startswith(b"%PDF") and drawn  # drawn as HTML, not through the plain-text fallback
     plain = ex.ticket_pdf(world["t"], world["ann"], "Letter", False, False)  # without the DejaVu fonts (Helvetica)
     assert plain.startswith(b"%PDF")
+
+
+def test_the_pdf_header_shows_the_staff_logo(world, monkeypatch):
+    from PIL import Image
+
+    from api import exports as ex
+    from osticket.models import Config
+    buffer = io.BytesIO()
+    Image.new("RGB", (120, 40), (0, 80, 160)).save(buffer, "PNG")
+    logo = store("logo.png", buffer.getvalue())
+    assert ex.staff_logo() is None
+    Config.objects.create(namespace="core", key="staff_logo_id", value=str(logo.pk), updated=f.NOW)
+    data, height, width = ex.staff_logo()
+    assert data == buffer.getvalue() and height == 9 and width == 27
+    drawn = []
+    original = ex.TicketPDF.image
+    monkeypatch.setattr(ex.TicketPDF, "image", lambda self, *a, **k: (drawn.append(k), original(self, *a, **k))[1])
+    assert ex.ticket_pdf(world["t"], world["ann"], "Letter", False, False).startswith(b"%PDF") and drawn

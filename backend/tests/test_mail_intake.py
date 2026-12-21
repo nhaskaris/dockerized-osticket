@@ -365,3 +365,25 @@ def test_a_picture_the_body_does_not_show_or_that_is_not_a_safe_image_stays_an_o
     result = intake.process(msg.as_bytes(), w["email_id"])
     rows = {a.name or a.file.name: a.inline for a in Attachment.objects.filter(object_id=result.entry.pk, type="H").select_related("file")}
     assert rows["shot.png"] == 1 and rows["a.svg"] == 0  # an SVG is never shown inline
+
+
+def test_the_quoted_reply_is_cut_at_the_separator_when_the_setting_is_on(desk):
+    w = desk
+    quoted = "Thanks, fixed.\n\n-- reply above this line --\n\nOn Monday we wrote: please check the toner"
+    setting(strip_quoted_reply="1", reply_separator="-- reply above this line --")
+    plain = intake.process(raw("karen@example.org", f"Re: [#{w['t'].number}] Printer", quoted, "<q1@client.test>"), w["email_id"])
+    assert ThreadEntry.objects.get(pk=plain.entry.pk).body.strip() == "Thanks, fixed."
+    msg = html_mail()
+    msg.replace_header("Subject", f"Re: [#{w['t'].number}] Printer")
+    msg.replace_header("Message-ID", "<q2@client.test>")
+    html_part = msg.get_payload()[1].get_payload()[0]
+    html_part.set_content("<p>Done</p><p>-- reply above this line --</p><p>old <img src=\"cid:logo123\"></p>", subtype="html")
+    cut = intake.process(msg.as_bytes(), w["email_id"])
+    from osticket.models import Attachment
+    assert "old" not in ThreadEntry.objects.get(pk=cut.entry.pk).body and not Attachment.objects.filter(object_id=cut.entry.pk).exists()
+    # a message that starts with the separator keeps everything, and with the setting off nothing is cut
+    keep = intake.process(raw("karen@example.org", f"Re: [#{w['t'].number}] Printer", "-- reply above this line --\nonly quote", "<q3@client.test>"), w["email_id"])
+    assert "only quote" in ThreadEntry.objects.get(pk=keep.entry.pk).body
+    setting(strip_quoted_reply="0")
+    off = intake.process(raw("karen@example.org", f"Re: [#{w['t'].number}] Printer", quoted, "<q4@client.test>"), w["email_id"])
+    assert "old" in ThreadEntry.objects.get(pk=off.entry.pk).body or "toner" in ThreadEntry.objects.get(pk=off.entry.pk).body

@@ -23,6 +23,7 @@ from rest_framework.views import APIView
 from osticket.models import (
     Attachment,
     Config,
+    File,
     FormEntry,
     FormEntryValue,
     FormField,
@@ -200,10 +201,30 @@ def company_name() -> str:
     return Config.objects.filter(namespace="company", key="name").values_list("value", flat=True).first() or ""
 
 
+LOGO_HEIGHT = 9  # mm; the header line is at 18
+
+
+def staff_logo() -> tuple[bytes, int, float] | None:
+    """The agent panel logo of Admin Panel > Settings > Company (config `staff_logo_id`), as (bytes, height, width in mm)."""
+    from PIL import Image
+
+    value = Config.objects.filter(namespace="core", key="staff_logo_id").values_list("value", flat=True).first()
+    file = File.objects.filter(pk=int(value)).first() if value and value.isdigit() else None
+    if file is None or file.type not in DRAWABLE:
+        return None
+    data = files.content(file)
+    try:
+        width, height = Image.open(io.BytesIO(data)).size
+    except Exception:
+        return None
+    return (data, LOGO_HEIGHT, LOGO_HEIGHT * width / height) if width and height else None
+
+
 class TicketPDF(FPDF):
     def __init__(self, ticket: Ticket, staff: Staff, paper: str, footer_text: str):
         super().__init__(orientation="P", unit="mm", format=PAPERS.get(paper, "Letter"))
         self.ticket, self.staff, self.footer_text = ticket, staff, footer_text
+        self.logo = staff_logo()
         self.unicode = self._load_fonts()
         self.set_auto_page_break(auto=True, margin=22)
         self.set_margins(15, 28, 15)
@@ -232,6 +253,9 @@ class TicketPDF(FPDF):
     def header(self):
         self.font("B", 11)
         self.set_y(10)
+        if self.logo is not None:
+            self.image(io.BytesIO(self.logo[0]), x=15, y=8, h=self.logo[1])
+            self.set_x(15 + self.logo[2] + 3)
         self.cell(0, 6, self.text_of(company_name()), align="L")
         self.cell(0, 6, self.text_of(now_text(self.staff)), align="R", new_x="LMARGIN", new_y="NEXT")
         self.line(15, 18, self.w - 15, 18)

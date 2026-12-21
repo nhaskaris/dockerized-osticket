@@ -24,8 +24,8 @@ staff:searchopts: {status: ported, where: 'api/queue_views.py: SearchOptions'}
 staff:savesearch: {status: ported, where: 'api/queue_views.py: SavedSearches'}
 staff:delsearch: {status: ported, where: 'api/queue_views.py: SavedSearchItem'}
 staff:export: {status: ported, where: 'api/exports.py: TicketExport'}
-staff:dashboard: {status: todo}
-staff:dashexport: {status: todo}
+staff:dashboard: {status: ported, where: 'api/dashboard.py: Dashboard'}
+staff:dashexport: {status: ported, where: 'api/dashboard.py: DashboardExport'}
 staff:directory: {status: ported, where: 'api/lookups.py: AgentDirectory'}
 staff:ticket: {status: ported, where: 'api/ticket_views.py: TicketItem'}
 staff:create: {status: ported, where: 'api/ticket_views.py: TicketCollection'}
