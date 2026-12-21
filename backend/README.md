@@ -118,8 +118,7 @@ two fetchers on one mailbox can open a ticket twice. Without the profile nothing
 - **Not ported, on purpose**: PHP session clean-up (sessions here are signed cookies, nothing is stored); `OPTIMIZE TABLE`
   (the database user may not, and InnoDB does not need it); the plugin signals of the cron job: service health checks (issues
   area), update check (admin area), search indexing (PHP search), and the creation of missing custom-form data tables
-  (`ensureCdataTables`, a DDL job the database user must never do). **Until those areas are ported the PHP cron has to run
-  for them**, so on a site that uses them keep `BACKEND_DISABLE_PHP_CRON=0` and do not start the workers yet.
+  (`ensureCdataTables`, a DDL job the database user must never do). The first two come with the issues and admin areas.
 
 ### Database rights (`api/grants.py`)
 

@@ -58,9 +58,10 @@ Read this first when picking the work up again. Details are in `README.md`; rout
 ## Not done yet (about 150 of ~190 planned routes; `legacy/rest-map.yaml` is the full checklist)
 
 **Run it for real**
-- Cron plugin signals not ported (service health checks, update check, `ensureCdataTables`): the PHP cron must keep
-  running for them until the issues and admin areas exist; make the workers the default at the production switch; no tool to reset agents locked out of the PHP panel after an
-  Argon2 rollback; nothing tested yet on a large or migrated database or with non-UTC database time zones.
+- Cron plugin signals (service health checks, update check) come with the issues and admin areas; `ensureCdataTables`
+  stays out (schema changes). Make the workers the default at the production switch.
+- No tool to reset agents locked out of the PHP panel after an Argon2 rollback (only matters if PHP is ever used again);
+  nothing tested yet on a large or migrated database or with non-UTC database time zones.
 
 **Tickets and sign-in**
 - Dashboard: `GET /dashboard` and `/dashboard/export` (the report engine and statistics).
