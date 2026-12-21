@@ -7,11 +7,29 @@ import { djangoSignOut, twoFactorConfirm, twoFactorStart, twoFactorStatus, type 
 /* Two-factor authentication is mandatory. Until it is set up this page is all an agent gets: the app behind it is not
    mounted, so nothing else is loaded or reachable from here. */
 
-function Page({ children }: { children: ReactNode }) {
+const Ico = ({ d, size = 20 }: { d: string; size?: number }) => (
+  <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
+)
+const SHIELD = 'M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3zM9 12l2 2 4-4'
+const PHONE = 'M8 2h8a2 2 0 012 2v16a2 2 0 01-2 2H8a2 2 0 01-2-2V4a2 2 0 012-2zM11 18h2'
+const MAIL = 'M3 6h18v12H3zM3 7l9 6 9-6'
+const LOCK = 'M7 11V8a5 5 0 0110 0v3M5 11h14v10H5z'
+const CHECK = 'M5 12l5 5 9-10'
+
+function Page({ step, children }: { step: 1 | 2; children: ReactNode }) {
   return (
     <div className="signin">
-      <main className="signin-box">
-        <h1 className="signin-title">{t('Set up two-factor authentication')}</h1>
+      <main className="signin-box tf-box">
+        <header className="tf-head">
+          <div className="tf-shield"><Ico d={SHIELD} size={26} /></div>
+          <h1>{t('Set up two-factor authentication')}</h1>
+          <p>{t('Your help desk requires an extra step at sign-in. Set it up once to continue.')}</p>
+        </header>
+        <ol className="tf-steps" aria-label={t('Progress')}>
+          <li className={step > 1 ? 'done' : undefined} aria-current={step === 1 ? 'step' : undefined}><span>{step > 1 ? <Ico d={CHECK} size={13} /> : '1'}</span>{t('Method')}</li>
+          <i aria-hidden="true" />
+          <li aria-current={step === 2 ? 'step' : undefined}><span>2</span>{t('Verify')}</li>
+        </ol>
         {children}
       </main>
     </div>
@@ -26,12 +44,13 @@ function Setup({ onDone }: { onDone: () => void }) {
   const [qr, setQr] = useState('')
   const [err, setErr] = useState('')
   const [busy, setBusy] = useState(false)
+  const [copied, setCopied] = useState(false)
   const [logout, setLogout] = useState('/scp/login.php')
   useEffect(() => { fetchShell().then((sh) => setLogout(sh.logout)).catch(() => {}) }, [])
 
   useEffect(() => {
     setQr('')
-    if (start?.otpauth_uri) QRCode.toDataURL(start.otpauth_uri, { width: 220, margin: 1 }).then(setQr).catch(() => {})
+    if (start?.otpauth_uri) QRCode.toDataURL(start.otpauth_uri, { width: 440, margin: 0 }).then(setQr).catch(() => {})
   }, [start])
 
   const run = async (fn: () => Promise<void>) => {
@@ -41,38 +60,60 @@ function Setup({ onDone }: { onDone: () => void }) {
   }
   const begin = (e: FormEvent) => { e.preventDefault(); run(async () => { setStart((await twoFactorStart(method, password)) ?? null); setPassword('') }) }
   const confirm = (e: FormEvent) => { e.preventDefault(); run(async () => { await twoFactorConfirm(code.trim()); onDone() }) }
+  const copy = () => navigator.clipboard?.writeText(start?.secret ?? '').then(() => { setCopied(true); setTimeout(() => setCopied(false), 1800) }).catch(() => {})
+
+  const methods: { id: 'authenticator' | 'email'; icon: string; title: string; text: string }[] = [
+    { id: 'authenticator', icon: PHONE, title: t('Authenticator app'), text: t('Codes from an app such as Google Authenticator, Microsoft Authenticator or Aegis. Works offline.') },
+    { id: 'email', icon: MAIL, title: t('Email'), text: t('A code is sent to your email address at every sign-in.') },
+  ]
 
   return (
-    <Page>
-      <div className="signin-callout" role="status">{t('Your help desk requires two-factor authentication. Set it up to continue.')}</div>
+    <Page step={start ? 2 : 1}>
       {err && <div className="signin-callout" data-bad role="alert">{err}</div>}
       {!start ? (
-        <form onSubmit={begin}>
-          <div role="radiogroup" aria-label={t('Method')} style={{ display: 'grid', gap: 8, margin: '0 0 14px' }}>
-            <label><input type="radio" name="m" checked={method === 'authenticator'} onChange={() => setMethod('authenticator')} /> <strong>{t('Authenticator app')}</strong><br /><small>{t('Codes from an app such as Google Authenticator, Microsoft Authenticator or Aegis.')}</small></label>
-            <label><input type="radio" name="m" checked={method === 'email'} onChange={() => setMethod('email')} /> <strong>{t('Email')}</strong><br /><small>{t('A code is sent to your email address at every sign-in.')}</small></label>
+        <form className="tf-form" onSubmit={begin}>
+          <fieldset className="tf-methods">
+            <legend>{t('Choose a method')}</legend>
+            {methods.map((m) => (
+              <label key={m.id} className="tf-card">
+                <input type="radio" name="method" value={m.id} checked={method === m.id} onChange={() => setMethod(m.id)} />
+                <span className="tf-ico"><Ico d={m.icon} /></span>
+                <span className="tf-txt"><strong>{m.title}</strong><span>{m.text}</span></span>
+                <span className="tf-tick" aria-hidden="true"><Ico d={CHECK} size={12} /></span>
+              </label>
+            ))}
+          </fieldset>
+          <div>
+            <label className="tf-label" htmlFor="tf-pw">{t('Confirm your password')}</label>
+            <div className="signin-field">
+              <span className="signin-fi"><Ico d={LOCK} size={18} /></span>
+              <input id="tf-pw" type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder={t('Your password')} autoComplete="current-password" autoFocus required />
+            </div>
           </div>
-          <div className="signin-field"><input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder={t('Your password')} aria-label={t('Your password')} autoComplete="current-password" autoFocus required /></div>
-          <div className="signin-actions"><button className="signin-btn" type="submit" disabled={busy || !password}>{t('Continue')}</button></div>
+          <button className="signin-btn tf-btn" type="submit" disabled={busy || !password}>{busy ? <><span className="signin-spin" aria-hidden="true" /> {t('Please wait')}</> : t('Continue')}</button>
         </form>
       ) : (
-        <form onSubmit={confirm}>
+        <form className="tf-form" onSubmit={confirm}>
           {start.method === 'authenticator' ? (
             <>
-              <p>{t('1. Scan this code with your authenticator app.')}</p>
-              <p style={{ textAlign: 'center' }}>{qr ? <img src={qr} width={220} height={220} alt={t('QR code')} style={{ background: '#fff', borderRadius: 8 }} /> : null}</p>
-              <p><small>{t('Cannot scan? Enter this key in the app:')}</small><br /><code style={{ wordBreak: 'break-all' }}>{start.secret}</code> · <a href={start.otpauth_uri}>{t('Open in the app')}</a></p>
-              <p>{t('2. Enter the 6-digit code the app shows.')}</p>
+              <p className="tf-help"><strong>{t('Scan this QR code')}</strong> {t('with your authenticator app.')}</p>
+              <div className="tf-qr">{qr ? <img src={qr} alt={t('QR code for your authenticator app')} /> : <span className="signin-spin" aria-hidden="true" style={{ borderColor: 'rgba(0,0,0,.2)', borderTopColor: '#1e40af' }} />}</div>
+              <div className="tf-key">
+                <code aria-label={t('Setup key')}>{start.secret}</code>
+                <button type="button" onClick={copy}>{copied ? t('Copied') : t('Copy')}</button>
+              </div>
+              <p className="tf-help">{t('Cannot scan? Enter the key above in the app, or')} <a href={start.otpauth_uri}>{t('open it in the app')}</a>.</p>
             </>
-          ) : <p>{t('A code was sent to %s. Enter it here.', start.sent_to ?? '')}</p>}
-          <div className="signin-field"><input type="text" inputMode="numeric" autoComplete="one-time-code" maxLength={6} pattern="[0-9]{6}" value={code} onChange={(e) => setCode(e.target.value)} placeholder={t('Verification Code')} aria-label={t('Verification Code')} autoFocus required /></div>
-          <div className="signin-actions">
-            <button className="signin-btn" type="submit" disabled={busy || code.trim().length !== 6}>{t('Verify')}</button>
-            <button type="button" className="signin-forgot" onClick={() => { setStart(null); setCode(''); setErr('') }}>{t('Back')}</button>
+          ) : <p className="tf-help">{t('A code was sent to %s. It is valid for 6 minutes.', start.sent_to ?? '')}</p>}
+          <div>
+            <label className="tf-label" htmlFor="tf-code">{t('Enter the 6-digit code')}</label>
+            <div className="signin-field"><input id="tf-code" className="tf-code" type="text" inputMode="numeric" autoComplete="one-time-code" maxLength={6} pattern="[0-9]{6}" value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))} placeholder="000000" autoFocus required /></div>
           </div>
+          <button className="signin-btn tf-btn" type="submit" disabled={busy || code.length !== 6}>{busy ? <><span className="signin-spin" aria-hidden="true" /> {t('Verifying')}</> : t('Verify and finish')}</button>
+          <button type="button" className="tf-back" onClick={() => { setStart(null); setCode(''); setErr('') }}>← {t('Back')}</button>
         </form>
       )}
-      <p style={{ textAlign: 'center', marginTop: 16 }}><a href={logout} onClick={() => { void djangoSignOut() }}>{t('Log Out')}</a></p>
+      <p className="tf-foot"><a href={logout} onClick={() => { void djangoSignOut() }}>{t('Log Out')}</a></p>
     </Page>
   )
 }

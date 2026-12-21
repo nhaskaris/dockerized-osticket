@@ -735,3 +735,43 @@ html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-mo
 .kbcrumbs { margin: 0 0 6px; font-size: 13px; color: var(--muted); }
 .kbcrumbs i { font-style: normal; }
 @container (max-width: 980px) { .kbmain { grid-template-columns: 1fr; } .kbside { position: static; } }
+
+/* two-factor setup (full page, same card as the sign-in) */
+.tf-box { width: min(468px, 100%); padding: 32px 32px 22px; }
+.tf-head { text-align: center; margin: 0 0 18px; }
+.tf-shield { width: 52px; height: 52px; margin: 0 auto 12px; display: grid; place-items: center; border-radius: 16px; color: #fff; background: linear-gradient(135deg, var(--primary-solid), color-mix(in srgb, var(--primary-solid) 60%, #000)); box-shadow: 0 10px 24px color-mix(in srgb, var(--primary-solid) 40%, transparent); }
+.tf-head h1 { margin: 0 0 6px; font-size: 21px; line-height: 1.25; font-weight: 650; letter-spacing: -.01em; color: var(--text); }
+.tf-head p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.tf-steps { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 0 20px; padding: 0; list-style: none; font-size: 12px; color: var(--muted); }
+.tf-steps li { display: inline-flex; align-items: center; gap: 7px; }
+.tf-steps li > span { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--border-strong); font-weight: 600; font-size: 11px; }
+.tf-steps li[aria-current='step'] { color: var(--text); font-weight: 600; }
+.tf-steps li[aria-current='step'] > span { background: var(--primary-solid); border-color: var(--primary-solid); color: #fff; }
+.tf-steps li.done > span { background: color-mix(in srgb, var(--primary-solid) 18%, transparent); border-color: transparent; color: var(--primary); }
+.tf-steps i { width: 28px; height: 1.5px; background: var(--border-strong); }
+.signin form.tf-form { gap: 14px; }
+.tf-methods { display: grid; gap: 10px; border: 0; margin: 0; padding: 0; }
+.tf-methods legend { padding: 0; margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--text); }
+.signin label.tf-card { position: relative; flex-direction: row; align-items: center; gap: 14px; padding: 14px 16px; border: 1.5px solid var(--border-strong); border-radius: 12px; background: var(--card); cursor: pointer; font-size: inherit; transition: border-color .15s, background .15s, box-shadow .15s; }
+.tf-card:hover { border-color: var(--primary); background: var(--hover); }
+.tf-card input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.tf-card:has(input:checked) { border-color: var(--primary); background: var(--sel); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent); }
+.tf-card:has(input:focus-visible) { outline: 2px solid var(--primary); outline-offset: 2px; }
+.tf-ico { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 10px; background: var(--sel2); color: var(--primary); }
+.tf-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.tf-txt strong { font-size: 15px; color: var(--text); } .tf-txt span { font-size: 13px; line-height: 1.4; color: var(--muted); }
+.tf-tick { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--border-strong); display: grid; place-items: center; color: transparent; transition: all .15s; }
+.tf-card:has(input:checked) .tf-tick { background: var(--primary-solid); border-color: var(--primary-solid); color: #fff; }
+.tf-label { font-size: 13px; font-weight: 600; color: var(--text); margin: 0 0 6px; display: block; }
+.tf-btn { width: 100%; padding: 13px 24px; font-size: 15px; }
+.tf-qr { display: grid; place-items: center; margin: 2px auto 4px; width: 244px; height: 244px; padding: 12px; box-sizing: border-box; border-radius: 16px; background: #fff; border: 1px solid var(--border); box-shadow: 0 8px 24px rgba(15,23,42,.12); }
+.tf-qr img { display: block; width: 220px; height: 220px; }
+.tf-key { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 10px; background: var(--surface2); border: 1px dashed var(--border-strong); }
+.tf-key code { flex: 1; min-width: 0; font: 600 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .08em; word-break: break-all; color: var(--text); }
+.tf-key button { flex: none; border: 1px solid var(--border-strong); background: var(--card); color: var(--text); border-radius: 8px; padding: 6px 10px; font: inherit; font-size: 12px; cursor: pointer; }
+.tf-key button:hover { background: var(--hover); }
+.tf-help { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); text-align: center; } .tf-help a { color: var(--primary); }
+.signin-field input.tf-code { padding: 14px 16px; text-align: center; font-size: 26px; font-weight: 600; letter-spacing: .5em; text-indent: .5em; font-variant-numeric: tabular-nums; }
+.tf-back { background: none; border: 0; padding: 8px; color: var(--muted); font: inherit; font-size: 14px; cursor: pointer; border-radius: 8px; } .tf-back:hover { color: var(--text); background: var(--hover); }
+.tf-foot { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--line); text-align: center; font-size: 13px; } .tf-foot a { color: var(--muted); text-decoration: none; } .tf-foot a:hover { color: var(--text); text-decoration: underline; }
+@media (max-width: 440px) { .tf-box { padding: 26px 18px 16px; } .tf-qr { width: 216px; height: 216px; } .tf-qr img { width: 192px; height: 192px; } }
