@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { t } from './i18n'
 import { Html } from './Html'
+import { djangoCode, djangoSignIn } from './django'
 
 /* The sign-in and password reset screens. Nobody is signed in yet, so they talk to signin-api.php. */
 type Config = {
@@ -10,6 +11,17 @@ type Config = {
 }
 type Reply = { status?: string; redirect?: string; message?: string; showReset?: boolean; reload?: boolean }
 const API = '/scp/signin-api.php'
+
+// The agent signs in to PHP (this page) and, with the same password, to the Django backend that serves the ported routes.
+// If the second one does not work the screens use the PHP routes: nothing is lost. The password is kept in memory only,
+// from the password step to the second-factor step.
+let remembered: { user: string; pass: string } | null = null
+async function alsoDjango(code = ''): Promise<void> {
+  const who = remembered
+  remembered = null
+  if (!who) return
+  if ((await djangoSignIn(who.user, who.pass)) === 'code' && code) await djangoCode(code)
+}
 
 async function call(route: string, csrf?: string, form?: HTMLFormElement | Record<string, string>): Promise<{ code: number; body: Reply & Partial<Config> }> {
   const init: RequestInit = { credentials: 'same-origin', headers: { Accept: 'application/json' }, cache: 'no-store' }
@@ -97,9 +109,12 @@ function Login({ cfg, reload }: { cfg: Config; reload: () => void }) {
     const form = e.currentTarget
     setBusy(true)
     try {
+      const field = (name: string) => (form.elements.namedItem(name) as HTMLInputElement | null)?.value ?? ''
+      if (!second) remembered = { user: field('userid'), pass: field('passwd') }
       const { body } = await call(second ? 'twofa' : 'login', csrf, form)
-      if (body.status === 'ok' && body.redirect) { location.href = body.redirect; return }
+      if (body.status === 'ok' && body.redirect) { await alsoDjango(second ? field(cfg.twofa!.fields[0]?.name ?? '') : ''); location.href = body.redirect; return }
       if (body.status === 'twofa' || body.reload) { reload(); return }
+      if (!second) remembered = null
       setMsg(body.message || t('Invalid login')); setBad(true); setShake(true)
       if (body.showReset) setReset(true)
       const pw = form.elements.namedItem('passwd') as HTMLInputElement | null

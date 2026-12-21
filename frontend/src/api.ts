@@ -1,4 +1,5 @@
 import { t } from './i18n'
+import { django, live, AuthError as DjangoAuthError } from './django'
 // Talks to osTicket's scp/app-api.php with the agent's own session cookie.
 
 export type QueueNode = { id: number; name: string; hint: string; private: boolean; children: QueueNode[] }
@@ -42,7 +43,8 @@ export type TicketList = {
   canManage: boolean
 }
 
-export class AuthError extends Error {}
+export const AuthError = DjangoAuthError
+export type AuthError = DjangoAuthError
 
 const API = '/scp/app-api.php'
 
@@ -59,10 +61,14 @@ async function get<T>(params: Record<string, string | number | undefined>): Prom
   return res.json() as Promise<T>
 }
 
-export const fetchCounts = (fresh = false) => get<{ counts: Record<string, string> }>({ r: 'counts', fresh: fresh ? 1 : undefined }).then((d) => d.counts)
+export const fetchCounts = async (fresh = false): Promise<Record<string, string>> => {
+  const d = await django<{ counts: Record<string, number | null> }>('GET', '/queues/counts' + (fresh ? '?fresh=1' : ''))
+  if (d) return Object.fromEntries(Object.entries(d.counts).map(([k, v]) => [k, v === null ? '' : String(v)]))
+  return (await get<{ counts: Record<string, string> }>({ r: 'counts', fresh: fresh ? 1 : undefined })).counts
+}
 export const fetchShell = () => get<Shell>({ r: 'shell' })
 export type SavedSearch = { id: number; name: string }
-export const fetchQueueData = () => get<{ queues: QueueNode[]; saved: SavedSearch[] }>({ r: 'queues' })
+export const fetchQueueData = async () => (await django<{ queues: QueueNode[]; saved: SavedSearch[] }>('GET', '/queues')) ?? get<{ queues: QueueNode[]; saved: SavedSearch[] }>({ r: 'queues' })
 export const fetchTickets = (p: { queue?: number; page?: number; sort?: string; dir?: number; q?: string; adv?: string }) =>
   get<TicketList>({ r: 'tickets', queue: p.queue, p: p.page, sort: p.sort, dir: p.dir, q: p.q, adv: p.adv })
 
@@ -73,7 +79,13 @@ export type Adv = {
   keywords?: string; state?: string; status?: string[]; dept?: string[]; topic?: string[]; priority?: string[]; source?: string[]; agent?: string[]; team?: string[]
   overdue?: string; answered?: string; assigned?: string; created?: string; updated?: string; closed?: string; due?: string
 }
-export const fetchSearchChoices = () => get<SearchChoices>({ r: 'searchopts' })
+type DjangoChoices = Record<'statuses' | 'departments' | 'topics' | 'priorities' | 'sources' | 'agents' | 'teams' | 'periods', { id: number | string; name: string }[]>
+export const fetchSearchChoices = async (): Promise<SearchChoices> => {
+  const d = await django<DjangoChoices>('GET', '/tickets/search-options')
+  if (!d) return get<SearchChoices>({ r: 'searchopts' })
+  const pick = (l: DjangoChoices[keyof DjangoChoices]) => l.map((c) => ({ id: String(c.id), name: c.name }))
+  return { statuses: pick(d.statuses), depts: pick(d.departments), topics: pick(d.topics), priorities: pick(d.priorities), sources: pick(d.sources), agents: pick(d.agents), teams: pick(d.teams), periods: pick(d.periods) }
+}
 
 export type Entry = {
   id: number
@@ -203,7 +215,8 @@ export const fetchFields = (id: number) => get<FieldsData>({ r: 'fields', id })
 export const saveField = (csrf: string, id: number, field: string, value: unknown, comments = '') =>
   send<{ ok: boolean }>('field', csrf, { id, field, value, comments })
 
-export const fetchDepts = () => get<{ depts: { id: number; name: string }[] }>({ r: 'depts' }).then((d) => d.depts)
+export const fetchDepts = async (): Promise<{ id: number; name: string }[]> =>
+  (await django<{ results: { id: number; name: string }[] }>('GET', '/departments'))?.results ?? (await get<{ depts: { id: number; name: string }[] }>({ r: 'depts' })).depts
 export type ActPayload = { id: number; action: 'transfer' | 'answered' | 'unanswered' | 'delete'; deptId?: number; comments?: string; refer?: boolean }
 export const actOnTicket = (csrf: string, payload: ActPayload) =>
   send<Partial<TicketState> & { department?: string | null; deleted?: boolean }>('act', csrf, payload)
@@ -237,7 +250,9 @@ export const changePeople = (csrf: string, id: number, op: PeopleOp, extra: { us
 export const mergeTickets = (csrf: string, id: number, mode: 'combine' | 'separate' | 'link' | 'unlink', numbers: string[] = [], participants = false) =>
   send<Relations>('merge', csrf, { id, mode, numbers, participants })
 
-export const findUsers = (q: string) => get<{ users: { id: number; name: string; email: string }[] }>({ r: 'users', q }).then((d) => d.users)
+export const findUsers = async (q: string): Promise<{ id: number; name: string; email: string }[]> =>
+  (await django<{ results: { id: number; name: string; email: string }[] }>('GET', '/users/lookup?q=' + encodeURIComponent(q)))?.results ??
+  (await get<{ users: { id: number; name: string; email: string }[] }>({ r: 'users', q })).users
 export type CreatePayload = {
   uid?: number; email: string; name: string; topicId: number; deptId?: number; priority: number; source: string
   subject: string; text: string; html?: string; assignee?: string; notify: boolean; note?: string
@@ -326,8 +341,12 @@ export const saveOrg = (csrf: string, id: number, s: OrgSettings) => send<OrgPag
 export const orgUsers = (csrf: string, id: number, o: { op: 'add'; userId: number } | { op: 'remove'; userIds: number[] }) => send<OrgPageData>('orgusers', csrf, { id, ...o })
 export const addOrgNote = (csrf: string, id: number, note: string) => send<OrgPageData>('orgnote', csrf, { id, note })
 
-export const saveSearch = (csrf: string, name: string, adv: Adv) => send<{ ok: boolean; id: number }>('savesearch', csrf, { name, adv })
-export const deleteSearch = (csrf: string, id: number) => send<{ ok: boolean }>('delsearch', csrf, { id })
+export const saveSearch = async (csrf: string, name: string, adv: Adv): Promise<{ ok: boolean; id: number }> => {
+  const d = await django<{ id: number }>('POST', '/saved-searches', { name, adv })
+  return d ? { ok: true, id: d.id } : send<{ ok: boolean; id: number }>('savesearch', csrf, { name, adv })
+}
+export const deleteSearch = async (csrf: string, id: number): Promise<{ ok: boolean }> =>
+  (await django<null>('DELETE', '/saved-searches/' + id)) === undefined ? send<{ ok: boolean }>('delsearch', csrf, { id }) : { ok: true }
 
 /* ---- the task list ---- */
 export type TaskRow = {
@@ -409,13 +428,26 @@ export type Dash = {
   sources: { name: string; n: number }[]
   agents: { name: string; open: number; closed: number; replies: number; resp: number | null }[]
 }
-export const fetchDashboard = (p: { start?: string; period?: string; range?: number }) => get<Dash>({ r: 'dashboard', start: p.start || undefined, period: p.period, range: p.range })
-export const dashExportUrl = (group: string, start: string, period: string) => `${API}?r=dashexport&group=${encodeURIComponent(group)}&start=${encodeURIComponent(start)}&period=${encodeURIComponent(period)}`
+export const fetchDashboard = async (p: { start?: string; period?: string; range?: number }): Promise<Dash> => {
+  const q = new URLSearchParams(Object.entries({ start: p.start, period: p.period, range: p.range }).filter(([, v]) => v !== undefined && v !== '').map(([k, v]) => [k, String(v)]))
+  return (await django<Dash>('GET', '/dashboard?' + q)) ?? get<Dash>({ r: 'dashboard', start: p.start || undefined, period: p.period, range: p.range })
+}
+export const dashExportUrl = (group: string, start: string, period: string) =>
+  live() ? `/api/v1/dashboard/export?group=${encodeURIComponent(group)}&start=${encodeURIComponent(start)}&period=${encodeURIComponent(period)}`
+    : `${API}?r=dashexport&group=${encodeURIComponent(group)}&start=${encodeURIComponent(start)}&period=${encodeURIComponent(period)}`
 
 /* ---- agent directory and my profile ---- */
 export type DirRow = { id: number; name: string; dept: string; email: string; phone: string; ext: string; mobile: string }
 export type DirPage = { rows: DirRow[]; total: number; page: number; pageSize: number; q: string; did: number; sort: string; dir: 'asc' | 'desc'; depts: { id: number; name: string }[] }
-export const fetchDirectory = (p: { q?: string; did?: number; sort?: string; dir?: string; page?: number }) => get<DirPage>({ r: 'directory', q: p.q || undefined, did: p.did || undefined, sort: p.sort, dir: p.dir, p: p.page })
+export const fetchDirectory = async (p: { q?: string; did?: number; sort?: string; dir?: string; page?: number }): Promise<DirPage> => {
+  const q = new URLSearchParams(Object.entries({ q: p.q, dept: p.did || '', sort: p.sort, dir: p.dir, page: p.page }).filter(([, v]) => v !== undefined && v !== '').map(([k, v]) => [k, String(v)]))
+  const d = await django<{ count: number; results: { id: number; name: string; department: string; email: string; phone: string; ext: string; mobile: string }[]; departments?: { id: number; name: string }[] }>('GET', '/directory/agents?' + q)
+  if (!d) return get<DirPage>({ r: 'directory', q: p.q || undefined, did: p.did || undefined, sort: p.sort, dir: p.dir, p: p.page })
+  return {
+    rows: d.results.map((a) => ({ id: a.id, name: a.name, dept: a.department, email: a.email, phone: a.phone, ext: a.ext, mobile: a.mobile })),
+    total: d.count, page: p.page ?? 1, pageSize: 25, q: p.q ?? '', did: p.did ?? 0, sort: p.sort ?? 'name', dir: p.dir === 'desc' ? 'desc' : 'asc', depts: d.departments ?? [],
+  }
+}
 export type ProfileValues = {
   id: number; firstname: string; lastname: string; email: string; phone: string; phone_ext: string; mobile: string; username: string; backend: string; passwd: boolean
   onvacation: boolean; signature: string; avatar: string; avatarChangeable: boolean; max_page_size: number; auto_refresh_rate: number; default_from_name: string
@@ -426,10 +458,56 @@ export type Profile = {
   values: ProfileValues; queues: { id: number; name: string }[]; langs: { code: string; name: string }[]; locales: { code: string; name: string }[]
   papers: { value: string; label: string }[]; zones: { value: string; label: string }[]; systemPageSize: number; hideStaffName: boolean; forcePasswd: boolean; notice: string; csrf: string
 }
-export const fetchProfile = () => get<Profile>({ r: 'profile' })
-export const saveProfile = (csrf: string, p: Partial<ProfileValues> & { avatar_code?: string }) => send<{ ok: boolean; values: ProfileValues }>('profilesave', csrf, p)
-export const changePassword = (csrf: string, p: { current: string; passwd1: string; passwd2: string }) => send<{ ok: boolean }>('profilepasswd', csrf, p)
-export const changeAvatar = (csrf: string) => send<{ ok: boolean; code: string; avatar: string }>('profileavatar', csrf, {})
+type DjProfile = {
+  id: number; username: string; firstname: string; lastname: string; email: string; phone: string; phone_ext: string; mobile: string; signature: string
+  on_vacation: boolean; avatar: { url: string; changeable: boolean }; page_size: number; auto_refresh_rate: number; default_from_name: string; default_queue: number | null
+  thread_order: string; default_signature: string; paper_size: string; reply_redirect: string; image_attachments: string; editor_spacing: string
+  timezone: string; datetime_format: string; language: string; locale: string; can_change_password: boolean; must_change_password: boolean
+}
+type DjOptions = { queues: { id: number; name: string }[]; languages: { code: string; name: string }[]; paper_sizes: string[]; timezones: string[]; system_page_size: number }
+const profileValues = (d: DjProfile): ProfileValues => ({
+  id: d.id, firstname: d.firstname, lastname: d.lastname, email: d.email, phone: d.phone, phone_ext: d.phone_ext, mobile: d.mobile, username: d.username,
+  backend: d.can_change_password ? 'local' : 'external', passwd: d.can_change_password, onvacation: d.on_vacation, signature: d.signature, avatar: d.avatar.url,
+  avatarChangeable: d.avatar.changeable, max_page_size: d.page_size, auto_refresh_rate: d.auto_refresh_rate, default_from_name: d.default_from_name,
+  default_ticket_queue_id: d.default_queue ?? 0, thread_view_order: d.thread_order, default_signature_type: d.default_signature, default_paper_size: d.paper_size,
+  reply_redirect: d.reply_redirect, img_att_view: d.image_attachments, editor_spacing: d.editor_spacing, timezone: d.timezone, datetime_format: d.datetime_format,
+  lang: d.language, locale: d.locale,
+})
+// the names of the PHP profile values -> the names of PATCH /me/profile
+const PROFILE_KEYS: Record<string, string> = {
+  onvacation: 'on_vacation', max_page_size: 'page_size', default_ticket_queue_id: 'default_queue', thread_view_order: 'thread_order', default_signature_type: 'default_signature',
+  default_paper_size: 'paper_size', img_att_view: 'image_attachments', lang: 'language',
+}
+export const fetchProfile = async (): Promise<Profile> => {
+  const d = await django<DjProfile & { options: DjOptions }>('GET', '/me/profile')
+  if (!d) return get<Profile>({ r: 'profile' })
+  // the locale list, the "hide staff name" setting and the notice are still served by the PHP route
+  const php = await get<Profile>({ r: 'profile' }).catch(() => null)
+  return {
+    values: profileValues(d), queues: d.options.queues, langs: d.options.languages, locales: php?.locales ?? [],
+    papers: d.options.paper_sizes.map((v) => ({ value: v, label: php?.papers.find((p) => p.value === v)?.label ?? v })),
+    zones: d.options.timezones.map((v) => ({ value: v, label: php?.zones.find((z) => z.value === v)?.label ?? v })),
+    systemPageSize: d.options.system_page_size, hideStaffName: php?.hideStaffName ?? false, forcePasswd: d.must_change_password, notice: php?.notice ?? '', csrf: php?.csrf ?? '',
+  }
+}
+export const saveProfile = async (csrf: string, p: Partial<ProfileValues> & { avatar_code?: string }): Promise<{ ok: boolean; values: ProfileValues }> => {
+  if (!live()) return send<{ ok: boolean; values: ProfileValues }>('profilesave', csrf, p)
+  const body: Record<string, unknown> = {}
+  for (const [k, v] of Object.entries(p)) if (k !== 'avatar_code' && !['id', 'username', 'backend', 'passwd', 'avatar', 'avatarChangeable'].includes(k)) body[PROFILE_KEYS[k] ?? k] = k === 'default_ticket_queue_id' && !v ? null : v
+  const d = await django<DjProfile>('PATCH', '/me/profile', body)
+  return { ok: true, values: profileValues(d!) }
+}
+export const changePassword = async (csrf: string, p: { current: string; passwd1: string; passwd2: string }): Promise<{ ok: boolean }> => {
+  if (!live()) return send<{ ok: boolean }>('profilepasswd', csrf, p)
+  if (p.passwd1 !== p.passwd2) throw new Error(t('Passwords do not match'))
+  await django<null>('PUT', '/me/password', { current_password: p.current, new_password: p.passwd1 })
+  return { ok: true }
+}
+export const changeAvatar = async (csrf: string): Promise<{ ok: boolean; code: string; avatar: string }> => {
+  if (!live()) return send<{ ok: boolean; code: string; avatar: string }>('profileavatar', csrf, {})
+  const d = await django<{ url: string }>('PUT', '/me/avatar')
+  return { ok: true, code: '', avatar: d!.url }
+}
 
 /* ---- issues and system status ---- */
 export type IssueOpt = { value: string; label: string }

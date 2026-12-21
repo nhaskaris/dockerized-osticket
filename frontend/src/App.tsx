@@ -17,6 +17,7 @@ import { setPref } from './theme'
 import { Directory, MyProfile } from './Profile'
 import AdvSearch from './AdvSearch'
 import { Dialog } from './Actions'
+import { djangoSignOut } from './django'
 import { AuthError, send, bulkChange, fetchCounts, fetchOptions, fetchQueueData, deleteSearch, saveSearch, type Adv, type SavedSearch, fetchShell, fetchTickets, type Options, type QueueNode, type Shell, type Row, type TicketList } from './api'
 import { t } from './i18n'
 import TicketPage from './TicketPage'
@@ -266,7 +267,7 @@ function Rail({ shell, onTheme, section, sub, admin }: { shell: Shell | null; on
                   </div>
                 )}
                 <a role="menuitem" href="#/profile"><Icon d={USER} /> {t('Profile')}</a>
-                <a role="menuitem" href={shell.logout}><Icon d={LOGOUT} /> {t('Log Out')}</a>
+                <a role="menuitem" href={shell.logout} onClick={() => { void djangoSignOut() }}><Icon d={LOGOUT} /> {t('Log Out')}</a>
               </div>
             )}
           </li>
