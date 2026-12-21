@@ -462,3 +462,21 @@ def test_the_language_can_be_changed_to_one_the_help_desk_offers(world):
     assert r.status_code == 200 and r.json()["language"] == "el"
     assert Staff.objects.get(pk=world["sam"].pk).lang == "el"
     assert c.patch("/api/v1/me", {}, format="json").status_code == 422
+
+
+def test_the_handoff_names_the_signed_in_agent_only_when_nothing_is_pending(world, settings):
+    from osticket.models import Staff
+    c = anonymous()
+    assert c.get("/api/v1/auth/handoff").status_code == 401
+    sign_in(c)
+    assert c.get("/api/v1/auth/handoff").json() == {"staff_id": world["sam"].pk, "username": "sam"}
+    Staff.objects.filter(pk=world["sam"].pk).update(change_passwd=True)
+    c2 = anonymous()
+    sign_in(c2)
+    assert c2.get("/api/v1/auth/handoff").status_code == 403  # the password must be changed first
+    # an agent still to set up two-factor
+    Staff.objects.filter(pk=world["sam"].pk).update(change_passwd=False)
+    settings.REQUIRE_AGENT_2FA = True
+    c3 = anonymous()
+    sign_in(c3)
+    assert c3.get("/api/v1/auth/handoff").status_code == 403

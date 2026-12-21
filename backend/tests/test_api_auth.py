@@ -107,9 +107,9 @@ def test_a_good_sign_in_clears_the_strikes(client):
     assert sign_in(client).status_code == 201
 
 
-@pytest.mark.parametrize("change", ["two_factor", "ldap"])
+@pytest.mark.parametrize("change", ["two_factor", "sso"])
 def test_accounts_the_new_backend_cannot_handle_yet_are_told_so(client, change):
-    s = f.staff("agent", f.dept(), backend="ldap" if change == "ldap" else None)
+    s = f.staff("agent", f.dept(), backend="oauth2:10" if change == "sso" else None)
     if change == "two_factor":
         Config.objects.create(namespace=f"staff.{s.pk}", key="default_2fa", value="2fa-sms", updated=f.NOW)
     body = problem(sign_in(client), 403, "sign-in-not-supported")

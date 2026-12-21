@@ -18,6 +18,7 @@ urlpatterns = [
     path("auth/config", views.AuthConfig.as_view(), name="auth-config"),
     path("auth/sessions", views.SessionCreate.as_view(), name="auth-sessions"),
     path("auth/sessions/current", views.SessionCurrent.as_view(), name="auth-session-current"),
+    path("auth/handoff", views.Handoff.as_view(), name="auth-handoff"),
     path("auth/external", sso.Providers.as_view(), name="auth-external"),
     path("auth/external/<int:pk>/start", sso.Start.as_view(), name="auth-external-start"),
     path("auth/external/<int:pk>/callback", sso.Callback.as_view(), name="auth-external-callback"),

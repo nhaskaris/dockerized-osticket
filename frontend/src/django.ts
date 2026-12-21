@@ -77,6 +77,15 @@ export async function djangoCode(token: string): Promise<boolean> {
     return res.status === 201
   } catch { return false }
 }
+/** The single sign-on providers the Django backend offers for agents (empty when it has none or cannot be reached). */
+export type SsoProvider = { id: number; name: string; start: string }
+export async function djangoProviders(): Promise<SsoProvider[]> {
+  if (!enabled()) return []
+  try {
+    const res = await raw('GET', '/auth/external')
+    return res.ok ? ((await res.json()) as { providers?: SsoProvider[] }).providers ?? [] : []
+  } catch { return [] }
+}
 export async function djangoSignOut(): Promise<void> {
   session = null
   try { // keepalive: the page is leaving for the PHP sign-out

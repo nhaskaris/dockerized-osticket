@@ -775,3 +775,6 @@ html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-mo
 .tf-back { background: none; border: 0; padding: 8px; color: var(--muted); font: inherit; font-size: 14px; cursor: pointer; border-radius: 8px; } .tf-back:hover { color: var(--text); background: var(--hover); }
 .tf-foot { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--line); text-align: center; font-size: 13px; } .tf-foot a { color: var(--muted); text-decoration: none; } .tf-foot a:hover { color: var(--text); text-decoration: underline; }
 @media (max-width: 440px) { .tf-box { padding: 26px 18px 16px; } .tf-qr { width: 216px; height: 216px; } .tf-qr img { width: 192px; height: 192px; } }
+.signin-sso { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 8px; padding: 11px 16px; border: 1.5px solid var(--border-strong); border-radius: 10px; background: var(--card); color: var(--text); font-size: 14px; font-weight: 600; text-decoration: none; transition: background .15s, border-color .15s; }
+.signin-sso:hover { background: var(--hover); border-color: var(--primary); }
+.signin-sso:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }

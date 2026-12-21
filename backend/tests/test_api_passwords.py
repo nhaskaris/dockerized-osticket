@@ -137,7 +137,7 @@ def test_a_database_that_refuses_the_update_does_not_stop_the_sign_in():
 
 @override_settings(ARGON2_PASSWORDS=True)
 def test_accounts_that_cannot_sign_in_here_are_not_touched():
-    s = f.staff("agent", f.dept(), backend="ldap")
+    s = f.staff("agent", f.dept(), backend="oauth2:10")
     before = stored(s)
     assert login()[1].status_code == 403 and stored(s) == before
 

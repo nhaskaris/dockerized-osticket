@@ -1,6 +1,7 @@
 import json
 import logging
 import re
+import time
 from datetime import UTC, datetime
 from types import SimpleNamespace
 
@@ -17,7 +18,7 @@ from rest_framework.views import APIView
 
 from osticket.models import Attachment, Department, Staff, Thread, ThreadEntry, Ticket, TicketPriority
 
-from . import banlist, locks, throttle, twofa
+from . import banlist, ldap_auth, locks, throttle, twofa
 from .auth import StaffSessionAuthentication, enforce_csrf, fingerprint, sign_in, sign_out
 from .clientip import client_ip
 from .passwords import hash_new, verify
@@ -65,7 +66,7 @@ class SignInInput(serializers.Serializer):
 
 
 def find_staff(username: str) -> Staff | None:
-    username = username.strip()
+    username = ldap_auth.local_name(username.strip())
     if "@" in username:  # osTicket also lets an agent sign in with the email address
         found = list(Staff.objects.filter(email__iexact=username)[:2])
         return found[0] if len(found) == 1 else None
@@ -73,8 +74,8 @@ def find_staff(username: str) -> Staff | None:
 
 
 def unsupported_reason(staff: Staff) -> str | None:
-    if staff.backend not in (None, "", "local"):
-        return "This account signs in through an external service (LDAP or single sign-on)."
+    if staff.backend not in (None, "", "local") and not ldap_auth.is_ldap(staff):
+        return "This account signs in through an external service (single sign-on)."
     return twofa.problem(staff)
 
 
@@ -104,7 +105,10 @@ class SessionCreate(APIView):
             if throttle.over_limit(throttle.counts(username, ip, window), maximum):
                 raise Problem(429, "too-many-attempts", "Maximum failed login attempts reached. Try again later.")
             staff = find_staff(username)
-            verdict = verify(password, staff.passwd if staff else None)
+            if staff and ldap_auth.is_ldap(staff) and staff.isactive:  # the directory decides, not the local hash
+                verdict = SimpleNamespace(ok=ldap_auth.verify(username, password), new_hash=None)
+            else:
+                verdict = verify(password, staff.passwd if staff else None)
             if not (verdict.ok and staff and staff.isactive):
                 throttle.counts(username, ip, window, strike=True)
                 raise Problem(401, "invalid-credentials", "Invalid login")
@@ -125,6 +129,27 @@ class SessionCreate(APIView):
         response = Response(me_payload(staff), status=status.HTTP_201_CREATED)
         response["Location"] = "/api/v1/auth/sessions/current"
         return response
+
+
+class Handoff(APIView):
+    """Who is signed in here, for the classic panel to sign the same agent in (PHP asks with the browser's own session
+    cookie, from the web container). Refused while the session is limited to a password change or a two-factor setup:
+    that agent must finish those first, and until then gets no other session anywhere."""
+
+    permission_classes = [AllowAny]
+    authentication_classes = [StaffSessionAuthentication]
+    MAX_AGE = 15 * 60
+
+    def get(self, request):
+        if not request.user.is_authenticated:
+            raise Problem(401, "not-signed-in", "Not signed in")
+        session = request._request.session
+        if session.get("enrol") or session.get("force_pw"):
+            raise Problem(403, "setup-required", "Finish the required password change or two-factor setup first.")
+        if time.time() - int(session.get("login_at", 0)) > self.MAX_AGE:
+            raise Problem(403, "sign-in-too-old", "Sign in again.")
+        staff = request.user.staff
+        return Response({"staff_id": staff.pk, "username": staff.username})
 
 
 class SessionCurrent(APIView):

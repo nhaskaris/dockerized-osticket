@@ -1,7 +1,8 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { t } from './i18n'
 import { Html } from './Html'
-import { djangoCode, djangoSignIn, djangoSignOut } from './django'
+import { djangoCode, djangoProviders, djangoSignIn, djangoSignOut, type SsoProvider } from './django'
+import Gate from './TwoFactorSetup'
 
 /* The sign-in and password reset screens. Nobody is signed in yet, so they talk to signin-api.php. */
 type Config = {
@@ -59,6 +60,43 @@ const Callout = ({ bad, children }: { bad: boolean; children: React.ReactNode })
   <div className="signin-callout" data-bad={bad || undefined} role={bad ? 'alert' : 'status'}>{children}</div>
 )
 
+// Signed in to the Django backend (password, directory or single sign-on, and the second factor): ask the classic panel to
+// give the same agent its own session, then go in. `extra` carries the bot-check fields of the password form.
+function Finish({ csrf, extra, password }: { csrf: string; extra: Record<string, string>; password: boolean }) {
+  const [err, setErr] = useState('')
+  const started = useRef(false) // once: a re-render must not post it again
+  useEffect(() => {
+    if (started.current) return
+    started.current = true
+    call('handoff', csrf, { ...extra, ...(password ? { 'password-step': '1' } : {}) })
+      .then(({ body }) => { if (body.status === 'ok' && body.redirect) location.href = body.redirect; else { void djangoSignOut(); setErr(body.message || t('Invalid login')) } })
+      .catch(() => { void djangoSignOut(); setErr(t('Something went wrong')) })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  return err ? <><Callout bad>{err}</Callout><p className="signin-note"><a href="/scp/login.php">{t('Back to Main')}</a></p></> : <p className="signin-note">{t('Loading…')}</p>
+}
+
+// the second factor after a single sign-on (the password sign-in has its own, inside the form)
+function SsoCode({ csrf }: { csrf: string }) {
+  const [code, setCode] = useState('')
+  const [msg, setMsg] = useState(t('Enter the verification code from your two-factor method.'))
+  const [bad, setBad] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [ok, setOk] = useState(false)
+  if (ok) return <Gate><Finish csrf={csrf} extra={{}} password={false} /></Gate>
+  return (
+    <>
+      <Callout bad={bad}>{msg}</Callout>
+      <form onSubmit={async (e) => { e.preventDefault(); setBusy(true); if (await djangoCode(code.trim())) setOk(true); else { setMsg(t('Invalid Code')); setBad(true); setCode('') } setBusy(false) }} autoComplete="off">
+        <label>{t('Verification Code')}
+          <Field icon="key" type="text" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))} autoFocus />
+        </label>
+        <button className="signin-btn" type="submit" disabled={busy || code.length !== 6}>{t('Verify')}</button>
+      </form>
+    </>
+  )
+}
+
 function Shell({ cfg, children }: { cfg: Config | null; children: React.ReactNode }) {
   return (
     <div className="signin">
@@ -96,6 +134,9 @@ function Login({ cfg, reload }: { cfg: Config; reload: () => void }) {
   useEffect(() => { setCsrf(cfg.csrf) }, [cfg.csrf])
   const second = !!cfg.twofa
   const [dj, setDj] = useState<Record<string, string> | null>(null) // the form values, while Django waits for its code
+  const [done, setDone] = useState<Record<string, string> | null>(null) // signed in to Django: the classic panel follows
+  const [sso, setSso] = useState<SsoProvider[]>([])
+  useEffect(() => { void djangoProviders().then(setSso) }, [])
   const [djCode, setDjCode] = useState('')
 
   // what PHP answered to the password (or its own code)
@@ -119,10 +160,13 @@ function Login({ cfg, reload }: { cfg: Config; reload: () => void }) {
     setBusy(true)
     try {
       const values = Object.fromEntries(new FormData(form) as unknown as Iterable<[string, string]>)
-      if (!second && (await djangoSignIn(values.userid ?? '', values.passwd ?? '')) === 'code') {
-        setDj(values); setMsg(t('Enter the verification code from your two-factor method.')); setBad(false); setBusy(false)
+      const fields = { ...values, passwd: '' }
+      const via = second ? 'no' : await djangoSignIn(values.userid ?? '', values.passwd ?? '')
+      if (via === 'code') {
+        setDj(fields); setMsg(t('Enter the verification code from your two-factor method.')); setBad(false); setBusy(false)
         return
       }
+      if (via === 'ok') { setDone(fields); return }
       const { body } = await call(second ? 'twofa' : 'login', csrf, form)
       if (afterPhp(body, form)) return
     } catch { setMsg(t('Something went wrong')); setBad(true) }
@@ -134,12 +178,13 @@ function Login({ cfg, reload }: { cfg: Config; reload: () => void }) {
     setBusy(true)
     try {
       if (!(await djangoCode(djCode.trim()))) { setMsg(t('Invalid Code')); setBad(true); setShake(true); setDjCode(''); setBusy(false); return }
-      const { body } = await call('login', csrf, dj ?? {})
-      if (afterPhp(body)) return
+      setDone(dj ?? {})
+      return
     } catch { setMsg(t('Something went wrong')); setBad(true) }
     setBusy(false)
   }
 
+  if (done) return <Gate><Finish csrf={csrf} extra={done} password /></Gate>
   return (
     <>
       <Callout bad={bad}>{msg}</Callout>
@@ -177,7 +222,10 @@ function Login({ cfg, reload }: { cfg: Config; reload: () => void }) {
         )}
       </form>
       )}
-      {!second && !dj && cfg.external.length > 0 && (
+      {!second && !dj && sso.length > 0 && (
+        <div className="signin-ext"><hr />{sso.map((p) => <a key={p.id} href={p.start} className="signin-sso">{t('Sign in with %s', p.name)}</a>)}</div>
+      )}
+      {!second && !dj && sso.length === 0 && cfg.external.length > 0 && (
         <div className="signin-ext"><hr />{cfg.external.map((h, i) => <Html key={i} html={h} className="signin-extlink" />)}</div>
       )}
     </>
@@ -254,9 +302,13 @@ export default function SignIn() {
     return () => removeEventListener('hashchange', on)
   }, [])
   const p = hash.replace(/^#\//, '').split('/')
+  const via = new URLSearchParams(location.search).get('sso')
   if (!cfg) return <Shell cfg={null}>{err ? <Callout bad>{err}</Callout> : <p className="signin-note">{t('Loading…')}</p>}</Shell>
+  if (via === 'ok') return <Gate><Shell cfg={cfg}><Finish csrf={cfg.csrf} extra={{}} password={false} /></Shell></Gate>
+  if (via === 'code') return <Shell cfg={cfg}><SsoCode csrf={cfg.csrf} /></Shell>
   return (
     <Shell cfg={cfg}>
+      {(via === 'denied' || via === 'error') && <Callout bad>{via === 'denied' ? t('Access denied. No agent matches that account.') : t('Single sign-on failed. Try again.')}</Callout>}
       {p[0] === 'reset' ? (p[1] ? <ResetSet cfg={cfg} token={decodeURIComponent(p[1])} /> : <ResetRequest cfg={cfg} />) : <Login cfg={cfg} reload={() => load()} key={cfg.csrf + (cfg.twofa ? '2' : '1')} />}
     </Shell>
   )

@@ -10,6 +10,7 @@
         GET  signin-api.php?r=config                  banner, message, CSRF token, extras for the form
         GET  signin-api.php?r=strings                 the app's texts in the system/browser language
         POST signin-api.php?r=login                   userid, passwd (+ any challenge fields)
+        POST signin-api.php?r=handoff                 sign the agent in who is signed in to the Django backend (its cookie)
         POST signin-api.php?r=twofa                   the second-step fields
         POST signin-api.php?r=resetmail               userid
         POST signin-api.php?r=resetpass               userid, token
@@ -112,6 +113,43 @@ if ($route === 'config') {
         }
     }
     si_json($out);
+}
+
+if ($route === 'handoff') {
+    // The Django backend has already checked the password (or the directory, or the single sign-on) and the second
+    // factor. Ask it, with the browser's own session cookie, who that is, and give that agent a classic panel session.
+    si_post();
+    $challenge = array('scope' => 'agent', 'error' => null);
+    if (!empty($_POST['password-step']))  // the bot check guards the password form only: single sign-on has none
+        Signal::send('login.challenge.verify', null, $challenge);
+    if ($challenge['error'])
+        si_json(array('message' => $challenge['error']), 401);
+    $raw = isset($_SERVER['HTTP_COOKIE']) ? $_SERVER['HTTP_COOKIE'] : '';
+    if (!preg_match('/(?:^|;\s*)ost_api_session=([^;\s]+)/', $raw, $m))
+        si_json(array('message' => __('Invalid login'), 'reload' => true), 401);
+    $base = rtrim(getenv('OST_BACKEND_URL') ?: 'http://backend:8000', '/');
+    $ch = curl_init($base . '/api/v1/auth/handoff');
+    curl_setopt_array($ch, array(
+        CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 5, CURLOPT_CONNECTTIMEOUT => 3,
+        CURLOPT_HTTPHEADER => array('Accept: application/json', 'Cookie: ost_api_session=' . $m[1],
+            'Host: ' . (isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : 'localhost'),
+            'X-Forwarded-Proto: ' . (getenv('OST_BACKEND_FORWARDED_PROTO') ?: (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' ? 'https' : 'http'))),
+    ));
+    $body = curl_exec($ch);
+    $code = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+    curl_close($ch);
+    $who = $code === 200 ? json_decode((string) $body, true) : null;
+    if (!is_array($who) || empty($who['staff_id']))
+        si_json(array('message' => __('Invalid login'), 'reload' => true), $code === 403 ? 403 : 401);
+    $staff = Staff::lookup((int) $who['staff_id']);
+    $bk = $staff ? StaffAuthenticationBackend::getBackend($staff->backend ?: 'local') : null;
+    if (!$staff || !$staff->isActive() || !$bk)
+        si_json(array('message' => __('Invalid login')), 401);
+    $staff->default_2fa = null;  // already done in Django: no second code from here (not saved)
+    if (!$bk->login($staff, $bk))
+        si_json(array('message' => __('Invalid login')), 401);
+    $_SESSION['_auth']['staff']['2fa'] = null;
+    si_done(si_dest());
 }
 
 if ($route === 'login') {
