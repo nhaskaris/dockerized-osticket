@@ -45,8 +45,9 @@ Read this first when picking the work up again. Details are in `README.md`; rout
 |     reply mail + new-ticket notice (ticket.reply / ticket.notice templates), attachments, SMTP send,
 |     osTicket Message-IDs and access-token links, template variables
 |
++-- Database rights          api/grants.py (the one list), manage.py check_grants [--sql|--warn], tools/apply-grants.sh
 +-- Data model               osticket/models/  (every ost_ table; LegacyForeignKey: 0 = none, write None not 0)
-+-- Tests                    tests/  (sqlite via config.settings_test; 387 passing)
++-- Tests                    tests/  (sqlite via config.settings_test; 397 passing)
 ```
 
 ## Not done yet

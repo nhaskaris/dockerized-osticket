@@ -14,10 +14,12 @@ BACKEND_DB_USER=osticket_api
 BACKEND_DB_PASSWORD=<a long random string>
 ```
 
-Create the database user once (it gets only what it needs; widen it per feature, never use root):
+Create the database user once (never use root), then give it its rights with `backend/tools/apply-grants.sh` (see
+"Database rights" below; run that script again after every update):
 
 ```bash
-docker compose exec db sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" -e "CREATE USER IF NOT EXISTS \"osticket_api\"@\"%\" IDENTIFIED BY \"<same password>\"; GRANT SELECT ON \`$MYSQL_DATABASE\`.* TO \"osticket_api\"@\"%\";"'
+docker compose exec db sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" -e "CREATE USER IF NOT EXISTS \"osticket_api\"@\"%\" IDENTIFIED BY \"<same password>\";"'
+backend/tools/apply-grants.sh
 ```
 
 ```bash
@@ -82,19 +84,33 @@ Built so far, following `docs/rest-api.md` (errors are `application/problem+json
   on there; off in the code). **Going back to an older web image after agents signed in here locks those agents out
   of the PHP panel** (their hash is Argon2 and that PHP cannot read it); then set a new password on them in the
   database or keep the new image. Hashing needs about 100 MiB of memory per sign-in.
-- **Grants for this**: besides SELECT, the database user needs INSERT, UPDATE, DELETE on `config` and UPDATE on four
-  columns of the staff table:
-  `GRANT UPDATE (passwd, change_passwd, passwdreset, updated) ON <database>.<prefix>staff TO '<user>'@'%';`
 - **CSRF**: unsafe requests (and the sign-in) need the `X-CSRFToken` header with the token from `auth/config`.
 - **Failed sign-ins** are counted in osTicket's `config` table (namespace `security.login.api.staff.*`), with the
   limits from Admin Panel > Settings > Access, shared by all workers. If that table cannot be written the sign-in
-  is refused (grants below).
+  is refused (see Database rights).
 - **Who sees which ticket** follows `Staff::getTicketsVisibility()` of the PHP code: assigned to the agent or their
   team (open or closed), or in one of their departments (primary, extra, managed, and sub-departments), unless the
   agent is limited to assigned tickets. Tickets referred to the agent, to one of their teams, or (unless limited) to one
   of their departments are visible too, also when the referral sits on the child conversation of a merged ticket.
 - **Not done yet in these routes**: attachments and events in the conversation, custom form fields, queues and
   saved searches, the `can` object, sanitising the HTML of a message (it is returned as stored).
+
+### Database rights (`api/grants.py`)
+
+osTicket owns the schema, so the backend's database user gets `SELECT` on everything and write rights only on the tables (and,
+for `staff`, the columns) the code writes to: never root, never DDL. **`api/grants.py` is the one list of those rights.** Three
+tools keep every installation in step with it:
+
+- `backend/tools/apply-grants.sh` applies all of them as the database root user and then checks the result. It can be run
+  again at any time, and **must be run after every update** (a new feature can need a new right). If the account was created
+  for another host than `%`, run it with `GRANT_HOST=10.0.0.%`.
+- `python manage.py check_grants` compares the list with what the database user really has and prints the exact `GRANT`
+  statements that are missing (exit code 1 when something is). `--sql` prints all statements instead. The container runs
+  `check_grants --warn` at every start, so `docker compose logs backend` says what is missing; it never stops the start.
+- The test run fails when the code writes to a table or column that `grants.py` does not list, so a new feature cannot ship
+  without its right being added to the list (and then it reaches every install through the two tools above).
+
+Without a right, the feature that needs it answers an error or, for logs, skips the write; nothing else is affected.
 
 ### Ticket actions (`api/actions.py`, `api/ticket_views.py`)
 
@@ -191,10 +207,6 @@ Built so far, following `docs/rest-api.md` (errors are `application/problem+json
   notice" on and the ticket not opened by an agent or answered with a canned reply, the requester gets the
   `ticket.overlimit` mail and the admin a second "Overlimit Notice". A mail refused for being over the limit is written to
   the system log as "Ticket denied - <address>" (no mail to the admin).
-- **Grants** (besides SELECT everywhere): INSERT, UPDATE, DELETE on `ticket`, `thread`, `thread_entry`,
-  `thread_collaborator`, `thread_entry_merge`, `form_entry`, `form_entry_values`, `ticket__cdata`, `lock`; INSERT and
-  DELETE on `attachment`; INSERT on `file`, `file_chunk`, `user_email`; INSERT and UPDATE on `user`, `thread_event`;
-  INSERT and DELETE on `thread_referral`; DELETE on `thread_entry_email` and `draft`; UPDATE on `sequence`; INSERT, UPDATE and DELETE on `webhook_delivery`; INSERT and DELETE on `filter_rule`, INSERT on `filter` and `filter_action` (ban list); INSERT on `thread_entry_email`; INSERT on `syslog` (the system log); UPDATE on `email_account` (mail fetching); INSERT on `user_email`, `user`, `form_entry`, `form_entry_values` for senders that are new.
 
 ### My profile (`api/profile.py`)
 
@@ -209,9 +221,6 @@ Built so far, following `docs/rest-api.md` (errors are `application/problem+json
 - `PUT /me/avatar` draws a new random avatar (a new code in the `extra` JSON of the staff row, as the PHP does). It
   works only when Admin Panel > Settings > Agent avatar source is the built-in one; with Gravatar it answers 409.
   The picture itself is still served by `avatar.php` of the PHP site (set `OST_ROOT_PATH` if osTicket is not at `/`).
-- **Grants for this**: UPDATE on more columns of the staff table, and INSERT/UPDATE on `config` (already given for sign-in):
-  `GRANT UPDATE (firstname, lastname, email, phone, phone_ext, mobile, signature, onvacation, max_page_size, auto_refresh_rate,
-  default_signature_type, default_paper_size, timezone, lang, locale, extra, updated) ON <database>.<prefix>staff TO '<user>'@'%';`
 - Not the same as the PHP: phone numbers are stored as typed (PHP reformats them with its phone formatter), and the language
   picker lists codes, not names.
 
