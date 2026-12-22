@@ -68,8 +68,8 @@ docker compose run --rm -T --no-deps --entrypoint sh web -c \
 docker compose restart web
 ```
 
-Then open `http://<host>/setup/` to run the database upgrader if the site shows
-"offline", and remove `setup/` afterwards. Back up the database first
+If the site shows "offline", sign in at `http://<host>/scp/` as an administrator to run
+the database upgrader. Back up the database first
 (`docker compose exec db sh -c 'mysqldump -uroot -p"$MYSQL_ROOT_PASSWORD" "$MYSQL_DATABASE"' > backup.sql`).
 
 Files uploaded through **Custom Assets** are written to `images/`, which is kept on the `osticket_images` volume, so they

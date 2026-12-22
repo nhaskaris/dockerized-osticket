@@ -370,6 +370,8 @@ services:
     image: mysql:8.4
     restart: unless-stopped
     command: --mysql-native-password=ON
+    security_opt:
+      - no-new-privileges:true
     env_file: .env
     environment:
       - TZ=${TZ}
@@ -383,6 +385,8 @@ services:
   web:
     build: .
     restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
     ports:
       - "${WEB_BIND:-127.0.0.1}:${WEB_PORT}:80"
     env_file: .env

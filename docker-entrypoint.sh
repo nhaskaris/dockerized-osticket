@@ -57,11 +57,16 @@ Copy your existing config into the volume once, then restart:
     < osTicket/upload/include/ost-config.php
   docker compose restart web
 
-If the site then shows "offline", open /setup/ to run the database upgrader
-(back up the database first), then remove setup/. See README.md.
+If the site then shows "offline", sign in at /scp/ as an administrator to run the
+database upgrader (back up the database first). See README.md.
 ============================================================================
 MSG
         # Stay up (instead of a restart loop) so the message is easy to find
+        exec tail -f /dev/null
+    fi
+
+    if [ -z "${OST_PASSWD:-}" ] || [ -z "${OST_DB_PASS:-}" ]; then
+        echo "osTicket is not installed: set OST_PASSWD (admin password) and OST_DB_PASS in .env, then run: docker compose up -d"
         exec tail -f /dev/null
     fi
 
@@ -91,13 +96,13 @@ MSG
         --data-urlencode "lname=${OST_LNAME:-User}" \
         --data-urlencode "admin_email=${OST_ADMIN_EMAIL:-admin@example.com}" \
         --data-urlencode "username=${OST_USERNAME:-admin}" \
-        --data-urlencode "passwd=${OST_PASSWD:-admin123}" \
-        --data-urlencode "passwd2=${OST_PASSWD:-admin123}" \
+        --data-urlencode "passwd=${OST_PASSWD}" \
+        --data-urlencode "passwd2=${OST_PASSWD}" \
         --data-urlencode "prefix=${OST_DB_PREFIX:-ost_}" \
         --data-urlencode "dbhost=${OST_DB_HOST:-db}" \
         --data-urlencode "dbname=${OST_DB_NAME:-osticket}" \
         --data-urlencode "dbuser=${OST_DB_USER:-osticket}" \
-        --data-urlencode "dbpass=${OST_DB_PASS:-password}" \
+        --data-urlencode "dbpass=${OST_DB_PASS}" \
         --data-urlencode "timezone=${OST_TIMEZONE:-UTC}" \
         --data-urlencode "lang_id=1" > /tmp/install_response.txt 2>&1
     
@@ -131,6 +136,10 @@ MSG
     wait $APACHE_PID
 else
     echo "osTicket already installed."
+    # every new container gets setup/ back from the image; a bind-mounted tree (docker-compose.dev.yml) is left alone
+    if ! mountpoint -q /var/www/html; then
+        rm -rf /var/www/html/setup /var/www/html/setup_disabled_*
+    fi
     chown -R www-data:www-data /var/www/html
     echo "Starting Apache..."
     exec apache2-foreground
