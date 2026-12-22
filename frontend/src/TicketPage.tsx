@@ -47,7 +47,7 @@ function EntryCard({ e, folded, onToggle }: { e: Entry; folded: boolean; onToggl
         <span className="when">{e.created}</span>
         {folded && <span className="snippet">{snippet}</span>}
       </header>
-      {!folded && <div className="body" dangerouslySetInnerHTML={{ __html: e.html }} />}
+      {!folded && <div className="entry-body" dangerouslySetInnerHTML={{ __html: e.html }} />}
       {!folded && e.files.length > 0 && (
         <ul className="files">
           {e.files.map((f, i) => <li key={i}><a href={f.url} target="_blank" rel="noopener">📎 {f.name}</a> <small>({size(f.size)})</small></li>)}

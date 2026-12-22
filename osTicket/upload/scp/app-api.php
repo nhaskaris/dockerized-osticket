@@ -535,18 +535,11 @@ if ($route === 'tickets') {
         $tickets->order_by('-created');
 
     $page = isset($_GET['p']) && is_numeric($_GET['p']) ? max(1, (int) $_GET['p']) : 1;
-    // a keyword search joins the thread entries: count tickets, not matching entries
-    if ($searchText !== '') {
-        $seen = array();
-        foreach ((clone $tickets)->values_flat('ticket_id') as $r)
-            $seen[$r[0]] = true;
-        $total = count($seen);
-    }
-    else
-        $total = $tickets->count();
+    // referrals and keyword matches join several rows per ticket: the list, its total and its pages are by ticket
+    $tickets->distinct('ticket_id');
+    $total = $tickets->count();
     $pageNav = new Pagenate($total, $page, PAGE_LIMIT);
     $tickets = $pageNav->paginateSimple($tickets);
-    $tickets->distinct('ticket_id');
 
     $cols = array();
     foreach ($columns as $C)

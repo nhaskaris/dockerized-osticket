@@ -196,9 +196,9 @@ button { font: inherit; color: inherit; }
 .entry header .kind { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
 .entry header .when { margin-left: auto; color: var(--muted); font-size: 12px; white-space: nowrap; }
 .entry header .snippet { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1; font-weight: 400; }
-.entry .body { padding: 0 14px 14px 34px; overflow-wrap: anywhere; }
-.entry .body img { max-width: 100%; height: auto; }
-.entry .body blockquote { margin: 8px 0; padding-left: 12px; border-left: 3px solid var(--border-strong); color: var(--muted); }
+.entry .entry-body { padding: 0 14px 14px 34px; overflow-wrap: anywhere; }
+.entry .entry-body img { max-width: 100%; height: auto; }
+.entry .entry-body blockquote { margin: 8px 0; padding-left: 12px; border-left: 3px solid var(--border-strong); color: var(--muted); }
 .replynote { color: var(--muted); padding: 10px 2px; }
 .details { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px 16px; margin: 16px 0; }
 .details h2 { margin: 0 0 8px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }

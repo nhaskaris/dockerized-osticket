@@ -124,7 +124,7 @@ export function TaskView({ id, onClose, onChanged }: { id: number; onClose: () =
             {task.thread.map((e) => (
               <article key={e.id} className={`entry ${e.type}`}>
                 <header><strong>{e.poster}</strong><span className="kind">{e.type === 'note' ? t('Internal note') : e.type === 'response' ? t('Reply') : ''}</span><span className="when">{e.created}</span></header>
-                <div className="body" dangerouslySetInnerHTML={{ __html: e.html }} />
+                <div className="entry-body" dangerouslySetInnerHTML={{ __html: e.html }} />
                 {e.files.length > 0 && <ul className="files">{e.files.map((f, i) => <li key={i}><a href={f.url} target="_blank" rel="noopener">📎 {f.name}</a></li>)}</ul>}
               </article>
             ))}
