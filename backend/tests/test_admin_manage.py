@@ -2,12 +2,15 @@ import hashlib
 
 import pytest
 
+from api import filters
 from osticket.models import (
     ApiKey,
     Config,
     Content,
     Department,
     EmailTemplate,
+    Filter,
+    FilterAction,
     FilterRule,
     Form,
     HelpTopicForm,
@@ -42,7 +45,7 @@ def add(w, path, data):
     return r.json()
 
 
-@pytest.mark.parametrize("name", ["sla-plans", "ban-rules", "api-keys", "pages", "template-sets", "webhooks", "help-topics"])
+@pytest.mark.parametrize("name", ["sla-plans", "ban-rules", "api-keys", "pages", "template-sets", "webhooks", "help-topics", "ticket-filters"])
 def test_managed_lists_are_for_administrators(w, name):
     bob = login(w["bob"])
     for path in (name, f"{name}/form"):
@@ -157,3 +160,24 @@ def test_help_topics_keep_one_active_and_their_tickets(w):
     ticket.refresh_from_db()
     assert not ticket.topic_id
     assert post(w, "sla-plans/bulk", {"ids": [1], "action": "archive"}).status_code == 422
+
+
+def test_ticket_filters_replace_rules_and_actions(w):
+    Department.objects.update(flags=4)
+    rule = {"field": "email", "how": "contains", "value": "@example.com"}
+    base = {"name": "VIP", "order": 1, "target": "Web", "is_active": True}
+    assert post(w, "ticket-filters", base).status_code == 422
+    assert post(w, "ticket-filters", base | {"rules": [rule | {"how": "match", "value": "("}]}).status_code == 422
+    assert post(w, "ticket-filters", base | {"rules": [rule], "actions": [{"type": "dept", "settings": {"dept_id": 999}}]}).status_code == 422
+    made = add(w, "ticket-filters", base | {"rules": [rule], "actions": [{"type": "noresp"}]})["values"]
+    assert FilterAction.objects.get().configuration == "[]"
+    pk = made["id"]
+    r = patch(w, f"ticket-filters/{pk}", {"rules": [rule | {"how": "match", "value": "vip"}],
+                                          "actions": [{"type": "dept", "settings": {"dept_id": w["support"].pk}}]})
+    assert r.status_code == 200, r.content
+    assert FilterRule.objects.get().val == "/vip/iu" and FilterAction.objects.get().type == "dept"
+    assert filters.evaluate({"email": "vip@example.com"}, "vip@example.com").values["department"] == w["support"].pk
+    assert patch(w, f"ticket-filters/{pk}", {"order": 2}).status_code == 200
+    assert FilterAction.objects.count() == 1
+    assert post(w, "ticket-filters/bulk", {"ids": [pk], "action": "delete"}).json()["done"] == [pk]
+    assert not Filter.objects.exclude(name="SYSTEM BAN LIST").exists() and not FilterAction.objects.filter(filter_id=pk).exists()
