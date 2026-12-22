@@ -1,6 +1,7 @@
 from django.urls import path
 
 from . import (
+    admin_settings,
     admin_views,
     dashboard,
     exports,
@@ -41,6 +42,8 @@ urlpatterns = [
     path("tickets/search-options", queue_views.SearchOptions.as_view(), name="ticket-search-options"),
     path("saved-searches", queue_views.SavedSearches.as_view(), name="saved-searches"),
     path("saved-searches/<int:search_id>", queue_views.SavedSearchItem.as_view(), name="saved-search"),
+    *(path(f"settings/{group}", admin_settings.Settings.as_view(), {"group": group}, name=f"settings-{group}")
+      for group in admin_settings.GROUPS),
     path("departments", admin_views.DepartmentList.as_view(), name="departments"),
     path("departments/form", admin_views.DepartmentForm.as_view(), name="department-form"),
     path("departments/export", admin_views.DepartmentExport.as_view(), name="departments-export"),
