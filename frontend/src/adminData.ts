@@ -226,6 +226,10 @@ export async function write(route: string, body: unknown): Promise<Saved | undef
   return route in WRITE && (await hasSession()) ? run!(body as Any) : undefined
 }
 
+export async function writeForm(route: string, body: unknown, files: File[]): Promise<unknown> {
+  return (await hasSession()) ? manage.writeForm(route, body as Any, files) : undefined
+}
+
 /** A form's save: the errors of its fields come back under the names the form uses. */
 export async function save(route: string, body: unknown): Promise<{ ok: true; r: Saved } | { ok: false; message: string; errors: Record<string, string> } | undefined> {
   try {

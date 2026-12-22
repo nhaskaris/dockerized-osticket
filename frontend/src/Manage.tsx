@@ -33,7 +33,7 @@ const SUB = { instance: { get: 'manageplugininstance', save: 'managepluginsavein
 
 export function ManageForm({ res, id, sub, clone }: { res: string; id?: number; sub?: Sub; clone?: number }) {
   const back = sub ? `#/admin/manage/${res}/${id}` : `#/admin/manage/${res}`
-  const { data, error } = useLoad<Item>(() => (sub ? adminGet<Item>(SUB[sub.kind].get, { id, xid: sub.n || undefined, code: sub.code }) : adminGet<Item>('manageitem', { res, id, clone })), [res, id, sub?.kind, sub?.n, sub?.code, clone])
+  const { data, error } = useLoad<Item>(() => (sub ? adminGet<Item>(SUB[sub.kind].get, { res, id, xid: sub.n || undefined, code: sub.code }) : adminGet<Item>('manageitem', { res, id, clone })), [res, id, sub?.kind, sub?.n, sub?.code, clone])
   const [v, setV] = useState<Record<string, unknown> | null>(null)
   const [tab, setTab] = useState('')
   const [sent, setSent] = useState('')
@@ -49,7 +49,7 @@ export function ManageForm({ res, id, sub, clone }: { res: string; id?: number; 
   const shown = (fl: Field) => (!fl.when || (Array.isArray(fl.when[0]) ? (fl.when as Cond[]).every(holds) : holds(fl.when as Cond))) && (!d.tabs || !fl.tab || fl.tab === tab)
   const title = d.isNew || single ? d.title : String(v.name ?? v.title ?? v.topic ?? v.key ?? v.apikey ?? v.ipaddr ?? d.title)
   return (
-    <FormPage title={title} back={back} err={f.err} busy={f.busy} onSave={() => f.save(sub ? { ...v, id, xid: sub.n, code: sub.code } : { ...v, id }, single ? (r) => { setSent(r.message ?? ''); window.scrollTo(0, 0) } : res === 'apikey' && d.isNew ? (r) => { const k = (r as { secret?: string }).secret; if (k) setSecret(k); else location.hash = back } : undefined)} saveLabel={res === 'emailtest' ? t('Send Message') : d.isNew ? t('Create') : t('Save Changes')}>
+    <FormPage title={title} back={back} err={f.err} busy={f.busy} onSave={() => f.save(sub ? { ...v, res, id, xid: sub.n, code: sub.code } : { ...v, id }, single ? (r) => { setSent(r.message ?? ''); window.scrollTo(0, 0) } : res === 'apikey' && d.isNew ? (r) => { const k = (r as { secret?: string }).secret; if (k) setSecret(k); else location.hash = back } : undefined)} saveLabel={res === 'emailtest' ? t('Send Message') : d.isNew ? t('Create') : t('Save Changes')}>
       {sent && <Notice note={sent} />}
       {d.note && <p className="muted">{d.note}</p>}
       {d.tabs && <Tabs cur={tab} onPick={setTab} tabs={d.tabs} />}

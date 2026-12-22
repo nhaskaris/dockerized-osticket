@@ -65,7 +65,8 @@ def field_row(f: FormField) -> dict:
     return {"id": f.pk, "label": f.label, "name": f.name, "type": f.type, "sort": f.sort,
             "enabled": bool(flags & ENABLED), "required": bool(flags & (CLIENT_REQUIRED | AGENT_REQUIRED)),
             "can_delete": not flags & NO_DELETE, "can_change_type": not flags & NO_CHANGE,
-            "can_rename": not flags & NAME_FORCED}
+            "can_rename": not flags & NAME_FORCED,
+            "mode": next((k for k, (_, bits) in MODES.items() if flags & 0x7700 == bits), None)}
 
 
 def remove_field(field: FormField, with_data: bool) -> None:

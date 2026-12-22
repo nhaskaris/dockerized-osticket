@@ -3,6 +3,7 @@
 import { django } from './django'
 import { t } from './i18n'
 import { agentZone, pictures } from './tickets'
+import * as forms from './manageForms'
 import { when } from './when'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -430,7 +431,7 @@ const email: Spec = {
   },
 }
 
-export const SPECS: Record<string, Spec> = { topic, filter, sla, schedule, email, ban, page, apikey, tplset, webhook }
+const specs = (): Record<string, Spec> => ({ topic, filter, sla, schedule, email, ban, page, apikey, tplset, webhook, form: forms.form, list: forms.list })
 
 // ---- the screens' routes
 
@@ -477,6 +478,7 @@ async function item(spec: Spec, p: Params) {
 }
 
 async function save(spec: Spec, body: Any): Promise<Saved> {
+  if (spec === forms.form || spec === forms.list) return forms.saveEditor(spec.path, body, spec === forms.list)
   const { id, ...rest } = body
   const values = spec.send ? await spec.send({ ...rest }, !id) : rest
   const d = await api(id ? 'PATCH' : 'POST', id ? `/${spec.path}/${id}` : `/${spec.path}`, values)
@@ -519,7 +521,7 @@ async function entry(p: Params) {
 }
 
 async function saveEntry(body: Any): Promise<Saved> {
-  const { id, xid, code: _code, ...v } = body
+  const { id, xid, res: _res, code: _code, ...v } = body
   blankNull(v, 'stops_on', 'monthly_day', 'yearly_day', 'yearly_month')
   dropBlank(v, 'starts_on', 'starts_at', 'ends_at')
   await api(xid ? 'PATCH' : 'POST', xid ? `/schedules/${id}/entries/${xid}` : `/schedules/${id}/entries`, v)
@@ -572,18 +574,21 @@ async function mailTest(): Promise<Any> {
 }
 
 export async function read(route: string, p: Params): Promise<unknown> {
-  const spec = SPECS[String(p.res)]
+  const spec = specs()[String(p.res)]
   if (route === 'managelist') return spec && list(spec, p)
   if (route === 'manageitem') return p.res === 'emailtest' ? mailTest() : spec && item(spec, p)
   if (route === 'managescheduleentry') return entry(p)
   if (route === 'managediagnostic') return diagnostic(p)
   if (route === 'managetemplate') return template(p)
+  if (route === 'managefieldconfig') return forms.fieldConfig(p)
+  if (route === 'managelistitems') return forms.listItems(p)
+  if (route === 'managelistitem') return forms.listItem(p)
   return undefined
 }
 
 export async function write(route: string, body: Any): Promise<Saved | Any | undefined> {
   const [name, res = ''] = route.split('&res=')
-  const spec = SPECS[res]
+  const spec = specs()[res]
   if (name === 'managesave' && res === 'emailtest') {
     await api('POST', `/emails/${body.email_id || 0}/test`, { to: body.email })
     return { ok: true, message: t('Message sent') }
@@ -595,6 +600,9 @@ export async function write(route: string, body: Any): Promise<Saved | Any | und
     await agentZone()
     return { ok: true, secret: d.secret, until: dt(d.previous_key_until) }
   }
+  if (name === 'managesavefieldconfig') return forms.saveFieldConfig(body)
+  if (name === 'managesavelistitem') return forms.saveListItem(body)
+  if (name === 'managelistitemsmass') return forms.listItemsMass(body)
   if (name === 'managesaveentry') return saveEntry(body)
   if (name === 'managescheduleentries') return bulk(`/schedules/${body.id}/entries/bulk`, { action: 'delete', ids: body.ids })
   if (name === 'managesavetemplate') {
@@ -603,6 +611,11 @@ export async function write(route: string, body: Any): Promise<Saved | Any | und
   }
   if (name === 'manageemailauth') return authDialog(body)
   if (name === 'managesaveemailauth') return saveAuth(body)
+  return undefined
+}
+
+export async function writeForm(route: string, body: Any, files: File[]): Promise<Any | undefined> {
+  if (route === 'managelistimport') return forms.importItems(body, files)
   return undefined
 }
 

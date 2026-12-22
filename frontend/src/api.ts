@@ -590,6 +590,7 @@ export const issueServiceAct = async (csrf: string, p: Record<string, unknown>) 
 /* ---- admin panel: agents, teams, roles, departments ---- */
 export const adminGet = async <T,>(r: string, params: Record<string, string | number | undefined> = {}) =>
   ((await adm.read(r, params)) as T | undefined) ?? get<T>({ r, ...params })
-export const adminSendForm = <T = { ok: boolean; message?: string }>(r: string, csrf: string, payload: unknown, files: File[]) => sendForm<T>(r, csrf, payload, files)
+export const adminSendForm = async <T = { ok: boolean; message?: string }>(r: string, csrf: string, payload: unknown, files: File[]) =>
+  ((await adm.writeForm(r, payload, files)) as T | undefined) ?? sendForm<T>(r, csrf, payload, files)
 export const adminSend = async <T = { ok: boolean; id?: number; message?: string; warn?: string }>(r: string, csrf: string, payload: unknown) =>
   ((await adm.write(r, payload)) as T | undefined) ?? send<T>(r, csrf, payload)
