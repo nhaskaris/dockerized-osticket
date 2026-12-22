@@ -1,7 +1,7 @@
 from django.urls import path
 
 from . import (
-    admin_emails,  # noqa: F401 - registers its resource
+    admin_emails,
     admin_filters,  # noqa: F401 - registers its resource
     admin_mail,
     admin_manage,
@@ -48,6 +48,8 @@ urlpatterns = [
     path("saved-searches", queue_views.SavedSearches.as_view(), name="saved-searches"),
     path("saved-searches/<int:search_id>", queue_views.SavedSearchItem.as_view(), name="saved-search"),
     path("template-sets/<int:pk>/templates/<str:name>", admin_mail.Template.as_view(), name="template"),
+    path("emails/<int:pk>/test", admin_emails.TestMail.as_view(), name="email-test"),
+    path("emails/<int:pk>/mailbox-check", admin_emails.CheckMailbox.as_view(), name="email-mailbox-check"),
     path("pages/<int:pk>/attachments/<int:attachment_id>", admin_manage.PageAttachment.as_view(), name="page-attachment"),
     path("api-keys/<int:pk>/rotate", admin_manage.ApiKeyRotate.as_view(), name="api-key-rotate"),
     *(route for name in admin_manage.RESOURCES for route in (

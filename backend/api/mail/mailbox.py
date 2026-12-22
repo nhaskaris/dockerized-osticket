@@ -43,6 +43,11 @@ class Imap(Mailbox):
             raise OSError(f"Cannot open the folder {folder or 'INBOX'}")
         self.total = int(data[0])
 
+    def ensure_folder(self, folder: str) -> bool:
+        if self.client.status(f'"{folder}"', "(MESSAGES)")[0] == "OK":
+            return True
+        return self.client.create(f'"{folder}"')[0] == "OK"
+
     def count(self) -> int:
         return self.total
 

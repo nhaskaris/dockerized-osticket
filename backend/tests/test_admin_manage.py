@@ -230,3 +230,18 @@ def test_pictures_in_a_page_are_kept_and_shown(w, settings):
     assert picture.inline and url in out["values"]["body"] and w["c"].get(url).status_code == 200
     patch(w, f"pages/{out['values']['id']}", {"body": out["values"]["body"]})
     assert f"cid:{key}" in Content.objects.get(name="Pic").body and Attachment.objects.filter(type="P").count() == 1
+
+
+def test_sending_a_test_mail_and_checking_a_mailbox(w, settings, monkeypatch):
+    pk = add(w, "emails", {"email": "it@example.org", "name": "IT"})["values"]["id"]
+    assert post(w, f"emails/{pk}/test", {"to": "me@example.org"}).status_code == 422
+    assert post(w, f"emails/{pk}/mailbox-check", {}).json()["detail"].startswith("No mailbox")
+    patch(w, f"emails/{pk}", {"smtp": {"active": True, "host": "smtp.example.org", "port": 25, "auth": "none"},
+                              "mailbox": {"host": "imap.example.org", "port": 993, "protocol": "IMAP"}})
+    sent = []
+    monkeypatch.setattr("api.mail.smtp.deliver", lambda account, message, to, sender: sent.append(to))
+    assert post(w, f"emails/{pk}/test", {"to": "me@example.org"}).json() == {"sent": True, "host": "smtp.example.org"}
+    assert sent == [["me@example.org"]]
+    assert "sign-in" in post(w, f"emails/{pk}/mailbox-check", {}).json()["detail"]
+    settings.OST_MAIL_ENABLED = False
+    assert post(w, f"emails/{pk}/test", {"to": "me@example.org"}).status_code == 409

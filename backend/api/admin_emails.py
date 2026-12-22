@@ -1,17 +1,28 @@
 """System e-mail addresses with their mailbox and SMTP settings (class.email.php). Passwords and OAuth tokens are set on
 the authentication routes, not here: this screen keeps the authentication an account already has."""
 
+import imaplib
+import logging
+import poplib
+import smtplib
+from email.message import EmailMessage
+from email.utils import formataddr, formatdate
+
+from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
 from django.utils import timezone
 from django.utils.html import strip_tags
 from rest_framework import serializers
+from rest_framework.response import Response
 
 from osticket.models import Config, Department, Email, EmailAccount, HelpTopic, Staff, TicketPriority
 
-from .admin_common import clean_name
+from .admin_common import AdminView, clean_name, validated
 from .admin_manage import RESOURCES, Resource, choices, core
 from .directory import invalid
+from .mail import mailbox, smtp
+from .mail.secrets import SecretMissing
 from .problems import Problem
 
 POSTFETCH = {"archive": "Archive - Move to folder", "delete": "Delete emails", "nothing": "Do Nothing (not recommended)"}
@@ -98,6 +109,62 @@ def blank_account(email, kind: str, now) -> EmailAccount:
     return EmailAccount(email=email, type=kind, auth_bk="", active=0, host="", port=0, protocol=protocol, encryption="AUTO",
                         fetchfreq=5, fetchmax=30, postfetch="nothing", num_errors=0, allow_spoofing=0, created=now,
                         updated=now)
+
+
+CONNECT_ERRORS = (OSError, imaplib.IMAP4.error, poplib.error_proto, smtplib.SMTPException, smtp.Unsupported,
+                  SecretMissing)
+
+
+class TestMailInput(serializers.Serializer):
+    to = serializers.EmailField()
+
+
+class TestMail(AdminView):
+    """scp/emailtest.php: a message from this address to the one typed, with the server's answer when it fails."""
+
+    def post(self, request, pk: int):
+        email = RESOURCES["emails"].find(pk)
+        to = validated(TestMailInput, request)["to"]
+        if not settings.OST_MAIL_ENABLED:
+            raise Problem(409, "mail-disabled", "Sending e-mail is switched off on this server")
+        message = EmailMessage()
+        message["From"] = formataddr((email.name, email.email))
+        message["To"] = to
+        message["Subject"] = "osTicket test email"
+        message["Date"] = formatdate(localtime=False)
+        message.set_content("This is a test message from the help desk. No reply is needed.")
+        errors = []
+        for row in smtp.accounts_for(email.pk):
+            try:
+                account = smtp.load(row)
+                smtp.deliver(account, message, [to], email.email)
+                return Response({"sent": True, "host": account.host})
+            except CONNECT_ERRORS as exc:
+                errors.append(f"{row.host}: {exc}")
+        raise Problem(422, "send-failed", "; ".join(errors) or "No active SMTP server is set up for this address")
+
+
+class CheckMailbox(AdminView):
+    """Signs in to the saved mailbox, opens the folder and makes sure the archive folder exists."""
+
+    def post(self, request, pk: int):
+        email = RESOURCES["emails"].find(pk)
+        found = account(email, "mailbox")
+        if found is None or not found.host:
+            raise Problem(422, "no-mailbox", "No mailbox is set up for this address")
+        if not found.auth_bk:
+            raise Problem(422, "mailbox-failed", "Set up the sign-in of this mailbox first")
+        try:
+            box = mailbox.open_mailbox(found)
+            try:
+                if found.archivefolder and isinstance(box, mailbox.Imap) and not box.ensure_folder(found.archivefolder):
+                    raise Problem(422, "mailbox-failed", "Unable to create the archive folder")
+                return Response({"connected": True, "messages": box.count()})
+            finally:
+                box.close()
+        except CONNECT_ERRORS as exc:
+            logging.getLogger("api.mail").warning("Mailbox test of %s failed: %s", email.email, exc)
+            raise Problem(422, "mailbox-failed", str(exc)) from None
 
 
 class Emails(Resource):
