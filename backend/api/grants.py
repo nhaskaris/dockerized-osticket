@@ -13,10 +13,12 @@ ALL_WRITES = ("INSERT", "UPDATE", "DELETE")
 
 # table (without the prefix) -> the privileges on the whole table
 TABLES: dict[str, tuple[str, ...]] = {
+    "api_key": ALL_WRITES,
     "attachment": ("INSERT", "DELETE"),
     "canned_response": ALL_WRITES,
     "department": ALL_WRITES,
     "config": ALL_WRITES,
+    "content": ALL_WRITES,
     "draft": ("DELETE",),
     "email_account": ("UPDATE",),
     "faq": ALL_WRITES,
@@ -28,7 +30,7 @@ TABLES: dict[str, tuple[str, ...]] = {
     "filter": ("INSERT", "UPDATE"),
     "help_topic": ("UPDATE",),
     "filter_action": ("INSERT",),
-    "filter_rule": ("INSERT", "DELETE"),
+    "filter_rule": ALL_WRITES,
     "form_entry": ALL_WRITES,
     "form_entry_values": ALL_WRITES,
     "lock": ALL_WRITES,
@@ -42,6 +44,7 @@ TABLES: dict[str, tuple[str, ...]] = {
     "queue_sorts": ("DELETE",),
     "role": ALL_WRITES,
     "sequence": ("UPDATE",),
+    "sla": ALL_WRITES,
     "staff": ("INSERT", "DELETE"),
     "staff_dept_access": ALL_WRITES,
     "syslog": ("INSERT", "DELETE"),

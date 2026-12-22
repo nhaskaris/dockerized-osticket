@@ -1,6 +1,7 @@
 from django.urls import path
 
 from . import (
+    admin_manage,
     admin_settings,
     admin_views,
     dashboard,
@@ -42,6 +43,13 @@ urlpatterns = [
     path("tickets/search-options", queue_views.SearchOptions.as_view(), name="ticket-search-options"),
     path("saved-searches", queue_views.SavedSearches.as_view(), name="saved-searches"),
     path("saved-searches/<int:search_id>", queue_views.SavedSearchItem.as_view(), name="saved-search"),
+    path("api-keys/<int:pk>/rotate", admin_manage.ApiKeyRotate.as_view(), name="api-key-rotate"),
+    *(route for name in admin_manage.RESOURCES for route in (
+        path(name, admin_manage.ResourceList.as_view(), {"resource": name}, name=name),
+        path(f"{name}/form", admin_manage.ResourceForm.as_view(), {"resource": name}, name=f"{name}-form"),
+        path(f"{name}/bulk", admin_manage.ResourceBulk.as_view(), {"resource": name}, name=f"{name}-bulk"),
+        path(f"{name}/<int:pk>", admin_manage.ResourceDetail.as_view(), {"resource": name}, name=f"{name}-item"),
+    )),
     *(path(f"settings/{group}", admin_settings.Settings.as_view(), {"group": group}, name=f"settings-{group}")
       for group in admin_settings.GROUPS),
     path("departments", admin_views.DepartmentList.as_view(), name="departments"),

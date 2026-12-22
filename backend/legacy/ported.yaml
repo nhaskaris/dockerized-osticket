@@ -133,7 +133,7 @@ staff:managelist: {status: todo}
 staff:manageitem: {status: todo}
 staff:managesave: {status: todo}
 staff:managemass: {status: todo}
-staff:manageapikeyrotate: {status: todo}
+staff:manageapikeyrotate: {status: ported, where: 'api/admin_manage.py: ApiKeyRotate'}
 staff:managediagnostic: {status: todo}
 staff:managescheduleentries: {status: todo}
 staff:managescheduleentry: {status: todo}
