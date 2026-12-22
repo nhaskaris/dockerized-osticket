@@ -199,7 +199,7 @@ class Numbers:
 
     def breaches_by_weekday(self, days: int) -> list[int]:
         out = [0] * 7
-        for stamp in (ThreadEvent.objects.filter(self.window("timestamp", days), event__name="overdue", dept_id__in=self.depts)
+        for stamp in (ThreadEvent.objects.filter(self.window("timestamp", days), event__name="overdue", thread_type="T", dept_id__in=self.depts)
                       .values_list("timestamp", flat=True)):
             out[stamp.weekday()] += 1  # WEEKDAY(): Monday is 0, in database (UTC) time
         return out

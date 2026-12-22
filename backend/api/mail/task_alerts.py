@@ -183,3 +183,21 @@ def activity(task: Task, actor: Staff, entry: ThreadEntry, label: str, assignee:
                  allowed=lambda s: s.pk != poster and (not closed or _can_access(task, s)))
 
     _safely("Task activity alert", task, job)
+
+
+def overdue(task: Task, actor: Staff) -> None:
+    def job():
+        dept = task.dept
+        if not on("task_overdue_alert_active") or dept is None:
+            return
+        recipients = []
+        assigned = tasks.is_assigned(task)
+        if assigned and on("task_overdue_alert_assigned"):
+            recipients += [task.staff] if task.staff_id else team_members(task.team)
+        elif not assigned and on("task_overdue_alert_dept_members"):
+            recipients += dept_members(dept)
+        if on("task_overdue_alert_dept_manager") and dept.manager_id:
+            recipients.append(dept.manager)
+        _deliver(task, "task.overdue.alert", recipients, actor, sending_address(dept), {"comments": Raw("")}, None)
+
+    _safely("Overdue task alert", task, job)

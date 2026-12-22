@@ -6,7 +6,7 @@ from api import overdue
 
 
 class Command(BaseCommand):
-    help = "Flag open tickets that are past their due date as overdue and alert the staff (osTicket's cron job)."
+    help = "Flag open tickets and tasks that are past their due date as overdue and alert the staff (osTicket's cron job)."
 
     def add_arguments(self, parser):
         parser.add_argument("--loop", type=int, default=0, metavar="SECONDS", help="Keep running, once every SECONDS")
@@ -15,6 +15,8 @@ class Command(BaseCommand):
         while True:
             if flagged := overdue.run():
                 self.stdout.write(f"flagged {flagged} tickets overdue")
+            if flagged := overdue.run_tasks():
+                self.stdout.write(f"flagged {flagged} tasks overdue")
             if not loop:
                 return
             time.sleep(loop)
