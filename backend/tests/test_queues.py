@@ -2,6 +2,7 @@ import json
 
 import pytest
 from django.core.cache import cache
+from django.db.models import Q
 from django.utils import timezone
 
 from api import exports, grants, queues
@@ -10,10 +11,14 @@ from osticket.models import (
     FormEntry,
     FormEntryValue,
     FormField,
+    Organization,
     Queue,
     QueueSort,
     StaffDeptAccess,
+    Thread,
+    ThreadEntry,
     Ticket,
+    User,
 )
 from tests import factories as f
 from tests.test_api_ticket_more import ALL, login, role
@@ -103,7 +108,7 @@ def test_assignee_queues_and_periods(world):
 def test_a_queue_hides_merged_children_but_not_linked_ones(world):
     parent = f.ticket("Parent", world["support"], status_=world["open"])
     merged = f.ticket("Merged child", world["support"], status_=world["open"], ticket_pid=parent)
-    linked = f.ticket("Linked child", world["support"], status_=world["open"], ticket_pid=parent, flags=0x80)
+    linked = f.ticket("Linked child", world["support"], status_=world["open"], ticket_pid=parent, flags=0x8)
     q = queue("Open", [state("Open", "open")])
     got = numbers(login(world["ann"]).get(f"/api/v1/tickets?queue={q.pk}"))
     assert parent.number in got and linked.number in got and merged.number not in got
@@ -268,3 +273,33 @@ def test_text_date_custom_field_and_keyword_criteria(world):
     assert rows[0][1] == "Lab 12"
     with pytest.raises(queues.Unsupported):
         found(["cdata__subject", "match", "/(/"])
+
+
+def test_filters_on_the_requester_the_conversation_and_merged_tickets(world):
+    org = Organization.objects.create(name="Physics", domain="", extra=None, status=0, created=f.NOW, updated=f.NOW,
+                                      manager="")
+    eve = f.end_user("Eve Adams", "eve@example.org")
+    User.objects.filter(pk=eve.pk).update(org=org)
+    Ticket.objects.filter(pk=world["plain"].pk).update(user=eve, ip_address="10.0.0.7")
+    Ticket.objects.filter(pk=world["mine"].pk).update(flags=0x8, ticket_pid=world["plain"].pk)
+    Ticket.objects.filter(pk=world["late"].pk).update(flags=0x1)
+    thread = Thread.objects.create(object_id=world["plain"].pk, object_type="T", created=f.NOW)
+    for kind, flags in (("M", 0), ("R", 0), ("N", 0x4)):
+        ThreadEntry.objects.create(thread=thread, type=kind, flags=flags, poster="x", source="", body="b", format="html",
+                                   ip_address="", created=f.NOW, updated=f.NOW)
+
+    def found(*criterion):
+        q = queues.criterion_q(world["ann"], *criterion) & Q(pk__in=[world[k].pk for k in ("plain", "mine", "late")])
+        return sorted(Ticket.objects.filter(q).values_list("pk", flat=True))
+
+    plain, mine, late = (world[k].pk for k in ("plain", "mine", "late"))
+    assert found("user__name", "contains", "adams") == [plain]
+    assert found("user__emails__address", "equal", "EVE@example.org") == [plain]
+    assert found("user__emails__address", "nequal", "eve@example.org") == [mine, late]
+    assert found("user__org__name", "equal", "physics") == [plain]
+    assert found("ip_address", "contains", "10.0") == [plain]
+    assert found("linked", "set", None) == [mine] and found("merged", "set", None) == [late]
+    assert found("thread_count", "equal", "2") == [plain] and found("thread_count", "less", "1") == [mine, late]
+    assert found("task_count", "greater", "0") == [] and found("reopen_count", "equal", "0") == [plain, mine, late]
+    assert found("collaborator_count", "equal", "0") and found("attachment_count", "equal", "0")
+    assert Ticket.objects.filter(queues.regular_tickets(), pk=mine).exists()

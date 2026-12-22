@@ -22,6 +22,7 @@ from osticket.models import (
     QueueExport,
     QueueSort,
     QueueSorts,
+    Sla,
     Ticket,
 )
 
@@ -39,12 +40,13 @@ METHODS = {"set": "has a value", "nset": "does not have a value", "includes": "i
            "assigned": "assigned", "!assigned": "unassigned", "equal": "is", "nequal": "is not", "contains": "contains",
            "match": "matches", "before": "before", "after": "after", "between": "between", "period": "period",
            "past": "in the past", "future": "in the future", "ndaysago": "in the last", "ndays": "in the next",
-           "distpast": "more than ... ago", "distfut": "more than ... from now"}
+           "distpast": "more than ... ago", "distfut": "more than ... from now", "greater": "greater than", "less": "less than"}
 UNITS = {"m": "months", "w": "weeks", "d": "days", "h": "hours", "i": "minutes"}
 CHOICE_METHODS = ("includes", "!includes", "set", "nset")
 TEXT_METHODS = ("set", "nset", "equal", "nequal", "contains", "match")
 DATE_METHODS = ("set", "nset", "equal", "nequal", "before", "after", "between", "period", "ndaysago", "distpast", "past")
 DUE_METHODS = (*DATE_METHODS, "future", "ndays", "distfut")
+COUNT_METHODS = ("equal", "greater", "less")
 
 FILTERS = {"": "None", "link:ticket": "Ticket link", "link:ticketP": "Ticket link with preview", "link:user": "User link",
            "link:org": "Organization link", "date:full": "Date and time", "date:human": "Relative date"}
@@ -101,6 +103,7 @@ def searchable(staff) -> dict[str, dict]:
     add("assignee", "Assignee", ("assigned", "!assigned", "includes", "!includes"), choices([*agents, *teams]))
     add("staff_id", "Assigned Agent", CHOICE_METHODS, options["agents"])
     add("team_id", "Assigned Team", CHOICE_METHODS, options["teams"])
+    add("sla_id", "SLA Plan", CHOICE_METHODS, choices(Sla.objects.order_by("name").values_list("pk", "name")))
     add("isoverdue", "Overdue", ("set", "nset"))
     add("isanswered", "Answered", ("set", "nset"))
     add("isassigned", "Assigned", ("set", "nset"))
@@ -108,6 +111,16 @@ def searchable(staff) -> dict[str, dict]:
     add("cdata__subject", "Subject", TEXT_METHODS)
     for path, label in (("created", "Created"), ("lastupdate", "Last Update"), ("closed", "Closed"), ("reopened", "Reopened")):
         add(path, label, DATE_METHODS)
+    add("ip_address", "IP Address", TEXT_METHODS)
+    for path, label in (("merged", "Merged"), ("linked", "Linked")):
+        add(path, label, ("set", "nset"))
+    for path, label in (("thread_count", "Thread Count"), ("attachment_count", "Attachment Count"),
+                        ("collaborator_count", "Collaborator Count"), ("task_count", "Task Count"),
+                        ("reopen_count", "Reopen Count")):
+        add(path, label, COUNT_METHODS)
+    for path, label in (("user__name", "Requester Name"), ("user__emails__address", "Requester Email"),
+                        ("user__org__name", "Organization")):
+        add(path, label, TEXT_METHODS)
     add("duedate", "Due Date", DUE_METHODS)
     add("est_duedate", "SLA Due Date", DUE_METHODS)
     for path, field in custom_fields().items():
@@ -126,7 +139,7 @@ def searchable(staff) -> dict[str, dict]:
 def widget_of(method: str) -> str:
     if method in ("includes", "!includes"):
         return "multi"
-    if method in ("equal", "nequal", "contains", "match"):
+    if method in ("equal", "nequal", "contains", "match", "greater", "less"):
         return "text"
     if method in ("before", "after"):
         return "date"

@@ -19,12 +19,13 @@ from zoneinfo import ZoneInfo
 from django.core.cache import cache
 from django.db import transaction
 from django.db.models import Case, Count, Exists, F, IntegerField, OuterRef, Q, Subquery, Value, When
-from django.db.models.functions import Cast
-from django.db.models.lookups import GreaterThan
+from django.db.models.functions import Cast, Coalesce
+from django.db.models.lookups import Exact, GreaterThan, LessThan
 from django.utils import timezone
 from rest_framework import serializers
 
 from osticket.models import (
+    Attachment,
     Config,
     Department,
     FormEntry,
@@ -37,12 +38,16 @@ from osticket.models import (
     QueueSort,
     QueueSorts,
     Staff,
+    Task,
     Team,
     Thread,
+    ThreadCollaborator,
     ThreadEntry,
+    ThreadEvent,
     Ticket,
     TicketPriority,
     TicketStatus,
+    User,
     UserEmail,
 )
 
@@ -56,7 +61,9 @@ FLAG_INHERIT_CRITERIA = 0x8
 FLAG_INHERIT_COLUMNS = 0x10
 FLAG_INHERIT_DEF_SORT = 0x40
 FLAG_INHERIT_EXPORT = 0x80
-TICKET_LINKED = 0x80  # Ticket::FLAG_LINKED: a linked child still shows in the queues
+TICKET_LINKED = 0x8  # Ticket::FLAG_LINKED: a linked child still shows in the queues
+TICKET_MERGED = 0x1 | 0x2  # combined or separate threads
+ENTRY_HIDDEN = 0x4
 
 # the line osTicket's own queues carry under their name (queue ids of a standard install)
 HINTS = {1: "All open tickets", 3: "Waiting for the customer", 4: "Past their due date",
@@ -388,12 +395,57 @@ def _assignee(staff, method: str, value) -> Q:
 
 CHOICES = {"status__id": "status_id", "dept_id": "dept_id", "topic_id": "topic_id", "staff_id": "staff_id",
            "team_id": "team_id", "source": "source", "priority": "cdata__priority", "cdata__priority": "cdata__priority",
-           "status__state": "status__state"}
-INTEGERS = {"status_id", "dept_id", "topic_id", "staff_id", "team_id"}
+           "status__state": "status__state", "sla_id": "sla_id"}
+INTEGERS = {"status_id", "dept_id", "topic_id", "staff_id", "team_id", "sla_id"}
 FLAGS = {"isoverdue": "isoverdue", "isanswered": "isanswered"}
 DATES = {"created": "created", "lastupdate": "lastupdate", "closed": "closed", "duedate": "duedate",
          "est_duedate": "est_duedate", "reopened": "reopened"}
-TEXTS = {"number": "number", "cdata__subject": "cdata__subject"}
+TEXTS = {"number": "number", "cdata__subject": "cdata__subject", "ip_address": "ip_address"}
+BITS = {"merged": TICKET_MERGED, "linked": TICKET_LINKED}
+REQUESTER = {"user__name": "name", "user__emails__address": "emails", "user__org__name": "org__name"}
+
+
+def _requester(column: str, method: str, value) -> Q:
+    """A ticket's requester, any of their addresses, or their organisation."""
+    negated = method in ("nequal", "nset")
+    wanted = {"nequal": "equal", "nset": "set"}.get(method, method)
+    if column == "emails":
+        q = Q(user_id__in=UserEmail.objects.filter(_text("address", wanted, value)).values("user_id"))
+    else:
+        q = Q(user_id__in=User.objects.filter(_text(column, wanted, value)).values("pk"))
+    return ~q if negated else q
+
+
+def _per_ticket(rows, column: str):
+    """How many of `rows` belong to the ticket of the outer query."""
+    return Coalesce(Subquery(rows.values(column).annotate(n=Count("pk")).values("n"), output_field=IntegerField()), Value(0))
+
+
+def _thread_rows(model, **filters):
+    return model.objects.filter(thread__object_type="T", thread__object_id=OuterRef("pk"), **filters)
+
+
+def _attachment_count():
+    entries = ThreadEntry.objects.filter(thread__object_type="T", thread__object_id=OuterRef(OuterRef("pk"))).values("pk")
+    rows = Attachment.objects.filter(type="H", inline=0, object_id__in=entries).annotate(one=Value(1))
+    return Coalesce(Subquery(rows.values("one").annotate(n=Count("pk")).values("n"), output_field=IntegerField()), Value(0))
+
+
+COUNTS = {
+    "thread_count": lambda: _per_ticket(_thread_rows(ThreadEntry).annotate(hidden=F("flags").bitand(ENTRY_HIDDEN)).filter(hidden=0),
+                                        "thread_id"),
+    "reopen_count": lambda: _per_ticket(_thread_rows(ThreadEvent, annulled=0, event__name="reopened"), "thread_id"),
+    "collaborator_count": lambda: _per_ticket(_thread_rows(ThreadCollaborator), "thread_id"),
+    "task_count": lambda: _per_ticket(Task.objects.filter(object_type="T", object_id=OuterRef("pk")), "object_id"),
+    "attachment_count": _attachment_count,
+}
+
+
+def _count(rows, method: str, value) -> Q:
+    lookups = {"equal": Exact, "greater": GreaterThan, "less": LessThan}
+    if method not in lookups or not str(value).strip().isdigit():
+        raise Unsupported(f"count {method}")
+    return Q(lookups[method](rows(), int(str(value).strip())))
 
 
 def criterion_q(staff, name: str, method: str | None, value) -> Q:
@@ -414,6 +466,13 @@ def criterion_q(staff, name: str, method: str | None, value) -> Q:
             members = [int(m) for m in members]
         q = Q(**{f"{column}__in": members})
         return ~q if method == "!includes" else q
+    if name in BITS and method in ("set", "nset"):
+        hit = Q(GreaterThan(F("flags").bitand(BITS[name]), 0))
+        return hit if method == "set" else ~hit
+    if name in COUNTS:
+        return _count(COUNTS[name], method or "", value)
+    if name in REQUESTER:
+        return _requester(REQUESTER[name], method or "", value)
     if name == "assignee":
         return _assignee(staff, method or "", value)
     if name in FLAGS and method in ("set", "nset"):

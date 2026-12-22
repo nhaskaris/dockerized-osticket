@@ -142,9 +142,10 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 **Tickets, tasks and sign-in**
 - Overdue tasks are flagged and alerted by the overdue worker (new: the PHP panel never did). Tasks already more than
   a day late are flagged without mail.
-- Queue criteria on related-record columns answer 422. Keywords use `LIKE` (words and "quoted phrases"); results are
+- Queues filter on requester (name, e-mail, organisation), SLA plan, IP address, merged/linked and the thread,
+  attachment, collaborator, task and reopen counts; other related-record columns answer 422. Keywords use `LIKE` (words and "quoted phrases"); results are
   ordered by where they matched (number, subject, requester, conversation), not by osTicket's search index.
-- Sign-in: `PATCH /me` language; agents with LDAP/SSO or a forced password change still get
+- Sign-in: Agents with LDAP/SSO or a forced password change still get
   `403 sign-in-not-supported`.
 - Custom upload (`files`) fields store their settings but no upload goes into them yet.
 
