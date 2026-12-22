@@ -57,7 +57,7 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 |
 +-- Database rights          api/grants.py (the one list), manage.py check_grants [--sql|--warn], tools/apply-grants.sh
 +-- Data model               osticket/models/  (every ost_ table; LegacyForeignKey: 0 = none, write None not 0)
-+-- Tests                    tests/  (sqlite via config.settings_test; 508 passing)
++-- Tests                    tests/  (sqlite via config.settings_test; 520 passing)
 ```
 
 ## Users and organizations
@@ -80,7 +80,16 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 - Canned responses per department (`canned.manage`), with attachments; one used by a ticket filter can't be deleted.
 - Deleting a category deletes its articles; its sub-categories move to the top.
 
-## Not done yet (99 of 189 routes todo, 86 ported, 4 retired, see `legacy/ported.yaml`; `legacy/rest-map.yaml` is the full checklist)
+## Administration
+
+- Administrators only: agents, teams, roles and departments (list, view, add, edit, bulk actions), CSV export of agents and
+  of a department's members.
+- One active administrator always remains; nobody can disable or delete their own account.
+- A new agent gets a password or a mail to choose one; a changed password ends that agent's sessions.
+- Deleting an agent releases their tickets and keeps their thread entries under their name. Deleting a department moves its
+  tickets and tasks to the default one; a department with agents and a role in use stay.
+
+## Not done yet (81 of 189 routes todo, 104 ported, 4 retired, see `legacy/ported.yaml`; `legacy/rest-map.yaml` is the full checklist)
 
 **Run it for real**
 - Cron plugin signals (service health checks, update check) come with the issues and admin areas; `ensureCdataTables`
@@ -99,7 +108,7 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 
 **Areas not started**
 - Issues (~9): CRUD, updates, notification tests, services.
-- Admin (~45): agents, teams, roles, departments (full CRUD and bulk), logs, assets, system status, audit export, generic
+- Rest of admin (~27): logs, assets, system status, audit export, generic
   manage and settings routes, API keys, schedules, email accounts and OAuth, forms, plugins, templates, `PUT /settings/{group}`.
 - Client portal (27): home, pages, public KB, sign-in/register, profile, tickets, open a ticket, status check. (The
   collaborator notice only fires for portal/API messages, so it stays inert until then.)

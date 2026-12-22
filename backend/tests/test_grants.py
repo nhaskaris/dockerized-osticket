@@ -31,10 +31,10 @@ def test_every_listed_table_and_column_exists_in_the_models():
             assert set(columns) <= by_short[table], set(columns) - by_short[table]
 
 
-def test_nothing_that_grants_access_is_writable_on_staff():
+def test_the_staff_table_is_writable_only_column_by_column():
     columns = set(grants.COLUMNS["staff"]["UPDATE"])
-    assert not columns & {"isadmin", "isactive", "permissions", "role_id", "dept_id", "username", "backend", "assigned_only"}
-    assert "staff" not in grants.TABLES
+    assert not columns & {"staff_id", "created", "lastlogin"}
+    assert "UPDATE" not in grants.TABLES["staff"]
 
 
 def test_a_user_with_every_listed_grant_misses_nothing():
@@ -48,14 +48,14 @@ def test_all_privileges_on_the_database_or_globally_is_enough():
 
 
 def test_a_table_level_grant_covers_its_columns_but_other_databases_and_prefixes_do_not():
-    lines = [line for line in full_set() if "UPDATE (`auto" not in line] + ["GRANT UPDATE ON `osticket`.`ost_staff` TO `u`@`%`"]
+    lines = [line for line in full_set() if "UPDATE (`assigned" not in line] + ["GRANT UPDATE ON `osticket`.`ost_staff` TO `u`@`%`"]
     assert grants.missing(held(*lines)) == []
     assert grants.missing(held(*full_set("other"))) == grants.needs()
     assert len(grants.missing(grants.parse(full_set(), DB, "xx_"))) == len(grants.needs()) - 1  # only the database-wide SELECT
 
 
 def test_the_old_staff_grant_is_reported_as_missing_columns():
-    lines = [line for line in full_set() if "UPDATE (`auto" not in line] + [
+    lines = [line for line in full_set() if "UPDATE (`assigned" not in line] + [
         "GRANT UPDATE (`change_passwd`, `passwd`, `passwdreset`, `updated`) ON `osticket`.`ost_staff` TO `u`@`%`"]
     absent = grants.missing(held(*lines))
     assert {n.column for n in absent} == set(grants.COLUMNS["staff"]["UPDATE"]) - {"change_passwd", "passwd", "passwdreset", "updated"}
@@ -73,8 +73,10 @@ def test_statements_group_by_table_and_quote_the_account():
     out = grants.statements(grants.needs(), DB, PREFIX, "o'brien", "%")
     assert out[0] == "GRANT SELECT ON `osticket`.* TO 'o''brien'@'%';"
     assert "GRANT INSERT, UPDATE, DELETE ON `osticket`.`ost_ticket` TO 'o''brien'@'%';" in out
-    staff = next(line for line in out if "ost_staff" in line)
-    assert staff.startswith("GRANT UPDATE (`auto_refresh_rate`, `change_passwd`") and "`isadmin`" not in staff
+    staff = next(line for line in out if "`ost_staff`" in line)
+    assert staff == "GRANT INSERT, DELETE ON `osticket`.`ost_staff` TO 'o''brien'@'%';"
+    columns = next(line for line in out if "`ost_staff`" in line and "UPDATE (" in line)
+    assert columns.startswith("GRANT UPDATE (`assigned_only`, `auto_refresh_rate`") and "`lastlogin`" not in columns
     only = grants.statements([grants.Need("DELETE", "attachment")], DB, "x_", "u", "h")
     assert only == ["GRANT DELETE ON `osticket`.`x_attachment` TO 'u'@'h';"]
 
@@ -92,5 +94,5 @@ def test_the_command_prints_every_statement(settings):
 def test_covered_by_list_is_what_the_code_watcher_uses():
     assert grants.covered_by_list("ticket", "UPDATE", {"isoverdue", "updated"})
     assert not grants.covered_by_list("ticket", "TRUNCATE", set())
-    assert not grants.covered_by_list("staff", "UPDATE", {"isadmin"}) and grants.covered_by_list("staff", "UPDATE", {"phone"})
-    assert not grants.covered_by_list("staff", "INSERT", set()) and not grants.covered_by_list("role", "UPDATE", set())
+    assert not grants.covered_by_list("staff", "UPDATE", {"lastlogin"}) and grants.covered_by_list("staff", "UPDATE", {"phone"})
+    assert not grants.covered_by_list("note", "UPDATE", set()) and not grants.covered_by_list("config", "TRUNCATE", set())

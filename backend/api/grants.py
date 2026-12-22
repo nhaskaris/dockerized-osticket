@@ -15,6 +15,7 @@ ALL_WRITES = ("INSERT", "UPDATE", "DELETE")
 TABLES: dict[str, tuple[str, ...]] = {
     "attachment": ("INSERT", "DELETE"),
     "canned_response": ALL_WRITES,
+    "department": ALL_WRITES,
     "config": ALL_WRITES,
     "draft": ("DELETE",),
     "email_account": ("UPDATE",),
@@ -23,7 +24,9 @@ TABLES: dict[str, tuple[str, ...]] = {
     "faq_topic": ("INSERT", "DELETE"),
     "file": ("INSERT", "DELETE"),
     "file_chunk": ("INSERT", "DELETE"),
-    "filter": ("INSERT",),
+    "email": ("UPDATE",),
+    "filter": ("INSERT", "UPDATE"),
+    "help_topic": ("UPDATE",),
     "filter_action": ("INSERT",),
     "filter_rule": ("INSERT", "DELETE"),
     "form_entry": ALL_WRITES,
@@ -37,10 +40,15 @@ TABLES: dict[str, tuple[str, ...]] = {
     "queue_config": ("DELETE",),
     "queue_export": ("DELETE",),
     "queue_sorts": ("DELETE",),
+    "role": ALL_WRITES,
     "sequence": ("UPDATE",),
+    "staff": ("INSERT", "DELETE"),
+    "staff_dept_access": ALL_WRITES,
     "syslog": ("INSERT", "DELETE"),
     "task": ALL_WRITES,
     "task__cdata": ALL_WRITES,
+    "team": ALL_WRITES,
+    "team_member": ALL_WRITES,
     "thread": ALL_WRITES,
     "thread_collaborator": ALL_WRITES,
     "thread_entry": ALL_WRITES,
@@ -58,13 +66,14 @@ TABLES: dict[str, tuple[str, ...]] = {
     "webhook_delivery": ALL_WRITES,
 }
 
-# table -> privilege -> the only columns it may touch (the staff table: an agent's own settings and password, nothing that
-# grants access such as isadmin, isactive, permissions or the role)
+# table -> privilege -> the only columns it may touch. For the staff table these include what grants access (isadmin,
+# isactive, permissions, department): the agents screen needs them, and only administrators reach it.
 COLUMNS: dict[str, dict[str, tuple[str, ...]]] = {
     "staff": {"UPDATE": (
-        "auto_refresh_rate", "change_passwd", "default_paper_size", "default_signature_type", "email", "extra", "firstname",
-        "lang", "lastname", "locale", "max_page_size", "mobile", "onvacation", "passwd", "passwdreset", "phone", "phone_ext",
-        "signature", "timezone", "updated")},
+        "assigned_only", "auto_refresh_rate", "backend", "change_passwd", "default_paper_size", "default_signature_type",
+        "dept_id", "email", "extra", "firstname", "isactive", "isadmin", "lang", "lastname", "locale", "max_page_size",
+        "mobile", "notes", "onvacation", "passwd", "passwdreset", "permissions", "phone", "phone_ext", "role_id", "signature",
+        "timezone", "updated", "username")},
 }
 
 

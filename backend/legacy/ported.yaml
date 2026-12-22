@@ -33,7 +33,7 @@ staff:create: {status: ported, where: 'api/ticket_views.py: TicketCollection'}
 staff:createopts: {status: ported, where: 'api/ticket_views.py: CreateOptions'}
 staff:topicform: {status: ported, where: 'api/ticket_views.py: TopicForm'}
 staff:users: {react: moved, status: ported, where: 'api/lookups.py: UserLookup'}
-staff:depts: {react: moved, status: ported, where: 'api/lookups.py: Departments'}
+staff:depts: {react: moved, status: ported, where: 'api/admin_views.py: DepartmentList'}
 staff:change: {status: ported, where: 'api/ticket_views.py: TicketItem'}
 staff:bulk: {status: ported, where: 'api/ticket_views.py: TicketBulk'}
 staff:options: {status: ported, where: 'api/ticket_views.py: TicketOptions'}
@@ -100,26 +100,26 @@ staff:issueupdatedel: {status: todo}
 staff:issuenotifytest: {status: todo}
 staff:issueservices: {status: todo}
 staff:issueservice: {status: todo}
-staff:adminagents: {status: todo}
-staff:adminagent: {status: todo}
-staff:adminagentsave: {status: todo}
-staff:adminagentpasswd: {status: todo}
+staff:adminagents: {status: ported, where: 'api/admin_views.py: Agents'}
+staff:adminagent: {status: ported, where: 'api/admin_views.py: AgentDetail'}
+staff:adminagentsave: {status: ported, where: 'api/admin_views.py: Agents; api/admin_views.py: AgentDetail'}
+staff:adminagentpasswd: {status: ported, where: 'api/admin_views.py: AgentPassword'}
 staff:adminagentreset2fa: {react: moved, status: ported, where: 'api/twofa_views.py: AgentTwoFactorReset'}
-staff:adminagentmass: {status: todo}
-staff:adminagentexport: {status: todo}
-staff:adminteams: {status: todo}
-staff:adminteam: {status: todo}
-staff:adminteamsave: {status: todo}
-staff:adminteammass: {status: todo}
-staff:adminroles: {status: todo}
-staff:adminrole: {status: todo}
-staff:adminrolesave: {status: todo}
-staff:adminrolemass: {status: todo}
-staff:admindepts: {status: ported, where: 'api/lookups.py: Departments'}
-staff:admindept: {status: todo}
-staff:admindeptsave: {status: todo}
-staff:admindeptmass: {status: todo}
-staff:admindeptexport: {status: todo}
+staff:adminagentmass: {status: ported, where: 'api/admin_views.py: AgentsBulk'}
+staff:adminagentexport: {status: ported, where: 'api/admin_views.py: AgentExport'}
+staff:adminteams: {status: ported, where: 'api/admin_views.py: Teams'}
+staff:adminteam: {status: ported, where: 'api/admin_views.py: TeamDetail'}
+staff:adminteamsave: {status: ported, where: 'api/admin_views.py: Teams; api/admin_views.py: TeamDetail'}
+staff:adminteammass: {status: ported, where: 'api/admin_views.py: TeamsBulk'}
+staff:adminroles: {status: ported, where: 'api/admin_views.py: Roles'}
+staff:adminrole: {status: ported, where: 'api/admin_views.py: RoleDetail'}
+staff:adminrolesave: {status: ported, where: 'api/admin_views.py: Roles; api/admin_views.py: RoleDetail'}
+staff:adminrolemass: {status: ported, where: 'api/admin_views.py: RolesBulk'}
+staff:admindepts: {status: ported, where: 'api/admin_views.py: DepartmentList'}
+staff:admindept: {status: ported, where: 'api/admin_views.py: DepartmentDetail'}
+staff:admindeptsave: {status: ported, where: 'api/admin_views.py: DepartmentList; api/admin_views.py: DepartmentDetail'}
+staff:admindeptmass: {status: ported, where: 'api/admin_views.py: DepartmentsBulk'}
+staff:admindeptexport: {status: ported, where: 'api/admin_views.py: DepartmentExport'}
 staff:adminlogs: {status: todo}
 staff:adminlog: {status: todo}
 staff:adminlogmass: {status: todo}

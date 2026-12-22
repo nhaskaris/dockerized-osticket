@@ -152,7 +152,9 @@ two fetchers on one mailbox can open a ticket twice. Without the profile nothing
 ### Database rights (`api/grants.py`)
 
 osTicket owns the schema, so the backend's database user gets `SELECT` on everything and write rights only on the tables (and,
-for `staff`, the columns) the code writes to: never root, never DDL. **`api/grants.py` is the one list of those rights.** Three
+for updates to `staff`, the columns) the code writes to: never root, never DDL. Because the administrator screens are
+served by the same backend, this user can change agents, roles and department access; keep its password as secret as the
+database root password. **`api/grants.py` is the one list of those rights.** Three
 tools keep every installation in step with it:
 
 - `backend/tools/apply-grants.sh` applies all of them as the database root user and then checks the result. It can be run
