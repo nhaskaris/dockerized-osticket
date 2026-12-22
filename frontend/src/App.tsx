@@ -18,7 +18,7 @@ import { Directory, MyProfile } from './Profile'
 import AdvSearch from './AdvSearch'
 import { Dialog } from './Actions'
 import { django, djangoSignOut } from './django'
-import { AuthError, send, bulkChange, fetchCounts, fetchOptions, fetchQueueData, deleteSearch, saveSearch, type Adv, type SavedSearch, fetchShell, fetchTickets, type Options, type QueueNode, type Shell, type Row, type TicketList } from './api'
+import { AuthError, send, bulkChange, ticketsExportUrl, fetchCounts, fetchOptions, fetchQueueData, deleteSearch, saveSearch, type Adv, type SavedSearch, fetchShell, fetchTickets, type Options, type QueueNode, type Shell, type Row, type TicketList } from './api'
 import { t } from './i18n'
 import TicketPage from './TicketPage'
 import { SkCards } from './Skeleton'
@@ -555,7 +555,7 @@ function MainApp() {
             {route.adv && shell && <button type="button" className="btn" onClick={() => { setSaveName(''); setSaveError(''); setDlg('save') }}>{t('Save search')}</button>}
             {route.adv && <button type="button" className="btn" onClick={() => setDlg('adv')}>{t('Edit search')}</button>}
             <button type="button" className="btn dens" onClick={toggleDensity} aria-pressed={compact} title={t('Density')}>{compact ? t('Comfortable') : t('Compact')}</button>
-            {data && data.total > 0 && <a className="btn" href={'/scp/app-api.php?' + new URLSearchParams(Object.entries({ r: 'export', queue: route.search || route.adv ? '' : String(queue ?? ''), q: route.search ?? '', adv: route.adv ?? '' }).filter(([, v]) => v)).toString()}>{t('Export')}</a>}
+            {data && data.total > 0 && <a className="btn" href={ticketsExportUrl(queue, route.search, route.adv)}>{t('Export')}</a>}
             {data && <FiltersMenu sorts={data.sorts} onSort={(s) => { setData(null); setPage(1); setSort(s) }} />}
           </div>
           {shell && picked.length > 0 && data && (

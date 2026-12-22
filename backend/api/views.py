@@ -16,14 +16,15 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from osticket.models import Attachment, Department, Staff, Thread, ThreadEntry, Ticket, TicketPriority
+from osticket.models import Attachment, Config, Department, Staff, Thread, ThreadEntry, Ticket, TicketPriority
 
-from . import banlist, ldap_auth, locks, plugins, throttle, twofa
+from . import banlist, ldap_auth, locks, plugins, richtext, screen_thread, throttle, twofa
 from .auth import StaffSessionAuthentication, enforce_csrf, fingerprint, sign_in, sign_out
 from .clientip import client_ip
 from .passwords import hash_new, verify
 from .permissions import ticket_permissions
 from .problems import Problem
+from .profile import avatar_url
 from .visibility import department_ids, visible_tickets
 
 log = logging.getLogger("api.auth")
@@ -47,6 +48,8 @@ def me_payload(staff: Staff) -> dict:
         "assigned_only": bool(staff.assigned_only),
         "language": staff.lang or "",
         "timezone": staff.timezone or "",
+        "display_timezone": staff.timezone or Config.objects.filter(namespace="core", key="default_timezone")
+        .values_list("value", flat=True).first() or "UTC",
         "departments": [{"id": d.pk, "name": d.name} for d in Department.objects.filter(pk__in=depts).order_by("name")],
         "two_factor": {"enabled": twofa.configured(staff), "setup_required": twofa.needs_setup(staff)},
     }
@@ -399,6 +402,23 @@ def entry_payload(e: ThreadEntry, attachments: list[dict] | None = None, ticket_
     }
 
 
+def _picture(entry: ThreadEntry) -> str:
+    if entry.staff:
+        return avatar_url(entry.staff)
+    user = entry.user
+    return screen_thread.gravatar(user.default_email.address if user and user.default_email else "")
+
+
+def screen_entry(e: ThreadEntry, attachments: list[dict], ticket_id: int) -> dict:
+    """An entry plus what the agent's ticket page shows: safe HTML, the poster's picture, whether it was edited."""
+    out = entry_payload(e, attachments, ticket_id)
+    body = out["body"] or ""
+    if e.format != "html":
+        body = f'<div style="white-space:pre-wrap">{body}</div>'  # text bodies are stored escaped
+    cleaned = richtext.clean(body)
+    return out | {"html": cleaned, "avatar": _picture(e), "edited": bool(e.flags & 0x2)}
+
+
 class TicketDetail(APIView):
     def get(self, request, ticket_id: int):
         ticket = visible_queryset(request.user.staff).filter(pk=ticket_id).first()
@@ -409,13 +429,15 @@ class TicketDetail(APIView):
         out["lock"] = locks.info(ticket, request.user.staff)
         address = ticket.user.default_email.address if ticket.user and ticket.user.default_email else ""
         out["banned"] = banlist.includes(address)
+        out["help_topic"] = ticket.topic.topic if ticket.topic else None
+        out["due"] = ticket.duedate or ticket.est_duedate
         out["close_blocker"] = actions_close_blocker(ticket)
         thread = Thread.objects.filter(object_id=ticket.pk, object_type__in=("T", "C")).first()
-        entries = ThreadEntry.objects.filter(thread=thread).select_related("staff", "user").order_by("pk") if thread else []
+        entries = ThreadEntry.objects.filter(thread=thread).select_related("staff", "user", "user__default_email").order_by("pk") if thread else []
         att = attachments_of([e.pk for e in entries])
         out["thread"] = {
             "id": thread.pk if thread else None,
-            "entries": [entry_payload(e, att.get(e.pk, []), ticket.pk) for e in entries],
-        }
+            "entries": [screen_entry(e, att.get(e.pk, []), ticket.pk) for e in entries],
+        } | ({"events": screen_thread.event_lines(thread)} if thread else {})
         return Response(out)
 

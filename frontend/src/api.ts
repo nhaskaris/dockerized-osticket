@@ -1,5 +1,6 @@
 import { t } from './i18n'
-import { django, live, AuthError as DjangoAuthError } from './django'
+import { django, hasSession, live, AuthError as DjangoAuthError } from './django'
+import * as dj from './tickets'
 // Talks to osTicket's scp/app-api.php with the agent's own session cookie.
 
 export type QueueNode = { id: number; name: string; hint: string; private: boolean; children: QueueNode[] }
@@ -66,11 +67,18 @@ export const fetchCounts = async (fresh = false): Promise<Record<string, string>
   if (d) return Object.fromEntries(Object.entries(d.counts).map(([k, v]) => [k, v === null ? '' : String(v)]))
   return (await get<{ counts: Record<string, string> }>({ r: 'counts', fresh: fresh ? 1 : undefined })).counts
 }
-export const fetchShell = () => get<Shell>({ r: 'shell' })
+let auditOn = false
+export const fetchShell = () => get<Shell>({ r: 'shell' }).then((shell) => {
+  auditOn = !!shell.audit
+  void dj.agentZone(shell.lang)
+  return shell
+})
 export type SavedSearch = { id: number; name: string }
 export const fetchQueueData = async () => (await django<{ queues: QueueNode[]; saved: SavedSearch[] }>('GET', '/queues')) ?? get<{ queues: QueueNode[]; saved: SavedSearch[] }>({ r: 'queues' })
-export const fetchTickets = (p: { queue?: number; page?: number; sort?: string; dir?: number; q?: string; adv?: string }) =>
-  get<TicketList>({ r: 'tickets', queue: p.queue, p: p.page, sort: p.sort, dir: p.dir, q: p.q, adv: p.adv })
+export const fetchTickets = async (p: { queue?: number; page?: number; sort?: string; dir?: number; q?: string; adv?: string }): Promise<TicketList> => {
+  const q = new URLSearchParams(Object.entries({ queue: p.queue, page: p.page, sort: p.sort, dir: p.dir, q: p.q, adv: p.adv }).filter(([, v]) => v !== undefined && v !== '').map(([k, v]) => [k, String(v)]))
+  return (await dj.table(q)) ?? get<TicketList>({ r: 'tickets', queue: p.queue, p: p.page, sort: p.sort, dir: p.dir, q: p.q, adv: p.adv })
+}
 
 /* ---- advanced search ---- */
 export type Choice = { id: string; name: string }
@@ -131,7 +139,7 @@ export type Options = {
   agents: { key: string; name: string }[]
   teams: { key: string; name: string }[]
 }
-export const fetchOptions = (id?: number) => get<Options>({ r: 'options', id })
+export const fetchOptions = async (id?: number) => (await dj.options(id)) ?? get<Options>({ r: 'options', id })
 export type TaskPage = {
   id: number; number: string; title: string; open: boolean; status: string; department: string | null; assignee: string | null
   deptId: number; assigned: boolean; mine: boolean
@@ -150,7 +158,7 @@ export const fetchTaskFields = (id: number) => get<{ groups: { title: string; fi
 export const saveTaskFields = (csrf: string, id: number, values: Record<string, string>, note: string) =>
   send<{ task: TaskPage }>('taskset', csrf, { id, values, note }).then((r) => r.task)
 export const taskPrintUrl = (id: number, psize = '') => `${API}?r=taskprint&id=${id}` + (psize ? `&psize=${psize}` : '')
-export const fetchTicket = (id: number) => get<Ticket>({ r: 'ticket', id })
+export const fetchTicket = async (id: number) => (await dj.ticket(id, auditOn)) ?? get<Ticket>({ r: 'ticket', id })
 
 export type PostPayload = {
   id: number
@@ -168,8 +176,8 @@ export type ReplyOptions = {
   signatures: { mine: string; dept: string }
   defaultSignature: string
 }
-export const fetchReplyOptions = (id: number) => get<ReplyOptions>({ r: 'replyopts', id })
-export const fetchCanned = (id: number, cid: number) => get<{ html: string; text: string }>({ r: 'canned', id, cid })
+export const fetchReplyOptions = async (id: number) => (await dj.replyOptions(id)) ?? get<ReplyOptions>({ r: 'replyopts', id })
+export const fetchCanned = async (id: number, cid: number) => (await django<{ html: string; text: string }>('GET', `/tickets/${id}/canned-responses/${cid}`)) ?? get<{ html: string; text: string }>({ r: 'canned', id, cid })
 
 // Posting needs the CSRF token the ticket response handed us (same rule as the classic panel).
 export async function send<T>(route: string, csrf: string, payload: unknown): Promise<T> {
@@ -186,6 +194,7 @@ export async function send<T>(route: string, csrf: string, payload: unknown): Pr
 }
 
 export const postEntry = async (csrf: string, payload: PostPayload, files: File[] = []): Promise<Entry> => {
+  if (await hasSession()) return dj.post(payload, files)
   if (!files.length) return (await send<{ entry: Entry }>('post', csrf, payload)).entry
   // files go as a form: the fields travel as one JSON string
   const form = new FormData()
@@ -198,12 +207,22 @@ export const postEntry = async (csrf: string, payload: PostPayload, files: File[
   return body.entry
 }
 
-export const changeTicket = (csrf: string, id: number, field: 'status' | 'assignee', value: string) =>
-  send<TicketState>('change', csrf, { id, field, value })
+export const ticketPrintUrl = (id: number, notes: boolean) =>
+  live() ? `/api/v1/tickets/${id}/print?events=1${notes ? '&notes=1' : ''}` : `${API}?r=print&id=${id}${notes ? '&notes=1' : ''}`
+export const ticketZipUrl = (id: number) => (live() ? `/api/v1/tickets/${id}/archive?notes=1` : `${API}?r=zip&id=${id}&notes=1`)
+export const ticketsExportUrl = (queue: number | undefined, q: string | undefined, adv: string | undefined) => {
+  const set = (o: Record<string, string>) => new URLSearchParams(Object.entries(o).filter(([, v]) => v)).toString()
+  if (!live()) return `${API}?` + set({ r: 'export', queue: q || adv ? '' : String(queue ?? ''), q: q ?? '', adv: adv ?? '' })
+  const search = q ? JSON.stringify({ keywords: q }) : adv ?? ''
+  return '/api/v1/tickets/export?' + set({ queue: search ? '' : String(queue ?? ''), adv: search })
+}
+
+export const changeTicket = async (csrf: string, id: number, field: 'status' | 'assignee', value: string) =>
+  (await hasSession()) ? dj.changeOne(id, field, value) : send<TicketState>('change', csrf, { id, field, value })
 
 export type BulkResult = { ok: boolean; done: number; failed: { id: number; number: string; message: string }[] }
-export const bulkChange = (csrf: string, ids: number[], field: 'status' | 'assignee', value: string) =>
-  send<BulkResult>('bulk', csrf, { ids, field, value })
+export const bulkChange = async (csrf: string, ids: number[], field: 'status' | 'assignee', value: string) =>
+  (await hasSession()) ? dj.changeMany(ids, field, value) : send<BulkResult>('bulk', csrf, { ids, field, value })
 
 export type FieldInfo = {
   key: string; label: string; kind: 'text' | 'memo' | 'bool' | 'choice' | 'date' | 'file' | 'other'
@@ -211,15 +230,21 @@ export type FieldInfo = {
   value: string | boolean | string[] | null; display: string; required: boolean; editable: boolean
 }
 export type FieldsData = { head: FieldInfo[]; core: FieldInfo[]; forms: { title: string; fields: FieldInfo[] }[] }
-export const fetchFields = (id: number) => get<FieldsData>({ r: 'fields', id })
-export const saveField = (csrf: string, id: number, field: string, value: unknown, comments = '') =>
-  send<{ ok: boolean }>('field', csrf, { id, field, value, comments })
+export const fetchFields = async (id: number) => (await dj.fields(id)) ?? get<FieldsData>({ r: 'fields', id })
+export const saveField = async (csrf: string, id: number, field: string, value: unknown, comments = '') =>
+  (await hasSession()) ? dj.saveField(id, field, value, comments) : send<{ ok: boolean }>('field', csrf, { id, field, value, comments })
 
 export const fetchDepts = async (): Promise<{ id: number; name: string }[]> =>
   (await django<{ results: { id: number; name: string }[] }>('GET', '/departments'))?.results ?? (await get<{ depts: { id: number; name: string }[] }>({ r: 'depts' })).depts
 export type ActPayload = { id: number; action: 'transfer' | 'answered' | 'unanswered' | 'delete'; deptId?: number; comments?: string; refer?: boolean }
-export const actOnTicket = (csrf: string, payload: ActPayload) =>
-  send<Partial<TicketState> & { department?: string | null; deleted?: boolean }>('act', csrf, payload)
+type Acted = Partial<TicketState> & { department?: string | null; deleted?: boolean }
+export const actOnTicket = async (csrf: string, p: ActPayload): Promise<Acted> => {
+  if (!(await hasSession())) return send<Acted>('act', csrf, p)
+  if (p.action === 'transfer') return dj.transfer(p.id, p.deptId ?? 0, p.comments ?? '', !!p.refer)
+  if (p.action !== 'delete') return dj.answered(p.id, p.action === 'answered')
+  await django('DELETE', `/tickets/${p.id}`)
+  return { deleted: true }
+}
 
 // the list and the counts listen for this to refresh after a change made on the ticket page
 export const announceChange = () => window.dispatchEvent(new Event('st-changed'))
@@ -234,7 +259,7 @@ export type CreateOptions = {
   canAssign: boolean
   csrf: string
 }
-export const fetchCreateOptions = () => get<CreateOptions>({ r: 'createopts' })
+export const fetchCreateOptions = async () => (await dj.createOptions()) ?? get<CreateOptions>({ r: 'createopts' })
 export type TicketRow = { id: number; number: string; subject: string; user: string; type: string }
 export type Relations = {
   collaborators: { id: number; name: string; email: string; active: boolean }[]
@@ -243,12 +268,12 @@ export type Relations = {
   banned: boolean
   can: { edit: boolean; merge: boolean; link: boolean; ban: boolean; overdue: boolean; task: boolean }
 }
-export const fetchRelations = (id: number) => get<Relations>({ r: 'relations', id })
+export const fetchRelations = async (id: number) => (await dj.relations(id)) ?? get<Relations>({ r: 'relations', id })
 export type PeopleOp = 'owner' | 'addcc' | 'delcc' | 'ban' | 'unban' | 'overdue'
-export const changePeople = (csrf: string, id: number, op: PeopleOp, extra: { userId?: number; collabId?: number } = {}) =>
-  send<{ ticket: TicketState } & Relations>('people', csrf, { id, op, ...extra })
-export const mergeTickets = (csrf: string, id: number, mode: 'combine' | 'separate' | 'link' | 'unlink', numbers: string[] = [], participants = false) =>
-  send<Relations>('merge', csrf, { id, mode, numbers, participants })
+export const changePeople = async (csrf: string, id: number, op: PeopleOp, extra: { userId?: number; collabId?: number } = {}) =>
+  (await hasSession()) ? dj.people(id, op, extra) : send<{ ticket: TicketState } & Relations>('people', csrf, { id, op, ...extra })
+export const mergeTickets = async (csrf: string, id: number, mode: 'combine' | 'separate' | 'link' | 'unlink', numbers: string[] = [], participants = false) =>
+  (await hasSession()) ? dj.merge(id, mode, numbers, participants) : send<Relations>('merge', csrf, { id, mode, numbers, participants })
 
 export const findUsers = async (q: string): Promise<{ id: number; name: string; email: string }[]> =>
   (await django<{ results: { id: number; name: string; email: string }[] }>('GET', '/users/lookup?q=' + encodeURIComponent(q)))?.results ??
@@ -259,6 +284,7 @@ export type CreatePayload = {
   duedate?: string; fields?: Record<string, unknown>
 }
 export const createTicket = async (csrf: string, payload: CreatePayload, files: File[] = []): Promise<{ id: number; number: string }> => {
+  if (await hasSession()) return dj.create(payload, files)
   if (!files.length) return send<{ id: number; number: string }>('create', csrf, payload)
   const form = new FormData()
   form.set('payload', JSON.stringify(payload))
@@ -269,7 +295,7 @@ export const createTicket = async (csrf: string, payload: CreatePayload, files: 
   if (!res.ok || body?.id === undefined) throw new Error(body?.message || t('Request failed (%s)', res.status))
   return { id: body.id, number: body.number ?? '' }
 }
-export const fetchTopicForm = (id: number) => get<{ groups: { title: string; fields: FieldInfo[] }[] }>({ r: 'topicform', id }).then((d) => d.groups)
+export const fetchTopicForm = async (id: number) => (await dj.topicForm(id)) ?? (await get<{ groups: { title: string; fields: FieldInfo[] }[] }>({ r: 'topicform', id })).groups
 
 /* ---- user directory ---- */
 export type UserRow = { id: number; name: string; email: string; status: string; locked: boolean; registered: boolean; tickets: number; created: string; updated: string }

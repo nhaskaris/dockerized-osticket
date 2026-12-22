@@ -3,6 +3,7 @@ from datetime import datetime
 
 from django.db import transaction
 from django.utils import timezone
+from django.utils.html import escape
 
 from osticket.models import (
     FormEntry,
@@ -185,8 +186,8 @@ def change(ticket: Ticket, key: str, value, comments: str, staff: Staff, permiss
         sla.update_est_due_date(ticket)
     log_event(ticket, staff, "edited", changes)
     if comments.strip():
-        actions.post_entry(ticket, "note", f"<p>{comments.strip()}</p>", f"{_label(ticket, key)} updated", None, staff,
-                           permissions, "")
+        actions.post_entry(ticket, "note", f"<p>{escape(comments.strip())}</p>".replace("\n", "<br />"),
+                           f"{_label(ticket, key)} updated", None, staff, permissions, "", fmt="html")
 
 
 def _label(ticket: Ticket, key: str) -> str:

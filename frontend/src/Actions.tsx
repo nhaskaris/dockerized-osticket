@@ -1,9 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { actOnTicket, announceChange, fetchDepts, AuthError, type ActPayload, type Ticket } from './api'
+import { actOnTicket, announceChange, fetchDepts, ticketPrintUrl, ticketZipUrl, AuthError, type ActPayload, type Ticket } from './api'
 import { AuditDialog } from './Audit'
 import { t } from './i18n'
-
-const API = '/scp/app-api.php'
 
 export function Dialog({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {
   useEffect(() => {
@@ -77,9 +75,9 @@ export default function Actions({ tk, onChange }: { tk: Ticket; onChange: (patch
           {can.reply && (tk.answered
             ? <button role="menuitem" onClick={() => { setMenu(false); run({ action: 'unanswered' }) }}>{t('Mark as unanswered')}</button>
             : <button role="menuitem" onClick={() => { setMenu(false); run({ action: 'answered' }) }}>{t('Mark as answered')}</button>)}
-          <a role="menuitem" href={`${API}?r=print&id=${tk.id}`} target="_blank" rel="noopener">{t('Print')}</a>
-          <a role="menuitem" href={`${API}?r=print&id=${tk.id}&notes=1`} target="_blank" rel="noopener">{t('Print with internal notes')}</a>
-          <a role="menuitem" href={`${API}?r=zip&id=${tk.id}&notes=1`} target="_blank" rel="noopener">{t('Download as ZIP')}</a>
+          <a role="menuitem" href={ticketPrintUrl(tk.id, false)} target="_blank" rel="noopener">{t('Print')}</a>
+          <a role="menuitem" href={ticketPrintUrl(tk.id, true)} target="_blank" rel="noopener">{t('Print with internal notes')}</a>
+          <a role="menuitem" href={ticketZipUrl(tk.id)} target="_blank" rel="noopener">{t('Download as ZIP')}</a>
           {tk.audit && <button role="menuitem" onClick={() => { setMenu(false); setAudit(true) }}>{t('View Audit Log')}</button>}
           {can.delete && <button role="menuitem" className="danger" onClick={() => { setMenu(false); setError(''); setDialog('delete') }}>{t('Delete Ticket')}…</button>}
         </div>

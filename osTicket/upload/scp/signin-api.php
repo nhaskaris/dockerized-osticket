@@ -141,7 +141,7 @@ if ($route === 'handoff') {
     $who = $code === 200 ? json_decode((string) $body, true) : null;
     if (!is_array($who) || empty($who['staff_id']))
         si_json(array('message' => __('Invalid login'), 'reload' => true), $code === 403 ? 403 : 401);
-    $staff = Staff::lookup((int) $who['staff_id']);
+    $staff = StaffSession::lookup((int) $who['staff_id']);
     $bk = $staff ? StaffAuthenticationBackend::getBackend($staff->backend ?: 'local') : null;
     if (!$staff || !$staff->isActive() || !$bk)
         si_json(array('message' => __('Invalid login')), 401);

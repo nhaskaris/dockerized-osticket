@@ -32,9 +32,10 @@ from .problems import Problem
 from .views import (
     TicketDetail,
     TicketList,
+    attachments_of,
     can_payload,
-    entry_payload,
     priorities,
+    screen_entry,
     ticket_payload,
     visible_queryset,
 )
@@ -179,7 +180,7 @@ class TicketEntries(APIView):
             ticket = visible_ticket(staff, ticket_id)
             mailed = notices.send_reply(ticket, entry, staff, signature=data.validated_data["signature"],
                                         reply_to=data.validated_data["reply_to"])
-        response = Response({"entry": entry_payload(entry, ticket_id=ticket_id), "ticket": fresh(staff, ticket_id),
+        response = Response({"entry": screen_entry(entry, attachments_of([entry.pk]).get(entry.pk, []), ticket_id), "ticket": fresh(staff, ticket_id),
                              "mail": {"sent": mailed}},
                             status=status.HTTP_201_CREATED)
         response["Location"] = f"/api/v1/tickets/{ticket_id}"
