@@ -57,7 +57,7 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 |
 +-- Database rights          api/grants.py (the one list), manage.py check_grants [--sql|--warn], tools/apply-grants.sh
 +-- Data model               osticket/models/  (every ost_ table; LegacyForeignKey: 0 = none, write None not 0)
-+-- Tests                    tests/  (sqlite via config.settings_test; 588 passing)
++-- Tests                    tests/  (sqlite via config.settings_test; 606 passing)
 ```
 
 ## Users and organizations
@@ -70,6 +70,19 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
   contacts, members, notes, delete (members stay, without an organization).
 - Permissions are the agent's `user.*` and `org.*`; administrators get no bypass, as in PHP. The ticket lists on these
   pages only show tickets the agent may see.
+
+## Client portal (`api/portal*.py`, routes under `/api/v1/portal`)
+
+- Its own sign-in in the same signed cookie (key `portal`, checked again on every request): account, ticket number with
+  its address (mails a link when addresses must be verified), or the signed link of a mail. No agent sign-in is used.
+- Home, pages and the public knowledge base; offline and login-required settings.
+- Registration (starts working through the mailed link), password reset, profile, password and e-mail address change.
+- The user's tickets (own, shared by the organization, collaborating), thread without internal notes, replies with files,
+  editing the fields left open to users.
+- Opening a ticket with help-topic fields and filters; guests get a captcha (`enable_captcha`) and a rate limit.
+- Status page, subscriptions (double opt-in) and the monitoring heartbeat.
+- Mails still link to the PHP page names (`view.php`, `pwreset.php`, `email-change.php`, `status.php`): the React routes
+  must answer those addresses at the switch.
 
 ## Knowledge base and canned responses
 
@@ -113,7 +126,7 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 - System logs (filter, read, delete), information page (versions, database size, language packs), check for a new release.
 - Asset Manager: JPG, PNG, GIF and WebP images in the site's `/images/` folder, at most 5 MB each.
 
-## Not done yet (39 of 189 routes todo, 146 ported, 4 retired, see `legacy/ported.yaml`; `legacy/rest-map.yaml` is the full checklist)
+## Not done yet (12 of 189 routes todo, 173 ported, 4 retired, see `legacy/ported.yaml`; `legacy/rest-map.yaml` is the full checklist)
 
 **Run it for real**
 - The cron update check comes with the admin area; `ensureCdataTables`
@@ -132,11 +145,10 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 
 **Areas not started**
 - Rest of admin: e-mail authentication (passwords, OAuth), plugins, diagnostics, audit export (plugin in `plugins/audit.phar`).
-- Client portal (27): home, pages, public KB, sign-in/register, profile, tickets, open a ticket, status check. (The
-  collaborator notice only fires for portal/API messages, so it stays inert until then.)
+- Client portal gaps: PDF print of a ticket, single sign-on registration, the React screens themselves.
 
 **Cross-cutting**
 - `openapi.yaml` + drift test, error codes and per-user language, moving each React screen from `app-api.php` to
   `/api/v1`, the single production switch, then removing the PHP code.
 
-Suggested order: admin, portal.
+Suggested order: the remaining admin routes, plugins last.

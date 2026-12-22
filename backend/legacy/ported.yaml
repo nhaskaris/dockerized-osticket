@@ -190,6 +190,6 @@ portal:ticketedit: {status: ported, where: 'api/portal_tickets.py: TicketPage'}
 portal:openinfo: {status: ported, where: 'api/portal_open.py: Options'}
 portal:topicform: {status: ported, where: 'api/portal_open.py: TopicForm'}
 portal:open: {status: ported, where: 'api/portal_tickets.py: Tickets'}
-portal:status: {status: todo}
-portal:statussubscribe: {status: todo}
-portal:statuschallenge: {status: todo}
+portal:status: {status: ported, where: 'api/portal_status.py: Status'}
+portal:statussubscribe: {status: ported, where: 'api/portal_status.py: Subscriptions'}
+portal:statuschallenge: {status: ported, where: 'api/portal_status.py: Challenge'}

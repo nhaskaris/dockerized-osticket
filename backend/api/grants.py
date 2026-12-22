@@ -49,7 +49,7 @@ TABLES: dict[str, tuple[str, ...]] = {
     "organization__cdata": ALL_WRITES,
     "issue": ALL_WRITES,
     "issue_service": ALL_WRITES,
-    "issue_subscriber": ("DELETE",),
+    "issue_subscriber": ALL_WRITES,
     "issue_update": ALL_WRITES,
     "service": ALL_WRITES,
     "queue": ALL_WRITES,
