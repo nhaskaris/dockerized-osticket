@@ -535,11 +535,25 @@ if ($route === 'tickets') {
         $tickets->order_by('-created');
 
     $page = isset($_GET['p']) && is_numeric($_GET['p']) ? max(1, (int) $_GET['p']) : 1;
+    // a tie-breaker, so tickets with the same sort value (no due date) do not move between pages
+    $tickets->order_by('-ticket_id');
     // referrals and keyword matches join several rows per ticket: the list, its total and its pages are by ticket
     $tickets->distinct('ticket_id');
     $total = $tickets->count();
     $pageNav = new Pagenate($total, $page, PAGE_LIMIT);
     $tickets = $pageNav->paginateSimple($tickets);
+    // pick the page's ids first: the column extras are then worked out for those 50 rows, not for every match
+    if (empty($tickets->extra['tables'])) {
+        $ids = clone $tickets;
+        $ids->annotations = array();
+        $ids->related = false;
+        $found = array();
+        foreach ($ids->values_flat('ticket_id') as $r)
+            $found[] = $r[0];
+        $tickets->filter(array('ticket_id__in' => $found ?: array(0)));
+        $tickets->limit = false;
+        $tickets->offset = false;
+    }
 
     $cols = array();
     foreach ($columns as $C)

@@ -4,7 +4,7 @@ import { Upgrader } from './Upgrade'
 import { AuditLogs } from './Audit'
 import { Assets } from './Assets'
 import { AgentList, AgentPage, DeptList, DeptPage, LogList, RoleList, RolePage, SystemInfo, TeamList, TeamPage } from './Admin'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import NewTicket from './NewTicket'
 import Users from './Users'
 import UserPage from './UserPage'
@@ -510,6 +510,18 @@ function MainApp() {
 
   // a new list (other view, search or page) starts with nothing selected
   useEffect(() => setPicked([]), [wanted, page, sort, route.search, route.adv])
+  // another view starts at its first page, with the skeleton instead of the previous list. Opening a ticket from the
+  // default view only puts that view's number in the address, which is not another view.
+  const view = useRef({ wanted, search: route.search, adv: route.adv })
+  useEffect(() => {
+    const was = view.current
+    view.current = { wanted, search: route.search, adv: route.adv }
+    const same = was.search === route.search && was.adv === route.adv && (was.wanted === wanted || (was.wanted === undefined && wanted === data?.queue.id))
+    if (same) return
+    setData(null)
+    setPage(1)
+    setSort(undefined)
+  }, [wanted, route.search, route.adv]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // the list that is showing may have been answered with the default queue
   const queue = route.search || route.adv ? undefined : wanted ?? data?.queue.id
@@ -543,7 +555,7 @@ function MainApp() {
             {route.adv && <button type="button" className="btn" onClick={() => setDlg('adv')}>{t('Edit search')}</button>}
             <button type="button" className="btn dens" onClick={toggleDensity} aria-pressed={compact} title={t('Density')}>{compact ? t('Comfortable') : t('Compact')}</button>
             {data && data.total > 0 && <a className="btn" href={'/scp/app-api.php?' + new URLSearchParams(Object.entries({ r: 'export', queue: route.search || route.adv ? '' : String(queue ?? ''), q: route.search ?? '', adv: route.adv ?? '' }).filter(([, v]) => v)).toString()}>{t('Export')}</a>}
-            {data && <FiltersMenu sorts={data.sorts} onSort={(s) => { setPage(1); setSort(s) }} />}
+            {data && <FiltersMenu sorts={data.sorts} onSort={(s) => { setData(null); setPage(1); setSort(s) }} />}
           </div>
           {shell && picked.length > 0 && data && (
             <BulkBar count={picked.length} total={data.rows.length} csrf={shell.csrf} ids={picked}
@@ -563,8 +575,8 @@ function MainApp() {
             <div className="foot">
               <span>{data.total ? t('%1$s–%2$s of %3$s', (data.page - 1) * data.pageSize + 1, Math.min(data.total, data.page * data.pageSize), data.total) : ''}</span>
               <span className="pager">
-                <button disabled={page <= 1} onClick={() => setPage(page - 1)}>{t('Previous')}</button>
-                <button disabled={page >= pages} onClick={() => setPage(page + 1)}>{t('Next')}</button>
+                <button disabled={page <= 1} onClick={() => { setData(null); setPage(page - 1) }}>{t('Previous')}</button>
+                <button disabled={page >= pages} onClick={() => { setData(null); setPage(page + 1) }}>{t('Next')}</button>
               </span>
             </div>
           )}
