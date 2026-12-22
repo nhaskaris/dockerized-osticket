@@ -72,9 +72,16 @@ Then open `http://<host>/setup/` to run the database upgrader if the site shows
 "offline", and remove `setup/` afterwards. Back up the database first
 (`docker compose exec db sh -c 'mysqldump -uroot -p"$MYSQL_ROOT_PASSWORD" "$MYSQL_DATABASE"' > backup.sql`).
 
-Files uploaded through **Custom Assets** are written to `images/` inside the
-container and are not on a volume, so they are lost when the container is
-recreated; keep a copy in `osTicket/upload/images/` and rebuild.
+Files uploaded through **Custom Assets** are written to `images/`, which is kept on the `osticket_images` volume, so they
+survive a rebuild. **Updating from a version without that volume:** copy them out first, and back after the rebuild:
+
+```bash
+docker cp osticket-web:/var/www/html/images ./images-backup
+git pull
+docker compose up -d --build
+docker cp ./images-backup/. osticket-web:/var/www/html/images/
+docker compose restart web
+```
 
 ### Manual Update (Non-Docker)
 

@@ -26,6 +26,8 @@ services:
       - osticket_config:/var/osticket-config
       # Persist uploaded attachments
       - osticket_attachments:/var/www/html/attachments
+      # Persist the images uploaded with the Asset Manager
+      - osticket_images:/var/www/html/images
     depends_on:
       - db
 
@@ -33,3 +35,4 @@ volumes:
   db_data:
   osticket_config:
   osticket_attachments:
+  osticket_images:

@@ -41,11 +41,15 @@ else
     a2disconf $BACKEND_CONF >/dev/null 2>&1 || true
 fi
 
-# 1c. With the backend, images/ is a volume both containers use (Asset Manager): refresh the bundled files of this
-# image in it and let the backend's group (10001) write there. Called after every chown of the site to www-data.
-share_images() {
-    [ -n "${OST_BACKEND_URL:-}" ] && [ -d /opt/osticket-images ] || return 0
+# images/ is a volume (Asset Manager uploads): bring in this image's own files, also after an upgrade
+if [ -d /opt/osticket-images ]; then
     cp -a /opt/osticket-images/. /var/www/html/images/
+fi
+
+# With the backend that volume is shared (/assets there): let its group (10001) write. Called after every chown of the
+# site to www-data.
+share_images() {
+    [ -n "${OST_BACKEND_URL:-}" ] || return 0
     chgrp 10001 /var/www/html/images && chmod 2775 /var/www/html/images
 }
 

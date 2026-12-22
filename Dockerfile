@@ -7,7 +7,7 @@ COPY frontend/ ./
 RUN mkdir -p /src/osTicket/upload && npm run build
 
 # Stage 2: the helpdesk
-FROM php:8.5.13-apache-bookworm
+FROM php:8.5.14-apache-bookworm
 
 # Install system dependencies
 RUN apt-get update && apt-get install -y \
@@ -77,7 +77,7 @@ COPY --chown=www-data:www-data osTicket/upload/ /var/www/html/
 COPY --chown=www-data:www-data languages/el.phar /var/www/html/include/i18n/el.phar
 COPY --from=frontend --chown=www-data:www-data /src/osTicket/upload/scp/app/ /var/www/html/scp/app/
 
-# The bundled images, to refresh a volume mounted over images/ (see docker-entrypoint.sh)
+# The bundled images, to refresh the volume mounted over images/ (see docker-entrypoint.sh)
 RUN cp -a /var/www/html/images /opt/osticket-images
 
 # Keep ost-config.php on a volume so the install survives container recreation

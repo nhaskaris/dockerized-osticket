@@ -92,8 +92,6 @@ services:
     command: ["python", "manage.py", "housekeeping", "--loop"]
 
   web:
-    volumes:
-      - osticket_images:/var/www/html/images
     environment:
       # 1 = the PHP cron daemon stays off because the workers (profile "workers") do its jobs
       - OST_DISABLE_CRON=${BACKEND_DISABLE_PHP_CRON:-0}
@@ -103,6 +101,3 @@ services:
       - OST_BACKEND_FORWARDED_PROTO=${BACKEND_FORWARDED_PROTO:-}
     depends_on:
       - backend
-
-volumes:
-  osticket_images:
