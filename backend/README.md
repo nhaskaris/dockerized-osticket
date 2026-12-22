@@ -552,3 +552,14 @@ The request limits count per worker process (three of them), not across all.
   when nothing is pending. PHP then logs that agent in without a second PHP code. The bot check (Turnstile) is still verified
   by the handoff for the password form. Django's own password sign-in has no bot check, only its throttle: a gap to close.
   Without a Django session (backend down, an agent Django cannot sign in) the old PHP password sign-in is used.
+
+## Plugins
+
+Plugins are `.zip` files with `plugin.json` and `plugin.py`, written against `osticket_plugin/`. An administrator uploads
+one (`POST /api/v1/plugins`), confirms it with their password (`.../{id}/install`), adds an instance and enables it.
+No restart is needed. `GET /api/v1/plugins/starter-kit?template=ticket-action|notification|check&id=&name=` gives a
+working one with `AGENTS.md` for a coding agent and tests that run without a help desk.
+
+A plugin is code with full access to the database and the server, so only upload what you trust. They are kept in the
+`osticket_plugins` volume; `BACKEND_PLUGINS_ENABLED=0` starts with all of them off. PHP `.phar` plugins do not run.
+Handlers run inside the request (or worker loop) that caused the event, so keep them quick.

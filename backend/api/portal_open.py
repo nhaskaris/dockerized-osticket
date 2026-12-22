@@ -30,7 +30,7 @@ from osticket.models import (
     UserEmail,
 )
 
-from . import actions, create, directory, fields, files, filters, portal_fields, richtext, webhooks
+from . import actions, create, directory, fields, files, filters, plugins, portal_fields, richtext, webhooks
 from . import permissions as perm
 from . import sla as sla_module
 from .admin_common import validated
@@ -230,6 +230,8 @@ def _create(request, user: User, topic: HelpTopic, subject: str, body: str, rich
     system = system_actor()
     address = user.default_email.address if user.default_email else ""
     off = create.disabled_fields(topic)
+    subject = plugins.check("ticket.before_create", subject=subject, message=body, requester_name=user.name,
+                            requester_email=address, source="Web", topic=topic.topic).subject.strip()[:255] or subject
     seen = {"name": user.name, "email": address, "subject": subject, "body": body.strip()}
     for form in _ticket_forms(topic):
         for field, text in create._form_values(form, given, off.get(form.pk, ()), client=True):

@@ -31,7 +31,7 @@ from osticket.models import (
     User,
 )
 
-from . import banlist, field_files, locks, richtext, sla, webhooks
+from . import banlist, field_files, locks, plugins, richtext, sla, webhooks
 from . import permissions as perm
 from .files import attach as attach_files
 from .hooks import after_commit
@@ -88,6 +88,8 @@ def log_event(ticket: Ticket, staff: Staff, state: str, data: dict | None = None
         team_id=ticket.team_id or None, dept_id=ticket.dept_id or None, topic_id=ticket.topic_id or None,
         data=json.dumps(data, separators=(",", ":")) if data else None,
         username=username or staff.username, uid=user_id or staff.pk, uid_type="U" if user_id else "S", annulled=0, timestamp=timezone.now())
+    if state in ("assigned", "transferred", "edited", "reopened"):
+        plugins.emit(f"ticket.{state}", ticket.pk)
 
 
 def _status_properties(status: TicketStatus) -> dict:
@@ -309,6 +311,8 @@ def _poster_name(staff: Staff) -> str:
 
 def post_entry(ticket: Ticket, kind: str, text: str, title: str, status: TicketStatus | None, staff: Staff,
                permissions: set[str], ip: str, *, alert: bool = True, **options) -> ThreadEntry:
+    if kind == "response":
+        _ask_plugins(ticket, text, staff)
     with webhooks.held():
         entry = _post_entry(ticket, kind, text, title, status, staff, permissions, ip, **options)
         if kind == "response":
@@ -318,6 +322,14 @@ def post_entry(ticket: Ticket, kind: str, text: str, title: str, status: TicketS
     if alert:
         notify_staff("activity", ticket, staff, entry, "New Response" if kind == "response" else "New Internal Note")
     return entry
+
+
+def _ask_plugins(ticket: Ticket, text: str, staff: Staff) -> None:
+    user = ticket.user
+    plugins.check("reply.before_post", subject=TicketCdata.objects.filter(ticket=ticket).values_list("subject", flat=True).first() or "",
+                  message=text, requester_name=user.name if user else "",
+                  requester_email=user.default_email.address if user and user.default_email else "",
+                  source=ticket.source or "", topic=ticket.topic.topic if ticket.topic_id else "")
 
 
 def notify_staff(name: str, *args) -> None:

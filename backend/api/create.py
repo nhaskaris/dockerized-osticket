@@ -29,7 +29,7 @@ from osticket.models import (
     UserEmail,
 )
 
-from . import actions, field_files, files, filters, richtext, webhooks
+from . import actions, field_files, files, filters, plugins, richtext, webhooks
 from . import permissions as perm
 from . import sla as sla_module
 from .actions import core_config, log_event
@@ -288,6 +288,9 @@ def _create(staff: Staff, data: dict, ip: str) -> Ticket:
     message = richtext.clean(data["html"]) if fmt == "html" else actions.plain_body(data.get("text", ""))
     if richtext.is_blank(message) if fmt == "html" else not data.get("text", "").strip():
         raise _fail("message", "Message cannot be empty")
+    subject = plugins.check("ticket.before_create", subject=subject, message=message, requester_name=user.name,
+                            requester_email=user.default_email.address if user.default_email else "",
+                            source=data["source"], topic=topic.topic).subject.strip()[:50] or subject
     due = data.get("duedate")
     if due and due <= timezone.now():
         raise _fail("duedate", "Due date must be in the future")

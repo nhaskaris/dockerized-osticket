@@ -23,6 +23,7 @@ from osticket.models import (
     WebhookDelivery,
 )
 
+from . import plugins
 from .hooks import after_commit
 from .mail.notices import config
 
@@ -78,6 +79,10 @@ def topic_ids(raw) -> list[int]:
     return sorted({int(i) for i in str(raw or "").split(",") if i.strip().isdigit() and int(i)})
 
 
+PLUGIN_EVENTS = {"ticket.created": "ticket.created", "ticket.closed": "ticket.closed", "staff.reply": "reply.posted",
+                 "client.reply": "message.posted", "staff.note": "note.posted"}
+
+
 def send(event: str, ticket: Ticket, entry=None) -> None:
     if event not in EVENT_COLUMNS:
         return
@@ -85,6 +90,7 @@ def send(event: str, ticket: Ticket, entry=None) -> None:
         _state.closed[ticket.pk] = True
         return
     ticket_id, entry_id = ticket.pk, entry.pk if entry is not None else None
+    plugins.emit(PLUGIN_EVENTS[event], ticket_id, entry_id)
     after_commit(lambda: _dispatch(event, ticket_id, entry_id))
 
 

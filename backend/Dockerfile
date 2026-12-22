@@ -21,6 +21,9 @@ COPY --chown=root:root config ./config
 COPY --chown=root:root core ./core
 COPY --chown=root:root osticket ./osticket
 COPY --chown=root:root api ./api
+COPY --chown=root:root osticket_plugin ./osticket_plugin
+# uploaded plugins; a named volume takes this owner when it is created
+RUN install -d -o app -g app /plugins
 USER app
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s --retries=3 CMD python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=4).status==200 else 1)"

@@ -57,7 +57,7 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 |
 +-- Database rights          api/grants.py (the one list), manage.py check_grants [--sql|--warn], tools/apply-grants.sh
 +-- Data model               osticket/models/  (every ost_ table; LegacyForeignKey: 0 = none, write None not 0)
-+-- Tests                    tests/  (sqlite via config.settings_test; 618 passing)
++-- Tests                    tests/  (sqlite via config.settings_test; 622 passing)
 ```
 
 ## Users and organizations
@@ -97,6 +97,9 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 
 ## Administration
 
+- Plugins (`plugins`): upload, install and update without a restart, roll back, instances with settings, events and
+  before-save checks, starter kit. See README.md.
+
 - Mailbox and SMTP sign-in (`emails/{id}/authentication`): user name and password, tried against the server before they
   are kept, encrypted as osTicket does; never sent back. OAuth2 mailboxes are not supported (not planned).
 
@@ -131,7 +134,7 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 - System logs (filter, read, delete), information page (versions, database size, language packs), check for a new release.
 - Asset Manager: JPG, PNG, GIF and WebP images in the site's `/images/` folder, at most 5 MB each.
 
-## Not done yet (9 of 189 routes todo, 175 ported, 5 retired, see `legacy/ported.yaml`; `legacy/rest-map.yaml` is the full checklist)
+## Not done yet (5 of 189 routes todo, 179 ported, 5 retired, see `legacy/ported.yaml`; `legacy/rest-map.yaml` is the full checklist)
 
 **Run it for real**
 - The cron update check comes with the admin area; `ensureCdataTables`
@@ -152,7 +155,8 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
   organisations and tasks take no files yet, and filters don't see them.
 
 **Areas not started**
-- Rest of admin: plugins, diagnostics, audit export (plugin in `plugins/audit.phar`).
+- Plugins: no sign-in checks (captcha) and no screens of their own; no React screen for managing them yet.
+- Rest of admin: diagnostics, audit export (plugin in `plugins/audit.phar`).
 - Client portal gaps: the React screens themselves.
 
 **Cross-cutting**

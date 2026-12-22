@@ -28,7 +28,7 @@ from osticket.models import (
     UserEmail,
 )
 
-from .. import actions, banlist, create, files, filters, merge, richtext, syslog, tasks, webhooks
+from .. import actions, banlist, create, files, filters, merge, plugins, richtext, syslog, tasks, webhooks
 from .. import permissions as perm
 from .. import sla as sla_module
 from ..problems import Problem
@@ -343,6 +343,12 @@ def _open(inc: Incoming, email_id: int | None) -> Result:
     chosen_sla = (Sla.objects.filter(pk=trump).first() if trump else None) \
         or (dept.sla if dept.sla_id else None) or (topic.sla if topic and topic.sla_id else None) or default_sla
 
+    try:
+        draft = plugins.check("ticket.before_create", subject=subject, message=inc.body or "", requester_name=name,
+                              requester_email=address, source="Email", topic=topic.topic if topic else "")
+    except Problem as exc:
+        raise Denied(f"Refused by a plugin: {exc.detail}") from None
+    subject = draft.subject.strip()[:255] or subject
     now = timezone.now()
     fmt = "html" if inc.html else "text"
     ticket = Ticket.objects.create(

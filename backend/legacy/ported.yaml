@@ -150,10 +150,10 @@ staff:managelistitemsmass: {status: ported, where: 'api/admin_lists.py: ListItem
 staff:managelistimport: {status: ported, where: 'api/admin_lists.py: ListItemsImport'}
 staff:managelogoupload: {status: ported, where: 'api/admin_logos.py: Logos'}
 staff:managelogodelete: {status: ported, where: 'api/admin_logos.py: Logos'}
-staff:manageplugininstall: {status: todo}
-staff:manageplugininstance: {status: todo}
-staff:managepluginsaveinstance: {status: todo}
-staff:managepluginmass: {status: todo}
+staff:manageplugininstall: {status: ported, where: 'api/admin_plugins.py: Install'}
+staff:manageplugininstance: {status: ported, where: 'api/admin_plugins.py: Instance'}
+staff:managepluginsaveinstance: {status: ported, where: 'api/admin_plugins.py: Instances; api/admin_plugins.py: Instance'}
+staff:managepluginmass: {status: ported, where: 'api/admin_plugins.py: Bulk'}
 staff:managetemplate: {status: ported, where: 'api/admin_mail.py: Template'}
 staff:managesavetemplate: {status: ported, where: 'api/admin_mail.py: Template'}
 staff:managequeueitem: {status: ported, where: 'api/admin_queues.py: QueueItem'}

@@ -1,0 +1,226 @@
+"""The installed plugins and running them. The registry lives in the config table (namespace "pyplugins", which the PHP side
+never reads) and is looked up every time something happens, so installing, enabling or updating needs no restart. Each
+upload gets a folder of its own under OST_PLUGINS_DIR, imported under its own module name."""
+
+import json
+import logging
+import threading
+from pathlib import Path
+
+from django.conf import settings
+from django.db import transaction
+from django.utils import timezone
+
+from osticket.models import (
+    Config,
+    FormEntry,
+    FormEntryValue,
+    FormField,
+    ThreadCollaborator,
+    ThreadEntry,
+    Ticket,
+    TicketCdata,
+)
+from osticket_plugin import Draft, Event, Message, Refused, loading
+
+from .hooks import after_commit
+from .mail.secrets import decrypt, encrypt
+from .problems import Problem
+
+NAMESPACE = "pyplugins"
+MAX_FAILURES = 10
+log = logging.getLogger("api.plugins")
+_state = threading.local()
+
+
+def directory(plugin_id: str, digest: str) -> Path:
+    return Path(settings.OST_PLUGINS_DIR) / plugin_id / digest
+
+
+def registry() -> dict[str, dict]:
+    if not settings.OST_PLUGINS_ENABLED:
+        return {}
+    return all_rows()
+
+
+def all_rows() -> dict[str, dict]:
+    return {key: json.loads(value) for key, value in
+            Config.objects.filter(namespace=NAMESPACE).order_by("key").values_list("key", "value")}
+
+
+@transaction.atomic
+def update(plugin_id: str, change) -> dict:
+    """Run change(row) under a row lock and store it."""
+    stored = Config.objects.select_for_update().filter(namespace=NAMESPACE, key=plugin_id).first()
+    if stored is None:
+        raise Problem(404, "not-found", "No such plugin")
+    row = json.loads(stored.value)
+    change(row)
+    Config.objects.filter(pk=stored.pk).update(value=json.dumps(row), updated=timezone.now())
+    return row
+
+
+def secret_key(plugin_id: str) -> str:
+    return f"plugin:{plugin_id}"
+
+
+def seal(plugin_id: str, value: str) -> str:
+    return encrypt(value, secret_key(plugin_id))
+
+
+def opened_settings(plugin_id: str, row: dict, stored: dict) -> dict:
+    out = {}
+    for item in row["manifest"].get("settings", []):
+        value = stored.get(item["key"], item.get("default", False if item["type"] == "bool" else ""))
+        if item["type"] == "secret" and value:
+            value = decrypt(value, secret_key(plugin_id)) or ""
+        out[item["key"]] = value
+    return out
+
+
+def _running(kind: str, name: str):
+    """(plugin id, function, settings) for every enabled instance of every enabled plugin that asked for this."""
+    for plugin_id, row in registry().items():
+        if not row["enabled"] or f"{kind}:{name}" not in row["handlers"]:
+            continue
+        instances = [i for i in row["instances"].values() if i["enabled"]]
+        if not instances:
+            continue
+        try:
+            module = loading.load_module(directory(plugin_id, row["digest"]), f"ost_plugin_{row['digest']}")
+        except Exception as exc:  # noqa: BLE001 - a broken plugin must not break the help desk
+            _failed(plugin_id, exc)
+            continue
+        for instance in instances:
+            for function in loading.handlers(module).get(f"{kind}:{name}", []):
+                yield plugin_id, function, opened_settings(plugin_id, row, instance["settings"])
+
+
+def _call(plugin_id: str, function, argument) -> None:
+    was, _state.inside = getattr(_state, "inside", False), True
+    try:
+        with transaction.atomic():
+            function(argument)
+    except Refused:
+        raise
+    except Exception as exc:  # noqa: BLE001
+        _failed(plugin_id, exc)
+    else:
+        if registry().get(plugin_id, {}).get("failures"):
+            update(plugin_id, lambda row: row.update(failures=0))
+    finally:
+        _state.inside = was
+
+
+def _failed(plugin_id: str, exc: Exception) -> None:
+    log.error("Plugin %s failed", plugin_id, exc_info=exc)
+
+    def change(row):
+        row["failures"] = row.get("failures", 0) + 1
+        row["error"] = f"{type(exc).__name__}: {exc}"[:500]
+        if row["failures"] >= MAX_FAILURES:
+            row["enabled"] = False
+
+    update(plugin_id, change)
+
+
+def emit(event: str, ticket_id: int, entry_id: int | None = None) -> None:
+    """Tell the plugins, once the change is saved. What a plugin does itself raises no further events."""
+    if not getattr(_state, "inside", False):
+        after_commit(lambda: _deliver(event, ticket_id, entry_id))
+
+
+def _deliver(event: str, ticket_id: int, entry_id: int | None) -> None:
+    for plugin_id, function, values in _running("on", event):
+        ticket = Ticket.objects.filter(pk=ticket_id).select_related("status", "dept", "topic", "user").first()
+        if ticket is None:
+            return
+        entry = ThreadEntry.objects.filter(pk=entry_id).first() if entry_id else None
+        message = Message(entry.body, entry.poster or "", bool(entry.staff_id)) if entry else None
+        _call(plugin_id, function, Event(event, TicketContext(ticket, plugin_id), values, message,
+                                         logging.getLogger(f"plugin.{plugin_id}")))
+
+
+def check(name: str, **draft) -> Draft:
+    """Let the plugins look at something before it is saved; the one that refuses answers the request with 422."""
+    result = Draft(**draft)
+    if getattr(_state, "inside", False):
+        return result
+    for plugin_id, function, values in _running("check", name):
+        result.settings, result.log = values, logging.getLogger(f"plugin.{plugin_id}")
+        try:
+            _call(plugin_id, function, result)
+        except Refused as exc:
+            raise Problem(422, "refused-by-plugin", str(exc) or "Refused", errors={"plugin": [str(exc)]}) from None
+    return result
+
+
+class TicketContext:
+    """The ticket as a plugin sees it; osticket_plugin.testing.FakeTicket offers the same."""
+
+    def __init__(self, ticket: Ticket, plugin_id: str):
+        self._ticket, self._plugin = ticket, plugin_id
+        cdata = TicketCdata.objects.filter(ticket=ticket).first()
+        user = ticket.user
+        self.id, self.number, self.source = ticket.pk, ticket.number or "", ticket.source or ""
+        self.subject = (cdata.subject if cdata else "") or ""
+        self.status = ticket.status.name if ticket.status else ""
+        self.department = ticket.dept.name if ticket.dept else ""
+        self.topic = ticket.topic.topic if ticket.topic else ""
+        self.priority = self.field("priority")
+        self.requester_name = user.name if user else ""
+        self.requester_email = user.default_email.address if user and user.default_email else ""
+
+    def _find(self, name: str):
+        for entry in FormEntry.objects.filter(object_type="T", object_id=self._ticket.pk).order_by("sort", "pk"):
+            if field := FormField.objects.filter(form=entry.form_id, name=name).first():
+                return entry, field
+        return None, None
+
+    def field(self, name: str) -> str:
+        entry, field = self._find(name)
+        value = FormEntryValue.objects.filter(entry=entry, field=field).first() if field else None
+        text = (value.value if value else "") or ""
+        if text.startswith("{"):
+            try:
+                return ", ".join(str(v) for v in json.loads(text).values())
+            except ValueError:
+                pass
+        return text
+
+    def set_field(self, name: str, value) -> None:
+        from . import fields
+
+        entry, field = self._find(name)
+        if field is None or field.type not in fields.KINDS:
+            raise ValueError(f"The ticket has no field named {name!r} that a plugin can set")
+        text, value_id = fields.convert(field, value)
+        rows = FormEntryValue.objects.filter(entry=entry, field=field)
+        if rows.exists():
+            rows.update(value=text, value_id=value_id)
+        else:
+            FormEntryValue.objects.create(entry=entry, field=field, value=text, value_id=value_id)
+        if field.name == "subject":
+            TicketCdata.objects.filter(ticket=self._ticket).update(subject=text)
+
+    def add_collaborator(self, email: str, name: str = "") -> None:
+        from . import actions, create
+        from .mail.notices import system_actor
+
+        system = system_actor()
+        user = create.find_or_create_user(system, None, name or email.split("@")[0], email)
+        thread = actions.thread_of(self._ticket)
+        if user.pk == self._ticket.user_id or ThreadCollaborator.objects.filter(thread=thread, user_id=user.pk).exists():
+            return
+        now = timezone.now()
+        ThreadCollaborator.objects.create(thread=thread, user=user, flags=3, role="M", created=now, updated=now)
+        actions.log_event(self._ticket, system, "collab", {"add": {str(user.pk): {"name": user.name}}})
+
+    def add_note(self, text: str, title: str = "") -> None:
+        from . import actions
+
+        now = timezone.now()
+        ThreadEntry.objects.create(
+            thread=actions.thread_of(self._ticket), pid_id=None, staff=None, user=None, type=ThreadEntry.NOTE, flags=0,
+            poster=self._plugin, source="", title=title[:255], body=actions.plain_body(text), format="html", ip_address="",
+            created=now, updated=now)
