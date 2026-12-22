@@ -83,6 +83,13 @@ docker cp ./images-backup/. osticket-web:/var/www/html/images/
 docker compose restart web
 ```
 
+**Installs moved with `migrate-to-docker.sh`** have their own compose file, and their web container is
+`osticket-migrated-web-1` (use that name in both `docker cp` commands). Before `docker compose up`, add the volume to it, once:
+
+```bash
+sed -i -e 's#^\( *\)- osticket_attachments:/var/www/html/attachments$#&\n\1- osticket_images:/var/www/html/images#' -e '$a\  osticket_images:' docker-compose.migrate.yml
+```
+
 ### Manual Update (Non-Docker)
 
 For upgrading an existing osTicket installation on a traditional LAMP/LEMP server:
