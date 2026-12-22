@@ -27,7 +27,7 @@ from . import exports, files, tasks
 from .clientip import client_ip
 from .problems import Problem
 from .ticket_views import MAX_BULK, AssigneeField, visible_ticket
-from .views import Pagination, attachments_of, entry_payload, person
+from .views import Pagination, attachments_of, entry_payload, person, screen_extras
 
 ORDERING = {"created": ("created",), "updated": ("updated",), "due": ("duedate",), "closed": ("closed",),
             "number": (Length("number"), "number"), "title": ("cdata__title",), "department": ("dept__name",)}
@@ -117,7 +117,8 @@ def detail(staff, task_id: int) -> dict:
         for a in att.get(entry.pk, []):
             if a["inline"]:
                 payload["body"] = payload["body"].replace(f"cid:{a['_key']}", f"/api/v1/tasks/{task.pk}/attachments/{a['id']}")
-    out["thread"] = {"id": thread.pk if thread else None, "entries": payloads}
+    out["thread"] = {"id": thread.pk if thread else None,
+                     "entries": [screen_extras(e, p) for e, p in zip(entries, payloads, strict=True)]}
     return out
 
 

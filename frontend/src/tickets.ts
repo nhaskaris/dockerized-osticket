@@ -5,7 +5,7 @@ import { moment, setZone, wall, when } from './when'
 import type { BulkResult, CreateOptions, CreatePayload, Entry, FieldInfo, FieldsData, Options, PostPayload, Relations, ReplyOptions, Ticket, TicketList, TicketState } from './api'
 
 type Person = { id: number; name: string } | null
-type DjEntry = {
+export type DjEntry = {
   id: number; type: string; poster: string; title: string; html: string; avatar: string; edited: boolean; created: string
   staff: Person; user: Person
   attachments: { id: number; name: string; size: number; type: string; inline: boolean }[]
@@ -29,13 +29,13 @@ export const agentZone = (lang?: string) => (zoned ??= django<{ display_timezone
   .then((me) => { if (me) setZone(me.display_timezone, lang) })
   .catch(() => { zoned = null }))
 
-export function entry(ticket: number, e: DjEntry): Entry {
+export function entry(ticket: number, e: DjEntry, base = `/api/v1/tickets/${ticket}`): Entry {
   const files = e.attachments.filter((a) => !a.inline)
   const system = !e.staff && !e.user && e.poster === 'SYSTEM'
   return {
     id: e.id, type: system ? 'system' : (e.type as Entry['type']), poster: e.staff?.name ?? e.user?.name ?? e.poster,
     title: e.title, created: when(e.created), edited: e.edited, attachments: e.attachments.length,
-    files: files.map((a) => ({ name: a.name, size: a.size, type: a.type, url: `/api/v1/tickets/${ticket}/attachments/${a.id}` })),
+    files: files.map((a) => ({ name: a.name, size: a.size, type: a.type, url: `${base}/attachments/${a.id}` })),
     avatar: e.avatar || null, ts: Date.parse(e.created), html: e.html,
   }
 }
@@ -136,7 +136,11 @@ export async function replyOptions(id: number): Promise<ReplyOptions | undefined
 
 // ---- fields
 
-function field(f: FieldInfo): FieldInfo {
+// rich text of a long-text field, as the plain text its box edits
+const plain = (html: string) => new DOMParser().parseFromString(html.replace(/<br\s*\/?>|<\/p>/g, '$&\n'), 'text/html').body.textContent?.trim() ?? ''
+
+export function field(f: FieldInfo): FieldInfo {
+  if (f.kind === 'memo' && typeof f.value === 'string' && f.value.includes('<')) return { ...f, value: plain(f.value), display: plain(f.value) }
   if ((f.kind as string) === 'files') return { ...f, kind: 'file', editable: false, value: null }
   if (f.key === 'duedate' && f.value) {
     const at = new Date(String(f.value).replace(' ', 'T') + 'Z')

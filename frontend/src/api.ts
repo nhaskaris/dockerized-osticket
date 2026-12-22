@@ -1,6 +1,7 @@
 import { t } from './i18n'
 import { django, hasSession, live, AuthError as DjangoAuthError } from './django'
 import * as dj from './tickets'
+import * as ppl from './people'
 // Talks to osTicket's scp/app-api.php with the agent's own session cookie.
 
 export type QueueNode = { id: number; name: string; hint: string; private: boolean; children: QueueNode[] }
@@ -146,18 +147,18 @@ export type TaskPage = {
   created: string; due: string | null; closed: string | null; overdue: boolean; ticket: { id: number; number: string } | null
   thread: Entry[]; can: { reply: boolean; close: boolean; reopen: boolean; assign: boolean; edit: boolean; transfer: boolean; delete: boolean }; csrf: string
 }
-export const fetchTask = (id: number) => get<TaskPage>({ r: 'task', id })
-export const createTask = (csrf: string, p: { ticket?: number; title: string; description: string; deptId?: number; assignee?: string; duedate?: string }) =>
-  send<{ ok: boolean; id: number }>('taskcreate', csrf, p)
-export const postTask = (csrf: string, p: { id: number; kind: 'reply' | 'note'; text: string; status?: 'open' | 'closed' }) =>
-  send<{ task: TaskPage }>('taskpost', csrf, p).then((r) => r.task)
-export const actTask = (csrf: string, p: { id: number; action: 'close' | 'reopen' | 'assign' | 'claim' | 'transfer'; assignee?: string; deptId?: number; refer?: boolean; comments?: string }) =>
-  send<{ task: TaskPage }>('taskact', csrf, p).then((r) => r.task)
-export const deleteTask = (csrf: string, id: number, comments = '') => send<{ ok: boolean }>('taskact', csrf, { id, action: 'delete', comments })
-export const fetchTaskFields = (id: number) => get<{ groups: { title: string; fields: FieldInfo[] }[] }>({ r: 'taskfields', id })
-export const saveTaskFields = (csrf: string, id: number, values: Record<string, string>, note: string) =>
-  send<{ task: TaskPage }>('taskset', csrf, { id, values, note }).then((r) => r.task)
-export const taskPrintUrl = (id: number, psize = '') => `${API}?r=taskprint&id=${id}` + (psize ? `&psize=${psize}` : '')
+export const fetchTask = async (id: number) => (await ppl.task(id)) ?? get<TaskPage>({ r: 'task', id })
+export const createTask = async (csrf: string, p: { ticket?: number; title: string; description: string; deptId?: number; assignee?: string; duedate?: string }) =>
+  (await hasSession()) ? ppl.taskCreate(p) : send<{ ok: boolean; id: number }>('taskcreate', csrf, p)
+export const postTask = async (csrf: string, p: { id: number; kind: 'reply' | 'note'; text: string; status?: 'open' | 'closed' }) =>
+  (await hasSession()) ? ppl.taskPost(p) : (await send<{ task: TaskPage }>('taskpost', csrf, p)).task
+export const actTask = async (csrf: string, p: { id: number; action: 'close' | 'reopen' | 'assign' | 'claim' | 'transfer'; assignee?: string; deptId?: number; refer?: boolean; comments?: string }) =>
+  (await hasSession()) ? ppl.taskAct(p) : (await send<{ task: TaskPage }>('taskact', csrf, p)).task
+export const deleteTask = async (csrf: string, id: number, comments = '') => (await hasSession()) ? ppl.taskDelete(id, comments) : send<{ ok: boolean }>('taskact', csrf, { id, action: 'delete', comments })
+export const fetchTaskFields = async (id: number) => (await ppl.taskFields(id)) ?? get<{ groups: { title: string; fields: FieldInfo[] }[] }>({ r: 'taskfields', id })
+export const saveTaskFields = async (csrf: string, id: number, values: Record<string, string>, note: string) =>
+  (await hasSession()) ? ppl.taskSetFields(id, values, note) : (await send<{ task: TaskPage }>('taskset', csrf, { id, values, note })).task
+export const taskPrintUrl = (id: number, psize = '') => live() ? `/api/v1/tasks/${id}/print${psize ? `?psize=${psize}` : ''}` : `${API}?r=taskprint&id=${id}` + (psize ? `&psize=${psize}` : '')
 export const fetchTicket = async (id: number) => (await dj.ticket(id, auditOn)) ?? get<Ticket>({ r: 'ticket', id })
 
 export type PostPayload = {
@@ -303,16 +304,17 @@ export type UserList = {
   rows: UserRow[]; total: number; page: number; pageSize: number; sort: string; dir: 'asc' | 'desc'; csrf: string
   can: { create: boolean; edit: boolean; manage: boolean; delete: boolean; registration: boolean }
 }
-export const fetchUsers = (p: { q?: string; page?: number; sort?: string; dir?: string }) =>
-  get<UserList>({ r: 'userlist', q: p.q, p: p.page, sort: p.sort, dir: p.dir })
-export const usersExportUrl = (q: string) => `${API}?r=userlist&export=1${q ? '&q=' + encodeURIComponent(q) : ''}`
+export const fetchUsers = async (p: { q?: string; page?: number; sort?: string; dir?: string }) =>
+  (await ppl.userList(p)) ?? get<UserList>({ r: 'userlist', q: p.q, p: p.page, sort: p.sort, dir: p.dir })
+export const usersExportUrl = (q: string) => live() ? `/api/v1/users/export${q ? '?q=' + encodeURIComponent(q) : ''}` : `${API}?r=userlist&export=1${q ? '&q=' + encodeURIComponent(q) : ''}`
 export type UserAction = 'lock' | 'unlock' | 'reset' | 'register' | 'setorg' | 'delete'
-export const userAction = (csrf: string, action: UserAction, ids: number[], extra: { orgId?: number; deleteTickets?: boolean } = {}) =>
-  send<{ ok: boolean; done: number; failed: number }>('useract', csrf, { action, ids, ...extra })
-export const fetchOrgs = () => get<{ orgs: { id: number; name: string }[] }>({ r: 'orgs' }).then((d) => d.orgs)
-export const addUser = (csrf: string, u: { name: string; email: string; phone?: string; notes?: string }) =>
-  send<{ ok: boolean; id: number; name: string }>('useradd', csrf, u)
+export const userAction = async (csrf: string, action: UserAction, ids: number[], extra: { orgId?: number; deleteTickets?: boolean } = {}) =>
+  (await hasSession()) ? ppl.userAct(action, ids, extra) : send<{ ok: boolean; done: number; failed: number }>('useract', csrf, { action, ids, ...extra })
+export const fetchOrgs = async () => (await ppl.orgNames()) ?? (await get<{ orgs: { id: number; name: string }[] }>({ r: 'orgs' })).orgs
+export const addUser = async (csrf: string, u: { name: string; email: string; phone?: string; notes?: string }) =>
+  (await hasSession()) ? ppl.userAdd(u) : send<{ ok: boolean; id: number; name: string }>('useradd', csrf, u)
 export const importUsers = async (csrf: string, pasted: string, file?: File | null): Promise<number> => {
+  if (await hasSession()) return ppl.userImport(pasted, file)
   if (!file) return (await send<{ count: number }>('userimport', csrf, { pasted })).count
   const form = new FormData()
   form.set('payload', JSON.stringify({ pasted }))
@@ -335,22 +337,22 @@ export type UserPageData = {
   can: { create: boolean; edit: boolean; manage: boolean; delete: boolean; registration: boolean; note: boolean }
   csrf: string
 }
-export const fetchUser = (id: number) => get<UserPageData>({ r: 'user', id })
-export const saveUser = (csrf: string, id: number, values: Record<string, unknown>) => send<UserPageData>('userset', csrf, { id, values })
+export const fetchUser = async (id: number) => (await ppl.user(id)) ?? get<UserPageData>({ r: 'user', id })
+export const saveUser = async (csrf: string, id: number, values: Record<string, unknown>) => (await hasSession()) ? ppl.userSave(id, values) : send<UserPageData>('userset', csrf, { id, values })
 export type AccountOp = { op: 'register' | 'reset' | 'activation' } | { op: 'update'; username: string; password: string; locked: boolean; pwreset: boolean; forbidPw: boolean }
-export const userAccount = (csrf: string, id: number, o: AccountOp) => send<UserPageData>('useraccount', csrf, { id, ...o })
-export const setUserOrg = (csrf: string, id: number, orgId: number) => send<UserPageData>('userorg', csrf, { id, orgId })
-export const addUserNote = (csrf: string, id: number, note: string) => send<UserPageData>('usernote', csrf, { id, note })
+export const userAccount = async (csrf: string, id: number, o: AccountOp) => (await hasSession()) ? ppl.userAccount(id, o) : send<UserPageData>('useraccount', csrf, { id, ...o })
+export const setUserOrg = async (csrf: string, id: number, orgId: number) => (await hasSession()) ? ppl.userSetOrg(id, orgId) : send<UserPageData>('userorg', csrf, { id, orgId })
+export const addUserNote = async (csrf: string, id: number, note: string) => (await hasSession()) ? ppl.userNote(id, note) : send<UserPageData>('usernote', csrf, { id, note })
 
 /* ---- organizations ---- */
 export type OrgRow = { id: number; name: string; users: number; created: string; updated: string }
 export type OrgPerms = { create: boolean; edit: boolean; delete: boolean; addUser: boolean }
 export type OrgList = { rows: OrgRow[]; total: number; page: number; pageSize: number; sort: string; dir: 'asc' | 'desc'; can: OrgPerms; csrf: string }
-export const fetchOrgList = (p: { q?: string; page?: number; sort?: string; dir?: string }) =>
-  get<OrgList>({ r: 'orglist', q: p.q, p: p.page, sort: p.sort, dir: p.dir })
-export const fetchOrgForm = () => get<{ groups: { title: string; fields: FieldInfo[] }[] }>({ r: 'orgnew' })
-export const addOrg = (csrf: string, values: Record<string, unknown>) => send<{ ok: boolean; id: number }>('orgadd', csrf, { values })
-export const deleteOrgs = (csrf: string, ids: number[]) => send<{ ok: boolean; done: number; failed: number }>('orgact', csrf, { action: 'delete', ids })
+export const fetchOrgList = async (p: { q?: string; page?: number; sort?: string; dir?: string }) =>
+  (await ppl.orgList(p)) ?? get<OrgList>({ r: 'orglist', q: p.q, p: p.page, sort: p.sort, dir: p.dir })
+export const fetchOrgForm = async () => (await ppl.orgForm()) ?? get<{ groups: { title: string; fields: FieldInfo[] }[] }>({ r: 'orgnew' })
+export const addOrg = async (csrf: string, values: Record<string, unknown>) => (await hasSession()) ? ppl.orgAdd(values) : send<{ ok: boolean; id: number }>('orgadd', csrf, { values })
+export const deleteOrgs = async (csrf: string, ids: number[]) => (await hasSession()) ? ppl.orgDelete(ids) : send<{ ok: boolean; done: number; failed: number }>('orgact', csrf, { action: 'delete', ids })
 export type OrgPageData = {
   id: number; name: string; manager: string; managerKey: string; domain: string
   collabAll: boolean; collabPrimary: boolean; assignManager: boolean; sharing: '' | 'sharing-primary' | 'sharing-all'
@@ -361,11 +363,11 @@ export type OrgPageData = {
   agents: { key: string; name: string }[]; teams: { key: string; name: string }[]
   can: OrgPerms; csrf: string
 }
-export const fetchOrg = (id: number) => get<OrgPageData>({ r: 'org', id })
+export const fetchOrg = async (id: number) => (await ppl.org(id)) ?? get<OrgPageData>({ r: 'org', id })
 export type OrgSettings = { values: Record<string, unknown>; domain: string; manager: string; collabAll: boolean; collabPrimary: boolean; assignManager: boolean; sharing: string; contacts: number[] }
-export const saveOrg = (csrf: string, id: number, s: OrgSettings) => send<OrgPageData>('orgset', csrf, { id, ...s })
-export const orgUsers = (csrf: string, id: number, o: { op: 'add'; userId: number } | { op: 'remove'; userIds: number[] }) => send<OrgPageData>('orgusers', csrf, { id, ...o })
-export const addOrgNote = (csrf: string, id: number, note: string) => send<OrgPageData>('orgnote', csrf, { id, note })
+export const saveOrg = async (csrf: string, id: number, s: OrgSettings) => (await hasSession()) ? ppl.orgSave(id, s) : send<OrgPageData>('orgset', csrf, { id, ...s })
+export const orgUsers = async (csrf: string, id: number, o: { op: 'add'; userId: number } | { op: 'remove'; userIds: number[] }) => (await hasSession()) ? ppl.orgMembers(id, o) : send<OrgPageData>('orgusers', csrf, { id, ...o })
+export const addOrgNote = async (csrf: string, id: number, note: string) => (await hasSession()) ? ppl.orgNote(id, note) : send<OrgPageData>('orgnote', csrf, { id, note })
 
 export const saveSearch = async (csrf: string, name: string, adv: Adv): Promise<{ ok: boolean; id: number }> => {
   const d = await django<{ id: number }>('POST', '/saved-searches', { name, adv })
@@ -383,12 +385,12 @@ export type TaskList = {
   rows: TaskRow[]; total: number; page: number; pageSize: number; queue: string; q: string; sort: string; dir: 'asc' | 'desc'
   stats: { open: number; assigned: number; overdue: number; closed: number }; can: { delete: boolean; assign: boolean; transfer: boolean; create: boolean }; csrf: string
 }
-export const fetchTaskList = (p: { queue?: string; q?: string; page?: number; sort?: string; dir?: string }) =>
-  get<TaskList>({ r: 'tasklist', queue: p.queue, q: p.q, p: p.page, sort: p.sort, dir: p.dir })
+export const fetchTaskList = async (p: { queue?: string; q?: string; page?: number; sort?: string; dir?: string }) =>
+  (await ppl.taskList(p)) ?? get<TaskList>({ r: 'tasklist', queue: p.queue, q: p.q, p: p.page, sort: p.sort, dir: p.dir })
 export const taskListExportUrl = (queue: string, q: string, sort: string, dir: string) =>
-  `${API}?` + new URLSearchParams({ r: 'tasklist', export: '1', queue, sort, dir, ...(q ? { q } : {}) }).toString()
-export const actTaskBulk = (csrf: string, p: { action: 'assign' | 'delete' | 'transfer'; ids: number[]; assignee?: string; deptId?: number }) =>
-  send<{ ok: boolean; done: number; failed: number }>('taskbulk', csrf, p)
+  live() ? ppl.taskExportUrl(queue, q, sort, dir) : `${API}?` + new URLSearchParams({ r: 'tasklist', export: '1', queue, sort, dir, ...(q ? { q } : {}) }).toString()
+export const actTaskBulk = async (csrf: string, p: { action: 'assign' | 'delete' | 'transfer'; ids: number[]; assignee?: string; deptId?: number }) =>
+  (await hasSession()) ? ppl.taskBulk(p) : send<{ ok: boolean; done: number; failed: number }>('taskbulk', csrf, p)
 
 /* ---- knowledge base ---- */
 export type KbCategory = { id: number; name: string; fullName: string; type: string; public: number; faqs: number; updated: string; parent: number; description?: string; children?: KbCategory[]; top?: { id: number; question: string }[] }

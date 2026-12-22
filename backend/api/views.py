@@ -409,14 +409,16 @@ def _picture(entry: ThreadEntry) -> str:
     return screen_thread.gravatar(user.default_email.address if user and user.default_email else "")
 
 
-def screen_entry(e: ThreadEntry, attachments: list[dict], ticket_id: int) -> dict:
-    """An entry plus what the agent's ticket page shows: safe HTML, the poster's picture, whether it was edited."""
-    out = entry_payload(e, attachments, ticket_id)
-    body = out["body"] or ""
+def screen_extras(e: ThreadEntry, payload: dict) -> dict:
+    """What the agent's screens add to an entry: safe HTML, the poster's picture, whether it was edited."""
+    body = payload["body"] or ""
     if e.format != "html":
         body = f'<div style="white-space:pre-wrap">{body}</div>'  # text bodies are stored escaped
-    cleaned = richtext.clean(body)
-    return out | {"html": cleaned, "avatar": _picture(e), "edited": bool(e.flags & 0x2)}
+    return payload | {"html": richtext.clean(body), "avatar": _picture(e), "edited": bool(e.flags & 0x2)}
+
+
+def screen_entry(e: ThreadEntry, attachments: list[dict], ticket_id: int) -> dict:
+    return screen_extras(e, entry_payload(e, attachments, ticket_id))
 
 
 class TicketDetail(APIView):
