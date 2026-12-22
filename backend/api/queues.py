@@ -5,13 +5,14 @@ osTicket stores a queue as a row of `queue` whose `config` column holds its crit
 criteria of their parent. A saved search is the same thing owned by one agent. This module turns the criteria into
 a Django filter, so a queue, a saved search and the advanced search of the ticket list all use one code path.
 
-Criteria this module does not know (custom-form fields, date comparisons other than periods, ...) are never guessed:
+Criteria this module does not know (dates typed into custom fields, related-record columns, ...) are never guessed:
 the queue is still listed, but asking for its tickets answers 422 and its count is null.
 """
 
 import calendar
 import html
 import json
+import re
 from datetime import date, datetime, time, timedelta
 from zoneinfo import ZoneInfo
 
@@ -26,6 +27,8 @@ from rest_framework import serializers
 from osticket.models import (
     Config,
     Department,
+    FormEntry,
+    FormField,
     HelpTopic,
     Queue,
     QueueColumns,
@@ -40,6 +43,7 @@ from osticket.models import (
     Ticket,
     TicketPriority,
     TicketStatus,
+    UserEmail,
 )
 
 from .problems import Problem
@@ -195,13 +199,124 @@ def _members(value) -> list[str]:
 
 
 def _words(text: str) -> Q:
+    """Every word (or "quoted phrase") must appear somewhere: number, subject, requester, organisation, a custom
+    field or the conversation. Not ranked, unlike osTicket's full-text index."""
     q = Q()
-    for word in str(text).split():
+    for phrase, word in re.findall(r'"([^"]+)"|([^\s"]+)', str(text)):
+        word = phrase or word
         hits = ThreadEntry.objects.filter(Q(body__icontains=word) | Q(title__icontains=word)).values("thread_id")
         threads = Thread.objects.filter(object_type="T", pk__in=hits).values("object_id")
+        answers = FormEntry.objects.filter(object_type="T", values__value__icontains=word).values("object_id")
         q &= (Q(number__icontains=word) | Q(cdata__subject__icontains=word) | Q(user__name__icontains=word)
-              | Q(user__default_email__address__icontains=word) | Q(pk__in=threads))
+              | Q(user__org__name__icontains=word)
+              | Q(user__pk__in=UserEmail.objects.filter(address__icontains=word).values("user_id"))
+              | Q(pk__in=threads) | Q(pk__in=answers))
     return q
+
+
+def _text(column: str, method: str, value) -> Q:
+    empty = Q(**{f"{column}__isnull": True}) | Q(**{column: ""})
+    if method in ("set", "nset"):
+        return ~empty if method == "set" else empty
+    if method in ("equal", "nequal"):
+        q = Q(**{f"{column}__iexact": str(value)})
+        return ~q if method == "nequal" else q
+    if method == "contains":
+        return Q(**{f"{column}__icontains": str(value)})
+    if method == "match":
+        return Q(**{f"{column}__iregex": _pattern(value)})
+    raise Unsupported(f"{column} {method}")
+
+
+def _pattern(value) -> str:
+    """osTicket stores a PCRE such as /printer|scanner/i; the database takes the expression inside."""
+    text = str(value)
+    if found := re.fullmatch(r"/(.*)/[imsxu]*", text, re.DOTALL):
+        text = found.group(1)
+    try:
+        re.compile(text)
+    except re.error:
+        raise Unsupported("regular expression") from None
+    return text
+
+
+SPANS = {"m": 30 * 24 * 60, "w": 7 * 24 * 60, "d": 24 * 60, "h": 60, "i": 1}  # minutes
+
+
+def _date(column: str, method: str, value) -> Q:
+    zone, now = help_desk_zone(), timezone.now()
+
+    def day(text) -> datetime:
+        try:
+            return datetime.combine(date.fromisoformat(str(text)[:10]), time.min, zone)
+        except ValueError:
+            raise Unsupported(f"date {text}") from None
+
+    if method in ("set", "nset"):
+        return Q(**{f"{column}__isnull": method == "nset"})
+    if method == "period" and value in PERIODS:
+        return _period_q(column, value)
+    if method in ("equal", "nequal"):
+        q = Q(**{f"{column}__gte": day(value), f"{column}__lt": day(value) + timedelta(1)})
+        return ~q if method == "nequal" else q
+    if method in ("before", "past"):
+        return Q(**{f"{column}__lt": now if method == "past" else day(value)})
+    if method in ("after", "future"):
+        return Q(**{f"{column}__gte": now if method == "future" else day(value)})
+    if method == "between" and isinstance(value, dict):
+        end = day(value.get("right")) + timedelta(days=1, seconds=-1)
+        return Q(**{f"{column}__range": (day(value.get("left")), end)})
+    if method in ("ndaysago", "ndays", "distpast", "distfut") and isinstance(value, dict):
+        try:
+            span = timedelta(minutes=int(value["until"]) * SPANS.get(value.get("int") or "d", SPANS["d"]))
+            edges = {"ndaysago": {"range": (now - span, now)}, "ndays": {"range": (now, now + span)},
+                     "distpast": {"lte": now - span}, "distfut": {"gte": now + span}}[method]
+        except (KeyError, TypeError, ValueError, OverflowError):
+            raise Unsupported(f"{column} {method}") from None
+        return Q(**{f"{column}__{lookup}": edge for lookup, edge in edges.items()})
+    raise Unsupported(f"{column} {method}")
+
+
+def custom_field(name: str) -> FormField | None:
+    """The custom ticket or ticket-form field a criterion or column path names, if it is one."""
+    if found := re.fullmatch(r"entries__answers!(\d+)__value", name):
+        return FormField.objects.filter(pk=int(found.group(1)), form__type__in=("T", "G")).first()
+    if not name.startswith("cdata__"):
+        return None
+    short = name.removeprefix("cdata__")
+    fields = FormField.objects.filter(form__type="T")
+    if found := re.fullmatch(r"field_(\d+)", short):
+        return fields.filter(pk=int(found.group(1))).first()
+    return fields.filter(name=short).first()
+
+
+def _custom(field: FormField, method: str, value) -> Q:
+    if field.type in ("datetime", "file", "thread"):
+        raise Unsupported(f"{field.type} field")
+    answers = FormEntry.objects.filter(object_type="T", values__field_id=field.pk)
+
+    def having(q: Q) -> Q:
+        return Q(pk__in=answers.filter(q).values("object_id"))
+
+    empty = (Q(values__value__isnull=True) | Q(values__value="")) & Q(values__value_id__isnull=True)
+    if method in ("set", "nset"):
+        return having(~empty) if method == "set" else ~having(~empty)
+    if method in ("includes", "!includes"):
+        any_of = Q(pk__in=[])
+        for key in _members(value):
+            any_of |= Q(values__value__regex=rf'[{{,]"{re.escape(key)}":') | Q(values__value=key)
+            if key.isdigit():
+                any_of |= Q(values__value_id=int(key))
+        return ~having(any_of) if method == "!includes" else having(any_of)
+    if method == "nequal":
+        return ~having(Q(values__value__iexact=str(value)))
+    if method == "equal":
+        return having(Q(values__value__iexact=str(value)))
+    if method == "contains":
+        return having(Q(values__value__icontains=str(value)))
+    if method == "match":
+        return having(Q(values__value__iregex=_pattern(value)))
+    raise Unsupported(f"field {method}")
 
 
 def _assignee(staff, method: str, value) -> Q:
@@ -229,16 +344,23 @@ def _assignee(staff, method: str, value) -> Q:
 
 
 CHOICES = {"status__id": "status_id", "dept_id": "dept_id", "topic_id": "topic_id", "staff_id": "staff_id",
-           "team_id": "team_id", "source": "source", "priority": "cdata__priority", "status__state": "status__state"}
+           "team_id": "team_id", "source": "source", "priority": "cdata__priority", "cdata__priority": "cdata__priority",
+           "status__state": "status__state"}
 INTEGERS = {"status_id", "dept_id", "topic_id", "staff_id", "team_id"}
 FLAGS = {"isoverdue": "isoverdue", "isanswered": "isanswered"}
-DATES = {"created": "created", "lastupdate": "lastupdate", "closed": "closed", "duedate": "duedate"}
+DATES = {"created": "created", "lastupdate": "lastupdate", "closed": "closed", "duedate": "duedate",
+         "est_duedate": "est_duedate", "reopened": "reopened"}
+TEXTS = {"number": "number", "cdata__subject": "cdata__subject"}
 
 
 def criterion_q(staff, name: str, method: str | None, value) -> Q:
     if name == ":keywords":
         return _words(value)
     if name in CHOICES:
+        if method in ("set", "nset"):
+            column = CHOICES[name]
+            empty = Q(**{f"{column}__isnull": True}) | Q(**{column: 0 if column in INTEGERS else ""})
+            return ~empty if method == "set" else empty
         if method not in ("includes", "!includes"):
             raise Unsupported(f"{name} {method}")
         column = CHOICES[name]
@@ -255,10 +377,12 @@ def criterion_q(staff, name: str, method: str | None, value) -> Q:
         return Q(**{FLAGS[name]: method == "set"})
     if name == "isassigned" and method in ("set", "nset"):
         return ~Q(team_id=0, staff_id=0) if method == "set" else Q(team_id=0, staff_id=0)
-    if name in DATES and method == "period" and value in PERIODS:
-        return _period_q(DATES[name], value)
-    if name == "number" and method in ("contains", "equal"):
-        return Q(number__icontains=str(value)) if method == "contains" else Q(number=str(value))
+    if name in DATES:
+        return _date(DATES[name], method or "", value)
+    if name in TEXTS:
+        return _text(TEXTS[name], method or "", value)
+    if field := custom_field(name):
+        return _custom(field, method or "", value)
     raise Unsupported(f"{name} {method}")
 
 

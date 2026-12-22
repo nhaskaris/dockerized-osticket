@@ -126,11 +126,43 @@ def yes(value) -> str:
     return "Yes" if value else "No"
 
 
+def custom_values(tickets: list[Ticket], paths: list[str]) -> dict[str, dict[int, str]]:
+    """The answers behind the export columns that are custom form fields, as shown to agents."""
+    out: dict[str, dict[int, str]] = {}
+    standard = {path for path, _ in FIELDS}
+    for path in paths:
+        field = None if path in standard else queues.custom_field(path)
+        if field is None:
+            continue
+        names = {c["key"]: c["name"] for c in fields._choices(field)}
+        found = FormEntryValue.objects.filter(field_id=field.pk, entry__object_type="T",
+                                              entry__object_id__in=[t.pk for t in tickets])
+        out[path] = {}
+        for ticket_id, raw, value_id in found.values_list("entry__object_id", "value", "value_id"):
+            out[path][ticket_id] = answer_text(field.type, names, raw, value_id)
+    return out
+
+
+def answer_text(kind: str, names: dict[str, str], raw: str | None, value_id: int | None) -> str:
+    if kind == "priority" and value_id:
+        return names.get(str(value_id), raw or "")
+    if kind == "bool":
+        return yes(raw == "1")
+    if kind in ("memo", "thread"):
+        return html_to_text(raw or "")
+    if kind == "choices" and (raw or "").startswith("{"):
+        try:
+            return ", ".join(str(v) for v in json.loads(raw).values())
+        except ValueError:
+            return raw
+    return names.get(raw or "", raw or "")
+
+
 def csv_rows(tickets: list[Ticket], staff: Staff, paths: list[str] | None = None):
-    """One list of cells per ticket, for the given export paths (default: the standard export). A path of a custom
-    form field (cdata__...) that is not modelled here gives an empty cell."""
+    """One list of cells per ticket, for the given export paths (default: the standard export)."""
     prio = priorities()
     extra = counts(tickets)
+    custom = custom_values(tickets, paths or [])
     for t in tickets:
         cdata = getattr(t, "cdata", None)
         try:
@@ -154,7 +186,8 @@ def csv_rows(tickets: list[Ticket], staff: Staff, paths: list[str] | None = None
             "reopen_count": extra["reopen"].get(t.pk, 0), "attachment_count": extra["attachments"].get(t.pk, 0),
             "task_count": extra["tasks"].get(t.pk, 0),
         }
-        yield [values.get(path, "") for path in (paths or [p for p, _ in FIELDS])]
+        yield [values[path] if path in values else custom.get(path, {}).get(t.pk, "")
+               for path in (paths or [p for p, _ in FIELDS])]
 
 
 class Echo:

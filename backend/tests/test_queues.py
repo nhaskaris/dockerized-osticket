@@ -4,8 +4,17 @@ import pytest
 from django.core.cache import cache
 from django.utils import timezone
 
-from api import grants, queues
-from osticket.models import Queue, QueueSort, StaffDeptAccess
+from api import exports, grants, queues
+from osticket.models import (
+    Form,
+    FormEntry,
+    FormEntryValue,
+    FormField,
+    Queue,
+    QueueSort,
+    StaffDeptAccess,
+    Ticket,
+)
 from tests import factories as f
 from tests.test_api_ticket_more import ALL, login, role
 from tests.test_api_tickets import numbers
@@ -233,3 +242,29 @@ def test_the_csv_export_uses_the_export_columns_of_the_queue(world):
     plain = queue("Closed", [state("Closed", "closed")])  # no export rows: the standard columns
     head = b"".join(c.get(f"/api/v1/tickets/export?queue={plain.pk}").streaming_content).decode().splitlines()[0]
     assert head.lstrip("\ufeff").startswith("Ticket Number,First Message,Date Created") and head.count(",") == 24
+
+
+def test_text_date_custom_field_and_keyword_criteria(world):
+    now = timezone.now()
+    form = Form.objects.create(type="T", flags=0, title="Ticket", instructions="", name="", notes="",
+                               created=now, updated=now)
+    room = FormField.objects.create(form=form, flags=0, type="text", label="Room", name="room", configuration="",
+                                    sort=1, hint="", created=now, updated=now)
+    entry = FormEntry.objects.create(form=form, object_id=world["mine"].pk, object_type="T", sort=1, created=now, updated=now)
+    FormEntryValue.objects.create(entry=entry, field=room, value="Lab 12", value_id=None)
+    staff = world["ann"]
+
+    def found(*criteria):
+        q = queues.criteria_q(staff, list(criteria))
+        return sorted(Ticket.objects.filter(q).values_list("cdata__subject", flat=True))
+
+    assert found(["cdata__subject", "match", "/printer|finished/i"]) == ["Finished", "Printer"]
+    assert found(["cdata__room", "contains", "lab"]) == ["Mine"]
+    assert found([f"entries__answers!{room.pk}__value", "set", None]) == ["Mine"]
+    assert found([":keywords", None, '"lab 12"']) == ["Mine"]
+    assert found(["created", "ndaysago", {"until": 1, "int": "d"}], ["closed", "set", None]) == ["Finished"]
+    assert found(["created", "before", "2000-01-01"]) == []
+    rows = list(exports.csv_rows([world["mine"]], staff, ["number", "cdata__room"]))
+    assert rows[0][1] == "Lab 12"
+    with pytest.raises(queues.Unsupported):
+        found(["cdata__subject", "match", "/(/"])
