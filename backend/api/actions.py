@@ -74,7 +74,7 @@ def thread_of(ticket: Ticket) -> Thread:
 
 
 def log_event(ticket: Ticket, staff: Staff, state: str, data: dict | None = None, annul: str | None = None, *,
-              username: str | None = None) -> None:
+              username: str | None = None, user_id: int | None = None) -> None:
     """Thread::getEvents()->log(): one thread_event row, and earlier events of the `annul` kind are struck out."""
     thread = thread_of(ticket)
     event_id = Event.objects.filter(name=state).values_list("pk", flat=True).first()
@@ -87,7 +87,7 @@ def log_event(ticket: Ticket, staff: Staff, state: str, data: dict | None = None
         staff_id=ticket.staff_id or staff.pk or None,  # None is stored as 0
         team_id=ticket.team_id or None, dept_id=ticket.dept_id or None, topic_id=ticket.topic_id or None,
         data=json.dumps(data, separators=(",", ":")) if data else None,
-        username=username or staff.username, uid=staff.pk, uid_type="S", annulled=0, timestamp=timezone.now())
+        username=username or staff.username, uid=user_id or staff.pk, uid_type="U" if user_id else "S", annulled=0, timestamp=timezone.now())
 
 
 def _status_properties(status: TicketStatus) -> dict:

@@ -178,15 +178,15 @@ portal:logininfo: {status: ported, where: 'api/portal_account.py: SignInPage'}
 portal:session: {status: ported, where: 'api/portal_public.py: Session'}
 portal:register: {status: ported, where: 'api/portal_account.py: Accounts'}
 portal:accountconfirmed: {status: ported, where: 'api/portal_public.py: Page'}
-portal:profile: {status: todo}
-portal:emailchange: {status: todo}
+portal:profile: {status: ported, where: 'api/portal_me.py: Me'}
+portal:emailchange: {status: ported, where: 'api/portal_me.py: Email'}
 portal:pwsend: {status: ported, where: 'api/portal_account.py: PasswordResets'}
 portal:pwtoken: {status: ported, where: 'api/portal_account.py: PasswordReset'}
 portal:pwreset: {status: ported, where: 'api/portal_account.py: PasswordReset'}
-portal:tickets: {status: todo}
-portal:ticket: {status: todo}
-portal:reply: {status: todo}
-portal:ticketedit: {status: todo}
+portal:tickets: {status: ported, where: 'api/portal_tickets.py: Tickets'}
+portal:ticket: {status: ported, where: 'api/portal_tickets.py: TicketPage'}
+portal:reply: {status: ported, where: 'api/portal_tickets.py: Replies'}
+portal:ticketedit: {status: ported, where: 'api/portal_tickets.py: TicketPage'}
 portal:openinfo: {status: todo}
 portal:topicform: {status: todo}
 portal:open: {status: todo}

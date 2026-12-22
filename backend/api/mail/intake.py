@@ -102,7 +102,7 @@ def _process(inc: Incoming, email_id: int | None) -> Result:
         target, entry, sender, passive = found
         if isinstance(target, Task):
             return _task_note(target, entry, sender["staff"], inc, email_id)
-        if result := _continue(target, entry, sender, passive, inc, email_id):
+        if result := post(target, entry, sender, passive, inc, email_id):
             return result
     return _open(inc, email_id)
 
@@ -226,8 +226,8 @@ def _store_files(entry: ThreadEntry, inc: Incoming) -> None:
         entry.save()
 
 
-def _continue(ticket: Ticket, parent: ThreadEntry | None, sender: dict, passive: bool, inc: Incoming,
-              email_id: int | None) -> Result | None:
+def post(ticket: Ticket, parent: ThreadEntry | None, sender: dict, passive: bool, inc: Incoming,
+              email_id: int | None, source: str = "Email", ip: str = "") -> Result | None:
     """Thread::postEmail(): a message from the owner or a collaborator, a note from an agent."""
     folded_from = None  # Ticket::postMessage(): a message for a merged child (combine or separate) goes to its parent
     if sender["kind"] != "staff" and ticket.ticket_pid_id and ticket.flags & (actions.FLAG_COMBINE | actions.FLAG_SEPARATE):
@@ -255,8 +255,8 @@ def _continue(ticket: Ticket, parent: ThreadEntry | None, sender: dict, passive:
     user = sender["user"]
     entry = ThreadEntry.objects.create(
         thread=thread, pid_id=parent.pk if parent else None, staff=None, user=user, type=ThreadEntry.MESSAGE,
-        flags=COLLABORATOR if sender["kind"] == "collab" else 0, poster=(inc.name or user.name or inc.email)[:128], source="Email",
-        title=(inc.subject or "")[:255], body=inc.body or "-", format=fmt, ip_address="", created=now, updated=now)
+        flags=COLLABORATOR if sender["kind"] == "collab" else 0, poster=(inc.name or user.name or inc.email)[:128], source=source,
+        title=(inc.subject or "")[:255], body=inc.body or "-", format=fmt, ip_address=ip, created=now, updated=now)
     if folded_from is not None:
         # the entry stays in the parent's conversation, marked as coming from the child's (ThreadEntry::setExtra)
         ThreadEntryMerge.objects.create(thread_entry=entry, data=json.dumps({"thread": folded_from.pk}))
@@ -278,9 +278,8 @@ def _continue(ticket: Ticket, parent: ThreadEntry | None, sender: dict, passive:
     if not (passive or inc.bounce or inc.auto_reply or _is_system_address(inc.email)):
         actions.after_commit(lambda: autoreply.new_message(ticket, entry, user, _headers(inc)))
         actions.notify_staff("new_message", ticket, system, entry)
-        # Ticket::postMessage() tells the collaborators of a message that came in some other way than e-mail; a mail already
-        # reached them from the sender's own program, so for this origin it does nothing
-        actions.after_commit(lambda: notices.collaborator_message_notice(ticket, entry, "email"))
+        # does nothing for e-mail: the sender's own program already copied the collaborators
+        actions.after_commit(lambda: notices.collaborator_message_notice(ticket, entry, source))
     return Result("message", ticket, entry)
 
 

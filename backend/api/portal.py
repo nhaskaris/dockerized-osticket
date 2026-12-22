@@ -118,6 +118,13 @@ def online() -> bool:
     return switched_on("isonline", "1")
 
 
+def require_visitor(request) -> Visitor:
+    found = visitor(request)
+    if found is None:
+        raise Problem(401, "not-signed-in", "Authentication Required")
+    return found
+
+
 @method_decorator(never_cache, name="dispatch")
 class PortalView(APIView):
     authentication_classes: list = []
