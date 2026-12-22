@@ -8,6 +8,7 @@ first 16 bytes of HMAC-SHA512(key=iv, message=salt + md5hex(subkey)).
 import base64
 import hashlib
 import hmac
+import os
 import re
 from functools import lru_cache
 from pathlib import Path
@@ -56,3 +57,12 @@ def decrypt(stored: str, subkey: str, salt: str | None = None) -> str | None:
         return (unpadder.update(padded) + unpadder.finalize()).decode()
     except (ValueError, UnicodeDecodeError):
         return None
+
+
+def encrypt(plain: str, subkey: str, salt: str | None = None) -> str:
+    """As Crypto::encrypt: tag 2 is the OpenSSL cipher class, "$1$" its AES-128-CBC."""
+    iv = os.urandom(16)
+    padder = padding.PKCS7(128).padder()
+    encryptor = Cipher(algorithms.AES(_key(salt if salt is not None else secret_salt(), subkey, iv)), modes.CBC(iv)).encryptor()
+    ciphertext = encryptor.update(padder.update(plain.encode()) + padder.finalize()) + encryptor.finalize()
+    return "$2$" + base64.b64encode(b"$1$" + iv + ciphertext).decode()

@@ -57,7 +57,7 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 |
 +-- Database rights          api/grants.py (the one list), manage.py check_grants [--sql|--warn], tools/apply-grants.sh
 +-- Data model               osticket/models/  (every ost_ table; LegacyForeignKey: 0 = none, write None not 0)
-+-- Tests                    tests/  (sqlite via config.settings_test; 612 passing)
++-- Tests                    tests/  (sqlite via config.settings_test; 615 passing)
 ```
 
 ## Users and organizations
@@ -97,6 +97,9 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 
 ## Administration
 
+- Mailbox and SMTP sign-in (`emails/{id}/authentication`): user name and password, tried against the server before they
+  are kept, encrypted as osTicket does; never sent back. OAuth2 mailboxes are not supported (not planned).
+
 - Settings (`GET`/`PUT /settings/{group}`: kb, agents, users, tasks, emails, tickets, system): only the values sent
   change; choices, recipients of an active alert and the ACL lock-out are checked.
 - SLA plans, banned addresses, API keys (with rotation) and site pages: `/sla-plans`, `/ban-rules`, `/api-keys`,
@@ -128,7 +131,7 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 - System logs (filter, read, delete), information page (versions, database size, language packs), check for a new release.
 - Asset Manager: JPG, PNG, GIF and WebP images in the site's `/images/` folder, at most 5 MB each.
 
-## Not done yet (12 of 189 routes todo, 173 ported, 4 retired, see `legacy/ported.yaml`; `legacy/rest-map.yaml` is the full checklist)
+## Not done yet (9 of 189 routes todo, 175 ported, 5 retired, see `legacy/ported.yaml`; `legacy/rest-map.yaml` is the full checklist)
 
 **Run it for real**
 - The cron update check comes with the admin area; `ensureCdataTables`
@@ -146,7 +149,7 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 - Custom upload (`files`) fields store their settings but no upload goes into them yet.
 
 **Areas not started**
-- Rest of admin: e-mail authentication (passwords, OAuth), plugins, diagnostics, audit export (plugin in `plugins/audit.phar`).
+- Rest of admin: plugins, diagnostics, audit export (plugin in `plugins/audit.phar`).
 - Client portal gaps: the React screens themselves.
 
 **Cross-cutting**

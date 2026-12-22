@@ -3,14 +3,16 @@ import logging
 import re
 import smtplib
 import ssl
+from contextlib import contextmanager
 from dataclasses import dataclass
 from email.message import EmailMessage
 
 from django.conf import settings
+from django.utils import timezone
 
 from osticket.models import Config, EmailAccount
 
-from .secrets import SecretMissing, decrypt
+from .secrets import SecretMissing, decrypt, encrypt
 
 log = logging.getLogger("api.mail")
 TIMEOUT = 30
@@ -45,13 +47,31 @@ def connection(host: str, port: int) -> tuple[str, str | None]:
     return host, security
 
 
-def _basic_credentials(holder: EmailAccount) -> tuple[str, str]:
-    namespace = f"email.{holder.email_id}.account.{holder.pk}"
+def namespace_of(account: EmailAccount) -> str:
+    return f"email.{account.email_id}.account.{account.pk}"
+
+
+def _subkey(username: str, namespace: str) -> str:
+    # osTicket passes md5(username . namespace) as the sub key, and the key derivation hashes it once more
+    return hashlib.md5((username + namespace).encode(), usedforsecurity=False).hexdigest()
+
+
+def stored_username(account: EmailAccount) -> str | None:
+    return Config.objects.filter(namespace=namespace_of(account), key="username").values_list("value", flat=True).first()
+
+
+def store_credentials(account: EmailAccount, username: str, password: str) -> None:
+    namespace = namespace_of(account)
+    for key, value in (("username", username), ("passwd", encrypt(password, _subkey(username, namespace)))):
+        Config.objects.update_or_create(namespace=namespace, key=key, defaults={"value": value, "updated": timezone.now()})
+
+
+def basic_credentials(holder: EmailAccount) -> tuple[str, str]:
+    namespace = namespace_of(holder)
     values = dict(Config.objects.filter(namespace=namespace, key__in=["username", "passwd"]).values_list("key", "value"))
     if "username" not in values or "passwd" not in values:
         raise SecretMissing(f"no credentials stored for {namespace}")
-    # osTicket passes md5(username . namespace) as the sub key, and the key derivation hashes it once more
-    password = decrypt(values["passwd"], hashlib.md5((values["username"] + namespace).encode(), usedforsecurity=False).hexdigest())
+    password = decrypt(values["passwd"], _subkey(values["username"], namespace))
     if password is None:
         raise SecretMissing(f"the password of {namespace} cannot be decrypted (is SECRET_SALT the site's?)")
     return values["username"], password
@@ -65,7 +85,7 @@ def load(account: EmailAccount) -> Account:
         kind = (holder.auth_bk or "").split(":")[0]
     username = password = None
     if kind == "basic":
-        username, password = _basic_credentials(holder)
+        username, password = basic_credentials(holder)
     elif kind != "none":
         raise Unsupported(f"sign-in method {account.auth_bk!r} is not supported yet")
     host, security = connection(account.host, int(account.port or 0))
@@ -84,7 +104,9 @@ def accounts_for(email_id: int | None) -> list[EmailAccount]:
     return list(found.values())
 
 
-def deliver(account: Account, message: EmailMessage, recipients: list[str], envelope_from: str) -> None:
+@contextmanager
+def session(account: Account):
+    """A connection to the server, encrypted and signed in as the account says."""
     context = ssl.create_default_context()
     if not settings.OST_SMTP_VERIFY_CERT:
         context.check_hostname = False
@@ -100,6 +122,11 @@ def deliver(account: Account, message: EmailMessage, recipients: list[str], enve
             client.ehlo()
         if account.username:
             client.login(account.username, account.password or "")
+        yield client
+
+
+def deliver(account: Account, message: EmailMessage, recipients: list[str], envelope_from: str) -> None:
+    with session(account) as client:
         client.send_message(message, from_addr=envelope_from, to_addrs=recipients)
 
 

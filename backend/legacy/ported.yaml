@@ -138,9 +138,9 @@ staff:managediagnostic: {status: ported, where: 'api/admin_schedules.py: Diagnos
 staff:managescheduleentries: {status: ported, where: 'api/admin_schedules.py: EntriesBulk'}
 staff:managescheduleentry: {status: ported, where: 'api/admin_schedules.py: EntryDetail'}
 staff:managesaveentry: {status: ported, where: 'api/admin_schedules.py: Entries; api/admin_schedules.py: EntryDetail'}
-staff:manageemailauth: {status: todo}
-staff:managesaveemailauth: {status: todo}
-staff:manageemailtoken: {status: todo}
+staff:manageemailauth: {status: ported, where: 'api/admin_emails.py: AuthPreview'}
+staff:managesaveemailauth: {status: ported, where: 'api/admin_emails.py: Authentication'}
+staff:manageemailtoken: {status: retired}
 staff:managefieldconfig: {status: ported, where: 'api/admin_forms.py: FieldSettings'}
 staff:managesavefieldconfig: {status: ported, where: 'api/admin_forms.py: FieldSettings'}
 staff:managelistitems: {status: ported, where: 'api/admin_lists.py: ListItems'}

@@ -1,5 +1,5 @@
-"""System e-mail addresses with their mailbox and SMTP settings (class.email.php). Passwords and OAuth tokens are set on
-the authentication routes, not here: this screen keeps the authentication an account already has."""
+"""System e-mail addresses with their mailbox and SMTP settings (class.email.php). The sign-in (user
+name and password) is set on the authentication route; OAuth2 is not supported."""
 
 import imaplib
 import logging
@@ -165,6 +165,97 @@ class CheckMailbox(AdminView):
         except CONNECT_ERRORS as exc:
             logging.getLogger("api.mail").warning("Mailbox test of %s failed: %s", email.email, exc)
             raise Problem(422, "mailbox-failed", str(exc)) from None
+
+
+class AuthInput(serializers.Serializer):
+    type = serializers.ChoiceField(choices=["mailbox", "smtp"])
+
+
+class AuthSave(AuthInput):
+    auth = serializers.ChoiceField(choices=["basic", "mailbox", "none"])
+    username = serializers.CharField(required=False, allow_blank=True, max_length=255)
+    password = serializers.CharField(required=False, allow_blank=True, max_length=255, trim_whitespace=False, write_only=True)
+    host = serializers.CharField(required=False, max_length=128)
+    port = serializers.IntegerField(required=False, min_value=1, max_value=65535)
+    protocol = serializers.ChoiceField(required=False, choices=list(PROTOCOLS))
+
+
+def auth_state(email, kind: str) -> dict:
+    found = account(email, kind)
+    methods = ["basic"] if kind == "mailbox" else ["mailbox", "basic", "none"]
+    username = smtp.stored_username(found) if found else None
+    return {"type": kind, "auth": (found.auth_bk or "") if found else "", "username": username or "",
+            "has_password": bool(username) and Config.objects.filter(namespace=smtp.namespace_of(found), key="passwd").exists(),
+            "methods": [{"id": m, "name": "Username and password" if m == "basic" else SMTP_ONLY_AUTH[m]} for m in methods]}
+
+
+class AuthPreview(AdminView):
+    """What the sign-in form of an account shows; the password itself is never sent back."""
+
+    def post(self, request, pk: int):
+        return Response(auth_state(RESOURCES["emails"].find(pk), validated(AuthInput, request)["type"]))
+
+
+class Authentication(AdminView):
+    """Signs in to the server with the details given and keeps them only if that works."""
+
+    def put(self, request, pk: int):
+        email = RESOURCES["emails"].find(pk)
+        data = validated(AuthSave, request)
+        kind, auth = data["type"], data["auth"]
+        if kind == "mailbox" and auth != "basic":
+            raise invalid("auth", "A mailbox needs a user name and password")
+        found = account(email, kind)
+        target = found or blank_account(email, kind, timezone.now())
+        saved_host = target.host
+        target.host = strip_tags(data.get("host", target.host)).strip()
+        target.port = data.get("port", target.port)
+        if kind == "mailbox":
+            target.protocol = data.get("protocol", target.protocol)
+        for name, value, message in (("host", target.host, "Host name required"), ("port", target.port, "Port required")):
+            if not value:
+                raise invalid(name, message)
+        if kind == "mailbox" and target.protocol not in PROTOCOLS:
+            raise invalid("protocol", "Select protocol")
+        username = password = None
+        if auth == "basic":
+            username = data.get("username", "").strip()
+            if not username:
+                raise invalid("username", "Username Required")
+            password = data.get("password") or None
+            if password is None:
+                if not (found and smtp.stored_username(found)):
+                    raise invalid("password", "Password Required")
+                if saved_host and saved_host.lower() != target.host.lower():
+                    raise invalid("password", "Type the password again for another server")
+                password = smtp.basic_credentials(found)[1]
+        self.sign_in(email, target, kind, auth, username, password)
+        target.auth_bk, target.updated = auth, timezone.now()
+        if kind == "mailbox":
+            target.num_errors, target.last_error, target.last_error_msg = 0, None, None
+        target.save()
+        if auth == "basic":
+            smtp.store_credentials(target, username, password)
+        return Response(auth_state(email, kind))
+
+    def sign_in(self, email, target, kind: str, auth: str, username: str | None, password: str | None) -> None:
+        try:
+            if auth == "mailbox":
+                box = account(email, "mailbox")
+                if box is None or box.auth_bk != "basic":
+                    raise invalid("auth", "Set up the sign-in of the mailbox first")
+                username, password = smtp.basic_credentials(box)
+            host, security = smtp.connection(target.host, int(target.port))
+            loaded = smtp.Account(target.pk, host, int(target.port), security, username, password,
+                                  bool(target.allow_spoofing), email.email)
+            if kind == "mailbox":
+                mailbox.open_mailbox(target, loaded).close()
+            else:
+                with smtp.session(loaded):
+                    pass
+        except CONNECT_ERRORS as exc:
+            logging.getLogger("api.mail").warning("Sign-in of %s (%s) failed: %s", email.email, kind, exc)
+            raise Problem(422, "sign-in-failed", f"Invalid Credentials: {exc}") from None
 
 
 class Emails(Resource):

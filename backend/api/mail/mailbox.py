@@ -115,8 +115,9 @@ class Pop(Mailbox):
             pass
 
 
-def open_mailbox(account: EmailAccount) -> Mailbox:
-    loaded = smtp.load(account)
+def open_mailbox(account: EmailAccount, loaded=None) -> Mailbox:
+    """`loaded` signs in with details that are not saved yet."""
+    loaded = loaded or smtp.load(account)
     if not loaded.username:
         raise smtp.Unsupported("a mailbox needs a user name and password")
     host, security = smtp.connection(account.host, int(account.port or 0))
