@@ -2,7 +2,19 @@ import hashlib
 
 import pytest
 
-from osticket.models import ApiKey, Config, Content, Department, FilterRule, Sla, Ticket
+from osticket.models import (
+    ApiKey,
+    Config,
+    Content,
+    Department,
+    EmailTemplate,
+    FilterRule,
+    Form,
+    HelpTopicForm,
+    Sla,
+    Ticket,
+    Webhook,
+)
 from tests import factories as f
 from tests.test_api_ticket_more import login
 
@@ -30,7 +42,7 @@ def add(w, path, data):
     return r.json()
 
 
-@pytest.mark.parametrize("name", ["sla-plans", "ban-rules", "api-keys", "pages"])
+@pytest.mark.parametrize("name", ["sla-plans", "ban-rules", "api-keys", "pages", "template-sets", "webhooks", "help-topics"])
 def test_managed_lists_are_for_administrators(w, name):
     bob = login(w["bob"])
     for path in (name, f"{name}/form"):
@@ -96,3 +108,52 @@ def test_pages_in_use_stay(w):
     for action in ("disable", "delete"):
         assert post(w, "pages/bulk", {"ids": [pk], "action": action}).json()["failed"][0]["id"] == pk
     assert w["c"].get("/api/v1/pages").json()["results"][0]["in_use"] is True
+
+
+def test_template_sets_are_cloned_and_stay_while_used(w):
+    first = add(w, "template-sets", {"name": "Main", "is_active": True})["values"]["id"]
+    Config.objects.create(namespace="core", key="default_template_id", value=str(first), updated=f.NOW)
+    url = f"/api/v1/template-sets/{first}/templates/ticket.reply"
+    assert w["c"].get(url).json()["saved"] is False
+    body = '<p>Hi %{recipient.name.first}, <a href="%{recipient.ticket_link}">see</a></p><script>x()</script>'
+    r = w["c"].put(url, {"subject": "Re: %{ticket.subject}", "body": body}, format="json")
+    assert r.status_code == 200, r.content
+    assert "%{recipient.ticket_link}" in r.json()["values"]["body"] and "script" not in r.json()["values"]["body"]
+    assert w["c"].put(f"/api/v1/template-sets/{first}/templates/nope", {}, format="json").status_code == 404
+    copy = add(w, "template-sets", {"name": "Copy", "clone_from": first})["values"]["id"]
+    assert EmailTemplate.objects.filter(tpl_id=copy, code_name="ticket.reply").count() == 1
+    r = post(w, "template-sets/bulk", {"ids": [first, copy], "action": "delete"}).json()
+    assert r["done"] == [copy] and r["failed"][0]["id"] == first
+    assert EmailTemplate.objects.count() == 1
+    assert patch(w, f"template-sets/{first}", {"is_active": False}).status_code == 422
+
+
+def test_webhooks(w):
+    assert post(w, "webhooks", {"name": "x", "url": "file:///etc/passwd"}).status_code == 422
+    made = add(w, "webhooks", {"name": "Chat", "url": "https://example.com/h", "events": ["ticket.created"]})
+    pk = made["values"]["id"]
+    assert Webhook.objects.get().event_new_ticket == 1 and made["values"]["events"] == ["ticket.created"]
+    assert patch(w, f"webhooks/{pk}", {"events": ["nothing"]}).status_code == 422
+    assert post(w, "webhooks/bulk", {"ids": [pk], "action": "delete"}).json()["done"] == [pk]
+    assert not Webhook.objects.exists()
+
+
+def test_help_topics_keep_one_active_and_their_tickets(w):
+    ticket_form = Form.objects.create(type="T", flags=0, title="Ticket", name="", created=f.NOW, updated=f.NOW)
+    first = add(w, "help-topics", {"name": "General Inquiry"})["values"]
+    assert first["forms"] == [{"id": ticket_form.pk, "disabled_fields": []}]
+    pk = add(w, "help-topics", {"name": "Printers", "parent_id": first["id"], "forms": []})["values"]["id"]
+    assert HelpTopicForm.objects.filter(topic_id=pk).count() == 0
+    assert post(w, "help-topics", {"name": "Net"}).status_code == 422
+    assert post(w, "help-topics", {"name": "general inquiry"}).status_code == 422
+    assert patch(w, f"help-topics/{first['id']}", {"parent_id": pk}).status_code == 422
+    assert patch(w, f"help-topics/{pk}", {"custom_numbers": True, "number_format": "x"}).status_code == 422
+    assert post(w, "help-topics/bulk", {"ids": [pk], "action": "archive"}).json()["done"] == [pk]
+    assert patch(w, f"help-topics/{first['id']}", {"status": "disabled"}).status_code == 422
+    assert post(w, "help-topics/bulk", {"ids": [first["id"]], "action": "delete"}).json()["failed"]
+    ticket = f.ticket("t", w["support"])
+    Ticket.objects.filter(pk=ticket.pk).update(topic_id=pk)
+    assert post(w, "help-topics/bulk", {"ids": [pk], "action": "delete"}).json()["done"] == [pk]
+    ticket.refresh_from_db()
+    assert not ticket.topic_id
+    assert post(w, "sla-plans/bulk", {"ids": [1], "action": "archive"}).status_code == 422

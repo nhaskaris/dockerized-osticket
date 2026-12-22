@@ -1,8 +1,10 @@
 from django.urls import path
 
 from . import (
+    admin_mail,
     admin_manage,
     admin_settings,
+    admin_topics,  # noqa: F401 - registers its resource
     admin_views,
     dashboard,
     exports,
@@ -43,6 +45,7 @@ urlpatterns = [
     path("tickets/search-options", queue_views.SearchOptions.as_view(), name="ticket-search-options"),
     path("saved-searches", queue_views.SavedSearches.as_view(), name="saved-searches"),
     path("saved-searches/<int:search_id>", queue_views.SavedSearchItem.as_view(), name="saved-search"),
+    path("template-sets/<int:pk>/templates/<str:name>", admin_mail.Template.as_view(), name="template"),
     path("api-keys/<int:pk>/rotate", admin_manage.ApiKeyRotate.as_view(), name="api-key-rotate"),
     *(route for name in admin_manage.RESOURCES for route in (
         path(name, admin_manage.ResourceList.as_view(), {"resource": name}, name=name),

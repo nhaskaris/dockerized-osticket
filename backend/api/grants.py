@@ -27,8 +27,11 @@ TABLES: dict[str, tuple[str, ...]] = {
     "file": ("INSERT", "DELETE"),
     "file_chunk": ("INSERT", "DELETE"),
     "email": ("UPDATE",),
+    "email_template": ALL_WRITES,
+    "email_template_group": ALL_WRITES,
     "filter": ("INSERT", "UPDATE"),
-    "help_topic": ("UPDATE",),
+    "help_topic": ALL_WRITES,
+    "help_topic_form": ALL_WRITES,
     "filter_action": ("INSERT",),
     "filter_rule": ALL_WRITES,
     "form_entry": ALL_WRITES,
@@ -66,6 +69,7 @@ TABLES: dict[str, tuple[str, ...]] = {
     "user__cdata": ALL_WRITES,
     "user_account": ALL_WRITES,
     "user_email": ALL_WRITES,
+    "webhook": ALL_WRITES,
     "webhook_delivery": ALL_WRITES,
 }
 

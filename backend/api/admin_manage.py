@@ -42,6 +42,7 @@ def choices(pairs) -> list[dict]:
 class Resource:
     model = None
     unknown = "Unknown or invalid ID"
+    actions = ("enable", "disable", "delete")
 
     def queryset(self):
         return self.model.objects.all()
@@ -357,7 +358,7 @@ RESOURCES = {"sla-plans": SlaPlans(), "ban-rules": BanRules(), "api-keys": ApiKe
 
 
 class Bulk(BulkInput):
-    action = serializers.ChoiceField(choices=("enable", "disable", "delete"))
+    action = serializers.ChoiceField(choices=("enable", "disable", "archive", "delete"))
 
 
 def saved(resource: Resource, obj, request) -> dict:
@@ -396,11 +397,15 @@ class ResourceDetail(AdminView):
 class ResourceBulk(AdminView):
     def post(self, request, resource):
         kind, data = RESOURCES[resource], validated(Bulk, request)
+        if data["action"] not in kind.actions:
+            raise invalid("action", "Unknown action")
 
         def act(pk):
             with transaction.atomic():
                 if data["action"] == "delete":
                     kind.delete(pk)
+                elif data["action"] == "archive":
+                    kind.archive(pk)
                 else:
                     kind.set_enabled(pk, data["action"] == "enable")
 

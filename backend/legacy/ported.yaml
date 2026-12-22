@@ -154,8 +154,8 @@ staff:manageplugininstall: {status: todo}
 staff:manageplugininstance: {status: todo}
 staff:managepluginsaveinstance: {status: todo}
 staff:managepluginmass: {status: todo}
-staff:managetemplate: {status: todo}
-staff:managesavetemplate: {status: todo}
+staff:managetemplate: {status: ported, where: 'api/admin_mail.py: Template'}
+staff:managesavetemplate: {status: ported, where: 'api/admin_mail.py: Template'}
 staff:managequeueitem: {status: todo}
 staff:managequeuesave: {status: todo}
 staff:managequeuepreview: {status: todo}
