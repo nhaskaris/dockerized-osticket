@@ -10,3 +10,4 @@ cryptography>=44             # reads the SMTP passwords osTicket stores (AES-128
 nh3>=0.2.20                # HTML sanitiser (Ammonia, Rust) for the rich-text bodies
 fpdf2>=2.8             # PDF output of a printed ticket (pure Python; fonts come from the image)
 ldap3>=2.9               # LDAP sign-in (pure Python; the LDAP plugin's bind and search)
+babel>=2.16                # names of the regional formats an agent can pick

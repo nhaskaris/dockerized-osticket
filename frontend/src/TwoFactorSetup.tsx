@@ -3,7 +3,7 @@ import QRCode from 'qrcode'
 import { t } from './i18n'
 import { fetchShell } from './api'
 import { changePassword } from './api'
-import { djangoSignOut, passwordChangeRequired, twoFactorConfirm, twoFactorStart, twoFactorStatus, type TwoFactor, type TwoFactorStart } from './django'
+import { signOut, passwordChangeRequired, twoFactorConfirm, twoFactorStart, twoFactorStatus, type TwoFactor, type TwoFactorStart } from './django'
 
 /* Two-factor authentication is mandatory. Until it is set up this page is all an agent gets: the app behind it is not
    mounted, so nothing else is loaded or reachable from here. */
@@ -46,7 +46,7 @@ function Setup({ onDone }: { onDone: () => void }) {
   const [err, setErr] = useState('')
   const [busy, setBusy] = useState(false)
   const [copied, setCopied] = useState(false)
-  const [logout, setLogout] = useState('/scp/login.php')
+  const [logout, setLogout] = useState('')
   useEffect(() => { fetchShell().then((sh) => setLogout(sh.logout)).catch(() => {}) }, [])
 
   useEffect(() => {
@@ -114,7 +114,7 @@ function Setup({ onDone }: { onDone: () => void }) {
           <button type="button" className="tf-back" onClick={() => { setStart(null); setCode(''); setErr('') }}>← {t('Back')}</button>
         </form>
       )}
-      <p className="tf-foot"><a href={logout} onClick={() => { void djangoSignOut() }}>{t('Log Out')}</a></p>
+      <p className="tf-foot"><a href={logout || '#/'} onClick={(e) => { e.preventDefault(); void signOut(logout) }}>{t('Log Out')}</a></p>
     </Page>
   )
 }
@@ -123,7 +123,7 @@ function ForcedPassword({ onDone }: { onDone: () => void }) {
   const [f, setF] = useState({ current: '', passwd1: '', passwd2: '' })
   const [err, setErr] = useState('')
   const [busy, setBusy] = useState(false)
-  const [logout, setLogout] = useState('/scp/login.php')
+  const [logout, setLogout] = useState('')
   useEffect(() => { fetchShell().then((sh) => setLogout(sh.logout)).catch(() => {}) }, [])
   const go = async (e: FormEvent) => {
     e.preventDefault(); setBusy(true); setErr('')
@@ -146,7 +146,7 @@ function ForcedPassword({ onDone }: { onDone: () => void }) {
         {field('passwd2', t('Confirm new password'), 'new-password')}
         <button className="signin-btn tf-btn" type="submit" disabled={busy || !f.current || !f.passwd1 || !f.passwd2}>{busy ? <><span className="signin-spin" aria-hidden="true" /> {t('Please wait')}</> : t('Change Password')}</button>
       </form>
-      <p className="tf-foot"><a href={logout} onClick={() => { void djangoSignOut() }}>{t('Log Out')}</a></p>
+      <p className="tf-foot"><a href={logout || '#/'} onClick={(e) => { e.preventDefault(); void signOut(logout) }}>{t('Log Out')}</a></p>
     </Page>
   )
 }

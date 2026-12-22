@@ -45,6 +45,7 @@ from . import (
 
 urlpatterns = [
     path("auth/config", views.AuthConfig.as_view(), name="auth-config"),
+    path("auth/logo", views.StaffLogo.as_view(), name="auth-logo"),
     path("auth/sessions", views.SessionCreate.as_view(), name="auth-sessions"),
     path("auth/sessions/current", views.SessionCurrent.as_view(), name="auth-session-current"),
     path("auth/handoff", views.Handoff.as_view(), name="auth-handoff"),
@@ -61,6 +62,7 @@ urlpatterns = [
     path("me", views.Me.as_view(), name="me"),
     path("me/shell", shell.Shell.as_view(), name="me-shell"),
     path("me/profile", profile.Profile.as_view(), name="me-profile"),
+    path("me/signature/pictures/<str:key>", profile.SignaturePicture.as_view(), name="me-signature-picture"),
     path("me/avatar", profile.Avatar.as_view(), name="me-avatar"),
     path("me/password", views.MePassword.as_view(), name="me-password"),
     path("queues", admin_queues.QueuesRoot.as_view(), name="queues"),

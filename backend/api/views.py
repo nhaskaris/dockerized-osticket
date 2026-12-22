@@ -9,6 +9,7 @@ from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import DatabaseError
 from django.db.models import Q
+from django.http import HttpResponse
 from django.middleware.csrf import get_token
 from rest_framework import serializers, status
 from rest_framework.pagination import PageNumberPagination
@@ -16,11 +17,24 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from osticket.models import Attachment, Config, Department, Staff, Thread, ThreadEntry, Ticket, TicketPriority
+from osticket.models import (
+    Attachment,
+    Config,
+    Content,
+    Department,
+    File,
+    Staff,
+    Thread,
+    ThreadEntry,
+    Ticket,
+    TicketPriority,
+)
 
-from . import banlist, ldap_auth, locks, plugins, richtext, screen_thread, throttle, twofa
+from . import banlist, files, ldap_auth, locks, plugins, richtext, screen_thread, throttle, twofa
 from .auth import StaffSessionAuthentication, enforce_csrf, fingerprint, sign_in, sign_out
 from .clientip import client_ip
+from .mail.notices import company
+from .mail.render import render
 from .passwords import hash_new, verify
 from .permissions import ticket_permissions
 from .problems import Problem
@@ -55,12 +69,41 @@ def me_payload(staff: Staff) -> dict:
     }
 
 
+def sign_in_screen() -> dict:
+    """What the agent sign-in screen shows: the "banner-staff" page and the company."""
+    values = dict(Config.objects.filter(namespace="core", key__in=("allow_pw_reset", "staff_logo_id")).values_list("key", "value"))
+    page = Content.objects.filter(type="banner-staff", isactive=1).first()
+    scope = {"company": company()}
+    logo = values.get("staff_logo_id", "")
+    return {
+        "title": render(page.name, scope, is_html=False) if page else "",
+        "banner": richtext.clean(render(page.body, scope, is_html=True)) if page else "",
+        "company": scope["company"].get("name", ""),
+        "allow_reset": values.get("allow_pw_reset", "1") not in ("", "0"),
+        "logo": "/api/v1/auth/logo" if logo.isdigit() and int(logo) else "",
+    }
+
+
+class StaffLogo(APIView):
+    authentication_classes: list = []
+    permission_classes = [AllowAny]
+
+    def get(self, request):
+        value = Config.objects.filter(namespace="core", key="staff_logo_id").values_list("value", flat=True).first() or ""
+        file = File.objects.filter(pk=int(value), ft="L", type__in=files.INLINE_IMAGES).first() if value.isdigit() else None
+        if file is None:
+            raise Problem(404, "not-found", "No logo is set")
+        response = HttpResponse(files.content(file), content_type=file.type)
+        response["X-Content-Type-Options"] = "nosniff"
+        return response
+
+
 class AuthConfig(APIView):
     authentication_classes = [StaffSessionAuthentication]
     permission_classes = [AllowAny]
 
     def get(self, request):
-        return Response({"csrf_token": get_token(request._request), "signed_in": request.user.is_authenticated})
+        return Response({"csrf_token": get_token(request._request), "signed_in": request.user.is_authenticated, **sign_in_screen()})
 
 
 class SignInInput(serializers.Serializer):

@@ -55,6 +55,10 @@ asgiref==3.14.0 \
     --hash=sha256:3304fce373d20fcfe5aa986f489e93981e8ef83a002c6fa2525d7a549048f928 \
     --hash=sha256:45b323f140cf35211151344b25541a7221a54ac103353dff0eb9ef3a70817bf9
     # via django
+babel==2.19.0 \
+    --hash=sha256:6d49734aed1d595b2c065d012174df8c83964692f26fc461702281634dd7555b \
+    --hash=sha256:fddd2cbbbac7c299af3c2880be23609c331bd94f0912baca6cb0abfe054dfc27
+    # via -r requirements.in
 bcrypt==5.1.0 \
     --hash=sha256:05bc6d3286cead22e7d7dbeecf92b9ba083d491fb11da7ea65a3bab7ce6f76fa \
     --hash=sha256:081f9caee97adbb235767434b2cb810538c15787eb787cca2b359e886f033491 \

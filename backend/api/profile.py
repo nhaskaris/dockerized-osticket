@@ -10,15 +10,18 @@ import secrets
 from datetime import UTC, datetime
 from zoneinfo import available_timezones
 
+from babel import Locale, UnknownLocaleError
+from babel.localedata import locale_identifiers
 from django.conf import settings
+from django.http import HttpResponse
 from rest_framework import serializers
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from osticket.models import Config, Email, Queue, Staff
+from osticket.models import Attachment, Config, Email, File, Queue, Staff
 
+from . import files, richtext
 from . import languages as languages_of
-from . import richtext
 from .phone import format_phone
 from .problems import Problem
 
@@ -43,6 +46,62 @@ CONFIG_DEFAULTS = {
 def agent_config(staff: Staff) -> dict[str, str]:
     stored = dict(Config.objects.filter(namespace=f"staff.{staff.pk}").values_list("key", "value"))
     return {key: stored.get(key, default) for key, default in CONFIG_DEFAULTS.items()}
+
+
+SIGNATURE_PICTURES = "/api/v1/me/signature/pictures/"
+STAFF_ATTACHMENT = "S"
+CID = re.compile(r"""\bcid:([\w.-]+)""", re.I)
+
+
+def viewable_signature(html: str) -> str:
+    """The stored signature shows its pictures as cid:<file key>; point them at the picture download."""
+    return CID.sub(lambda m: SIGNATURE_PICTURES + m.group(1), richtext.clean(html))
+
+
+def signature_pictures(html: str) -> list[File]:
+    keys = CID.findall(html or "")
+    return list(File.objects.filter(key__in=keys, type__in=files.INLINE_IMAGES)) if keys else []
+
+
+def keep_signature_pictures(staff: Staff, html: str, tokens: list[str]) -> None:
+    """The pictures the signature shows are attached to the agent, so that they are not cleared away as orphans."""
+    used = set(CID.findall(html))
+    rows = Attachment.objects.filter(type=STAFF_ATTACHMENT, object_id=staff.pk)
+    rows.exclude(file__key__in=used).delete()
+    have = set(rows.values_list("file_id", flat=True))
+    for file in dict.fromkeys(files.by_tokens(tokens)):
+        if file.pk not in have and file.key in used and file.type in files.INLINE_IMAGES:
+            Attachment.objects.create(object_id=staff.pk, type=STAFF_ATTACHMENT, file=file, name=None, inline=1, lang=None)
+
+
+class SignaturePicture(APIView):
+    """A picture of the signed-in agent's own signature."""
+
+    def get(self, request, key: str):
+        found = next((f for f in signature_pictures(request.user.staff.signature) if f.key == key), None)
+        if found is None:
+            raise Problem(404, "not-found", "No such picture")
+        response = HttpResponse(files.content(found), content_type=found.type)
+        response["X-Content-Type-Options"] = "nosniff"
+        response["Content-Security-Policy"] = "sandbox"
+        return response
+
+
+def locale_choices(language: str) -> list[dict]:
+    """The regional variants of the enabled languages, named in the agent's own language."""
+    wanted = {code.split("_")[0].lower() for code in configured_languages()}
+    try:
+        shown = Locale.parse((language or "en_US").replace("-", "_"))
+    except (ValueError, UnknownLocaleError):
+        shown = Locale("en")
+    out = []
+    for code in sorted(locale_identifiers()):
+        if code.split("_")[0] not in wanted:
+            continue
+        name = Locale.parse(code).get_display_name(shown)
+        if name and len(code) <= 16:
+            out.append({"code": code, "name": name})
+    return sorted(out, key=lambda x: x["name"].casefold())
 
 
 def extra_of(staff: Staff) -> dict:
@@ -87,7 +146,7 @@ def profile_payload(staff: Staff) -> dict:
         "phone": format_phone(staff.phone),
         "phone_ext": staff.phone_ext or "",
         "mobile": format_phone(staff.mobile),
-        "signature": staff.signature or "",
+        "signature": viewable_signature(staff.signature or ""),
         "on_vacation": bool(staff.onvacation),
         "avatar": {"url": avatar_url(staff), "changeable": avatar_source()[0] == "local"},
         "page_size": staff.max_page_size or system_page_size(),
@@ -125,6 +184,9 @@ def options_payload(staff: Staff) -> dict:
         "paper_sizes": list(PAPERS),
         "timezones": sorted(available_timezones()),
         "system_page_size": system_page_size(),
+        "locales": locale_choices(staff.lang or ""),
+        "hide_staff_name": (Config.objects.filter(namespace="core", key="hide_staff_name").values_list("value", flat=True).first()
+                            or "0") != "0",
     }
 
 
@@ -149,7 +211,7 @@ class ProfileInput(serializers.Serializer):
     auto_refresh_rate = serializers.IntegerField(min_value=0, max_value=3600)
     default_from_name = serializers.CharField(max_length=64, allow_blank=True)
     default_queue = serializers.IntegerField(min_value=1, allow_null=True)
-    thread_order = serializers.ChoiceField(choices=["asc", "desc"])
+    thread_order = serializers.ChoiceField(choices=["asc", "desc"], allow_blank=True)
     default_signature = serializers.ChoiceField(choices=["none", "mine", "dept"])
     paper_size = serializers.ChoiceField(choices=list(PAPERS))
     reply_redirect = serializers.ChoiceField(choices=["Ticket", "Queue"])
@@ -159,6 +221,7 @@ class ProfileInput(serializers.Serializer):
     datetime_format = serializers.CharField(max_length=64, allow_blank=True)
     language = serializers.CharField(max_length=16, allow_blank=True)
     locale = serializers.CharField(max_length=16, allow_blank=True)
+    signature_uploads = serializers.ListField(child=serializers.CharField(max_length=200), required=False, max_length=20)
 
     def __init__(self, *args, staff: Staff, **kwargs):
         super().__init__(*args, **kwargs)
@@ -201,7 +264,8 @@ class ProfileInput(serializers.Serializer):
         return value.strip()
 
     def validate_signature(self, value):
-        return "" if richtext.is_blank(value) else richtext.clean(value)
+        value = value.replace(SIGNATURE_PICTURES, "cid:")
+        return "" if richtext.is_blank(value) and "<img" not in value else richtext.clean(value)
 
     def validate_timezone(self, value):
         if value and value not in available_timezones():
@@ -260,7 +324,8 @@ class Profile(APIView):
         staff = request.user.staff
         data = ProfileInput(data=request.data, partial=True, staff=staff)
         data.is_valid(raise_exception=True)
-        changes = data.validated_data
+        changes = dict(data.validated_data)
+        uploads = changes.pop("signature_uploads", [])
         if not changes:
             raise serializers.ValidationError("Nothing to change.")
         now = datetime.now(UTC)
@@ -270,6 +335,8 @@ class Profile(APIView):
         config = {CONFIG_KEYS[k]: ("0" if v is None else str(v)) for k, v in changes.items() if k in CONFIG_KEYS}
         if config:
             save_config(staff, config, now)
+        if "signature" in changes:
+            keep_signature_pictures(staff, changes["signature"], uploads)
         return Response(profile_payload(Staff.objects.get(pk=staff.pk)))
 
 

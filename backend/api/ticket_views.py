@@ -29,6 +29,7 @@ from .mail.render import NameValue, render
 from .mail.text import html_to_text
 from .permissions import ticket_permissions
 from .problems import Problem
+from .profile import viewable_signature
 from .views import (
     TicketDetail,
     TicketList,
@@ -248,7 +249,7 @@ class ReplyOptions(APIView):
             canned = [{"id": c.pk, "title": c.title}
                       for c in CannedResponse.objects.filter(isenabled=1, dept_id__in=[0, ticket.dept_id]).order_by("title")]
         dept: Department | None = ticket.dept
-        mine = (staff.signature or "").strip()
+        mine = viewable_signature((staff.signature or "").strip())
         return Response({
             "rich_text": actions.core_flag("enable_richtext", True),
             "canned": canned,

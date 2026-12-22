@@ -552,6 +552,7 @@ The request limits count per worker process (three of them), not across all.
   when nothing is pending. PHP then logs that agent in without a second PHP code. The bot check (Turnstile) is still verified
   by the handoff for the password form. Django's own password sign-in has no bot check, only its throttle: a gap to close.
   Without a Django session (backend down, an agent Django cannot sign in) the old PHP password sign-in is used.
+  Sign-in, its texts (`GET /auth/config`) and logout also work with no PHP at all: the handoff is then skipped.
 
 ## Plugins
 

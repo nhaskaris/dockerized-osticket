@@ -1108,5 +1108,7 @@
  "more than ... ago": "πριν από περισσότερο από ...",
  "more than ... from now": "μετά από περισσότερο από ...",
  "not recommended": "δεν συνιστάται",
- "weeks": "εβδομάδες"
+ "weeks": "εβδομάδες",
+ "Hi %s - You must change your password to continue!": "Γεια σας %s - Πρέπει να αλλάξετε τον κωδικό σας για να συνεχίσετε!",
+ "Welcome back %s! You are listed as 'on vacation'. Please let your manager know that you are back.": "Καλώς ήρθατε ξανά %s! Εμφανίζεστε ως «σε άδεια». Ενημερώστε τον υπεύθυνό σας ότι επιστρέψατε."
 }

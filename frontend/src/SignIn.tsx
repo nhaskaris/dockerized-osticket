@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { t } from './i18n'
 import { Html } from './Html'
-import { djangoCode, djangoProviders, djangoResetMail, djangoResetPassword, djangoSignIn, djangoSignOut, enabled as apiEnabled, type SsoProvider } from './django'
+import { djangoCode, djangoProviders, djangoResetMail, djangoResetPassword, djangoScreen, djangoSignIn, djangoSignOut, enter, enabled as apiEnabled, type SsoProvider } from './django'
 import Gate from './TwoFactorSetup'
 
-/* The sign-in and password reset screens. Nobody is signed in yet, so they talk to signin-api.php. */
+/* The sign-in and password reset screens. They work with the Django backend alone; while the classic panel is there too,
+   signin-api.php gives the agent its session as well. */
 type Config = {
   message: string; banner: string; csrf: string; allowReset: boolean; company: string; logo: string; home: string
   signedIn: boolean; dest: string; twofa: { fields: { name: string; label: string; hint: string }[] } | null
@@ -29,6 +30,8 @@ async function call(route: string, csrf?: string, form?: HTMLFormElement | Recor
   try { body = await res.json() } catch { /* not JSON */ }
   return { code: res.status, body }
 }
+
+const HOME = '/scp/app/'
 
 const Ico = ({ d }: { d: string }) => (
   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
@@ -68,8 +71,13 @@ function Finish({ csrf, extra, password }: { csrf: string; extra: Record<string,
   useEffect(() => {
     if (started.current) return
     started.current = true
+    if (!csrf) { enter(HOME); return }
     call('handoff', csrf, { ...extra, ...(password ? { 'password-step': '1' } : {}) })
-      .then(({ body }) => { if (body.status === 'ok' && body.redirect) location.href = body.redirect; else { void djangoSignOut(); setErr(body.message || t('Invalid login')) } })
+      .then(({ code, body }) => {
+        if (body.status === 'ok' && body.redirect) enter(body.redirect)
+        else if (code === 404 || code >= 502) enter(HOME)
+        else { void djangoSignOut(); setErr(body.message || t('Invalid login')) }
+      })
       .catch(() => { void djangoSignOut(); setErr(t('Something went wrong')) })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -102,7 +110,7 @@ function Shell({ cfg, children }: { cfg: Config | null; children: React.ReactNod
     <div className="signin">
       <main className="signin-box">
         <a className="signin-back" href={cfg?.home ?? '/'} aria-label={t('Back to Main')}>←</a>
-        {cfg && <a href="/scp/index.php" className="signin-logo"><img src={cfg.logo} alt={'osTicket :: ' + t('Staff Control Panel')} /></a>}
+        {cfg?.logo && <a href={HOME} className="signin-logo"><img src={cfg.logo} alt={'osTicket :: ' + t('Staff Control Panel')} /></a>}
         {cfg && <h1 className="signin-title">{t('Staff Control Panel')}</h1>}
         {children}
         {cfg && <footer className="signin-foot">{t('Copyright')} © {cfg.company}</footer>}
@@ -115,12 +123,17 @@ function Shell({ cfg, children }: { cfg: Config | null; children: React.ReactNod
 function useConfig() {
   const [cfg, setCfg] = useState<Config | null>(null)
   const [err, setErr] = useState('')
-  const load = () => call('config').then(({ body }) => {
-    const c = body as Config
-    if (c.signedIn) location.href = c.dest
-    else setCfg(c)
-  }).catch(() => setErr(t('Something went wrong')))
-  useEffect(() => { load() }, [])
+  const load = () => Promise.all([djangoScreen(), call('config').then((r) => (r.code === 200 && r.body.csrf ? (r.body as Config) : null)).catch(() => null)]).then(([dj, php]) => {
+    if (php?.signedIn) { enter(php.dest); return }
+    if (!dj) { if (php) setCfg(php); else setErr(t('Something went wrong')); return }
+    if (dj.signed_in && !php) { enter(HOME); return }
+    setCfg({
+      message: php?.message || dj.title || t('Authentication Required'), banner: dj.banner, company: dj.company, allowReset: dj.allow_reset,
+      logo: dj.logo || php?.logo || '', home: php?.home ?? '/', csrf: php?.csrf ?? '', signedIn: false, dest: php?.dest ?? HOME,
+      twofa: php?.twofa ?? null, challenge: php?.challenge ?? '', external: php?.external ?? [],
+    })
+  })
+  useEffect(() => { void load() }, [])
   return { cfg, err, load, setCfg }
 }
 
@@ -161,12 +174,18 @@ function Login({ cfg, reload }: { cfg: Config; reload: () => void }) {
     try {
       const values = Object.fromEntries(new FormData(form) as unknown as Iterable<[string, string]>)
       const fields = { ...values, passwd: '' }
-      const via = second ? 'no' : await djangoSignIn(values.userid ?? '', values.passwd ?? '')
+      const via = second ? { error: '' } : await djangoSignIn(values.userid ?? '', values.passwd ?? '')
       if (via === 'code') {
         setDj(fields); setMsg(t('Enter the verification code from your two-factor method.')); setBad(false); setBusy(false)
         return
       }
       if (via === 'ok') { setDone(fields); return }
+      if (!csrf) { // no classic panel to try
+        setMsg(via.error ? t(via.error) : t('Something went wrong')); setBad(true); setShake(true); setBusy(false)
+        const pw = form.elements.namedItem('passwd') as HTMLInputElement
+        pw.value = ''; pw.focus(); setReset(true)
+        return
+      }
       const { body } = await call(second ? 'twofa' : 'login', csrf, form)
       if (afterPhp(body, form)) return
     } catch { setMsg(t('Something went wrong')); setBad(true) }

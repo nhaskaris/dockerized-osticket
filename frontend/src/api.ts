@@ -86,7 +86,7 @@ async function shellData(): Promise<Shell> {
     nav: d.nav.map((n) => { const [name, title] = TAB_NAMES[n.id]?.() ?? [n.name, n.title]; return { ...n, name, title, active: n.id === 'tickets' } }),
     logo: d.logo, logoDark: d.logo_dark, name: d.name, firstName: d.first_name, admin: d.admin, force: d.force, langs: d.languages, lang: d.language,
     canCreate: d.can_create, kbManage: d.kb_manage, kbCanned: d.kb_canned,
-    audit: php?.audit, logout: php?.logout ?? '/scp/login.php', csrf: php?.csrf ?? 'session',
+    audit: php?.audit, logout: php?.logout ?? '', csrf: php?.csrf ?? 'session',
   }
 }
 export const fetchShell = () => shellData().then((shell) => {
@@ -522,7 +522,7 @@ type DjProfile = {
   thread_order: string; default_signature: string; paper_size: string; reply_redirect: string; image_attachments: string; editor_spacing: string
   timezone: string; datetime_format: string; language: string; locale: string; can_change_password: boolean; must_change_password: boolean
 }
-type DjOptions = { queues: { id: number; name: string }[]; languages: { code: string; name: string }[]; paper_sizes: string[]; timezones: string[]; system_page_size: number }
+type DjOptions = { queues: { id: number; name: string }[]; languages: { code: string; name: string }[]; paper_sizes: string[]; timezones: string[]; system_page_size: number; locales: { code: string; name: string }[]; hide_staff_name: boolean }
 const profileValues = (d: DjProfile): ProfileValues => ({
   id: d.id, firstname: d.firstname, lastname: d.lastname, email: d.email, phone: d.phone, phone_ext: d.phone_ext, mobile: d.mobile, username: d.username,
   backend: d.can_change_password ? 'local' : 'external', passwd: d.can_change_password, onvacation: d.on_vacation, signature: d.signature, avatar: d.avatar.url,
@@ -539,19 +539,25 @@ const PROFILE_KEYS: Record<string, string> = {
 export const fetchProfile = async (): Promise<Profile> => {
   const d = await django<DjProfile & { options: DjOptions }>('GET', '/me/profile')
   if (!d) return get<Profile>({ r: 'profile' })
-  // the locale list, the "hide staff name" setting and the notice are still served by the PHP route
-  const php = await get<Profile>({ r: 'profile' }).catch(() => null)
+  const o = d.options
+  let notice = ''
+  if (d.must_change_password) notice = t('Hi %s - You must change your password to continue!', d.firstname)
+  else if (d.on_vacation) notice = t("Welcome back %s! You are listed as 'on vacation'. Please let your manager know that you are back.", d.firstname)
   return {
-    values: profileValues(d), queues: d.options.queues, langs: d.options.languages, locales: php?.locales ?? [],
-    papers: d.options.paper_sizes.map((v) => ({ value: v, label: php?.papers.find((p) => p.value === v)?.label ?? v })),
-    zones: d.options.timezones.map((v) => ({ value: v, label: php?.zones.find((z) => z.value === v)?.label ?? v })),
-    systemPageSize: d.options.system_page_size, hideStaffName: php?.hideStaffName ?? false, forcePasswd: d.must_change_password, notice: php?.notice ?? '', csrf: php?.csrf ?? '',
+    values: profileValues(d), queues: o.queues, langs: o.languages, locales: o.locales,
+    papers: o.paper_sizes.map((v) => ({ value: v, label: t(v) })), zones: o.timezones.map((v) => ({ value: v, label: v.replaceAll('/', ' / ') })),
+    systemPageSize: o.system_page_size, hideStaffName: o.hide_staff_name, forcePasswd: d.must_change_password, notice, csrf: 'session',
   }
 }
 export const saveProfile = async (csrf: string, p: Partial<ProfileValues> & { avatar_code?: string }): Promise<{ ok: boolean; values: ProfileValues }> => {
   if (!live()) return send<{ ok: boolean; values: ProfileValues }>('profilesave', csrf, p)
   const body: Record<string, unknown> = {}
   for (const [k, v] of Object.entries(p)) if (k !== 'avatar_code' && !['id', 'username', 'backend', 'passwd', 'avatar', 'avatarChangeable'].includes(k)) body[PROFILE_KEYS[k] ?? k] = k === 'default_ticket_queue_id' && !v ? null : v
+  if (p.signature !== undefined) {
+    const sent = await dj.pictures(p.signature)
+    body.signature = sent.html
+    body.signature_uploads = sent.tokens
+  }
   const d = await django<DjProfile>('PATCH', '/me/profile', body)
   return { ok: true, values: profileValues(d!) }
 }

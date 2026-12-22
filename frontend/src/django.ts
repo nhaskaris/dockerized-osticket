@@ -60,16 +60,16 @@ export async function django<T>(method: string, path: string, body?: unknown): P
 
 // ---- signing in (the sign-in screen signs in to PHP, then here with the same password) -------------------------
 
-export type DjangoSignIn = 'ok' | 'code' | 'no'
+export type DjangoSignIn = 'ok' | 'code' | { error: string }
 /** Sign in to Django. 'code' = a second factor is asked: answer it with `djangoCode`. Never throws: PHP stays the way in. */
 export async function djangoSignIn(username: string, password: string): Promise<DjangoSignIn> {
-  if (!enabled()) return 'no'
+  if (!enabled()) return { error: '' }
   try {
     await raw('GET', '/auth/config') // sets the CSRF cookie
     const res = await raw('POST', '/auth/sessions', { username, password })
     if (res.status === 201) { session = true; return 'ok' }
-    return res.status === 202 ? 'code' : 'no'
-  } catch { return 'no' }
+    return res.status === 202 ? 'code' : { error: (await problem(res)).message }
+  } catch { return { error: '' } }
 }
 export async function djangoCode(token: string): Promise<boolean> {
   try {
@@ -99,6 +99,31 @@ export async function djangoProviders(): Promise<SsoProvider[]> {
     return res.ok ? ((await res.json()) as { providers?: SsoProvider[] }).providers ?? [] : []
   } catch { return [] }
 }
+export type SignInScreen = { signed_in: boolean; title: string; banner: string; company: string; allow_reset: boolean; logo: string }
+/** What the sign-in screen shows; `null` when the Django backend is not there. */
+export async function djangoScreen(): Promise<SignInScreen | null> {
+  if (!enabled()) return null
+  try {
+    const res = await raw('GET', '/auth/config')
+    return res.ok ? ((await res.json()) as SignInScreen) : null
+  } catch { return null }
+}
+
+/** Open a page of the panel. The sign-in screen and the app share one address, so a change of the part after # reloads. */
+export function enter(url: string): void {
+  const to = new URL(url, location.href)
+  if (to.pathname !== location.pathname) { location.href = to.href; return }
+  history.replaceState(null, '', to.href)
+  location.reload()
+}
+
+/** `php` is the classic panel's sign-out link, when it has a session for this agent too. */
+export async function signOut(php: string): Promise<void> {
+  await djangoSignOut()
+  if (php) location.href = php
+  else enter('/scp/app/#/login')
+}
+
 export async function djangoSignOut(): Promise<void> {
   session = null
   try { // keepalive: the page is leaving for the PHP sign-out

@@ -57,3 +57,46 @@ def test_upload_limits(world):
     Config.objects.create(namespace="core", key="allowed_filetypes", value=".pdf, .png", updated=f.NOW)
     assert c.post("/api/v1/uploads", {"file": SimpleUploadedFile("a.exe", b"MZ")}, format="multipart").status_code == 422
     assert c.post("/api/v1/uploads", {"file": SimpleUploadedFile("a.pdf", b"%PDF")}, format="multipart").status_code == 201
+
+
+def test_signature_pictures_are_kept_and_shown(world):
+    from django.core.files.uploadedfile import SimpleUploadedFile
+    c = login(world["ann"])
+    up = c.post("/api/v1/uploads", {"file": SimpleUploadedFile("logo.png", b"\x89PNG fake", "image/png")}, format="multipart")
+    token = up.json()["results"][0]["token"]
+    key = token.split(".")[1]
+    r = c.patch("/api/v1/me/profile", {"signature": f'<img src="cid:{key}">', "signature_uploads": [token]}, format="json")
+    assert r.status_code == 200, r.content
+    shown = f"/api/v1/me/signature/pictures/{key}"
+    assert shown in r.json()["signature"]
+    assert Attachment.objects.get().type == "S" and world["ann"].__class__.objects.get(pk=world["ann"].pk).signature == f'<img src="cid:{key}">'
+    assert c.get(shown).status_code == 200 and c.get("/api/v1/me/signature/pictures/nothing").status_code == 404
+    again = c.patch("/api/v1/me/profile", {"signature": r.json()["signature"]}, format="json")
+    assert again.status_code == 200 and Attachment.objects.count() == 1
+    assert c.patch("/api/v1/me/profile", {"signature": "<p>text</p>"}, format="json").status_code == 200
+    assert not Attachment.objects.exists()
+
+
+def test_locale_choices_follow_the_enabled_languages(world):
+    options = login(world["ann"]).get("/api/v1/me/profile").json()["options"]
+    codes = {x["code"] for x in options["locales"]}
+    assert "en_GB" in codes and not any(x.startswith("fr") for x in codes)
+
+
+def test_sign_in_screen_without_a_session(world):
+    from rest_framework.test import APIClient
+
+    from osticket.models import Config
+    Config.objects.create(namespace="core", key="allow_pw_reset", value="0", updated=f.NOW)
+    r = APIClient().get("/api/v1/auth/config").json()
+    assert r["allow_reset"] is False and r["logo"] == "" and r["signed_in"] is False
+    assert APIClient().get("/api/v1/auth/logo").status_code == 404
+
+
+def test_a_profile_that_was_never_saved_can_be_sent_back_whole(world):
+    c = login(world["ann"])
+    sent = c.get("/api/v1/me/profile").json()
+    for key in ("id", "username", "avatar", "options", "can_change_password", "must_change_password"):
+        sent.pop(key)
+    r = c.patch("/api/v1/me/profile", sent, format="json")
+    assert r.status_code == 200, r.content
