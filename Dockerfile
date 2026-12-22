@@ -59,6 +59,9 @@ RUN sed -i '/<Directory \/var\/www\/>/,/<\/Directory>/{s/AllowOverride None/Allo
 # Install Gettext extension
 RUN docker-php-ext-install gettext
 
+# Scheduled tasks (the cron daemon is started by the entrypoint)
+COPY --chmod=0644 cron/osticket /etc/cron.d/osticket
+
 # Permissions and entrypoint
 COPY docker-entrypoint.sh /usr/local/bin/
 RUN chmod +x /usr/local/bin/docker-entrypoint.sh

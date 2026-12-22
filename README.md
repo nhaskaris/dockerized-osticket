@@ -40,6 +40,9 @@ docker compose up -d --build
 
 No database or `.env` changes are needed for the hardening update itself.
 
+**Scheduled tasks.** The web container runs `api/cron.php` every 5 minutes (mail fetching, overdue tickets, clean-up,
+webhook retries). Remove any cron job on the server that did this for the container, so mail is not fetched twice.
+
 **Database version.** The database image is MySQL 8.4 (long-term support; MySQL 8.0 no longer gets security fixes).
 An install that still runs 8.0 is upgraded in place by the same `git pull && docker compose up -d --build`: the
 server converts its tables on first start, which takes a few seconds, and there is no way back to 8.0 afterwards.
