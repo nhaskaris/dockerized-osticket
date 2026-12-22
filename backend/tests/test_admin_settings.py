@@ -1,6 +1,7 @@
 import pytest
 
-from osticket.models import Config, Email, Queue
+from api.mail.notices import company
+from osticket.models import Config, Content, Email, Form, FormEntry, FormField, Queue
 from tests import factories as f
 from tests.test_api_ticket_more import login
 
@@ -89,3 +90,21 @@ def test_empty_language_logos_as_php_writes_them(w):
     values = w["c"].get("/api/v1/settings/system").json()["values"]
     assert values["lang_logos"] == {}
     assert put(w, "system", {"lang_logos": values["lang_logos"]}).status_code == 200
+
+
+def test_company_profile_and_default_pages(w):
+    form = Form.objects.create(type="C", flags=0, title="Company", instructions="", name="", notes="",
+                               created=f.NOW, updated=f.NOW)
+    for sort, name in enumerate(("name", "website", "phone", "address")):
+        FormField.objects.create(form=form, flags=0, type="text", label=name, name=name, configuration="", sort=sort,
+                                 hint="", created=f.NOW, updated=f.NOW)
+    pages = {kind: Content.objects.create(type=kind, name=kind, body="x", isactive=1, created=f.NOW, updated=f.NOW).pk
+             for kind in ("landing", "offline", "thank-you")}
+    assert "company_name" in put(w, "pages", {"company_name": " "}).json()["errors"]
+    assert "landing_page_id" in put(w, "pages", {"landing_page_id": pages["offline"]}).json()["errors"]
+    r = put(w, "pages", {"company_name": "HUA", "company_phone": "210", "landing_page_id": pages["landing"]})
+    assert r.status_code == 200, r.content
+    values = r.json()["values"]
+    assert (values["company_name"], values["company_phone"], values["landing_page_id"]) == ("HUA", "210", str(pages["landing"]))
+    put(w, "pages", {"company_name": "HUA 2"})
+    assert FormEntry.objects.filter(object_type="C").count() == 1 and company()["name"] == "HUA 2"

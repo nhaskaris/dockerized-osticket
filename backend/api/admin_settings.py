@@ -19,10 +19,15 @@ from rest_framework.response import Response
 
 from osticket.models import (
     Config,
+    Content,
     Department,
     Email,
     EmailAccount,
     EmailTemplateGroup,
+    Form,
+    FormEntry,
+    FormEntryValue,
+    FormField,
     HelpTopic,
     Queue,
     Schedule,
@@ -74,6 +79,10 @@ def rows(queryset_of, key="pk", none=None):
         out = [{"id": "0", "name": none}] if none else []
         return out + [{"id": str(getattr(o, key)), "name": str(getattr(o, "name", "") or "")} for o in queryset_of()]
     return choices
+
+
+def pages(kind: str):
+    return rows(lambda: Content.objects.filter(type=kind, isactive=1).order_by("name"))
 
 
 def priorities(values):
@@ -228,9 +237,15 @@ GROUPS: dict[str, dict[str, Field]] = {
         "daydatetime_format": text(required=True),
         "schedule_id": pick(rows(lambda: Schedule.objects.order_by("name"), none="None")),
         "system_language": pick(languages, required=True), "max_file_size": number(low=1),
+        "default_storage_bk": pick(pairs(("D", "In the database"))),
         **flags("force_https", "enable_avatars", "enable_richtext", "files_req_auth"),
     },
+    "pages": {name: pick(pages(name.removesuffix("_page_id")), required=True)
+              for name in ("landing_page_id", "offline_page_id", "thank-you_page_id")},
 }
+# the company profile is a form entry, not configuration: setting name -> form field name
+COMPANY = {"company_name": "name", "company_website": "website", "company_phone": "phone",
+           "company_address": "address"}
 ESCAPED = {"helpdesk_url", "helpdesk_title", "allow_iframes", "embedded_domain_whitelist", "acl", "header_color",
            "footer_color", "landing_image_url", "time_format", "date_format", "datetime_format", "daydatetime_format"}
 DEFAULTS = {"alert_email_id": "0", "default_smtp_id": "0", "date_formats": "", "acl_backend": "0"}
@@ -376,6 +391,41 @@ def queue_order(sent: dict, errors: dict) -> dict[int, int]:
         return {}
 
 
+def company_values() -> dict[str, str]:
+    stored_values = dict(FormEntryValue.objects.filter(entry__object_type="C").values_list("field__name", "value"))
+    return {setting: stored_values.get(name) or "" for setting, name in COMPANY.items()}
+
+
+def company_changes(sent: dict, errors: dict) -> dict[str, str]:
+    out = {}
+    for setting, name in COMPANY.items():
+        if setting not in sent:
+            continue
+        value = sent[setting] if sent[setting] is not None else ""
+        if not isinstance(value, str) or len(value) > 1000 or strip_tags(value) != value:
+            errors[setting] = ["Not a valid value"]
+        elif setting == "company_name" and not value.strip():
+            errors[setting] = ["This is required"]
+        else:
+            out[name] = value.strip()
+    return out
+
+
+def write_company(changes: dict[str, str]) -> None:
+    form = Form.objects.filter(type="C").first()
+    if form is None or not changes:
+        return
+    now = timezone.now()
+    entry = FormEntry.objects.filter(form=form, object_type="C").first() or FormEntry.objects.create(
+        form=form, object_id=None, object_type="C", sort=1, created=now, updated=now)
+    for field in FormField.objects.filter(form=form, name__in=changes):
+        found = FormEntryValue.objects.filter(entry=entry, field=field)
+        if not found.update(value=changes[field.name]):
+            FormEntryValue.objects.create(entry=entry, field=field, value=changes[field.name], value_id=None)
+    entry.updated = now
+    entry.save(update_fields=["updated"])
+
+
 def payload(group: str) -> dict:
     config = stored()
     fields = GROUPS[group]
@@ -386,6 +436,8 @@ def payload(group: str) -> dict:
             values["lang_logos"] = json.loads(config.get("lang_logos") or "{}") or {}  # PHP writes [] for none
         except ValueError:
             values["lang_logos"] = {}
+    if group == "pages":
+        values |= company_values()
     options = {name: field.choices(config) for name, field in fields.items() if field.choices}
     if group == "tickets":
         values["queue_order"] = {str(q.pk): q.sort for q in Queue.objects.filter(root="T")}
@@ -401,7 +453,8 @@ class Settings(AdminView):
         fields, sent = GROUPS[group], request.data
         if not isinstance(sent, dict):
             raise Problem(400, "bad-request", "Expected an object")
-        extras = {"system": ("secondary_langs", "lang_logos"), "tickets": ("queue_order",)}.get(group, ())
+        extras = {"system": ("secondary_langs", "lang_logos"), "tickets": ("queue_order",),
+                  "pages": tuple(COMPANY)}.get(group, ())
         errors = {name: ["Unknown setting"] for name in sent if name not in fields and name not in extras}
         values = stored()
         new = {}
@@ -414,9 +467,11 @@ class Settings(AdminView):
         check_alerts(group, new, values, errors)
         order = queue_order(sent, errors) if group == "tickets" else {}
         more = language_extras(sent, errors) if group == "system" else {}
+        company = company_changes(sent, errors) if group == "pages" else {}
         if errors:
             raise Problem(422, "invalid", "Unable to update settings", errors=errors)
         write({k: escape(v) if k in ESCAPED else v for k, v in new.items()} | more)
+        write_company(company)
         for pk, position in order.items():
             Queue.objects.filter(pk=pk, root="T").update(sort=position)
         return Response(payload(group))
