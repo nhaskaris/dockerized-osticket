@@ -4,6 +4,7 @@ import { django, hasSession } from './django'
 import { t } from './i18n'
 import { when } from './when'
 import { agentZone } from './tickets'
+import * as manage from './manageData'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Any = Record<string, any>
@@ -215,11 +216,13 @@ const ERROR_NAMES: Record<string, Record<string, string>> = {
 
 export async function read(route: string, p: Params): Promise<unknown> {
   const run = READ[route]
+  if (route.startsWith('manage')) return (await hasSession()) ? manage.read(route, p) : undefined
   return route in READ && (await hasSession()) ? run!(p) : undefined
 }
 
 export async function write(route: string, body: unknown): Promise<Saved | undefined> {
   const run = WRITE[route]
+  if (route.startsWith('manage')) return (await hasSession()) ? (manage.write(route, body as Any) as Promise<Saved | undefined>) : undefined
   return route in WRITE && (await hasSession()) ? run!(body as Any) : undefined
 }
 
@@ -230,7 +233,8 @@ export async function save(route: string, body: unknown): Promise<{ ok: true; r:
     return r && { ok: true, r }
   } catch (e) {
     const names = ERROR_NAMES[route] ?? {}
-    const errors = Object.entries((e as { errors?: Record<string, string[]> }).errors ?? {}).map(([k, v]) => [names[k] ?? k, ([] as string[]).concat(v)[0] ?? ''])
+    const res = route.split('&res=')[1]
+    const errors = Object.entries((e as { errors?: Record<string, string[]> }).errors ?? {}).map(([k, v]) => [res ? manage.errorName(res, k) : names[k] ?? k, ([] as string[]).concat(v)[0] ?? ''])
     return { ok: false, message: e instanceof Error ? e.message : String(e), errors: Object.fromEntries(errors) }
   }
 }
