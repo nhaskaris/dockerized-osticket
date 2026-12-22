@@ -57,7 +57,7 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 |
 +-- Database rights          api/grants.py (the one list), manage.py check_grants [--sql|--warn], tools/apply-grants.sh
 +-- Data model               osticket/models/  (every ost_ table; LegacyForeignKey: 0 = none, write None not 0)
-+-- Tests                    tests/  (sqlite via config.settings_test; 560 passing)
++-- Tests                    tests/  (sqlite via config.settings_test; 573 passing)
 ```
 
 ## Users and organizations
@@ -85,10 +85,12 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 - Settings (`GET`/`PUT /settings/{group}`: kb, agents, users, tasks, emails, tickets, system): only the values sent
   change; choices, recipients of an active alert and the ACL lock-out are checked.
 - SLA plans, banned addresses, API keys (with rotation) and site pages: `/sla-plans`, `/ban-rules`, `/api-keys`,
-  `/pages`, each with `form`, `{id}` and `bulk`. Images placed in a page body are not tracked as attachments yet.
+  `/pages`, each with `form`, `{id}` and `bulk`. Pictures in a page body are kept as its attachments.
 - Help topics, ticket filters, system e-mail addresses (with mailbox and SMTP settings), e-mail template sets and
-  webhooks: `/help-topics`, `/ticket-filters`, `/emails`, `/template-sets`, `/webhooks`. Not yet: stock template texts
-  for a message a set has not saved, and testing a mailbox connection when it is saved.
+  webhooks: `/help-topics`, `/ticket-filters`, `/emails`, `/template-sets`, `/webhooks`. A message a set has not saved
+  shows and sends osTicket's own text. `/emails/{id}/test` sends a test message and `/emails/{id}/mailbox-check` signs
+  in to the saved mailbox.
+- Company profile and default pages (`/settings/pages`); attachments are stored in the database.
 - Administrators only: agents, teams, roles and departments (list, view, add, edit, bulk actions), CSV export of agents and
   of a department's members.
 - One active administrator always remains; nobody can disable or delete their own account.
@@ -107,19 +109,19 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
   nothing tested yet on a large or migrated database or with non-UTC database time zones.
 
 **Tickets, tasks and sign-in**
-- Tasks: nothing flags a task overdue or sends the overdue alert (the overdue worker only handles tickets).
+- Overdue tasks are flagged and alerted by the overdue worker (new: the PHP panel never did). Tasks already more than
+  a day late are flagged without mail.
 - Queue editor routes (admin): `/queues/{id}`, `POST/PATCH /queues`, `/queues/preview`, columns and sorts.
-- Queue criteria not supported yet (custom-form fields, date comparisons other than periods): those queues answer 422.
-  Keywords use `LIKE`, not osTicket's search index. Custom-form columns in the CSV export come out empty.
+- Queue criteria on dates typed into custom fields or on related-record columns answer 422. Keywords use `LIKE`
+  (words and "quoted phrases"), so results are not ranked as with osTicket's search index.
 - Sign-in: `PATCH /me` language; agents with LDAP/SSO or a forced password change still get
   `403 sign-in-not-supported`.
 - Gaps in built routes: italics print upright in the PDF.
 
 **Areas not started**
 - Issues (~9): CRUD, updates, notification tests, services.
-- Rest of admin: company profile settings (`/settings/pages`), attachment storage choice, logo, schedules, custom lists
-  and fields, e-mail authentication (passwords, OAuth), outgoing test mail, plugins, queue editor, diagnostics, audit
-  export (plugin in `plugins/audit.phar`).
+- Rest of admin: logos and backdrop, schedules, custom lists and fields, e-mail authentication (passwords, OAuth),
+  plugins, queue editor, diagnostics, audit export (plugin in `plugins/audit.phar`).
 - Client portal (27): home, pages, public KB, sign-in/register, profile, tickets, open a ticket, status check. (The
   collaborator notice only fires for portal/API messages, so it stays inert until then.)
 
