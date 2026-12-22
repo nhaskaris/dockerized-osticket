@@ -72,7 +72,24 @@ export const fetchCounts = async (fresh = false): Promise<Record<string, string>
   return (await get<{ counts: Record<string, string> }>({ r: 'counts', fresh: fresh ? 1 : undefined })).counts
 }
 let auditOn = false
-export const fetchShell = () => get<Shell>({ r: 'shell' }).then((shell) => {
+const TAB_NAMES: Record<string, () => [string, string]> = {
+  dashboard: () => [t('Dashboard'), t('Agent Dashboard')], users: () => [t('Users'), t('User Directory')], tasks: () => [t('Tasks'), t('Task Queue')],
+  tickets: () => [t('Tickets'), t('Ticket Queue')], kbase: () => [t('Knowledgebase'), t('Knowledgebase')], issues: () => [t('Issues'), t('Issues & System Status')],
+}
+type DjShell = Pick<Shell, 'logo' | 'name' | 'admin' | 'force'> & { language: string; nav: Shell['nav']; logo_dark: string; first_name: string; languages: Shell['langs']; can_create: boolean; kb_manage: boolean; kb_canned: boolean }
+async function shellData(): Promise<Shell> {
+  const d = await django<DjShell>('GET', '/me/shell')
+  if (!d) return get<Shell>({ r: 'shell' })
+  // the sign-out link and the token of what still runs on PHP come from its own session, while there is one
+  const php = await get<Shell>({ r: 'shell' }).catch(() => null)
+  return {
+    nav: d.nav.map((n) => { const [name, title] = TAB_NAMES[n.id]?.() ?? [n.name, n.title]; return { ...n, name, title, active: n.id === 'tickets' } }),
+    logo: d.logo, logoDark: d.logo_dark, name: d.name, firstName: d.first_name, admin: d.admin, force: d.force, langs: d.languages, lang: d.language,
+    canCreate: d.can_create, kbManage: d.kb_manage, kbCanned: d.kb_canned,
+    audit: php?.audit, logout: php?.logout ?? '/scp/login.php', csrf: php?.csrf ?? 'session',
+  }
+}
+export const fetchShell = () => shellData().then((shell) => {
   auditOn = !!shell.audit
   void dj.agentZone(shell.lang)
   return shell
