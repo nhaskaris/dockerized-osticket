@@ -25,6 +25,9 @@ TABLES: dict[str, tuple[str, ...]] = {
     "form_entry": ALL_WRITES,
     "form_entry_values": ALL_WRITES,
     "lock": ALL_WRITES,
+    "note": ("INSERT",),
+    "organization": ALL_WRITES,
+    "organization__cdata": ALL_WRITES,
     "queue": ALL_WRITES,
     "queue_columns": ("DELETE",),
     "queue_config": ("DELETE",),
@@ -43,8 +46,10 @@ TABLES: dict[str, tuple[str, ...]] = {
     "thread_referral": ("INSERT", "DELETE"),
     "ticket": ALL_WRITES,
     "ticket__cdata": ALL_WRITES,
-    "user": ("INSERT", "UPDATE"),
-    "user_email": ("INSERT",),
+    "user": ALL_WRITES,
+    "user__cdata": ALL_WRITES,
+    "user_account": ALL_WRITES,
+    "user_email": ALL_WRITES,
     "webhook_delivery": ALL_WRITES,
 }
 

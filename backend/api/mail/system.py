@@ -12,7 +12,7 @@ from osticket.models import Content, Staff
 from . import smtp
 from .alerts import alert_sender
 from .messageid import message_id
-from .notices import config, full_name
+from .notices import company, config, full_name
 from .render import NameValue, render
 from .text import html_to_text
 
@@ -25,23 +25,33 @@ def base_url() -> str:
 
 def send_template(staff: Staff, content_type: str, extra: dict) -> bool:
     """Render the page template of this type for the agent and send it from the alert (or default) address."""
+    scope = {"staff": {"name": NameValue(full_name(staff))}, **extra}
+    return _send(content_type, full_name(staff), staff.email, staff.pk, "S", scope)
+
+
+def send_to_user(user, content_type: str, extra: dict) -> bool:
+    """The same for an end user; `user` needs pk, name and email."""
+    scope = {"user": {"name": NameValue(user.name)}, **extra}
+    return _send(content_type, user.name, user.email, user.pk, "U", scope)
+
+
+def _send(content_type: str, name: str, address: str, pk: int, utype: str, extra: dict) -> bool:
     sender = alert_sender()
     template = (Content.objects.filter(type=content_type, isactive=1).first()
                 or Content.objects.filter(type=content_type).first())
-    if not settings.OST_MAIL_ENABLED or sender is None or template is None or not staff.email:
-        log.error("The %s mail to agent %s was not sent: no mail sending, address or template", content_type, staff.pk)
+    if not settings.OST_MAIL_ENABLED or sender is None or template is None or not address:
+        log.error("The %s mail to %s %s was not sent: no mail sending, address or template", content_type, utype, pk)
         return False
-    who = NameValue(full_name(staff))
-    scope = {"url": base_url(), "staff": {"name": who}, "recipient": {"name": who}, **extra}
+    scope = {"url": base_url(), "company": company(), "recipient": {"name": NameValue(name)}, **extra}
     body = render(template.body, scope, is_html=True)
     message = EmailMessage()
     message["From"] = formataddr((sender.name, sender.email))
-    message["To"] = formataddr((full_name(staff), staff.email))
+    message["To"] = formataddr((name, address))
     message["Subject"] = " ".join(render(template.name, scope, is_html=False).split())
     message["Date"] = formatdate(localtime=False)
-    message["Message-ID"] = f"<{message_id(sender.email, utype='S', user_id=staff.pk, entry_id=0, thread_id=0)}>"
+    message["Message-ID"] = f"<{message_id(sender.email, utype=utype, user_id=pk, entry_id=0, thread_id=0)}>"
     message["X-Mailer"] = "osTicket Mailer"
     message["Auto-Submitted"] = "auto-generated"
     message.set_content(html_to_text(body))
     message.add_alternative(body, subtype="html")
-    return smtp.send(sender.pk, message, [staff.email], sender.email)
+    return smtp.send(sender.pk, message, [address], sender.email)

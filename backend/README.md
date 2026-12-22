@@ -458,6 +458,14 @@ PHP sessions is needed; agents get their Argon2 hash at their first sign-in afte
 reads Argon2 (`class.passwd.php`) only matters while both run during development, or if the switch has to be rolled
 back to the PHP site.
 
+## Users and organizations
+
+`api/users.py`, `api/organizations.py`, shared helpers in `api/directory.py`; views in `user_views.py` and
+`organization_views.py`. Routes: `/users` (list, add, `/export`, `/import`, `/form`), `/users/{id}` (read, edit, delete),
+`/users/{id}/account` (POST register, PUT edit, PATCH lock), `/password-reset`, `/activation`, `/organization`, `/notes`;
+`/organizations` (list, add, `/lookup`, `/form`), `/organizations/{id}` (read, edit, delete), `/users`, `/notes`.
+Bulk actions of the PHP screen are one request per user. The access mails link to the PHP portal's `pwreset.php`.
+
 ## Checks (also run by GitHub on every change and weekly)
 
 ```bash

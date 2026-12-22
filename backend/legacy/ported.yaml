@@ -57,24 +57,24 @@ staff:taskset: {status: ported, where: 'api/task_views.py: TaskFields'}
 staff:taskfields: {status: ported, where: 'api/task_views.py: TaskFields'}
 staff:taskbulk: {status: ported, where: 'api/task_views.py: TaskBulk'}
 staff:taskprint: {status: ported, where: 'api/task_views.py: TaskPrint'}
-staff:userlist: {status: todo}
-staff:user: {status: todo}
-staff:useradd: {status: todo}
-staff:userset: {status: todo}
-staff:useraccount: {status: todo}
-staff:useract: {status: todo}
-staff:userorg: {status: todo}
-staff:usernote: {status: todo}
-staff:userimport: {status: todo}
-staff:orgs: {status: todo}
-staff:orglist: {status: todo}
-staff:org: {status: todo}
-staff:orgnew: {status: todo}
-staff:orgadd: {status: todo}
-staff:orgset: {status: todo}
-staff:orgact: {status: todo}
-staff:orgusers: {status: todo}
-staff:orgnote: {status: todo}
+staff:userlist: {status: ported, where: 'api/user_views.py: UserList'}
+staff:user: {status: ported, where: 'api/user_views.py: UserDetail'}
+staff:useradd: {status: ported, where: 'api/user_views.py: UserList'}
+staff:userset: {status: ported, where: 'api/user_views.py: UserDetail'}
+staff:useraccount: {status: ported, where: 'api/user_views.py: UserAccountView'}
+staff:useract: {status: ported, where: 'api/user_views.py: UserAccountView; api/user_views.py: UserPasswordReset; api/user_views.py: UserDetail'}
+staff:userorg: {status: ported, where: 'api/user_views.py: UserOrganization'}
+staff:usernote: {status: ported, where: 'api/user_views.py: UserNotes'}
+staff:userimport: {status: ported, where: 'api/user_views.py: UserImport'}
+staff:orgs: {status: ported, where: 'api/organization_views.py: OrganizationLookup'}
+staff:orglist: {status: ported, where: 'api/organization_views.py: OrganizationList'}
+staff:org: {status: ported, where: 'api/organization_views.py: OrganizationDetail'}
+staff:orgnew: {status: ported, where: 'api/organization_views.py: OrganizationForm'}
+staff:orgadd: {status: ported, where: 'api/organization_views.py: OrganizationList'}
+staff:orgset: {status: ported, where: 'api/organization_views.py: OrganizationDetail'}
+staff:orgact: {status: ported, where: 'api/organization_views.py: OrganizationDetail'}
+staff:orgusers: {status: ported, where: 'api/organization_views.py: OrganizationUsers; api/organization_views.py: OrganizationUser'}
+staff:orgnote: {status: ported, where: 'api/organization_views.py: OrganizationNotes'}
 staff:kb: {status: todo}
 staff:catlist: {status: todo}
 staff:cat: {status: todo}
