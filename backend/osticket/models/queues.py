@@ -42,7 +42,7 @@ class QueueColumns(LegacyModel):
     pk = models.CompositePrimaryKey("queue", "column", "staff")
     queue = models.ForeignKey("Queue", on_delete=models.DO_NOTHING, db_constraint=False, db_column="queue_id", related_name="+")
     column = models.ForeignKey("QueueColumn", on_delete=models.DO_NOTHING, db_constraint=False, db_column="column_id", related_name="+")
-    staff = models.ForeignKey("Staff", on_delete=models.DO_NOTHING, db_constraint=False, db_column="staff_id", related_name="+")
+    staff = LegacyForeignKey("Staff", db_column="staff_id", null=False)  # 0: the columns everyone sees
     bits = models.PositiveIntegerField()
     sort = models.PositiveIntegerField()
     heading = models.CharField(max_length=64, blank=True, null=True)

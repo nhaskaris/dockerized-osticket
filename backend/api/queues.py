@@ -300,7 +300,8 @@ def _custom(field: FormField, method: str, value) -> Q:
 
     empty = (Q(values__value__isnull=True) | Q(values__value="")) & Q(values__value_id__isnull=True)
     if method in ("set", "nset"):
-        return having(~empty) if method == "set" else ~having(~empty)
+        ticked = having(Q(values__value="1") if field.type == "bool" else ~empty)
+        return ticked if method == "set" else ~ticked
     if method in ("includes", "!includes"):
         any_of = Q(pk__in=[])
         for key in _members(value):

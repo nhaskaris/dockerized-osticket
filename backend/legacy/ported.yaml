@@ -18,7 +18,7 @@ staff:profile: {react: moved, status: ported, where: 'api/profile.py: Profile'}
 staff:profilesave: {react: moved, status: ported, where: 'api/profile.py: Profile'}
 staff:profilepasswd: {react: moved, status: ported, where: 'api/views.py: MePassword'}
 staff:profileavatar: {react: moved, status: ported, where: 'api/profile.py: Avatar'}
-staff:queues: {react: moved, status: ported, where: 'api/queue_views.py: Queues'}
+staff:queues: {react: moved, status: ported, where: 'api/admin_queues.py: QueuesRoot'}
 staff:counts: {react: moved, status: ported, where: 'api/queue_views.py: QueueCounts'}
 staff:tickets: {status: ported, where: 'api/ticket_views.py: TicketCollection'}
 staff:searchopts: {react: moved, status: ported, where: 'api/queue_views.py: SearchOptions'}
@@ -148,21 +148,21 @@ staff:managelistitem: {status: ported, where: 'api/admin_lists.py: ListItemDetai
 staff:managesavelistitem: {status: ported, where: 'api/admin_lists.py: ListItems; api/admin_lists.py: ListItemDetail'}
 staff:managelistitemsmass: {status: ported, where: 'api/admin_lists.py: ListItemsBulk'}
 staff:managelistimport: {status: ported, where: 'api/admin_lists.py: ListItemsImport'}
-staff:managelogoupload: {status: todo}
-staff:managelogodelete: {status: todo}
+staff:managelogoupload: {status: ported, where: 'api/admin_logos.py: Logos'}
+staff:managelogodelete: {status: ported, where: 'api/admin_logos.py: Logos'}
 staff:manageplugininstall: {status: todo}
 staff:manageplugininstance: {status: todo}
 staff:managepluginsaveinstance: {status: todo}
 staff:managepluginmass: {status: todo}
 staff:managetemplate: {status: ported, where: 'api/admin_mail.py: Template'}
 staff:managesavetemplate: {status: ported, where: 'api/admin_mail.py: Template'}
-staff:managequeueitem: {status: todo}
-staff:managequeuesave: {status: todo}
-staff:managequeuepreview: {status: todo}
-staff:managequeuecolumn: {status: todo}
-staff:managequeuesavecolumn: {status: todo}
-staff:managequeuesort: {status: todo}
-staff:managequeuesavesort: {status: todo}
+staff:managequeueitem: {status: ported, where: 'api/admin_queues.py: QueueItem'}
+staff:managequeuesave: {status: ported, where: 'api/admin_queues.py: QueuesRoot; api/admin_queues.py: QueueItem'}
+staff:managequeuepreview: {status: ported, where: 'api/admin_queues.py: QueuePreview'}
+staff:managequeuecolumn: {status: ported, where: 'api/admin_queues.py: ColumnDefinition'}
+staff:managequeuesavecolumn: {status: ported, where: 'api/admin_queues.py: ColumnDefinition'}
+staff:managequeuesort: {status: ported, where: 'api/admin_queues.py: SortDefinition'}
+staff:managequeuesavesort: {status: ported, where: 'api/admin_queues.py: SortDefinition'}
 staff:upgradestate: {status: retired}
 staff:upgradeprereq: {status: retired}
 staff:upgradestep: {status: retired}

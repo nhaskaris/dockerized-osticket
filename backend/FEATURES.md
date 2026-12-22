@@ -57,7 +57,7 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 |
 +-- Database rights          api/grants.py (the one list), manage.py check_grants [--sql|--warn], tools/apply-grants.sh
 +-- Data model               osticket/models/  (every ost_ table; LegacyForeignKey: 0 = none, write None not 0)
-+-- Tests                    tests/  (sqlite via config.settings_test; 581 passing)
++-- Tests                    tests/  (sqlite via config.settings_test; 585 passing)
 ```
 
 ## Users and organizations
@@ -96,6 +96,10 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 - Custom forms and the property fields of lists (`/forms`): add, change and remove fields, and the settings of each
   field (`/forms/{formId}/fields/{id}/configuration`: visible, required, editable, help text, per-type options). A
   field with answers is only taken off its form. The PHP panel's flat search table is not rebuilt when fields change.
+- Queue editor (`/queues`, `/queues/form`, `/queues/preview`, `/queues/bulk`, column and sort definitions). Only criteria
+  the ticket search can evaluate are offered; others already in a queue are kept. Dates typed into custom fields cannot
+  be searched.
+- Logos and login backdrops (`/settings/logo`): upload, choose which one each place uses, delete.
 - Business hour and holiday schedules (`/schedules`, entries, clone, `/schedules/{id}/diagnostic`).
 - Administrators only: agents, teams, roles and departments (list, view, add, edit, bulk actions), CSV export of agents and
   of a department's members.
@@ -106,7 +110,7 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 - System logs (filter, read, delete), information page (versions, database size, language packs), check for a new release.
 - Asset Manager: JPG, PNG, GIF and WebP images in the site's `/images/` folder, at most 5 MB each.
 
-## Not done yet (59 of 189 routes todo, 126 ported, 4 retired, see `legacy/ported.yaml`; `legacy/rest-map.yaml` is the full checklist)
+## Not done yet (50 of 189 routes todo, 135 ported, 4 retired, see `legacy/ported.yaml`; `legacy/rest-map.yaml` is the full checklist)
 
 **Run it for real**
 - Cron plugin signals (service health checks, update check) come with the issues and admin areas; `ensureCdataTables`
@@ -117,7 +121,6 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 **Tickets, tasks and sign-in**
 - Overdue tasks are flagged and alerted by the overdue worker (new: the PHP panel never did). Tasks already more than
   a day late are flagged without mail.
-- Queue editor routes (admin): `/queues/{id}`, `POST/PATCH /queues`, `/queues/preview`, columns and sorts.
 - Queue criteria on dates typed into custom fields or on related-record columns answer 422. Keywords use `LIKE`
   (words and "quoted phrases"), so results are not ranked as with osTicket's search index.
 - Sign-in: `PATCH /me` language; agents with LDAP/SSO or a forced password change still get
@@ -126,8 +129,7 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 
 **Areas not started**
 - Issues (~9): CRUD, updates, notification tests, services.
-- Rest of admin: logos and backdrop, e-mail authentication (passwords, OAuth),
-  plugins, queue editor, diagnostics, audit export (plugin in `plugins/audit.phar`).
+- Rest of admin: e-mail authentication (passwords, OAuth), plugins, diagnostics, audit export (plugin in `plugins/audit.phar`).
 - Client portal (27): home, pages, public KB, sign-in/register, profile, tickets, open a ticket, status check. (The
   collaborator notice only fires for portal/API messages, so it stays inert until then.)
 

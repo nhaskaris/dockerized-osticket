@@ -186,6 +186,7 @@ def csv_rows(tickets: list[Ticket], staff: Staff, paths: list[str] | None = None
             "reopen_count": extra["reopen"].get(t.pk, 0), "attachment_count": extra["attachments"].get(t.pk, 0),
             "task_count": extra["tasks"].get(t.pk, 0),
         }
+        values["assignee"] = values["staff_id"] or values["team_id"]
         yield [values[path] if path in values else custom.get(path, {}).get(t.pk, "")
                for path in (paths or [p for p, _ in FIELDS])]
 

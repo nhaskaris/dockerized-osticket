@@ -35,7 +35,7 @@ def test_only_what_is_sent_changes(w):
     assert (config("enable_kb"), config("restrict_kb"), config("enable_premade")) == ("1", "0", None)
     assert put(w, "kb", {"enable_kb": "yes"}).status_code == 422
     assert put(w, "kb", {"helpdesk_title": "x"}).status_code == 422
-    assert put(w, "logo", {}).status_code == 404
+    assert put(w, "nothing", {}).status_code == 404
 
 
 def test_choices_and_numbers_are_checked(w):
