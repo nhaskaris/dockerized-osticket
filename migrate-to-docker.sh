@@ -608,7 +608,7 @@ ${BOLD}Cutover${NC}
     It stops the old web server and lets the Docker site answer on the port the old site used, so your proxy / DNS / address stay the same.
     It also turns the Docker copy's cron on. Check the public address afterwards (log in, also through Keycloak).
     (Manual alternative: point your proxy at http://127.0.0.1:$port, then in $REPO:  sed -i '/^OST_DISABLE_CRON=/d' .env && docker compose up -d)
- 4. Move mail piping / external cron jobs to the container:  docker compose exec web php /var/www/html/api/cron.php
+ 4. The container runs cron.php itself every 5 minutes. Point mail piping at the container, and remove the old cron.php jobs.
  5. From now on update it like any Docker install, in $REPO:  git pull && docker compose up -d --build
  6. Keep the old install and the backups ($BACKUP_DIR) for at least a week.
 
@@ -725,7 +725,7 @@ do_cutover() {
 ${BOLD}Done. Check it now${NC}
   • open the public address, log in (Keycloak too), open a ticket and an attachment
   • send a test reply and check that mail arrives; check that incoming mail creates a ticket
-  • move any mail piping / external cron jobs of the old site to the container ("docker compose exec web php /var/www/html/api/cron.php")
+  • move any mail piping of the old site to the container, and remove its cron.php jobs (the container runs its own)
   • update later with:  cd $REPO && git pull && docker compose up -d --build
   • undo everything:   $0 --rollback   (data entered in the Docker site since now stays only there)
 MSG
