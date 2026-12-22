@@ -1,15 +1,20 @@
 import hashlib
+from pathlib import Path
 
 import pytest
+from django.core.files.uploadedfile import SimpleUploadedFile
 
-from api import filters
+from api import filters, stock_templates
+from api.mail import notices
 from osticket.models import (
     ApiKey,
+    Attachment,
     Config,
     Content,
     Department,
     EmailAccount,
     EmailTemplate,
+    File,
     Filter,
     FilterAction,
     FilterRule,
@@ -202,3 +207,26 @@ def test_system_addresses_and_their_mailboxes(w):
     d = Department.objects.get()
     assert d.email_id == main and not d.autoresp_email_id and not EmailAccount.objects.exists()
     assert post(w, "emails/bulk", {"ids": [main], "action": "disable"}).status_code == 422
+
+
+def test_unsaved_messages_show_and_send_the_stock_text(w, settings, tmp_path):
+    pk = add(w, "template-sets", {"name": "Fresh"})["values"]["id"]
+    r = w["c"].get(f"/api/v1/template-sets/{pk}/templates/ticket.overdue").json()
+    assert not r["saved"] and r["values"]["subject"] == "Stale Ticket Alert" and "%{ticket.number}" in r["values"]["body"]
+    Department.objects.update(tpl=pk)
+    found = notices.template_for(Department.objects.get(), "task.overdue.alert")
+    assert found.subject == "Stale Task Alert" and found.pk is None
+    settings.OST_LANGUAGES_DIR = str(Path(__file__).resolve().parents[2] / "languages")
+    assert stock_templates.stock("el", "ticket.overdue")[0] != "Stale Ticket Alert"
+
+
+def test_pictures_in_a_page_are_kept_and_shown(w, settings):
+    png = SimpleUploadedFile("dot.png", b"\\x89PNG\\r\\n\\x1a\\n" + b"0" * 20, content_type="image/png")
+    token = w["c"].post("/api/v1/uploads", {"file": png}).json()["results"][0]
+    key = File.objects.get().key
+    out = add(w, "pages", {"name": "Pic", "body": f'<p>Logo <img src="cid:{key}"></p>', "new_files": [token["token"]]})
+    pk, picture = out["values"]["id"], Attachment.objects.get(type="P")
+    url = f"/api/v1/pages/{pk}/attachments/{picture.pk}"
+    assert picture.inline and url in out["values"]["body"] and w["c"].get(url).status_code == 200
+    patch(w, f"pages/{out['values']['id']}", {"body": out["values"]["body"]})
+    assert f"cid:{key}" in Content.objects.get(name="Pic").body and Attachment.objects.filter(type="P").count() == 1

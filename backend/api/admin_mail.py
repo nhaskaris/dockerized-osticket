@@ -25,6 +25,7 @@ from .admin_settings import installed_languages
 from .directory import invalid
 from .languages import describe
 from .problems import Problem
+from .stock_templates import stock
 from .webhooks import EVENT_COLUMNS, topic_ids
 
 TEMPLATE_GROUPS = {
@@ -201,10 +202,9 @@ class Template(AdminView):
         return group, EmailTemplate.objects.filter(tpl=group, code_name=name).first()
 
     def answer(self, group, name: str, template) -> Response:
+        subject, body = (template.subject, template.body) if template else stock(group.lang, name) or ("", "")
         return Response({"set": {"id": group.pk, "name": group.name}, "code": name, "name": TEMPLATE_CODES[name],
-                         "saved": template is not None,
-                         "values": {"subject": template.subject if template else "",
-                                    "body": template.body if template else ""}})
+                         "saved": template is not None, "values": {"subject": subject, "body": body}})
 
     def get(self, request, pk: int, name: str):
         group, template = self.find(pk, name)

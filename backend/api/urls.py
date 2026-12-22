@@ -48,6 +48,7 @@ urlpatterns = [
     path("saved-searches", queue_views.SavedSearches.as_view(), name="saved-searches"),
     path("saved-searches/<int:search_id>", queue_views.SavedSearchItem.as_view(), name="saved-search"),
     path("template-sets/<int:pk>/templates/<str:name>", admin_mail.Template.as_view(), name="template"),
+    path("pages/<int:pk>/attachments/<int:attachment_id>", admin_manage.PageAttachment.as_view(), name="page-attachment"),
     path("api-keys/<int:pk>/rotate", admin_manage.ApiKeyRotate.as_view(), name="api-key-rotate"),
     *(route for name in admin_manage.RESOURCES for route in (
         path(name, admin_manage.ResourceList.as_view(), {"resource": name}, name=name),

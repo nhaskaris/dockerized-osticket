@@ -17,7 +17,7 @@ from rest_framework.response import Response
 
 from osticket.models import ApiKey, Config, Content, Department, FilterRule, HelpTopic, Schedule, Sla, Ticket
 
-from . import banlist, richtext
+from . import banlist, kb_files, richtext
 from .admin_common import AdminView, BulkInput, clean_name, each, validated
 from .directory import invalid
 from .lookups import active_departments
@@ -292,6 +292,18 @@ class ApiKeys(Resource):
         return {"secret": secret, "prefix": k.key_prefix, "previous_key_until": k.old_until}
 
 
+PAGE_FILES = "P"  # the attachment type of a site page
+
+
+def page_base(pk: int) -> str:
+    return f"/api/v1/pages/{pk}"
+
+
+class PageAttachment(AdminView):
+    def get(self, request, pk: int, attachment_id: int):
+        return kb_files.serve(PAGE_FILES, pk, attachment_id)
+
+
 class Pages(Resource):
     model = Content
     unknown = "Unknown or invalid site page"
@@ -302,6 +314,10 @@ class Pages(Resource):
         is_active = serializers.BooleanField(required=False)
         body = serializers.CharField(required=False, allow_blank=True, max_length=1_000_000)
         notes = serializers.CharField(required=False, allow_blank=True, max_length=65535)
+        new_files = serializers.ListField(required=False, child=serializers.CharField(max_length=200))
+
+    def details(self, p) -> dict:
+        return {"files": kb_files.listed(PAGE_FILES, p.pk, page_base(p.pk))} if p else {}
 
     def queryset(self):
         return Content.objects.filter(type__in=PAGE_TYPES)
@@ -317,7 +333,8 @@ class Pages(Resource):
 
     def values(self, p) -> dict:
         return {"name": p.name if p else "", "type": p.type if p else "other", "is_active": bool(p.isactive) if p else True,
-                "body": p.body if p else "", "notes": (p.notes or "") if p else ""}
+                "body": kb_files.viewable(p.body, PAGE_FILES, p.pk, page_base(p.pk)) if p else "",
+                "notes": (p.notes or "") if p else ""}
 
     def options(self) -> dict:
         return {"type": choices(PAGE_TYPES.items())}
@@ -335,9 +352,11 @@ class Pages(Resource):
         obj = obj or Content(created=now)
         obj.name, obj.type, obj.isactive = name, values["type"], int(values["is_active"])
         if "body" in data:
-            obj.body = richtext.clean(values["body"])
+            obj.body = kb_files.stored(data["body"], PAGE_FILES, obj.pk, page_base(obj.pk)) if obj.pk else richtext.clean(data["body"])
         obj.notes, obj.updated = self.note(values["notes"]), now
         obj.save()
+        if "body" in data or data.get("new_files"):
+            kb_files.save(PAGE_FILES, obj.pk, [obj.body], data.get("new_files") or [], None)
         return obj
 
     def set_enabled(self, pk: int, on: bool) -> None:
@@ -351,6 +370,7 @@ class Pages(Resource):
         p = self.find(pk)
         if p.pk in self.used():
             raise Problem(409, "in-use", "The page is in use")
+        kb_files.delete(PAGE_FILES, p.pk)
         p.delete()
 
 

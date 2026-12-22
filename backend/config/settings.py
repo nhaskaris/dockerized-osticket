@@ -73,6 +73,8 @@ REQUIRE_AGENT_2FA = env_bool("BACKEND_REQUIRE_2FA", True)
 OST_SMTP_VERIFY_CERT = env_bool("OST_SMTP_VERIFY_CERT", True)
 # osTicket language packs (<code>.phar) and the list of texts the React code uses (empty: every text)
 OST_LANGUAGES_DIR = os.environ.get("OST_LANGUAGES_DIR", "/languages")
+OST_STOCK_DIR = os.environ.get(
+    "OST_STOCK_DIR", str(BASE_DIR.parent / "osTicket/upload/include/i18n/en_US/templates"))
 OST_STRINGS_FILE = os.environ.get("OST_STRINGS_FILE", "")
 # the site's /images/ folder, shared with the web container (Asset Manager); empty = not available
 OST_ASSETS_DIR = os.environ.get("OST_ASSETS_DIR", "")

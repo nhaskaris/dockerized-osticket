@@ -32,6 +32,7 @@ x-backend-base: &backend
       - OST_MAIL_ENABLED=${BACKEND_MAIL_ENABLED:-1}
       - OST_ROOT_PATH=${BACKEND_ROOT_PATH:-}
       - OST_ASSETS_DIR=/assets
+      - OST_STOCK_DIR=/stock-templates
       - DB_HOST=db
       - DB_NAME=${MYSQL_DATABASE}
       - DB_USER=${BACKEND_DB_USER:?set BACKEND_DB_USER in .env}
@@ -42,6 +43,8 @@ x-backend-base: &backend
       - osticket_config:/var/osticket-config:ro
       # the language packs (<code>.phar) that GET /translations reads
       - ./languages:/languages:ro
+      # the stock e-mail texts, for messages a template set has not saved
+      - ./osTicket/upload/include/i18n/en_US/templates:/stock-templates:ro
       # the site's /images/ (Asset Manager), and the version number for the update check
       - osticket_images:/assets
       - ./osTicket/upload/include/fork-version.txt:/fork-version.txt:ro

@@ -24,6 +24,7 @@ from osticket.models import (
 )
 
 from .. import files
+from ..stock_templates import stock
 from . import smtp
 from .messageid import access_token, message_id
 from .render import NameValue, Raw, render
@@ -51,7 +52,12 @@ def company() -> dict:
 def template_for(dept: Department | None, code: str) -> EmailTemplate | None:
     group_id = (dept.tpl_id if dept and dept.tpl_id else None) or int(config("default_template_id", "0") or 0)
     group = EmailTemplateGroup.objects.filter(pk=group_id).first()
-    return EmailTemplate.objects.filter(tpl=group, code_name=code).first() if group else None
+    if group is None:
+        return None
+    saved = EmailTemplate.objects.filter(tpl=group, code_name=code).first()
+    if saved or not (texts := stock(group.lang, code)):
+        return saved
+    return EmailTemplate(tpl=group, code_name=code, subject=texts[0], body=texts[1])
 
 
 def sending_address(dept: Department | None) -> Email | None:
