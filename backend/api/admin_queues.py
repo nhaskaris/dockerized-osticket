@@ -70,7 +70,7 @@ def load(text: str | None, default):
 def custom_fields() -> dict[str, FormField]:
     found = FormField.objects.filter(form__type="T").exclude(name__in=("subject", "priority"))
     return {f"cdata__{f.name or f'field_{f.pk}'}": f for f in found.order_by("sort", "pk")
-            if f.type not in ("datetime", "files", "thread", "break", "info")}
+            if f.type not in ("files", "thread", "break", "info")}
 
 
 def field_choices(field: FormField) -> list[dict]:
@@ -118,6 +118,8 @@ def searchable(staff) -> dict[str, dict]:
             add(path, label, CHOICE_METHODS, field_choices(field))
         elif field.type in ("text", "memo", "phone"):
             add(path, label, TEXT_METHODS)
+        elif field.type == "datetime":
+            add(path, label, DATE_METHODS)
     return out
 
 

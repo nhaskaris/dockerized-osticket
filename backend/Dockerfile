@@ -9,7 +9,7 @@ RUN python -m venv /venv && /venv/bin/pip install --no-cache-dir --require-hashe
 
 # Stage 2: runtime, no compiler, no build tools, not root
 FROM python:3.13.18-slim-bookworm
-RUN apt-get update && apt-get install -y --no-install-recommends libmariadb3 fonts-dejavu-core \
+RUN apt-get update && apt-get install -y --no-install-recommends libmariadb3 fonts-dejavu-core fonts-dejavu-extra \
     && rm -rf /var/lib/apt/lists/* \
     && groupadd --system --gid 10001 app \
     && useradd --system --uid 10001 --gid 10001 --no-create-home --shell /usr/sbin/nologin app

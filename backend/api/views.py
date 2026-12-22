@@ -296,12 +296,13 @@ def list_queryset(staff, params):
     which tickets are open or closed; status is applied on top only when it is given."""
     from . import queues  # late: queues imports the visibility rules next to this module
 
-    scope, default_order = None, []
+    scope, default_order, keywords = None, [], ""
     if params.get("queue") not in (None, ""):
         if not str(params["queue"]).isdigit():
             raise serializers.ValidationError({"queue": ["Use a queue id."]})
         queue = queues.find(staff, int(params["queue"]))
         scope, default_order = queues.queue_filter(staff, queue), queues.default_ordering(staff, queue)
+        keywords = queues.keywords_of(staff, queue)
     elif params.get("adv") not in (None, ""):
         try:
             answers = json.loads(params["adv"])
@@ -311,6 +312,7 @@ def list_queryset(staff, params):
         if not criteria:
             raise serializers.ValidationError({"adv": ["No criteria specified."]})
         scope = queues.search_q(staff, criteria)
+        keywords = next((c[2] for c in criteria if c[0] == ":keywords"), "")
     state = params.get("status", None if scope is not None else "open")
     if state is not None and state not in STATUS:
         raise serializers.ValidationError({"status": ["Use open, closed or any."]})
@@ -328,6 +330,8 @@ def list_queryset(staff, params):
             raise serializers.ValidationError({"assignee": ["Use me or an agent id."]})
     if text := params.get("q", "").strip()[:200]:
         qs = qs.filter(Q(number__startswith=text) | Q(cdata__subject__icontains=text))
+    if "ordering" not in params and keywords:
+        return qs.order_by(queues.keyword_rank(keywords).desc(), "-created", "-ticket_id")
     if "ordering" not in params and default_order:
         return qs.order_by(*default_order, "-ticket_id")
     ordering = params.get("ordering", "-created")

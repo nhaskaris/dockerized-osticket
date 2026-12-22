@@ -27,16 +27,18 @@ from osticket.models import (
     TicketCdata,
 )
 
-from . import actions, directory, fields, files, portal_fields, richtext, webhooks
+from . import actions, directory, exports, fields, files, portal_fields, richtext, webhooks
 from .admin_common import validated
 from .fields import EXT_STORED
 from .mail import intake
 from .mail.notices import system_actor
 from .mail.parse import Incoming
+from .mail.text import html_to_text
 from .organizations import PRIMARY_CONTACT, SHARE_ALL, SHARE_PRIMARY
 from .portal import PortalView, Visitor, core, require_visitor, switched_on
 from .portal_fields import CLIENT_EDIT, CLIENT_VIEW
 from .problems import Problem
+from .queues import keyword_rank
 from .views import attachments_of, show_inline_images
 
 PAGE_SIZE = 25
@@ -137,7 +139,10 @@ class Tickets(PortalView):
         total = found.count()
         page = int(params.get("page", "1")) if params.get("page", "1").isdigit() else 1
         column = SORTS[sort]
-        if column == "cdata":
+        if "sort" not in params and len(keywords) > 2 and not keywords.isdigit():  # best matches first
+            sort = "relevance"
+            ids = list(found.order_by(keyword_rank(keywords, ("M", "R")).desc(), "-created", "pk").values_list("pk", flat=True))
+        elif column == "cdata":
             subjects = dict(TicketCdata.objects.filter(ticket_id__in=found.values("pk")).values_list("ticket_id", "subject"))
             ids = sorted(found.values_list("pk", flat=True), key=lambda pk: (subjects.get(pk) or "").lower(), reverse=not ascending)
         else:
@@ -289,6 +294,20 @@ class TicketPage(PortalView):
 
 class EditInput(serializers.Serializer):
     fields = serializers.DictField()
+
+
+class TicketPrint(PortalView):
+    """GET ?psize=A4: the ticket as a PDF, with what the requester sees."""
+
+    def get(self, request, ticket_id: int):
+        _, ticket = find(request, ticket_id)
+        paper = request.query_params.get("psize") or core("default_paper_size", "Letter")
+        if paper not in exports.PAPERS:
+            raise Problem(422, "invalid", f"Use one of: {', '.join(exports.PAPERS)}.")
+        sections = [(s["title"], [(r["label"], html_to_text(r["html"])) for r in s["rows"]]) for s in _sections(ticket)]
+        data = exports.requester_pdf(ticket, paper, _public_department(ticket), sections,
+                                     hide_staff=switched_on("hide_staff_name"))
+        return exports.download(f"Ticket-{exports.safe_name(ticket.number)}.pdf", "application/pdf", data)
 
 
 class ReplyInput(serializers.Serializer):

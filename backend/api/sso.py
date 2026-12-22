@@ -49,26 +49,26 @@ def _config(instance: PluginInstance) -> dict[str, str]:
     return values
 
 
-def _agents(values: dict[str, str]) -> bool:
+def _audience(values: dict[str, str], who: str) -> bool:
     try:
         target = next(iter(json.loads(values.get("auth_target", "{}")) or {}), "")
     except ValueError:
         return False
-    return target in ("all", "agents")  # 'all' = agents and end users, 'agents' = agents only
+    return target in ("all", who)  # "all": agents and end users; otherwise "agents" or "users"
 
 
-def providers() -> list[tuple[PluginInstance, dict[str, str]]]:
+def providers(who: str = "agents") -> list[tuple[PluginInstance, dict[str, str]]]:
     found = []
     for instance in PluginInstance.objects.filter(plugin__name=PLUGIN, plugin__isactive=1).order_by("name"):
         if instance.flags & 1:  # enabled
             values = _config(instance)
-            if _agents(values) and values.get("clientId") and values.get("urlAuthorize") and values.get("urlAccessToken"):
+            if _audience(values, who) and values.get("clientId") and values.get("urlAuthorize") and values.get("urlAccessToken"):
                 found.append((instance, values))
     return found
 
 
-def provider(pk: int):
-    for instance, values in providers():
+def provider(pk: int, who: str = "agents"):
+    for instance, values in providers(who):
         if instance.pk == pk:
             return instance, values
     raise Problem(404, "not-found", "No such sign-in provider")
@@ -121,21 +121,47 @@ class Providers(APIView):
         return Response({"providers": [{"id": i.pk, "name": v.get("auth_name") or i.name, "start": f"/api/v1/auth/external/{i.pk}/start"} for i, v in providers()]})
 
 
+def authorize(request, pk: int, values: dict[str, str], redirect_uri: str, key: str) -> HttpResponseRedirect:
+    """Send the browser to the provider, keeping the state and the PKCE verifier in the session."""
+    state, verifier = secrets.token_urlsafe(24), secrets.token_urlsafe(48)
+    request.session[key] = {"state": state, "verifier": verifier, "id": pk}
+    query = {
+        "response_type": "code", "client_id": values["clientId"], "redirect_uri": redirect_uri, "state": state,
+        "scope": " ".join(s.strip() for s in values.get("scopes", "openid,profile,email").split(",") if s.strip()),
+        "code_challenge": _pkce(verifier), "code_challenge_method": "S256",
+    }
+    sep = "&" if "?" in values["urlAuthorize"] else "?"
+    return HttpResponseRedirect(values["urlAuthorize"] + sep + urllib.parse.urlencode(query))
+
+
+def exchange(request, pk: int, redirect_uri: str, key: str, who: str) -> tuple[dict, dict] | None:
+    """The provider sent the browser back: (settings, the user's attributes), or None if that did not work out."""
+    kept = request.session.pop(key, None) or {}
+    code, state = request.query_params.get("code", ""), request.query_params.get("state", "")
+    if request.query_params.get("error") or not code or kept.get("id") != pk \
+            or not secrets.compare_digest(str(kept.get("state", "")), state):
+        return None
+    _, values = provider(pk, who)
+    try:
+        token = _post(values["urlAccessToken"], {
+            "grant_type": "authorization_code", "code": code, "redirect_uri": redirect_uri,
+            "client_id": values["clientId"], "client_secret": values["clientSecret"], "code_verifier": kept["verifier"],
+        })
+        info = _get(values["urlResourceOwnerDetails"], token["access_token"]) \
+            if values.get("urlResourceOwnerDetails") and token.get("access_token") else {}
+    except (urllib.error.URLError, ValueError, KeyError, OSError) as exc:
+        log.warning("single sign-on provider %s failed: %s", pk, exc)
+        return None
+    return values, info
+
+
 class Start(APIView):
     authentication_classes = []
     permission_classes = [AllowAny]
 
     def get(self, request, pk: int):
         _, values = provider(pk)
-        state, verifier = secrets.token_urlsafe(24), secrets.token_urlsafe(48)
-        request.session[SESSION] = {"state": state, "verifier": verifier, "id": pk}
-        query = {
-            "response_type": "code", "client_id": values["clientId"], "redirect_uri": _redirect_uri(request, pk), "state": state,
-            "scope": " ".join(s.strip() for s in values.get("scopes", "openid,profile,email").split(",") if s.strip()),
-            "code_challenge": _pkce(verifier), "code_challenge_method": "S256",
-        }
-        sep = "&" if "?" in values["urlAuthorize"] else "?"
-        return HttpResponseRedirect(values["urlAuthorize"] + sep + urllib.parse.urlencode(query))
+        return authorize(request, pk, values, _redirect_uri(request, pk), SESSION)
 
 
 class Callback(APIView):
@@ -143,20 +169,9 @@ class Callback(APIView):
     permission_classes = [AllowAny]
 
     def get(self, request, pk: int):
-        kept = request.session.pop(SESSION, None) or {}
-        code, state = request.query_params.get("code", ""), request.query_params.get("state", "")
-        if request.query_params.get("error") or not code or kept.get("id") != pk or not secrets.compare_digest(str(kept.get("state", "")), state):
+        if (answered := exchange(request, pk, _redirect_uri(request, pk), SESSION, "agents")) is None:
             return self.back("error")
-        _, values = provider(pk)
-        try:
-            token = _post(values["urlAccessToken"], {
-                "grant_type": "authorization_code", "code": code, "redirect_uri": _redirect_uri(request, pk),
-                "client_id": values["clientId"], "client_secret": values["clientSecret"], "code_verifier": kept["verifier"],
-            })
-            info = _get(values["urlResourceOwnerDetails"], token["access_token"]) if values.get("urlResourceOwnerDetails") and token.get("access_token") else {}
-        except (urllib.error.URLError, ValueError, KeyError, OSError) as exc:
-            log.warning("single sign-on provider %s failed: %s", pk, exc)
-            return self.back("error")
+        values, info = answered
         staff = _find(values, info)
         if not (staff and staff.isactive):
             log.warning("single sign-on: no active agent for %s", info.get(values.get("attr_username") or "email"))

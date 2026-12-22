@@ -255,7 +255,7 @@ def staff_logo() -> tuple[bytes, int, float] | None:
 
 
 class TicketPDF(FPDF):
-    def __init__(self, ticket: Ticket, staff: Staff, paper: str, footer_text: str):
+    def __init__(self, ticket: Ticket, staff: Staff | None, paper: str, footer_text: str):
         super().__init__(orientation="P", unit="mm", format=PAPERS.get(paper, "Letter"))
         self.ticket, self.staff, self.footer_text = ticket, staff, footer_text
         self.logo = staff_logo()
@@ -272,8 +272,9 @@ class TicketPDF(FPDF):
             if regular.is_file() and bold.is_file():
                 self.add_font("Body", "", str(regular))
                 self.add_font("Body", "B", str(bold))
-                self.add_font("Body", "I", str(regular))  # no slanted face is shipped: italics are drawn upright
-                self.add_font("Body", "BI", str(bold))
+                for style, name, upright in (("I", "Oblique", regular), ("BI", "BoldOblique", bold)):
+                    slanted = folder / f"DejaVuSans-{name}.ttf"  # fonts-dejavu-extra; upright without it
+                    self.add_font("Body", style, str(slanted if slanted.is_file() else upright))
                 return True
         return False
 
@@ -386,7 +387,8 @@ def body_text(entry: ThreadEntry) -> str:
     return html_to_text(entry.body) if entry.format == "html" else (entry.body or "")
 
 
-def draw_thread(pdf: TicketPDF, thread: Thread | None, staff: Staff, with_notes: bool, with_events: bool) -> None:
+def draw_thread(pdf: TicketPDF, thread: Thread | None, staff: Staff | None, with_notes: bool, with_events: bool,
+                hide_staff: bool = False) -> None:
     entries = thread_entries(thread, with_notes)
     events = []
     if with_events and thread is not None:
@@ -409,6 +411,8 @@ def draw_thread(pdf: TicketPDF, thread: Thread | None, staff: Staff, with_notes:
         pdf.set_fill_color(*HEADER_COLOURS.get(entry.type, (255, 255, 224)))
         pdf.font("B", 9)
         poster = (agent_name(entry.staff) if entry.staff else entry.user.name if entry.user else entry.poster) or entry.poster
+        if hide_staff and entry.staff_id:
+            poster = "Staff"
         pdf.multi_cell(0, 6, pdf.text_of(f"{stamp(entry.created, staff)}   {NAMES.get(entry.type, '')}   {poster}   {entry.title or ''}"[:200]),
                        fill=True, new_x="LMARGIN", new_y="NEXT")
         if entry.format == "html":
@@ -453,6 +457,29 @@ def ticket_pdf(ticket: Ticket, staff: Staff, paper: str, with_notes: bool, with_
     pdf.ln(4)
     pdf.heading((cdata.subject if cdata else "") or "", 13)
     draw_thread(pdf, Thread.objects.filter(object_id=ticket.pk, object_type__in=("T", "C")).first(), staff, with_notes, with_events)
+    return bytes(pdf.output())
+
+
+def requester_pdf(ticket: Ticket, paper: str, department: str, sections: list[tuple[str, list[tuple[str, str]]]],
+                  *, hide_staff: bool) -> bytes:
+    """What the requester may print: no internal notes, assignment, priority or service plan."""
+    pdf = TicketPDF(ticket, None, paper, f"Ticket #{ticket.number} printed on {now_text()}")
+    cdata, user = getattr(ticket, "cdata", None), ticket.user
+    pdf.heading(f"Ticket #{ticket.number}", 16)
+    pdf.pairs([
+        ("Status", ticket.status.name if ticket.status else "", "Name", user.name if user else ""),
+        ("Department", department, "Email", user.default_email.address if user and user.default_email else ""),
+        ("Created", stamp(ticket.created), "Help Topic", ticket.topic.topic if ticket.topic else ""),
+    ])
+    for title, rows in sections:
+        pdf.ln(3)
+        pdf.heading(title, 11)
+        for label, value in rows:
+            pdf.pairs([(label[:14], value, "", "")])
+    pdf.ln(4)
+    pdf.heading((cdata.subject if cdata else "") or "", 13)
+    draw_thread(pdf, Thread.objects.filter(object_id=ticket.pk, object_type__in=("T", "C")).first(), None, False, False,
+                hide_staff)
     return bytes(pdf.output())
 
 

@@ -192,6 +192,9 @@ RESOURCES["forms"] = Forms()
 
 # ---- the settings of one field -------------------------------------------------------------------------------
 
+# the groups of include/config/filetype.yaml; stored as {"image": "Images"}
+FILE_TYPES = {"image": "Images", "audio": "Audio and Music", "text": "Text Documents", "office": "Common Office Documents",
+              "video": "Video Files", "archive": "Archives"}
 # key -> (kind, default, choices); settings of a type that are not listed keep what is stored
 PROMPT = {"prompt": ("text", "", None)}
 SETTINGS = {
@@ -211,7 +214,7 @@ SETTINGS = {
                  "max": ("text", "", None), "future": ("bool", True, None)},
     "timezone": {"autodetect": ("bool", True, None), **PROMPT},
     "thread": {"attachments": ("bool", True, None)},
-    "files": {"size": ("int", 0, None), "extensions": ("lines", "", None), "max": ("int", 0, None),
+    "files": {"size": ("int", 0, None), "mimetypes": ("multi", {}, FILE_TYPES), "extensions": ("lines", "", None), "max": ("int", 0, None),
               "strictmimecheck": ("bool", False, None)},
     "info": {"content": ("rich", "", None)},
     "priority": {**PROMPT, "default": ("priority", "", None)},
@@ -239,6 +242,10 @@ def setting_value(key: str, kind: str, allowed, value):
     def fail(message):
         raise invalid(f"configuration.{key}", message)
 
+    if kind == "multi":
+        if not isinstance(value, list) or any(v not in allowed for v in value):
+            fail("Select values from the list")
+        return {v: allowed[v] for v in value}
     if kind == "bool":
         if not isinstance(value, bool):
             fail("Must be true or false")
@@ -306,12 +313,13 @@ def locked_toggles(field: FormField) -> set[str]:
 def settings_payload(field: FormField) -> dict:
     config, flags = stored_settings(field), field.flags or 0
     schema = settings_of(field.type)
-    options = {key: choices(allowed.items()) for key, (kind, _, allowed) in schema.items() if kind == "choice"}
+    options = {key: choices(allowed.items()) for key, (kind, _, allowed) in schema.items() if kind in ("choice", "multi")}
     if "default" in schema and schema["default"][0] == "priority":
         options["default"] = choices((str(p.pk), p.priority_desc)
                                      for p in TicketPriority.objects.order_by("-priority_urgency"))
     return {"id": field.pk, "label": field.label, "type": field.type, "hint": field.hint or "",
-            "configuration": {key: config.get(key, default) for key, (_, default, _) in schema.items()},
+            "configuration": {key: list(config.get(key) or {}) if kind == "multi" else config.get(key, default)
+                              for key, (kind, default, _) in schema.items()},
             "flags": {name: bool(flags & bit) for name, bit in TOGGLES.items()},
             "locked": sorted(locked_toggles(field)), "options": options}
 

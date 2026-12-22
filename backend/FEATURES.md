@@ -57,7 +57,7 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 |
 +-- Database rights          api/grants.py (the one list), manage.py check_grants [--sql|--warn], tools/apply-grants.sh
 +-- Data model               osticket/models/  (every ost_ table; LegacyForeignKey: 0 = none, write None not 0)
-+-- Tests                    tests/  (sqlite via config.settings_test; 606 passing)
++-- Tests                    tests/  (sqlite via config.settings_test; 612 passing)
 ```
 
 ## Users and organizations
@@ -80,7 +80,9 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 - The user's tickets (own, shared by the organization, collaborating), thread without internal notes, replies with files,
   editing the fields left open to users.
 - Opening a ticket with help-topic fields and filters; guests get a captcha (`enable_captcha`) and a rate limit.
-- Status page, subscriptions (double opt-in) and the monitoring heartbeat.
+- Status page, subscriptions (double opt-in) and the monitoring heartbeat. PDF print of a ticket without internal details.
+- Single sign-on through the OAuth2 plugin's providers for end users (`portal/auth/{id}/...`); a first sign-in registers
+  the account unless registration is disabled. Register `<host>/api/v1/portal/auth/{id}/callback` at the provider.
 - Mails still link to the PHP page names (`view.php`, `pwreset.php`, `email-change.php`, `status.php`): the React routes
   must answer those addresses at the switch.
 
@@ -137,15 +139,15 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 **Tickets, tasks and sign-in**
 - Overdue tasks are flagged and alerted by the overdue worker (new: the PHP panel never did). Tasks already more than
   a day late are flagged without mail.
-- Queue criteria on dates typed into custom fields or on related-record columns answer 422. Keywords use `LIKE`
-  (words and "quoted phrases"), so results are not ranked as with osTicket's search index.
+- Queue criteria on related-record columns answer 422. Keywords use `LIKE` (words and "quoted phrases"); results are
+  ordered by where they matched (number, subject, requester, conversation), not by osTicket's search index.
 - Sign-in: `PATCH /me` language; agents with LDAP/SSO or a forced password change still get
   `403 sign-in-not-supported`.
-- Gaps in built routes: italics print upright in the PDF.
+- Custom upload (`files`) fields store their settings but no upload goes into them yet.
 
 **Areas not started**
 - Rest of admin: e-mail authentication (passwords, OAuth), plugins, diagnostics, audit export (plugin in `plugins/audit.phar`).
-- Client portal gaps: PDF print of a ticket, single sign-on registration, the React screens themselves.
+- Client portal gaps: the React screens themselves.
 
 **Cross-cutting**
 - `openapi.yaml` + drift test, error codes and per-user language, moving each React screen from `app-api.php` to

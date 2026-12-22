@@ -27,7 +27,7 @@ from osticket.models import (
     UserEmail,
 )
 
-from . import directory, portal_fields, richtext, throttle
+from . import directory, portal_fields, portal_sso, richtext, throttle
 from .admin_common import validated
 from .clientip import client_ip
 from .create import USER_FORM_ID, org_for_domain
@@ -168,7 +168,8 @@ class SignInPage(PortalView):
         title, body = (page.name, page.body) if page else BANNER
         mode = core("client_registration", "public")
         return Response({"title": title, "html": richtext.clean(body), "registration": mode,
-                         "lookup_only": mode == "disabled", "allow_reset": switched_on("allow_pw_reset", "1")})
+                         "lookup_only": mode == "disabled", "allow_reset": switched_on("allow_pw_reset", "1"),
+                         "external": portal_sso.listed()})
 
 
 class Sessions(PortalView):

@@ -18,7 +18,7 @@ from zoneinfo import ZoneInfo
 
 from django.core.cache import cache
 from django.db import transaction
-from django.db.models import Count, F, IntegerField, OuterRef, Q, Subquery
+from django.db.models import Case, Count, Exists, F, IntegerField, OuterRef, Q, Subquery, Value, When
 from django.db.models.functions import Cast
 from django.db.models.lookups import GreaterThan
 from django.utils import timezone
@@ -200,7 +200,7 @@ def _members(value) -> list[str]:
 
 def _words(text: str) -> Q:
     """Every word (or "quoted phrase") must appear somewhere: number, subject, requester, organisation, a custom
-    field or the conversation. Not ranked, unlike osTicket's full-text index."""
+    field or the conversation. keyword_rank() orders the results."""
     q = Q()
     for phrase, word in re.findall(r'"([^"]+)"|([^\s"]+)', str(text)):
         word = phrase or word
@@ -212,6 +212,26 @@ def _words(text: str) -> Q:
               | Q(user__pk__in=UserEmail.objects.filter(address__icontains=word).values("user_id"))
               | Q(pk__in=threads) | Q(pk__in=answers))
     return q
+
+
+def keyword_rank(text: str, entry_types: tuple[str, ...] = ("M", "R", "N")):
+    """How good a match each ticket is: the number counts most, then the subject, the requester and the conversation."""
+    words = [phrase or word for phrase, word in re.findall(r'"([^"]+)"|([^\s"]+)', str(text))][:10]
+    total = Value(0)
+    for word in words:
+        entries = ThreadEntry.objects.filter(Q(body__icontains=word) | Q(title__icontains=word), type__in=entry_types,
+                                             thread__object_type="T", thread__object_id=OuterRef("pk"))
+        for condition, weight in ((Q(number__iexact=word), 100), (Q(number__istartswith=word), 40),
+                                  (Q(cdata__subject__icontains=word), 20), (Q(user__name__icontains=word), 10),
+                                  (Exists(entries), 5)):
+            total += Case(When(condition, then=Value(weight)), default=Value(0), output_field=IntegerField())
+    return total
+
+
+def keywords_of(staff, queue: Queue) -> str:
+    everything = {q.pk: q for q in available(staff)}
+    return next((str(c[2]) for c in criteria_of(queue, everything)
+                 if isinstance(c, (list, tuple)) and len(c) == 3 and c[0] == ":keywords"), "")
 
 
 def _text(column: str, method: str, value) -> Q:
@@ -243,7 +263,7 @@ def _pattern(value) -> str:
 SPANS = {"m": 30 * 24 * 60, "w": 7 * 24 * 60, "d": 24 * 60, "h": 60, "i": 1}  # minutes
 
 
-def _date(column: str, method: str, value) -> Q:
+def _date(column: str, method: str, value, convert=lambda moment: moment) -> Q:
     zone, now = help_desk_zone(), timezone.now()
 
     def day(text) -> datetime:
@@ -255,17 +275,19 @@ def _date(column: str, method: str, value) -> Q:
     if method in ("set", "nset"):
         return Q(**{f"{column}__isnull": method == "nset"})
     if method == "period" and value in PERIODS:
-        return _period_q(column, value)
+        first, last = period_bounds(value, now.astimezone(zone).date())
+        return Q(**{f"{column}__range": (convert(datetime.combine(first, time.min, zone)),
+                                          convert(datetime.combine(last, time(23, 59, 59), zone)))})
     if method in ("equal", "nequal"):
-        q = Q(**{f"{column}__gte": day(value), f"{column}__lt": day(value) + timedelta(1)})
+        q = Q(**{f"{column}__gte": convert(day(value)), f"{column}__lt": convert(day(value) + timedelta(1))})
         return ~q if method == "nequal" else q
     if method in ("before", "past"):
-        return Q(**{f"{column}__lt": now if method == "past" else day(value)})
+        return Q(**{f"{column}__lt": convert(now if method == "past" else day(value))})
     if method in ("after", "future"):
-        return Q(**{f"{column}__gte": now if method == "future" else day(value)})
+        return Q(**{f"{column}__gte": convert(now if method == "future" else day(value))})
     if method == "between" and isinstance(value, dict):
         end = day(value.get("right")) + timedelta(days=1, seconds=-1)
-        return Q(**{f"{column}__range": (day(value.get("left")), end)})
+        return Q(**{f"{column}__range": (convert(day(value.get("left"))), convert(end))})
     if method in ("ndaysago", "ndays", "distpast", "distfut") and isinstance(value, dict):
         try:
             span = timedelta(minutes=int(value["until"]) * SPANS.get(value.get("int") or "d", SPANS["d"]))
@@ -273,8 +295,25 @@ def _date(column: str, method: str, value) -> Q:
                      "distpast": {"lte": now - span}, "distfut": {"gte": now + span}}[method]
         except (KeyError, TypeError, ValueError, OverflowError):
             raise Unsupported(f"{column} {method}") from None
-        return Q(**{f"{column}__{lookup}": edge for lookup, edge in edges.items()})
+        return Q(**{f"{column}__{lookup}": edge for lookup, edge in ((k, tuple(map(convert, v)) if isinstance(v, tuple) else convert(v))
+                                                                     for k, v in edges.items())})
     raise Unsupported(f"{column} {method}")
+
+
+def _stored_date(moment: datetime) -> str:
+    """Date fields are kept as text ("2026-12-01 09:30:00 EET", or the day alone), which sorts like the moment."""
+    local = moment.astimezone(help_desk_zone())
+    return local.strftime("%Y-%m-%d" if local.time() == time.min else "%Y-%m-%d %H:%M:%S")
+
+
+def _date_field(having, method: str, value) -> Q:
+    filled = having(Q(values__value__gt=""))
+    if method in ("set", "nset"):
+        return filled if method == "set" else ~filled
+    if method == "nequal":  # "not on that day" still means there is a date
+        return filled & ~_date_field(having, "equal", value)
+    matched = _date("values__value", method, value, _stored_date)
+    return having(matched & Q(values__value__gt=""))
 
 
 def custom_field(name: str) -> FormField | None:
@@ -291,12 +330,15 @@ def custom_field(name: str) -> FormField | None:
 
 
 def _custom(field: FormField, method: str, value) -> Q:
-    if field.type in ("datetime", "file", "thread"):
+    if field.type in ("file", "thread"):
         raise Unsupported(f"{field.type} field")
     answers = FormEntry.objects.filter(object_type="T", values__field_id=field.pk)
 
     def having(q: Q) -> Q:
         return Q(pk__in=answers.filter(q).values("object_id"))
+
+    if field.type == "datetime":
+        return _date_field(having, method, value)
 
     empty = (Q(values__value__isnull=True) | Q(values__value="")) & Q(values__value_id__isnull=True)
     if method in ("set", "nset"):
