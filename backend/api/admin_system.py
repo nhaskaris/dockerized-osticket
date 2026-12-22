@@ -93,7 +93,7 @@ def _fetch(url: str) -> tuple[dict | None, str]:
     request = urllib.request.Request(url, headers={"Accept": "application/vnd.github+json",  # noqa: S310
                                                    "User-Agent": "osticket-update-check"})
     try:
-        with urllib.request.urlopen(request, timeout=8) as response:  # noqa: S310  # nosec B310 - http(s) only, checked above
+        with urllib.request.urlopen(request, timeout=8) as response:  # noqa: S310  # nosec B310
             data = json.loads(response.read(512 * 1024))
     except urllib.error.HTTPError as exc:
         return None, "No release has been published yet" if exc.code == 404 else f"GitHub answered HTTP {exc.code}"

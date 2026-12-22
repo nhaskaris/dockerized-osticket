@@ -67,7 +67,7 @@ NEW_AGENT = ["user.create", "user.edit", "user.delete", "user.manage", "user.dir
 DEFAULTS = {"isadmin": False, "isactive": True, "isvisible": True, "onvacation": False, "assigned_only": False,
             "show_assigned_tickets": False, "max_page_size": 0, "auto_refresh_rate": 0, "default_signature_type": "none",
             "default_paper_size": "Letter", "phone": "", "mobile": "", "signature": "", "notes": "",
-            "change_passwd": False, "passwd": None}  # nosec B105 - no password until one is set
+            "change_passwd": False, "passwd": None}
 
 
 def permission_groups() -> list[dict]:

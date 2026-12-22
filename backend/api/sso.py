@@ -81,7 +81,7 @@ def _redirect_uri(request, pk: int) -> str:
 def _open(req: urllib.request.Request) -> dict:
     if urllib.parse.urlparse(req.full_url).scheme not in ("http", "https"):  # the admin typed these addresses: still no file:
         raise ValueError("not an http(s) address")
-    with urllib.request.urlopen(req, timeout=TIMEOUT) as r:  # noqa: S310 - scheme checked above
+    with urllib.request.urlopen(req, timeout=TIMEOUT) as r:  # noqa: S310  # nosec B310
         return json.loads(r.read())
 
 

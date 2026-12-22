@@ -1,7 +1,6 @@
 """Sign-in steps besides the password: the second factor and the forgotten-password flow."""
 
 import logging
-import random
 import secrets
 import string
 import time
@@ -111,7 +110,7 @@ class PasswordResets(APIView):
         staff = find_staff(username)
         if staff and staff.isactive and staff.passwd and staff.backend in (None, "", "local"):
             self.send(request, staff, username)
-        pause = DELAY[0] + random.random() * DELAY[1]  # noqa: S311 - timing, not security
+        pause = DELAY[0] + secrets.randbelow(1000) / 1000 * DELAY[1]
         if (left := pause - (time.monotonic() - started)) > 0:
             time.sleep(left)
         return Response({"status": "sent"}, status=status.HTTP_202_ACCEPTED)
