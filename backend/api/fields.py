@@ -23,6 +23,8 @@ from .problems import Problem
 
 AGENT_VIEW, AGENT_EDIT, AGENT_REQUIRED = 0x01000, 0x02000, 0x04000
 EXT_STORED = 0x2  # the value lives outside form_entry_values (name, e-mail, ...)
+ENABLED = 0x1
+CLIENT_VIEW, CLIENT_EDIT, CLIENT_REQUIRED = 0x100, 0x200, 0x400
 KINDS = {"text": "text", "memo": "memo", "bool": "bool", "datetime": "date", "choices": "choice", "priority": "choice",
          "phone": "text"}
 BUILTIN = ("topic", "sla", "source", "duedate")

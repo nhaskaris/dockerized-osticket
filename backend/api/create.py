@@ -33,7 +33,16 @@ from . import actions, files, filters, richtext, webhooks
 from . import permissions as perm
 from . import sla as sla_module
 from .actions import core_config, log_event
-from .fields import AGENT_REQUIRED, AGENT_VIEW, EXT_STORED, KINDS, _choices
+from .fields import (
+    AGENT_REQUIRED,
+    AGENT_VIEW,
+    CLIENT_EDIT,
+    CLIENT_REQUIRED,
+    CLIENT_VIEW,
+    EXT_STORED,
+    KINDS,
+    _choices,
+)
 from .hooks import after_commit
 from .mail import autoreply, notices
 from .mail.render import NameValue, render
@@ -164,12 +173,15 @@ def org_for_domain(email: str) -> Organization | None:
     return None
 
 
-def _form_values(form: Form, given: dict, off: tuple | list = ()) -> list[tuple[FormField, str]]:
+def _form_values(form: Form, given: dict, off: tuple | list = (), *, client: bool = False) -> list[tuple[FormField, str]]:
+    """With `client`, only what an end user may fill in, and their required fields."""
+    view = CLIENT_VIEW | CLIENT_EDIT if client else AGENT_VIEW
+    needed = CLIENT_REQUIRED if client else AGENT_REQUIRED
     out = []
     for field in FormField.objects.filter(form=form).order_by("sort", "pk"):
         flags = field.flags or 0
         kind = KINDS.get(field.type)
-        if not flags & AGENT_VIEW or flags & EXT_STORED or field.type in ("thread", "file") or kind is None or field.pk in off:
+        if flags & view != view or flags & EXT_STORED or field.type in ("thread", "file") or kind is None or field.pk in off:
             continue
         raw = given.get(str(field.pk))
         if kind == "bool":
@@ -178,13 +190,14 @@ def _form_values(form: Form, given: dict, off: tuple | list = ()) -> list[tuple[
             text = "" if raw is None else str(raw).strip()
             if kind == "choice" and text and text not in {c["key"] for c in _choices(field)}:
                 raise _fail(f"field-{field.pk}", f"{field.label}: Invalid selection")
-        if flags & AGENT_REQUIRED and field.name not in ("subject", "priority") and not text:
+        if flags & needed and field.name not in ("subject", "priority") and not text:
             raise _fail(f"field-{field.pk}", f"{field.label} is required")
         out.append((field, text))
     return out
 
 
-def store_forms(ticket: Ticket, subject: str, priority: TicketPriority, topic: HelpTopic | None, given: dict, now) -> None:
+def store_forms(ticket: Ticket, subject: str, priority: TicketPriority, topic: HelpTopic | None, given: dict, now,
+                *, client: bool = False) -> None:
     ticket_form = Form.objects.filter(type="T").order_by("pk").first()
     off = disabled_fields(topic) if topic else {}
     if ticket_form:
@@ -196,7 +209,7 @@ def store_forms(ticket: Ticket, subject: str, priority: TicketPriority, topic: H
                 FormEntryValue.objects.create(entry=entry, field=field, value=subject)
             elif field.name == "priority":
                 FormEntryValue.objects.create(entry=entry, field=field, value=priority.priority_desc, value_id=priority.pk)
-        for field, text in _form_values(ticket_form, given, off.get(ticket_form.pk, ())):
+        for field, text in _form_values(ticket_form, given, off.get(ticket_form.pk, ()), client=client):
             if field.name not in ("subject", "priority"):
                 FormEntryValue.objects.create(entry=entry, field=field, value=text)
     TicketCdata.objects.create(ticket=ticket, subject=subject, priority=str(priority.pk))
@@ -204,7 +217,7 @@ def store_forms(ticket: Ticket, subject: str, priority: TicketPriority, topic: H
         disabled = off.get(form.pk, [])
         entry = FormEntry.objects.create(form=form, object_id=ticket.pk, object_type="T", sort=index, created=now, updated=now,
                                          extra=json.dumps({"disable": disabled}, separators=(",", ":")))
-        for field, text in _form_values(form, given, disabled):
+        for field, text in _form_values(form, given, disabled, client=client):
             FormEntryValue.objects.create(entry=entry, field=field, value=text)
 
 

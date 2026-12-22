@@ -106,6 +106,13 @@ def _public_department(ticket: Ticket) -> str:
 
 
 class Tickets(PortalView):
+    parser_classes = [JSONParser, MultiPartParser]
+
+    def post(self, request):
+        from .portal_open import open_ticket  # late: it uses this module's upload checks
+
+        return open_ticket(request)
+
     def get(self, request):
         who = require_visitor(request)
         if who.guest:

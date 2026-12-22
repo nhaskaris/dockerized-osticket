@@ -3,9 +3,8 @@
 from osticket.models import FormField
 
 from . import directory, fields
-from .admin_forms import CLIENT_EDIT, CLIENT_REQUIRED, CLIENT_VIEW, ENABLED
 from .directory import invalid
-from .fields import EXT_STORED
+from .fields import CLIENT_EDIT, CLIENT_REQUIRED, CLIENT_VIEW, ENABLED, EXT_STORED
 
 OWN = ("name", "email")
 

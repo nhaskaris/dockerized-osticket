@@ -187,9 +187,9 @@ portal:tickets: {status: ported, where: 'api/portal_tickets.py: Tickets'}
 portal:ticket: {status: ported, where: 'api/portal_tickets.py: TicketPage'}
 portal:reply: {status: ported, where: 'api/portal_tickets.py: Replies'}
 portal:ticketedit: {status: ported, where: 'api/portal_tickets.py: TicketPage'}
-portal:openinfo: {status: todo}
-portal:topicform: {status: todo}
-portal:open: {status: todo}
+portal:openinfo: {status: ported, where: 'api/portal_open.py: Options'}
+portal:topicform: {status: ported, where: 'api/portal_open.py: TopicForm'}
+portal:open: {status: ported, where: 'api/portal_tickets.py: Tickets'}
 portal:status: {status: todo}
 portal:statussubscribe: {status: todo}
 portal:statuschallenge: {status: todo}
