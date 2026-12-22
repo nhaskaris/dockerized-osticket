@@ -5,7 +5,7 @@ services:
     restart: always
     command: --mysql-native-password=ON
     ports:
-      - "${DB_PORT}:3306"
+      - "${DB_BIND:-127.0.0.1}:${DB_PORT}:3306"
     environment:
       - TZ=${TZ}
     env_file: .env
