@@ -3,6 +3,7 @@ from django.urls import path
 from . import (
     admin_emails,
     admin_filters,  # noqa: F401 - registers its resource
+    admin_forms,
     admin_lists,
     admin_mail,
     admin_manage,
@@ -55,6 +56,8 @@ urlpatterns = [
     path("schedules/<int:pk>/entries/bulk", admin_schedules.EntriesBulk.as_view(), name="schedule-entries-bulk"),
     path("schedules/<int:pk>/entries/<int:entry_id>", admin_schedules.EntryDetail.as_view(), name="schedule-entry"),
     path("schedules/<int:pk>/diagnostic", admin_schedules.Diagnostic.as_view(), name="schedule-diagnostic"),
+    path("forms/<int:form_id>/fields/<int:field_id>/configuration", admin_forms.FieldSettings.as_view(),
+         name="form-field-configuration"),
     path("lists/<int:pk>/items", admin_lists.ListItems.as_view(), name="list-items"),
     path("lists/<int:pk>/items/form", admin_lists.ListItemForm.as_view(), name="list-item-form"),
     path("lists/<int:pk>/items/bulk", admin_lists.ListItemsBulk.as_view(), name="list-items-bulk"),

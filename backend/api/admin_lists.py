@@ -16,6 +16,7 @@ from rest_framework.response import Response
 from osticket.models import Form, FormField, List, ListItem, Ticket, TicketStatus
 
 from .admin_common import AdminView, BulkInput, each, validated
+from .admin_forms import FieldInput, field_row, field_types, save_fields
 from .admin_manage import RESOURCES, Resource, choices, core
 from .directory import invalid
 from .fields import KINDS, convert
@@ -23,12 +24,8 @@ from .problems import Problem
 
 LOCK_EDIT, LOCK_ADD, LOCK_DELETE, NO_ABBREV = 0x1, 0x2, 0x4, 0x8
 ENABLED, INTERNAL = 0x1, 0x2
-FIELD_ENABLED, AGENT_VIEW, AGENT_EDIT = 0x1, 0x200, 0x1000
 SORT_MODES = {"Alpha": "Alphabetical", "-Alpha": "Alphabetical (Reversed)", "SortCol": "Manually Sorted"}
-FIELD_TYPES = {"text": "Short Answer", "memo": "Long Answer", "bool": "Checkbox", "choices": "Choices",
-               "datetime": "Date and Time", "phone": "Phone Number"}
 STATES = {"open": "Open", "closed": "Closed"}
-BAD_NAME = set(".{}'\"`; ")
 
 
 def stored_text(value: str) -> str:
@@ -45,15 +42,6 @@ def is_status_list(row) -> bool:
 
 def property_fields(row) -> list[FormField]:
     return list(FormField.objects.filter(form__type=f"L{row.pk}").order_by("sort", "pk"))
-
-
-class FieldInput(serializers.Serializer):
-    id = serializers.IntegerField(required=False)
-    label = serializers.CharField(required=False, allow_blank=True, max_length=255)
-    name = serializers.CharField(required=False, allow_blank=True, max_length=64)
-    type = serializers.ChoiceField(required=False, choices=list(FIELD_TYPES))
-    sort = serializers.IntegerField(required=False, min_value=0, max_value=100_000)
-    delete = serializers.BooleanField(required=False)
 
 
 class Lists(Resource):
@@ -80,13 +68,13 @@ class Lists(Resource):
                 "sort_mode": r.sort_mode if r else "Alpha", "notes": (r.notes or "") if r else ""}
 
     def options(self) -> dict:
-        return {"sort_mode": choices(SORT_MODES.items()), "field_type": choices(FIELD_TYPES.items())}
+        return {"sort_mode": choices(SORT_MODES.items()), "field_type": choices(field_types().items())}
 
     def details(self, r) -> dict:
         if r is None:
             return {}
-        return {"fields": [{"id": f.pk, "label": f.label, "name": f.name, "type": f.type, "sort": f.sort}
-                           for f in property_fields(r)],
+        form = Form.objects.filter(type=f"L{r.pk}").first()
+        return {"form_id": form.pk if form else None, "fields": [field_row(f) for f in property_fields(r)],
                 "can": {"edit": not r.masks & LOCK_EDIT, "add": not r.masks & LOCK_ADD,
                         "delete": not r.masks & LOCK_DELETE, "abbreviation": not r.masks & NO_ABBREV},
                 "is_status_list": is_status_list(r)}
@@ -110,7 +98,7 @@ class Lists(Resource):
             type=f"L{obj.pk}", flags=0, title=f"{shown_text(obj.name)} Properties", instructions="", name="",
             notes="", created=now, updated=now)
         if "fields" in data:
-            save_fields(form, data["fields"], now)
+            save_fields(form, data["fields"], now, properties=True)
         return obj
 
     def delete(self, pk: int) -> None:
@@ -124,36 +112,6 @@ class Lists(Resource):
         forms.delete()
         ListItem.objects.filter(list=row).update(list=None)
         row.delete()
-
-
-def save_fields(form, sent: list[dict], now) -> None:
-    existing = {f.pk: f for f in FormField.objects.filter(form=form)}
-    taken = {f.name.lower() for f in existing.values() if f.name and f.pk not in {row.get("id") for row in sent}}
-    last = max((f.sort for f in existing.values()), default=0)
-    for index, row in enumerate(sent):
-        field = existing.get(row.get("id"))
-        if "id" in row and field is None:
-            raise invalid(f"fields.{index}", "No such field")
-        if row.get("delete"):
-            if field:
-                field.delete()
-            continue
-        if field is None:
-            last += 1
-            field = FormField(form=form, flags=FIELD_ENABLED | AGENT_VIEW | AGENT_EDIT, type="text", name="",
-                              label="", configuration="", hint="", sort=last, created=now)
-        field.label = strip_tags(row.get("label", field.label)).strip()
-        field.name = row.get("name", field.name).strip()
-        field.type, field.sort = row.get("type", field.type), row.get("sort", field.sort)
-        if not field.label:
-            raise invalid(f"fields.{index}.label", "A label is required")
-        if BAD_NAME & set(field.name):
-            raise invalid(f"fields.{index}.name", "Use letters and numbers only")
-        if field.name and field.name.lower() in taken:
-            raise invalid(f"fields.{index}.name", "Field variable name is not unique")
-        taken.add(field.name.lower())
-        field.updated = now
-        field.save()
 
 
 RESOURCES["lists"] = Lists()

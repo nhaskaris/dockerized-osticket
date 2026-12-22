@@ -51,7 +51,7 @@ def add(w, path, data):
     return r.json()
 
 
-@pytest.mark.parametrize("name", ["sla-plans", "ban-rules", "api-keys", "pages", "template-sets", "webhooks", "help-topics", "ticket-filters", "emails", "lists", "schedules"])
+@pytest.mark.parametrize("name", ["sla-plans", "ban-rules", "api-keys", "pages", "template-sets", "webhooks", "help-topics", "ticket-filters", "emails", "lists", "schedules", "forms"])
 def test_managed_lists_are_for_administrators(w, name):
     bob = login(w["bob"])
     for path in (name, f"{name}/form"):

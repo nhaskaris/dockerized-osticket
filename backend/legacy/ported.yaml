@@ -141,8 +141,8 @@ staff:managesaveentry: {status: ported, where: 'api/admin_schedules.py: Entries;
 staff:manageemailauth: {status: todo}
 staff:managesaveemailauth: {status: todo}
 staff:manageemailtoken: {status: todo}
-staff:managefieldconfig: {status: todo}
-staff:managesavefieldconfig: {status: todo}
+staff:managefieldconfig: {status: ported, where: 'api/admin_forms.py: FieldSettings'}
+staff:managesavefieldconfig: {status: ported, where: 'api/admin_forms.py: FieldSettings'}
 staff:managelistitems: {status: ported, where: 'api/admin_lists.py: ListItems'}
 staff:managelistitem: {status: ported, where: 'api/admin_lists.py: ListItemDetail'}
 staff:managesavelistitem: {status: ported, where: 'api/admin_lists.py: ListItems; api/admin_lists.py: ListItemDetail'}
