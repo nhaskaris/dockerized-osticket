@@ -78,6 +78,18 @@ export async function djangoCode(token: string): Promise<boolean> {
     return res.status === 201
   } catch { return false }
 }
+/** Forgotten password. `false` = the Django backend is not there: use the PHP route. Errors are the server's message. */
+async function reset(method: string, path: string, body: unknown): Promise<boolean> {
+  if (!enabled()) return false
+  const res = await raw('GET', '/auth/config').then(() => raw(method, path, body)).catch(() => null)
+  if (!res || res.status === 404 || res.status >= 502) return false
+  if (!res.ok) throw await problem(res)
+  return true
+}
+export const djangoResetMail = (username: string) => reset('POST', '/auth/password-resets', { username })
+export const djangoResetPassword = (token: string, username: string, password: string) =>
+  reset('PUT', `/auth/password-resets/${encodeURIComponent(token)}`, { username, new_password: password })
+
 /** The single sign-on providers the Django backend offers for agents (empty when it has none or cannot be reached). */
 export type SsoProvider = { id: number; name: string; start: string }
 export async function djangoProviders(): Promise<SsoProvider[]> {

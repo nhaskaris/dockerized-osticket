@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { t } from './i18n'
 import { Html } from './Html'
-import { djangoCode, djangoProviders, djangoSignIn, djangoSignOut, type SsoProvider } from './django'
+import { djangoCode, djangoProviders, djangoResetMail, djangoResetPassword, djangoSignIn, djangoSignOut, enabled as apiEnabled, type SsoProvider } from './django'
 import Gate from './TwoFactorSetup'
 
 /* The sign-in and password reset screens. Nobody is signed in yet, so they talk to signin-api.php. */
@@ -240,11 +240,15 @@ function ResetRequest({ cfg }: { cfg: Config }) {
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     setBusy(true)
+    const form = e.currentTarget
     try {
-      const { body } = await call('resetmail', cfg.csrf, e.currentTarget)
-      if (body.status === 'sent') setSent(true)
-      else { setMsg(body.message || t('Something went wrong')); setBad(true) }
-    } catch { setMsg(t('Something went wrong')); setBad(true) }
+      if (await djangoResetMail(String(new FormData(form).get('userid')))) setSent(true)
+      else {
+        const { body } = await call('resetmail', cfg.csrf, form)
+        if (body.status === 'sent') setSent(true)
+        else { setMsg(body.message || t('Something went wrong')); setBad(true) }
+      }
+    } catch (x) { setMsg(x instanceof Error && x.message ? t(x.message) : t('Something went wrong')); setBad(true) }
     setBusy(false)
   }
   if (!cfg.allowReset) return <><Callout bad>{t('Password resets are disabled')}</Callout><a className="signin-btn" href="#/login">{t('Log In')}</a></>
@@ -266,27 +270,36 @@ function ResetRequest({ cfg }: { cfg: Config }) {
   )
 }
 
-// the link in the reset email: confirm who you are and you are signed in
+// the link in the reset email: confirm who you are and choose the new password
 function ResetSet({ cfg, token }: { cfg: Config; token: string }) {
   const [msg, setMsg] = useState(t('Please enter your username or email'))
   const [bad, setBad] = useState(false)
   const [busy, setBusy] = useState(false)
+  const [done, setDone] = useState(false)
+  // the PHP route signs in from the link alone and asks for the new password afterwards
+  const django = apiEnabled()
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
+    const form = e.currentTarget, data = new FormData(form)
+    if (django && data.get('passwd1') !== data.get('passwd2')) { setMsg(t('Passwords do not match')); setBad(true); return }
     setBusy(true)
     try {
-      const { body } = await call('resetpass', cfg.csrf, e.currentTarget)
+      if (django && await djangoResetPassword(token, String(data.get('userid')), String(data.get('passwd1')))) { setDone(true); return }
+      const { body } = await call('resetpass', cfg.csrf, form)
       if (body.status === 'ok' && body.redirect) { location.href = body.redirect; return }
       setMsg(body.message || t('Invalid login')); setBad(true)
-    } catch { setMsg(t('Something went wrong')); setBad(true) }
+    } catch (x) { setMsg(x instanceof Error && x.message ? t(x.message) : t('Something went wrong')); setBad(true) }
     setBusy(false)
   }
+  if (done) return <><Callout bad={false}>{t('Your password has been changed. Sign in with it.')}</Callout><a className="signin-btn" href="#/login">{t('Log In')}</a></>
   return (
     <>
       <Callout bad={bad}>{msg}</Callout>
       <form onSubmit={submit}>
         <input type="hidden" name="token" value={token} />
         <Field icon="mail" type="text" name="userid" placeholder={t('Email or Username')} aria-label={t('Email or Username')} autoFocus autoCorrect="off" autoCapitalize="off" required />
+        {django && <Field icon="lock" type="password" name="passwd1" placeholder={t('New Password')} aria-label={t('New Password')} autoComplete="new-password" maxLength={128} reveal required />}
+        {django && <Field icon="lock" type="password" name="passwd2" placeholder={t('Confirm New Password')} aria-label={t('Confirm New Password')} autoComplete="new-password" maxLength={128} reveal required />}
         <div className="signin-actions"><span /><button className="signin-btn" type="submit" disabled={busy}>{t('Log In')}</button></div>
       </form>
     </>
