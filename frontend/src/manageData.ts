@@ -4,6 +4,7 @@ import { django } from './django'
 import { t } from './i18n'
 import { agentZone, pictures } from './tickets'
 import * as forms from './manageForms'
+import * as queues from './manageQueues'
 import * as settings from './manageSettings'
 import { when } from './when'
 
@@ -578,6 +579,9 @@ async function mailTest(): Promise<Any> {
 
 export async function read(route: string, p: Params): Promise<unknown> {
   const spec = specs()[String(p.res)]
+  if (route === 'managequeueitem') return queues.queueItem(p)
+  if (route === 'managequeuecolumn') return queues.column(Number(p.id) || 0)
+  if (route === 'managequeuesort') return queues.sorting(Number(p.id) || 0)
   if (route === 'manageitem' && String(p.res).startsWith('set')) return settings.settings(String(p.res))
   if (route === 'managelist') return spec && list(spec, p)
   if (route === 'manageitem') return p.res === 'emailtest' ? mailTest() : spec && item(spec, p)
@@ -593,6 +597,10 @@ export async function read(route: string, p: Params): Promise<unknown> {
 export async function write(route: string, body: Any): Promise<Saved | Any | undefined> {
   const [name, res = ''] = route.split('&res=')
   const spec = specs()[res]
+  if (name === 'managequeuesave') return queues.saveQueue(body)
+  if (name === 'managequeuepreview') return queues.previewQueue(body)
+  if (name === 'managequeuesavecolumn') return queues.saveColumn(body)
+  if (name === 'managequeuesavesort') return queues.saveSorting(body)
   if (name === 'managesave' && res === 'emailtest') {
     await api('POST', `/emails/${body.email_id || 0}/test`, { to: body.email })
     return { ok: true, message: t('Message sent') }

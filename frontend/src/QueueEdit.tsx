@@ -93,10 +93,8 @@ function ColumnConfig({ id, csrf, onClose, onSaved }: { id: number; csrf: string
     setErr(''); setFe({})
     try { const r = await adminSend<{ id: number; name: string }>('managequeuesavecolumn', csrf, { ...v, id }); onSaved(r.id, r.name); onClose() } catch (e) {
       setErr(e instanceof Error ? e.message : t('Something went wrong'))
-      // the field errors come with the answer; ask again for them
-      const res = await fetch('/scp/app-api.php?r=managequeuesavecolumn', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrf }, body: JSON.stringify({ ...v, id }) })
-      const b = await res.json().catch(() => null) as { errors?: Record<string, string> } | null
-      setFe(b?.errors ?? {})
+      const errors = (e as { errors?: Record<string, string | string[]> }).errors ?? {}
+      setFe(Object.fromEntries(Object.entries(errors).map(([k, x]) => [k, ([] as string[]).concat(x)[0] ?? ''])))
     }
   }
   return (
@@ -142,7 +140,7 @@ function SortConfig({ id, csrf, onClose, onSaved }: { id: number; csrf: string; 
               <button type="button" className="btn danger" onClick={() => setD({ ...d, rows: d.rows.filter((_, j) => j !== i) })}>{t('Delete')}</button>
             </div>))}
           <select aria-label={t('Add a column')} value="" onChange={(e) => e.target.value && setD({ ...d, rows: [...d.rows, { path: e.target.value, desc: false }] })}><option value="">— {t('Add a column')} —</option>{data.fields.filter((f) => !d.rows.some((r) => r.path === f.id)).map((f) => <option key={f.id} value={f.id}>{f.name}</option>)}</select>
-          <label className="dfield"><span>{t('Database Index')}</span><input type="text" value={d.index} placeholder={t('Automatic')} onChange={(e) => setD({ ...d, index: e.target.value })} /><small className="muted">{t('Use this index when sorting on this column')}</small></label>
+          {d.index !== '' && <label className="dfield"><span>{t('Database Index')}</span><input type="text" value={d.index} placeholder={t('Automatic')} onChange={(e) => setD({ ...d, index: e.target.value })} /><small className="muted">{t('Use this index when sorting on this column')}</small></label>}
           <div className="dfoot"><button type="button" className="btn" onClick={onClose}>{t('Cancel')}</button><button type="button" className="send" onClick={save}>{t('Save Changes')}</button></div>
         </div>)}
     </Dialog>
