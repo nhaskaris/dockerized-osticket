@@ -89,17 +89,17 @@ staff:cannedlist: {status: ported, where: 'api/kb_views.py: CannedList'}
 staff:cannedget: {status: ported, where: 'api/kb_views.py: CannedDetail'}
 staff:cannedsave: {status: ported, where: 'api/kb_views.py: CannedList; api/kb_views.py: CannedDetail'}
 staff:cannedact: {status: ported, where: 'api/kb_views.py: CannedBulk; api/kb_views.py: CannedDetail'}
-staff:issues: {status: todo}
-staff:issue: {status: todo}
-staff:issuesave: {status: todo}
-staff:issuedelete: {status: todo}
-staff:issuevis: {status: todo}
-staff:issueupdate: {status: todo}
-staff:issueupdateedit: {status: todo}
-staff:issueupdatedel: {status: todo}
-staff:issuenotifytest: {status: todo}
-staff:issueservices: {status: todo}
-staff:issueservice: {status: todo}
+staff:issues: {status: ported, where: 'api/issue_views.py: Issues'}
+staff:issue: {status: ported, where: 'api/issue_views.py: IssueItem'}
+staff:issuesave: {status: ported, where: 'api/issue_views.py: Issues; api/issue_views.py: IssueItem'}
+staff:issuedelete: {status: ported, where: 'api/issue_views.py: IssueItem'}
+staff:issuevis: {status: ported, where: 'api/issue_views.py: Issues'}
+staff:issueupdate: {status: ported, where: 'api/issue_views.py: Updates'}
+staff:issueupdateedit: {status: ported, where: 'api/issue_views.py: UpdateItem'}
+staff:issueupdatedel: {status: ported, where: 'api/issue_views.py: UpdateItem'}
+staff:issuenotifytest: {status: ported, where: 'api/issue_views.py: NotificationTest'}
+staff:issueservices: {status: ported, where: 'api/issue_views.py: Services'}
+staff:issueservice: {status: ported, where: 'api/issue_views.py: Services; api/issue_views.py: ServiceItem'}
 staff:adminagents: {status: ported, where: 'api/admin_views.py: Agents'}
 staff:adminagent: {status: ported, where: 'api/admin_views.py: AgentDetail'}
 staff:adminagentsave: {status: ported, where: 'api/admin_views.py: Agents; api/admin_views.py: AgentDetail'}

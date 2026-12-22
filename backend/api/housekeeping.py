@@ -3,8 +3,8 @@
   expired ticket locks, old system logs, old drafts, orphaned files, expired password-reset tokens.
 
 Not ported on purpose: PHP session clean-up (the sessions here are signed cookies, nothing is stored), OPTIMIZE TABLE
-(the database user has no right to, and InnoDB does not need it), and the plugin signals of the cron job (service health
-checks and update check belong to the issues and admin areas, search indexing to the PHP search).
+(the database user has no right to, and InnoDB does not need it), and the plugin signals of the cron job (the update
+check belongs to the admin area, search indexing to the PHP search). The service health checks of Issues run here.
 Every job is safe to repeat and to run next to the PHP cron.
 """
 
@@ -16,7 +16,7 @@ from django.utils import timezone
 
 from osticket.models import Attachment, Config, Draft, File, FileChunk, Lock, Syslog
 
-from . import syslog
+from . import issues, syslog
 
 log = logging.getLogger("api.housekeeping")
 DRAFT_DAYS = 14  # Draft::cleanup(): drafts are kept for two weeks
@@ -88,6 +88,7 @@ JOBS = {
     "reset-tokens": (purge_reset_tokens, 300),
     "logs": (purge_logs, 86400),
     "files": (purge_orphan_files, 3600),
+    "checks": (lambda now: issues.run_due_checks(), 60),  # each service at most every 4 minutes
 }
 
 

@@ -57,7 +57,7 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 |
 +-- Database rights          api/grants.py (the one list), manage.py check_grants [--sql|--warn], tools/apply-grants.sh
 +-- Data model               osticket/models/  (every ost_ table; LegacyForeignKey: 0 = none, write None not 0)
-+-- Tests                    tests/  (sqlite via config.settings_test; 585 passing)
++-- Tests                    tests/  (sqlite via config.settings_test; 588 passing)
 ```
 
 ## Users and organizations
@@ -99,6 +99,9 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 - Queue editor (`/queues`, `/queues/form`, `/queues/preview`, `/queues/bulk`, column and sort definitions). Only criteria
   the ticket search can evaluate are offered; others already in a queue are kept. Dates typed into custom fields cannot
   be searched.
+- Issues and system status (`/issues`): issues, their updates, services with health checks (run by the housekeeping
+  worker), subscriber mails and the public-page switch. The links in those mails and the heartbeat address still point
+  at the PHP `status.php`, until the public status page is ported.
 - Logos and login backdrops (`/settings/logo`): upload, choose which one each place uses, delete.
 - Business hour and holiday schedules (`/schedules`, entries, clone, `/schedules/{id}/diagnostic`).
 - Administrators only: agents, teams, roles and departments (list, view, add, edit, bulk actions), CSV export of agents and
@@ -110,10 +113,10 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 - System logs (filter, read, delete), information page (versions, database size, language packs), check for a new release.
 - Asset Manager: JPG, PNG, GIF and WebP images in the site's `/images/` folder, at most 5 MB each.
 
-## Not done yet (50 of 189 routes todo, 135 ported, 4 retired, see `legacy/ported.yaml`; `legacy/rest-map.yaml` is the full checklist)
+## Not done yet (39 of 189 routes todo, 146 ported, 4 retired, see `legacy/ported.yaml`; `legacy/rest-map.yaml` is the full checklist)
 
 **Run it for real**
-- Cron plugin signals (service health checks, update check) come with the issues and admin areas; `ensureCdataTables`
+- The cron update check comes with the admin area; `ensureCdataTables`
   stays out (schema changes). Make the workers the default at the production switch.
 - No tool to reset agents locked out of the PHP panel after an Argon2 rollback (only matters if PHP is ever used again);
   nothing tested yet on a large or migrated database or with non-UTC database time zones.
@@ -128,7 +131,6 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 - Gaps in built routes: italics print upright in the PDF.
 
 **Areas not started**
-- Issues (~9): CRUD, updates, notification tests, services.
 - Rest of admin: e-mail authentication (passwords, OAuth), plugins, diagnostics, audit export (plugin in `plugins/audit.phar`).
 - Client portal (27): home, pages, public KB, sign-in/register, profile, tickets, open a ticket, status check. (The
   collaborator notice only fires for portal/API messages, so it stays inert until then.)
