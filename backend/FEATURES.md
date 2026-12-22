@@ -57,7 +57,7 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 |
 +-- Database rights          api/grants.py (the one list), manage.py check_grants [--sql|--warn], tools/apply-grants.sh
 +-- Data model               osticket/models/  (every ost_ table; LegacyForeignKey: 0 = none, write None not 0)
-+-- Tests                    tests/  (sqlite via config.settings_test; 622 passing)
++-- Tests                    tests/  (sqlite via config.settings_test; 644 passing)
 ```
 
 ## Users and organizations
@@ -155,7 +155,7 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
   organisations and tasks take no files yet, and filters don't see them.
 
 **Areas not started**
-- Plugins: no sign-in checks (captcha) and no screens of their own; no React screen for managing them yet.
+- Plugins: no screens of their own, no React screen for managing them and no captcha widget on the screens yet; audit has no viewer or export.
 - Rest of admin: diagnostics, audit export (plugin in `plugins/audit.phar`).
 - Client portal gaps: the React screens themselves.
 
