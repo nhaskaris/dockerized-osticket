@@ -26,7 +26,7 @@ async function raw(method: string, path: string, body?: unknown, extra: Record<s
 async function problem(res: Response): Promise<Error> {
   const p = (await res.json().catch(() => null)) as Problem | null
   const detail = p?.detail || (p?.errors && Object.values(p.errors).flat()[0]) || p?.title
-  return new Error(detail || `Request failed (${res.status})`)
+  return Object.assign(new Error(detail || `Request failed (${res.status})`), { status: res.status, errors: p?.errors })
 }
 
 // the CSRF cookie and whether the agent has a Django session (one GET, remembered; a 401 later forgets it)

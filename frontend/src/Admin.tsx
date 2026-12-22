@@ -3,6 +3,8 @@ import { ActionsMenu, type MenuItem } from './ActionsMenu'
 import { useEffect, useState } from 'react'
 import { Dialog } from './Actions'
 import { adminGet, adminSend, AuthError } from './api'
+import { EXPORTS, save } from './adminData'
+import { live } from './django'
 import { AuditDialog } from './Audit'
 import { t } from './i18n'
 import { SkPage } from './Skeleton'
@@ -139,6 +141,8 @@ function FormPage({ title, back, err, note, busy, onSave, saveLabel, children, o
 
 // the per-field errors come back with the 422; read them here so each field can show its own
 async function saveWithFields(route: string, csrf: string, payload: unknown): Promise<{ ok: true; r: Res } | { ok: false; message: string; errors: Record<string, string> }> {
+  const moved = await save(route, payload)
+  if (moved) return moved
   const res = await fetch(`/scp/app-api.php?r=${route}`, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-CSRFToken': csrf }, body: JSON.stringify(payload) })
   if (res.status === 401) throw new AuthError('Session expired')
   const b = (await res.json().catch(() => null)) as (Res & { errors?: Record<string, string> }) | null
@@ -176,7 +180,7 @@ export function AgentList() {
   const [err, setErr] = useState('')
   return (
     <AdminList<AgentRow> title={t('Agents')} route="adminagents" mass="adminagentmass" newHref="#/admin/agents/new" newLabel={t('Add New Agent')} rowHref={(r) => `#/admin/agents/${r.id}`}
-      empty={t('No agents found')} exportHref="/scp/app-api.php?r=adminagentexport" canPick={() => true}
+      empty={t('No agents found')} exportHref={live() ? EXPORTS.agents : '/scp/app-api.php?r=adminagentexport'} canPick={() => true}
       cols={[
         { key: 'name', label: t('Name'), sort: 'name', cell: (r) => r.name },
         { key: 'user', label: t('Username'), sort: 'username', cell: (r) => r.username },
@@ -563,14 +567,14 @@ export function SystemInfo() {
       <Notice err={err} />
       <table className="utable">
         {block(t('Server Information'), <>
-          <tr><td>{data.server[0]![0]}</td><td>{data.server[0]![1]}{data.osticketUpToDate ? <> — <span className="ok">✓ {t('Up to date')}</span></> : <> <a className="btn" href={data.upgrade}>{t('Upgrade')}</a>{data.osticketLatest && <strong> — {t('%s is available', data.osticketLatest)}</strong>}</>}{!data.osticketLatest && <strong> — {t('This osTicket version is no longer supported. Please consider upgrading')}</strong>}</td></tr>
+          {data.upgrade ? <tr><td>{data.server[0]![0]}</td><td>{data.server[0]![1]}{data.osticketUpToDate ? <> — <span className="ok">✓ {t('Up to date')}</span></> : <> <a className="btn" href={data.upgrade}>{t('Upgrade')}</a>{data.osticketLatest && <strong> — {t('%s is available', data.osticketLatest)}</strong>}</>}{!data.osticketLatest && <strong> — {t('This osTicket version is no longer supported. Please consider upgrading')}</strong>}</td></tr> : <tr><td>{data.server[0]![0]}</td><td>{data.server[0]![1]}</td></tr>}
           <tr><td>{t('Helpdesk Version')}</td><td><strong>{hd.version}</strong>{hd.latest && <> · {t('Latest release: %s', hd.latest)} {hd.available ? <span className="badge warn">{t('Update available')}</span> : <span className="badge ok">{t('Up to date')}</span>}</>}{' '}
             <button type="button" className="btn" disabled={busy} onClick={check}>{busy ? t('Working…') : t('Check now')}</button>
             {hd.checked && <div className="muted">{t('Last checked %s', hd.checked)}{hd.error && <> · <span className="err">{hd.error}</span></>}</div>}</td></tr>
           {data.server.slice(1).map(([k, v]) => <tr key={k}><td>{k}</td><td>{v}</td></tr>)}
         </>)}
-        {block(t('PHP Extensions'), data.extensions.map((x) => <tr key={x.name}><td>{x.name}</td><td>{mark(x.ok)} {x.desc}</td></tr>))}
-        {block(t('PHP Settings'), data.settings.map(([k, ok, note]) => <tr key={k}><td><code>{k}</code></td><td>{mark(ok)} <span className="muted">{note}</span></td></tr>))}
+        {data.extensions.length > 0 && block(t('PHP Extensions'), data.extensions.map((x) => <tr key={x.name}><td>{x.name}</td><td>{mark(x.ok)} {x.desc}</td></tr>))}
+        {data.settings.length > 0 && block(t('PHP Settings'), data.settings.map(([k, ok, note]) => <tr key={k}><td><code>{k}</code></td><td>{mark(ok)} <span className="muted">{note}</span></td></tr>))}
         {block(t('Database Information and Usage'), data.database.map(([k, v]) => <tr key={k}><td>{k}</td><td>{v}</td></tr>))}
       </table>
       <h2>{t('Installed Language Packs')}</h2>

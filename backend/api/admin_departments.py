@@ -66,7 +66,7 @@ def full_names() -> dict[int, str]:
 
 
 def listed(ordering: str) -> list[dict]:
-    keys = ("name", "status", "public", "members", "email", "manager")
+    keys = ("name", "status", "public", "members", "email", "manager", "created")
     key = ordering.lstrip("-")
     if key not in keys:
         raise Problem(422, "invalid", f"ordering must be one of {', '.join(keys)}")
@@ -77,7 +77,7 @@ def listed(ordering: str) -> list[dict]:
         address = f"{d.email.name} <{d.email.email}>" if d.email and d.email.name else d.email.email if d.email else ""
         rows.append({"id": d.pk, "name": names[d.pk], "status": status_of(d), "public": bool(d.ispublic),
                      "members": counts.get(d.pk, 0), "email": address,
-                     "manager": full_name(d.manager) if d.manager else "", "default": d.pk == default})
+                     "manager": full_name(d.manager) if d.manager else "", "default": d.pk == default, "created": d.created})
     rows.sort(key=lambda r: r[key].lower() if isinstance(r[key], str) else r[key], reverse=ordering.startswith("-"))
     return rows
 

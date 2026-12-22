@@ -4,6 +4,7 @@ import * as dj from './tickets'
 import * as ppl from './people'
 import * as kb from './kbData'
 import * as iss from './issueData'
+import * as adm from './adminData'
 // Talks to osTicket's scp/app-api.php with the agent's own session cookie.
 
 export type QueueNode = { id: number; name: string; hint: string; private: boolean; children: QueueNode[] }
@@ -587,6 +588,8 @@ export const issueServiceAct = async (csrf: string, p: Record<string, unknown>) 
   (await hasSession()) ? iss.serviceAct(p) : send<{ ok: boolean }>('issueservice', csrf, p)
 
 /* ---- admin panel: agents, teams, roles, departments ---- */
-export const adminGet = <T,>(r: string, params: Record<string, string | number | undefined> = {}) => get<T>({ r, ...params })
+export const adminGet = async <T,>(r: string, params: Record<string, string | number | undefined> = {}) =>
+  ((await adm.read(r, params)) as T | undefined) ?? get<T>({ r, ...params })
 export const adminSendForm = <T = { ok: boolean; message?: string }>(r: string, csrf: string, payload: unknown, files: File[]) => sendForm<T>(r, csrf, payload, files)
-export const adminSend = <T = { ok: boolean; id?: number; message?: string; warn?: string }>(r: string, csrf: string, payload: unknown) => send<T>(r, csrf, payload)
+export const adminSend = async <T = { ok: boolean; id?: number; message?: string; warn?: string }>(r: string, csrf: string, payload: unknown) =>
+  ((await adm.write(r, payload)) as T | undefined) ?? send<T>(r, csrf, payload)

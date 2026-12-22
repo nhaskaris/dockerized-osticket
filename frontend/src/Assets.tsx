@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Dialog } from './Actions'
 import { adminGet, adminSend, AuthError } from './api'
+import { django as djangoCall, hasSession } from './django'
 import { Loading, Notice, useLoad } from './Admin'
 import { t } from './i18n'
 
@@ -27,12 +28,18 @@ export function Assets() {
     setBusy(true); setErr(''); setNote(''); setWarn('')
     try {
       const form = new FormData()
-      files.forEach((f) => form.append('files[]', f))
-      const res = await fetch('/scp/app-api.php?r=adminassetupload', { method: 'POST', credentials: 'same-origin', headers: { Accept: 'application/json', 'X-CSRFToken': csrf.current }, body: form })
-      if (res.status === 401) throw new AuthError('Session expired')
-      const b = (await res.json().catch(() => null)) as { message?: string; warn?: string } | null
-      if (!res.ok) throw new Error(b?.message || t('Request failed (%s)', res.status))
-      setNote(b?.message ?? ''); setWarn(b?.warn ?? ''); reload()
+      const django = await hasSession()
+      files.forEach((f) => form.append(django ? 'files' : 'files[]', f))
+      if (django) {
+        const d = await djangoCall<{ failed: { name: string; detail: string }[] }>('POST', '/assets', form)
+        setNote(t('Successfully updated')); setWarn(d?.failed.map((x) => `${x.name}: ${x.detail}`).join(' ') ?? ''); reload()
+      } else {
+        const res = await fetch('/scp/app-api.php?r=adminassetupload', { method: 'POST', credentials: 'same-origin', headers: { Accept: 'application/json', 'X-CSRFToken': csrf.current }, body: form })
+        if (res.status === 401) throw new AuthError('Session expired')
+        const b = (await res.json().catch(() => null)) as { message?: string; warn?: string } | null
+        if (!res.ok) throw new Error(b?.message || t('Request failed (%s)', res.status))
+        setNote(b?.message ?? ''); setWarn(b?.warn ?? ''); reload()
+      }
     } catch (e) { fail(e, setErr) }
     setBusy(false)
   }
