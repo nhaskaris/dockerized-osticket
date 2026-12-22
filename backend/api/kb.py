@@ -140,6 +140,11 @@ def article_counts() -> dict[int, int]:
     return dict(Faq.objects.values_list("category_id").annotate(n=Count("pk")))
 
 
+def search_q(q: str) -> Q:
+    return (Q(question__icontains=q) | Q(answer__icontains=q) | Q(keywords__icontains=q)
+            | Q(category__name__icontains=q) | Q(category__description__icontains=q))
+
+
 def overview(staff, *, lang: str, q: str = "", topic: int = 0, category: int = 0) -> dict:
     """The knowledge base page: search results, one category, or the home page."""
     mine, names, counts = staff_topics(staff), full_names(), article_counts()
@@ -159,8 +164,7 @@ def overview(staff, *, lang: str, q: str = "", topic: int = 0, category: int = 0
         if topic:
             faqs = faqs.filter(pk__in=FaqTopic.objects.filter(topic_id=topic).values("faq_id"))
         if q:
-            faqs = faqs.filter(Q(question__icontains=q) | Q(answer__icontains=q) | Q(keywords__icontains=q)
-                               | Q(category__name__icontains=q) | Q(category__description__icontains=q))
+            faqs = faqs.filter(search_q(q))
         return {**out, "mode": "search", "articles": faq_rows(staff, _visible(list(faqs[:SEARCH_LIMIT]), mine), lang)}
     if category:
         found = find_category(category)

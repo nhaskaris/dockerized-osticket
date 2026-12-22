@@ -166,18 +166,18 @@ staff:managequeuesavesort: {status: ported, where: 'api/admin_queues.py: SortDef
 staff:upgradestate: {status: retired}
 staff:upgradeprereq: {status: retired}
 staff:upgradestep: {status: retired}
-portal:home: {status: todo}
-portal:page: {status: todo}
-portal:strings: {status: todo}
-portal:kb: {status: todo}
-portal:kbcat: {status: todo}
-portal:kbsearch: {status: todo}
-portal:faq: {status: todo}
+portal:home: {status: ported, where: 'api/portal_public.py: Home'}
+portal:page: {status: ported, where: 'api/portal_public.py: Page'}
+portal:strings: {status: ported, where: 'api/portal_public.py: PortalTranslations'}
+portal:kb: {status: ported, where: 'api/portal_public.py: Overview'}
+portal:kbcat: {status: ported, where: 'api/portal_public.py: Category'}
+portal:kbsearch: {status: ported, where: 'api/portal_public.py: Search'}
+portal:faq: {status: ported, where: 'api/portal_public.py: Article'}
 portal:login: {status: todo}
 portal:logininfo: {status: todo}
-portal:session: {status: todo}
+portal:session: {status: ported, where: 'api/portal_public.py: Session'}
 portal:register: {status: todo}
-portal:accountconfirmed: {status: todo}
+portal:accountconfirmed: {status: ported, where: 'api/portal_public.py: Page'}
 portal:profile: {status: todo}
 portal:emailchange: {status: todo}
 portal:pwsend: {status: todo}
