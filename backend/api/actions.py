@@ -34,6 +34,7 @@ from osticket.models import (
 from . import banlist, field_files, locks, plugins, richtext, sla, webhooks
 from . import permissions as perm
 from .files import attach as attach_files
+from .files import shown_in
 from .hooks import after_commit
 from .problems import Problem
 from .visibility import department_ids
@@ -387,7 +388,7 @@ def _post_entry(ticket: Ticket, kind: str, text: str, title: str, status: Ticket
         recipients=recipients, flags=flags, poster=_poster_name(staff), source="", title=title, body=body or "-", format=fmt,
         ip_address=ip, created=now, updated=now)
     if files:
-        attach_files(entry.pk, files)
+        attach_files(entry.pk, files, shown_in(body, files))
     if kind == "response":
         thread.lastresponse = now
         thread.save()

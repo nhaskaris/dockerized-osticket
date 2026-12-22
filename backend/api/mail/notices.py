@@ -228,7 +228,21 @@ def _notify_collaborators(ticket: Ticket, entry: ThreadEntry, signature: str) ->
             mime, _, sub = (att.file.type or "application/octet-stream").partition("/")
             message.add_attachment(files.content(att.file), maintype=mime or "application", subtype=sub or "octet-stream",
                                    filename=att.name or att.file.name)
+    _add_pictures(message, [entry.pk])
     return smtp.send(sender.pk, message, [a for _, a in to + cc], sender.email)
+
+
+def _add_pictures(message: EmailMessage, entry_ids: list[int]) -> None:
+    """The pictures the text shows as cid:<key> travel with the HTML part."""
+    html = message.get_body(("html",))
+    if html is None:
+        return
+    text = html.get_content()
+    shown = Attachment.objects.filter(type="H", object_id__in=entry_ids, inline=1).select_related("file")
+    for att in [a for a in shown if f"cid:{a.file.key}" in text]:
+        mime, _, sub = (att.file.type or "application/octet-stream").partition("/")
+        html.add_related(files.content(att.file), maintype=mime, subtype=sub or "octet-stream", cid=f"<{att.file.key}>",
+                         disposition="inline", filename=att.name or att.file.name)
 
 
 def _safely(what: str, ticket: Ticket, send) -> bool:
@@ -298,4 +312,5 @@ def _deliver(ticket: Ticket, thread: Thread, template_code: str, entry: ThreadEn
             mime, _, sub = (att.file.type or "application/octet-stream").partition("/")
             message.add_attachment(files.content(att.file), maintype=mime or "application", subtype=sub or "octet-stream",
                                    filename=att.name or att.file.name)
+    _add_pictures(message, [e.pk for e in attachments_of])
     return smtp.send(sender.pk, message, [a for _, a in to + cc], sender.email)

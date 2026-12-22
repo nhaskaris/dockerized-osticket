@@ -6,6 +6,7 @@ import re
 import struct
 
 import pytest
+from django.core.files.uploadedfile import SimpleUploadedFile
 from rest_framework.test import APIClient
 
 from api.mail import messageid, smtp
@@ -207,3 +208,19 @@ def test_new_ticket_without_the_notice_setting_mails_only_the_reply(mailworld):
     r = client(w["ann"]).post("/api/v1/tickets", {"user": karen.pk, "topic": _topic(w).pk, "subject": "Quiet", "text": "no mail please"},
                               format="json")
     assert r.json()["mail"] == {"sent": None} and w["sent"] == []
+
+
+def test_a_pasted_picture_is_shown_inline_and_mailed_with_the_reply(mailworld):
+    w = mailworld
+    c = client(w["ann"])
+    upload = c.post("/api/v1/uploads", {"file": SimpleUploadedFile("image1.png", b"\x89PNG picture", "image/png")}, format="multipart")
+    token = upload.json()["results"][0]["token"]
+    key = token.split(".")[1]
+    r = c.post(f"/api/v1/tickets/{w['t'].pk}/entries",
+               {"type": "response", "format": "html", "body": f'<p>See <img src="cid:{key}"></p>', "attachments": [token]}, format="json")
+    assert r.status_code == 201, r.content
+    entry = r.json()["entry"]
+    assert entry["attachments"][0]["inline"] and f"/attachments/{entry['attachments'][0]['id']}" in entry["html"]
+    message = w["sent"][0][0]
+    assert [p["Content-ID"] for p in message.walk() if p.get_content_maintype() == "image"] == [f"<{key}>"]
+    assert not list(message.iter_attachments())

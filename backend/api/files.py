@@ -116,6 +116,11 @@ def by_tokens(tokens: list[str]) -> list[File]:
 INLINE_IMAGES = {"image/png", "image/jpeg", "image/gif", "image/webp", "image/bmp"}  # passive pictures; never SVG
 
 
+def shown_in(body: str, files: list[File]) -> set[int]:
+    """The ids of the pictures among `files` that the text shows as cid:<key>."""
+    return {f.pk for f in files if f.type in INLINE_IMAGES and f"cid:{f.key}" in (body or "")}
+
+
 def attach(entry_id: int, files: list[File], inline: frozenset[int] | set[int] = frozenset()) -> None:
     """Attach files to a thread entry; those whose id is in `inline` are pictures the entry's text shows (not listed as files)."""
     for file in dict.fromkeys(files):

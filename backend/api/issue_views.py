@@ -220,9 +220,10 @@ class UpdateItem(APIView):
 
 
 class NotificationTest(APIView):
-    def post(self, request, issue_id: int):
+    def post(self, request, issue_id: int | None = None):
         require_admin(request)
-        find(issue_id)
+        if issue_id is not None:
+            find(issue_id)
         address = request.user.staff.email
         if not issues.send_mail(address, "Test: status notifications",
                                 "This is a test of the status page email notifications. If you can read it, subscribers "

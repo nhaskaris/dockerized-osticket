@@ -54,7 +54,8 @@ export async function django<T>(method: string, path: string, body?: unknown): P
     if (type.endsWith('/sign-in-not-supported') || type.endsWith('/two-factor-setup-required')) return undefined
   }
   if (!res.ok) throw await problem(res)
-  return res.status === 204 ? (null as T) : ((await res.json()) as T)
+  const text = await res.text() // 204, and some 201/202 answers, have no body
+  return (text ? JSON.parse(text) : null) as T
 }
 
 // ---- signing in (the sign-in screen signs in to PHP, then here with the same password) -------------------------

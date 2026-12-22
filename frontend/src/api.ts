@@ -2,6 +2,8 @@ import { t } from './i18n'
 import { django, hasSession, live, AuthError as DjangoAuthError } from './django'
 import * as dj from './tickets'
 import * as ppl from './people'
+import * as kb from './kbData'
+import * as iss from './issueData'
 // Talks to osTicket's scp/app-api.php with the agent's own session cookie.
 
 export type QueueNode = { id: number; name: string; hint: string; private: boolean; children: QueueNode[] }
@@ -400,20 +402,23 @@ export type KbData = {
   filters: { total: number; categories: { id: number; name: string; count: number }[]; topics: { id: number; name: string; count: number }[] }
   categories?: KbCategory[]; category?: KbCategory; faqs?: KbFaqRow[]; recent?: KbFaqRow[]
 }
-export const fetchKb = (p: { cid?: number; q?: string; topic?: number }) => get<KbData>({ r: 'kb', cid: p.cid, q: p.q, topic: p.topic })
+export const fetchKb = async (p: { cid?: number; q?: string; topic?: number }) =>
+  (await kb.home(p)) ?? get<KbData>({ r: 'kb', cid: p.cid, q: p.q, topic: p.topic })
 export type FaqPage = {
   id: number; question: string; html: string; category: { id: number; name: string; public: boolean } | null; visibility: string; ispublished: number; published: boolean
   updated: string; attachments: { id: number; fileId: number; name: string; size: number; url: string }[]; topics: { id: number; name: string }[]; can: { manage: boolean }; csrf: string
 }
-export const fetchFaq = (id: number) => get<FaqPage>({ r: 'faq', id })
-export const faqPrintUrl = (id: number) => `${API}?r=faqprint&id=${id}`
+export const fetchFaq = async (id: number) =>
+  (await kb.faq(id)) ?? get<FaqPage>({ r: 'faq', id })
+export const faqPrintUrl = (id: number) => live() ? `/api/v1/kb/faqs/${id}/print` : `${API}?r=faqprint&id=${id}`
 export type Langs = { primary: string; others: { code: string; name: string }[] }
 export type FileKeep = { fileId: number; name: string; size: number }
 export type FaqForm = {
   categories: { id: number; name: string }[]; topics: { id: number; name: string }[]; langs: Langs
   values: { trans: Record<string, { question: string; answer: string }>; id: number; question: string; answer: string; notes: string; category_id: number; ispublished: number; topics: number[]; files: FileKeep[] } | null
 }
-export const fetchFaqForm = (id?: number) => get<FaqForm>({ r: 'faqform', id })
+export const fetchFaqForm = async (id?: number) =>
+  (await kb.faqForm(id)) ?? get<FaqForm>({ r: 'faqform', id })
 // a form with files: the fields travel as one JSON string, the files as files[]
 async function sendForm<T>(route: string, csrf: string, payload: unknown, files: File[]): Promise<T> {
   const form = new FormData()
@@ -425,23 +430,30 @@ async function sendForm<T>(route: string, csrf: string, payload: unknown, files:
   if (!res.ok || !body) throw new Error(body?.message || t('Request failed (%s)', res.status))
   return body
 }
-export const saveFaq = (csrf: string, p: { id?: number; question: string; answer: string; notes: string; category_id: number; ispublished: number; topics: number[]; keep: number[]; trans: Record<string, { question: string; answer: string }> }, files: File[]) =>
-  sendForm<{ ok: boolean; id: number }>('faqsave', csrf, p, files)
-export const faqAct = (csrf: string, id: number, action: 'publish' | 'unpublish' | 'delete') =>
-  send<{ ok: boolean; deleted?: boolean; category?: number; faq?: FaqPage }>('faqact', csrf, { id, action })
+export const saveFaq = async (csrf: string, p: { id?: number; question: string; answer: string; notes: string; category_id: number; ispublished: number; topics: number[]; keep: number[]; trans: Record<string, { question: string; answer: string }> }, files: File[]) =>
+  (await hasSession()) ? kb.saveFaq(p, files) : sendForm<{ ok: boolean; id: number }>('faqsave', csrf, p, files)
+export const faqAct = async (csrf: string, id: number, action: 'publish' | 'unpublish' | 'delete') =>
+  (await hasSession()) ? kb.faqAct(id, action) : send<{ ok: boolean; deleted?: boolean; category?: number; faq?: FaqPage }>('faqact', csrf, { id, action })
 export type CatRow = KbCategory
-export const fetchCats = (p: { sort?: string; dir?: string }) => get<{ rows: CatRow[]; sort: string; dir: 'asc' | 'desc'; csrf: string }>({ r: 'catlist', sort: p.sort, dir: p.dir })
+export const fetchCats = async (p: { sort?: string; dir?: string }) =>
+  (await kb.categories(p)) ?? get<{ rows: CatRow[]; sort: string; dir: 'asc' | 'desc'; csrf: string }>({ r: 'catlist', sort: p.sort, dir: p.dir })
 export type CatForm = { parents: { id: number; name: string }[]; langs: Langs; values: { trans: Record<string, { name: string; description: string }>; id: number; name: string; ispublic: number; pid: number; description: string; notes: string } | null }
-export const fetchCat = (id?: number) => get<CatForm>({ r: 'cat', id })
-export const saveCat = (csrf: string, p: { id?: number; name: string; ispublic: number; pid: number; description: string; notes: string; trans: Record<string, { name: string; description: string }> }) => send<{ ok: boolean; id: number }>('catsave', csrf, p)
-export const catAct = (csrf: string, action: 'public' | 'private' | 'delete', ids: number[]) => send<{ ok: boolean; done: number; failed: number }>('catact', csrf, { action, ids })
+export const fetchCat = async (id?: number) =>
+  (await kb.categoryForm(id)) ?? get<CatForm>({ r: 'cat', id })
+export const saveCat = async (csrf: string, p: { id?: number; name: string; ispublic: number; pid: number; description: string; notes: string; trans: Record<string, { name: string; description: string }> }) =>
+  (await hasSession()) ? kb.saveCategory(p) : send<{ ok: boolean; id: number }>('catsave', csrf, p)
+export const catAct = async (csrf: string, action: 'public' | 'private' | 'delete', ids: number[]) =>
+  (await hasSession()) ? kb.categoriesAct(action, ids) : send<{ ok: boolean; done: number; failed: number }>('catact', csrf, { action, ids })
 export type CannedRow = { id: number; title: string; enabled: boolean; department: string; files: number; updated: string }
-export const fetchCannedList = (p: { sort?: string; dir?: string }) => get<{ rows: CannedRow[]; sort: string; dir: 'asc' | 'desc'; csrf: string }>({ r: 'cannedlist', sort: p.sort, dir: p.dir })
+export const fetchCannedList = async (p: { sort?: string; dir?: string }) =>
+  (await kb.cannedList(p)) ?? get<{ rows: CannedRow[]; sort: string; dir: 'asc' | 'desc'; csrf: string }>({ r: 'cannedlist', sort: p.sort, dir: p.dir })
 export type CannedForm = { depts: { id: number; name: string }[]; values: { id: number; title: string; response: string; notes: string; isenabled: number; dept_id: number; files: FileKeep[] } | null }
-export const fetchCannedForm = (id?: number) => get<CannedForm>({ r: 'cannedget', id })
-export const saveCanned = (csrf: string, p: { id?: number; title: string; response: string; notes: string; isenabled: number; dept_id: number; keep: number[] }, files: File[]) =>
-  sendForm<{ ok: boolean; id: number }>('cannedsave', csrf, p, files)
-export const cannedAct = (csrf: string, action: 'enable' | 'disable' | 'delete', ids: number[]) => send<{ ok: boolean; done: number; failed: number }>('cannedact', csrf, { action, ids })
+export const fetchCannedForm = async (id?: number) =>
+  (await kb.cannedForm(id)) ?? get<CannedForm>({ r: 'cannedget', id })
+export const saveCanned = async (csrf: string, p: { id?: number; title: string; response: string; notes: string; isenabled: number; dept_id: number; keep: number[] }, files: File[]) =>
+  (await hasSession()) ? kb.saveCanned(p, files) : sendForm<{ ok: boolean; id: number }>('cannedsave', csrf, p, files)
+export const cannedAct = async (csrf: string, action: 'enable' | 'disable' | 'delete', ids: number[]) =>
+  (await hasSession()) ? kb.cannedAct(action, ids) : send<{ ok: boolean; done: number; failed: number }>('cannedact', csrf, { action, ids })
 
 /* ---- dashboard ---- */
 export type DashMetrics = { created: number; closed: number; sla_total: number; sla: number | null; resp: number | null; reopen: number | null }
@@ -544,24 +556,35 @@ export type IssueList = {
   overall: 'operational' | 'degraded' | 'outage'; rows: IssueRow[]; services: { id: number; name: string }[]; admin: boolean; severities: IssueOpt[]; stages: IssueOpt[]; csrf: string
   public?: boolean; subscribers?: { confirmed: number; pending: number; addresses: number }; lastMail?: { ok: boolean; time: string; error: string } | null
 }
-export const fetchIssues = () => get<IssueList>({ r: 'issues' })
+export const fetchIssues = async () =>
+  (await iss.list()) ?? get<IssueList>({ r: 'issues' })
 export type IssueUpdate = { id: number; staff: string; created: string; stage: string | null; stageLabel: string; public: boolean; body: string; canTouch: boolean }
 export type IssueDetail = { issue: IssueRow & { description: string; created: string; by: string; resolved: string }; updates: IssueUpdate[]; admin: boolean; csrf: string }
-export const fetchIssue = (id: number) => get<IssueDetail>({ r: 'issue', id })
-export const saveIssue = (csrf: string, p: { id?: number; title: string; description?: string; severity: string; services: number[] }) => send<{ ok: boolean; id: number }>('issuesave', csrf, p)
-export const postIssueUpdate = (csrf: string, p: { id: number; body: string; stage: string; is_public: boolean }) => send<{ ok: boolean }>('issueupdate', csrf, p)
-export const editIssueUpdate = (csrf: string, p: { uid: number; body: string; is_public: boolean }) => send<{ ok: boolean }>('issueupdateedit', csrf, p)
-export const deleteIssueUpdate = (csrf: string, uid: number) => send<{ ok: boolean }>('issueupdatedel', csrf, { uid })
-export const deleteIssue = (csrf: string, id: number) => send<{ ok: boolean }>('issuedelete', csrf, { id })
-export const setIssueVisibility = (csrf: string, pub: boolean) => send<{ ok: boolean; public: boolean }>('issuevis', csrf, { public: pub })
-export const issueMailTest = (csrf: string) => send<{ ok: boolean; message: string }>('issuenotifytest', csrf, {})
+export const fetchIssue = async (id: number) =>
+  (await iss.issue(id)) ?? get<IssueDetail>({ r: 'issue', id })
+export const saveIssue = async (csrf: string, p: { id?: number; title: string; description?: string; severity: string; services: number[] }) =>
+  (await hasSession()) ? iss.save(p) : send<{ ok: boolean; id: number }>('issuesave', csrf, p)
+export const postIssueUpdate = async (csrf: string, p: { id: number; body: string; stage: string; is_public: boolean }) =>
+  (await hasSession()) ? iss.update(p) : send<{ ok: boolean }>('issueupdate', csrf, p)
+export const editIssueUpdate = async (csrf: string, p: { uid: number; body: string; is_public: boolean }) =>
+  (await hasSession()) ? iss.editUpdate(p) : send<{ ok: boolean }>('issueupdateedit', csrf, p)
+export const deleteIssueUpdate = async (csrf: string, uid: number) =>
+  (await hasSession()) ? iss.deleteUpdate(uid) : send<{ ok: boolean }>('issueupdatedel', csrf, { uid })
+export const deleteIssue = async (csrf: string, id: number) =>
+  (await hasSession()) ? iss.remove(id) : send<{ ok: boolean }>('issuedelete', csrf, { id })
+export const setIssueVisibility = async (csrf: string, pub: boolean) =>
+  (await hasSession()) ? iss.visibility(pub) : send<{ ok: boolean; public: boolean }>('issuevis', csrf, { public: pub })
+export const issueMailTest = async (csrf: string) =>
+  (await hasSession()) ? iss.mailTest() : send<{ ok: boolean; message: string }>('issuenotifytest', csrf, {})
 export type SvcRow = {
   id: number; name: string; description: string; state: string; stateLabel: string
   check: { type: string; target: string; expect: string; auto: boolean; ok: boolean | null; msg: string; last: string; autoDown: boolean; beatUrl: string }
 }
 export type SvcList = { rows: SvcRow[]; admin: boolean; states: IssueOpt[]; checkTypes: IssueOpt[]; csrf: string }
-export const fetchIssueServices = () => get<SvcList>({ r: 'issueservices' })
-export const issueServiceAct = (csrf: string, p: Record<string, unknown>) => send<{ ok: boolean }>('issueservice', csrf, p)
+export const fetchIssueServices = async () =>
+  (await iss.services()) ?? get<SvcList>({ r: 'issueservices' })
+export const issueServiceAct = async (csrf: string, p: Record<string, unknown>) =>
+  (await hasSession()) ? iss.serviceAct(p) : send<{ ok: boolean }>('issueservice', csrf, p)
 
 /* ---- admin panel: agents, teams, roles, departments ---- */
 export const adminGet = <T,>(r: string, params: Record<string, string | number | undefined> = {}) => get<T>({ r, ...params })

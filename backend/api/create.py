@@ -349,7 +349,7 @@ def _create(staff: Staff, data: dict, ip: str) -> Ticket:
     first = ThreadEntry.objects.create(
         thread=thread, pid_id=None, staff=None, user=user, type=ThreadEntry.MESSAGE, flags=ORIGINAL_MESSAGE, poster=user.name,
         source=data["source"], title=subject[:255], body=message, format=fmt, ip_address=ip[:64], created=now, updated=now)
-    files.attach(first.pk, uploads)
+    files.attach(first.pk, uploads, files.shown_in(message, uploads))
     thread.lastmessage = now
     thread.save()
 

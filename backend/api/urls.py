@@ -85,6 +85,7 @@ urlpatterns = [
     path("issues", issue_views.Issues.as_view(), name="issues"),
     path("issues/services", issue_views.Services.as_view(), name="issue-services"),
     path("issues/services/<int:service_id>", issue_views.ServiceItem.as_view(), name="issue-service"),
+    path("issues/notification-tests", issue_views.NotificationTest.as_view(), name="issues-notification-test"),
     path("issues/<int:issue_id>", issue_views.IssueItem.as_view(), name="issue"),
     path("issues/<int:issue_id>/updates", issue_views.Updates.as_view(), name="issue-updates"),
     path("issues/<int:issue_id>/updates/<int:update_id>", issue_views.UpdateItem.as_view(), name="issue-update"),

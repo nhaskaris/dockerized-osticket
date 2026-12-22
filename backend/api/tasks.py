@@ -156,7 +156,7 @@ def add_entry(task: Task, kind: str, body: str, title: str, staff: Staff, *, fmt
         poster=actions._poster_name(staff), source="", title=title[:255], body=body or "-", format=fmt,
         ip_address=ip[:64], created=now, updated=now)
     if uploads:
-        files.attach(entry.pk, uploads)
+        files.attach(entry.pk, uploads, files.shown_in(body, uploads))
     if kind == ThreadEntry.RESPONSE:
         thread.lastresponse = now
         thread.save()

@@ -24,10 +24,11 @@ type DjTicket = DjSummary & {
 }
 type Named = { id: number; name: string }
 
-let zoned: Promise<unknown> | null = null
-export const agentZone = (lang?: string) => (zoned ??= django<{ display_timezone: string }>('GET', '/me')
-  .then((me) => { if (me) setZone(me.display_timezone, lang) })
-  .catch(() => { zoned = null }))
+type Me = { display_timezone: string; is_admin: boolean }
+let asked: Promise<Me | undefined> | null = null
+const me = () => (asked ??= django<Me>('GET', '/me').catch(() => { asked = null; return undefined }))
+export const agentZone = (lang?: string) => me().then((m) => { if (m) setZone(m.display_timezone, lang) })
+export const isAdmin = async () => !!(await me())?.is_admin
 
 export function entry(ticket: number, e: DjEntry, base = `/api/v1/tickets/${ticket}`): Entry {
   const files = e.attachments.filter((a) => !a.inline)
@@ -121,10 +122,26 @@ export async function upload(files: File[]): Promise<string[]> {
   return (await django<{ results: { token: string }[] }>('POST', '/uploads', form))!.results.map((r) => r.token)
 }
 
+// pictures pasted into the editor are data: URLs; they travel as uploads the text refers to
+export async function pictures(html: string): Promise<{ html: string; tokens: string[] }> {
+  if (!html.includes('data:image/')) return { html, tokens: [] }
+  const doc = new DOMParser().parseFromString(html, 'text/html')
+  const images = [...doc.querySelectorAll('img[src^="data:image/"]')]
+  const files = images.map((img, i) => {
+    const [head = '', data = ''] = (img.getAttribute('src') ?? '').split(',')
+    const type = head.slice(5).split(';')[0] ?? ''
+    return new File([Uint8Array.from(atob(data), (c) => c.charCodeAt(0))], `image${i + 1}.${type.split('/')[1]}`, { type })
+  })
+  const tokens = await upload(files)
+  images.forEach((img, i) => img.setAttribute('src', `cid:${tokens[i]?.split('.')[1]}`))
+  return { html: doc.body.innerHTML, tokens }
+}
+
 export async function post(p: PostPayload, files: File[]): Promise<Entry> {
+  const sent = await pictures(p.html ?? '')
   const d = (await django<{ entry: DjEntry }>('POST', `/tickets/${p.id}/entries`, {
-    type: p.kind === 'reply' ? 'response' : 'note', body: p.html ?? p.text, format: p.html === undefined ? 'text' : 'html',
-    reply_to: p.replyTo ?? 'all', status: p.statusId ?? null, signature: p.signature ?? 'none', attachments: await upload(files),
+    type: p.kind === 'reply' ? 'response' : 'note', body: p.html === undefined ? p.text : sent.html, format: p.html === undefined ? 'text' : 'html',
+    reply_to: p.replyTo ?? 'all', status: p.statusId ?? null, signature: p.signature ?? 'none', attachments: [...await upload(files), ...sent.tokens],
   }))!
   return entry(p.id, d.entry)
 }
@@ -220,11 +237,12 @@ export async function topicForm(id: number): Promise<{ title: string; fields: Fi
 
 export async function create(p: CreatePayload, files: File[]): Promise<{ id: number; number: string }> {
   await agentZone()
+  const sent = await pictures(p.html ?? '')
   const d = (await django<{ id: number; number: string }>('POST', '/tickets', {
     user: p.uid, email: p.email, name: p.name, topic: p.topicId, department: p.deptId ?? null, source: p.source, subject: p.subject,
-    text: p.text, html: p.html ?? '', priority: p.priority || null, assignee: p.assignee ? assignee(p.assignee) : null,
+    text: p.text, html: sent.html, priority: p.priority || null, assignee: p.assignee ? assignee(p.assignee) : null,
     duedate: p.duedate ? moment(p.duedate).toISOString() : null, note: p.note ?? '', notify: p.notify, fields: p.fields ?? {},
-    attachments: await upload(files),
+    attachments: [...await upload(files), ...sent.tokens],
   }))!
   return { id: d.id, number: d.number }
 }
