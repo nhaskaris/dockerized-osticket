@@ -321,11 +321,15 @@ MAX_IMAGE_PX = 380
 
 
 def printable_html(entry: ThreadEntry) -> str:
-    """The entry's HTML with only pictures of its own attachments (inline, as data) left: a printout never fetches anything."""
+    return printable_body(entry.body or "", "H", entry.pk)
+
+
+def printable_body(body: str, attachment_type: str, object_id: int) -> str:
+    """HTML with only the pictures of its own attachments (inline, as data) left: a printout never fetches anything."""
     from PIL import Image
 
     inline = {a.file.key: a.file for a in
-              Attachment.objects.filter(type="H", object_id=entry.pk, inline=1).select_related("file")
+              Attachment.objects.filter(type=attachment_type, object_id=object_id, inline=1).select_related("file")
               if a.file.type in DRAWABLE}
 
     def picture(tag: re.Match) -> str:
@@ -341,7 +345,7 @@ def printable_html(entry: ThreadEntry) -> str:
             return ""
         return f'<img src="data:{file.type};base64,{base64.b64encode(data).decode()}" width="{min(width, MAX_IMAGE_PX)}">'
 
-    return IMG_TAG.sub(picture, richtext.clean(entry.body or ""))
+    return IMG_TAG.sub(picture, richtext.clean(body))
 
 
 def body_text(entry: ThreadEntry) -> str:

@@ -14,9 +14,13 @@ ALL_WRITES = ("INSERT", "UPDATE", "DELETE")
 # table (without the prefix) -> the privileges on the whole table
 TABLES: dict[str, tuple[str, ...]] = {
     "attachment": ("INSERT", "DELETE"),
+    "canned_response": ALL_WRITES,
     "config": ALL_WRITES,
     "draft": ("DELETE",),
     "email_account": ("UPDATE",),
+    "faq": ALL_WRITES,
+    "faq_category": ALL_WRITES,
+    "faq_topic": ("INSERT", "DELETE"),
     "file": ("INSERT", "DELETE"),
     "file_chunk": ("INSERT", "DELETE"),
     "filter": ("INSERT",),
@@ -46,6 +50,7 @@ TABLES: dict[str, tuple[str, ...]] = {
     "thread_referral": ("INSERT", "DELETE"),
     "ticket": ALL_WRITES,
     "ticket__cdata": ALL_WRITES,
+    "translation": ("INSERT", "UPDATE"),
     "user": ALL_WRITES,
     "user__cdata": ALL_WRITES,
     "user_account": ALL_WRITES,

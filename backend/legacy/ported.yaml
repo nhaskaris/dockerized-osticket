@@ -75,20 +75,20 @@ staff:orgset: {status: ported, where: 'api/organization_views.py: OrganizationDe
 staff:orgact: {status: ported, where: 'api/organization_views.py: OrganizationDetail'}
 staff:orgusers: {status: ported, where: 'api/organization_views.py: OrganizationUsers; api/organization_views.py: OrganizationUser'}
 staff:orgnote: {status: ported, where: 'api/organization_views.py: OrganizationNotes'}
-staff:kb: {status: todo}
-staff:catlist: {status: todo}
-staff:cat: {status: todo}
-staff:catsave: {status: todo}
-staff:catact: {status: todo}
-staff:faq: {status: todo}
-staff:faqform: {status: todo}
-staff:faqsave: {status: todo}
-staff:faqact: {status: todo}
-staff:faqprint: {status: todo}
-staff:cannedlist: {status: todo}
-staff:cannedget: {status: todo}
-staff:cannedsave: {status: todo}
-staff:cannedact: {status: todo}
+staff:kb: {status: ported, where: 'api/kb_views.py: Overview'}
+staff:catlist: {status: ported, where: 'api/kb_views.py: Categories'}
+staff:cat: {status: ported, where: 'api/kb_views.py: CategoryDetail'}
+staff:catsave: {status: ported, where: 'api/kb_views.py: Categories; api/kb_views.py: CategoryDetail'}
+staff:catact: {status: ported, where: 'api/kb_views.py: CategoryDetail'}
+staff:faq: {status: ported, where: 'api/kb_views.py: FaqDetail'}
+staff:faqform: {status: ported, where: 'api/kb_views.py: FaqForm'}
+staff:faqsave: {status: ported, where: 'api/kb_views.py: Faqs; api/kb_views.py: FaqDetail'}
+staff:faqact: {status: ported, where: 'api/kb_views.py: FaqDetail'}
+staff:faqprint: {status: ported, where: 'api/kb_views.py: FaqPrint'}
+staff:cannedlist: {status: ported, where: 'api/kb_views.py: CannedList'}
+staff:cannedget: {status: ported, where: 'api/kb_views.py: CannedDetail'}
+staff:cannedsave: {status: ported, where: 'api/kb_views.py: CannedList; api/kb_views.py: CannedDetail'}
+staff:cannedact: {status: ported, where: 'api/kb_views.py: CannedBulk; api/kb_views.py: CannedDetail'}
 staff:issues: {status: todo}
 staff:issue: {status: todo}
 staff:issuesave: {status: todo}

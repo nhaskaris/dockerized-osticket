@@ -57,7 +57,7 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 |
 +-- Database rights          api/grants.py (the one list), manage.py check_grants [--sql|--warn], tools/apply-grants.sh
 +-- Data model               osticket/models/  (every ost_ table; LegacyForeignKey: 0 = none, write None not 0)
-+-- Tests                    tests/  (sqlite via config.settings_test; 503 passing)
++-- Tests                    tests/  (sqlite via config.settings_test; 508 passing)
 ```
 
 ## Users and organizations
@@ -71,7 +71,16 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 - Permissions are the agent's `user.*` and `org.*`; administrators get no bypass, as in PHP. The ticket lists on these
   pages only show tickets the agent may see.
 
-## Not done yet (113 of 189 routes todo, 72 ported, 4 retired, see `legacy/ported.yaml`; `legacy/rest-map.yaml` is the full checklist)
+## Knowledge base and canned responses
+
+- Home, category and search views; categories (one level of sub-categories) and articles with visibility, help topics,
+  attachments, inline pictures, translations into the configured languages and PDF print.
+- Writing needs `faq.manage`; an agent without all-department access does not see articles filed only under help topics
+  closed to them.
+- Canned responses per department (`canned.manage`), with attachments; one used by a ticket filter can't be deleted.
+- Deleting a category deletes its articles; its sub-categories move to the top.
+
+## Not done yet (99 of 189 routes todo, 86 ported, 4 retired, see `legacy/ported.yaml`; `legacy/rest-map.yaml` is the full checklist)
 
 **Run it for real**
 - Cron plugin signals (service health checks, update check) come with the issues and admin areas; `ensureCdataTables`
@@ -89,7 +98,6 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 - Gaps in built routes: italics print upright in the PDF.
 
 **Areas not started**
-- Knowledge base and canned responses (~16).
 - Issues (~9): CRUD, updates, notification tests, services.
 - Admin (~45): agents, teams, roles, departments (full CRUD and bulk), logs, assets, system status, audit export, generic
   manage and settings routes, API keys, schedules, email accounts and OAuth, forms, plugins, templates, `PUT /settings/{group}`.
@@ -100,4 +108,4 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 - `openapi.yaml` + drift test, error codes and per-user language, moving each React screen from `app-api.php` to
   `/api/v1`, the single production switch, then removing the PHP code.
 
-Suggested order: knowledge base, admin, portal.
+Suggested order: admin, portal.

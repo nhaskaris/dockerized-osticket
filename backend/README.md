@@ -466,6 +466,13 @@ back to the PHP site.
 `/organizations` (list, add, `/lookup`, `/form`), `/organizations/{id}` (read, edit, delete), `/users`, `/notes`.
 Bulk actions of the PHP screen are one request per user. The access mails link to the PHP portal's `pwreset.php`.
 
+## Knowledge base and canned responses
+
+`api/kb.py`, `api/canned.py`, attachments and translations in `api/kb_files.py`, views in `api/kb_views.py`. Routes:
+`/kb` (home, `?q=`, `?topic=`, `?category=`), `/kb/categories`, `/kb/faqs` (+ `/form`, `/print`, `/attachments/{id}`),
+`/canned-responses` (+ `/form`, `/bulk`). New files are sent as `/uploads` tokens in `new_files`; a token the text names
+as `cid:<key>` becomes an inline picture. `?lang=` picks a translation.
+
 ## Checks (also run by GitHub on every change and weekly)
 
 ```bash
