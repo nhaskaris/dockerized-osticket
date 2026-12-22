@@ -57,7 +57,7 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 |
 +-- Database rights          api/grants.py (the one list), manage.py check_grants [--sql|--warn], tools/apply-grants.sh
 +-- Data model               osticket/models/  (every ost_ table; LegacyForeignKey: 0 = none, write None not 0)
-+-- Tests                    tests/  (sqlite via config.settings_test; 573 passing)
++-- Tests                    tests/  (sqlite via config.settings_test; 578 passing)
 ```
 
 ## Users and organizations
@@ -91,6 +91,9 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
   shows and sends osTicket's own text. `/emails/{id}/test` sends a test message and `/emails/{id}/mailbox-check` signs
   in to the saved mailbox.
 - Company profile and default pages (`/settings/pages`); attachments are stored in the database.
+- Custom lists and their items (`/lists`, `/lists/{id}/items`, with sort and CSV import); ticket statuses are the items
+  of the status list. Property fields can be added, renamed and removed; their per-field settings are not edited here.
+- Business hour and holiday schedules (`/schedules`, entries, clone, `/schedules/{id}/diagnostic`).
 - Administrators only: agents, teams, roles and departments (list, view, add, edit, bulk actions), CSV export of agents and
   of a department's members.
 - One active administrator always remains; nobody can disable or delete their own account.
@@ -100,7 +103,7 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 - System logs (filter, read, delete), information page (versions, database size, language packs), check for a new release.
 - Asset Manager: JPG, PNG, GIF and WebP images in the site's `/images/` folder, at most 5 MB each.
 
-## Not done yet (70 of 189 routes todo, 115 ported, 4 retired, see `legacy/ported.yaml`; `legacy/rest-map.yaml` is the full checklist)
+## Not done yet (61 of 189 routes todo, 124 ported, 4 retired, see `legacy/ported.yaml`; `legacy/rest-map.yaml` is the full checklist)
 
 **Run it for real**
 - Cron plugin signals (service health checks, update check) come with the issues and admin areas; `ensureCdataTables`
@@ -120,7 +123,7 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 
 **Areas not started**
 - Issues (~9): CRUD, updates, notification tests, services.
-- Rest of admin: logos and backdrop, schedules, custom lists and fields, e-mail authentication (passwords, OAuth),
+- Rest of admin: logos and backdrop, custom forms and field settings, e-mail authentication (passwords, OAuth),
   plugins, queue editor, diagnostics, audit export (plugin in `plugins/audit.phar`).
 - Client portal (27): home, pages, public KB, sign-in/register, profile, tickets, open a ticket, status check. (The
   collaborator notice only fires for portal/API messages, so it stays inert until then.)

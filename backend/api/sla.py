@@ -89,8 +89,10 @@ def holidays_of(schedule: Schedule) -> list[Schedule]:
     return list(Schedule.objects.filter(pk__in=ids))
 
 
-def add_working_hours(schedule: Schedule, start: datetime, hours: float) -> datetime | None:
-    """None when the schedule has no entries (the caller then adds plain hours)."""
+def add_working_hours(schedule: Schedule, start: datetime, hours: float,
+                      timeline: list | None = None) -> datetime | None:
+    """None when the schedule has no entries (the caller then adds plain hours). `timeline` collects what each
+    working period contributed."""
     entries = list(ScheduleEntry.objects.filter(schedule=schedule))
     if not entries:
         return None
@@ -110,6 +112,10 @@ def add_working_hours(schedule: Schedule, start: datetime, hours: float) -> date
             if begin >= end:
                 continue
             available = (end - begin).total_seconds()
+            if timeline is not None:
+                used = min(remaining, available)
+                timeline.append({"date": day, "from": begin.time(), "to": end.time(), "hours": round(used / 3600, 2),
+                                 "remaining": round((remaining - used) / 3600, 2)})
             if remaining <= available:
                 return (begin + timedelta(seconds=remaining)).astimezone(start.tzinfo)
             remaining -= available

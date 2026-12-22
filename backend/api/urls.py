@@ -3,8 +3,10 @@ from django.urls import path
 from . import (
     admin_emails,
     admin_filters,  # noqa: F401 - registers its resource
+    admin_lists,
     admin_mail,
     admin_manage,
+    admin_schedules,
     admin_settings,
     admin_topics,  # noqa: F401 - registers its resource
     admin_views,
@@ -48,6 +50,17 @@ urlpatterns = [
     path("saved-searches", queue_views.SavedSearches.as_view(), name="saved-searches"),
     path("saved-searches/<int:search_id>", queue_views.SavedSearchItem.as_view(), name="saved-search"),
     path("template-sets/<int:pk>/templates/<str:name>", admin_mail.Template.as_view(), name="template"),
+    path("schedules/<int:pk>/entries", admin_schedules.Entries.as_view(), name="schedule-entries"),
+    path("schedules/<int:pk>/entries/form", admin_schedules.EntryForm.as_view(), name="schedule-entry-form"),
+    path("schedules/<int:pk>/entries/bulk", admin_schedules.EntriesBulk.as_view(), name="schedule-entries-bulk"),
+    path("schedules/<int:pk>/entries/<int:entry_id>", admin_schedules.EntryDetail.as_view(), name="schedule-entry"),
+    path("schedules/<int:pk>/diagnostic", admin_schedules.Diagnostic.as_view(), name="schedule-diagnostic"),
+    path("lists/<int:pk>/items", admin_lists.ListItems.as_view(), name="list-items"),
+    path("lists/<int:pk>/items/form", admin_lists.ListItemForm.as_view(), name="list-item-form"),
+    path("lists/<int:pk>/items/bulk", admin_lists.ListItemsBulk.as_view(), name="list-items-bulk"),
+    path("lists/<int:pk>/items/sort", admin_lists.ListItemsSort.as_view(), name="list-items-sort"),
+    path("lists/<int:pk>/items/import", admin_lists.ListItemsImport.as_view(), name="list-items-import"),
+    path("lists/<int:pk>/items/<int:item_id>", admin_lists.ListItemDetail.as_view(), name="list-item"),
     path("emails/<int:pk>/test", admin_emails.TestMail.as_view(), name="email-test"),
     path("emails/<int:pk>/mailbox-check", admin_emails.CheckMailbox.as_view(), name="email-mailbox-check"),
     path("pages/<int:pk>/attachments/<int:attachment_id>", admin_manage.PageAttachment.as_view(), name="page-attachment"),

@@ -134,20 +134,20 @@ staff:manageitem: {status: todo}
 staff:managesave: {status: todo}
 staff:managemass: {status: todo}
 staff:manageapikeyrotate: {status: ported, where: 'api/admin_manage.py: ApiKeyRotate'}
-staff:managediagnostic: {status: todo}
-staff:managescheduleentries: {status: todo}
-staff:managescheduleentry: {status: todo}
-staff:managesaveentry: {status: todo}
+staff:managediagnostic: {status: ported, where: 'api/admin_schedules.py: Diagnostic'}
+staff:managescheduleentries: {status: ported, where: 'api/admin_schedules.py: EntriesBulk'}
+staff:managescheduleentry: {status: ported, where: 'api/admin_schedules.py: EntryDetail'}
+staff:managesaveentry: {status: ported, where: 'api/admin_schedules.py: Entries; api/admin_schedules.py: EntryDetail'}
 staff:manageemailauth: {status: todo}
 staff:managesaveemailauth: {status: todo}
 staff:manageemailtoken: {status: todo}
 staff:managefieldconfig: {status: todo}
 staff:managesavefieldconfig: {status: todo}
-staff:managelistitems: {status: todo}
-staff:managelistitem: {status: todo}
-staff:managesavelistitem: {status: todo}
-staff:managelistitemsmass: {status: todo}
-staff:managelistimport: {status: todo}
+staff:managelistitems: {status: ported, where: 'api/admin_lists.py: ListItems'}
+staff:managelistitem: {status: ported, where: 'api/admin_lists.py: ListItemDetail'}
+staff:managesavelistitem: {status: ported, where: 'api/admin_lists.py: ListItems; api/admin_lists.py: ListItemDetail'}
+staff:managelistitemsmass: {status: ported, where: 'api/admin_lists.py: ListItemsBulk'}
+staff:managelistimport: {status: ported, where: 'api/admin_lists.py: ListItemsImport'}
 staff:managelogoupload: {status: todo}
 staff:managelogodelete: {status: todo}
 staff:manageplugininstall: {status: todo}
