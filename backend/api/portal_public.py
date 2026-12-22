@@ -19,6 +19,7 @@ from .mail.text import html_to_text
 from .portal import PortalView, core, language, online, switched_on, visitor
 from .problems import Problem
 from .translations import Translations
+from .users import display_name, email_of
 
 PAGE_FILES = "P"
 BASE = "/api/v1/portal"
@@ -93,13 +94,20 @@ class Session(PortalView):
         return Response({
             "offline": not online(), "title": core("helpdesk_title") or "Support Ticket System", "company": company,
             "logo": f"{BASE}/logo", "header_color": core("header_color", "#004976"),
-            "footer_color": core("footer_color", "#004976"), "csrf": get_token(request._request), "user": None,
+            "footer_color": core("footer_color", "#004976"), "csrf": get_token(request._request), "user": user_info(visitor(request)),
             "language": lang, "languages": kb_files.languages(),
             "nav": {"kb": has_kb(request), "status": issues.is_public(),
                     "open": registration != "disabled" or not login_required},
             "registration": registration, "login_required": login_required,
             "allow_reset": switched_on("allow_pw_reset", "1"), "verify_email": switched_on("client_verify_email", "1"),
         })
+
+
+def user_info(who) -> dict | None:
+    if who is None:
+        return None
+    return {"id": who.user.pk, "name": display_name(who.user), "email": email_of(who.user), "guest": who.guest,
+            "ticket_id": who.ticket_id, "must_change_password": who.must_change_password}
 
 
 class Logo(PortalView):

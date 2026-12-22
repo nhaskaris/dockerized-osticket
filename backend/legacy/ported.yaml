@@ -173,16 +173,16 @@ portal:kb: {status: ported, where: 'api/portal_public.py: Overview'}
 portal:kbcat: {status: ported, where: 'api/portal_public.py: Category'}
 portal:kbsearch: {status: ported, where: 'api/portal_public.py: Search'}
 portal:faq: {status: ported, where: 'api/portal_public.py: Article'}
-portal:login: {status: todo}
-portal:logininfo: {status: todo}
+portal:login: {status: ported, where: 'api/portal_account.py: Sessions'}
+portal:logininfo: {status: ported, where: 'api/portal_account.py: SignInPage'}
 portal:session: {status: ported, where: 'api/portal_public.py: Session'}
-portal:register: {status: todo}
+portal:register: {status: ported, where: 'api/portal_account.py: Accounts'}
 portal:accountconfirmed: {status: ported, where: 'api/portal_public.py: Page'}
 portal:profile: {status: todo}
 portal:emailchange: {status: todo}
-portal:pwsend: {status: todo}
-portal:pwtoken: {status: todo}
-portal:pwreset: {status: todo}
+portal:pwsend: {status: ported, where: 'api/portal_account.py: PasswordResets'}
+portal:pwtoken: {status: ported, where: 'api/portal_account.py: PasswordReset'}
+portal:pwreset: {status: ported, where: 'api/portal_account.py: PasswordReset'}
 portal:tickets: {status: todo}
 portal:ticket: {status: todo}
 portal:reply: {status: todo}

@@ -19,7 +19,7 @@ from django.db.models.functions import Cast, Least
 from osticket.models import Config
 
 BUCKET = 10
-NAMESPACE = "security.login.api.staff"
+NAMESPACE = "security.login.api"
 
 
 class ThrottleUnavailable(Exception):
@@ -65,12 +65,12 @@ def _strike(namespace: str, key: str) -> None:
         rows.update(**bump)
 
 
-def counts(username: str, ip: str, window: int, *, strike: bool = False) -> dict[str, int]:
+def counts(username: str, ip: str, window: int, *, strike: bool = False, realm: str = "staff") -> dict[str, int]:
     now = time.time()
     out = {}
     try:
         for scope in ("account", "source"):
-            namespace = f"{NAMESPACE}.{scope}"
+            namespace = f"{NAMESPACE}.{realm}.{scope}"
             subject = _subject(scope, username, ip)
             if strike:
                 key = _key(int(now // BUCKET), subject)
@@ -80,7 +80,7 @@ def counts(username: str, ip: str, window: int, *, strike: bool = False) -> dict
             out[scope] = int(total or 0)
         if strike and int(now) % 997 == 0:
             old = _key(int((now - 2 * 3600) // BUCKET), "")[:14]
-            Config.objects.filter(namespace__startswith=NAMESPACE, key__lt=old).delete()
+            Config.objects.filter(namespace__startswith=f"{NAMESPACE}.{realm}.", key__lt=old).delete()
     except DatabaseError as exc:
         raise ThrottleUnavailable from exc
     return out
@@ -90,9 +90,9 @@ def over_limit(found: dict[str, int], maximum: int) -> bool:
     return found["account"] > maximum or found["source"] > max(100, maximum * 20)
 
 
-def clear_account(username: str, ip: str, window: int) -> None:
+def clear_account(username: str, ip: str, window: int, *, realm: str = "staff") -> None:
     try:
         subject = _subject("account", username, ip)
-        Config.objects.filter(namespace=f"{NAMESPACE}.account", key__in=_keys(time.time(), window, subject)).delete()
+        Config.objects.filter(namespace=f"{NAMESPACE}.{realm}.account", key__in=_keys(time.time(), window, subject)).delete()
     except DatabaseError:
         pass  # a failed clean-up only leaves old strikes to expire by themselves
