@@ -1,3 +1,4 @@
+import Plugins from './Plugins'
 import { ManageForm, ManageList, type Sub } from './Manage'
 import { QueueEditor } from './QueueEdit'
 import { Upgrader } from './Upgrade'
@@ -29,9 +30,10 @@ export function applyTheme(set?: string) {
 
 
 /* ---- routes: #/  ·  #/queue/3  ·  #/queue/3/ticket/14  ·  #/ticket/14 ---- */
-type Route = { queue?: number; ticket?: number; full?: number; search?: string; create?: boolean; users?: boolean; user?: number; orgs?: boolean; org?: number; adv?: string; tasks?: boolean; tq?: string; task?: number; dash?: boolean; dir?: boolean; issues?: { view: 'list' | 'new' | 'services' | 'one' | 'edit'; id?: number }; profile?: boolean; admin?: { kind: 'agents' | 'teams' | 'roles' | 'departments' | 'manage' | 'logs' | 'system' | 'audits' | 'assets'; res?: string; id?: number; isNew?: boolean; sub?: Sub; clone?: number; parent?: number }; kb?: { view: 'browse' | 'faq' | 'faqedit' | 'faqnew' | 'cats' | 'canned'; id?: number } }
+type Route = { queue?: number; ticket?: number; full?: number; search?: string; create?: boolean; users?: boolean; user?: number; orgs?: boolean; org?: number; adv?: string; tasks?: boolean; tq?: string; task?: number; dash?: boolean; dir?: boolean; issues?: { view: 'list' | 'new' | 'services' | 'one' | 'edit'; id?: number }; profile?: boolean; admin?: { kind: 'agents' | 'teams' | 'roles' | 'departments' | 'manage' | 'logs' | 'system' | 'audits' | 'assets'; res?: string; id?: number; isNew?: boolean; sub?: Sub; clone?: number; parent?: number; slug?: string }; kb?: { view: 'browse' | 'faq' | 'faqedit' | 'faqnew' | 'cats' | 'canned'; id?: number } }
 function adminScreen(a: NonNullable<Route['admin']>) {
   if (a.kind === 'manage' && a.res === 'queueedit') return <QueueEditor key={'q' + (a.id ?? 'new') + (a.parent ?? '') + (a.clone ?? '')} id={a.id} parent={a.parent} clone={a.clone} />
+  if (a.kind === 'manage' && a.res === 'plugin') return <Plugins key={'p' + (a.slug ?? '')} id={a.slug} />
   if (a.kind === 'manage') { const k = 'm' + a.res + (a.id ?? (a.isNew ? 'new' : '')); return a.isNew || a.id || a.res === 'emailtest' || a.res?.startsWith('set') ? <ManageForm res={a.res!} id={a.id} sub={a.sub} clone={a.clone} key={k + (a.sub ? a.sub.kind + a.sub.n + (a.sub.code ?? '') : '') + (a.clone ?? '')} /> : <ManageList res={a.res!} key={k} /> }
   if (a.kind === 'logs') return <LogList />
   if (a.kind === 'audits') return <AuditLogs />
@@ -57,7 +59,7 @@ function parse(hash: string): Route {
     return { issues: { view: 'list' } }
   }
   if (p[0] === 'admin') {
-    if (p[1] === 'manage') return { admin: { kind: 'manage', res: p[2] || 'topic', id: Number(p[3]) || undefined, isNew: p[3] === 'new', sub: p[4] === 'tpl' ? { kind: 'tpl', n: 0, code: p[5] } : p[4] === 'instance' || p[4] === 'entry' || p[4] === 'field' || p[4] === 'item' ? { kind: p[4], n: p[5] === 'new' ? 0 : Number(p[5]) || 0 } : undefined, clone: p[4] === 'clone' ? Number(p[5]) || undefined : undefined, parent: p[4] === 'sub' ? Number(p[5]) || undefined : undefined } }
+    if (p[1] === 'manage') return { admin: { kind: 'manage', res: p[2] || 'topic', slug: p[2] === 'plugin' ? p[3] : undefined, id: Number(p[3]) || undefined, isNew: p[3] === 'new', sub: p[4] === 'tpl' ? { kind: 'tpl', n: 0, code: p[5] } : p[4] === 'instance' || p[4] === 'entry' || p[4] === 'field' || p[4] === 'item' ? { kind: p[4], n: p[5] === 'new' ? 0 : Number(p[5]) || 0 } : undefined, clone: p[4] === 'clone' ? Number(p[5]) || undefined : undefined, parent: p[4] === 'sub' ? Number(p[5]) || undefined : undefined } }
     const kind = (['agents', 'teams', 'roles', 'departments', 'logs', 'system', 'audits', 'assets'].includes(p[1] ?? '') ? p[1] : 'agents') as 'agents' | 'teams' | 'roles' | 'departments' | 'logs' | 'system' | 'audits' | 'assets'
     return { admin: { kind, id: Number(p[2]) || undefined, isNew: p[2] === 'new' } }
   }
