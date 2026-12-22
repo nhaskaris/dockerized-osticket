@@ -13,6 +13,7 @@ from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
 from django.db import transaction
+from django.db.models import Q
 from django.utils import timezone
 from django.utils.html import strip_tags
 from rest_framework.response import Response
@@ -41,6 +42,7 @@ from .admin_common import AdminView
 from .clientip import client_ip
 from .languages import describe
 from .problems import Problem
+from .queues import FLAG_DISABLED
 
 TOPIC_ACTIVE = 0x2
 
@@ -426,6 +428,45 @@ def write_company(changes: dict[str, str]) -> None:
     entry.save(update_fields=["updated"])
 
 
+# the e-mail and screen texts the agents and users tabs open in the page editor
+TEMPLATE_PAGES = {
+    "agents": ("registration-staff", "banner-staff", "pwreset-staff", "email2fa-staff"),
+    "users": ("access-link", "banner-client", "pwreset-client", "registration-confirm", "registration-client",
+              "registration-thanks"),
+}
+# the attachment settings of tickets and tasks are those of one field: group -> (form type, field name)
+ATTACHMENT_FIELD = {"tickets": ("T", "message"), "tasks": ("A", "description")}
+
+
+def template_pages(group: str) -> list[dict]:
+    wanted = TEMPLATE_PAGES[group]
+    found = {p.type: p for p in Content.objects.filter(type__in=wanted, isactive=1).order_by("-pk")}
+    return [{"id": p.pk, "type": kind, "notes": (p.notes or "").split(". ")[0], "updated": p.updated}
+            for kind in wanted if (p := found.get(kind))]
+
+
+def queue_list() -> list[dict]:
+    shared = list(Queue.objects.filter(root="T").filter(Q(staff__isnull=True) | Q(staff_id=0)).order_by("sort", "title"))
+    default = stored().get("default_ticket_queue", "")
+
+    def walk(parent: int, level: int) -> list[dict]:
+        out = []
+        for q in shared:
+            if (q.parent_id or 0) == parent:
+                out.append({"id": q.pk, "level": level, "name": q.title or "", "disabled": bool(q.flags & FLAG_DISABLED),
+                            "created": q.created, "sort": q.sort, "default": str(q.pk) == default})
+                out += walk(q.pk, level + 1)
+        return out
+
+    return walk(0, 0)
+
+
+def attachment_field(group: str) -> dict | None:
+    kind, name = ATTACHMENT_FIELD[group]
+    field = FormField.objects.filter(form__type=kind, name=name).first()
+    return {"form": field.form_id, "field": field.pk} if field else None
+
+
 def payload(group: str) -> dict:
     config = stored()
     fields = GROUPS[group]
@@ -436,12 +477,20 @@ def payload(group: str) -> dict:
             values["lang_logos"] = json.loads(config.get("lang_logos") or "{}") or {}  # PHP writes [] for none
         except ValueError:
             values["lang_logos"] = {}
+        values["update_check"] = config.get("update_check") != "no"
     if group == "pages":
         values |= company_values()
     options = {name: field.choices(config) for name, field in fields.items() if field.choices}
     if group == "tickets":
         values["queue_order"] = {str(q.pk): q.sort for q in Queue.objects.filter(root="T")}
-    return {"group": group, "values": values, "options": options}
+    out = {"group": group, "values": values, "options": options}
+    if group in TEMPLATE_PAGES:
+        out["pages"] = template_pages(group)
+    if group in ATTACHMENT_FIELD:
+        out["attachment_field"] = attachment_field(group)
+    if group == "tickets":
+        out["queues"] = queue_list()
+    return out
 
 
 class Settings(AdminView):
@@ -453,7 +502,7 @@ class Settings(AdminView):
         fields, sent = GROUPS[group], request.data
         if not isinstance(sent, dict):
             raise Problem(400, "bad-request", "Expected an object")
-        extras = {"system": ("secondary_langs", "lang_logos"), "tickets": ("queue_order",),
+        extras = {"system": ("secondary_langs", "lang_logos", "update_check"), "tickets": ("queue_order",),
                   "pages": tuple(COMPANY)}.get(group, ())
         errors = {name: ["Unknown setting"] for name in sent if name not in fields and name not in extras}
         values = stored()
@@ -468,6 +517,8 @@ class Settings(AdminView):
         order = queue_order(sent, errors) if group == "tickets" else {}
         more = language_extras(sent, errors) if group == "system" else {}
         company = company_changes(sent, errors) if group == "pages" else {}
+        if "update_check" in sent and group == "system":
+            more["update_check"] = "yes" if sent["update_check"] is True else "no"
         if errors:
             raise Problem(422, "invalid", "Unable to update settings", errors=errors)
         write({k: escape(v) if k in ESCAPED else v for k, v in new.items()} | more)

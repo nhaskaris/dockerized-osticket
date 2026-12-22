@@ -4,6 +4,7 @@ import { django } from './django'
 import { t } from './i18n'
 import { agentZone, pictures } from './tickets'
 import * as forms from './manageForms'
+import * as settings from './manageSettings'
 import { when } from './when'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -297,13 +298,15 @@ const page: Spec = {
   path: 'pages', title: () => t('Site Pages'), add: () => t('Add New Page'), acts: ['enable', 'disable', 'delete'],
   cols: () => [['name', t('Name'), 'name'], ['type', t('Type'), 'type'], ['status', t('Status'), 'is_active'], ['created', t('Date Added'), 'created'], ['updated', t('Last Updated'), 'updated']],
   row: (r) => ({ name: r.name + (r.in_use ? ` (${t('in-use')})` : ''), type: PAGE_TYPES[r.type]?.() ?? r.type, status: badge(r.is_active), created: dt(r.created), updated: dt(r.updated) }),
-  fields: () => [
-    field('name', t('Name'), 'text'), field('type', t('Type'), 'select', { options: Object.entries(PAGE_TYPES).map(([id, name]) => ({ id, name: name() })) }),
-    statusField(), field('body', t('Page Body'), 'rich'), field('notes', t('Internal Notes'), 'textarea'),
+  fields: (_o, isNew, d) => [
+    field('name', t('Name'), 'text'),
+    ...(isNew || PAGE_TYPES[d.values.type] ? [field('type', t('Type'), 'select', { options: Object.entries(PAGE_TYPES).map(([id, name]) => ({ id, name: name() })) }), statusField()] : []),
+    field('body', t('Page Body'), 'rich'), field('notes', t('Internal Notes'), 'textarea'),
   ],
   show: (v) => { asNumber(v, 'is_active'); return v },
   send: async (v) => {
     onOff(v, 'is_active')
+    if (v.type && !PAGE_TYPES[v.type]) { delete v.type; delete v.is_active }
     const { html, tokens } = await pictures(String(v.body ?? ''))
     return { ...v, body: html, ...(tokens.length ? { new_files: tokens } : {}) }
   },
@@ -575,6 +578,7 @@ async function mailTest(): Promise<Any> {
 
 export async function read(route: string, p: Params): Promise<unknown> {
   const spec = specs()[String(p.res)]
+  if (route === 'manageitem' && String(p.res).startsWith('set')) return settings.settings(String(p.res))
   if (route === 'managelist') return spec && list(spec, p)
   if (route === 'manageitem') return p.res === 'emailtest' ? mailTest() : spec && item(spec, p)
   if (route === 'managescheduleentry') return entry(p)
@@ -593,6 +597,9 @@ export async function write(route: string, body: Any): Promise<Saved | Any | und
     await api('POST', `/emails/${body.email_id || 0}/test`, { to: body.email })
     return { ok: true, message: t('Message sent') }
   }
+  if (name === 'managesave' && res.startsWith('set')) return settings.saveSettings(res, body)
+  if (name === 'managemass' && res === 'queue') return settings.queueMass(body)
+  if (name === 'managelogodelete') return settings.deleteLogo(body)
   if (name === 'managesave') return spec && save(spec, body)
   if (name === 'managemass') return spec && bulk(`/${spec.path}/bulk`, body)
   if (name === 'manageapikeyrotate') {
@@ -616,6 +623,7 @@ export async function write(route: string, body: Any): Promise<Saved | Any | und
 
 export async function writeForm(route: string, body: Any, files: File[]): Promise<Any | undefined> {
   if (route === 'managelistimport') return forms.importItems(body, files)
+  if (route === 'managelogoupload') return settings.uploadLogo(body, files)
   return undefined
 }
 

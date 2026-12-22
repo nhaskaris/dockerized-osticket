@@ -322,6 +322,13 @@ class Pages(Resource):
     def queryset(self):
         return Content.objects.filter(type__in=PAGE_TYPES)
 
+    def find(self, pk: int):
+        """Also a system text (an e-mail or screen of the sign-in pages), which the list does not show."""
+        found = Content.objects.filter(pk=pk).first()
+        if found is None:
+            raise Problem(404, "not-found", self.unknown)
+        return found
+
     def used(self) -> set[int]:
         defaults = {core(k) for k in ("landing_page_id", "offline_page_id", "thank-you_page_id")}
         return defaults | set(HelpTopic.objects.values_list("page_id", flat=True))
@@ -341,8 +348,11 @@ class Pages(Resource):
 
     def save(self, obj, data: dict):
         values = self.values(obj) | data
+        system = obj is not None and obj.type not in PAGE_TYPES
+        if system and (values["type"] != obj.type or not values["is_active"]):
+            raise invalid("type", "A system page keeps its type and stays active")
         name = clean_name(values["name"], "Page", 255)
-        if Content.objects.filter(name__iexact=name).exclude(pk=obj.pk if obj else None).exists():
+        if not system and Content.objects.filter(name__iexact=name).exclude(pk=obj.pk if obj else None).exists():
             raise invalid("name", "Name already exists")
         if obj and not values["is_active"] and obj.pk in self.used():
             raise invalid("is_active", "A page currently in-use CANNOT be disabled!")
@@ -360,14 +370,17 @@ class Pages(Resource):
         return obj
 
     def set_enabled(self, pk: int, on: bool) -> None:
-        p = self.find(pk)
+        p = self.listed(pk)
         if not on and p.pk in self.used():
             raise Problem(409, "in-use", "A page currently in-use CANNOT be disabled!")
         p.isactive, p.updated = int(on), timezone.now()
         p.save(update_fields=["isactive", "updated"])
 
+    def listed(self, pk: int):
+        return super().find(pk)
+
     def delete(self, pk: int) -> None:
-        p = self.find(pk)
+        p = self.listed(pk)
         if p.pk in self.used():
             raise Problem(409, "in-use", "The page is in use")
         kb_files.delete(PAGE_FILES, p.pk)
