@@ -2,7 +2,7 @@
 
 from osticket.models import FormField
 
-from . import directory, fields
+from . import directory, field_files, fields, files
 from .directory import invalid
 from .fields import CLIENT_EDIT, CLIENT_REQUIRED, CLIENT_VIEW, ENABLED, EXT_STORED
 
@@ -21,8 +21,20 @@ def required(field: FormField) -> bool:
 def info(field: FormField, value=None) -> dict:
     out = fields._custom(field, value, True)
     out.update(name=field.name, required=required(field),
-               editable=bool(field.flags & CLIENT_EDIT) and field.type in fields.KINDS)
+               editable=bool(field.flags & CLIENT_EDIT) and (field.type in fields.KINDS or field.type == "files"))
     return out
+
+
+def store_parts(request, field: FormField) -> list:
+    """The files sent for one upload field, checked against its rules before they are stored."""
+    sent = request.FILES.getlist(f"field-{field.pk}")
+    if not (field.flags or 0) & CLIENT_EDIT:
+        return []
+    if len(sent) > 20:
+        raise invalid(str(field.pk), "Send at most 20 files")
+    for upload in sent:
+        field_files.check(field, upload.name, upload.size, upload.content_type or "")
+    return [files.store(u.name, u.read(), u.content_type) for u in sent]
 
 
 def read(form_id: int, given: dict, *, partial: bool) -> dict[FormField, tuple[str, int | None]]:

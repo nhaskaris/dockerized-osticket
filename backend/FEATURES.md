@@ -57,7 +57,7 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 |
 +-- Database rights          api/grants.py (the one list), manage.py check_grants [--sql|--warn], tools/apply-grants.sh
 +-- Data model               osticket/models/  (every ost_ table; LegacyForeignKey: 0 = none, write None not 0)
-+-- Tests                    tests/  (sqlite via config.settings_test; 615 passing)
++-- Tests                    tests/  (sqlite via config.settings_test; 618 passing)
 ```
 
 ## Users and organizations
@@ -147,7 +147,9 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
   ordered by where they matched (number, subject, requester, conversation), not by osTicket's search index.
 - Sign-in: Agents with LDAP/SSO or a forced password change still get
   `403 sign-in-not-supported`.
-- Custom upload (`files`) fields store their settings but no upload goes into them yet.
+- Custom upload (`files`) fields take files on tickets (agent: upload tokens; portal: `field-<id>` parts), stored as
+  osTicket stores them, under the field's type, size and count rules and the help desk's allowed types. Forms of users,
+  organisations and tasks take no files yet, and filters don't see them.
 
 **Areas not started**
 - Rest of admin: plugins, diagnostics, audit export (plugin in `plugins/audit.phar`).

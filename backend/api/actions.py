@@ -31,7 +31,7 @@ from osticket.models import (
     User,
 )
 
-from . import banlist, locks, richtext, sla, webhooks
+from . import banlist, field_files, locks, richtext, sla, webhooks
 from . import permissions as perm
 from .files import attach as attach_files
 from .hooks import after_commit
@@ -460,6 +460,7 @@ def delete_ticket(ticket: Ticket, staff: Staff, permissions: set[str]) -> None:
         entries.delete()
         ThreadEvent.objects.filter(thread=thread).update(thread=None)
         Thread.objects.filter(pk=thread.pk).delete()
+    field_files.delete(FormEntry.objects.filter(object_type="T", object_id=ticket.pk))
     cdata_ids = list(FormEntry.objects.filter(object_type="T", object_id=ticket.pk).values_list("pk", flat=True))
     FormEntryValue.objects.filter(entry_id__in=cdata_ids).delete()
     FormEntry.objects.filter(pk__in=cdata_ids).delete()

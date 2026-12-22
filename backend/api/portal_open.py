@@ -143,7 +143,7 @@ class TopicForm(PortalView):
                     continue
                 if form.type == "T" and field.name in core_fields:
                     core_fields[field.name] = portal_fields.info(field)
-                elif field.name not in ("email", "name", "subject", "message", "priority") and field.type in fields.KINDS:
+                elif field.name not in ("email", "name", "subject", "message", "priority") and (field.type in fields.KINDS or field.type == "files"):
                     listed.append(portal_fields.info(field))
             for field in FormField.objects.filter(form=form, type="thread") if form.type == "T" else []:
                 core_fields["message"] = core_fields["message"] or {"key": str(field.pk), "label": field.label}
@@ -178,6 +178,17 @@ def _guest_user(email: str, name: str, contact: dict) -> User:
     return user
 
 
+def _field_uploads(request, topic: HelpTopic) -> dict:
+    """The `field-<id>` parts, stored, for the upload fields this topic shows."""
+    off = create.disabled_fields(topic)
+    out = {}
+    for form in _ticket_forms(topic):
+        for field in portal_fields.shown(form.pk):
+            if field.type == "files" and field.pk not in off.get(form.pk, []):
+                out[str(field.pk)] = portal_fields.store_parts(request, field)
+    return out
+
+
 def open_ticket(request) -> Response:
     who = visitor(request)
     if _need_sign_in(who):
@@ -207,6 +218,7 @@ def open_ticket(request) -> Response:
         limit.strike()
     with transaction.atomic(), webhooks.held():
         user = who.user if who else _guest_user(email, name, contact)
+        given = given | _field_uploads(request, topic)
         ticket = _create(request, user, topic, data["subject"].strip(), body, rich, given, sent)
     out = {"id": ticket.pk, "number": ticket.number, "signed_in": who is not None}
     if who is None:
@@ -221,7 +233,8 @@ def _create(request, user: User, topic: HelpTopic, subject: str, body: str, rich
     seen = {"name": user.name, "email": address, "subject": subject, "body": body.strip()}
     for form in _ticket_forms(topic):
         for field, text in create._form_values(form, given, off.get(form.pk, ()), client=True):
-            seen[f"field.{field.pk}"] = text
+            if field.type != "files":
+                seen[f"field.{field.pk}"] = text
     outcome = filters.evaluate(seen, address)
     values = outcome.values
     limit = int(config("max_open_tickets", "0") or 0)

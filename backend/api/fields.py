@@ -16,7 +16,7 @@ from osticket.models import (
     TicketPriority,
 )
 
-from . import actions, sla
+from . import actions, field_files, sla
 from . import permissions as perm
 from .actions import log_event, require
 from .problems import Problem
@@ -86,6 +86,11 @@ def _custom(field: FormField, value, may_edit: bool) -> dict:
     kind = KINDS.get(field.type, "other")
     raw = (value.value if value else None) or ""
     choices = _choices(field)
+    if field.type == "files":
+        held = field_files.listed(raw)
+        out = _info(field.pk, field.label, "files", held, ", ".join(f["name"] for f in held), (),
+                    may_edit and bool(flags & AGENT_EDIT), bool(flags & AGENT_REQUIRED), multi=True)
+        return out | {"limits": field_files.rules(field)}
     if kind == "choice":
         key = str(value.value_id) if value and field.type == "priority" and value.value_id else raw
         names = {c["key"]: c["name"] for c in choices}
@@ -129,6 +134,7 @@ def listing(ticket: Ticket, staff: Staff, permissions: set[str]) -> dict:
             info["editable"] = may
             head.append(info)
         elif field.type not in ("thread", "file"):
+            field_files.with_urls(info, f"/api/v1/tickets/{ticket.pk}")
             forms.setdefault(entry.pk, {"title": entry.form.title, "fields": []})["fields"].append(info)
     return {"head": head, "core": [_builtin(ticket, k, may) for k in BUILTIN], "forms": [f for f in forms.values() if f["fields"]]}
 
@@ -235,6 +241,8 @@ def _change_answer(ticket: Ticket, key: str, value) -> dict:
         raise Problem(404, "not-found", "No such field")
     entry, field, current = target
     flags = field.flags or 0
+    if field.type == "files" and flags & AGENT_EDIT:
+        return _change_files(entry, field, current, value)
     kind = KINDS.get(field.type)
     if kind is None or flags & EXT_STORED or not (flags & AGENT_EDIT or field.type == "priority" or field.name == "subject"):
         raise _invalid(f"{field.label} can not be edited")
@@ -256,6 +264,19 @@ def _change_answer(ticket: Ticket, key: str, value) -> dict:
         cdata.priority = str(stored_id)
         cdata.save()
     return {"fields": {str(field.pk): [old, text]}}
+
+
+def _change_files(entry: FormEntry, field: FormField, current, value) -> dict:
+    old = (current.value if current else None) or ""
+    chosen = field_files.choose(field, value, old)
+    if (field.flags or 0) & AGENT_REQUIRED and not chosen:
+        raise _invalid(f"{field.label} is required")
+    if {f["id"] for f in field_files.listed(old)} == {f.pk for f in chosen}:
+        raise _invalid(f"{field.label} is already assigned this value")
+    new = field_files.write(entry, field, chosen)
+    entry.updated = timezone.now()
+    entry.save()
+    return {"fields": {str(field.pk): [old, new]}}
 
 
 __all__ = ["Staff", "change", "listing"]

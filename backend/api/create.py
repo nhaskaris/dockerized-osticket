@@ -29,7 +29,7 @@ from osticket.models import (
     UserEmail,
 )
 
-from . import actions, files, filters, richtext, webhooks
+from . import actions, field_files, files, filters, richtext, webhooks
 from . import permissions as perm
 from . import sla as sla_module
 from .actions import core_config, log_event
@@ -181,9 +181,15 @@ def _form_values(form: Form, given: dict, off: tuple | list = (), *, client: boo
     for field in FormField.objects.filter(form=form).order_by("sort", "pk"):
         flags = field.flags or 0
         kind = KINDS.get(field.type)
-        if flags & view != view or flags & EXT_STORED or field.type in ("thread", "file") or kind is None or field.pk in off:
+        if flags & view != view or flags & EXT_STORED or field.pk in off or (kind is None and field.type != "files"):
             continue
         raw = given.get(str(field.pk))
+        if field.type == "files":
+            chosen = field_files.choose(field, raw, tokens=not client)  # an end user only sends files
+            if flags & needed and not chosen:
+                raise _fail(f"field-{field.pk}", f"{field.label} is required")
+            out.append((field, chosen))
+            continue
         if kind == "bool":
             text = "1" if raw in (True, 1, "1", "true") else "0"
         else:
@@ -194,6 +200,13 @@ def _form_values(form: Form, given: dict, off: tuple | list = (), *, client: boo
             raise _fail(f"field-{field.pk}", f"{field.label} is required")
         out.append((field, text))
     return out
+
+
+def _store_value(entry: FormEntry, field: FormField, value) -> None:
+    if field.type == "files":
+        field_files.write(entry, field, value)
+    else:
+        FormEntryValue.objects.create(entry=entry, field=field, value=value)
 
 
 def store_forms(ticket: Ticket, subject: str, priority: TicketPriority, topic: HelpTopic | None, given: dict, now,
@@ -211,14 +224,14 @@ def store_forms(ticket: Ticket, subject: str, priority: TicketPriority, topic: H
                 FormEntryValue.objects.create(entry=entry, field=field, value=priority.priority_desc, value_id=priority.pk)
         for field, text in _form_values(ticket_form, given, off.get(ticket_form.pk, ()), client=client):
             if field.name not in ("subject", "priority"):
-                FormEntryValue.objects.create(entry=entry, field=field, value=text)
+                _store_value(entry, field, text)
     TicketCdata.objects.create(ticket=ticket, subject=subject, priority=str(priority.pk))
     for index, form in enumerate(topic_forms(topic) if topic else [], start=2):
         disabled = off.get(form.pk, [])
         entry = FormEntry.objects.create(form=form, object_id=ticket.pk, object_type="T", sort=index, created=now, updated=now,
                                          extra=json.dumps({"disable": disabled}, separators=(",", ":")))
         for field, text in _form_values(form, given, disabled, client=client):
-            FormEntryValue.objects.create(entry=entry, field=field, value=text)
+            _store_value(entry, field, text)
 
 
 def add_org_collaborators(ticket: Ticket, thread: Thread, user: User, staff: Staff, now) -> None:
@@ -288,7 +301,8 @@ def _create(staff: Staff, data: dict, ip: str) -> Ticket:
     off = disabled_fields(topic)
     for form in ([ticket_form] if ticket_form else []) + topic_forms(topic):
         for fld, text in _form_values(form, given, off.get(form.pk, ())):
-            seen[f"field.{fld.pk}"] = text
+            if fld.type != "files":
+                seen[f"field.{fld.pk}"] = text
     outcome = filters.evaluate(seen, address)
     values = outcome.values
     if "topic" in values and values["topic"] != topic.pk:

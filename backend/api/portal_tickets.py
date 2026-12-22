@@ -27,7 +27,7 @@ from osticket.models import (
     TicketCdata,
 )
 
-from . import actions, directory, exports, fields, files, portal_fields, richtext, webhooks
+from . import actions, directory, exports, field_files, fields, files, portal_fields, richtext, webhooks
 from .admin_common import validated
 from .fields import EXT_STORED
 from .mail import intake
@@ -171,7 +171,7 @@ class Tickets(PortalView):
 
 def _editable(field) -> bool:
     flags = field.flags or 0
-    return bool(flags & CLIENT_VIEW and flags & CLIENT_EDIT and not flags & EXT_STORED) and field.type in fields.KINDS
+    return bool(flags & CLIENT_VIEW and flags & CLIENT_EDIT and not flags & EXT_STORED) and (field.type in fields.KINDS or field.type == "files")
 
 
 def _edit_fields(ticket: Ticket):
@@ -196,7 +196,11 @@ def _sections(ticket: Ticket) -> list[dict]:
                     or field.type in ("thread", "file"):
                 continue
             info = fields._custom(field, values.get(field.pk), False)
-            if info["display"]:
+            if field.type == "files" and info["value"]:
+                base = f"/api/v1/portal/tickets/{ticket.pk}"
+                links = [f'<a href="{f["url"]}">{html.escape(f["name"])}</a>' for f in field_files.with_urls(info, base)["value"]]
+                rows.append({"label": field.label, "html": "<br>".join(links)})
+            elif info["display"]:
                 shown = str(info["display"])
                 rows.append({"label": field.label, "html": richtext.clean(shown) if field.type == "memo" else html.escape(shown)})
         if rows:
@@ -236,7 +240,8 @@ def _items(who: Visitor, ticket: Ticket) -> list[dict]:
 
 def page_of(who: Visitor, ticket: Ticket) -> dict:
     cdata = TicketCdata.objects.filter(ticket_id=ticket.pk).first()
-    edit = [portal_fields.info(f, v) for _, f, v in _edit_fields(ticket)] if ticket.user_id == who.user.pk else []
+    edit = [field_files.with_urls(portal_fields.info(f, v), f"/api/v1/portal/tickets/{ticket.pk}")
+            for _, f, v in _edit_fields(ticket)] if ticket.user_id == who.user.pk else []
     merged, final = _merged_away(ticket), _closed_for_good(ticket)
     owner = ticket.user
     allowed = [p.strip() for p in core("allowed_filetypes").replace("\n", ",").split(",") if p.strip()]
@@ -255,26 +260,42 @@ def page_of(who: Visitor, ticket: Ticket) -> dict:
 
 
 class TicketPage(PortalView):
+    parser_classes = [JSONParser, MultiPartParser]
+
     def get(self, request, ticket_id: int):
         who, ticket = find(request, ticket_id)
         return Response(page_of(who, ticket))
 
     @transaction.atomic
     def patch(self, request, ticket_id: int):
-        """{fields: {id: value}}: the owner changes the details the forms leave open to users."""
+        """{fields: {id: value}}: the owner changes the details the forms leave open to users. For an upload field the value
+        lists the ids of the files to keep, and multipart `field-<id>` parts add to them."""
         who, ticket = find(request, ticket_id)
         offered = {str(f.pk): (entry, f, current) for entry, f, current in _edit_fields(ticket)}
         if ticket.user_id != who.user.pk or not offered:
             raise Problem(403, "forbidden", "Access Denied. Possibly invalid ticket ID")
         changes = {}
-        for key, value in validated(EditInput, request)["fields"].items():
+        given = validated(EditInput, request)["fields"]
+        if not isinstance(given, dict):
+            raise directory.invalid("fields", "Expected an object")
+        for key, value in given.items():
             if key not in offered:
                 raise directory.invalid(key, "No such field")
             entry, field, current = offered[key]
+            old = current.value if current else None
+            if field.type == "files":
+                added = portal_fields.store_parts(request, field)
+                kept = value if isinstance(value, list) else []
+                chosen = field_files.choose(field, [*kept, *added], old, tokens=False)
+                if portal_fields.required(field) and not chosen:
+                    raise directory.invalid(key, f"{field.label} is required")
+                if {f["id"] for f in field_files.listed(old)} != {f.pk for f in chosen}:
+                    changes[key] = [old, field_files.write(entry, field, chosen)]
+                    FormEntry.objects.filter(pk=entry.pk).update(updated=timezone.now())
+                continue
             text, value_id = ("", None) if value in ("", None) else fields.convert(field, value)
             if portal_fields.required(field) and not text:
                 raise directory.invalid(key, f"{field.label} is required")
-            old = current.value if current else None
             if (old or "") == text and (current.value_id if current else None) == value_id:
                 continue
             FormEntryValue.objects.filter(entry=entry, field=field).delete()
@@ -293,7 +314,18 @@ class TicketPage(PortalView):
 
 
 class EditInput(serializers.Serializer):
-    fields = serializers.DictField()
+    fields = serializers.JSONField()
+
+
+class TicketFieldFile(PortalView):
+    def get(self, request, ticket_id: int, field_id: int, file_id: int):
+        _, ticket = find(request, ticket_id)
+        for entry in FormEntry.objects.filter(object_type="T", object_id=ticket.pk):
+            field = next((f for f in directory.form_fields(entry.form_id)
+                          if f.pk == field_id and f.type == "files" and (f.flags or 0) & CLIENT_VIEW), None)
+            if field:
+                return field_files.download(entry, field, file_id)
+        raise Problem(404, "not-found", "No such attachment")
 
 
 class TicketPrint(PortalView):

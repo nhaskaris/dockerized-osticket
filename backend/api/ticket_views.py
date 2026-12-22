@@ -21,7 +21,7 @@ from osticket.models import (
     User,
 )
 
-from . import actions, banlist, create, fields, files, merge, relations
+from . import actions, banlist, create, field_files, fields, files, merge, relations
 from . import permissions as perm
 from .clientip import client_ip
 from .mail import notices
@@ -395,6 +395,15 @@ class FieldValue(serializers.Serializer):
     comments = serializers.CharField(required=False, allow_blank=True, default="", max_length=20000)
 
 
+class TicketFieldFile(APIView):
+    def get(self, request, ticket_id: int, field_id: int, file_id: int):
+        ticket = visible_ticket(request.user.staff, ticket_id)
+        for entry, field, _ in fields._answers(ticket):
+            if field.pk == field_id and field.type == "files" and (field.flags or 0) & fields.AGENT_VIEW:
+                return field_files.download(entry, field, file_id)
+        raise Problem(404, "not-found", "No such attachment")
+
+
 class TicketFields(APIView):
     def get(self, request, ticket_id: int):
         staff = request.user.staff
@@ -504,7 +513,7 @@ class TopicForm(APIView):
                     continue
                 if not flags & fields.AGENT_VIEW or flags & fields.EXT_STORED or not (flags & fields.AGENT_EDIT):
                     continue
-                if field.type not in fields.KINDS:
+                if field.type not in fields.KINDS and field.type != "files":
                     continue
                 info = fields._custom(field, None, True)
                 info["editable"] = True
