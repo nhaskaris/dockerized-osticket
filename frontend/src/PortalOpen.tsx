@@ -5,7 +5,7 @@ import { Attach, Errors, Field, Message, Raw, Spinner, startValues, useNotify, u
 
 type Info = {
   topics: { id: number; name: string }[]; need: null | 'login' | 'lookup'; contact: FormField[]; captcha: boolean; richText: boolean
-  defaultTopic: number; files: { enabled: boolean; max: number; types: string[] }
+  defaultTopic: number; files: { enabled: boolean; max: number; types: string[] }; captchaUrl?: string
 }
 type TopicForm = { groups: Group[]; subject: FormField | null; message: FormField | null }
 type Values = Record<string, string | boolean | string[]>
@@ -77,7 +77,7 @@ export function OpenTicket() {
     for (const f of [...info.contact, ...(form?.subject ? [form.subject] : [])])
       if (['email', 'name', 'phone', 'subject'].includes(f.name)) fields[f.name] = String(vals[f.id] ?? '')
     try {
-      const r = await post<{ id: number; signedIn: boolean; thanks?: string }>('open', { topicId: topic, fields, [info.richText ? 'html' : 'text']: html, captcha }, files)
+      const r = await post<{ id: number; signedIn: boolean; thanks?: string }>('open', { topicId: topic, fields, contactIds: info.contact.map((f) => f.id), [info.richText ? 'html' : 'text']: html, captcha }, files)
       if (r.signedIn) { go(url(`tickets.php?id=${r.id}`)); return }
       setDone(r.thanks ?? '')
       window.scrollTo(0, 0)
@@ -146,7 +146,7 @@ export function OpenTicket() {
                 {info.captcha && (
                   <div className={`form-group${errors.captcha ? ' has-error' : ''}`}>
                     <label className="required">{t('CAPTCHA Text')}</label>
-                    <div><img src={`${url('captcha.php')}?${captchaN}`} alt="" /></div>
+                    <div><img src={`${info.captchaUrl ?? url('captcha.php')}?${captchaN}`} alt="" /></div>
                     <input className="form-control" type="text" value={captcha} autoComplete="off" onChange={(e) => setCaptcha(e.target.value)} />
                     {errors.captcha && <div className="error-text">{errors.captcha}</div>}
                   </div>

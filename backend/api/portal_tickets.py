@@ -238,6 +238,14 @@ def _items(who: Visitor, ticket: Ticket) -> list[dict]:
     return sorted(items, key=lambda i: i["created"])
 
 
+def _phone(user) -> str:
+    if user is None:
+        return ""
+    value = FormEntryValue.objects.filter(entry__object_type="U", entry__object_id=user.pk, field__name="phone")\
+        .values_list("value", flat=True).first()
+    return value or ""
+
+
 def page_of(who: Visitor, ticket: Ticket) -> dict:
     cdata = TicketCdata.objects.filter(ticket_id=ticket.pk).first()
     edit = [field_files.with_urls(portal_fields.info(f, v), f"/api/v1/portal/tickets/{ticket.pk}")
@@ -254,7 +262,8 @@ def page_of(who: Visitor, ticket: Ticket) -> dict:
         "can_reply": not final and not merged, "reopens": ticket.status.state == "closed" and not final,
         "closed_final": final, "merged_into": merged,
         "can_edit": bool(edit), "edit_fields": edit,
-        "files": {"max": files.max_size(), "types": allowed},
+        "files": {"max": files.max_size(), "types": allowed}, "rich_text": switched_on("enable_richtext", "1"),
+        "phone": _phone(owner),
         "offer_account": who.guest and core("client_registration", "public") in ("public", "auto"),
     }
 

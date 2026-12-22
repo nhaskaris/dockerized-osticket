@@ -114,7 +114,8 @@ class Me(PortalView):
             raise Problem(403, "password-change-required", "You must change your password first.")
         if data.get("timezone") and data["timezone"] not in zoneinfo.available_timezones():
             raise invalid("timezone", "Unknown time zone")
-        if data.get("lang") and data["lang"] not in {str(x.get("code", "")) for x in kb_files.languages()}:
+        offered = kb_files.languages()
+        if data.get("lang") and data["lang"] not in (offered["primary"], *offered["others"]):
             raise invalid("lang", "Unknown language")
         new_hash = self._password(request, who, data["current_password"], data["new_password"]) if data.get("new_password") else None
         with transaction.atomic():

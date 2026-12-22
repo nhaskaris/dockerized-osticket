@@ -60,6 +60,7 @@ def store(name: str, data: bytes, mime: str | None = None) -> File:
         raise Problem(422, "type-not-allowed", f"{name}: this file type is not allowed")
     key, sig = key_and_signature(data)
     if existing := File.objects.filter(signature=sig, size=len(data)).first():
+        existing.sent_as = name  # the same content under another name: the attachment keeps this one
         return existing
     file = File.objects.create(ft="T", bk="D", type=mime, size=len(data), key=key, signature=sig, name=name,
                                created=timezone.now())
@@ -124,7 +125,8 @@ def shown_in(body: str, files: list[File]) -> set[int]:
 def attach(entry_id: int, files: list[File], inline: frozenset[int] | set[int] = frozenset()) -> None:
     """Attach files to a thread entry; those whose id is in `inline` are pictures the entry's text shows (not listed as files)."""
     for file in dict.fromkeys(files):
-        Attachment.objects.create(object_id=entry_id, type=ENTRY, file=file, name=None, inline=int(file.pk in inline), lang=None)
+        name = getattr(file, "sent_as", None)
+        Attachment.objects.create(object_id=entry_id, type=ENTRY, file=file, name=name if name != file.name else None, inline=int(file.pk in inline), lang=None)
 
 
 def content(file: File) -> bytes:

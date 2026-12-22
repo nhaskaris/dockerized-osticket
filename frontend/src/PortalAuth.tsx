@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { t } from './i18n'
-import { ApiError, get, go, post, url, setCsrf, here, type FormField, type Group } from './capi'
+import { ApiError, get, go, post, url, setCsrf, here, resetInfo, type FormField, type Group } from './capi'
 import { Html } from './Html'
 import { Errors, Field, Link, Raw, Spinner, startValues, useNotify, useSession } from './PortalUi'
 
@@ -335,11 +335,17 @@ export function PwReset() {
   const [message, setMessage] = useState(token ? t('Re-enter your username or email') : t('Enter your username or email address below'))
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  const [password, setPassword] = useState('')
+  const [again, setAgain] = useState('')
+  const [needsPassword, setNeedsPassword] = useState(false)
+  useEffect(() => { if (token) resetInfo(token).then((x) => setNeedsPassword(x.needsPassword)).catch((e) => setError(e instanceof ApiError ? e.message : '')) }, [token])
   const submit = async (e: FormEvent) => {
-    e.preventDefault(); setBusy(true); setError('')
+    e.preventDefault(); setError('')
+    if (needsPassword && password !== again) { setError(t('Passwords do not match')); return }
+    setBusy(true)
     try {
       if (token) {
-        const r = await post<{ redirect: string }>('pwreset', { userid, token })
+        const r = await post<{ redirect: string }>('pwreset', { userid, token, ...(needsPassword ? { password } : {}) })
         location.href = r.redirect
       } else {
         await post('pwsend', { userid })
@@ -366,6 +372,11 @@ export function PwReset() {
             <label htmlFor="username">{t('Username')}</label>
             <input id="username" type="text" name="userid" value={userid} onChange={(e) => setUserid(e.target.value)} autoComplete="username" />
           </div>
+          {needsPassword && (
+            <>
+              <div className="input-group"><label htmlFor="passwd1">{t('New Password')}</label><input id="passwd1" type="password" maxLength={128} value={password} autoComplete="new-password" onChange={(e) => setPassword(e.target.value)} /></div>
+              <div className="input-group"><label htmlFor="passwd2">{t('Confirm New Password')}</label><input id="passwd2" type="password" maxLength={128} value={again} autoComplete="new-password" onChange={(e) => setAgain(e.target.value)} /></div>
+            </>)}
           <button type="submit" className="btn-primary" disabled={busy}>{token ? t('Login') : t('Send Email')}</button>
         </form>
       </div>

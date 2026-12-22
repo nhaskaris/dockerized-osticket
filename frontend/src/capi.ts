@@ -1,4 +1,6 @@
-// The support portal's side of the conversation with client-api.php (customers, not agents).
+// The support portal's side of the conversation with the server (customers, not agents): the Django backend's
+// /api/v1/portal, else client-api.php.
+import * as dj from './capiDjango'
 export const OST = (window as unknown as { OST: { root: string; page: string; slug?: string } }).OST
 const API = (OST.root || '/') + 'client-api.php'
 
@@ -24,13 +26,20 @@ async function send<T>(route: string, init: RequestInit): Promise<T> {
   return body as T
 }
 
-export const get = <T,>(route: string, params: Record<string, string | number | undefined> = {}) => {
+let django: Promise<boolean> | null = null
+export const onDjango = () => (django ??= dj.usable(() => send<{ user: unknown }>('session', {}).then((s) => !!s.user, () => false)))
+
+export const resetInfo = async (token: string) => ((await onDjango()) ? dj.resetInfo(token) : { needsPassword: false })
+
+export const get = async <T,>(route: string, params: Record<string, string | number | undefined> = {}): Promise<T> => {
+  if (await onDjango()) return dj.get<T>(route, params)
   const q = Object.entries(params).filter(([, v]) => v !== undefined && v !== '').map(([k, v]) => `&${k}=${encodeURIComponent(String(v))}`).join('')
   return send<T>(route + q, {})
 }
 
 // files travel as multipart: the data as one JSON part, the files next to it
-export function post<T>(route: string, data: Record<string, unknown>, files: File[] = []) {
+export async function post<T>(route: string, data: Record<string, unknown>, files: File[] = []): Promise<T> {
+  if (await onDjango()) return dj.post<T>(route, data, files)
   if (!files.length) return send<T>(route, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
   const form = new FormData()
   form.append('data', JSON.stringify(data))

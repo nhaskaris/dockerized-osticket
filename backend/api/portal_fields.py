@@ -1,5 +1,7 @@
 """The contact form as the end user sees it: which fields show, which may be changed, which are required."""
 
+import json
+
 from osticket.models import FormField
 
 from . import directory, field_files, fields, files
@@ -7,6 +9,13 @@ from .directory import invalid
 from .fields import CLIENT_EDIT, CLIENT_REQUIRED, CLIENT_VIEW, ENABLED, EXT_STORED
 
 OWN = ("name", "email")
+
+
+def _with_time(field: FormField) -> bool:
+    try:
+        return field.type == "datetime" and bool(json.loads(field.configuration or "{}").get("time"))
+    except (ValueError, AttributeError):
+        return False
 
 
 def shown(form_id: int) -> list[FormField]:
@@ -20,7 +29,7 @@ def required(field: FormField) -> bool:
 
 def info(field: FormField, value=None) -> dict:
     out = fields._custom(field, value, True)
-    out.update(name=field.name, required=required(field),
+    out.update(name=field.name, required=required(field), hint=field.hint or "", time=_with_time(field),
                editable=bool(field.flags & CLIENT_EDIT) and (field.type in fields.KINDS or field.type == "files"))
     return out
 

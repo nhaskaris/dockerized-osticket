@@ -34,7 +34,8 @@ from .create import USER_FORM_ID, org_for_domain
 from .directory import invalid
 from .mail import system
 from .mail.messageid import BASE32, access_token
-from .mail.render import NameValue
+from .mail.notices import company
+from .mail.render import NameValue, render
 from .passwords import hash_new, verify
 from .portal import (
     CONFIRMED,
@@ -167,6 +168,8 @@ class SignInPage(PortalView):
         page = Content.objects.filter(type="banner-client", isactive=1).first()
         title, body = (page.name, page.body) if page else BANNER
         mode = core("client_registration", "public")
+        scope = {"company": company()}
+        title, body = render(title, scope, is_html=False), render(body, scope, is_html=True)
         return Response({"title": title, "html": richtext.clean(body), "registration": mode,
                          "lookup_only": mode == "disabled", "allow_reset": switched_on("allow_pw_reset", "1"),
                          "external": portal_sso.listed()})
