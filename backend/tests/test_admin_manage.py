@@ -8,6 +8,7 @@ from osticket.models import (
     Config,
     Content,
     Department,
+    EmailAccount,
     EmailTemplate,
     Filter,
     FilterAction,
@@ -45,7 +46,7 @@ def add(w, path, data):
     return r.json()
 
 
-@pytest.mark.parametrize("name", ["sla-plans", "ban-rules", "api-keys", "pages", "template-sets", "webhooks", "help-topics", "ticket-filters"])
+@pytest.mark.parametrize("name", ["sla-plans", "ban-rules", "api-keys", "pages", "template-sets", "webhooks", "help-topics", "ticket-filters", "emails"])
 def test_managed_lists_are_for_administrators(w, name):
     bob = login(w["bob"])
     for path in (name, f"{name}/form"):
@@ -181,3 +182,23 @@ def test_ticket_filters_replace_rules_and_actions(w):
     assert FilterAction.objects.count() == 1
     assert post(w, "ticket-filters/bulk", {"ids": [pk], "action": "delete"}).json()["done"] == [pk]
     assert not Filter.objects.exclude(name="SYSTEM BAN LIST").exists() and not FilterAction.objects.filter(filter_id=pk).exists()
+
+
+def test_system_addresses_and_their_mailboxes(w):
+    main = add(w, "emails", {"email": "help@example.org", "name": "Help"})["values"]["id"]
+    Config.objects.create(namespace="core", key="default_email_id", value=str(main), updated=f.NOW)
+    assert post(w, "emails", {"email": "HELP@example.org", "name": "x"}).status_code == 422
+    assert post(w, "emails", {"email": w["bob"].email, "name": "x"}).status_code == 422
+    pk = add(w, "emails", {"email": "it@example.org", "name": "IT"})["values"]["id"]
+    assert "mailbox.host" in patch(w, f"emails/{pk}", {"mailbox": {"active": True}}).json()["errors"]
+    assert "mailbox.auth" in patch(w, f"emails/{pk}", {"mailbox": {"auth": "basic"}}).json()["errors"]
+    r = patch(w, f"emails/{pk}", {"mailbox": {"host": "imap.example.org", "port": 993, "protocol": "IMAP"},
+                                  "smtp": {"active": True, "host": "smtp.example.org", "port": 587, "auth": "none"}})
+    assert r.status_code == 200, r.content
+    assert r.json()["values"]["mailbox"]["host"] == "imap.example.org" and r.json()["values"]["smtp"]["active"]
+    Department.objects.update(email=pk, autoresp_email=pk)
+    r = post(w, "emails/bulk", {"ids": [main, pk], "action": "delete"}).json()
+    assert r["done"] == [pk] and r["failed"][0]["id"] == main
+    d = Department.objects.get()
+    assert d.email_id == main and not d.autoresp_email_id and not EmailAccount.objects.exists()
+    assert post(w, "emails/bulk", {"ids": [main], "action": "disable"}).status_code == 422

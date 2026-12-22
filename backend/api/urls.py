@@ -1,6 +1,7 @@
 from django.urls import path
 
 from . import (
+    admin_emails,  # noqa: F401 - registers its resource
     admin_filters,  # noqa: F401 - registers its resource
     admin_mail,
     admin_manage,
