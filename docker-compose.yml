@@ -4,6 +4,8 @@ services:
     container_name: osticket-db
     restart: always
     command: --mysql-native-password=ON
+    security_opt:
+      - no-new-privileges:true
     ports:
       - "${DB_BIND:-127.0.0.1}:${DB_PORT}:3306"
     environment:
@@ -16,6 +18,8 @@ services:
     build: .
     container_name: osticket-web
     restart: always
+    security_opt:
+      - no-new-privileges:true
     ports:
       - "${WEB_PORT}:80"
     environment:
