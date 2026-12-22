@@ -1,6 +1,7 @@
 import base64
 import fnmatch
 import hashlib
+import logging
 import mimetypes
 import time
 
@@ -8,10 +9,12 @@ from django.utils import timezone
 
 from osticket.models import Attachment, Config, File, FileChunk
 
+from . import plugins
 from .problems import Problem
 
 CHUNK_SIZE = 500 * 1024  # the same as osTicket's CHUNK_SIZE
 ENTRY = "H"
+log = logging.getLogger("api.files")
 
 
 def _cfg(key: str, default: str = "") -> str:
@@ -60,9 +63,39 @@ def store(name: str, data: bytes, mime: str | None = None) -> File:
         return existing
     file = File.objects.create(ft="T", bk="D", type=mime, size=len(data), key=key, signature=sig, name=name,
                                created=timezone.now())
+    save_content(file, data)
+    return file
+
+
+def save_content(file: File, data: bytes) -> None:
+    """To the storage plugin that takes new files, else (or when it fails) to the database as osTicket does."""
+    if found := plugins.new_file_storage():
+        code, store_, values = found
+        try:
+            attrs = store_.write(file.key, data, values) or None
+        except Exception:  # noqa: BLE001 - an upload must not be lost because a storage is unreachable
+            log.exception("Storage %s failed; %s is kept in the database", code, file.pk)
+        else:
+            File.objects.filter(pk=file.pk).update(bk=code, attrs=attrs)
+            file.bk, file.attrs = code, attrs
+            return
     for index in range(0, len(data), CHUNK_SIZE):
         FileChunk.objects.create(file=file, chunk_id=index // CHUNK_SIZE, filedata=data[index:index + CHUNK_SIZE])
-    return file
+
+
+def delete_content(file: File) -> bool:
+    """Remove the bytes; False when the storage that has them cannot do it now."""
+    if file.bk == "D":
+        FileChunk.objects.filter(file=file).delete()
+        return True
+    if (found := plugins.storage_for(file.bk)) is None:
+        return False
+    try:
+        found[0].delete(file.key, file.attrs or "", found[1])
+    except Exception:  # noqa: BLE001
+        log.exception("Storage %s could not delete file %s", file.bk, file.pk)
+        return False
+    return True
 
 
 def token(file: File) -> str:
@@ -90,4 +123,12 @@ def attach(entry_id: int, files: list[File], inline: frozenset[int] | set[int] =
 
 
 def content(file: File) -> bytes:
+    if file.bk != "D":
+        if (found := plugins.storage_for(file.bk)) is None:
+            raise Problem(503, "storage-unavailable", "The plugin that keeps this file is not enabled")
+        try:
+            return found[0].read(file.key, file.attrs or "", found[1])
+        except Exception as exc:  # noqa: BLE001
+            log.exception("Storage %s could not read file %s", file.bk, file.pk)
+            raise Problem(503, "storage-unavailable", "This file cannot be read right now") from exc
     return b"".join(bytes(c.filedata) for c in FileChunk.objects.filter(file=file).order_by("chunk_id"))

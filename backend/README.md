@@ -563,3 +563,19 @@ working one with `AGENTS.md` for a coding agent and tests that run without a hel
 A plugin is code with full access to the database and the server, so only upload what you trust. They are kept in the
 `osticket_plugins` volume; `BACKEND_PLUGINS_ENABLED=0` starts with all of them off. PHP `.phar` plugins do not run.
 Handlers run inside the request (or worker loop) that caused the event, so keep them quick.
+
+### Ported plugins (`plugins/`)
+
+The PHP plugins rewritten for this format. Pack one with `python -m osticket_plugin pack plugins/<id>` and upload the zip.
+
+| Plugin | Notes |
+|---|---|
+| `audit` | writes to the existing `ost_audit` table (made by the PHP plugin); no screens or CSV export yet; views are not recorded |
+| `password-policy` | can only be stricter than the built-in rules (12 characters and more) |
+| `passthru` | the proxy must send the user name and a shared secret; `POST auth/sessions/passthru` or `portal/sessions/passthru` |
+| `turnstile`, `recaptcha` | sign-in and guest tickets expect the widget's answer as `challenge`; screens read `GET auth/challenges`. **No screen draws the widget yet: enabling one now blocks password sign-in through the API.** |
+| `storage-fs` | the folder must be mounted into the backend container (it runs read-only) |
+| `storage-s3` | keys and folders as the PHP plugin wrote them |
+| `project-head-sync` | the e-mail text is a setting |
+
+2FA, LDAP and OAuth2 / single sign-on are built in and need no plugin.

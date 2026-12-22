@@ -10,6 +10,7 @@ select = ["E", "F", "I", "B", "S", "DJ", "UP"]
 "**/tests/*" = ["S101", "S105", "S106", "S603", "E501"]  # test passwords are made up   # assert is how pytest tests are written
 "api/*" = ["E501"]
 "osticket_plugin/*" = ["E501"]
+"plugins/*" = ["E501", "S310"]
 "conftest.py" = ["E501"]
 "osticket/*" = ["E501", "DJ001"]  # existing tables: their columns are nullable, their comments long
 "tools/*" = ["E501"]          # reading aids with long regular expressions

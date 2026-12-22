@@ -43,6 +43,7 @@ MIDDLEWARE = [
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "api.plugin_activity.ActivityMiddleware",
 ]
 
 ROOT_URLCONF = "config.urls"
@@ -90,6 +91,7 @@ AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator", "OPTIONS": {"min_length": 12}},
     {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
+    {"NAME": "api.plugins.PasswordCheck"},
 ]
 # Agent passwords are written as Argon2id (api/passwords.py) once this is on. The PHP panel must then be the
 # version that reads Argon2 (it is, in this repository), so docker-compose.backend.yml turns it on and the

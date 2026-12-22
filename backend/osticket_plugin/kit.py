@@ -99,9 +99,9 @@ You are editing one plugin. It is this folder.
 
 ## Files
 - `plugin.json` - id, name, version and the settings an administrator fills in (see `plugin.schema.json`).
-- `plugin.py` - the code. Functions marked with `@on(event)` or `@check(name)` are what runs.
+- `plugin.py` - the code. Functions marked with `@on`, `@check`, `@identify`, `@challenge` or
+  classes marked with `@storage` are what runs.
 - `tests/test_plugin.py` - tests with a made-up ticket.
-- `locale/el.json` - optional Greek texts: {{"English label": "Ελληνικά"}}.
 - `vendor/` - optional pure-Python libraries. Nothing is installed with pip on the server.
 - `osticket_plugin/` - the SDK, for testing here. Do not change it; it is not uploaded.
 
@@ -109,7 +109,8 @@ You are editing one plugin. It is this folder.
 {events}
 
 `event.ticket`, `event.settings` (dict by setting key), `event.message` (`.text`, `.poster`, `.is_agent`; only for
-reply.posted, message.posted and note.posted), `event.log` (a logger).
+reply.posted, message.posted and note.posted), `event.log` (a logger). For `activity` there is no ticket:
+`event.activity` has `actor_type`, `actor_id`, `action`, `object_type`, `object_id`, `ip`, `path`, `write_audit()`.
 
 ## Checks: `@check(name)`, `def f(draft)`, run before saving
 {checks}
@@ -117,11 +118,23 @@ reply.posted, message.posted and note.posted), `event.log` (a logger).
 `draft.subject` (may be changed for ticket.before_create), `draft.message`, `draft.requester_name`,
 `draft.requester_email`, `draft.source`, `draft.topic`, `draft.settings`, `draft.log`, `draft.refuse(reason)`.
 The reason is shown to the person, so write it for them.
+`password.before_set` gets `password`, `username`; `sign_in.before` gets `kind`, `username`, `ip`, `token`;
+`sign_in.after` gets `kind`, `username`, `password`, `password_age_days`, `require_new_password()`.
+
+## Other hooks
+- `@identify` `def f(request)`: return the username the web server in front vouches for, or None
+  (`request.headers`, names in lower case; `request.ip`; `request.settings`). Never trust a header without a secret.
+- `@challenge` `def f(settings)`: a dict the sign-in screens show (a captcha widget), or None.
+- `@storage("X", "Label")` on a class with `read(key, attrs, settings)`, `write(key, data, settings)` (returns attrs)
+  and `delete(key, attrs, settings)`. Give it a bool setting `new_files` to take new uploads.
 
 ## The ticket
 Read: `id`, `number`, `subject`, `status`, `department`, `topic`, `priority`, `source`, `requester_name`,
 `requester_email`, `field(variable_name)`.
-Change: `set_field(variable_name, value)`, `add_collaborator(email, name="")`, `add_note(text, title="")`.
+Change: `set_field(variable_name, value)`, `add_collaborator(email, name="", active=True)`, `add_note(text, title="")`,
+`remove_collaborator(email)`, `set_collaborator_active(email, active)`, `send_mail(email, subject, html)`.
+Also: `collaborator_emails()`, `link_for(email)`, `fields_list()` (every answered field with its list item and that
+item's properties), `list_items(list_name_or_id)`.
 There is nothing else: do not import Django or the help desk's own modules, they change between versions.
 
 ## Rules

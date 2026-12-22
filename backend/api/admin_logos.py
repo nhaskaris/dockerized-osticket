@@ -10,7 +10,7 @@ from rest_framework import serializers
 from rest_framework.parsers import JSONParser, MultiPartParser
 from rest_framework.response import Response
 
-from osticket.models import Config, File, FileChunk
+from osticket.models import Config, File
 
 from . import admin_settings, files
 from .admin_common import AdminView, validated
@@ -63,8 +63,7 @@ def store(name: str, data: bytes, mime: str, ft: str) -> File:
     key, sig = files.key_and_signature(data)
     file = File.objects.create(ft=ft, bk="D", type=mime, size=len(data), key=key, signature=sig, name=name,
                                created=timezone.now())
-    for index in range(0, len(data), files.CHUNK_SIZE):
-        FileChunk.objects.create(file=file, chunk_id=index // files.CHUNK_SIZE, filedata=data[index:index + files.CHUNK_SIZE])
+    files.save_content(file, data)
     return file
 
 
@@ -112,7 +111,7 @@ class Logos(AdminView):
             raise Problem(404, "not-found", "No such image")
         if pk in chosen().values():
             raise Problem(409, "in-use", "This image is in use")
-        FileChunk.objects.filter(file=file).delete()
+        files.delete_content(file)
         file.delete()
         return Response(payload())
 

@@ -24,9 +24,8 @@ def inspect(directory: Path) -> dict:
         line = f"{Path(where.filename).name} line {exc.lineno if isinstance(exc, SyntaxError) else where.lineno}"
         raise PluginError(f"plugin.py does not load ({line}): {type(exc).__name__}: {exc}") from None
     if not found:
-        raise PluginError("plugin.py has no @on(...) or @check(...) function, so it would never run")
-    return {"manifest": manifest, "events": sorted(k.split(":", 1)[1] for k in found if k.startswith("on:")),
-            "checks": sorted(k.split(":", 1)[1] for k in found if k.startswith("check:"))}
+        raise PluginError("plugin.py has no @on, @check, @identify, @challenge or @storage, so it would never run")
+    return {"manifest": manifest, "handlers": sorted(found)}
 
 
 def pack(directory: Path) -> Path:
@@ -59,7 +58,7 @@ def main(argv: list[str]) -> int:
         if command == "pack":
             print(f"Upload this file: {pack(directory)}")
         else:
-            print(f"OK: events {found['events']}, checks {found['checks']}")
+            print(f"OK: {', '.join(found['handlers'])}")
         return 0
     except PluginError as exc:
         print(json.dumps({"error": str(exc)}) if command == "inspect" else f"Problem: {exc}")

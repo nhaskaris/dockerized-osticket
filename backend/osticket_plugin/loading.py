@@ -36,7 +36,9 @@ def handlers(module) -> dict[str, list]:
     """{"on:ticket.created": [functions], "check:ticket.before_create": [...]}"""
     found: dict[str, list] = {}
     for value in vars(module).values():
-        for attribute, kind in (("__plugin_event__", "on"), ("__plugin_check__", "check")):
-            if callable(value) and (name := getattr(value, attribute, None)):
-                found.setdefault(f"{kind}:{name}", []).append(value)
+        for attribute, kind in (("__plugin_event__", "on"), ("__plugin_check__", "check"), ("__plugin_identify__", "identify"),
+                                ("__plugin_challenge__", "challenge"), ("__plugin_storage__", "storage")):
+            if callable(value) and (names := getattr(value, attribute, None)):
+                for name in (names,) if isinstance(names, str) else names:
+                    found.setdefault(f"{kind}:{name}", []).append(value)
     return found

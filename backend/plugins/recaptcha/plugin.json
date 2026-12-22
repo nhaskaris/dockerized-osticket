@@ -1,0 +1,48 @@
+{
+  "id": "recaptcha",
+  "name": "Google reCAPTCHA v2",
+  "version": "1.0",
+  "description": "A reCAPTCHA checkbox before a password is tried and before a guest opens a ticket.",
+  "settings": [
+    {
+      "key": "site_key",
+      "type": "text",
+      "label": "Site key",
+      "required": true
+    },
+    {
+      "key": "secret_key",
+      "type": "secret",
+      "label": "Secret key",
+      "required": true
+    },
+    {
+      "key": "theme",
+      "type": "choice",
+      "label": "Theme",
+      "choices": {
+        "light": "Light",
+        "dark": "Dark"
+      },
+      "default": "light"
+    },
+    {
+      "key": "scope_agent",
+      "type": "bool",
+      "label": "Ask on agent sign-in",
+      "default": true
+    },
+    {
+      "key": "scope_user",
+      "type": "bool",
+      "label": "Ask on user sign-in",
+      "default": true
+    },
+    {
+      "key": "scope_guest_ticket",
+      "type": "bool",
+      "label": "Ask when a guest opens a ticket",
+      "default": true
+    }
+  ]
+}

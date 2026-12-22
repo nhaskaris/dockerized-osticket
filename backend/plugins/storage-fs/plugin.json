@@ -1,0 +1,21 @@
+{
+  "id": "storage-fs",
+  "name": "Attachments on the filesystem",
+  "version": "1.0",
+  "description": "Keeps attachment contents in a folder instead of the database. Reads the files the PHP plugin wrote.",
+  "settings": [
+    {
+      "key": "path",
+      "type": "text",
+      "label": "Folder",
+      "required": true,
+      "hint": "It must exist and be writable inside the backend container."
+    },
+    {
+      "key": "new_files",
+      "type": "bool",
+      "label": "Keep new attachments here",
+      "default": true
+    }
+  ]
+}

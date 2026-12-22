@@ -213,6 +213,7 @@ def open_ticket(request) -> Response:
         email, name = clean_email(data["email"]), clean_name(data["name"])
         limit = Limit(request, "open-ticket")
         limit.check()
+        plugins.sign_in_check(request, "guest_ticket", email)
         if switched_on("enable_captcha"):
             _check_captcha(request, data["captcha"].strip())
         limit.strike()

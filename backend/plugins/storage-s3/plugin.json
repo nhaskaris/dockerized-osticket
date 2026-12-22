@@ -1,0 +1,49 @@
+{
+  "id": "storage-s3",
+  "name": "Attachments on S3",
+  "version": "1.0",
+  "description": "Keeps attachment contents in Amazon S3 or a compatible service. Reads the files the PHP plugin wrote.",
+  "settings": [
+    {
+      "key": "bucket",
+      "type": "text",
+      "label": "Bucket",
+      "required": true
+    },
+    {
+      "key": "folder",
+      "type": "text",
+      "label": "Folder in the bucket"
+    },
+    {
+      "key": "region",
+      "type": "text",
+      "label": "Region",
+      "default": "us-east-1"
+    },
+    {
+      "key": "endpoint",
+      "type": "text",
+      "label": "Service address",
+      "hint": "Empty for Amazon S3; for MinIO and the like, https://host:port"
+    },
+    {
+      "key": "access_key",
+      "type": "text",
+      "label": "Access key ID",
+      "required": true
+    },
+    {
+      "key": "secret_key",
+      "type": "secret",
+      "label": "Secret access key",
+      "required": true
+    },
+    {
+      "key": "new_files",
+      "type": "bool",
+      "label": "Keep new attachments here",
+      "default": true
+    }
+  ]
+}

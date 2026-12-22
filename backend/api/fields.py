@@ -9,6 +9,7 @@ from osticket.models import (
     FormEntryValue,
     FormField,
     HelpTopic,
+    ListItem,
     Sla,
     Staff,
     Ticket,
@@ -25,14 +26,35 @@ AGENT_VIEW, AGENT_EDIT, AGENT_REQUIRED = 0x01000, 0x02000, 0x04000
 EXT_STORED = 0x2  # the value lives outside form_entry_values (name, e-mail, ...)
 ENABLED = 0x1
 CLIENT_VIEW, CLIENT_EDIT, CLIENT_REQUIRED = 0x100, 0x200, 0x400
-KINDS = {"text": "text", "memo": "memo", "bool": "bool", "datetime": "date", "choices": "choice", "priority": "choice",
-         "phone": "text"}
+STATUS_LIST = 1  # osTicket's ticket statuses: not a list of items
+
+
+def list_of(field_type: str | None) -> int | None:
+    kind, _, number = (field_type or "").partition("-")
+    return int(number) if kind == "list" and number.isdigit() and int(number) != STATUS_LIST else None
+
+
+class _Kinds(dict):
+    """Field types that can be shown and set; "list-<id>" (a custom list) is a choice too."""
+
+    def get(self, key, default=None):
+        return "choice" if list_of(key) else super().get(key, default)
+
+    def __contains__(self, key):
+        return list_of(key) is not None or super().__contains__(key)
+
+
+KINDS = _Kinds({"text": "text", "memo": "memo", "bool": "bool", "datetime": "date", "choices": "choice", "priority": "choice",
+                "phone": "text"})
 BUILTIN = ("topic", "sla", "source", "duedate")
 
 
 def _choices(field: FormField) -> list[dict]:
     if field.type == "priority":
         return [{"key": str(p.pk), "name": p.priority_desc} for p in TicketPriority.objects.order_by("priority_urgency")]
+    if number := list_of(field.type):
+        items = ListItem.objects.filter(list=number).order_by("sort", "value", "pk")
+        return [{"key": str(i.pk), "name": i.value} for i in items if i.status & 1]
     if field.type == "choices":
         cfg = _config(field)
         rows = []
@@ -49,6 +71,14 @@ def _config(field: FormField) -> dict:
         return json.loads(field.configuration or "{}") or {}
     except ValueError:
         return {}
+
+
+def _stored_choice(raw: str) -> dict:
+    try:
+        data = json.loads(raw) if raw.startswith("{") else {}
+    except ValueError:
+        return {}
+    return data if isinstance(data, dict) else {}
 
 
 def _info(key, label, kind, value, display, choices=(), editable=True, required=False, multi=False) -> dict:
@@ -94,6 +124,9 @@ def _custom(field: FormField, value, may_edit: bool) -> dict:
     if kind == "choice":
         key = str(value.value_id) if value and field.type == "priority" and value.value_id else raw
         names = {c["key"]: c["name"] for c in choices}
+        stored = _stored_choice(raw)
+        if stored:  # an item since switched off still shows what was chosen
+            key, names = ",".join(stored), names | {",".join(stored): ", ".join(str(v) for v in stored.values())}
         return _info(field.pk, field.label, kind, key, names.get(key, raw), choices, may_edit and (bool(flags & AGENT_EDIT) or field.type == "priority"),
                      bool(flags & AGENT_REQUIRED))
     if kind == "bool":
@@ -213,6 +246,11 @@ def convert(field: FormField, value) -> tuple[str, int | None]:
     kind, flags, stored_id = KINDS.get(field.type), field.flags or 0, None
     if kind == "bool":
         text = "1" if value in (True, 1, "1", "true") else "0"
+    elif kind == "choice" and isinstance(value, list) and _config(field).get("multiselect"):
+        known = {c["key"]: c["name"] for c in _choices(field)}
+        if any(str(v) not in known for v in value):
+            raise _invalid("Invalid selection")
+        text = json.dumps({str(v): known[str(v)] for v in value}) if value else ""
     elif kind == "choice":
         text = "" if value in ("", None) else str(value)
         known = {c["key"]: c["name"] for c in _choices(field)}

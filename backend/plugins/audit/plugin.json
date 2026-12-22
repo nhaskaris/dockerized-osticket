@@ -1,0 +1,20 @@
+{
+  "id": "audit",
+  "name": "Audit log",
+  "version": "1.0",
+  "description": "Records who changed what and who signed in, in osTicket's audit table (ost_audit).",
+  "settings": [
+    {
+      "key": "sign_ins",
+      "type": "bool",
+      "label": "Record sign-ins and sign-outs",
+      "default": true
+    },
+    {
+      "key": "changes",
+      "type": "bool",
+      "label": "Record changes",
+      "default": true
+    }
+  ]
+}

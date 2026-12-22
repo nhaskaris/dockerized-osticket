@@ -192,10 +192,14 @@ def _form_values(form: Form, given: dict, off: tuple | list = (), *, client: boo
             continue
         if kind == "bool":
             text = "1" if raw in (True, 1, "1", "true") else "0"
+        elif kind == "choice" and field.name not in ("subject", "priority"):
+            chosen = raw if isinstance(raw, list) else [str(raw).strip()] if raw not in (None, "") else []
+            known = {c["key"]: c["name"] for c in _choices(field)}
+            if any(str(v) not in known for v in chosen):
+                raise _fail(f"field-{field.pk}", f"{field.label}: Invalid selection")
+            text = json.dumps({str(v): known[str(v)] for v in chosen}) if chosen else ""
         else:
             text = "" if raw is None else str(raw).strip()
-            if kind == "choice" and text and text not in {c["key"] for c in _choices(field)}:
-                raise _fail(f"field-{field.pk}", f"{field.label}: Invalid selection")
         if flags & needed and field.name not in ("subject", "priority") and not text:
             raise _fail(f"field-{field.pk}", f"{field.label} is required")
         out.append((field, text))

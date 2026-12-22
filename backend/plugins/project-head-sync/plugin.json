@@ -1,0 +1,49 @@
+{
+  "id": "project-head-sync",
+  "name": "Project Head Sync",
+  "version": "1.0",
+  "description": "Adds the head of a ticket's project as a collaborator and tells them by e-mail.",
+  "settings": [
+    {
+      "key": "project_field_name",
+      "type": "text",
+      "label": "Ticket project field",
+      "required": true,
+      "default": "project",
+      "hint": "Variable name or label; separate several with commas."
+    },
+    {
+      "key": "project_list",
+      "type": "text",
+      "label": "Project list (name or id)",
+      "required": true,
+      "default": "Projects"
+    },
+    {
+      "key": "head_email_property",
+      "type": "text",
+      "label": "Property holding the head's e-mail",
+      "required": true,
+      "default": "head_email"
+    },
+    {
+      "key": "inactive",
+      "type": "bool",
+      "label": "Add heads without collaborator e-mails",
+      "default": false
+    },
+    {
+      "key": "subject",
+      "type": "text",
+      "label": "E-mail subject",
+      "default": "[#{number}] Project {project}: you are now following this ticket"
+    },
+    {
+      "key": "body",
+      "type": "textarea",
+      "label": "E-mail text (HTML)",
+      "default": "<p>Προστεθήκατε αυτόματα ως Επιστημονικά Υπεύθυνος/η του έργου <strong>ΚΕ{project}</strong>.</p><p>Αίτημα #{number}: {subject}<br>Από: {owner}</p><p><a href=\"{link}\">Παρακολουθήστε το αίτημα</a></p>"
+    }
+  ],
+  "author": "Jason Tsoukalas (ported)"
+}

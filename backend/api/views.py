@@ -18,7 +18,7 @@ from rest_framework.views import APIView
 
 from osticket.models import Attachment, Department, Staff, Thread, ThreadEntry, Ticket, TicketPriority
 
-from . import banlist, ldap_auth, locks, throttle, twofa
+from . import banlist, ldap_auth, locks, plugins, throttle, twofa
 from .auth import StaffSessionAuthentication, enforce_csrf, fingerprint, sign_in, sign_out
 from .clientip import client_ip
 from .passwords import hash_new, verify
@@ -100,6 +100,7 @@ class SessionCreate(APIView):
         data.is_valid(raise_exception=True)
         username, password = data.validated_data["username"], data.validated_data["password"]
         ip = client_ip(request)
+        plugins.sign_in_check(request, "agent", username)
         try:
             maximum, window = throttle.settings_from_admin()
             if throttle.over_limit(throttle.counts(username, ip, window), maximum):
@@ -123,6 +124,10 @@ class SessionCreate(APIView):
         if twofa.configured(staff):
             started = twofa.begin(request._request, staff, twofa.backend_id(staff))
             return Response({**started, "csrf_token": get_token(request._request)}, status=status.HTTP_202_ACCEPTED)
+        if staff.backend in (None, "", "local") and plugins.must_change_password(
+                "agent", staff.username, password, staff.passwdreset or staff.created):
+            Staff.objects.filter(pk=staff.pk).update(change_passwd=True)
+            staff.change_passwd = True
         sign_in(request._request, staff)
         if twofa.needs_setup(staff):  # required, and not set up yet: this session may only be used to set it up
             request._request.session["enrol"] = True

@@ -1,0 +1,66 @@
+{
+  "id": "password-policy",
+  "name": "Password policy",
+  "version": "1.0",
+  "description": "Stricter passwords: length, kinds of characters, strength and how long one lasts.",
+  "settings": [
+    {
+      "key": "length",
+      "type": "number",
+      "label": "Minimum length",
+      "default": 12,
+      "hint": "The help desk itself already asks for 12."
+    },
+    {
+      "key": "maxlength",
+      "type": "number",
+      "label": "Maximum length",
+      "default": 128
+    },
+    {
+      "key": "classes",
+      "type": "choice",
+      "label": "Kinds of characters required (lower, upper, digit, symbol)",
+      "choices": {
+        "0": "Any",
+        "2": "Two",
+        "3": "Three",
+        "4": "Four"
+      },
+      "default": "3"
+    },
+    {
+      "key": "entropy",
+      "type": "choice",
+      "label": "Strength",
+      "choices": {
+        "0": "Not checked",
+        "32": "Weak (32 bits)",
+        "56": "Good (56 bits)",
+        "80": "Strong (80 bits)",
+        "108": "Very strong (108 bits)"
+      },
+      "default": "0"
+    },
+    {
+      "key": "onlogin",
+      "type": "bool",
+      "label": "Check agents' passwords when they sign in",
+      "default": false
+    },
+    {
+      "key": "expires",
+      "type": "choice",
+      "label": "Agent passwords expire",
+      "choices": {
+        "0": "Never",
+        "30": "After 30 days",
+        "60": "After 60 days",
+        "90": "After 90 days",
+        "180": "After 180 days",
+        "365": "After 365 days"
+      },
+      "default": "0"
+    }
+  ]
+}

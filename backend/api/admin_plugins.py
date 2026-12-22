@@ -20,7 +20,7 @@ from rest_framework.parsers import MultiPartParser
 from rest_framework.response import Response
 
 from osticket.models import Config
-from osticket_plugin import CHECKS, EVENTS, kit
+from osticket_plugin import describe, kit
 
 from . import ldap_auth, plugins
 from .admin_common import AdminView, validated
@@ -99,7 +99,7 @@ def summary(plugin_id: str, row: dict) -> dict:
 def detail(plugin_id: str, row: dict) -> dict:
     return summary(plugin_id, row) | {
         "settings": row["manifest"].get("settings", []),
-        "reacts_to": [EVENTS.get(h[3:], h) if h.startswith("on:") else CHECKS.get(h[6:], h) for h in row["handlers"]],
+        "reacts_to": [describe(h) for h in row["handlers"]],
         "instance_list": [{"id": int(k), "name": v["name"], "enabled": v["enabled"], "settings": settings_view(row, v["settings"])}
                           for k, v in sorted(row["instances"].items(), key=lambda i: int(i[0]))]}
 
@@ -142,7 +142,7 @@ class Plugins(AdminView):
         return Response({
             "token": token, "id": manifest["id"], "name": manifest["name"], "version": manifest["version"],
             "description": manifest.get("description", ""), "author": manifest.get("author", ""),
-            "reacts_to": [EVENTS[e] for e in found["events"]] + [CHECKS[c] for c in found["checks"]],
+            "reacts_to": [describe(h) for h in found["handlers"]],
             "replaces_version": current["manifest"]["version"] if current else None})
 
 
@@ -170,7 +170,7 @@ class Install(AdminView):
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.move(folder, target)
         shutil.rmtree(folder, ignore_errors=True)
-        handlers = [f"on:{e}" for e in found["events"]] + [f"check:{c}" for c in found["checks"]]
+        handlers = found["handlers"]
         with transaction.atomic():
             code = {"manifest": manifest, "digest": data["token"], "handlers": handlers, "failures": 0, "error": ""}
             if plugin_id in plugins.all_rows():

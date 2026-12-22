@@ -1,0 +1,29 @@
+{
+  "id": "passthru",
+  "name": "HTTP passthrough sign-in",
+  "version": "1.0",
+  "description": "Signs in whoever the web server or proxy in front has already authenticated.",
+  "settings": [
+    {
+      "key": "user_header",
+      "type": "text",
+      "label": "Header holding the user name",
+      "required": true,
+      "default": "X-Remote-User"
+    },
+    {
+      "key": "secret_header",
+      "type": "text",
+      "label": "Header holding the shared secret",
+      "required": true,
+      "default": "X-Proxy-Secret"
+    },
+    {
+      "key": "secret",
+      "type": "secret",
+      "label": "Shared secret",
+      "required": true,
+      "hint": "The proxy must send it; without it nobody is trusted."
+    }
+  ]
+}

@@ -27,7 +27,7 @@ from osticket.models import (
     UserEmail,
 )
 
-from . import directory, portal_fields, portal_sso, richtext, throttle
+from . import directory, plugins, portal_fields, portal_sso, richtext, throttle
 from .admin_common import validated
 from .clientip import client_ip
 from .create import USER_FORM_ID, org_for_domain
@@ -197,6 +197,7 @@ class Sessions(PortalView):
     def _account(self, request, username: str, password: str):
         limit = Limit(request, username)
         limit.check()
+        plugins.sign_in_check(request, "user", username)
         account = find_account(username)
         verdict = verify(password, account.passwd if account else None)
         if account is None or not verdict.ok:
@@ -213,6 +214,7 @@ class Sessions(PortalView):
     def _ticket(self, request, email: str, number: str):
         limit = Limit(request, email)
         limit.check()
+        plugins.sign_in_check(request, "user", email)
         ticket = Ticket.objects.filter(number=number).first()
         address = UserEmail.objects.filter(address__iexact=email).select_related("user", "user__default_email").first()
         if ticket is None or address is None or address.user is None or not on_ticket(address.user, ticket):

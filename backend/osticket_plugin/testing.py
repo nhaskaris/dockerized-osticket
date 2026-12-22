@@ -15,6 +15,10 @@ class FakeTicket:
         self.fields: dict[str, str] = {}
         self.collaborators: list[str] = []
         self.notes: list[str] = []
+        self.answers: list[dict] = []  # like fields(): name, label, type, list_id, item
+        self.lists: dict[str, list[dict]] = {}
+        self.inactive: set[str] = set()
+        self.sent: list[tuple[str, str, str]] = []
         for key, value in values.items():
             setattr(self, key, value)
 
@@ -25,9 +29,36 @@ class FakeTicket:
     def set_field(self, name: str, value) -> None:
         self.fields[name] = str(value)
 
-    def add_collaborator(self, email: str, name: str = "") -> None:
-        if email.lower() != self.requester_email and email.lower() not in self.collaborators:
-            self.collaborators.append(email.lower())
+    def fields_list(self) -> list[dict]:
+        return self.answers
+
+    def list_items(self, name_or_id) -> list[dict]:
+        return self.lists.get(str(name_or_id), [])
+
+    def collaborator_emails(self) -> list[str]:
+        return list(self.collaborators)
+
+    def add_collaborator(self, email: str, name: str = "", active: bool = True) -> bool:
+        address = email.lower()
+        if address == self.requester_email or address in self.collaborators:
+            return False
+        self.collaborators.append(address)
+        self.set_collaborator_active(address, active)
+        return True
+
+    def set_collaborator_active(self, email: str, active: bool) -> None:
+        self.inactive.discard(email.lower()) if active else self.inactive.add(email.lower())
+
+    def remove_collaborator(self, email: str) -> None:
+        if email.lower() in self.collaborators:
+            self.collaborators.remove(email.lower())
+
+    def link_for(self, email: str) -> str:
+        return f"https://help.example.org/view.php?id={self.id}"
+
+    def send_mail(self, email: str, subject: str, html: str) -> bool:
+        self.sent.append((email, subject, html))
+        return True
 
     def add_note(self, text: str, title: str = "") -> None:
         self.notes.append(text)

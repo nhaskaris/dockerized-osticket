@@ -14,9 +14,9 @@ from datetime import timedelta
 from django.db.models import Exists, OuterRef, Q
 from django.utils import timezone
 
-from osticket.models import Attachment, Config, Draft, File, FileChunk, Lock, Syslog
+from osticket.models import Attachment, Config, Draft, File, Lock, Syslog
 
-from . import issues, syslog
+from . import files, issues, syslog
 
 log = logging.getLogger("api.housekeeping")
 DRAFT_DAYS = 14  # Draft::cleanup(): drafts are kept for two weeks
@@ -67,18 +67,14 @@ def purge_reset_tokens(now) -> int:
 
 def purge_orphan_files(now) -> int:
     """AttachmentFile::deleteOrphans(): ticket files (ft T) nothing refers to any more, a day after they were made.
-    Only files kept in the database are deleted; one in another backend is left (and counted in the log), because
-    deleting its row would leave the bytes behind for good."""
+    A file whose storage cannot delete it now is left (and counted in the log), because deleting its row would leave
+    the bytes behind for good."""
     orphans = File.objects.filter(ft="T", created__lt=now - ORPHAN_AGE).filter(
         ~Exists(Attachment.objects.filter(file_id=OuterRef("pk"))))
-    elsewhere = orphans.exclude(bk=DATABASE_FILES).count()
-    if elsewhere:
-        log.warning("%s orphaned files are in a storage other than the database and were left alone", elsewhere)
-    ids = list(orphans.filter(bk=DATABASE_FILES).values_list("pk", flat=True)[:500])
-    if not ids:
-        return 0
-    FileChunk.objects.filter(file_id__in=ids).delete()
-    return File.objects.filter(pk__in=ids).delete()[0]
+    gone = [f.pk for f in orphans.order_by("pk")[:500] if files.delete_content(f)]
+    if kept := orphans.exclude(bk=DATABASE_FILES).exclude(pk__in=gone).count():
+        log.warning("%s orphaned files are in a storage that is not available and were left alone", kept)
+    return File.objects.filter(pk__in=gone).delete()[0] if gone else 0
 
 
 # name -> (job, seconds between two runs when looping). PHP runs most on every 5-minute pass; the daily ones by chance.
