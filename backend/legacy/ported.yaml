@@ -120,14 +120,14 @@ staff:admindept: {status: ported, where: 'api/admin_views.py: DepartmentDetail'}
 staff:admindeptsave: {status: ported, where: 'api/admin_views.py: DepartmentList; api/admin_views.py: DepartmentDetail'}
 staff:admindeptmass: {status: ported, where: 'api/admin_views.py: DepartmentsBulk'}
 staff:admindeptexport: {status: ported, where: 'api/admin_views.py: DepartmentExport'}
-staff:adminlogs: {status: todo}
-staff:adminlog: {status: todo}
-staff:adminlogmass: {status: todo}
-staff:adminassets: {status: todo}
-staff:adminassetupload: {status: todo}
-staff:adminassetdelete: {status: todo}
-staff:adminsystem: {status: todo}
-staff:adminsystemcheck: {status: todo}
+staff:adminlogs: {status: ported, where: 'api/system_views.py: SystemLogs'}
+staff:adminlog: {status: ported, where: 'api/system_views.py: SystemLog'}
+staff:adminlogmass: {status: ported, where: 'api/system_views.py: SystemLogsBulk'}
+staff:adminassets: {status: ported, where: 'api/system_views.py: Assets'}
+staff:adminassetupload: {status: ported, where: 'api/system_views.py: Assets'}
+staff:adminassetdelete: {status: ported, where: 'api/system_views.py: Asset'}
+staff:adminsystem: {status: ported, where: 'api/system_views.py: SystemStatus'}
+staff:adminsystemcheck: {status: ported, where: 'api/system_views.py: UpdateChecks'}
 staff:adminauditexport: {status: todo}
 staff:managelist: {status: todo}
 staff:manageitem: {status: todo}

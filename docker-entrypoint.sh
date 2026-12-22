@@ -41,6 +41,14 @@ else
     a2disconf $BACKEND_CONF >/dev/null 2>&1 || true
 fi
 
+# 1c. With the backend, images/ is a volume both containers use (Asset Manager): refresh the bundled files of this
+# image in it and let the backend's group (10001) write there. Called after every chown of the site to www-data.
+share_images() {
+    [ -n "${OST_BACKEND_URL:-}" ] && [ -d /opt/osticket-images ] || return 0
+    cp -a /opt/osticket-images/. /var/www/html/images/
+    chgrp 10001 /var/www/html/images && chmod 2775 /var/www/html/images
+}
+
 # 2. Wait for MySQL (Ensures the DB is ready before we attempt installation)
 echo "Waiting for MySQL (db:3306) to become available..."
 while ! timeout 1s bash -c "echo > /dev/tcp/db/3306" 2>/dev/null; do
@@ -150,6 +158,7 @@ MSG
         # Lock down config file and ownership post-install
         chmod 0644 "$CONFIG_FILE"
         chown -R www-data:www-data /var/www/html
+        share_images
     else
         echo "Installation timed out or failed. Check /tmp/install_response.txt"
     fi
@@ -159,6 +168,7 @@ MSG
 else
     echo "osTicket already installed."
     chown -R www-data:www-data /var/www/html
+    share_images
     echo "Starting Apache..."
     exec apache2-foreground
 fi

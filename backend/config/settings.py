@@ -74,6 +74,9 @@ OST_SMTP_VERIFY_CERT = env_bool("OST_SMTP_VERIFY_CERT", True)
 # osTicket language packs (<code>.phar) and the list of texts the React code uses (empty: every text)
 OST_LANGUAGES_DIR = os.environ.get("OST_LANGUAGES_DIR", "/languages")
 OST_STRINGS_FILE = os.environ.get("OST_STRINGS_FILE", "")
+# the site's /images/ folder, shared with the web container (Asset Manager); empty = not available
+OST_ASSETS_DIR = os.environ.get("OST_ASSETS_DIR", "")
+OST_VERSION_FILE = os.environ.get("OST_VERSION_FILE", "/fork-version.txt")
 OST_TABLE_PREFIX = os.environ.get("OST_TABLE_PREFIX", "ost_")
 _root = os.environ.get("OST_ROOT_PATH", "").strip("/")
 OST_ROOT_PATH = f"/{_root}/" if _root else "/"  # where osTicket is served: "/" or "/support/"

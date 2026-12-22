@@ -149,6 +149,13 @@ two fetchers on one mailbox can open a ticket twice. Without the profile nothing
   are left out and English needs none. `OST_STRINGS_FILE` can point at the build's `strings.json` to send only the texts the
   React code uses; without it all texts of the pack are sent.
 
+### Images folder (Asset Manager)
+
+`docker-compose.backend.yml` mounts one volume, `osticket_images`, as the web container's `images/` and the backend's
+`/assets` (`OST_ASSETS_DIR`), so uploads survive a rebuild. At every start the web container refreshes its bundled images in
+it and lets group 10001 (the backend) write there. Images uploaded through PHP before the volume existed are only in the old
+container's file system: copy them out before recreating it.
+
 ### Database rights (`api/grants.py`)
 
 osTicket owns the schema, so the backend's database user gets `SELECT` on everything and write rights only on the tables (and,
