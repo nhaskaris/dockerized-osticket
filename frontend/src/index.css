@@ -793,8 +793,25 @@ html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-mo
 .plug-drop { display: grid; gap: 8px; justify-items: center; text-align: center; padding: 18px; border: 2px dashed var(--border-strong); border-radius: 8px; margin-bottom: 10px; cursor: pointer; }
 .plug-err { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; padding: 12px; }
 .plug-preview ul { margin: 4px 0 12px; padding-left: 20px; }
-.plug-form { max-height: calc(100vh - 140px); overflow: auto; }
+.dialog:has(> .plug-form) { width: min(560px, 100%); max-height: calc(100vh - 32px); overflow: auto; }
 .plug-form .check, .plug-preview .check { display: block; margin-bottom: 12px; }
 .plug-bulk { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
-.plug-acts { display: flex; gap: 8px; justify-content: flex-end; }
+.plug-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.users.plugins { max-width: 1160px; margin: 0 auto; }
+.plugins .usershead h1 { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.plug-back { margin: 0 0 8px; }
+.plug-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; margin-top: 8px; }
+@container (max-width: 900px) { .plug-layout { grid-template-columns: minmax(0, 1fr); } }
+.plug-layout h2 { margin: 0 0 4px; font-size: 16px; }
+.plug-layout section > p { margin: 0 0 12px; }
+.plug-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 18px; margin: 0 0 12px; }
+.plug-card header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.plug-card h3 { margin: 0; font-size: 15px; }
+.plug-values { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px 20px; margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--line); }
+.plug-values dt, .plug-about dt { color: var(--muted); font-size: 12.5px; }
+.plug-values dd, .plug-about dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+.plug-about > p { margin: 0 0 14px; line-height: 1.55; }
+.plug-about dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0 0 14px; }
+.plug-about dd { margin: 0; }
+.plug-about ul { margin: 6px 0 0; padding-left: 18px; line-height: 1.5; }
 .modal.plug-modal { z-index: 700; }

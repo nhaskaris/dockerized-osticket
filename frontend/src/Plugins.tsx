@@ -88,6 +88,17 @@ function PluginError({ error, where }: { error: string; where: string }) {
 
 const state = (p: Summary) => (!p.enabled ? t('Disabled') : p.enabled_instances ? t('Enabled') : t('Enabled, no active instance'))
 
+function State({ plugin }: { plugin: Summary }) {
+  return <span className={'badge ' + (plugin.enabled && plugin.enabled_instances ? 'open' : 'closed')}>{state(plugin)}</span>
+}
+
+function shown(s: Setting, value: unknown) {
+  if (s.type === 'bool') return value ? t('Yes') : t('No')
+  if (s.type === 'secret') return (value as { set?: boolean } | undefined)?.set ? '••••••••' : '—'
+  const text = String(value ?? '')
+  return (s.type === 'choice' ? s.choices?.[text] : text) || '—'
+}
+
 function PluginList() {
   const { data, error, reload } = useLoad(() => api<{ enabled: boolean; results: Summary[] }>('GET', '/plugins'), [])
   const [sel, setSel] = useState<string[]>([])
@@ -103,7 +114,7 @@ function PluginList() {
     } catch (e) { setErr((e as Error).message) }
   }
   return (
-    <div className="users admin">
+    <div className="users admin plugins">
       <div className="usershead"><h1>{t('Plugins')}<span className="count">{data.results.length}</span></h1>
         {data.enabled && <div className="headact">
           <button type="button" className="btn" onClick={() => setDialog('upload')}>{t('Upload plugin')}</button>
@@ -121,7 +132,7 @@ function PluginList() {
             <tr key={p.id} className={sel.includes(p.id) ? 'on' : ''}>
               <td className="ck"><input type="checkbox" aria-label={t('Select')} checked={sel.includes(p.id)} onChange={(e) => setSel(e.target.checked ? [...sel, p.id] : sel.filter((x) => x !== p.id))} /></td>
               <td><a href={`${BASE}/${p.id}`}><strong>{p.name}</strong></a><div className="muted">{p.description}</div>{p.error && <small className="error">{t(p.error)}</small>}</td>
-              <td>{p.version}</td><td>{state(p)}</td><td>{p.instances}</td>
+              <td>{p.version}</td><td><State plugin={p} /></td><td>{p.instances}</td>
             </tr>))}
           {!data.results.length && <tr><td colSpan={5} className="muted">{t('No plugins yet. Start from a template or upload a .zip.')}</td></tr>}
         </tbody>
@@ -263,8 +274,9 @@ function PluginPage({ id }: { id: string }) {
   }
   const bulk = (action: string) => api('POST', '/plugins/bulk', { action, ids: [p.id] })
   return (
-    <div className="users admin">
-      <div className="usershead"><h1>{p.name}<span className="count">{p.version}</span></h1>
+    <div className="users admin plugins">
+      <p className="plug-back"><a href={BASE}>‹ {t('Plugins')}</a></p>
+      <div className="usershead"><h1>{p.name}<State plugin={p} /></h1>
         <div className="headact">
           <button type="button" className={p.enabled ? 'btn' : 'send'} onClick={() => act(() => bulk(p.enabled ? 'disable' : 'enable'))}>{p.enabled ? t('Disable') : t('Enable')}</button>
           <button type="button" className="btn" onClick={() => setUpload(true)}>{t('Upload new version')}</button>
@@ -272,27 +284,39 @@ function PluginPage({ id }: { id: string }) {
           <button type="button" className="btn danger" onClick={() => setAsk({ title: t('Delete'), text: t('The plugin, its settings and its instances are deleted.'), run: async () => { await bulk('delete'); location.hash = BASE } })}>{t('Delete')}</button>
         </div>
       </div>
-      <p><a href={BASE}>‹ {t('Plugins')}</a></p>
       <Notice err={err} />
       <PluginError error={p.error} where={`The plugin "${p.id}" (version ${p.version})`} />
-      <p>{p.description}{p.author && <span className="muted"> · {p.author}</span>}</p>
-      <p className="muted">{state(p)}</p>
-      <Reacts list={p.reacts_to} />
-      <h3>{t('Instances (%d)', p.instance_list.length)}</h3>
-      <p className="muted">{t('A plugin runs when it is enabled and has an enabled instance. Each instance has its own settings.')}</p>
-      <table className="utable"><tbody>
-        {p.instance_list.map((i) => (
-          <tr key={i.id}>
-            <td><button type="button" className="linkish" onClick={() => setEdit(i)}><strong>{i.name}</strong></button></td>
-            <td>{i.enabled ? t('Enabled') : t('Disabled')}</td>
-            <td className="plug-acts">
-              <button type="button" className="btn" onClick={() => act(() => api('PATCH', `/plugins/${p.id}/instances/${i.id}`, { enabled: !i.enabled }))}>{i.enabled ? t('Disable') : t('Enable')}</button>
-              <button type="button" className="btn danger" onClick={() => setAsk({ title: t('Delete'), text: t('Delete the instance %s?', i.name), run: () => api('DELETE', `/plugins/${p.id}/instances/${i.id}`) })}>{t('Delete')}</button>
-            </td>
-          </tr>))}
-        {!p.instance_list.length && <tr><td className="muted">{t('No instances yet')}</td></tr>}
-      </tbody></table>
-      <div className="row plug-bulk"><button type="button" className="btn" onClick={() => setEdit('new')}>＋ {t('Add New Instance')}</button></div>
+      <div className="plug-layout">
+        <section>
+          <h2>{t('Instances (%d)', p.instance_list.length)}</h2>
+          <p className="muted">{t('A plugin runs when it is enabled and has an enabled instance. Each instance has its own settings.')}</p>
+          {p.instance_list.map((i) => (
+            <article className="plug-card" key={i.id}>
+              <header>
+                <h3>{i.name}</h3>
+                <span className={'badge ' + (i.enabled ? 'open' : 'closed')}>{i.enabled ? t('Enabled') : t('Disabled')}</span>
+                <div className="plug-acts">
+                  <button type="button" className="btn" onClick={() => setEdit(i)}>{t('Settings')}</button>
+                  <button type="button" className="btn" onClick={() => act(() => api('PATCH', `/plugins/${p.id}/instances/${i.id}`, { enabled: !i.enabled }))}>{i.enabled ? t('Disable') : t('Enable')}</button>
+                  <button type="button" className="btn danger" onClick={() => setAsk({ title: t('Delete'), text: t('Delete the instance %s?', i.name), run: () => api('DELETE', `/plugins/${p.id}/instances/${i.id}`) })}>{t('Delete')}</button>
+                </div>
+              </header>
+              {!!p.settings.length && <dl className="plug-values">
+                {p.settings.map((s) => <div key={s.key}><dt>{s.label}</dt><dd>{shown(s, i.settings[s.key])}</dd></div>)}
+              </dl>}
+            </article>))}
+          {!p.instance_list.length && <p className="plug-card muted">{t('No instances yet')}</p>}
+          <button type="button" className="btn" onClick={() => setEdit('new')}>＋ {t('Add New Instance')}</button>
+        </section>
+        <aside className="plug-card plug-about">
+          <p>{p.description}</p>
+          <dl>
+            <dt>{t('Version')}</dt><dd>{p.version}</dd>
+            {p.author && <><dt>{t('Author')}</dt><dd>{p.author}</dd></>}
+          </dl>
+          <Reacts list={p.reacts_to} />
+        </aside>
+      </div>
       {edit && <InstanceForm plugin={p} instance={edit === 'new' ? null : edit} onClose={() => setEdit(null)} onSaved={() => { setEdit(null); reload() }} />}
       {upload && <Dialog title={t('Upload new version')} onClose={() => { setUpload(false); reload() }}><Upload /></Dialog>}
       {ask && <Confirm title={ask.title} text={ask.text} onClose={() => setAsk(null)} onYes={() => act(ask.run)} />}
@@ -330,7 +354,7 @@ function InstanceForm({ plugin, instance, onClose, onSaved }: { plugin: Detail; 
         <Notice err={err} />
         <label className="dfield"><span>{t('Name')}</span><input value={name} maxLength={100} onChange={(e) => setName(e.target.value)} />{fieldError('name')}</label>
         <label className="check"><input type="checkbox" checked={enabled} onChange={(e) => setEnabled(e.target.checked)} /> {t('Enabled')}</label>
-        {plugin.settings.map((s) => {
+        {[...plugin.settings].sort((a, b) => Number(a.type === 'bool') - Number(b.type === 'bool')).map((s) => {
           const key = 'settings.' + s.key, stored = !!(instance?.settings[s.key] as { set?: boolean } | undefined)?.set
           if (s.type === 'bool') return <label className="check" key={s.key}><input type="checkbox" checked={!!values[s.key]} onChange={(e) => set(s.key, e.target.checked)} /> {s.label}{s.hint && <small className="muted"> {s.hint}</small>}{fieldError(key)}</label>
           return (
