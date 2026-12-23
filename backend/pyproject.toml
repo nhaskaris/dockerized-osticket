@@ -9,6 +9,7 @@ select = ["E", "F", "I", "B", "S", "DJ", "UP"]
 [tool.ruff.lint.per-file-ignores]
 "**/tests/*" = ["S101", "S105", "S106", "S603", "E501"]  # test passwords are made up   # assert is how pytest tests are written
 "api/*" = ["E501"]
+"api/upgrade/*" = ["E501", "S608"]  # table and column names come from the code, values are parameters
 "osticket_plugin/*" = ["E501"]
 "plugins/*" = ["E501", "S310"]
 "conftest.py" = ["E501"]

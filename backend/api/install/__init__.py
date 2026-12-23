@@ -36,7 +36,9 @@ def tables() -> list[str]:
 def installed() -> bool:
     if f"{settings.OST_TABLE_PREFIX}config" not in tables():
         return False
-    return Config.objects.filter(namespace="core", key="schema_signature").exists()
+    from ..upgrade import signature  # here: upgrade imports this module
+
+    return signature() is not None
 
 
 def settings_from(env) -> dict:

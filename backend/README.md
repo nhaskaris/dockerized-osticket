@@ -36,6 +36,26 @@ Leave it off while the PHP web container runs next to the backend: PHP's install
 `api/install/seed.sql` is what gets loaded. It is a dump of PHP's own installer, not written by hand; after a schema change
 make it again with `dev/seed.sh <web image>`.
 
+## Upgrading an older osTicket (1.6 on)
+
+Point the backend at the old database (`OST_TABLE_PREFIX` as the old site's, `OST_SECRET_SALT` the value of
+`SECRET_SALT` in its `ost-config.php`), **back the database up**, then:
+
+```sh
+docker compose -f docker-compose.yml -f docker-compose.backend.yml exec backend python manage.py upgrade        # says what it would do
+docker compose -f docker-compose.yml -f docker-compose.backend.yml exec backend python manage.py upgrade --yes
+```
+
+The steps cannot be undone: after a failure restore the backup, fix the cause and run it again. Read what it prints at
+the end. From 1.6 and 1.7:
+
+- attachments kept as files are read from the old upload folder; mount it and name it in `OST_UPGRADE_ATTACHMENTS`;
+- stored mail passwords cannot be read and are cleared;
+- 1.6 agent passwords are refused: `python manage.py set_password USERNAME`.
+
+Old PHP plugins do not run here (see Plugins). The patches and data steps are PHP's upgrader rewritten
+(`api/upgrade/`); they were compared with its result on installs of 1.6, 1.7.0, 1.8.0, 1.10 and 1.14.
+
 ## Models of the existing tables
 
 `osticket/` holds Django models for every table of an osTicket 1.18.5 install with this fork's additions
