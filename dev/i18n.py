@@ -7,7 +7,7 @@ Translations of the texts written in the code (standard library only).
   dev/i18n.py status         how much of each language is translated
   dev/i18n.py list           every text and the files it is in (JSON)
 
-Collected: t('...') in frontend/src, and in backend/api the messages given to Problem(), invalid(), ValidationError()
+Collected: t('...') and tn('one', 'many', n) in frontend/src, and in backend/api the messages given to Problem(), invalid(), ValidationError()
 and the like, say("... %s", value) for one built from values, tr("...") and N_("...") (marks a text translated later). The translations are in backend/locale/<code>/LC_MESSAGES/django.po.
 """
 import ast
@@ -20,6 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 LOCALE = ROOT / "backend" / "locale"
 REQUIRED = ("el",)
+PLURAL = re.compile(r"""\btn\(\s*('(?:[^'\\]|\\.)*')\s*,\s*('(?:[^'\\]|\\.)*')""")
 QUOTED = re.compile(r"\bt\(\s*('(?:[^'\\]|\\.)*'|\"(?:[^\"\\]|\\.)*\")")
 
 spec = importlib.util.spec_from_file_location("po", ROOT / "backend" / "api" / "i18n" / "po.py")
@@ -90,6 +91,17 @@ def found(problems: list | None = None) -> dict[str, set[str]]:
     return out
 
 
+def found_plurals() -> dict[str, str]:
+    """{singular: plural} of the tn('...', '...', n) calls."""
+    out = {}
+    for path in sorted((ROOT / "frontend" / "src").glob("*.ts*")):
+        if path.name == "i18n.ts":
+            continue
+        for one, many in PLURAL.findall(path.read_text(encoding="utf-8")):
+            out[one[1:-1].replace("\\'", "'")] = many[1:-1].replace("\\'", "'")
+    return out
+
+
 def po_file(language: str) -> Path:
     return LOCALE / language / "LC_MESSAGES" / "django.po"
 
@@ -116,6 +128,16 @@ def check(texts: dict[str, set[str]], built: list[str] = ()) -> int:
         for key in wrong:
             print(f"BADFORMAT  {key}   (placeholders differ: {have[key]})")
         print(f"{language}: {len(texts)} texts, {len(missing)} missing, {len(wrong)} with mismatched placeholders")
+        source = po_file(language).read_text(encoding="utf-8")
+        count = int(re.search(r"nplurals=(\d+)", source)[1])
+        counted = po.plurals(source)
+        for one, many in sorted(found_plurals().items()):
+            if len(counted.get(one, [])) != count:
+                print(f"MISSING    {one}   (needs msgid_plural with {count} forms)")
+                failed += 1
+            elif any(placeholders(form) != placeholders(many) for form in counted[one]):
+                print(f"BADFORMAT  {one}   (a plural form has other placeholders)")
+                failed += 1
         failed += len(missing) + len(wrong)
     return 1 if failed else 0
 

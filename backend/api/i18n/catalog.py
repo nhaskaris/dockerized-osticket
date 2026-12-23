@@ -55,6 +55,14 @@ def header(code: str, name: str) -> str:
     return found[1].strip() if found else ""
 
 
+def plurals(code: str) -> dict[str, list[str]]:
+    out: dict[str, list[str]] = {}
+    for folder in _folders():
+        if (path := folder / code / TEXTS).is_file():
+            out |= po.plurals(path.read_text(encoding="utf-8"))
+    return out
+
+
 def words(code: str) -> dict[str, str]:
     """{English text: translation} of an installed language."""
     out: dict[str, str] = {}

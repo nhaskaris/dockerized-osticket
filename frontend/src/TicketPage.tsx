@@ -4,7 +4,7 @@ import { AuthError, announceChange, changeTicket, fetchFields, fetchOptions, fet
 import Actions from './Actions'
 import Relations from './Relations'
 import Composer, { size } from './Composer'
-import { t } from './i18n'
+import { t, tn } from './i18n'
 import { EditDialog } from './TicketTools'
 import { NewTask } from './Tasks'
 import { SkTicket } from './Skeleton'
@@ -274,7 +274,7 @@ export default function TicketPage({ id, embedded = false }: { id: number; embed
       {!tk && !error && <SkTicket />}
       {tk && (
         <>
-          {tk.lock && !tk.lock.mine && <div className="state err lockbar" role="alert">🔒 {t('This ticket is locked by %s', tk.lock.by)} <small>({t('about %s minutes left', Math.max(1, Math.ceil(tk.lock.seconds / 60)))})</small></div>}
+          {tk.lock && !tk.lock.mine && <div className="state err lockbar" role="alert">🔒 {t('This ticket is locked by %s', tk.lock.by)} <small>({tn('about %s minute left', 'about %s minutes left', Math.max(1, Math.ceil(tk.lock.seconds / 60)))})</small></div>}
           <section className="tix-head">
             <div className="titles">
               <h1><span className="num">#{tk.number}</span> {tk.subject}</h1>

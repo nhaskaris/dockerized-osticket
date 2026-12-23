@@ -101,7 +101,7 @@ function HomePage() {
         <Raw className="thread-body" html={d.html || `<h1>${t('Welcome to the Support Center')}</h1>`} />
         <Side side={d.sidebar} />
         {d.featured.length > 0 && (
-          <div className="kb-section" style={{ marginTop: 40, textAlign: 'left' }}>
+          <div className="kb-section" style={{ marginTop: 40, textAlign: 'start' }}>
             <h1 style={{ textAlign: 'center', borderBottom: '1px solid #ddd', paddingBottom: 10 }}>{t('Featured Knowledge Base Articles')}</h1>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 20, justifyContent: 'center', marginTop: 20 }}>
               {d.featured.map((c) => (

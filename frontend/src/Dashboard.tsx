@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AuthError, dashExportUrl, fetchDashboard, type Dash, type DashMetrics } from './api'
-import { t } from './i18n'
+import { t, locale } from './i18n'
 
 const dur = (s: number | null) => {
   if (s === null) return '–'
@@ -48,7 +48,7 @@ function LineChart({ plot }: { plot: Dash['plot'] }) {
   const x = (i: number) => L + (n < 2 ? (W - L - R) / 2 : (i * (W - L - R)) / (n - 1))
   const y = (v: number) => T + (H - T - B) * (1 - v / max)
   const [off, setOff] = useState<string[]>([])
-  const date = (ts: number) => new Date(ts * 1000).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })
+  const date = (ts: number) => new Date(ts * 1000).toLocaleDateString(locale(), { month: 'short', day: 'numeric' })
   if (!n) return <p className="dash-sub">{t('No activity in this period.')}</p>
   const step = Math.max(1, Math.ceil(n / 8))
   return (

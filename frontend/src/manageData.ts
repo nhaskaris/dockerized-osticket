@@ -1,7 +1,7 @@
 // The Manage screens on /api/v1. The screens are drawn from a description (columns, actions, fields); here it is built
 // from the Django resources. Fields keep the names the API uses, except where a screen needs another shape.
 import { django } from './django'
-import { t } from './i18n'
+import { t, locale } from './i18n'
 import { agentZone, pictures } from './tickets'
 import * as forms from './manageForms'
 import * as queues from './manageQueues'
@@ -457,7 +457,7 @@ async function list(spec: Spec, p: Params) {
   const cols = spec.cols()
   const sorted = rows.results.slice()
   const by = cols.find((c) => c[2] && c[0] === p.sort)?.[2] ?? (p.sort as string | undefined)
-  if (by) sorted.sort((a, b) => String(a[by] ?? '').localeCompare(String(b[by] ?? ''), undefined, { numeric: true }) * (p.order === 'DESC' ? -1 : 1))
+  if (by) sorted.sort((a, b) => String(a[by] ?? '').localeCompare(String(b[by] ?? ''), locale(), { numeric: true }) * (p.order === 'DESC' ? -1 : 1))
   const pages = Math.max(1, Math.ceil(sorted.length / PAGE))
   const at = Math.min(pages, Number(p.p) || 1)
   return {

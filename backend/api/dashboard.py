@@ -30,7 +30,7 @@ from osticket.models import (
 
 from . import content_i18n, create
 from .exports import agent_name, delimiter, download, safe_cell
-from .i18n import N_
+from .i18n import N_, current, formats
 from .i18n.current import tr
 from .problems import Problem
 from .queues import help_desk_zone
@@ -55,6 +55,10 @@ def plus(moment: datetime, amount: int, unit: str) -> datetime:
     month = moment.month - 1 + amount
     year, month = moment.year + month // 12, month % 12 + 1
     return moment.replace(year=year, month=month, day=min(moment.day, calendar.monthrange(year, month)[1]))
+
+
+def _request():
+    return (current.state() or {}).get("request")
 
 
 class Report:
@@ -95,8 +99,8 @@ class Report:
         }
 
     def span(self) -> str:
-        fmt = "%B %-d, %Y"
-        return f"{self.start.astimezone(self.zone):{fmt}} - {self.stop.astimezone(self.zone):{fmt}} ({self.zone.key})"
+        first, last = (formats.date(_request(), moment.astimezone(self.zone)) for moment in (self.start, self.stop))
+        return f"{first} - {last} ({self.zone.key})"
 
     def can_see_agents(self) -> list[int]:
         managed = list(Department.objects.filter(manager_id=self.staff.pk).values_list("pk", flat=True))
@@ -129,7 +133,8 @@ class Report:
             c = count[group_id]
             service, response = timing.get(group_id, ([], []))
             rows.append([self._label(group, group_id), c["created"], c["assigned"], c["overdue"], c["closed"], c["reopened"], c["deleted"],
-                         f"{sum(service) / len(service):,.1f}" if service else "0.0", f"{sum(response) / len(response):,.1f}" if response else "0.0"])
+                         formats.decimal(_request(), sum(service) / len(service) if service else 0),
+                         formats.decimal(_request(), sum(response) / len(response) if response else 0)])
         return {"columns": columns, "data": rows}
 
     def _label(self, group: str, pk: int) -> str:

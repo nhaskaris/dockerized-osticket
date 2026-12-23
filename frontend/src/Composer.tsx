@@ -1,4 +1,4 @@
-import { t } from './i18n'
+import { t, fileSize } from './i18n'
 import { useEffect, useRef, useState } from 'react'
 import { postEntry, fetchCanned, fetchOptions, fetchReplyOptions, AuthError, type Entry, type Options, type ReplyOptions, type Ticket } from './api'
 import RichEditor from './RichEditor'
@@ -8,7 +8,7 @@ import { draft, saveDraft, type DraftKind } from './tickets'
 type Kind = 'reply' | 'note'
 type ReplyTo = 'all' | 'user' | 'none'
 
-export const size = (n: number) => (n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB')
+export const size = fileSize
 
 const visible = (html: string) => html.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').trim()
 

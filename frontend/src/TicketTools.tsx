@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { Dialog } from './Actions'
 import { announceChange, fetchDepts, type Row, type Ticket } from './api'
 import { AuthError } from './django'
-import { t } from './i18n'
+import { t, tn } from './i18n'
 import RichEditor from './RichEditor'
 import * as dj from './tickets'
 
@@ -201,7 +201,7 @@ export function BulkMore({ rows, disabled, onDone, onGone, say }: { rows: Row[];
       )}
       {dialog === 'delete' && (
         <Dialog title={t('Delete')} onClose={() => setDialog(null)}>
-          <p>{t('Delete %s selected tickets? This cannot be undone.', rows.length)}</p>
+          <p>{tn('Delete %s selected ticket? This cannot be undone.', 'Delete %s selected tickets? This cannot be undone.', rows.length)}</p>
           {foot(t('Delete'), () => many({ delete: true }), true)}
         </Dialog>
       )}

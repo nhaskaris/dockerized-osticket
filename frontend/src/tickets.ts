@@ -27,7 +27,7 @@ type Named = { id: number; name: string }
 type Me = { display_timezone: string; is_admin: boolean }
 let asked: Promise<Me | undefined> | null = null
 const me = () => (asked ??= django<Me>('GET', '/me').catch(() => { asked = null; return undefined }))
-export const agentZone = (lang?: string) => me().then((m) => { if (m) setZone(m.display_timezone, lang) })
+export const agentZone = () => me().then((m) => { if (m) setZone(m.display_timezone) })
 export const isAdmin = async () => !!(await me())?.is_admin
 
 export function entry(ticket: number, e: DjEntry, base = `/api/v1/tickets/${ticket}`): Entry {

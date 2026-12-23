@@ -59,7 +59,7 @@ export function KbHome() {
           <ul id="kb">
             {d.categories.map((c) => (
               <li key={c.id}><i />
-                <div style={{ marginLeft: 45 }}>
+                <div style={{ marginInlineStart: 45 }}>
                   <h4><Link to={`kb/faq.php?cid=${c.id}`}>{c.name}{c.count ? ` (${c.count})` : ''}</Link></h4>
                   <Raw className="faded" html={c.description} />
                   {c.subs.length > 0 && <div style={{ paddingBottom: 15 }}>{c.subs.map((s) => <div key={s.id}><i className="icon-folder-open" /> <Link to={`kb/faq.php?cid=${s.id}`}>{`${s.name} (${s.count})`}</Link></div>)}</div>}

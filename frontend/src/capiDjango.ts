@@ -1,5 +1,5 @@
 // The support portal's routes on /api/v1/portal, answering in the shapes the portal screens read.
-import { t } from './i18n'
+import { t, locale } from './i18n'
 import { ApiError, url, type FormField, type Group, type Session } from './capi'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -26,9 +26,8 @@ export async function call(method: string, path: string, body?: unknown): Promis
   return data
 }
 
-let lang = 'en-US'
-const date = (v: string | null) => (v ? new Date(v).toLocaleDateString(lang, { dateStyle: 'medium' }) : '')
-const dateTime = (v: string | null) => (v ? new Date(v).toLocaleString(lang, { dateStyle: 'medium', timeStyle: 'short' }) : '')
+const date = (v: string | null) => (v ? new Date(v).toLocaleDateString(locale(), { dateStyle: 'medium' }) : '')
+const dateTime = (v: string | null) => (v ? new Date(v).toLocaleString(locale(), { dateStyle: 'medium', timeStyle: 'short' }) : '')
 const languageName = (code: string) => {
   const tag = code.replace('_', '-')
   try { return new Intl.DisplayNames([tag], { type: 'language' }).of(tag) ?? code } catch { return code }
@@ -58,7 +57,6 @@ function split(sent: Record<string, unknown>, names: string[]) {
 
 async function session(): Promise<Session> {
   const d = await call('GET', '/session')
-  lang = (d.language || 'en_US').replace('_', '-')
   const u = d.user
   let tickets = 0
   if (u && !u.guest && !u.must_change_password) {

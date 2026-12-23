@@ -91,7 +91,7 @@ async function shellData(): Promise<Shell> {
 }
 export const fetchShell = () => shellData().then((shell) => {
   auditOn = !!shell.audit
-  void dj.agentZone(shell.lang)
+  void dj.agentZone()
   return shell
 })
 export type SavedSearch = { id: number; name: string }

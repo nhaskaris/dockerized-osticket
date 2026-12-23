@@ -116,7 +116,7 @@ function TopicForms({ extra, v, set }: { extra: NonNullable<Item['extra']>; v: R
         if (!F) return null
         return (
           <div key={id} className="dfield">
-            <h3>{F.title}{F.type !== 'T' && <button type="button" className="btn danger" style={{ marginLeft: 12 }} onClick={() => { set('forms', attached.filter((x) => x !== id)); set('fields', enabled.filter((x) => !F.fields.some((y) => y.id === x))) }}>{t('Remove')}</button>}</h3>
+            <h3>{F.title}{F.type !== 'T' && <button type="button" className="btn danger" style={{ marginInlineStart: 12 }} onClick={() => { set('forms', attached.filter((x) => x !== id)); set('fields', enabled.filter((x) => !F.fields.some((y) => y.id === x))) }}>{t('Remove')}</button>}</h3>
             <table className="utable"><thead><tr><th>{t('Enable')}</th><th>{t('Label')}</th><th>{t('Type')}</th><th>{t('Visibility')}</th><th>{t('Variable')}</th></tr></thead>
               <tbody>{F.fields.map((x) => (
                 <tr key={x.id}><td><input type="checkbox" checked={enabled.includes(x.id)} onChange={(e) => toggle(x.id, e.target.checked)} /></td><td>{x.label}</td><td>{x.type}</td><td>{x.visibility}</td><td>{x.name}</td></tr>))}</tbody></table>
@@ -502,7 +502,7 @@ function QueueList({ rows, v, set, csrf }: { rows: QRow[]; v: Record<string, unk
       <table className="utable"><thead><tr><th className="ck" /><th>{t('Name')}</th><th>{t('Creator')}</th><th>{t('Status')}</th><th>{t('Created')}</th><th>{t('Sort')}</th></tr></thead><tbody>
         {rows.map((r) => (
           <tr key={r.id}><td className="ck"><input type="checkbox" aria-label={r.name} checked={sel.includes(r.id)} onChange={(e) => setSel(e.target.checked ? [...sel, r.id] : sel.filter((x) => x !== r.id))} /></td>
-            <td style={{ paddingLeft: `${0.6 + r.level * 1.4}em` }}><a href={`#/admin/manage/queueedit/${r.id}`}>{r.name}</a> <small><a href={`#/admin/manage/queueedit/new/sub/${r.id}`}>{t('Add Sub Queue')}</a> · <a href={`#/admin/manage/queueedit/new/clone/${r.id}`}>{t('Clone')}</a></small></td><td>{r.creator}</td><td>{r.status}</td><td>{r.created}</td>
+            <td style={{ paddingInlineStart: `${0.6 + r.level * 1.4}em` }}><a href={`#/admin/manage/queueedit/${r.id}`}>{r.name}</a> <small><a href={`#/admin/manage/queueedit/new/sub/${r.id}`}>{t('Add Sub Queue')}</a> · <a href={`#/admin/manage/queueedit/new/clone/${r.id}`}>{t('Clone')}</a></small></td><td>{r.creator}</td><td>{r.status}</td><td>{r.created}</td>
             <td><input type="number" aria-label={t('Sort')} style={{ width: '5em' }} value={order[String(r.id)] ?? r.sort} onChange={(e) => set('qsort', { ...order, [String(r.id)]: Number(e.target.value) })} /></td></tr>))}
       </tbody></table>
     </div>

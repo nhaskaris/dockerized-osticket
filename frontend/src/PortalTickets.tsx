@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
-import { t } from './i18n'
+import { t, fileSize } from './i18n'
 import { ApiError, get, go, post, url, type Group } from './capi'
 import { Attach, Errors, Field, Link, Message, Raw, Spinner, startValues, useNotify, useSession } from './PortalUi'
 
@@ -131,7 +131,7 @@ function ThreadEntry({ e }: { e: Entry }) {
         {e.files.length > 0 && (
           <div className="attachments">
             {e.files.map((f) => (
-              <span key={f.url} className="attachment-info"><i className="icon-paperclip icon-flip-horizontal" /> <a className="no-pjax truncate filename" href={f.url} target="_blank" rel="noreferrer">{f.name}</a> <small className="filesize faded">{f.size > 1048576 ? `${(f.size / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(f.size / 1024))} KB`}</small></span>
+              <span key={f.url} className="attachment-info"><i className="icon-paperclip icon-flip-horizontal" /> <a className="no-pjax truncate filename" href={f.url} target="_blank" rel="noreferrer">{f.name}</a> <small className="filesize faded">{fileSize(f.size)}</small></span>
             ))}
           </div>
         )}

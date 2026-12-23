@@ -39,7 +39,7 @@ from osticket.models import (
 from . import content_i18n, fields, files, queues, richtext
 from .actions import FLAG_COMBINE, FLAG_LINKED, FLAG_SEPARATE
 from .entries import shown
-from .i18n import N_
+from .i18n import N_, current, formats
 from .i18n.current import keep, say, tr
 from .mail.text import html_to_text
 from .permissions import ticket_permissions
@@ -72,8 +72,16 @@ def stamp(value, staff: Staff | None = None, seconds: bool = False) -> str:
     return value.strftime("%Y-%m-%d %H:%M:%S" if seconds else "%Y-%m-%d %H:%M")
 
 
+def printed(value, staff: Staff | None = None) -> str:
+    """A date in a printout: in the agent's time zone, written the way the reader writes dates (spreadsheets keep stamp())."""
+    if value is None:
+        return ""
+    moment = datetime.strptime(stamp(value, staff), "%Y-%m-%d %H:%M")
+    return formats.date_time((current.state() or {}).get("request"), moment)
+
+
 def now_text(staff: Staff | None = None) -> str:
-    return stamp(datetime.now(UTC), staff)
+    return printed(datetime.now(UTC), staff)
 
 
 def safe_cell(value) -> str:
@@ -411,7 +419,7 @@ def draw_thread(pdf: TicketPDF, thread: Thread | None, staff: Staff | None, with
     def event_line(event: ThreadEvent) -> None:
         who = event.username or agent_name(event.staff)
         pdf.set_text_color(100, 100, 100)
-        pdf.paragraph(f"{stamp(event.timestamp, staff)}  {tr(event.event.name) if event.event else ''}  {who}".strip(), 8)
+        pdf.paragraph(f"{printed(event.timestamp, staff)}  {tr(event.event.name) if event.event else ''}  {who}".strip(), 8)
         pdf.set_text_color(0, 0, 0)
 
     queue = list(events)
@@ -424,7 +432,7 @@ def draw_thread(pdf: TicketPDF, thread: Thread | None, staff: Staff | None, with
         poster = (agent_name(entry.staff) if entry.staff else entry.user.name if entry.user else entry.poster) or entry.poster
         if hide_staff and entry.staff_id:
             poster = tr("Staff")
-        pdf.multi_cell(0, 6, pdf.text_of(f"{stamp(entry.created, staff)}   {tr(NAMES.get(entry.type, ''))}   {poster}   {entry.title or ''}"[:200]),
+        pdf.multi_cell(0, 6, pdf.text_of(f"{printed(entry.created, staff)}   {tr(NAMES.get(entry.type, ''))}   {poster}   {entry.title or ''}"[:200]),
                        fill=True, new_x="LMARGIN", new_y="NEXT")
         if entry.format == "html":
             pdf.rich(printable_html(entry), 10)
@@ -454,10 +462,10 @@ def ticket_pdf(ticket: Ticket, staff: Staff, paper: str, with_notes: bool, with_
         (tr("Status"), content_i18n.status_name(ticket.status) if ticket.status else "", tr("Name"), user.name if user else ""),
         (tr("Priority"), priority, tr("Email"), user.default_email.address if user and user.default_email else ""),
         (tr("Department"), content_i18n.dept_name(ticket.dept) if ticket.dept else "", tr("Source"), tr(ticket.source or "")),
-        (tr("Created"), stamp(ticket.created, staff), tr("Help Topic"), content_i18n.topic_name(ticket.topic) if ticket.topic else ""),
+        (tr("Created"), printed(ticket.created, staff), tr("Help Topic"), content_i18n.topic_name(ticket.topic) if ticket.topic else ""),
         (tr("Assigned To"), agent_name(ticket.staff) if ticket.staff else (ticket.team.name if ticket.team else ""),
          tr("SLA Plan"), ticket.sla.name if ticket.sla else ""),
-        (tr("Due Date"), stamp(ticket.est_duedate, staff), tr("Last Update"), stamp(ticket.lastupdate, staff)),
+        (tr("Due Date"), printed(ticket.est_duedate, staff), tr("Last Update"), printed(ticket.lastupdate, staff)),
     ])
     for form in fields.listing(ticket, staff, ticket_permissions(staff, ticket))["forms"]:
         pdf.ln(3)
@@ -480,7 +488,7 @@ def requester_pdf(ticket: Ticket, paper: str, department: str, sections: list[tu
     pdf.pairs([
         (tr("Status"), content_i18n.status_name(ticket.status) if ticket.status else "", tr("Name"), user.name if user else ""),
         (tr("Department"), department, tr("Email"), user.default_email.address if user and user.default_email else ""),
-        (tr("Created"), stamp(ticket.created), tr("Help Topic"), content_i18n.topic_name(ticket.topic) if ticket.topic else ""),
+        (tr("Created"), printed(ticket.created), tr("Help Topic"), content_i18n.topic_name(ticket.topic) if ticket.topic else ""),
     ])
     for title, rows in sections:
         pdf.ln(3)
@@ -574,7 +582,7 @@ def task_pdf(task: Task, staff: Staff, paper: str, with_notes: bool) -> bytes:
     pdf = TicketPDF(task, staff, paper, say("Task #%s printed by %s on %s", task.number, staff.username, now_text(staff)))
     pdf.heading(say("Task #%s", task.number), 16)
     pdf.pairs([(tr("Status"), tr("Open") if task.flags & 1 else tr("Closed"), tr("Department"), content_i18n.dept_name(task.dept) if task.dept else ""),
-               (tr("Created"), stamp(task.created, staff), tr("Due Date"), stamp(task.duedate, staff)),
+               (tr("Created"), printed(task.created, staff), tr("Due Date"), printed(task.duedate, staff)),
                (tr("Assigned To"), agent_name(task.staff) if task.staff else (task.team.name if task.team else ""), "", "")])
     pdf.ln(4)
     pdf.heading(title, 13)

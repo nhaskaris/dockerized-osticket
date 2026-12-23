@@ -278,8 +278,9 @@ def test_the_language_comes_from_the_query_the_agent_or_the_browser(packs, world
 
 def test_english_and_unknown_languages_need_no_texts(packs):
     c = APIClient()
-    assert c.get("/api/v1/translations?lang=en_US").json() == {"language": "en_US", "strings": {}}
-    assert c.get("/api/v1/translations?lang=xx").json() == {"language": "en_US", "strings": {}}
+    for code in ("en_US", "xx"):
+        body = c.get(f"/api/v1/translations?lang={code}").json()
+        assert (body["language"], body["strings"], body["plurals"]) == ("en_US", {}, {})
     assert c.get("/api/v1/translations?lang=../../etc/passwd").json()["language"] in ("en_US", "el")  # not a path
 
 

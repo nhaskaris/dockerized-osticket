@@ -1,7 +1,7 @@
 // The admin screens' routes answered by /api/v1. read() and write() return undefined for a route that is not moved yet
 // (and without a Django session), so that the PHP route serves it.
 import { django, hasSession } from './django'
-import { t } from './i18n'
+import { t, num } from './i18n'
 import { when } from './when'
 import { agentZone } from './tickets'
 import * as manage from './manageData'
@@ -164,7 +164,7 @@ async function logs(p: Params) {
 async function system() {
   const d = await api('GET', '/system/status')
   const db = d.database
-  const size = (n: number | null) => (n === null ? '—' : `${n.toFixed(2)} MiB`)
+  const size = (n: number | null) => (n === null ? '—' : `${num(n, 2)} MiB`)
   return {
     csrf: '', server: [['Django', d.server.django], ['Python', d.server.python], ...(db.version ? [['MySQL', db.version]] : [])],
     osticketLatest: '', osticketUpToDate: false, upgrade: '', helpdesk: d.helpdesk, extensions: [], settings: [], audit: false,

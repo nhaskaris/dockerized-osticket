@@ -3,13 +3,13 @@ import { Dialog } from './Actions'
 import { adminGet, adminSend, AuthError } from './api'
 import { django as djangoCall, hasSession } from './django'
 import { Loading, Notice, useLoad } from './Admin'
-import { t } from './i18n'
+import { t, fileSize } from './i18n'
 
 /* The Asset Manager: images kept in /images/, to be used by their full URL (e-mail templates, pages, signatures). */
 type Asset = { name: string; image: boolean; url: string; size: number }
 const msg = (e: unknown) => (e instanceof Error ? e.message : t('Something went wrong'))
 const fail = (e: unknown, set: (m: string) => void) => { if (e instanceof AuthError) location.href = '/scp/login.php'; else set(msg(e)) }
-const kb = (n: number) => (n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB')
+const kb = fileSize
 
 export function Assets() {
   const { data, error, reload } = useLoad<{ rows: Asset[]; csrf: string }>(() => adminGet('adminassets'), [])
@@ -77,7 +77,7 @@ export function Assets() {
               <td>{a.image ? <img src={a.url} alt="" style={{ maxWidth: 80, maxHeight: 48, objectFit: 'contain' }} /> : '—'}</td>
               <td><a href={a.url} target="_blank" rel="noreferrer">{a.name}</a></td>
               <td>{kb(a.size)}</td>
-              <td style={{ textAlign: 'right' }}>
+              <td style={{ textAlign: 'end' }}>
                 <button type="button" className="btn" onClick={() => copy(a)}>{copied === a.name ? t('Copied!') : t('Copy URL')}</button>{' '}
                 {a.image && <button type="button" className="btn danger" onClick={() => setDel(a)}>{t('Delete')}</button>}
               </td>

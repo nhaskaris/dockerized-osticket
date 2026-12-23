@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { AuthError, addUser, fetchOrgs, fetchUsers, importFromDirectory, importUsers, searchDirectory, type DirectoryPeople, userAction, usersExportUrl, type UserAction, type UserList } from './api'
 import { Dialog } from './Actions'
-import { t } from './i18n'
+import { t, tn } from './i18n'
 import { SkRows } from './Skeleton'
 
 type Dlg = null | 'add' | 'import' | 'org' | UserAction
@@ -295,7 +295,7 @@ export default function Users() {
       )}
 
       {dlg === 'add' && data && <AddUser csrf={data.csrf} onClose={() => setDlg(null)} onDone={(n) => { setDlg(null); setNote(t('Successfully added %s.', n)); setReload((x) => x + 1) }} />}
-      {dlg === 'import' && data && <ImportUsers csrf={data.csrf} onClose={() => setDlg(null)} onDone={(n) => { setDlg(null); setNote(t('Successfully imported %s users', n)); setReload((x) => x + 1) }} />}
+      {dlg === 'import' && data && <ImportUsers csrf={data.csrf} onClose={() => setDlg(null)} onDone={(n) => { setDlg(null); setNote(tn('Successfully imported %s user', 'Successfully imported %s users', Number(n))); setReload((x) => x + 1) }} />}
       {dlg === 'org' && <OrgPick onClose={() => setDlg(null)} onPick={(id) => run('setorg', { orgId: id })} />}
       {(dlg === 'delete' || dlg === 'reset' || dlg === 'register' || dlg === 'lock' || dlg === 'unlock') && (
         <Confirm action={dlg} count={picked.length} onClose={() => setDlg(null)} onGo={(d) => run(dlg, dlg === 'delete' ? { deleteTickets: d } : {})} />

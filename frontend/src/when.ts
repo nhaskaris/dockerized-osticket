@@ -1,17 +1,17 @@
 // Dates from /api/v1 are moments (ISO, UTC); they are shown and typed in the agent's time zone.
-let zone: string | undefined
-let locale: string | undefined
+import { locale } from './i18n'
 
-export function setZone(z: string, lang?: string) {
+let zone: string | undefined
+
+export function setZone(z: string) {
   try { new Intl.DateTimeFormat(undefined, { timeZone: z }); zone = z } catch { zone = undefined }
-  locale = lang?.replace('_', '-')
 }
 
 export function when(iso: string | null | undefined): string {
   if (!iso) return ''
   const at = new Date(iso)
   if (Number.isNaN(at.getTime())) return iso
-  return new Intl.DateTimeFormat(locale || undefined, { dateStyle: 'short', timeStyle: 'short', timeZone: zone }).format(at)
+  return new Intl.DateTimeFormat(locale(), { dateStyle: 'short', timeStyle: 'short', timeZone: zone }).format(at)
 }
 
 // "YYYY-MM-DD HH:MM" on the agent's clock

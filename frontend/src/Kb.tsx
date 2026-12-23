@@ -5,13 +5,13 @@ import {
 } from './api'
 import { Dialog } from './Actions'
 import RichEditor from './RichEditor'
-import { t } from './i18n'
+import { t, fileSize } from './i18n'
 import { SkPage, SkRows } from './Skeleton'
 
 const msg = (e: unknown) => (e instanceof Error ? e.message : t('Something went wrong'))
 const bye = () => { location.href = '/scp/login.php' }
 const fail = (e: unknown, set: (m: string) => void) => { if (e instanceof AuthError) bye(); else set(msg(e)) }
-const size = (n: number) => (n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB')
+const size = fileSize
 
 function useLoad<T>(load: () => Promise<T>, deps: unknown[]) {
   const [data, setData] = useState<T | null>(null)

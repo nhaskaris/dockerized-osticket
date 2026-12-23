@@ -20,7 +20,7 @@ import AdvSearch from './AdvSearch'
 import { Dialog } from './Actions'
 import { django, signOut } from './django'
 import { AuthError, send, bulkChange, ticketsExportUrl, fetchCounts, fetchOptions, fetchQueueData, deleteSearch, saveSearch, type Adv, type SavedSearch, fetchShell, fetchTickets, type Options, type QueueNode, type Shell, type Row, type TicketList } from './api'
-import { t } from './i18n'
+import { t, tn } from './i18n'
 import TicketPage from './TicketPage'
 import { BulkMore } from './TicketTools'
 import { live } from './django'
@@ -431,7 +431,7 @@ function BulkBar({ count, total, csrf, ids, rows, onAll, onClear, onDone }: { co
 
   return (
     <div className="bulk" role="toolbar" aria-label={t('Actions for the selected tickets')}>
-      <strong>{t('%s selected', count)}</strong>
+      <strong>{tn('%s selected', '%s selected', count)}</strong>
       {count < total && <button type="button" className="link" onClick={onAll}>{t('Select all on this page')}</button>}
       <button type="button" className="link" onClick={onClear}>{t('Clear')}</button>
       {opts && (

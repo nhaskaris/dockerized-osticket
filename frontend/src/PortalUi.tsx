@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
-import { t } from './i18n'
+import { t, fileSize } from './i18n'
 import RichEditor from './RichEditor'
 import { go, subscribe, url, type FormField, type Session } from './capi'
 
@@ -129,7 +129,7 @@ export function Attach({ files, setFiles, max, types }: { files: File[]; setFile
     }
     setFiles([...files, ...ok])
   }
-  const size = (n: number) => (n > 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`)
+  const size = fileSize
   return (
     <div className={`filedrop-box${over ? ' over' : ''}`}
       onDragOver={(e) => { e.preventDefault(); setOver(true) }} onDragLeave={() => setOver(false)}

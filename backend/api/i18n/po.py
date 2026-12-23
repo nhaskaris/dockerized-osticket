@@ -42,10 +42,8 @@ def _unquote(text: str) -> str:
     return ESCAPE.sub(lambda m: ESCAPED.get(m[1], m[1]), text)
 
 
-def read(text: str) -> dict[str, str]:
-    """{text: translation}; the header is under "", a text with a context under "context\\x04text", a plural gives its
-    first form. Entries marked fuzzy are not used, as msgfmt leaves them out."""
-    found: dict[str, str] = {}
+def _entries(text: str):
+    """(key, the entry's lines by keyword) of every entry in use: those marked fuzzy are left out, as msgfmt does."""
     for block in re.split(r"\n[ \t]*\n", text.replace("\r\n", "\n")):
         parts: dict[str, str] = {}
         current, fuzzy = "", False
@@ -58,7 +56,20 @@ def read(text: str) -> dict[str, str]:
                 parts[current] = parts.get(current, "") + _unquote(match[2])
         if "msgid" not in parts or (fuzzy and parts["msgid"]):
             continue
-        key = f"{parts['msgctxt']}\x04{parts['msgid']}" if "msgctxt" in parts else parts["msgid"]
-        if value := parts.get("msgstr") or parts.get("msgstr[0]"):
-            found[key] = value
+        yield f"{parts['msgctxt']}\x04{parts['msgid']}" if "msgctxt" in parts else parts["msgid"], parts
+
+
+def read(text: str) -> dict[str, str]:
+    """{text: translation}; the header is under "", a text with a context under "context\\x04text", a plural gives its
+    first form."""
+    return {key: value for key, parts in _entries(text) if (value := parts.get("msgstr") or parts.get("msgstr[0]"))}
+
+
+def plurals(text: str) -> dict[str, list[str]]:
+    """{singular text: its forms in the language's order} of the fully translated plural entries."""
+    found = {}
+    for key, parts in _entries(text):
+        forms = [parts[k] for k in sorted((k for k in parts if k.startswith("msgstr[")), key=lambda k: int(k[7:-1]))]
+        if forms and all(forms):
+            found[key] = forms
     return found

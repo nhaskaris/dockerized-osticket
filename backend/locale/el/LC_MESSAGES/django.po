@@ -350,9 +350,6 @@ msgstr "Ο/Η %s άνοιξε ξανά: %s %s"
 msgid "%s resent a message of %s %s"
 msgstr "Ο/Η %s έστειλε ξανά μήνυμα: %s %s"
 
-msgid "%s selected"
-msgstr "%s επιλεγμένα"
-
 msgid "%s signed in"
 msgstr "Ο/Η %s συνδέθηκε"
 
@@ -3015,9 +3012,6 @@ msgstr "Διαγραφή του %1$s %2$s %3$s και τυχόν σχετικώ�
 
 msgid "Delete %s"
 msgstr "Διαγραφή του %s"
-
-msgid "Delete %s selected tickets? This cannot be undone."
-msgstr "Διαγραφή %s επιλεγμένων αιτημάτων; Η ενέργεια δεν αναιρείται."
 
 msgid "Delete Category"
 msgstr "Διαγραφή Κατηγορίας"
@@ -8017,9 +8011,6 @@ msgstr "Το %s ενεργοποιήθηκε με επιτυχία"
 msgid "Successfully imported %1$d %2$s"
 msgstr "Εισήχθησαν με επιτυχία %1$d %2$s"
 
-msgid "Successfully imported %s users"
-msgstr "Εισήχθησαν με επιτυχία %s χρήστες"
-
 msgid "Successfully installed %s"
 msgstr "Το %s εγκαταστάθηκε με επιτυχία"
 
@@ -10368,9 +10359,6 @@ msgstr "ένα σετ προτύπων"
 msgid "a year ago"
 msgstr "πριν ένα χρόνο"
 
-msgid "about %s minutes left"
-msgstr "απομένουν περίπου %s λεπτά"
-
 msgid "about a minute ago"
 msgstr "πριν απο ένα λεπτό"
 
@@ -12452,3 +12440,23 @@ msgstr "αποσυνδέθηκε"
 
 msgid "viewed"
 msgstr "προβλήθηκε"
+
+msgid "%s selected"
+msgid_plural "%s selected"
+msgstr[0] "%s επιλεγμένο"
+msgstr[1] "%s επιλεγμένα"
+
+msgid "Delete %s selected ticket? This cannot be undone."
+msgid_plural "Delete %s selected tickets? This cannot be undone."
+msgstr[0] "Διαγραφή %s επιλεγμένου αιτήματος; Δεν αναιρείται."
+msgstr[1] "Διαγραφή %s επιλεγμένων αιτημάτων; Δεν αναιρείται."
+
+msgid "about %s minute left"
+msgid_plural "about %s minutes left"
+msgstr[0] "απομένει περίπου %s λεπτό"
+msgstr[1] "απομένουν περίπου %s λεπτά"
+
+msgid "Successfully imported %s user"
+msgid_plural "Successfully imported %s users"
+msgstr[0] "Εισήχθη με επιτυχία %s χρήστης"
+msgstr[1] "Εισήχθησαν με επιτυχία %s χρήστες"

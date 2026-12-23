@@ -12,8 +12,9 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from .auth import StaffSessionAuthentication
-from .i18n import catalog
+from .i18n import catalog, formats
 from .i18n.resolve import for_request
+from .languages import is_rtl
 
 
 @functools.lru_cache(maxsize=1)
@@ -51,7 +52,10 @@ class Translations(APIView):
         if strings and strings_file and strings_file.is_file():
             keys = _wanted(str(strings_file), strings_file.stat().st_mtime)
             strings = {k: v for k, v in strings.items() if k in keys}
-        response = Response({"language": language if known else "en_US", "strings": strings})
+        found = catalog.find(language) if known and not language.lower().startswith("en") else None
+        response = Response({"language": language if known else "en_US", "strings": strings,
+                             "plurals": catalog.plurals(found) if found else {}, "locale": formats.tag(request),
+                             "rtl": known and is_rtl(language)})
         response["Vary"] = "Accept-Language, Cookie"
         response["Cache-Control"] = "private, max-age=300"
         return response
