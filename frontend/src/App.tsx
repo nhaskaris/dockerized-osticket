@@ -1,3 +1,4 @@
+import Ldap from './Ldap'
 import Plugins from './Plugins'
 import { ManageForm, ManageList, type Sub } from './Manage'
 import { QueueEditor } from './QueueEdit'
@@ -35,6 +36,7 @@ export function applyTheme(set?: string) {
 type Route = { queue?: number; ticket?: number; full?: number; search?: string; create?: boolean; from?: number; forUser?: number; users?: boolean; user?: number; orgs?: boolean; org?: number; adv?: string; tasks?: boolean; tq?: string; task?: number; dash?: boolean; dir?: boolean; issues?: { view: 'list' | 'new' | 'services' | 'one' | 'edit'; id?: number }; profile?: boolean; admin?: { kind: 'agents' | 'teams' | 'roles' | 'departments' | 'manage' | 'logs' | 'system' | 'audits' | 'assets'; res?: string; id?: number; isNew?: boolean; sub?: Sub; clone?: number; parent?: number; slug?: string }; kb?: { view: 'browse' | 'faq' | 'faqedit' | 'faqnew' | 'cats' | 'canned'; id?: number } }
 function adminScreen(a: NonNullable<Route['admin']>) {
   if (a.kind === 'manage' && a.res === 'queueedit') return <QueueEditor key={'q' + (a.id ?? 'new') + (a.parent ?? '') + (a.clone ?? '')} id={a.id} parent={a.parent} clone={a.clone} />
+  if (a.kind === 'manage' && a.res === 'ldap') return <Ldap />
   if (a.kind === 'manage' && a.res === 'plugin') return <Plugins key={'p' + (a.slug ?? '')} id={a.slug} />
   if (a.kind === 'manage') { const k = 'm' + a.res + (a.id ?? (a.isNew ? 'new' : '')); return a.isNew || a.id || a.res === 'emailtest' || a.res?.startsWith('set') ? <ManageForm res={a.res!} id={a.id} sub={a.sub} clone={a.clone} key={k + (a.sub ? a.sub.kind + a.sub.n + (a.sub.code ?? '') : '') + (a.clone ?? '')} /> : <ManageList res={a.res!} key={k} /> }
   if (a.kind === 'logs') return <LogList />
@@ -149,13 +151,13 @@ const LOGOUT = 'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9'
 
 // the same navy sidebar as the classic panel; "st-rail" (wide | narrow) is shared with it
 const MAIL = ['manage:email', 'manage:setemails', 'manage:ban', 'manage:tplset', 'manage:emailtest']
-const SET = ['manage:queueedit', 'manage:setpages', 'manage:setsystem', 'manage:settickets', 'manage:webhook', 'manage:settasks', 'manage:setagents', 'manage:setusers', 'manage:setkb']
+const SET = ['manage:queueedit', 'manage:setpages', 'manage:setsystem', 'manage:settickets', 'manage:webhook', 'manage:settasks', 'manage:setagents', 'manage:setusers', 'manage:setkb', 'manage:ldap']
 type AdminTab = { key: string; name: string; href: string; icon: string; subs?: [string, string, string][] }
 const ADMIN_TABS = (audit = false): AdminTab[] => [
   { key: 'dashboard', name: t('Dashboard'), href: '#/admin/logs', icon: 'dashboard', subs: [['logs', t('System Logs'), '#/admin/logs'], ['system', t('Information'), '#/admin/system'], ...(audit ? [['audits', t('Audit Logs'), '#/admin/audits'] as [string, string, string]] : [])] },
   { key: 'settings', name: t('Settings'), href: '/scp/settings.php', icon: 'settings', subs: [
     ['manage:setpages', t('Company'), '#/admin/manage/setpages'], ['manage:setsystem', t('System'), '#/admin/manage/setsystem'], ['manage:settickets', t('Tickets'), '#/admin/manage/settickets'], ['manage:settasks', t('Tasks'), '#/admin/manage/settasks'],
-    ['manage:setagents', t('Agents'), '#/admin/manage/setagents'], ['manage:setusers', t('Users'), '#/admin/manage/setusers'], ['manage:setkb', t('Knowledgebase'), '#/admin/manage/setkb'], ['manage:webhook', t('Webhooks'), '#/admin/manage/webhook'],
+    ['manage:setagents', t('Agents'), '#/admin/manage/setagents'], ['manage:setusers', t('Users'), '#/admin/manage/setusers'], ['manage:setkb', t('Knowledgebase'), '#/admin/manage/setkb'], ['manage:webhook', t('Webhooks'), '#/admin/manage/webhook'], ['manage:ldap', t('LDAP'), '#/admin/manage/ldap'],
   ] },
   { key: 'manage', name: t('Manage'), href: '#/admin/manage/topic', icon: 'manage', subs: [
     ['manage:topic', t('Help Topics'), '#/admin/manage/topic'], ['manage:filter', t('Filters'), '#/admin/manage/filter'], ['manage:sla', t('SLA'), '#/admin/manage/sla'],

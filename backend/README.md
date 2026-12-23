@@ -597,9 +597,11 @@ The request limits count per worker process (three of them), not across all.
   (or email) matches what the provider returns. Nothing is created. Register `<host>/api/v1/auth/external/{id}/callback` at the
   provider. Two-factor rules are the same as the password sign-in. The React sign-in still uses the PHP buttons: a Django-only
   session is not enough while the other screens still need PHP, so that switch waits for the rest of the port.
-- **LDAP** (`api/ldap_auth.py`, `ldap3`): agents whose `backend` is `ldap` are checked against the directory the "LDAP
-  Authentication and Lookup" plugin is configured for (`servers`/`domain`, `tls`, `bind_dn`/`bind_pw`, `search_base`, `schema`
-  `msad`/`2307`/auto). As in the plugin: bind as the DN from the schema, else find the user with the search account and bind
+- **LDAP** (`api/ldap_auth.py`, `ldap3`): agents whose `backend` is `ldap` are checked against the directories of Admin →
+  Settings → LDAP (`api/admin_ldap.py`, `/api/v1/ldap`). They are stored where the "LDAP Authentication and Lookup" plugin
+  stored them (`servers`/`domain`, `tls`, `bind_dn`/`bind_pw`, `search_base`, `schema` `msad`/`2307`/auto), so an existing
+  setup shows up there. The server's certificate is checked (`verify_cert`, on unless switched off), and the stored
+  password of the search account has to be typed again when the server or the account changes. As in the plugin: bind as the DN from the schema, else find the user with the search account and bind
   as that DN. `DOMAIN\\user` works. The plugin's DNS SRV discovery is not ported (the domain is used as the host). Tested against
   ldap3's in-memory directory only: no real server was available. Nothing is created: the agent must exist here.
 - **Handoff to the classic panel** (`GET /auth/handoff`, PHP `signin-api.php?r=handoff`): the React sign-in now signs in to Django

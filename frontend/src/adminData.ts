@@ -68,7 +68,7 @@ async function agent(id?: number) {
       access: (v.access ?? []).map((a: Any) => ({ ...a, name: nameIn(d.all_departments, a.id) })),
       teams: (v.teams ?? []).map((x: Any) => ({ ...x, name: nameIn(d.teams, x.id) })),
     },
-    isNew: !id, name, primaryDepts: d.departments, allDepts: d.all_departments, roles: d.roles, teams: d.teams, backends: [], canSetPassword: true,
+    isNew: !id, name, primaryDepts: d.departments, allDepts: d.all_departments, roles: d.roles, teams: d.teams, backends: d.backends ?? [], canSetPassword: true,
     twofa: v.two_factor ?? null, permGroups: perms(d.groups), self: !!v.self, csrf: '',
   }
 }

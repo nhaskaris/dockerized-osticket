@@ -11,15 +11,17 @@ directory only says yes, and the agent must already exist here.
 import json
 import logging
 import re
+import ssl as tls_library
 from urllib.parse import urlparse
 
-from ldap3 import ALL, SUBTREE, Connection, Server
+from ldap3 import ALL, SUBTREE, Connection, Server, Tls
 from ldap3.core.exceptions import LDAPException
 from ldap3.utils.conv import escape_filter_chars
 from ldap3.utils.dn import escape_rdn
 
 from osticket.models import Config, PluginInstance
 
+from .i18n.current import say
 from .mail.secrets import SecretMissing, decrypt
 
 log = logging.getLogger("api.ldap")
@@ -76,16 +78,39 @@ def _search_base(values: dict[str, str]) -> str:
     return values.get("search_base") or ("dc=" + values["domain"].replace(".", ",dc=") if values.get("domain") else "")
 
 
-def _connect(values: dict[str, str], host, port, ssl, dn: str | None = None, password: str | None = None):
-    server = Server(host, port=port, use_ssl=ssl, get_info=ALL, connect_timeout=TIMEOUT)
+def on(value: str | None, default: bool = False) -> bool:
+    return default if value in (None, "") else value not in ("0", "false")
+
+
+def choice(value: str | None) -> str:
+    """PHP keeps a choice as {"key": "label"}."""
+    if value and value.startswith("{"):
+        try:
+            return next(iter(json.loads(value)), "")
+        except ValueError:
+            return ""
+    return value or ""
+
+
+def _open(values: dict[str, str], host, port, ssl, dn: str | None = None, password: str | None = None) -> Connection:
+    """A connection, encrypted when asked for, not yet bound. The certificate is checked unless switched off."""
+    check = tls_library.CERT_REQUIRED if on(values.get("verify_cert"), True) else tls_library.CERT_NONE
+    server = Server(host, port=port, use_ssl=ssl, tls=Tls(validate=check), get_info=ALL, connect_timeout=TIMEOUT)
     conn = Connection(server, user=dn, password=password, receive_timeout=TIMEOUT, raise_exceptions=False)
-    if values.get("tls") not in (None, "", "0", "false") and not ssl and not conn.start_tls():
-        return None
+    if on(values.get("tls")) and not ssl:
+        conn.open(read_server_info=False)
+        if not conn.start_tls(read_server_info=False):
+            raise LDAPException("StartTLS was refused")
+    return conn
+
+
+def _connect(values: dict[str, str], host, port, ssl, dn: str | None = None, password: str | None = None):
+    conn = _open(values, host, port, ssl, dn, password)
     return conn if conn.bind() else None
 
 
 def _schema(values: dict[str, str], conn) -> str:
-    wanted = values.get("schema") or "auto"
+    wanted = choice(values.get("schema")) or "auto"
     if wanted in SCHEMAS:
         return wanted
     caps = []
@@ -191,6 +216,45 @@ def people(text: str, *, exact: bool = False, limit: int = 20) -> list[dict]:
         except (LDAPException, OSError, ValueError, KeyError) as exc:
             log.warning("LDAP search could not ask the directory: %s", exc)
     return sorted(found.values(), key=lambda p: (p["name"].lower(), p["email"].lower()))[:limit]
+
+
+def check(values: dict[str, str], username: str = "", password: str = "") -> list[dict]:
+    """Try the settings and say how far it got, as a list of {ok, text}."""
+    steps: list[dict] = []
+
+    def step(ok: bool, text: str) -> bool:
+        steps.append({"ok": ok, "text": text})
+        return ok
+
+    for host, port, ssl in _hosts(values):
+        try:
+            conn = _open(values, host, port, ssl, values.get("bind_dn") or None, values.get("bind_pw") or None)
+            bound = conn.bind()
+        except (LDAPException, OSError, ValueError) as exc:
+            step(False, say("Could not connect to %s: %s", host, str(exc)[:200]))
+            continue
+        step(True, say("Connected to %s", host))
+        if not step(bound, say("The search account was accepted") if bound
+                    else say("The search account was refused: %s", conn.result.get("description", ""))):
+            return steps
+        try:
+            name = _schema(values, conn)
+            person = SCHEMAS[name]["lookup"].split("({attr}")[0].removeprefix("(&")
+            conn.search(_search_base(values), person, SUBTREE, size_limit=5, attributes=[])
+            count = len(conn.entries)
+            step(count > 0, say("Found people under %s", _search_base(values)) if count
+                 else say("Found nobody under %s: check the search base and the type of directory", _search_base(values)))
+            conn.unbind()
+            if username:
+                accepted = bool(password) and _verify(values, username, password)
+                step(accepted, say("The directory accepted this user and password") if accepted
+                     else say("The directory refused this user and password"))
+        except (LDAPException, OSError, ValueError, KeyError) as exc:
+            step(False, say("The search failed: %s", str(exc)[:200]))
+        return steps
+    if not steps:
+        step(False, say("Enter a server or a domain"))
+    return steps
 
 
 def local_name(username: str) -> str:

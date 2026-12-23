@@ -12535,3 +12535,135 @@ msgstr "Απαιτείται staffId (0 για αφαίρεση της ανάθ�
 
 msgid "values array required"
 msgstr "Απαιτείται πίνακας values"
+
+msgid "Add a directory"
+msgstr "Προσθήκη καταλόγου"
+
+msgid "Agents sign in against this directory"
+msgstr "Οι εκπρόσωποι συνδέονται μέσω αυτού του καταλόγου"
+
+msgid "Agents using LDAP: %d"
+msgstr "Εκπρόσωποι που χρησιμοποιούν LDAP: %d"
+
+msgid "Agents whose authentication backend is LDAP sign in with their directory password, and users can be imported from the directory. An agent must already exist here."
+msgstr "Οι εκπρόσωποι με σύστημα πιστοποίησης LDAP συνδέονται με τον κωδικό τους στον κατάλογο, και μπορούν να εισαχθούν χρήστες από τον κατάλογο. Ο εκπρόσωπος πρέπει να υπάρχει ήδη εδώ."
+
+msgid "Check the server’s certificate"
+msgstr "Έλεγχος του πιστοποιητικού του διακομιστή"
+
+msgid "Connected to %s"
+msgstr "Έγινε σύνδεση με %s"
+
+msgid "Could not connect to %s: %s"
+msgstr "Δεν ήταν δυνατή η σύνδεση με %s: %s"
+
+msgid "Delete this directory?"
+msgstr "Διαγραφή αυτού του καταλόγου;"
+
+msgid "Delete this directory? Agents who use LDAP can then sign in only through another directory."
+msgstr "Διαγραφή αυτού του καταλόγου; Οι εκπρόσωποι που χρησιμοποιούν LDAP θα μπορούν μετά να συνδεθούν μόνο μέσω άλλου καταλόγου."
+
+msgid "Detect automatically"
+msgstr "Αυτόματος εντοπισμός"
+
+msgid "Domain"
+msgstr "Τομέας (domain)"
+
+msgid "Enter a server as host, host:port or ldaps://host"
+msgstr "Δώστε διακομιστή ως host, host:port ή ldaps://host"
+
+msgid "Enter a server or a domain"
+msgstr "Δώστε διακομιστή ή τομέα (domain)"
+
+msgid "Enter the password again: the server or the account changed"
+msgstr "Δώστε ξανά τον κωδικό: άλλαξε ο διακομιστής ή ο λογαριασμός"
+
+msgid "Enter the search base or the domain"
+msgstr "Δώστε τη βάση αναζήτησης ή τον τομέα (domain)"
+
+msgid "Failed"
+msgstr "Απέτυχε"
+
+msgid "For example example.org. Used when no server is given, and for Active Directory sign-in."
+msgstr "Για παράδειγμα example.org. Χρησιμοποιείται όταν δεν δίνεται διακομιστής, και για τη σύνδεση σε Active Directory."
+
+msgid "For example ldaps://ldap.example.org. Separate several with spaces."
+msgstr "Για παράδειγμα ldaps://ldap.example.org. Χωρίστε πολλούς με κενά."
+
+msgid "For example ou=people,dc=example,dc=org. Left empty, it follows the domain."
+msgstr "Για παράδειγμα ou=people,dc=example,dc=org. Αν μείνει κενό, προκύπτει από τον τομέα (domain)."
+
+msgid "Found nobody under %s: check the search base and the type of directory"
+msgstr "Δεν βρέθηκε κανείς κάτω από %s: ελέγξτε τη βάση αναζήτησης και τον τύπο καταλόγου"
+
+msgid "Found people under %s"
+msgstr "Βρέθηκαν άτομα κάτω από %s"
+
+msgid "LDAP"
+msgstr "LDAP"
+
+msgid "Leave empty to keep the stored password."
+msgstr "Αφήστε το κενό για να διατηρηθεί ο αποθηκευμένος κωδικός."
+
+msgid "New directory"
+msgstr "Νέος κατάλογος"
+
+msgid "No such directory"
+msgstr "Δεν υπάρχει τέτοιος κατάλογος"
+
+msgid "OpenLDAP and similar (inetOrgPerson)"
+msgstr "OpenLDAP και παρόμοιοι (inetOrgPerson)"
+
+msgid "Passed"
+msgstr "Πέτυχε"
+
+msgid "Search account"
+msgstr "Λογαριασμός αναζήτησης"
+
+msgid "Search account password"
+msgstr "Κωδικός λογαριασμού αναζήτησης"
+
+msgid "Search base"
+msgstr "Βάση αναζήτησης"
+
+msgid "Servers"
+msgstr "Διακομιστές"
+
+msgid "Test"
+msgstr "Δοκιμή"
+
+msgid "Test connection"
+msgstr "Δοκιμή σύνδεσης"
+
+msgid "The account that looks people up. Leave empty if the directory allows anonymous search."
+msgstr "Ο λογαριασμός που αναζητά άτομα. Αφήστε τον κενό αν ο κατάλογος επιτρέπει ανώνυμη αναζήτηση."
+
+msgid "The directory accepted this user and password"
+msgstr "Ο κατάλογος δέχτηκε αυτόν τον χρήστη και κωδικό"
+
+msgid "The directory refused this user and password"
+msgstr "Ο κατάλογος απέρριψε αυτόν τον χρήστη και κωδικό"
+
+msgid "The password cannot be stored: the secret salt is not available"
+msgstr "Ο κωδικός δεν μπορεί να αποθηκευτεί: το μυστικό salt δεν είναι διαθέσιμο"
+
+msgid "The search account was accepted"
+msgstr "Ο λογαριασμός αναζήτησης έγινε δεκτός"
+
+msgid "The search account was refused: %s"
+msgstr "Ο λογαριασμός αναζήτησης απορρίφθηκε: %s"
+
+msgid "The search failed: %s"
+msgstr "Η αναζήτηση απέτυχε: %s"
+
+msgid "Tries the settings above without saving them. Fill in a user to try their sign-in too."
+msgstr "Δοκιμάζει τις παραπάνω ρυθμίσεις χωρίς να τις αποθηκεύσει. Συμπληρώστε έναν χρήστη για να δοκιμαστεί και η σύνδεσή του."
+
+msgid "Type of directory"
+msgstr "Τύπος καταλόγου"
+
+msgid "Use StartTLS"
+msgstr "Χρήση StartTLS"
+
+msgid "Without this check anyone between this server and the directory can read the passwords."
+msgstr "Χωρίς αυτόν τον έλεγχο, όποιος βρίσκεται ανάμεσα στον διακομιστή και τον κατάλογο μπορεί να διαβάσει τους κωδικούς."

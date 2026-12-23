@@ -4,6 +4,7 @@ from . import (
     admin_emails,
     admin_filters,  # noqa: F401 - registers its resource
     admin_forms,
+    admin_ldap,
     admin_lists,
     admin_logos,
     admin_mail,
@@ -143,6 +144,9 @@ urlpatterns = [
     path("lists/<int:pk>/items/sort", admin_lists.ListItemsSort.as_view(), name="list-items-sort"),
     path("lists/<int:pk>/items/import", admin_lists.ListItemsImport.as_view(), name="list-items-import"),
     path("lists/<int:pk>/items/<int:item_id>", admin_lists.ListItemDetail.as_view(), name="list-item"),
+    path("ldap", admin_ldap.Directories.as_view(), name="ldap"),
+    path("ldap/test", admin_ldap.Test.as_view(), name="ldap-test"),
+    path("ldap/<int:pk>", admin_ldap.Directory.as_view(), name="ldap-directory"),
     path("plugins", admin_plugins.Plugins.as_view(), name="plugins"),
     path("plugins/bulk", admin_plugins.Bulk.as_view(), name="plugins-bulk"),
     path("plugins/templates", admin_plugins.Templates.as_view(), name="plugin-templates"),

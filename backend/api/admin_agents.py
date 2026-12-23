@@ -26,7 +26,7 @@ from osticket.models import (
     Ticket,
 )
 
-from . import richtext
+from . import ldap_auth, richtext
 from .admin_common import full_name
 from .admin_departments import ACTIVE, full_names
 from .directory import invalid
@@ -141,7 +141,12 @@ def form(request_staff, pk: int | None) -> dict:
         "teams": [{"id": t.pk, "name": t.name} for t in Team.objects.order_by("name")],
         "groups": permission_groups(),
         "values": {"permissions": NEW_AGENT},
+        "backends": [],
     }
+    if agent and ldap_auth.is_ldap(agent):
+        out["backends"] = [{"id": agent.backend, "name": "LDAP"}]
+    elif ldap_auth.directories():
+        out["backends"] = [{"id": "ldap", "name": "LDAP"}]
     if agent:
         second = Config.objects.filter(namespace=f"staff.{agent.pk}", key="default_2fa").values_list("value", flat=True).first()
         out["values"] = {
