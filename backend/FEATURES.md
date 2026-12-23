@@ -142,7 +142,8 @@ Checked against the code on 2026-12-23. Read this first when picking the work up
 **A. Needed before PHP can be removed**
 1. External API (`/api/...` with an API key): create a ticket, list, read, reply, assign, attachments, help topics,
    departments, teams (`osTicket/upload/api/http.php`). Django manages the keys but answers none of these.
-2. Mail piping (`api/pipe.php`) and the remote cron address (`api/cron.php`). The workers cover what cron does.
+2. The remote cron address (`api/cron.php`). The workers cover what cron does. Mail piping (`api/pipe.php`,
+   `/api/tickets.email`) is dropped: mail comes in over IMAP/POP fetching.
 3. A new installation: the database is still created by PHP's `setup/`, which `docker-entrypoint.sh` calls.
 4. Database upgrades: the models are `managed = False` and nothing in Django changes an existing schema.
 5. Command-line tools (`manage.php`: agent, user, organization, export, import, list, upgrade ...): decide which are
@@ -197,4 +198,4 @@ mails only the task's collaborators, and no screen adds any to a task.
 `*_passwd_policy` settings; new files go to the storage plugin ticked for it, not `default_storage_bk`, so that box must
 be ticked when a site moves over; date and time format settings were not checked.
 
-**Also still open:** the external API, mail piping, installer, upgrader and command line (A1-A5).
+**Also still open:** the external API, installer, upgrader and command line (A1-A5).
