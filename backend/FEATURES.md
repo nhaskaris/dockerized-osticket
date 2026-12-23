@@ -156,7 +156,7 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 
 **Areas not started**
 - Plugins: no screens of their own, no React screen for managing them and no captcha widget on the screens yet; audit has no viewer or export.
-- Rest of admin: diagnostics, audit export (plugin in `plugins/audit.phar`).
+- Rest of admin: diagnostics, audit export (the PHP original is `plugins/audit.phar` on `v2`).
 - Client portal gaps: the React screens themselves.
 
 **Cross-cutting**

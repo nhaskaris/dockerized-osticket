@@ -1,4 +1,4 @@
-"""The plugins ported from plugins/*.phar, installed the way an administrator does it."""
+"""The plugins ported from the PHP .phar ones, installed the way an administrator does it."""
 
 import io
 import json

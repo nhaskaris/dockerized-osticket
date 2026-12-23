@@ -20,7 +20,7 @@ osTicket/upload/images/*
 # macOS Finder metadata
 .DS_Store
 
-# Plugins placed for the image are local only (build them with plugins/src/build.php);
+# Plugins placed for the image are local only;
 # keep osTicket's own files tracked
 osTicket/upload/include/plugins/*
 !osTicket/upload/include/plugins/.keep
