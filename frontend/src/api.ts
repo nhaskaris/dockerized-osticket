@@ -177,7 +177,7 @@ export const actTask = async (csrf: string, p: { id: number; action: 'close' | '
   (await hasSession()) ? ppl.taskAct(p) : (await send<{ task: TaskPage }>('taskact', csrf, p)).task
 export const deleteTask = async (csrf: string, id: number, comments = '') => (await hasSession()) ? ppl.taskDelete(id, comments) : send<{ ok: boolean }>('taskact', csrf, { id, action: 'delete', comments })
 export const fetchTaskFields = async (id: number) => (await ppl.taskFields(id)) ?? get<{ groups: { title: string; fields: FieldInfo[] }[] }>({ r: 'taskfields', id })
-export const saveTaskFields = async (csrf: string, id: number, values: Record<string, string>, note: string) =>
+export const saveTaskFields = async (csrf: string, id: number, values: Record<string, string | string[]>, note: string) =>
   (await hasSession()) ? ppl.taskSetFields(id, values, note) : (await send<{ task: TaskPage }>('taskset', csrf, { id, values, note })).task
 export const taskPrintUrl = (id: number, psize = '') => live() ? `/api/v1/tasks/${id}/print${psize ? `?psize=${psize}` : ''}` : `${API}?r=taskprint&id=${id}` + (psize ? `&psize=${psize}` : '')
 export const fetchTicket = async (id: number) => (await dj.ticket(id, auditOn)) ?? get<Ticket>({ r: 'ticket', id })
@@ -250,6 +250,7 @@ export type FieldInfo = {
   key: string; label: string; kind: 'text' | 'memo' | 'bool' | 'choice' | 'date' | 'file' | 'other'
   multi: boolean; choices: { key: string; name: string }[]
   value: string | boolean | string[] | null; display: string; required: boolean; editable: boolean
+  held?: { id: number; name: string; url: string }[]
 }
 export type FieldsData = { head: FieldInfo[]; core: FieldInfo[]; forms: { title: string; fields: FieldInfo[] }[] }
 export const fetchFields = async (id: number) => (await dj.fields(id)) ?? get<FieldsData>({ r: 'fields', id })

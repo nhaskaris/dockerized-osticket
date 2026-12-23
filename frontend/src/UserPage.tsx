@@ -1,3 +1,4 @@
+import { FileLinks, FilesInput } from './FilesInput'
 import { FormsDialog } from './RecordForms'
 import { useCallback, useEffect, useState } from 'react'
 import { canManageForms, hasAudit, ownerExportUrl, AuthError, addUserNote, fetchOrgs, fetchUser, saveUser, setUserOrg, userAccount, userAction, type AccountOp, type FieldInfo, type UserPageData } from './api'
@@ -8,7 +9,8 @@ import { SkPage } from './Skeleton'
 
 type Props = { id: number }
 
-function Field({ f, value, onChange }: { f: FieldInfo; value: string; onChange: (v: string) => void }) {
+function Field({ f, value, onChange }: { f: FieldInfo; value: string; onChange: (v: string | string[]) => void }) {
+  if (f.kind === 'file') return <div className="dfield"><span>{f.label}{f.required && ' *'}</span><FilesInput f={f} onChange={onChange} /></div>
   return (
     <label className="dfield"><span>{f.label}{f.required && ' *'}</span>
       {f.kind === 'memo'
@@ -22,13 +24,13 @@ function Field({ f, value, onChange }: { f: FieldInfo; value: string; onChange: 
 
 function Profile({ u, onData, fail }: { u: UserPageData; onData: (d: UserPageData) => void; fail: (e: unknown) => void }) {
   const [editing, setEditing] = useState(false)
-  const [vals, setVals] = useState<Record<string, string>>({})
+  const [vals, setVals] = useState<Record<string, string | string[]>>({})
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
 
   function start() {
-    const v: Record<string, string> = {}
-    u.groups.forEach((g) => g.fields.forEach((f) => { if (f.editable) v[f.key] = String(f.value ?? '') }))
+    const v: Record<string, string | string[]> = {}
+    u.groups.forEach((g) => g.fields.forEach((f) => { if (f.editable) v[f.key] = f.kind === 'file' ? (f.value as string[]) : String(f.value ?? '') }))
     setVals(v)
     setError('')
     setEditing(true)
@@ -57,8 +59,8 @@ function Profile({ u, onData, fail }: { u: UserPageData; onData: (d: UserPageDat
         <div key={g.title} className="formblock">
           {u.groups.length > 1 && <h3>{g.title}</h3>}
           {editing
-            ? g.fields.filter((f) => f.editable).map((f) => <Field key={f.key} f={f} value={vals[f.key] ?? ''} onChange={(v) => setVals({ ...vals, [f.key]: v })} />)
-            : <dl className="fields">{g.fields.map((f) => <div className="field" key={f.key}><dt>{f.label}</dt><dd className={f.display ? '' : 'faded'}>{f.display || '—'}</dd></div>)}</dl>}
+            ? g.fields.filter((f) => f.editable).map((f) => <Field key={f.key} f={f} value={String(vals[f.key] ?? '')} onChange={(v) => setVals({ ...vals, [f.key]: v })} />)
+            : <dl className="fields">{g.fields.map((f) => <div className="field" key={f.key}><dt>{f.label}</dt><dd className={f.display ? '' : 'faded'}>{f.held?.length ? <FileLinks f={f} /> : f.display || '—'}</dd></div>)}</dl>}
         </div>
       ))}
       {editing && (

@@ -92,7 +92,7 @@ export async function taskFields(id: number): Promise<{ groups: { title: string;
   return d && { groups: groups(d.groups) }
 }
 
-export async function taskSetFields(id: number, values: Record<string, string>, note: string): Promise<TaskPage> {
+export async function taskSetFields(id: number, values: Record<string, string | string[]>, note: string): Promise<TaskPage> {
   return taskPage((await django<{ task: DjTask }>('PATCH', `/tasks/${id}/fields`, { values, note }))!.task)
 }
 

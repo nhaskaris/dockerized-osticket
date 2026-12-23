@@ -179,7 +179,10 @@ const plain = (html: string) => new DOMParser().parseFromString(html.replace(/<b
 
 export function field(f: FieldInfo): FieldInfo {
   if (f.kind === 'memo' && typeof f.value === 'string' && f.value.includes('<')) return { ...f, value: plain(f.value), display: plain(f.value) }
-  if ((f.kind as string) === 'files') return { ...f, kind: 'file', editable: false, value: null }
+  if ((f.kind as string) === 'files') {
+    const held = f.value as unknown as NonNullable<FieldInfo['held']>
+    return { ...f, kind: 'file', held, value: held.map((x) => String(x.id)) }
+  }
   if (f.key === 'duedate' && f.value) {
     const at = new Date(String(f.value).replace(' ', 'T') + 'Z')
     return { ...f, value: wall(at), display: when(at.toISOString()) }

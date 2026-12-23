@@ -1,3 +1,4 @@
+import { FilesInput } from './FilesInput'
 import { useEffect, useState } from 'react'
 import { actTask, AuthError, createTask, deleteTask, fetchDepts, fetchEntrySeed, fetchOptions, fetchTask, fetchTaskFields, postTask, saveTaskFields, taskPrintUrl, type FieldInfo, type Options, type TaskPage, type Ticket } from './api'
 import { Dialog } from './Actions'
@@ -158,7 +159,7 @@ export function TaskView({ id, onClose, onChanged }: { id: number; onClose: () =
 
 function EditTask({ task, onClose, onSaved }: { task: TaskPage; onClose: () => void; onSaved: (t: TaskPage) => void }) {
   const [groups, setGroups] = useState<{ title: string; fields: FieldInfo[] }[] | null>(null)
-  const [vals, setVals] = useState<Record<string, string>>({})
+  const [vals, setVals] = useState<Record<string, string | string[]>>({})
   const [note, setNote] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -166,8 +167,8 @@ function EditTask({ task, onClose, onSaved }: { task: TaskPage; onClose: () => v
   useEffect(() => {
     fetchTaskFields(task.id).then((d) => {
       setGroups(d.groups)
-      const v: Record<string, string> = {}
-      for (const g of d.groups) for (const f of g.fields) v[f.key] = typeof f.value === 'string' ? f.value : Array.isArray(f.value) ? f.value[0] ?? '' : f.value ? '1' : ''
+      const v: Record<string, string | string[]> = {}
+      for (const g of d.groups) for (const f of g.fields) v[f.key] = f.kind === 'file' ? (f.value as string[]) : typeof f.value === 'string' ? f.value : Array.isArray(f.value) ? f.value[0] ?? '' : f.value ? '1' : ''
       setVals(v)
     }).catch(fail)
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -179,13 +180,15 @@ function EditTask({ task, onClose, onSaved }: { task: TaskPage; onClose: () => v
   return (
     <Dialog title={`${t('Edit')} ${t('Task')} #${task.number}`} onClose={onClose}>
       {!groups && !error && <SkPage />}
-      {groups?.map((g) => g.fields.map((f) => (
+      {groups?.map((g) => g.fields.map((f) => f.kind === 'file' ? (
+        <div key={f.key} className="dfield"><span>{f.label}{f.required && ' *'}</span><FilesInput f={f} onChange={(v) => setVals({ ...vals, [f.key]: v })} /></div>
+      ) : (
         <label key={f.key} className="dfield"><span>{f.label}{f.required && ' *'}</span>
           {f.kind === 'memo'
-            ? <textarea rows={3} value={vals[f.key] ?? ''} onChange={(e) => setVals({ ...vals, [f.key]: e.target.value })} />
+            ? <textarea rows={3} value={String(vals[f.key] ?? '')} onChange={(e) => setVals({ ...vals, [f.key]: e.target.value })} />
             : f.kind === 'choice' && !f.multi
-              ? <select value={vals[f.key] ?? ''} onChange={(e) => setVals({ ...vals, [f.key]: e.target.value })}><option value="">—</option>{f.choices.map((c) => <option key={c.key} value={c.key}>{c.name}</option>)}</select>
-              : <input type="text" value={vals[f.key] ?? ''} onChange={(e) => setVals({ ...vals, [f.key]: e.target.value })} />}
+              ? <select value={String(vals[f.key] ?? '')} onChange={(e) => setVals({ ...vals, [f.key]: e.target.value })}><option value="">—</option>{f.choices.map((c) => <option key={c.key} value={c.key}>{c.name}</option>)}</select>
+              : <input type="text" value={String(vals[f.key] ?? '')} onChange={(e) => setVals({ ...vals, [f.key]: e.target.value })} />}
         </label>
       )))}
       <label className="dfield"><span>{t('Internal note')}</span><textarea rows={3} value={note} placeholder={t('Reason for editing the task (optional)')} onChange={(e) => setNote(e.target.value)} /></label>

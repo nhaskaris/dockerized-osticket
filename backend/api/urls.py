@@ -256,6 +256,8 @@ urlpatterns = [
     path("tickets/<int:ticket_id>/canned-responses/<int:canned_id>", ticket_views.CannedResponseText.as_view(), name="ticket-canned"),
     re_path(r"^(?P<kind>tickets|users|organizations)/(?P<object_id>\d+)/forms$", record_forms.RecordForms.as_view(),
             name="record-forms"),
+    re_path(r"^(?P<kind>users|organizations|tasks)/(?P<object_id>\d+)/fields/(?P<field_id>\d+)/files/(?P<file_id>\d+)$",
+            record_forms.RecordFieldFile.as_view(), name="record-field-file"),
     path("tickets/<int:ticket_id>/fields", ticket_views.TicketFields.as_view(), name="ticket-fields"),
     path("tickets/<int:ticket_id>/fields/<int:field_id>/files/<int:file_id>", ticket_views.TicketFieldFile.as_view(),
          name="ticket-field-file"),

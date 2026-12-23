@@ -825,3 +825,5 @@ html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-mo
 .history .entry-body { border-top: 1px solid var(--border); }
 .formlist { list-style: none; margin: 0 0 12px; padding: 0; }
 .formlist li { padding: 6px 0; }
+.filesinput { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.filelink { display: inline-block; margin-right: 12px; }

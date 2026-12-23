@@ -7,7 +7,7 @@ from django.utils import timezone
 
 from osticket.models import FormEntry, FormEntryValue, FormField, Note, Ticket
 
-from . import fields, richtext
+from . import field_files, fields, richtext
 from .exports import stamp
 from .fields import AGENT_EDIT, AGENT_REQUIRED, AGENT_VIEW, EXT_STORED
 from .problems import Problem
@@ -39,7 +39,20 @@ def form_fields(form_id: int) -> list[FormField]:
 
 def editable(field: FormField) -> bool:
     flags = field.flags or 0
-    return bool(flags & AGENT_VIEW and flags & AGENT_EDIT) and field.type not in ("thread", "file") and field.type in fields.KINDS
+    known = field.type in fields.KINDS or field.type == "files"
+    return bool(flags & AGENT_VIEW and flags & AGENT_EDIT) and known and field.type not in ("thread", "file")
+
+
+def store_files(entry: FormEntry, field: FormField, value) -> bool:
+    """Save an upload field: `value` lists the ids of the files to keep and the tokens of new uploads."""
+    old = FormEntryValue.objects.filter(entry=entry, field=field).values_list("value", flat=True).first()
+    chosen = field_files.choose(field, value, old)
+    if (field.flags or 0) & AGENT_REQUIRED and not chosen:
+        raise invalid(str(field.pk), f"{field.label} is required")
+    if old is not None and {f["id"] for f in field_files.listed(old)} == {f.pk for f in chosen}:
+        return False
+    field_files.write(entry, field, chosen)
+    return True
 
 
 def blank_info(field: FormField) -> dict:
@@ -52,6 +65,9 @@ def entries(object_type: str, object_id: int, form_type: str):
     return list(qs.select_related("form").order_by("sort", "pk"))
 
 
+PATHS = {"U": "users", "O": "organizations"}
+
+
 def groups(object_type: str, object_id: int, form_type: str, own: dict[str, str], may_edit: bool) -> list[dict]:
     """The custom forms of a user or organisation; `own` holds the values that live on the row itself."""
     out = []
@@ -62,6 +78,7 @@ def groups(object_type: str, object_id: int, form_type: str, own: dict[str, str]
             if not (field.flags or 0) & AGENT_VIEW or field.type in ("thread", "file"):
                 continue
             info = fields._custom(field, values.get(field.pk), may_edit)
+            field_files.with_urls(info, f"/api/v1/{PATHS[object_type]}/{object_id}")
             info["name"] = field.name
             if field.name in own:
                 info["value"] = info["display"] = own[field.name]
@@ -85,7 +102,7 @@ def read_values(form_id: int, given: dict, *, partial: bool) -> dict[FormField, 
         field = known.get(str(key))
         if field is None or not editable(field) or (field.flags or 0) & EXT_STORED:
             raise invalid(str(key), "No such field")
-        out[field] = fields.convert(field, value)
+        out[field] = (value, None) if field.type == "files" else fields.convert(field, value)
     if not partial:
         for field in form_fields(form_id):
             flags = field.flags or 0
@@ -101,6 +118,9 @@ def add_entry(form_id: int, object_type: str, object_id: int, values: dict) -> N
     for field in form_fields(form_id):
         if (field.flags or 0) & EXT_STORED or field.type in ("thread", "file"):
             continue
+        if field.type == "files" and editable(field):
+            store_files(entry, field, values.get(field, (None, None))[0])
+            continue
         text, value_id = values.get(field, (None, None))
         FormEntryValue.objects.create(entry=entry, field=field, value=text, value_id=value_id)
 
@@ -114,6 +134,9 @@ def save_values(object_type: str, object_id: int, form_id: int, values: dict) ->
         return True
     changed = False
     for field, (text, value_id) in values.items():
+        if field.type == "files":
+            changed = store_files(entry, field, text) or changed
+            continue
         rows = FormEntryValue.objects.filter(entry=entry, field=field)
         current = rows.first()
         if current is None:
@@ -141,7 +164,9 @@ def save_added(object_type: str, object_id: int, given: dict) -> tuple[dict, boo
 
 
 def delete_entries(object_type: str, object_id: int) -> None:
-    ids = list(FormEntry.objects.filter(object_type=object_type, object_id=object_id).values_list("pk", flat=True))
+    found = FormEntry.objects.filter(object_type=object_type, object_id=object_id)
+    field_files.delete(found)
+    ids = list(found.values_list("pk", flat=True))
     FormEntryValue.objects.filter(entry_id__in=ids).delete()
     FormEntry.objects.filter(pk__in=ids).delete()
 
@@ -160,7 +185,7 @@ def sync_cdata(model, key: str, object_id: int, values: dict | None) -> None:
 
 def cdata_of(model, values: dict) -> dict:
     columns = {f.name for f in model._meta.concrete_fields}
-    return {field.name: text for field, (text, _) in values.items() if field.name in columns}
+    return {field.name: text for field, (text, _) in values.items() if field.name in columns and field.type != "files"}
 
 
 def tickets_of(staff, **filters) -> list[dict]:

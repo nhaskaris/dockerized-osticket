@@ -1,3 +1,4 @@
+import { FileLinks, FilesInput } from './FilesInput'
 import { FormsDialog } from './RecordForms'
 import { useEffect, useState } from 'react'
 import { canManageForms, ownerExportUrl, AuthError, addOrg, addOrgNote, deleteOrgs, fetchOrg, fetchOrgForm, fetchOrgList, orgUsers, saveOrg, type FieldInfo, type OrgList, type OrgPageData } from './api'
@@ -9,7 +10,8 @@ import { SkPage, SkRows } from './Skeleton'
 const bye = () => { location.href = '/scp/login.php' }
 const msg = (e: unknown) => (e instanceof Error ? e.message : t('Something went wrong'))
 
-function FormField({ f, value, onChange }: { f: FieldInfo; value: string; onChange: (v: string) => void }) {
+function FormField({ f, value, onChange }: { f: FieldInfo; value: string; onChange: (v: string | string[]) => void }) {
+  if (f.kind === 'file') return <div className="dfield"><span>{f.label}{f.required && ' *'}</span><FilesInput f={f} onChange={onChange} /></div>
   return (
     <label className="dfield"><span>{f.label}{f.required && ' *'}</span>
       {f.kind === 'memo'
@@ -23,7 +25,7 @@ function FormField({ f, value, onChange }: { f: FieldInfo; value: string; onChan
 
 function AddOrg({ csrf, onClose, onDone }: { csrf: string; onClose: () => void; onDone: (id: number) => void }) {
   const [groups, setGroups] = useState<{ title: string; fields: FieldInfo[] }[] | null>(null)
-  const [vals, setVals] = useState<Record<string, string>>({})
+  const [vals, setVals] = useState<Record<string, string | string[]>>({})
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   useEffect(() => { fetchOrgForm().then((d) => setGroups(d.groups)).catch((e) => (e instanceof AuthError ? bye() : setError(msg(e)))) }, [])
@@ -34,7 +36,7 @@ function AddOrg({ csrf, onClose, onDone }: { csrf: string; onClose: () => void; 
   }
   return (
     <Dialog title={t('Add Organization')} onClose={onClose}>
-      {groups?.map((g) => g.fields.filter((f) => f.editable).map((f) => <FormField key={f.key} f={f} value={vals[f.key] ?? ''} onChange={(v) => setVals({ ...vals, [f.key]: v })} />))}
+      {groups?.map((g) => g.fields.filter((f) => f.editable).map((f) => <FormField key={f.key} f={f} value={String(vals[f.key] ?? '')} onChange={(v) => setVals({ ...vals, [f.key]: v })} />))}
       {error && <p className="error" role="alert">{error}</p>}
       <div className="dfoot">
         <button type="button" className="btn" onClick={onClose}>{t('Cancel')}</button>
@@ -150,9 +152,9 @@ export function OrgList() {
 }
 
 function Settings({ o, onData, onClose }: { o: OrgPageData; onData: (d: OrgPageData) => void; onClose: () => void }) {
-  const [vals, setVals] = useState<Record<string, string>>(() => {
-    const v: Record<string, string> = {}
-    o.groups.forEach((g) => g.fields.forEach((f) => { if (f.editable) v[f.key] = String(f.value ?? '') }))
+  const [vals, setVals] = useState<Record<string, string | string[]>>(() => {
+    const v: Record<string, string | string[]> = {}
+    o.groups.forEach((g) => g.fields.forEach((f) => { if (f.editable) v[f.key] = f.kind === 'file' ? (f.value as string[]) : String(f.value ?? '') }))
     return v
   })
   const [domain, setDomain] = useState(o.domain)
@@ -175,7 +177,7 @@ function Settings({ o, onData, onClose }: { o: OrgPageData; onData: (d: OrgPageD
   return (
     <Dialog title={t('Update Organization')} onClose={onClose}>
       <div className="dscroll">
-        {o.groups.map((g) => g.fields.filter((f) => f.editable).map((f) => <FormField key={f.key} f={f} value={vals[f.key] ?? ''} onChange={(v) => setVals({ ...vals, [f.key]: v })} />))}
+        {o.groups.map((g) => g.fields.filter((f) => f.editable).map((f) => <FormField key={f.key} f={f} value={String(vals[f.key] ?? '')} onChange={(v) => setVals({ ...vals, [f.key]: v })} />))}
         <label className="dfield"><span>{t('Account Manager')}</span>
           <select value={manager} onChange={(e) => setManager(e.target.value)}>
             <option value="">— {t('None')} —</option>
@@ -257,7 +259,7 @@ export function OrgPage({ id }: { id: number }) {
         <section className="card usercard">
           <h2>{t('Profile')}</h2>
           {o.groups.map((g) => (
-            <dl className="fields" key={g.title}>{g.fields.map((f) => <div className="field" key={f.key}><dt>{f.label}</dt><dd className={f.display ? '' : 'faded'}>{f.display || '—'}</dd></div>)}</dl>
+            <dl className="fields" key={g.title}>{g.fields.map((f) => <div className="field" key={f.key}><dt>{f.label}</dt><dd className={f.display ? '' : 'faded'}>{f.held?.length ? <FileLinks f={f} /> : f.display || '—'}</dd></div>)}</dl>
           ))}
         </section>
         <section className="card usercard">

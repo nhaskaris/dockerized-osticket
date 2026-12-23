@@ -1,3 +1,4 @@
+import { FileLinks, FilesInput } from './FilesInput'
 import { useEffect, useState } from 'react'
 import { AuthError, announceChange, changeTicket, fetchFields, fetchOptions, fetchTicket, saveField, type FieldInfo, type FieldsData, type Entry, type Options, type Ticket } from './api'
 import Actions from './Actions'
@@ -145,7 +146,7 @@ function EditableField({ tk, f, onSaved }: { tk: Ticket; f: FieldInfo; onSaved: 
     }
   }
 
-  const shown = f.display || '—'
+  const shown = f.held?.length ? <FileLinks f={f} /> : f.display || '—'
   if (!editing) {
     return (
       <div className="field">
@@ -161,6 +162,7 @@ function EditableField({ tk, f, onSaved }: { tk: Ticket; f: FieldInfo; onSaved: 
     <div className="field editing">
       <dt>{f.label}</dt>
       <dd>
+        {f.kind === 'file' && <FilesInput f={f} onChange={setVal} />}
         {f.kind === 'memo' && <textarea rows={3} value={String(val)} onChange={(e) => setVal(e.target.value)} />}
         {f.kind === 'text' && <input type="text" value={String(val)} onChange={(e) => setVal(e.target.value)} />}
         {f.kind === 'date' && <input type="datetime-local" value={String(val).replace(' ', 'T')} onChange={(e) => setVal(e.target.value.replace('T', ' '))} />}

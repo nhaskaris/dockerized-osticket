@@ -32,7 +32,7 @@ from osticket.models import (
     Ticket,
 )
 
-from . import actions, create, fields, files, richtext, syslog
+from . import actions, create, directory, field_files, fields, files, richtext, syslog
 from .actions import core_config
 from .permissions import _perms
 from .problems import Problem
@@ -328,6 +328,7 @@ def delete(task: Task, comments: str, staff: Staff) -> None:
     ThreadReferral.objects.filter(thread=thread).delete()
     ThreadEvent.objects.filter(thread=thread).update(thread=None)
     Thread.objects.filter(pk=thread.pk).delete()
+    field_files.delete(FormEntry.objects.filter(object_type=OBJECT, object_id=task.pk))
     form_ids = list(FormEntry.objects.filter(object_type=OBJECT, object_id=task.pk).values_list("pk", flat=True))
     FormEntryValue.objects.filter(entry_id__in=form_ids).delete()
     FormEntry.objects.filter(pk__in=form_ids).delete()
@@ -396,7 +397,8 @@ def open_task(staff: Staff, *, ticket: Ticket | None, title: str, description: s
 
 def _editable(field: FormField) -> bool:
     flags = field.flags or 0
-    return bool(flags & fields.AGENT_VIEW and flags & fields.AGENT_EDIT) and field.type != "thread" and field.type in fields.KINDS
+    known = field.type in fields.KINDS or field.type == "files"
+    return bool(flags & fields.AGENT_VIEW and flags & fields.AGENT_EDIT) and field.type != "thread" and known
 
 
 def _form_entries(task: Task):
@@ -410,7 +412,8 @@ def field_groups(task: Task) -> list[dict]:
     groups: dict[int, dict] = {}
     for entry, field, value in _form_entries(task):
         if _editable(field):
-            groups.setdefault(entry.pk, {"title": entry.form.title, "fields": []})["fields"].append(fields._custom(field, value, True))
+            info = field_files.with_urls(fields._custom(field, value, True), f"/api/v1/tasks/{task.pk}")
+            groups.setdefault(entry.pk, {"title": entry.form.title, "fields": []})["fields"].append(info)
     return list(groups.values())
 
 
@@ -423,6 +426,12 @@ def update_fields(task: Task, values: dict, note: str, staff: Staff) -> None:
     changes = {}
     for key, value in values.items():
         entry, field, current = known[key]
+        if field.type == "files":
+            old = (current.value if current else None) or ""
+            if directory.store_files(entry, field, value):
+                new = FormEntryValue.objects.get(entry=entry, field=field).value
+                changes[key] = [old, new]
+            continue
         text, stored_id = fields.convert(field, value)
         old = current.value if current else None
         if (old or "") == text:
