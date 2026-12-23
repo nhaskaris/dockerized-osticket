@@ -200,7 +200,8 @@ class Handoff(APIView):
         if time.time() - int(session.get("login_at", 0)) > self.MAX_AGE:
             raise Problem(403, "sign-in-too-old", "Sign in again.")
         staff = request.user.staff
-        return Response({"staff_id": staff.pk, "username": staff.username})
+        checked = any("agent" in c.get("scopes", []) for c in plugins.challenges())
+        return Response({"staff_id": staff.pk, "username": staff.username, "bot_checked": checked})
 
 
 class SessionCurrent(APIView):

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { t } from './i18n'
 import { ApiError, get, go, post, url, type FormField, type Group } from './capi'
 import { Attach, Errors, Field, Message, Raw, Spinner, startValues, useNotify, useSession } from './PortalUi'
+import { useChallenge } from './Challenge'
 
 type Info = {
   topics: { id: number; name: string }[]; need: null | 'login' | 'lookup'; contact: FormField[]; captcha: boolean; richText: boolean
@@ -29,6 +30,7 @@ export function OpenTicket() {
   const [busy, setBusy] = useState(false)
   const [done, setDone] = useState<string | null>(null)
   const notify = useNotify()
+  const check = useChallenge('guest_ticket')
 
   useEffect(() => {
     get<Info>('openinfo').then((x) => {
@@ -77,7 +79,7 @@ export function OpenTicket() {
     for (const f of [...info.contact, ...(form?.subject ? [form.subject] : [])])
       if (['email', 'name', 'phone', 'subject'].includes(f.name)) fields[f.name] = String(vals[f.id] ?? '')
     try {
-      const r = await post<{ id: number; signedIn: boolean; thanks?: string }>('open', { topicId: topic, fields, contactIds: info.contact.map((f) => f.id), [info.richText ? 'html' : 'text']: html, captcha }, files)
+      const r = await post<{ id: number; signedIn: boolean; thanks?: string }>('open', { topicId: topic, fields, contactIds: info.contact.map((f) => f.id), [info.richText ? 'html' : 'text']: html, captcha, challenge: check.token() }, files)
       if (r.signedIn) { go(url(`tickets.php?id=${r.id}`)); return }
       setDone(r.thanks ?? '')
       window.scrollTo(0, 0)
@@ -86,6 +88,7 @@ export function OpenTicket() {
         // errors come keyed by field id or name: show them at the fields
         setErrors(x.errors); setMessage(x.message)
         setCaptchaN(captchaN + 1)
+        check.reset()
       } else setMessage(t('Something went wrong'))
     } finally { setBusy(false) }
   }
@@ -155,6 +158,7 @@ export function OpenTicket() {
             )}
           </div>
         </div>
+        {!sess.user && check.widget}
         <div className="form-actions" style={{ marginTop: 20 }}>
           <button type="submit" className="btn-primary" disabled={busy || !topic}>{t('Create Ticket')}</button>{' '}
           <button type="reset" className="btn-secondary" onClick={() => { setHtml(''); setFiles([]); setTopic(0); setPath([]); setSearch(''); setErrors({}); setMessage('') }}>{t('Reset')}</button>

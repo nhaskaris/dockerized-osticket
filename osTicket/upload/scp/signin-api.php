@@ -119,11 +119,6 @@ if ($route === 'handoff') {
     // The Django backend has already checked the password (or the directory, or the single sign-on) and the second
     // factor. Ask it, with the browser's own session cookie, who that is, and give that agent a classic panel session.
     si_post();
-    $challenge = array('scope' => 'agent', 'error' => null);
-    if (!empty($_POST['password-step']))  // the bot check guards the password form only: single sign-on has none
-        Signal::send('login.challenge.verify', null, $challenge);
-    if ($challenge['error'])
-        si_json(array('message' => $challenge['error']), 401);
     $raw = isset($_SERVER['HTTP_COOKIE']) ? $_SERVER['HTTP_COOKIE'] : '';
     if (!preg_match('/(?:^|;\s*)ost_api_session=([^;\s]+)/', $raw, $m))
         si_json(array('message' => __('Invalid login'), 'reload' => true), 401);
@@ -141,6 +136,12 @@ if ($route === 'handoff') {
     $who = $code === 200 ? json_decode((string) $body, true) : null;
     if (!is_array($who) || empty($who['staff_id']))
         si_json(array('message' => __('Invalid login'), 'reload' => true), $code === 403 ? 403 : 401);
+    // the bot check guards the password form only, and a token can be checked once: not again when Django did
+    $challenge = array('scope' => 'agent', 'error' => null);
+    if (!empty($_POST['password-step']) && empty($who['bot_checked']))
+        Signal::send('login.challenge.verify', null, $challenge);
+    if ($challenge['error'])
+        si_json(array('message' => $challenge['error']), 401);
     $staff = StaffSession::lookup((int) $who['staff_id']);
     $bk = $staff ? StaffAuthenticationBackend::getBackend($staff->backend ?: 'local') : null;
     if (!$staff || !$staff->isActive() || !$bk)

@@ -549,8 +549,8 @@ The request limits count per worker process (three of them), not across all.
 - **Handoff to the classic panel** (`GET /auth/handoff`, PHP `signin-api.php?r=handoff`): the React sign-in now signs in to Django
   only (password, LDAP, single sign-on, second factor, forced password change, two-factor setup) and then asks PHP to open its own
   session. PHP calls Django from the web container with the browser's own `ost_api_session` cookie; Django names the agent only
-  when nothing is pending. PHP then logs that agent in without a second PHP code. The bot check (Turnstile) is still verified
-  by the handoff for the password form. Django's own password sign-in has no bot check, only its throttle: a gap to close.
+  when nothing is pending. PHP then logs that agent in without a second PHP code. The handoff checks the PHP bot check for the password
+  form only when Django's own plugin did not already (`bot_checked`).
   Without a Django session (backend down, an agent Django cannot sign in) the old PHP password sign-in is used.
   Sign-in, its texts (`GET /auth/config`) and logout also work with no PHP at all: the handoff is then skipped.
 
@@ -574,7 +574,7 @@ The PHP plugins rewritten for this format. Pack one with `python -m osticket_plu
 | `audit` | writes to the existing `ost_audit` table (made by the PHP plugin); no screens or CSV export yet; views are not recorded |
 | `password-policy` | can only be stricter than the built-in rules (12 characters and more) |
 | `passthru` | the proxy must send the user name and a shared secret; `POST auth/sessions/passthru` or `portal/sessions/passthru` |
-| `turnstile`, `recaptcha` | sign-in and guest tickets expect the widget's answer as `challenge`; screens read `GET auth/challenges`. **No screen draws the widget yet: enabling one now blocks password sign-in through the API.** |
+| `turnstile`, `recaptcha` | one setting per form: agent and user sign-in, guest ticket, registration, password reset (both sides), status subscription. The React screens read `GET auth/challenges` and send the answer as `challenge`. If both are enabled, only one passes: use one. |
 | `storage-fs` | the folder must be mounted into the backend container (it runs read-only) |
 | `storage-s3` | keys and folders as the PHP plugin wrote them |
 | `project-head-sync` | the e-mail text is a setting |

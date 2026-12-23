@@ -36,7 +36,7 @@ def verify(draft):
 
 @challenge
 def widget(settings):
-    scopes = [kind for kind in ("agent", "user", "guest_ticket") if asked(settings, kind)]
+    scopes = [kind for kind in ("agent", "user", "guest_ticket", "register", "reset", "status") if asked(settings, kind)]
     if scopes:
         return {"type": "turnstile", "site_key": settings["site_key"].strip(), "scopes": scopes,
                 "script": "https://challenges.cloudflare.com/turnstile/v0/api.js", "theme": settings.get("theme") or "auto"}

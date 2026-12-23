@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { t } from './i18n'
 import { ApiError, get, here, post } from './capi'
 import { Html } from './Html'
+import { useChallenge } from './Challenge'
 import { Link, Spinner } from './PortalUi'
 
 type Issue = {
@@ -65,6 +66,7 @@ function Subscribe({ issue, services, error, setError, onDone }: { issue: number
   const [challenge, setChallenge] = useState('')
   const [busy, setBusy] = useState(false)
   const form = useRef<HTMLFormElement>(null)
+  const check = useChallenge('status')
   useEffect(() => { get<{ challenge: string }>('statuschallenge').then((x) => setChallenge(x.challenge)).catch(() => undefined) }, [])
   const fid = `sub-email-${issue}`
   const submit = async (e: FormEvent) => {
@@ -72,9 +74,9 @@ function Subscribe({ issue, services, error, setError, onDone }: { issue: number
     const extra: Record<string, string> = {}
     if (form.current) for (const [k, v] of new FormData(form.current).entries()) if (typeof v === 'string' && !['email', 'services'].includes(k)) extra[k] = v
     try {
-      const r = await post<{ message: string }>('statussubscribe', { email, issue, services: picked, ...extra })
+      const r = await post<{ message: string }>('statussubscribe', { email, issue, services: picked, challenge: check.token(), ...extra })
       onDone(r.message)
-    } catch (x) { setError(x instanceof ApiError ? x.message : t('Something went wrong')) } finally { setBusy(false) }
+    } catch (x) { check.reset(); setError(x instanceof ApiError ? x.message : t('Something went wrong')) } finally { setBusy(false) }
   }
   return (
     <form ref={form} className="status-subscribe" onSubmit={submit}>
@@ -86,7 +88,7 @@ function Subscribe({ issue, services, error, setError, onDone }: { issue: number
           {services.map((s) => <label key={s.id}><input type="checkbox" checked={picked.includes(s.id)} onChange={(e) => setPicked(e.target.checked ? [...picked, s.id] : picked.filter((x) => x !== s.id))} /> {s.name}</label>)}
         </fieldset>
       )}
-      {challenge && <Html html={challenge} />}
+      {check.widget ?? (challenge && <Html html={challenge} />)}
       <div className="row">
         <input id={fid} type="email" required maxLength={255} autoComplete="email" placeholder={t('you@example.com')} value={email} onChange={(e) => setEmail(e.target.value)} />
         <button type="submit" disabled={busy}>{t('Subscribe')}</button>

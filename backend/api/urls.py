@@ -115,7 +115,7 @@ urlpatterns = [
     path("portal/tickets/<int:ticket_id>/attachments/<int:attachment_id>", portal_tickets.TicketAttachment.as_view(),
          name="portal-ticket-attachment"),
     path("portal/status", portal_status.Status.as_view(), name="portal-status"),
-    path("portal/status/challenge", portal_status.Challenge.as_view(), name="portal-status-challenge"),
+    path("portal/status/challenge", plugin_signin.Challenges.as_view(), name="portal-status-challenge"),
     path("portal/status/subscriptions", portal_status.Subscriptions.as_view(), name="portal-status-subscriptions"),
     path("portal/status/subscriptions/<str:token>", portal_status.Subscription.as_view(), name="portal-status-subscription"),
     path("portal/status/heartbeat/<str:token>", portal_status.Heartbeat.as_view(), name="portal-status-heartbeat"),

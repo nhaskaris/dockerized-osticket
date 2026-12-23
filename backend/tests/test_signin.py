@@ -469,7 +469,7 @@ def test_the_handoff_names_the_signed_in_agent_only_when_nothing_is_pending(worl
     c = anonymous()
     assert c.get("/api/v1/auth/handoff").status_code == 401
     sign_in(c)
-    assert c.get("/api/v1/auth/handoff").json() == {"staff_id": world["sam"].pk, "username": "sam"}
+    assert c.get("/api/v1/auth/handoff").json() == {"staff_id": world["sam"].pk, "username": "sam", "bot_checked": False}
     Staff.objects.filter(pk=world["sam"].pk).update(change_passwd=True)
     c2 = anonymous()
     sign_in(c2)

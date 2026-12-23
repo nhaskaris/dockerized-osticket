@@ -1,3 +1,4 @@
+import { useChallenge } from './Challenge'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { t } from './i18n'
 import { Html } from './Html'
@@ -151,6 +152,7 @@ function Login({ cfg, reload }: { cfg: Config; reload: () => void }) {
   const [sso, setSso] = useState<SsoProvider[]>([])
   useEffect(() => { void djangoProviders().then(setSso) }, [])
   const [djCode, setDjCode] = useState('')
+  const check = useChallenge('agent')
 
   // what PHP answered to the password (or its own code)
   function afterPhp(body: Reply & Partial<Config>, form?: HTMLFormElement | null): boolean {
@@ -174,12 +176,13 @@ function Login({ cfg, reload }: { cfg: Config; reload: () => void }) {
     try {
       const values = Object.fromEntries(new FormData(form) as unknown as Iterable<[string, string]>)
       const fields = { ...values, passwd: '' }
-      const via = second ? { error: '' } : await djangoSignIn(values.userid ?? '', values.passwd ?? '')
+      const via = second ? { error: '' } : await djangoSignIn(values.userid ?? '', values.passwd ?? '', check.token())
       if (via === 'code') {
         setDj(fields); setMsg(t('Enter the verification code from your two-factor method.')); setBad(false); setBusy(false)
         return
       }
       if (via === 'ok') { setDone(fields); return }
+      if (!second) check.reset() // a token is good for one try
       if (!csrf) { // no classic panel to try
         setMsg(via.error ? t(via.error) : t('Something went wrong')); setBad(true); setShake(true); setBusy(false)
         const pw = form.elements.namedItem('passwd') as HTMLInputElement
@@ -232,7 +235,7 @@ function Login({ cfg, reload }: { cfg: Config; reload: () => void }) {
           <>
             <Field icon="user" type="text" name="userid" placeholder={t('Email or Username')} aria-label={t('Email or Username')} autoComplete="username" autoFocus autoCorrect="off" autoCapitalize="off" required />
             <Field icon="lock" reveal type="password" name="passwd" maxLength={128} placeholder={t('Password')} aria-label={t('Password')} autoComplete="current-password" required />
-            {cfg.challenge && <Html html={cfg.challenge} className="signin-challenge" />}
+            {check.widget ?? (cfg.challenge && <Html html={cfg.challenge} className="signin-challenge" />)}
             <div className="signin-actions">
               <button className="signin-btn" type="submit" disabled={busy}>{busy ? <><span className="signin-spin" aria-hidden="true" /> {t('Verifying')}</> : t('Log In')}</button>
               {reset && cfg.allowReset && <a href="#/reset" className="signin-forgot">{t('Forgot My Password')}</a>}
@@ -256,18 +259,19 @@ function ResetRequest({ cfg }: { cfg: Config }) {
   const [msg, setMsg] = useState(t('Enter your username or email address below'))
   const [bad, setBad] = useState(false)
   const [busy, setBusy] = useState(false)
+  const check = useChallenge('reset')
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     setBusy(true)
     const form = e.currentTarget
     try {
-      if (await djangoResetMail(String(new FormData(form).get('userid')))) setSent(true)
+      if (await djangoResetMail(String(new FormData(form).get('userid')), check.token())) setSent(true)
       else {
         const { body } = await call('resetmail', cfg.csrf, form)
         if (body.status === 'sent') setSent(true)
         else { setMsg(body.message || t('Something went wrong')); setBad(true) }
       }
-    } catch (x) { setMsg(x instanceof Error && x.message ? t(x.message) : t('Something went wrong')); setBad(true) }
+    } catch (x) { setMsg(x instanceof Error && x.message ? t(x.message) : t('Something went wrong')); setBad(true); check.reset() }
     setBusy(false)
   }
   if (!cfg.allowReset) return <><Callout bad>{t('Password resets are disabled')}</Callout><a className="signin-btn" href="#/login">{t('Log In')}</a></>
@@ -283,6 +287,7 @@ function ResetRequest({ cfg }: { cfg: Config }) {
       <Callout bad={bad}>{msg}</Callout>
       <form onSubmit={submit}>
         <Field icon="mail" type="text" name="userid" placeholder={t('Email or Username')} aria-label={t('Email or Username')} autoFocus autoCorrect="off" autoCapitalize="off" required />
+        {check.widget}
         <div className="signin-actions"><a href="#/login">{t('Back to Log In')}</a><button className="signin-btn" type="submit" disabled={busy}>{t('Send Email')}</button></div>
       </form>
     </>

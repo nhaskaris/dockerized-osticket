@@ -262,6 +262,7 @@ class Accounts(PortalView):
         limit = Limit(request, "register")
         limit.check()
         limit.strike()
+        plugins.sign_in_check(request, "register", data["email"])
         email, name = clean_email(data["email"]), clean_name(data["name"])
         if data["timezone"] and data["timezone"] not in zoneinfo.available_timezones():
             raise invalid("timezone", "Unknown time zone")
@@ -313,6 +314,7 @@ class PasswordResets(PortalView):
         if not switched_on("allow_pw_reset", "1"):
             raise Problem(403, "forbidden", "Password resets are disabled")
         username = validated(ResetRequestInput, request)["username"].strip()
+        plugins.sign_in_check(request, "reset", username)
         limit = Limit(request, f"reset:{username}")
         limit.check()
         limit.strike()

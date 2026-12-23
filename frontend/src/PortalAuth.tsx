@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { t } from './i18n'
 import { ApiError, get, go, post, url, setCsrf, here, resetInfo, type FormField, type Group } from './capi'
 import { Html } from './Html'
+import { useChallenge } from './Challenge'
 import { Errors, Field, Link, Raw, Spinner, startValues, useNotify, useSession } from './PortalUi'
 
 // the extra inputs a bot check adds to a form (its answer), sent along with the typed ones
@@ -15,6 +16,7 @@ type LoginInfo = { title: string; body: string; message: string; challenge: stri
 
 // ---- ticket look-up: email address and ticket number
 export function Lookup() {
+  const check = useChallenge('user')
   const sess = useSession()
   const [info, setInfo] = useState<LoginInfo | null>(null)
   const q = here().q
@@ -29,10 +31,11 @@ export function Lookup() {
   const submit = async (e: FormEvent) => {
     e.preventDefault(); setBusy(true); setError(''); setSent('')
     try {
-      const r = await post<{ status: string; redirect?: string; message?: string }>('login', { lemail: email, lticket: number, ...extras(form.current, ['lemail', 'lticket']) })
+      const r = await post<{ status: string; redirect?: string; message?: string }>('login', { lemail: email, lticket: number, challenge: check.token(), ...extras(form.current, ['lemail', 'lticket']) })
       if (r.status === 'ok' && r.redirect) location.href = r.redirect
-      else setSent(r.message ?? '')
-    } catch (x) { setError(x instanceof ApiError ? x.message : t('Something went wrong')); try { (window as unknown as { stTurnstileReset?: () => void }).stTurnstileReset?.() } catch { /* no bot check */ } }
+      else { check.reset(); setSent(r.message ?? '') }
+    } catch (x) { setError(x instanceof ApiError ? x.message : t('Something went wrong')); try { (window as unknown as { stTurnstileReset?: () => void }).stTurnstileReset?.() } catch { /* no bot check */ }
+      check.reset() }
     finally { setBusy(false) }
   }
   return (
@@ -53,7 +56,7 @@ export function Lookup() {
             <label htmlFor="ticketno">{t('Ticket Number')}</label>
             <input id="ticketno" type="text" name="lticket" placeholder={t('e.g. 051243')} value={number} onChange={(e) => setNumber(e.target.value)} className="nowarn" />
           </div>
-          {info.challenge && <Html html={info.challenge} />}
+          {check.widget ?? (info.challenge && <Html html={info.challenge} />)}
           <button type="submit" className="btn-primary" disabled={busy}>{sess.verifyEmail ? t('Email Access Link') : t('View Ticket')}</button>
         </form>
       </div>
@@ -63,6 +66,7 @@ export function Lookup() {
 
 // ---- sign in
 export function Login() {
+  const check = useChallenge('user')
   const sess = useSession()
   const [info, setInfo] = useState<LoginInfo | null>(null)
   const q = here().q
@@ -78,12 +82,13 @@ export function Login() {
   const submit = async (e: FormEvent) => {
     e.preventDefault(); setBusy(true); setError('')
     try {
-      const r = await post<{ redirect: string; csrf: string }>('login', { luser: user, lpasswd: pass, ...extras(form.current, ['luser', 'lpasswd']) })
+      const r = await post<{ redirect: string; csrf: string }>('login', { luser: user, lpasswd: pass, challenge: check.token(), ...extras(form.current, ['luser', 'lpasswd']) })
       setCsrf(r.csrf)
       location.href = r.redirect
     } catch (x) {
       if (x instanceof ApiError) { setError(x.message); setReset(true) } else setError(t('Something went wrong'))
       try { (window as unknown as { stTurnstileReset?: () => void }).stTurnstileReset?.() } catch { /* no bot check */ }
+      check.reset()
     } finally { setBusy(false) }
   }
   return (
@@ -100,7 +105,7 @@ export function Login() {
             <label htmlFor="passwd">{t('Password')}</label>
             <input id="passwd" placeholder={t('Enter password')} type="password" name="lpasswd" maxLength={128} value={pass} onChange={(e) => setPass(e.target.value)} className="nowarn" autoComplete="current-password" />
           </div>
-          {info.challenge && <Html html={info.challenge} />}
+          {check.widget ?? (info.challenge && <Html html={info.challenge} />)}
           <button type="submit" className="btn-primary" disabled={busy}>{t('Sign In')}</button>
         </form>
         {info.external.length > 0 && (
@@ -148,6 +153,7 @@ export function Register() {
   const [done, setDone] = useState<{ title: string; html: string } | null>(null)
   const [thanks, setThanks] = useState<{ title: string; html: string } | null>(null)
   const confirmed = q.has('confirmed')
+  const check = useChallenge('register')
   useEffect(() => {
     if (confirmed) { get<{ title: string; html: string }>('accountconfirmed').then(setThanks).catch(() => go(url('index.php'), true)); return }
     get<Reg>('register').then((x) => {
@@ -164,11 +170,12 @@ export function Register() {
   const submit = async (e: FormEvent) => {
     e.preventDefault(); setBusy(true); setErrors({}); setMessage('')
     try {
-      const body = { do: d.import ? 'import' : 'create', import_token: d.import?.token, timezone: zone, fields: { ...vals, ...Object.fromEntries(d.fields.filter((f) => ['email', 'name', 'phone'].includes(f.name)).map((f) => [f.name, vals[f.id]])) } }
+      const body = { challenge: check.token(), do: d.import ? 'import' : 'create', import_token: d.import?.token, timezone: zone, fields: { ...vals, ...Object.fromEntries(d.fields.filter((f) => ['email', 'name', 'phone'].includes(f.name)).map((f) => [f.name, vals[f.id]])) } }
       const r = await post<{ ok?: boolean; redirect?: string; title: string; html: string }>('register', body)
       if (r.redirect) { location.href = r.redirect; return }
       setDone({ title: r.title, html: r.html })
     } catch (x) {
+      check.reset()
       if (x instanceof ApiError) { setErrors(x.errors); setMessage(x.message) } else setMessage(t('Something went wrong'))
     } finally { setBusy(false) }
   }
@@ -194,6 +201,7 @@ export function Register() {
               ? <div className="input-group"><label>{t('Login With')}:</label><div style={{ padding: '12px 15px', background: '#f7fafc', borderRadius: 6 }}>{d.import.backend}</div></div>
               : <div className="input-group">{t('Confirm your email address to set your password.')}</div>}
           </div>
+          {check.widget}
           <div className="button-group">
             <button type="submit" className="btn-primary" disabled={busy}>{t('Register')}</button>
             <button type="button" className="btn-secondary" onClick={() => go(url('index.php'))}>{t('Cancel')}</button>
@@ -338,6 +346,7 @@ export function PwReset() {
   const [password, setPassword] = useState('')
   const [again, setAgain] = useState('')
   const [needsPassword, setNeedsPassword] = useState(false)
+  const check = useChallenge('reset')
   useEffect(() => { if (token) resetInfo(token).then((x) => setNeedsPassword(x.needsPassword)).catch((e) => setError(e instanceof ApiError ? e.message : '')) }, [token])
   const submit = async (e: FormEvent) => {
     e.preventDefault(); setError('')
@@ -348,10 +357,10 @@ export function PwReset() {
         const r = await post<{ redirect: string }>('pwreset', { userid, token, ...(needsPassword ? { password } : {}) })
         location.href = r.redirect
       } else {
-        await post('pwsend', { userid })
+        await post('pwsend', { userid, challenge: check.token() })
         setSent(true)
       }
-    } catch (x) { setError(x instanceof ApiError ? x.message : t('Something went wrong')); setMessage('') } finally { setBusy(false) }
+    } catch (x) { setError(x instanceof ApiError ? x.message : t('Something went wrong')); setMessage(''); check.reset() } finally { setBusy(false) }
   }
   if (sent) {
     return (
@@ -377,6 +386,7 @@ export function PwReset() {
               <div className="input-group"><label htmlFor="passwd1">{t('New Password')}</label><input id="passwd1" type="password" maxLength={128} value={password} autoComplete="new-password" onChange={(e) => setPassword(e.target.value)} /></div>
               <div className="input-group"><label htmlFor="passwd2">{t('Confirm New Password')}</label><input id="passwd2" type="password" maxLength={128} value={again} autoComplete="new-password" onChange={(e) => setAgain(e.target.value)} /></div>
             </>)}
+          {!token && check.widget}
           <button type="submit" className="btn-primary" disabled={busy}>{token ? t('Login') : t('Send Email')}</button>
         </form>
       </div>

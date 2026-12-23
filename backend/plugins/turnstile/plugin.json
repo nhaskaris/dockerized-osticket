@@ -1,8 +1,8 @@
 {
   "id": "turnstile",
   "name": "Cloudflare Turnstile",
-  "version": "1.0",
-  "description": "A Cloudflare Turnstile check before a password is tried and before a guest opens a ticket.",
+  "version": "1.1",
+  "description": "A Cloudflare Turnstile check on the sign-in, registration, password reset, status subscription and guest ticket forms.",
   "settings": [
     {
       "key": "site_key",
@@ -43,6 +43,24 @@
       "key": "scope_guest_ticket",
       "type": "bool",
       "label": "Ask when a guest opens a ticket",
+      "default": true
+    },
+    {
+      "key": "scope_register",
+      "type": "bool",
+      "label": "Ask on registration",
+      "default": true
+    },
+    {
+      "key": "scope_reset",
+      "type": "bool",
+      "label": "Ask on password reset",
+      "default": true
+    },
+    {
+      "key": "scope_status",
+      "type": "bool",
+      "label": "Ask when subscribing to the system status",
       "default": true
     }
   ]

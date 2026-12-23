@@ -14,7 +14,7 @@ from rest_framework.views import APIView
 
 from osticket.models import Issue, IssueService, IssueSubscriber, IssueUpdate, Service
 
-from . import issues
+from . import issues, plugins
 from .admin_common import validated
 from .mail.system import base_url
 from .portal import PortalView
@@ -114,14 +114,6 @@ class Status(PortalView):
         }
 
 
-class Challenge(PortalView):
-    """The bot check of the subscribe form came from a plugin; there is none here yet."""
-
-    def get(self, request):
-        _public()
-        return Response({"challenge": ""})
-
-
 class SubscribeInput(serializers.Serializer):
     email = serializers.CharField(max_length=255)
     issue_id = serializers.IntegerField(required=False, min_value=0, default=0)
@@ -138,6 +130,7 @@ class Subscriptions(PortalView):
         limit = Limit(request, "status-subscribe")
         limit.check()
         limit.strike()
+        plugins.sign_in_check(request, "status", email)
         names = dict(Service.objects.values_list("pk", "name"))
         if data["issue_id"]:
             issue = Issue.objects.filter(pk=data["issue_id"]).first()

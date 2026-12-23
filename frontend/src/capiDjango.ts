@@ -124,7 +124,7 @@ const GET: Record<string, (p: Params) => Promise<Any>> = {
   kbcat: async (p) => { const d = await call('GET', `/kb/categories/${p.cid}`); return { ...d, hasChildren: d.has_children } },
   faq: async (p) => { const d = await call('GET', `/kb/faqs/${p.id}`); return { ...d, updated: date(d.updated) } },
   status,
-  statuschallenge: () => call('GET', '/status/challenge'),
+  statuschallenge: async () => ({ challenge: '' }),
   tickets: async (p) => {
     const q = new URLSearchParams()
     for (const [k, v] of Object.entries(p)) if (v) q.set(k === 'p' ? 'page' : k, String(v))
@@ -193,7 +193,7 @@ async function open(data: Any, files: File[]) {
   const contactIds = new Set(known.filter((f) => f.name && !['subject', 'name', 'email'].includes(f.name) && data.contactIds?.includes(f.id)).map((f) => f.id))
   const contact = Object.fromEntries(Object.entries(rest).filter(([k]) => contactIds.has(k)))
   const fields = Object.fromEntries(Object.entries(rest).filter(([k]) => !contactIds.has(k)))
-  const body: Record<string, unknown> = { topic_id: data.topicId || 0, subject: own.subject ?? '', name: own.name ?? '', email: own.email ?? '', contact, fields, captcha: data.captcha ?? '' }
+  const body: Record<string, unknown> = { topic_id: data.topicId || 0, subject: own.subject ?? '', name: own.name ?? '', email: own.email ?? '', contact, fields, captcha: data.captcha ?? '', challenge: data.challenge ?? '' }
   if (data.html !== undefined) body.html = data.html
   else body.text = data.text ?? ''
   try {
@@ -225,14 +225,14 @@ const POST: Record<string, (d: Any, files: File[]) => Promise<Any>> = {
   },
   ticketedit: (d) => call('PATCH', `/tickets/${d.id}`, { fields: d.fields }),
   login: async (d) => {
-    const body = 'luser' in d ? { username: d.luser, password: d.lpasswd } : { email: d.lemail, number: d.lticket }
+    const body = { ...('luser' in d ? { username: d.luser, password: d.lpasswd } : { email: d.lemail, number: d.lticket }), challenge: d.challenge ?? '' }
     const r = await call('POST', '/sessions', body)
     if (r.status === 'link') return { status: 'link', message: t(r.message) }
     return { status: 'ok', redirect: url(r.ticket_id ? `tickets.php?id=${r.ticket_id}` : 'tickets.php'), csrf: '' }
   },
   register: async (d) => {
     const { own, rest } = split(d.fields, ['name', 'email'])
-    const r = await call('POST', '/accounts', { name: own.name ?? '', email: own.email ?? '', fields: rest, timezone: d.timezone ?? '' })
+    const r = await call('POST', '/accounts', { name: own.name ?? '', email: own.email ?? '', fields: rest, timezone: d.timezone ?? '', challenge: d.challenge ?? '' })
     return { ok: true, title: r.title, html: r.html }
   },
   profile: async (d) => {
@@ -247,13 +247,13 @@ const POST: Record<string, (d: Any, files: File[]) => Promise<Any>> = {
     return { ok: true }
   },
   emailchange: (d) => call('PUT', '/me/email', d.do === 'confirm' ? { user: Number(d.user), token: d.token } : { email: d.email, password: d.password }),
-  pwsend: (d) => call('POST', '/password-resets', { username: d.userid }),
+  pwsend: (d) => call('POST', '/password-resets', { username: d.userid, challenge: d.challenge ?? '' }),
   pwreset: async (d) => {
     const r = await call('PUT', `/password-resets/${encodeURIComponent(d.token)}`, { username: d.userid, new_password: d.password ?? '' })
     return { redirect: url(r.activated ? 'tickets.php' : 'profile.php') }
   },
   statussubscribe: async (d) => {
-    const r = await call('POST', '/status/subscriptions', { email: d.email, issue_id: d.issue || 0, services: d.services })
+    const r = await call('POST', '/status/subscriptions', { email: d.email, issue_id: d.issue || 0, services: d.services, challenge: d.challenge ?? '' })
     return { ok: true, message: t(r.message) }
   },
 }

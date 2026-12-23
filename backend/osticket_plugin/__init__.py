@@ -21,7 +21,7 @@ CHECKS = {
     "ticket.before_create": "A ticket is about to be opened: change its subject, or refuse it",
     "reply.before_post": "An agent's reply is about to be posted: refuse it",
     "password.before_set": "Someone chooses a new password: refuse it",
-    "sign_in.before": "Someone tries to sign in, or a guest opens a ticket: refuse it (captcha)",
+    "sign_in.before": "A sign-in, registration, password reset, subscription or guest ticket is about to be tried: refuse it (captcha)",
     "sign_in.after": "The password was right: ask for a new one",
 }
 
@@ -131,7 +131,7 @@ class PasswordDraft(_Refusable):
 
 @dataclass
 class SignInDraft(_Refusable):
-    kind: str  # "agent", "user" or "guest_ticket"
+    kind: str  # "agent", "user", "guest_ticket", "register", "reset" or "status"
     username: str
     ip: str
     token: str  # what the challenge widget produced

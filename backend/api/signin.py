@@ -17,7 +17,7 @@ from rest_framework.views import APIView
 
 from osticket.models import Config, Staff
 
-from . import syslog, throttle, twofa
+from . import plugins, syslog, throttle, twofa
 from .auth import enforce_csrf, fingerprint, sign_in
 from .clientip import client_ip
 from .mail import system
@@ -103,6 +103,7 @@ class PasswordResets(APIView):
         if not resets_allowed():
             raise Problem(403, "forbidden", "Password resets are disabled")
         username = data.validated_data["username"].strip()
+        plugins.sign_in_check(request, "reset", username)
         started = time.monotonic()
         maximum, _window, found = _limits(request, f"reset:{username}", strike=True)
         if throttle.over_limit(found, maximum):

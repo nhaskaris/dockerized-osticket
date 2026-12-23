@@ -17,6 +17,7 @@ from osticket.models import Form, FormField, List, ListItem, ThreadCollaborator
 from osticket_plugin import loading, manifest, testing
 from tests import factories as f
 from tests.test_api_ticket_more import ALL, login, role
+from tests.test_portal_account import config
 from tests.test_portal_open import topic  # noqa: F401
 
 PASSWORD = f.PASSWORD
@@ -153,6 +154,21 @@ def test_captcha_guards_the_sign_in(w, monkeypatch):
     assert shown[0]["site_key"] == "site" and "secret" not in json.dumps(shown)
     refused = anonymous.post("/api/v1/auth/sessions", {"username": "ann", "password": PASSWORD}, format="json")
     assert refused.status_code == 422 and refused.json()["type"].endswith("refused-by-plugin")
+
+
+@pytest.mark.django_db
+def test_captcha_guards_every_public_form(w):
+    config(client_registration="public", allow_pw_reset="1")
+    install(w["c"], "turnstile", {"site_key": "site", "secret_key": "secret"})
+    anonymous = APIClient()
+    scopes = anonymous.get("/api/v1/auth/challenges").data["challenges"][0]["scopes"]
+    assert scopes == ["agent", "user", "guest_ticket", "register", "reset", "status"]
+    for path, body in (("portal/accounts", {"name": "New Person", "email": "new@example.org"}),
+                       ("portal/password-resets", {"username": "new@example.org"}),
+                       ("auth/password-resets", {"username": "ann"}),
+                       ("portal/status/subscriptions", {"email": "new@example.org"})):
+        refused = anonymous.post(f"/api/v1/{path}", body, format="json")
+        assert refused.status_code == 422 and refused.json()["type"].endswith("refused-by-plugin"), (path, refused.content)
 
 
 @pytest.mark.django_db

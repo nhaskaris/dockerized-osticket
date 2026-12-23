@@ -118,7 +118,8 @@ reply.posted, message.posted and note.posted), `event.log` (a logger). For `acti
 `draft.subject` (may be changed for ticket.before_create), `draft.message`, `draft.requester_name`,
 `draft.requester_email`, `draft.source`, `draft.topic`, `draft.settings`, `draft.log`, `draft.refuse(reason)`.
 The reason is shown to the person, so write it for them.
-`password.before_set` gets `password`, `username`; `sign_in.before` gets `kind`, `username`, `ip`, `token`;
+`password.before_set` gets `password`, `username`; `sign_in.before` gets `kind` (`agent`, `user`, `guest_ticket`, `register`,
+`reset` or `status`), `username`, `ip`, `token`;
 `sign_in.after` gets `kind`, `username`, `password`, `password_age_days`, `require_new_password()`.
 
 ## Other hooks

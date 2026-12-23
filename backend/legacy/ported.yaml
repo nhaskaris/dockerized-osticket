@@ -192,4 +192,4 @@ portal:topicform: {status: ported, where: 'api/portal_open.py: TopicForm'}
 portal:open: {status: ported, where: 'api/portal_tickets.py: Tickets'}
 portal:status: {status: ported, where: 'api/portal_status.py: Status'}
 portal:statussubscribe: {status: ported, where: 'api/portal_status.py: Subscriptions'}
-portal:statuschallenge: {status: ported, where: 'api/portal_status.py: Challenge'}
+portal:statuschallenge: {status: ported, where: 'api/plugin_signin.py: Challenges'}

@@ -1,3 +1,4 @@
+import type { ChallengeInfo } from './Challenge'
 // The Django backend (/api/v1) next to scp/app-api.php. A screen asks `django(...)` first for the routes that are ported
 // (see backend/legacy/ported.yaml); without a Django session (an agent who signs in through LDAP/SSO, an email code that
 // did not match, a backend that is down) the call returns `undefined` and the caller uses the PHP route as before.
@@ -62,11 +63,11 @@ export async function django<T>(method: string, path: string, body?: unknown): P
 
 export type DjangoSignIn = 'ok' | 'code' | { error: string }
 /** Sign in to Django. 'code' = a second factor is asked: answer it with `djangoCode`. Never throws: PHP stays the way in. */
-export async function djangoSignIn(username: string, password: string): Promise<DjangoSignIn> {
+export async function djangoSignIn(username: string, password: string, challenge = ''): Promise<DjangoSignIn> {
   if (!enabled()) return { error: '' }
   try {
     await raw('GET', '/auth/config') // sets the CSRF cookie
-    const res = await raw('POST', '/auth/sessions', { username, password })
+    const res = await raw('POST', '/auth/sessions', { username, password, challenge })
     if (res.status === 201) { session = true; return 'ok' }
     return res.status === 202 ? 'code' : { error: (await problem(res)).message }
   } catch { return { error: '' } }
@@ -86,7 +87,7 @@ async function reset(method: string, path: string, body: unknown): Promise<boole
   if (!res.ok) throw await problem(res)
   return true
 }
-export const djangoResetMail = (username: string) => reset('POST', '/auth/password-resets', { username })
+export const djangoResetMail = (username: string, challenge = '') => reset('POST', '/auth/password-resets', { username, challenge })
 export const djangoResetPassword = (token: string, username: string, password: string) =>
   reset('PUT', `/auth/password-resets/${encodeURIComponent(token)}`, { username, new_password: password })
 
@@ -99,6 +100,15 @@ export async function djangoProviders(): Promise<SsoProvider[]> {
     return res.ok ? ((await res.json()) as { providers?: SsoProvider[] }).providers ?? [] : []
   } catch { return [] }
 }
+/** The bot checks the enabled plugins ask for, and on which forms. */
+export async function djangoChallenges(): Promise<ChallengeInfo[]> {
+  if (!enabled()) return []
+  try {
+    const res = await raw('GET', '/auth/challenges')
+    return res.ok ? ((await res.json()) as { challenges?: ChallengeInfo[] }).challenges ?? [] : []
+  } catch { return [] }
+}
+
 export type SignInScreen = { signed_in: boolean; title: string; banner: string; company: string; allow_reset: boolean; logo: string }
 /** What the sign-in screen shows; `null` when the Django backend is not there. */
 export async function djangoScreen(): Promise<SignInScreen | null> {
