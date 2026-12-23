@@ -138,7 +138,7 @@ class EditInput(serializers.Serializer):
 
 
 @transaction.atomic
-def _rewrite(old: ThreadEntry, title: str, body: str, staff: Staff, ip: str, guard: bool) -> ThreadEntry:
+def rewrite(old: ThreadEntry, title: str, body: str, staff: Staff, ip: str, guard: bool) -> ThreadEntry:
     """The edit is a new entry in the old one's place; the old one is kept, hidden, as its history."""
     title = html.escape(title.strip(), quote=True)[:255]
     clean = richtext.clean(body) if old.format == "html" else actions.plain_body(body)
@@ -167,13 +167,16 @@ def _rewrite(old: ThreadEntry, title: str, body: str, staff: Staff, ip: str, gua
     return ThreadEntry.objects.select_related("staff", "user", "thread").get(pk=entry.pk)
 
 
+def edit_source(entry: ThreadEntry) -> dict:
+    return {"id": entry.pk, "title": html.unescape(entry.title or ""), "body": _source(entry.body, entry.format),
+            "format": entry.format, "history": _history(entry)}
+
+
 class Entry(APIView):
     def get(self, request, ticket_id: int, entry_id: int):
         staff = request.user.staff
         entry = _editable(staff, visible_ticket(staff, ticket_id), entry_id)
-        return Response({"id": entry.pk, "title": html.unescape(entry.title or ""), "body": _source(entry.body, entry.format),
-                         "format": entry.format, "can_resend": bool(entry.type == ThreadEntry.RESPONSE and entry.staff_id),
-                         "history": _history(entry)})
+        return Response(edit_source(entry) | {"can_resend": bool(entry.type == ThreadEntry.RESPONSE and entry.staff_id)})
 
     def put(self, request, ticket_id: int, entry_id: int):
         data = EditInput(data=request.data)
@@ -183,7 +186,7 @@ class Entry(APIView):
         old = _editable(staff, ticket, entry_id)
         values = data.validated_data
         resend = values["resend"] and old.type == ThreadEntry.RESPONSE and bool(old.staff_id)
-        entry = _rewrite(old, values["title"], values["body"], staff, client_ip(request), resend)
+        entry = rewrite(old, values["title"], values["body"], staff, client_ip(request), resend)
         sent = False
         if resend:
             to_all = bool(entry.flags & entries.REPLY_ALL)

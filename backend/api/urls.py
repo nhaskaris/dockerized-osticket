@@ -262,6 +262,7 @@ urlpatterns = [
     path("tasks/bulk", task_views.TaskBulk.as_view(), name="tasks-bulk"),
     path("tasks/<int:task_id>", task_views.TaskDetail.as_view(), name="task"),
     path("tasks/<int:task_id>/entries", task_views.TaskEntries.as_view(), name="task-entries"),
+    path("tasks/<int:task_id>/entries/<int:entry_id>", task_views.TaskEntry.as_view(), name="task-entry"),
     path("tasks/<int:task_id>/transfer", task_views.TaskTransfer.as_view(), name="task-transfer"),
     path("tasks/<int:task_id>/fields", task_views.TaskFields.as_view(), name="task-fields"),
     path("tasks/<int:task_id>/print", task_views.TaskPrint.as_view(), name="task-print"),

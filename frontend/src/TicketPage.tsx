@@ -313,7 +313,7 @@ export default function TicketPage({ id, embedded = false }: { id: number; embed
                     onTicket={tk.can.new_ticket ? () => { location.hash = `#/new/${e.id}` } : undefined}
                     onTask={tk.can.new_task ? () => setTaskFrom(e.id) : undefined} />
             )}
-            {editing > 0 && <EditDialog ticket={tk.id} entry={editing} onClose={() => setEditing(0)} />}
+            {editing > 0 && <EditDialog base={`/tickets/${tk.id}`} entry={editing} onClose={() => setEditing(0)} />}
             {taskFrom > 0 && <NewTask ticket={tk} csrf={tk.csrf} from={taskFrom} onClose={() => setTaskFrom(0)} onChanged={() => { setTick((n) => n + 1); window.dispatchEvent(new Event('st-changed')) }} />}
             <Composer
               ticket={tk}

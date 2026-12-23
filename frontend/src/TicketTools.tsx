@@ -70,7 +70,7 @@ export function ReferDialog({ tk, onClose }: { tk: Ticket; onClose: () => void }
   )
 }
 
-export function EditDialog({ ticket, entry, onClose }: { ticket: number; entry: number; onClose: () => void }) {
+export function EditDialog({ base, entry, onClose }: { base: string; entry: number; onClose: () => void }) {
   const [src, setSrc] = useState<dj.EntrySource | null>(null)
   const [title, setTitle] = useState('')
   const [body, setBody] = useState('')
@@ -78,14 +78,14 @@ export function EditDialog({ ticket, entry, onClose }: { ticket: number; entry: 
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   useEffect(() => {
-    dj.entrySource(ticket, entry).then((s) => { setSrc(s); setTitle(s.title); setBody(s.body) }).catch((e) => setError(reason(e)))
-  }, [ticket, entry])
+    dj.entrySource(base, entry).then((s) => { setSrc(s); setTitle(s.title); setBody(s.body) }).catch((e) => setError(reason(e)))
+  }, [base, entry])
 
   async function save(resend: boolean) {
     setBusy(true)
     setError('')
     try {
-      await dj.saveEntry(ticket, entry, { title, body, resend, signature })
+      await dj.saveEntry(base, entry, { title, body, resend, signature })
       announceChange()
       onClose()
     } catch (e) { setError(reason(e)); setBusy(false) }

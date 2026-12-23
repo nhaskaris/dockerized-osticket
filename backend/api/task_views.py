@@ -27,6 +27,7 @@ from . import exports, files, from_entry, tasks
 from .clientip import client_ip
 from .entries import shown
 from .problems import Problem
+from .thread_tools import EditInput, edit_source, rewrite
 from .ticket_views import MAX_BULK, AssigneeField, visible_ticket
 from .views import Pagination, attachments_of, entry_payload, person, screen_extras
 
@@ -118,9 +119,42 @@ def detail(staff, task_id: int) -> dict:
         for a in att.get(entry.pk, []):
             if a["inline"]:
                 payload["body"] = payload["body"].replace(f"cid:{a['_key']}", f"/api/v1/tasks/{task.pk}/attachments/{a['id']}")
+    allowed = tasks.task_permissions(staff, task)
     out["thread"] = {"id": thread.pk if thread else None,
-                     "entries": [screen_extras(e, p) for e, p in zip(entries, payloads, strict=True)]}
+                     "entries": [screen_extras(e, p) | {"editable": can_edit_entry(staff, task, e, allowed)}
+                                 for e, p in zip(entries, payloads, strict=True)]}
     return out
+
+
+def can_edit_entry(staff, task, entry: ThreadEntry, allowed: set[str]) -> bool:
+    """TEA_EditThreadEntry: your own message, or any as the department's manager or with "thread.edit"."""
+    if not (entry.staff_id or entry.user_id):
+        return False
+    return entry.staff_id == staff.pk or task.dept.manager_id == staff.pk or "thread.edit" in allowed
+
+
+def _editable(staff, task_id: int, entry_id: int) -> tuple:
+    task = tasks.find(staff, task_id)
+    entry = shown().filter(pk=entry_id, thread=tasks.thread_of(task)).select_related("staff", "user", "thread").first()
+    if entry is None:
+        raise Problem(404, "not-found", "No such entry")
+    if not can_edit_entry(staff, task, entry, tasks.task_permissions(staff, task)):
+        raise Problem(403, "forbidden", "Permission denied")
+    return task, entry
+
+
+class TaskEntry(APIView):
+    def get(self, request, task_id: int, entry_id: int):
+        _, entry = _editable(request.user.staff, task_id, entry_id)
+        return Response(edit_source(entry) | {"can_resend": False})
+
+    def put(self, request, task_id: int, entry_id: int):
+        data = EditInput(data=request.data)
+        data.is_valid(raise_exception=True)
+        staff = request.user.staff
+        task, old = _editable(staff, task_id, entry_id)
+        entry = rewrite(old, data.validated_data["title"], data.validated_data["body"], staff, client_ip(request), False)
+        return Response({"entry": entry_payload(entry), "replaced": entry_id, "task": detail(staff, task.pk)})
 
 
 class CreateInput(serializers.Serializer):

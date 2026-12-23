@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { actTask, AuthError, createTask, deleteTask, fetchDepts, fetchEntrySeed, fetchOptions, fetchTask, fetchTaskFields, postTask, saveTaskFields, taskPrintUrl, type FieldInfo, type Options, type TaskPage, type Ticket } from './api'
 import { Dialog } from './Actions'
+import { EditDialog } from './TicketTools'
 import { t } from './i18n'
 import { SkPage } from './Skeleton'
 
@@ -67,6 +68,7 @@ export function NewTask({ ticket, csrf, from, onClose, onChanged }: { ticket: Ti
 
 export function TaskView({ id, onClose, onChanged }: { id: number; onClose: () => void; onChanged: () => void }) {
   const [task, setTask] = useState<TaskPage | null>(null)
+  const [editing, setEditing] = useState(0)
   const [opts, setOpts] = useState<Options | null>(null)
   const [kind, setKind] = useState<'reply' | 'note'>('note')
   const [text, setText] = useState('')
@@ -126,7 +128,7 @@ export function TaskView({ id, onClose, onChanged }: { id: number; onClose: () =
           <div className="taskthread">
             {task.thread.map((e) => (
               <article key={e.id} className={`entry ${e.type}`}>
-                <header><strong>{e.poster}</strong><span className="kind">{e.type === 'note' ? t('Internal note') : e.type === 'response' ? t('Reply') : ''}</span><span className="when">{e.created}</span></header>
+                <header><strong>{e.poster}</strong><span className="kind">{e.type === 'note' ? t('Internal note') : e.type === 'response' ? t('Reply') : ''}</span><span className="when">{e.created}</span>{e.editable && <button type="button" className="link" onClick={() => setEditing(e.id)}>{t('Edit')}</button>}</header>
                 <div className="entry-body" dangerouslySetInnerHTML={{ __html: e.html }} />
                 {e.files.length > 0 && <ul className="files">{e.files.map((f, i) => <li key={i}><a href={f.url} target="_blank" rel="noopener">📎 {f.name}</a></li>)}</ul>}
               </article>
@@ -146,6 +148,7 @@ export function TaskView({ id, onClose, onChanged }: { id: number; onClose: () =
           </div>
         </div>
       )}
+      {editing > 0 && <EditDialog base={`/tasks/${id}`} entry={editing} onClose={() => { setEditing(0); fetchTask(id).then(setTask).catch(fail) }} />}
       {sub === 'edit' && task && <EditTask task={task} onClose={() => setSub(null)} onSaved={(tk) => { setTask(tk); setSub(null); onChanged() }} />}
       {sub === 'transfer' && task && <TransferTask task={task} onClose={() => setSub(null)} onSaved={(tk) => { setTask(tk); setSub(null); onChanged() }} />}
       {sub === 'delete' && task && <DeleteTask task={task} onClose={() => setSub(null)} onDeleted={() => { onChanged(); onClose() }} />}

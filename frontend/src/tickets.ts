@@ -128,8 +128,9 @@ export const refer = (id: number, type: ReferralKind, target: number, comments: 
 export const removeReferral = (id: number, referral: number) => django('DELETE', `/tickets/${id}/referrals/${referral}`)
 
 export type EntrySource = { title: string; body: string; format: string; can_resend: boolean; history: { body: string; format: string }[] }
-export const entrySource = async (id: number, entry: number) => (await django<EntrySource>('GET', `/tickets/${id}/entries/${entry}`))!
-export const saveEntry = (id: number, entry: number, body: { title: string; body: string; resend: boolean; signature: string }) => django('PUT', `/tickets/${id}/entries/${entry}`, body)
+// base is "/tickets/{id}" or "/tasks/{id}"
+export const entrySource = async (base: string, entry: number) => (await django<EntrySource>('GET', `${base}/entries/${entry}`))!
+export const saveEntry = (base: string, entry: number, body: { title: string; body: string; resend: boolean; signature: string }) => django('PUT', `${base}/entries/${entry}`, body)
 
 export type DraftKind = 'response' | 'note'
 export const draft = async (id: number, kind: DraftKind) => (await django<{ body: string }>('GET', `/tickets/${id}/drafts/${kind}`))?.body ?? ''

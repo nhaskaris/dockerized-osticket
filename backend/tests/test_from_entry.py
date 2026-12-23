@@ -65,3 +65,18 @@ def test_a_task_from_a_message_takes_its_files(desk):
     task = Task.objects.get(pk=response.json()["id"])
     first = ThreadEntry.objects.get(thread__object_id=task.pk, thread__object_type="A", type="M")
     assert task.object_id == desk["t"].pk and files_of(first) == ["noise.txt"]
+
+
+def test_a_task_message_is_edited_by_its_author_only(desk):
+    agent = client(desk["ann"])
+    task = agent.post("/api/v1/tasks", {"ticket": desk["t"].pk, "title": "Fan", "description": "Lowd"}, format="json").json()["id"]
+    entry = agent.get(f"/api/v1/tasks/{task}").json()["thread"]["entries"][0]
+    assert entry["editable"]
+    url = f"/api/v1/tasks/{task}/entries/{entry['id']}"
+    assert agent.get(url).json()["body"] == "Lowd"
+    saved = agent.put(url, {"body": "Loud"}, format="json")
+    assert saved.status_code == 200, saved.content
+    shown = saved.json()["task"]["thread"]["entries"]
+    assert [e["body"] for e in shown] == ["Loud"]
+    other = f.staff("cat", desk["support"])
+    assert client(other).get(f"/api/v1/tasks/{task}/entries/{shown[0]['id']}").status_code == 403
