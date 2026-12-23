@@ -17,29 +17,32 @@ x-backend-base: &backend
     restart: always
     depends_on:
       - db
-    environment:
-      - DJANGO_SECRET_KEY=${BACKEND_SECRET_KEY:?set BACKEND_SECRET_KEY in .env}
-      - DJANGO_ALLOWED_HOSTS=${BACKEND_ALLOWED_HOSTS:-localhost,127.0.0.1}
+    environment: &backend-env
+      DJANGO_SECRET_KEY: ${BACKEND_SECRET_KEY:?set BACKEND_SECRET_KEY in .env}
+      DJANGO_ALLOWED_HOSTS: ${BACKEND_ALLOWED_HOSTS:-localhost,127.0.0.1}
       # the web container is the proxy in front of the backend: it adds the client address and protocol
-      - DJANGO_BEHIND_PROXY=${BACKEND_BEHIND_PROXY:-1}
+      DJANGO_BEHIND_PROXY: ${BACKEND_BEHIND_PROXY:-1}
       # proxies in a row: 1 = only the web container; 2 when TLS is ended by another proxy in front of it
-      - DJANGO_PROXY_HOPS=${BACKEND_PROXY_HOPS:-1}
-      - DJANGO_SSL_REDIRECT=${BACKEND_SSL_REDIRECT:-0}
-      - DJANGO_CSRF_TRUSTED_ORIGINS=${BACKEND_CSRF_TRUSTED_ORIGINS:-}
+      DJANGO_PROXY_HOPS: ${BACKEND_PROXY_HOPS:-1}
+      DJANGO_SSL_REDIRECT: ${BACKEND_SSL_REDIRECT:-0}
+      DJANGO_CSRF_TRUSTED_ORIGINS: ${BACKEND_CSRF_TRUSTED_ORIGINS:-}
       # Argon2id for agent passwords (old bcrypt ones are upgraded at the next sign-in). The web container of this
       # repository reads them; an older web image cannot, so leave this at 1 once agents have signed in here.
-      - OST_ARGON2_PASSWORDS=${BACKEND_ARGON2_PASSWORDS:-1}
-      - OST_MAIL_ENABLED=${BACKEND_MAIL_ENABLED:-1}
-      - OST_ROOT_PATH=${BACKEND_ROOT_PATH:-}
-      - OST_ASSETS_DIR=/assets
-      - OST_APP_DIR=/app-build
-      - OST_PLUGINS_ENABLED=${BACKEND_PLUGINS_ENABLED:-1}
-      - OST_EXTRA_LOCALE_DIR=/locale-extra
-      - DB_HOST=db
-      - DB_NAME=${MYSQL_DATABASE}
-      - DB_USER=${MYSQL_USER:?set MYSQL_USER in .env}
-      - DB_PASSWORD=${MYSQL_PASSWORD:?set MYSQL_PASSWORD in .env}
-      - TZ=${TZ}
+      OST_ARGON2_PASSWORDS: ${BACKEND_ARGON2_PASSWORDS:-1}
+      OST_MAIL_ENABLED: ${BACKEND_MAIL_ENABLED:-1}
+      OST_ROOT_PATH: ${BACKEND_ROOT_PATH:-}
+      OST_ASSETS_DIR: /assets
+      OST_APP_DIR: /app-build
+      OST_PLUGINS_ENABLED: ${BACKEND_PLUGINS_ENABLED:-1}
+      OST_EXTRA_LOCALE_DIR: /locale-extra
+      DB_HOST: db
+      DB_NAME: ${MYSQL_DATABASE}
+      DB_USER: ${MYSQL_USER:?set MYSQL_USER in .env}
+      DB_PASSWORD: ${MYSQL_PASSWORD:?set MYSQL_PASSWORD in .env}
+      OST_TABLE_PREFIX: ${OST_DB_PREFIX:-ost_}
+      # only without the PHP site, which keeps this in ost-config.php
+      OST_SECRET_SALT: ${OST_SECRET_SALT:-}
+      TZ: ${TZ}
     # SECRET_SALT is read from here (read-only) to open the stored SMTP passwords and sign Message-IDs / ticket links
     volumes:
       - osticket_config:/var/osticket-config:ro
@@ -63,6 +66,21 @@ services:
   backend:
     <<: *backend
     container_name: osticket-backend
+    # A first install without PHP: with BACKEND_AUTO_INSTALL=1 an empty database is set up from these (.env, the same
+    # names docker-compose.yml gives PHP's installer). Only this service gets them, not the workers.
+    environment:
+      <<: *backend-env
+      OST_AUTO_INSTALL: "${BACKEND_AUTO_INSTALL:-0}"
+      OST_NAME: ${OST_NAME:-}
+      OST_HELPDESK_URL: ${OST_HELPDESK_URL:-}
+      OST_EMAIL: ${OST_EMAIL:-}
+      OST_FNAME: ${OST_FNAME:-}
+      OST_LNAME: ${OST_LNAME:-}
+      OST_ADMIN_EMAIL: ${OST_ADMIN_EMAIL:-}
+      OST_USERNAME: ${OST_USERNAME:-}
+      OST_PASSWD: ${OST_PASSWD:-}
+      OST_TIMEZONE: ${OST_TIMEZONE:-}
+      WEB_PORT: ${WEB_PORT:-}
     # Only this machine can reach it directly (for tests); the public way in is the web container's /api/v1/
     ports:
       - "127.0.0.1:${BACKEND_PORT:-8000}:8000"

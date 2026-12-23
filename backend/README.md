@@ -21,6 +21,21 @@ curl http://127.0.0.1:8000/healthz     # {"status": "ok"}
 curl http://127.0.0.1:8000/readyz      # {"status": "ok"} when the database answers
 ```
 
+## A first install, without PHP
+
+`python manage.py install` sets up an empty database: the tables and starting data of a fresh osTicket, then the name,
+addresses and first administrator from the `OST_*` variables of `.env`. A database that already has osTicket is never
+touched. With `BACKEND_AUTO_INSTALL=1` the backend runs it at start-up. It needs:
+
+- `OST_USERNAME` (not `admin`) and `OST_PASSWD` (12 characters or more);
+- `OST_SECRET_SALT`, a long random text that must never change: stored mail passwords are locked with it;
+- `OST_HELPDESK_URL`, `OST_EMAIL`, `OST_ADMIN_EMAIL`, `OST_NAME`, `OST_TIMEZONE` as wanted.
+
+Leave it off while the PHP web container runs next to the backend: PHP's installer does the same job on an empty database.
+
+`api/install/seed.sql` is what gets loaded. It is a dump of PHP's own installer, not written by hand; after a schema change
+make it again with `dev/seed.sh <web image>`.
+
 ## Models of the existing tables
 
 `osticket/` holds Django models for every table of an osTicket 1.18.5 install with this fork's additions
