@@ -24,7 +24,7 @@ export function Assets() {
   csrf.current = data?.csrf ?? csrf.current
 
   async function upload(files: File[]) {
-    if (!files.length || !csrf.current) return
+    if (!files.length || !data) return
     setBusy(true); setErr(''); setNote(''); setWarn('')
     try {
       const form = new FormData()

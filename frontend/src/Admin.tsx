@@ -154,7 +154,7 @@ function useForm(route: string, csrf: string | undefined, back: string) {
   const [fe, setFe] = useState<Record<string, string>>({})
   const [busy, setBusy] = useState(false)
   async function save(payload: unknown, then?: (r: Res) => void) {
-    if (!csrf) return
+    if (csrf === undefined) return // still loading; the Django screens use an empty one
     setBusy(true); setErr(''); setFe({})
     try {
       const o = await saveWithFields(route, csrf, payload)
