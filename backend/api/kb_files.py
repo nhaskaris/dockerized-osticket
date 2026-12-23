@@ -10,6 +10,7 @@ from osticket.models import Attachment, Config, Translation
 
 from . import files, richtext
 from .exports import download
+from .i18n import resolve
 from .problems import Problem
 
 FAQ, CANNED = "F", "C"
@@ -82,9 +83,8 @@ def _config(key: str) -> str:
 
 def languages() -> dict:
     """The languages the knowledge base can be translated into, besides the main one."""
-    primary = _config("system_language") or "en_US"
-    others = [c.strip() for c in _config("secondary_langs").split(",") if c.strip()]
-    return {"primary": primary, "others": [c for c in others if c.lower() != primary.lower()]}
+    primary, *others = resolve.enabled()
+    return {"primary": primary, "others": others}
 
 
 def decode(text: str) -> dict:

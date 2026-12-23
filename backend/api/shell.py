@@ -7,8 +7,8 @@ from osticket.models import Config
 
 from . import actions, audit, canned, kb, languages, twofa
 from .directory import has_perm
+from .i18n import resolve
 from .permissions import CREATE
-from .profile import configured_languages
 
 # (id, label, the page it replaced, tooltip, permission needed)
 TABS = (("dashboard", "Dashboard", "dashboard.php", "Agent Dashboard", None),
@@ -31,7 +31,7 @@ class Shell(APIView):
     def get(self, request):
         staff = request.user.staff
         roles = canned._roles(staff).values()
-        offered = sorted(configured_languages())
+        offered = sorted(resolve.enabled())
         dark = actions.core_config("staff_dark_logo_id", "0")
         return Response({
             "nav": [{"id": key, "name": name, "title": title, "href": href} for key, name, href, title, needs in TABS
@@ -44,7 +44,7 @@ class Shell(APIView):
             "audit": bool(staff.isadmin) and audit.available(),
             "force": bool(request._request.session.get("force_pw")) or twofa.needs_setup(staff),
             "languages": [{"code": c, "name": languages.describe(c)} for c in offered] if len(offered) > 1 else [],
-            "language": staff.lang or actions.core_config("system_language", "en_US") or "en_US",
+            "language": resolve.for_request(request),
             "can_create": any(CREATE in perms for perms in roles),
             "kb_manage": kb.can_manage(staff),
             "kb_canned": actions.core_flag("enable_canned_responses", True) and any(canned.MANAGE in p for p in roles),

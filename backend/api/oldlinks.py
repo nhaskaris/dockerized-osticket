@@ -20,13 +20,13 @@ from rest_framework.request import Request
 from osticket.models import File, IssueSubscriber, Service, Staff, Ticket
 
 from . import files
+from .i18n import resolve
 from .portal import core, online, sign_in, sign_out, switched_on, visitor
 from .portal_account import _ticket_token
 from .portal_public import Logo
 from .portal_status import TOKEN
 from .problems import Problem
 from .security import ip_allowed
-from .translations import choose_language
 
 SHEETS = {"login.php": "auth", "account.php": "auth", "profile.php": "auth", "pwreset.php": "auth",
           "status.php": "status", "view.php": "access"}
@@ -78,7 +78,7 @@ def shell(request, script: str, **extra) -> HttpResponse:
     response = HttpResponse(page, content_type="text/html; charset=UTF-8")
     ancestors = " ".join(html.unescape(core("allow_iframes")).replace(",", " ").split()).replace(";", "") or "'self'"
     response["Content-Security-Policy"] = f"frame-ancestors {ancestors}; {CSP}"
-    response["Content-Language"] = choose_language(request, None).replace("_", "-")
+    response["Content-Language"] = resolve.for_request(request).replace("_", "-")
     response["Cache-Control"] = "no-cache"
     return response
 

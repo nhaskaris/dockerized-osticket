@@ -252,7 +252,8 @@ def make_phar(catalogue: dict[str, str]) -> bytes:
 
 
 @pytest.fixture
-def packs(tmp_path, settings):
+def packs(db, tmp_path, settings):
+    set_config("core", "secondary_langs", "el,pt_BR")
     settings.OST_LANGUAGES_DIR = str(tmp_path)
     settings.OST_STRINGS_FILE = ""
     (tmp_path / "el.phar").write_bytes(make_phar({"View all": "Προβολή όλων", "It's": "Είναι", "Same": "Same", "Back\\slash": "Πίσω"}))
@@ -268,8 +269,9 @@ def test_a_language_pack_is_read_without_php(packs):
 
 def test_the_language_comes_from_the_query_the_agent_or_the_browser(packs, world):
     c = APIClient()
-    assert c.get("/api/v1/translations", HTTP_ACCEPT_LANGUAGE="de, pt-BR;q=0.8").json()["language"] == "pt-BR"
-    assert c.get("/api/v1/translations", HTTP_ACCEPT_LANGUAGE="pt-PT").json()["strings"] == {}  # no pt pack: English
+    assert c.get("/api/v1/translations", HTTP_ACCEPT_LANGUAGE="de, pt-BR;q=0.8").json()["language"] == "pt_BR"
+    assert c.get("/api/v1/translations", HTTP_ACCEPT_LANGUAGE="pt-PT").json()["language"] == "pt_BR"  # same language
+    assert c.get("/api/v1/translations", HTTP_ACCEPT_LANGUAGE="de").json()["strings"] == {}  # not enabled: the default
     assert c.get("/api/v1/translations?lang=pt_BR").json()["strings"] == {"View all": "Ver tudo"}
     set_config("core", "system_language", "el")
     assert c.get("/api/v1/translations").json()["language"] == "el"
@@ -298,7 +300,8 @@ REAL = Path(__file__).resolve().parents[2] / "languages" / "el.phar"
 
 
 @pytest.mark.skipif(not REAL.is_file(), reason="the real Greek pack is not in the checkout")
-def test_the_real_greek_pack_of_the_repository_reads(settings):
+def test_the_real_greek_pack_of_the_repository_reads(db, settings):
+    set_config("core", "secondary_langs", "el")
     settings.OST_LANGUAGES_DIR = str(REAL.parent)
     settings.OST_STRINGS_FILE = ""
     strings = APIClient().get("/api/v1/translations?lang=el").json()["strings"]

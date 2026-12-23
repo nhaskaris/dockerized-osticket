@@ -3,11 +3,12 @@
 
 import hashlib
 from contextvars import ContextVar
-from types import SimpleNamespace
 
 from django.db.models import Q
 
 from osticket.models import Translation
+
+from .i18n import resolve
 
 PAGE_TEXT = "page.name:body"
 _request: ContextVar[dict | None] = ContextVar("content_language", default=None)
@@ -36,14 +37,7 @@ def _phrases() -> dict[str, str]:
     if state is None:
         return {}
     if "phrases" not in state:
-        request = state["request"]
-        staff = None
-        if not request.path_info.startswith("/api/v1/portal"):
-            staff = getattr(getattr(request, "user", None), "staff", None)
-        from .translations import choose_language  # late: this module is imported by almost every screen
-
-        shim = SimpleNamespace(query_params=request.GET, META=request.META)
-        wanted = choose_language(shim, staff).replace("-", "_").lower()
+        wanted = resolve.for_request(state["request"]).replace("-", "_").lower()
         base = wanted.split("_")[0]
         rows = Translation.objects.filter(Q(lang__iexact=wanted) | Q(lang__iexact=base) | Q(lang__istartswith=base + "_"),
                                           type="phrase").values_list("object_hash", "text", "lang")

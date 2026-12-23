@@ -22,6 +22,7 @@ from osticket.models import Attachment, Config, Email, File, Queue, Staff
 
 from . import files, richtext
 from . import languages as languages_of
+from .i18n import resolve
 from .mail.domain import accepts_mail
 from .phone import format_phone
 from .problems import Problem
@@ -90,7 +91,7 @@ class SignaturePicture(APIView):
 
 def locale_choices(language: str) -> list[dict]:
     """The regional variants of the enabled languages, named in the agent's own language."""
-    wanted = {code.split("_")[0].lower() for code in configured_languages()}
+    wanted = {code.split("_")[0].lower() for code in resolve.enabled()}
     try:
         shown = Locale.parse((language or "en_US").replace("-", "_"))
     except (ValueError, UnknownLocaleError):
@@ -178,7 +179,7 @@ def options_payload(staff: Staff) -> dict:
         parent = titles.get(q.parent_id) if q.parent_id else None
         return f"{parent} / {q.title}" if parent else q.title
 
-    languages = sorted(configured_languages())
+    languages = sorted(resolve.enabled())
     return {
         "queues": [{"id": q.pk, "name": full_name(q)} for q in sorted(visible, key=full_name)],
         "languages": [{"code": c, "name": languages_of.describe(c)} for c in languages] if len(languages) > 1 else [],
@@ -189,14 +190,6 @@ def options_payload(staff: Staff) -> dict:
         "hide_staff_name": (Config.objects.filter(namespace="core", key="hide_staff_name").values_list("value", flat=True).first()
                             or "0") != "0",
     }
-
-
-def configured_languages() -> set[str]:
-    values = dict(Config.objects.filter(namespace="core", key__in=("system_language", "secondary_langs"))
-                  .values_list("key", "value"))
-    codes = {values.get("system_language") or "en_US"}
-    codes |= {c.strip() for c in (values.get("secondary_langs") or "").split(",") if c.strip()}
-    return codes
 
 
 class ProfileInput(serializers.Serializer):
@@ -281,7 +274,7 @@ class ProfileInput(serializers.Serializer):
         return value
 
     def validate_language(self, value):
-        if value and value not in configured_languages():
+        if value and value not in resolve.enabled():
             raise serializers.ValidationError("This language is not enabled.")
         return value
 

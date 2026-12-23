@@ -15,8 +15,8 @@ from rest_framework.views import APIView
 from osticket.models import Config, ThreadCollaborator, Ticket, User, UserAccount
 
 from .auth import enforce_csrf
+from .i18n import resolve
 from .problems import Problem
-from .translations import choose_language
 
 
 def core(key: str, default: str = "") -> str:
@@ -113,7 +113,7 @@ def visitor(request) -> Visitor | None:
 
 
 def language(request) -> str:
-    return choose_language(request, None)
+    return resolve.for_request(request)
 
 
 def online() -> bool:

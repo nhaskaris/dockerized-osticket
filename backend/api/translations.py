@@ -18,9 +18,8 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from osticket.models import Config
-
 from .auth import StaffSessionAuthentication
+from .i18n.resolve import for_request
 
 MARKER = b"__HALT_COMPILER(); ?>"
 CATALOGUE = "LC_MESSAGES/messages.mo.php"
@@ -131,21 +130,6 @@ def pack_for(code: str) -> Path | None:
     return None
 
 
-def choose_language(request, staff) -> str:
-    """?lang=, else the agent's own language, else the browser's, else the help desk's default."""
-    asked = request.query_params.get("lang", "")
-    if asked and re.fullmatch(r"[A-Za-z]{2,3}([_-][A-Za-z0-9]{2,4})?", asked):
-        return asked
-    if staff is not None and staff.lang:
-        return staff.lang
-    for part in request.META.get("HTTP_ACCEPT_LANGUAGE", "").split(","):
-        tag = part.split(";")[0].strip()
-        if tag and tag != "*" and (tag.lower().startswith("en") or pack_for(tag)):
-            return tag
-    default = Config.objects.filter(namespace="core", key="system_language").values_list("value", flat=True).first()
-    return default or "en_US"
-
-
 @functools.lru_cache(maxsize=1)
 def _wanted(path: str, modified: float) -> frozenset[str]:
     try:
@@ -154,9 +138,9 @@ def _wanted(path: str, modified: float) -> frozenset[str]:
         return frozenset()
 
 
-def translator(request, staff):
+def translator(request):
     """t(text) for what the server itself writes out, such as a CSV."""
-    pack = pack_for(choose_language(request, staff))
+    pack = pack_for(for_request(request))
     words = _catalogue(str(pack), pack.stat().st_mtime) if pack else {}
     return lambda text: words.get(text, text)
 
@@ -168,8 +152,7 @@ class Translations(APIView):
     permission_classes = [AllowAny]
 
     def get(self, request):
-        staff = request.user.staff if request.user.is_authenticated else None
-        language = choose_language(request, staff)
+        language = for_request(request)
         pack = None if language.lower().startswith("en") else pack_for(language)
         strings: dict[str, str] = {}
         if pack is not None:

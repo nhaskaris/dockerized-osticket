@@ -9,11 +9,12 @@ from osticket.models import FaqCategory
 from . import canned, kb, kb_files, richtext
 from .directory import require
 from .exports import download, paper_of, safe_name
+from .i18n import resolve
 from .problems import Problem
 
 
 def language(request) -> str:
-    return request.query_params.get("lang") or request.user.staff.lang or ""
+    return resolve.for_request(request)
 
 
 def number(request, name: str) -> int:

@@ -291,7 +291,7 @@ def _when(value, staff) -> str:
 def _prepare(request):
     if not available():
         raise Problem(404, "plugin", "The audit table (ost_audit) does not exist")
-    t = translator(request, request.user.staff)
+    t = translator(request)
     return t, _Filters(request, t)
 
 

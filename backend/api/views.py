@@ -46,6 +46,7 @@ from . import (
 from .auth import StaffSessionAuthentication, enforce_csrf, fingerprint, sign_in, sign_out
 from .clientip import client_ip
 from .entries import shown as shown_entries
+from .i18n import resolve
 from .mail.notices import company
 from .mail.render import render
 from .passwords import hash_new, verify
@@ -248,12 +249,11 @@ class Me(APIView):
 
     def patch(self, request):
         """The language switcher of the user menu: one of the languages the help desk offers (as the PHP `langset`)."""
-        from .profile import configured_languages
 
         data = LanguageInput(data=request.data)
         data.is_valid(raise_exception=True)
         code = data.validated_data["language"]
-        if code not in configured_languages():
+        if code not in resolve.enabled():
             raise serializers.ValidationError({"language": ["Unknown language."]})
         staff = request.user.staff
         Staff.objects.filter(pk=staff.pk).update(lang=code, updated=datetime.now(UTC))
