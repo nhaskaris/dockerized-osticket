@@ -75,9 +75,6 @@ COPY php.ini /usr/local/etc/php/
 
 # Bake osTicket into the image (dev overrides this with a bind mount, see docker-compose.dev.yml)
 COPY --chown=www-data:www-data osTicket/upload/ /var/www/html/
-# The fork's Greek language pack (texts of the React screens included). It goes last so it also replaces an older
-# el.phar that migrate-to-docker.sh copied from the old site into the git-ignored include/i18n folder.
-COPY --chown=www-data:www-data languages/el.phar /var/www/html/include/i18n/el.phar
 COPY --from=frontend --chown=www-data:www-data /src/osTicket/upload/scp/app/ /var/www/html/scp/app/
 
 # The bundled images, to refresh the volume mounted over images/ (see docker-entrypoint.sh)

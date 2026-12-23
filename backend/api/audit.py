@@ -35,56 +35,57 @@ from osticket.models import (
 
 from .admin_common import AdminView
 from .exports import delimiter, safe_cell, stamp
+from .i18n import N_
 from .problems import Problem
 from .profile import system_page_size
 from .translations import translator
 
 # letter: (label, model, name column, the screen of one object)
 TYPES = {
-    "S": ("Agent", Staff, None, "#/admin/agents/{}"),
-    "B": ("Canned Response", CannedResponse, "title", ""),
-    "C": ("Category", FaqCategory, "name", ""),
-    "X": ("Configuration", None, None, ""),
-    "D": ("Department", Department, "name", "#/admin/departments/{}"),
-    "M": ("Email", Email, "name", "#/admin/manage/email/{}"),
-    "I": ("Email Template", None, None, ""),
-    "Q": ("FAQ", Faq, "question", "#/kb/faq/{}"),
-    "N": ("Form", Form, "title", "#/admin/manage/form/{}"),
-    "H": ("Help Topic", HelpTopic, "topic", "#/admin/manage/topic/{}"),
-    "L": ("List", List, "name", "#/admin/manage/list/{}"),
-    "O": ("Organization", Organization, "name", "#/orgs/org/{}"),
-    "G": ("Page", Content, "name", "#/admin/manage/page/{}"),
-    "R": ("Role", Role, "name", "#/admin/roles/{}"),
-    "V": ("SLA", Sla, "name", "#/admin/manage/sla/{}"),
-    "A": ("Task", Task, "number", "#/tasks/open/task/{}"),
-    "E": ("Team", Team, "name", "#/admin/teams/{}"),
-    "T": ("Ticket", Ticket, "number", "#/ticket/{}"),
-    "F": ("Ticket Filter", Filter, "name", "#/admin/manage/filter/{}"),
-    "U": ("User", User, "name", "#/users/user/{}"),
-    "J": ("User Account", None, None, ""),
+    "S": (N_("Agent"), Staff, None, "#/admin/agents/{}"),
+    "B": (N_("Canned Response"), CannedResponse, "title", ""),
+    "C": (N_("Category"), FaqCategory, "name", ""),
+    "X": (N_("Configuration"), None, None, ""),
+    "D": (N_("Department"), Department, "name", "#/admin/departments/{}"),
+    "M": (N_("Email"), Email, "name", "#/admin/manage/email/{}"),
+    "I": (N_("Email Template"), None, None, ""),
+    "Q": (N_("FAQ"), Faq, "question", "#/kb/faq/{}"),
+    "N": (N_("Form"), Form, "title", "#/admin/manage/form/{}"),
+    "H": (N_("Help Topic"), HelpTopic, "topic", "#/admin/manage/topic/{}"),
+    "L": (N_("List"), List, "name", "#/admin/manage/list/{}"),
+    "O": (N_("Organization"), Organization, "name", "#/orgs/org/{}"),
+    "G": (N_("Page"), Content, "name", "#/admin/manage/page/{}"),
+    "R": (N_("Role"), Role, "name", "#/admin/roles/{}"),
+    "V": (N_("SLA"), Sla, "name", "#/admin/manage/sla/{}"),
+    "A": (N_("Task"), Task, "number", "#/tasks/open/task/{}"),
+    "E": (N_("Team"), Team, "name", "#/admin/teams/{}"),
+    "T": (N_("Ticket"), Ticket, "number", "#/ticket/{}"),
+    "F": (N_("Ticket Filter"), Filter, "name", "#/admin/manage/filter/{}"),
+    "U": (N_("User"), User, "name", "#/users/user/{}"),
+    "J": (N_("User Account"), None, None, ""),
 }
 # who, what kind of thing, which one
 SENTENCES = {
-    "created": "%s created %s %s",
-    "edited": "%s edited %s %s",
-    "deleted": "%s deleted %s %s",
-    "viewed": "%s viewed %s %s",
-    "message": "%s posted a reply or message on %s %s",
-    "note": "%s posted an internal note on %s %s",
-    "collab": "%s changed the collaborators of %s %s",
-    "assigned": "%s assigned %s %s",
-    "released": "%s released %s %s",
-    "transferred": "%s transferred %s %s",
-    "referred": "%s referred %s %s",
-    "closed": "%s closed %s %s",
-    "reopened": "%s reopened %s %s",
-    "overdue": "%s marked overdue %s %s",
-    "merged": "%s merged %s %s",
-    "linked": "%s linked %s %s",
-    "unlinked": "%s unlinked %s %s",
-    "resent": "%s resent a message of %s %s",
+    "created": N_("%s created %s %s"),
+    "edited": N_("%s edited %s %s"),
+    "deleted": N_("%s deleted %s %s"),
+    "viewed": N_("%s viewed %s %s"),
+    "message": N_("%s posted a reply or message on %s %s"),
+    "note": N_("%s posted an internal note on %s %s"),
+    "collab": N_("%s changed the collaborators of %s %s"),
+    "assigned": N_("%s assigned %s %s"),
+    "released": N_("%s released %s %s"),
+    "transferred": N_("%s transferred %s %s"),
+    "referred": N_("%s referred %s %s"),
+    "closed": N_("%s closed %s %s"),
+    "reopened": N_("%s reopened %s %s"),
+    "overdue": N_("%s marked overdue %s %s"),
+    "merged": N_("%s merged %s %s"),
+    "linked": N_("%s linked %s %s"),
+    "unlinked": N_("%s unlinked %s %s"),
+    "resent": N_("%s resent a message of %s %s"),
 }
-SIGNING = {"login": "%s signed in", "logout": "%s signed out"}
+SIGNING = {"login": N_("%s signed in"), "logout": N_("%s signed out")}
 COLUMNS = "object_type, object_id, event_id, staff_id, user_id, data, ip, timestamp, id"
 # the definition of the PHP plugin, which made the table when it was installed
 SCHEMA = """CREATE TABLE IF NOT EXISTS {name} (

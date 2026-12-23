@@ -249,15 +249,17 @@ Administrators see a "new version available" pop-up when GitHub has a newer rele
 
 Test it locally with the Docker stack: `dev/update-test.sh newer|same|broken|reset`, then press "Check now" in Settings → System.
 
-## Translations (Greek)
+## Translations
 
-The pages this fork adds (status page, Issues, dashboard analytics, Appearance, update notice) are translated into Greek in `languages/custom/el.json` (English text → Greek text). `manual-update.sh` refreshes language packs from `languages/`: every language already installed on the site is replaced by the repo's copy (unless the installed pack is newer). A language that is not installed is never added, Greek included. Apache is restarted afterwards, which also clears PHP's cache of the old pack.
+The texts of the screens and the server are written in English in the code; a language is `backend/locale/<code>/` (see
+`backend/README.md`). Greek is the one every text must have. No rebuild of anything is needed to check or edit it.
 
-- Check for texts without a translation: `dev/i18n.sh check` (run it before a release)
-- After editing `el.json`: `dev/i18n.sh build` merges it into `languages/el.phar`; `dev/i18n.sh install` also copies it into the local Docker site (then run `docker exec osticket-web apachectl graceful`)
-- A new page's file must be added to the `FILES` list in `dev/i18n.py` so its texts are checked.
-- English needs nothing: the English wording is the source text.
+- `dev/i18n.py check`: texts without Greek, or with different `%s` placeholders
+- `dev/i18n.py update`: adds the missing ones to `backend/locale/el/LC_MESSAGES/django.po`; fill in each `msgstr`
+- `dev/i18n.py status`: how much of each language is translated
 
 ### Translation check before every push
 
-A git hook (`.githooks/pre-push`) runs `dev/i18n.py check` and cancels the push if any text has no Greek translation or `languages/el.phar` is out of date. It needs the Docker stack running. On a fresh clone enable it once with `git config core.hooksPath .githooks`. In an emergency, `git push --no-verify` skips it.
+A git hook (`.githooks/pre-push`) runs `dev/i18n.py check` and cancels the push if a text has no Greek translation. It
+needs only Python. On a fresh clone enable it once with `git config core.hooksPath .githooks`. In an emergency,
+`git push --no-verify` skips it.
