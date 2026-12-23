@@ -25,6 +25,7 @@ from osticket.models import (
 
 from . import exports, files, tasks
 from .clientip import client_ip
+from .entries import shown
 from .problems import Problem
 from .ticket_views import MAX_BULK, AssigneeField, visible_ticket
 from .views import Pagination, attachments_of, entry_payload, person, screen_extras
@@ -109,7 +110,7 @@ def detail(staff, task_id: int) -> dict:
     out["team"] = {"id": task.team.pk, "name": task.team.name} if task.team_id and task.team else None
     out["can"] = tasks.can_payload(staff, task)
     thread = Thread.objects.filter(object_id=task.pk, object_type=tasks.OBJECT).first()
-    entries = list(ThreadEntry.objects.filter(thread=thread).select_related("staff", "user").order_by("pk")) if thread else []
+    entries = list(shown().filter(thread=thread).select_related("staff", "user").order_by("created", "pk")) if thread else []
     att = attachments_of([e.pk for e in entries])
     payloads = [entry_payload(e, att.get(e.pk, [])) for e in entries]
     for entry, payload in zip(entries, payloads, strict=True):

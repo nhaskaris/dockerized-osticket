@@ -1,4 +1,4 @@
-from django.urls import path
+from django.urls import path, re_path
 
 from . import (
     admin_emails,
@@ -37,6 +37,7 @@ from . import (
     sso,
     system_views,
     task_views,
+    thread_tools,
     ticket_views,
     translations,
     twofa_views,
@@ -238,6 +239,11 @@ urlpatterns = [
     path("tickets/<int:ticket_id>/print", exports.TicketPrint.as_view(), name="ticket-print"),
     path("tickets/<int:ticket_id>/archive", exports.TicketArchive.as_view(), name="ticket-archive"),
     path("tickets/<int:ticket_id>/entries", ticket_views.TicketEntries.as_view(), name="ticket-entries"),
+    path("tickets/<int:ticket_id>/referrals", thread_tools.Referrals.as_view(), name="ticket-referrals"),
+    path("tickets/<int:ticket_id>/referrals/<int:referral_id>", thread_tools.Referral.as_view(), name="ticket-referral"),
+    path("tickets/<int:ticket_id>/entries/<int:entry_id>", thread_tools.Entry.as_view(), name="ticket-entry"),
+    re_path(r"^tickets/(?P<ticket_id>\d+)/drafts/(?P<kind>response|note)$", thread_tools.TicketDraft.as_view(),
+            name="ticket-draft"),
     path("tickets/<int:ticket_id>/transfer", ticket_views.TicketTransfer.as_view(), name="ticket-transfer"),
     path("tickets/<int:ticket_id>/requester", ticket_views.TicketRequester.as_view(), name="ticket-requester"),
     path("tickets/<int:ticket_id>/collaborators", ticket_views.TicketCollaborators.as_view(), name="ticket-collaborators"),

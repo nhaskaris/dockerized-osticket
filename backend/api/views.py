@@ -33,6 +33,7 @@ from osticket.models import (
 from . import banlist, files, ldap_auth, locks, plugins, richtext, screen_thread, security, throttle, twofa
 from .auth import StaffSessionAuthentication, enforce_csrf, fingerprint, sign_in, sign_out
 from .clientip import client_ip
+from .entries import shown as shown_entries
 from .mail.notices import company
 from .mail.render import render
 from .passwords import hash_new, verify
@@ -488,11 +489,18 @@ class TicketDetail(APIView):
         out["due"] = ticket.duedate or ticket.est_duedate
         out["close_blocker"] = actions_close_blocker(ticket)
         thread = Thread.objects.filter(object_id=ticket.pk, object_type__in=("T", "C")).first()
-        entries = ThreadEntry.objects.filter(thread=thread).select_related("staff", "user", "user__default_email").order_by("pk") if thread else []
+        entries = (shown_entries().filter(thread=thread).select_related("staff", "user", "user__default_email")
+                   .order_by("created", "pk") if thread else [])
         att = attachments_of([e.pk for e in entries])
+        staff = request.user.staff
+        allowed, manager = ticket_permissions(staff, ticket), bool(ticket.dept_id) and ticket.dept.manager_id == staff.pk
+        out["can"]["refer"] = manager or "ticket.refer" in allowed
+        everyone = manager or "thread.edit" in allowed
         out["thread"] = {
             "id": thread.pk if thread else None,
-            "entries": [screen_entry(e, att.get(e.pk, []), ticket.pk) for e in entries],
+            "entries": [screen_entry(e, att.get(e.pk, []), ticket.pk)
+                        | {"editable": bool(e.staff_id or e.user_id) and (everyone or e.staff_id == staff.pk)}
+                        for e in entries],
         } | ({"events": screen_thread.event_lines(thread)} if thread else {})
         return Response(out)
 

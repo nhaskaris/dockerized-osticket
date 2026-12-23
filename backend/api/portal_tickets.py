@@ -29,6 +29,7 @@ from osticket.models import (
 
 from . import actions, directory, exports, field_files, fields, files, portal_fields, richtext, webhooks
 from .admin_common import validated
+from .entries import shown
 from .fields import EXT_STORED
 from .mail import intake
 from .mail.notices import system_actor
@@ -212,7 +213,7 @@ def _items(who: Visitor, ticket: Ticket) -> list[dict]:
     thread = actions.thread_of(ticket)
     base = f"/api/v1/portal/tickets/{ticket.pk}"
     hide = switched_on("hide_staff_name")
-    entries = list(ThreadEntry.objects.filter(Q(type__in=("M", "R")) | Q(user_id=who.user.pk), thread=thread)
+    entries = list(shown().filter(Q(type__in=("M", "R")) | Q(user_id=who.user.pk), thread=thread)
                    .select_related("staff", "user").order_by("pk"))
     attached = attachments_of([e.pk for e in entries])
     items = []
@@ -401,7 +402,7 @@ class TicketAttachment(PortalView):
     def get(self, request, ticket_id: int, attachment_id: int):
         who, ticket = find(request, ticket_id)
         att = Attachment.objects.filter(pk=attachment_id, type=files.ENTRY).select_related("file").first()
-        visible = ThreadEntry.objects.filter(Q(type__in=("M", "R")) | Q(user_id=who.user.pk), thread=actions.thread_of(ticket))
+        visible = shown().filter(Q(type__in=("M", "R")) | Q(user_id=who.user.pk), thread=actions.thread_of(ticket))
         if att is None or not visible.filter(pk=att.object_id).exists():
             raise Problem(404, "not-found", "No such attachment")
         response = HttpResponse(files.content(att.file), content_type=att.file.type or "application/octet-stream")

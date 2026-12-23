@@ -121,10 +121,14 @@ class BulkInput(serializers.Serializer):
     ids = serializers.ListField(child=serializers.IntegerField(min_value=1), min_length=1, max_length=MAX_BULK)
     status = serializers.IntegerField(min_value=1, required=False)
     assignee = AssigneeField(required=False, allow_null=True)
+    department = serializers.IntegerField(min_value=1, required=False)
+    refer = serializers.BooleanField(required=False, default=False)
+    comments = serializers.CharField(allow_blank=True, required=False, default="", max_length=60000, trim_whitespace=False)
+    delete = serializers.BooleanField(required=False, default=False)
 
     def validate(self, attrs):
-        if not ({"status", "assignee"} & attrs.keys()):
-            raise serializers.ValidationError("Give status or assignee.")
+        if not ({"status", "assignee", "department"} & attrs.keys() or attrs.get("delete")):
+            raise serializers.ValidationError("Give status, assignee, department or delete.")
         return attrs
 
 
@@ -133,7 +137,13 @@ class TicketBulk(APIView):
         data = BulkInput(data=request.data)
         data.is_valid(raise_exception=True)
         staff = request.user.staff
-        changes = {k: v for k, v in data.validated_data.items() if k != "ids"}
+        changes = {k: v for k, v in data.validated_data.items() if k in ("status", "assignee")}
+        dept = None
+        if wanted := data.validated_data.get("department"):
+            dept = Department.objects.filter(pk=wanted).first()
+            if dept is None:
+                raise Problem(422, "invalid", "Department selection required",
+                              errors={"department": ["Department selection required"]})
         done, failed = 0, []
         for ticket_id in dict.fromkeys(data.validated_data["ids"]):
             ticket = visible_queryset(staff).filter(pk=ticket_id).first()
@@ -141,7 +151,14 @@ class TicketBulk(APIView):
                 failed.append({"id": ticket_id, "number": "", "detail": "No such ticket"})
                 continue
             try:
-                apply_changes(ticket, changes, staff, client_ip(request))
+                if data.validated_data["delete"]:
+                    actions.delete_ticket(ticket, staff, ticket_permissions(staff, ticket))
+                else:
+                    if dept:
+                        actions.transfer(ticket, dept, data.validated_data["comments"], data.validated_data["refer"], staff,
+                                         ticket_permissions(staff, ticket), client_ip(request))
+                    if changes:
+                        apply_changes(ticket, changes, staff, client_ip(request))
                 done += 1
             except Problem as problem:
                 failed.append({"id": ticket_id, "number": ticket.number or "", "detail": str(problem.detail)})

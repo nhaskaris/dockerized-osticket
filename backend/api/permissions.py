@@ -14,6 +14,7 @@ LINK = "ticket.link"
 MARK_ANSWERED = "ticket.markanswered"
 RELEASE = "ticket.release"
 REFER = "ticket.refer"
+EDIT_ENTRY = "thread.edit"
 
 
 def _perms(role) -> set[str]:

@@ -38,6 +38,7 @@ from osticket.models import (
 
 from . import fields, files, queues, richtext
 from .actions import FLAG_COMBINE, FLAG_LINKED, FLAG_SEPARATE
+from .entries import shown
 from .mail.text import html_to_text
 from .permissions import ticket_permissions
 from .views import list_queryset, priorities
@@ -345,7 +346,7 @@ def thread_entries(thread: Thread | None, with_notes: bool):
     if thread is None:
         return []
     types = ["M", "R"] + (["N"] if with_notes else [])
-    return list(ThreadEntry.objects.filter(thread=thread, type__in=types).select_related("staff", "user").order_by("created", "pk"))
+    return list(shown().filter(thread=thread, type__in=types).select_related("staff", "user").order_by("created", "pk"))
 
 
 RICH_STYLES = {"a": FontFace(color=(0, 0, 200), emphasis="UNDERLINE")}
@@ -535,7 +536,7 @@ def unique(used: set[str], path: str) -> str:
 def thread_attachments(thread: Thread | None):
     if thread is None:
         return []
-    ids = list(ThreadEntry.objects.filter(thread=thread).order_by("created", "pk").values_list("pk", flat=True))
+    ids = list(shown().filter(thread=thread).order_by("created", "pk").values_list("pk", flat=True))
     order = {pk: i for i, pk in enumerate(ids)}
     found = list(Attachment.objects.filter(type="H", object_id__in=ids, inline=0).select_related("file"))
     return sorted(found, key=lambda a: (order[a.object_id], a.pk))
