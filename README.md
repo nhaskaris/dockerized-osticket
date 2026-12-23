@@ -151,8 +151,7 @@ The script will:
 - `php.ini`: PHP configuration used by the container.
 - `osTicket/`: Application source tree (official osTicket structure).
 	- `osTicket/upload/`: Public webroot and PHP front-end files (index.php, login.php, tickets.php, etc.).
-- `plugins/`: Optional plugins bundled with this repo (example: `recaptchav2/`).
-- `languages/`
+- `backend/`: The Django backend; its plugins are in `backend/plugins/` and its languages in `backend/locale/`.
 
 **PHAR Plugin Customization**
 

@@ -21,39 +21,6 @@ DB_BACKUP=""
 WEB_USER="www-data"
 WEB_GROUP="www-data"
 
-# Refresh language packs from the repo's languages/ folder.
-#  - every language pack already installed on the site is replaced by the repo's copy of the
-#    same language, unless the installed one is newer (compared by the pack's own Version)
-#  - a language that is not installed on the site is never added
-# Usage: install_language_packs <repo dir> <web root>
-install_language_packs() {
-    local repo="$1" web="$2" dest="$2/include/i18n" f code src
-    [ -d "$repo/languages" ] && [ -d "$dest" ] || return 0
-    pack_version() {
-        command -v php >/dev/null 2>&1 || { echo -1; return; }
-        php -r '$m = @include "phar://".$argv[1]."/MANIFEST.php"; echo is_array($m) ? (int) ($m["Version"] ?? 0) : -1;' "$1" 2>/dev/null || echo -1
-    }
-    for src in "$repo"/languages/*.phar; do
-        [ -e "$src" ] || continue
-        code=$(basename "$src" .phar)
-        f="$dest/$code.phar"
-        if [ -f "$f" ]; then
-            local have want
-            have=$(pack_version "$f"); want=$(pack_version "$src")
-            # unknown versions (no php, odd file): trust the repo copy
-            if [ "$have" -gt "$want" ] 2>/dev/null && [ "$want" -ge 0 ]; then
-                echo "  - Kept installed $code language pack (newer than the repo copy)"
-                continue
-            fi
-        else
-            continue   # not installed on this site: leave it out
-        fi
-        cp -f "$src" "$f"
-        chown "$WEB_USER:$WEB_GROUP" "$f" 2>/dev/null || true
-        echo "  ✓ Updated $code language pack from languages/"
-    done
-}
-
 # Detect OS and set appropriate web user
 if [ -f /etc/redhat-release ]; then
     WEB_USER="apache"
@@ -844,8 +811,6 @@ if [ -d "$BACKUP_DIR/i18n" ]; then
     cp -a "$BACKUP_DIR/i18n/." "$WEB_ROOT/include/i18n/"
     echo "  ✓ Restored i18n/"
 fi
-
-install_language_packs "$SCRIPT_DIR" "$WEB_ROOT"
 
 if [ -d "$BACKUP_DIR/attachments" ]; then
     cp -a "$BACKUP_DIR/attachments/." "$WEB_ROOT/attachments/"

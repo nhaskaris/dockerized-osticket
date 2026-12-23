@@ -217,11 +217,6 @@ ensure_docker() {
 }
 
 # ----------------------------------------------------------------- checks ----
-pack_version() {
-    command -v php >/dev/null 2>&1 || { echo -1; return; }
-    php -r '$m = @include "phar://".$argv[1]."/MANIFEST.php"; echo is_array($m) ? (int) ($m["Version"] ?? 0) : -1;' "$1" 2>/dev/null || echo -1
-}
-
 choose_web_root() {
     if [ -n "$WEB_ROOT" ]; then WEB_ROOT=$(cd "$WEB_ROOT" 2>/dev/null && pwd) || die "$WEB_ROOT does not exist"; return; fi
     local found; found=$(find_installs)
@@ -229,6 +224,21 @@ choose_web_root() {
     if [ "$n" -eq 1 ]; then WEB_ROOT="$found"
     elif [ "$n" -eq 0 ]; then die "No osTicket install found. Pass its folder: $0 --check /var/www/osTicket/upload"
     else echo "More than one install found:"; echo "$found" | sed 's/^/  /'; die "Pass the one to move: $0 --check <folder>"; fi
+}
+
+# What the Django backend does not take over from the PHP site (the copy built here runs both fine on PHP).
+note_new_backend() {
+    local f code plugins="" languages=""
+    for f in "$WEB_ROOT"/include/plugins/*.phar; do
+        [ -e "$f" ] && plugins="$plugins $(basename "$f")"
+    done
+    for f in "$WEB_ROOT"/include/i18n/*.phar; do
+        [ -e "$f" ] || continue; code=$(basename "$f" .phar)
+        [ -d "$REPO/backend/locale/$code" ] || languages="$languages $code"
+    done
+    [ -n "$plugins" ] && info "• .phar plugins run on the PHP site only:$plugins (the new backend has its own: backend/README.md, Plugins)"
+    [ -n "$languages" ] && info "• Languages the new backend does not come with:$languages (manage.py convert_language_packs turns a pack into one: backend/README.md, Languages)"
+    return 0
 }
 
 preflight() {
@@ -293,6 +303,7 @@ preflight() {
         done
     fi
     [ -n "$EXTRA_PLUGINS" ] && ok "Plugin files that are not in the Docker image (will be added): $EXTRA_PLUGINS"
+    note_new_backend
 
     head1 "4. This machine"
     if ! command -v docker >/dev/null 2>&1; then
@@ -342,15 +353,12 @@ report() {
 
 # ------------------------------------------------------------------ build ----
 write_assets() {   # the old site's images, extra plugins and language packs go into this clone's (git-ignored) folders, so the normal Dockerfile bakes them in
-    local f base dst
+    local f
     if [ -d "$WEB_ROOT/images" ]; then cp -an "$WEB_ROOT/images/." "$UPLOAD/images/" 2>/dev/null || true; fi
     for f in $EXTRA_PLUGINS; do cp -a "$WEB_ROOT/include/plugins/$f" "$UPLOAD/include/plugins/"; done
-    # language packs: every pack installed on the old site; the repo's copy is used when it is newer (as manual-update.sh does)
     for f in "$WEB_ROOT"/include/i18n/*.phar; do
-        [ -e "$f" ] || continue; base=$(basename "$f" .phar); dst="$UPLOAD/include/i18n/$base.phar"
-        if [ -f "$REPO/languages/$base.phar" ] && [ "$(pack_version "$REPO/languages/$base.phar")" -ge "$(pack_version "$f")" ] 2>/dev/null; then
-            cmp -s "$REPO/languages/$base.phar" "$dst" || cp -f "$REPO/languages/$base.phar" "$dst"
-        else cmp -s "$f" "$dst" || cp -f "$f" "$dst"; fi
+        [ -e "$f" ] || continue
+        cp -f "$f" "$UPLOAD/include/i18n/"
     done
     ok "Copied the old site's images, extra plugins and language packs into $UPLOAD (git-ignored folders)"
 }
