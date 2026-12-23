@@ -799,6 +799,7 @@ html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-mo
 .plug-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
 .users.plugins { max-width: 1160px; margin: 0 auto; }
 .plugins .usershead h1 { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.plugins .headact .send { border: 1px solid var(--primary-solid); border-radius: 6px; padding: 6px 14px; background: var(--primary-solid); color: #fff; font-weight: 600; cursor: pointer; }
 .plug-back { margin: 0 0 8px; }
 .plug-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; margin-top: 8px; }
 @container (max-width: 900px) { .plug-layout { grid-template-columns: minmax(0, 1fr); } }
