@@ -7,7 +7,7 @@ notes: |
   Sent to agents when a ticket is transfered to a department to which
   they are a member.
 subject: |
-  Μεταφορά Δελτίου: #%{ticket.number} - %{ticket.dept.name}
+  Μεταφορά Αιτήματος: #%{ticket.number} - %{ticket.dept.name}
 body: |
   <h3>Hi %{recipient.name},</h3>
   Ticket <a href="%{ticket.staff_link}">#%{ticket.number}</a> has been

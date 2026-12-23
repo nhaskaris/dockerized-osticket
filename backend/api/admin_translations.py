@@ -14,6 +14,8 @@ from osticket.models import (
     HelpTopic,
     List,
     ListItem,
+    Sla,
+    Team,
     TicketStatus,
     Translation,
 )
@@ -45,6 +47,12 @@ def items(kind: str, pk: int) -> list[dict]:
     if kind == "department":
         dept = _find(Department, pk)
         return [_item("dept.name", dept.pk, "Name", dept.name)]
+    if kind == "team":
+        team = _find(Team, pk)
+        return [_item("team.name", team.pk, "Name", team.name)]
+    if kind == "sla":
+        sla = _find(Sla, pk)
+        return [_item("sla.name", sla.pk, "Name", sla.name)]
     if kind == "form":
         form = _find(Form, pk)
         out = [_item("form.title", form.pk, "Title", form.title or "")]

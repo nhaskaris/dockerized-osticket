@@ -32,7 +32,7 @@ const Label = ({ s }: { s: string }) => <span dangerouslySetInnerHTML={{ __html:
 export type Sub = { kind: 'instance' | 'entry' | 'field' | 'item' | 'tpl'; n: number; code?: string }
 const SUB = { instance: { get: 'manageplugininstance', save: 'managepluginsaveinstance' }, entry: { get: 'managescheduleentry', save: 'managesaveentry' }, field: { get: 'managefieldconfig', save: 'managesavefieldconfig' }, item: { get: 'managelistitem', save: 'managesavelistitem' }, tpl: { get: 'managetemplate', save: 'managesavetemplate' } }
 
-const TRANSLATED: Record<string, string> = { topic: 'help-topic', form: 'form', list: 'list', page: 'page' }
+const TRANSLATED: Record<string, string> = { topic: 'help-topic', form: 'form', list: 'list', page: 'page', sla: 'sla' }
 
 export function ManageForm({ res, id, sub, clone }: { res: string; id?: number; sub?: Sub; clone?: number }) {
   const back = sub ? `#/admin/manage/${res}/${id}` : `#/admin/manage/${res}`

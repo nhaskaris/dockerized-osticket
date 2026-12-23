@@ -1,6 +1,6 @@
 from osticket.models import Staff, Task, TaskCdata, Thread, Ticket, TicketCdata
 
-from . import banlist
+from . import banlist, content_i18n
 from . import permissions as perm
 from .actions import FLAG_COMBINE, FLAG_LINKED, FLAG_PARENT, FLAG_SEPARATE, TASK_OPEN
 from .create import _staff_perm
@@ -44,7 +44,7 @@ def payload(staff: Staff, ticket: Ticket) -> dict:
         if task.staff_id and task.staff:
             assignee = _name(task.staff)
         elif task.team_id and task.team:
-            assignee = task.team.name
+            assignee = content_i18n.team_name(task.team)
         tasks.append({"id": task.pk, "number": task.number or "", "title": title or "", "open": bool(task.flags & TASK_OPEN),
                       "assignee": assignee, "due": task.duedate})
     owner = ticket.user

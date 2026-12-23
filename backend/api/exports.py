@@ -188,7 +188,7 @@ def csv_rows(tickets: list[Ticket], staff: Staff, paths: list[str] | None = None
             "number": t.number or "", "first_message": extra["first"].get(t.pk, ""), "created": stamp(t.created, staff, True),
             "cdata__subject": (cdata.subject if cdata else "") or "", "user__name": user.name if user else "",
             "user__emails__address": user.default_email.address if user and user.default_email else "",
-            "cdata__priority": priority.priority_desc if priority else "", "dept_id": content_i18n.dept_name(t.dept) if t.dept else "",
+            "cdata__priority": content_i18n.priority_name(priority) if priority else "", "dept_id": content_i18n.dept_name(t.dept) if t.dept else "",
             "topic_id": content_i18n.topic_name(t.topic) if t.topic else "", "source": tr(t.source or ""),
             "status__id": content_i18n.status_name(t.status) if t.status else "", "lastupdate": stamp(t.lastupdate, staff, True),
             "est_duedate": stamp(t.est_duedate, staff, True), "duedate": stamp(t.duedate, staff, True),
@@ -196,7 +196,7 @@ def csv_rows(tickets: list[Ticket], staff: Staff, paths: list[str] | None = None
             "merged": yes(t.flags & (FLAG_COMBINE | FLAG_SEPARATE)), "linked": yes(t.flags & FLAG_LINKED),
             "isanswered": yes(t.isanswered),
             "staff_id": " ".join(filter(None, [t.staff.firstname, t.staff.lastname])) if t.staff else "",
-            "team_id": t.team.name if t.team else "", "thread_count": extra["threads"].get(t.pk, 0),
+            "team_id": content_i18n.team_name(t.team) if t.team else "", "thread_count": extra["threads"].get(t.pk, 0),
             "reopen_count": extra["reopen"].get(t.pk, 0), "attachment_count": extra["attachments"].get(t.pk, 0),
             "task_count": extra["tasks"].get(t.pk, 0),
         }
@@ -454,7 +454,7 @@ def ticket_pdf(ticket: Ticket, staff: Staff, paper: str, with_notes: bool, with_
     user = ticket.user
     prio = priorities()
     try:
-        priority = prio.get(int(cdata.priority)).priority_desc if cdata and cdata.priority else ""
+        priority = content_i18n.priority_name(prio.get(int(cdata.priority))) if cdata and cdata.priority else ""
     except (ValueError, AttributeError):
         priority = ""
     pdf.heading(say("Ticket #%s", ticket.number), 16)
@@ -463,8 +463,8 @@ def ticket_pdf(ticket: Ticket, staff: Staff, paper: str, with_notes: bool, with_
         (tr("Priority"), priority, tr("Email"), user.default_email.address if user and user.default_email else ""),
         (tr("Department"), content_i18n.dept_name(ticket.dept) if ticket.dept else "", tr("Source"), tr(ticket.source or "")),
         (tr("Created"), printed(ticket.created, staff), tr("Help Topic"), content_i18n.topic_name(ticket.topic) if ticket.topic else ""),
-        (tr("Assigned To"), agent_name(ticket.staff) if ticket.staff else (ticket.team.name if ticket.team else ""),
-         tr("SLA Plan"), ticket.sla.name if ticket.sla else ""),
+        (tr("Assigned To"), agent_name(ticket.staff) if ticket.staff else (content_i18n.team_name(ticket.team) if ticket.team else ""),
+         tr("SLA Plan"), content_i18n.sla_name(ticket.sla) if ticket.sla else ""),
         (tr("Due Date"), printed(ticket.est_duedate, staff), tr("Last Update"), printed(ticket.lastupdate, staff)),
     ])
     for form in fields.listing(ticket, staff, ticket_permissions(staff, ticket))["forms"]:
@@ -583,7 +583,7 @@ def task_pdf(task: Task, staff: Staff, paper: str, with_notes: bool) -> bytes:
     pdf.heading(say("Task #%s", task.number), 16)
     pdf.pairs([(tr("Status"), tr("Open") if task.flags & 1 else tr("Closed"), tr("Department"), content_i18n.dept_name(task.dept) if task.dept else ""),
                (tr("Created"), printed(task.created, staff), tr("Due Date"), printed(task.duedate, staff)),
-               (tr("Assigned To"), agent_name(task.staff) if task.staff else (task.team.name if task.team else ""), "", "")])
+               (tr("Assigned To"), agent_name(task.staff) if task.staff else (content_i18n.team_name(task.team) if task.team else ""), "", "")])
     pdf.ln(4)
     pdf.heading(title, 13)
     draw_thread(pdf, Thread.objects.filter(object_id=task.pk, object_type="A").first(), staff, with_notes, False)

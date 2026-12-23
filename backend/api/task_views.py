@@ -110,7 +110,7 @@ def detail(staff, task_id: int) -> dict:
     out["assigned"] = tasks.is_assigned(task)
     out["mine"] = task.staff_id == staff.pk
     out["agent"] = person(task.staff) if task.staff_id else None
-    out["team"] = {"id": task.team.pk, "name": task.team.name} if task.team_id and task.team else None
+    out["team"] = {"id": task.team.pk, "name": content_i18n.team_name(task.team)} if task.team_id and task.team else None
     out["can"] = tasks.can_payload(staff, task)
     thread = Thread.objects.filter(object_id=task.pk, object_type=tasks.OBJECT).first()
     entries = list(shown().filter(thread=thread).select_related("staff", "user").order_by("created", "pk")) if thread else []

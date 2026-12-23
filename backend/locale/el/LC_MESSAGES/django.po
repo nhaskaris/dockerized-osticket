@@ -47,7 +47,7 @@ msgid "%1$d of %2$d %3$s updated"
 msgstr "%1$d απο %2$d %3$s ενημερώθηκαν"
 
 msgid "%1$d of %2$d selected tickets"
-msgstr "%1$d από %2$d επιλεγμένα δελτία"
+msgstr "%1$d από %2$d επιλεγμένα αιτήματα"
 
 msgid "%1$d operational"
 msgstr "%1$d σε λειτουργία"
@@ -62,7 +62,7 @@ msgid "%1$s Contact us %2$s today for <u>expedited</u> help."
 msgstr "%1$s Επικοινωνήστε μαζί μας %2$s σήμερα για <u>ταχεία</u> βοήθεια."
 
 msgid "%1$s Ticket #%2$s"
-msgstr "%1$s Δελτίο #%2$s"
+msgstr "%1$s Αίτημα #%2$s"
 
 msgid "%1$s after %2$s"
 msgstr "%1$s μετά απο %2$s"
@@ -606,7 +606,7 @@ msgid "<strong>Disable</strong> overdue alerts notices"
 msgstr "<strong>Απενεργοποίηση</strong> ειδοποιήσεων εκπρόθεσμων"
 
 msgid "<strong>Disable</strong> overdue alerts notices."
-msgstr "<strong>Απενεργοποίηση</strong> ειδοποιήσεων για εκπρόθεσμα δελτία."
+msgstr "<strong>Απενεργοποίηση</strong> ειδοποιήσεων για εκπρόθεσμα αιτήματα."
 
 msgid "<strong>Stop</strong> processing further on match!"
 msgstr "<strong>Να σταματήσει</strong> η περαιτέρω επεξεργασία σε περίπτωση εντοπισμού!"
@@ -732,13 +732,13 @@ msgid "Ability to assign tasks to agents or teams"
 msgstr "Δυνατότητα ανάθεσης εργασιών σε τεχνικούς ή ομάδες"
 
 msgid "Ability to assign tickets to agents or teams"
-msgstr "Δυνατότητα ανάθεσης αιτημάτων (δελτίων) σε εκπροσώπους ή ομάδες"
+msgstr "Δυνατότητα ανάθεσης αιτημάτων (αιτημάτων) σε εκπροσώπους ή ομάδες"
 
 msgid "Ability to close tasks"
 msgstr "Δυνατότητα κλεισίματος εργασιών"
 
 msgid "Ability to close tickets"
-msgstr "Δυνατότητα κλεισίματος δελτίων αιτημάτων"
+msgstr "Δυνατότητα κλεισίματος αιτημάτων αιτημάτων"
 
 msgid "Ability to create new organizations"
 msgstr "Δυνατότητα δημιουργίας νέων οργανισμών"
@@ -753,7 +753,7 @@ msgid "Ability to delete tasks"
 msgstr "Δυνατότητα διαγραφής εργασιών"
 
 msgid "Ability to delete tickets"
-msgstr "Δυνατότητα διαγραφής δελτίων αιτημάτων"
+msgstr "Δυνατότητα διαγραφής αιτημάτων αιτημάτων"
 
 msgid "Ability to delete users"
 msgstr "Δυνατότητα διαγραφής χρηστών"
@@ -765,7 +765,7 @@ msgid "Ability to edit thread items of other agents"
 msgstr "Δυνατότητα επεξεργασίας καταχωρίσεων άλλων τεχνικών"
 
 msgid "Ability to edit tickets"
-msgstr "Δυνατότητα επεξεργασίας δελτίων αιτημάτων"
+msgstr "Δυνατότητα επεξεργασίας αιτημάτων αιτημάτων"
 
 msgid "Ability to link tickets"
 msgstr "Δυνατότητα σύνδεσης αιτημάτων"
@@ -792,7 +792,7 @@ msgid "Ability to open tickets on behalf of users"
 msgstr "Δυνατότητα ανοίγματος αιτημάτων για λογαριασμό χρηστών"
 
 msgid "Ability to post a ticket reply"
-msgstr "Δυνατότητα αποστολής απάντησης σε δελτίο αιτήματος"
+msgstr "Δυνατότητα αποστολής απάντησης σε αίτημα υποστήριξης"
 
 msgid "Ability to post task update"
 msgstr "Δυνατότητα καταχώρισης ενημέρωσης εργασίας"
@@ -810,7 +810,7 @@ msgid "Ability to transfer tasks between departments"
 msgstr "Δυνατότητα μεταφοράς εργασιών μεταξύ τμημάτων"
 
 msgid "Ability to transfer tickets between departments"
-msgstr "Δυνατότητα μεταφοράς αιτημάτων (δελτίων) μεταξύ τμημάτων"
+msgstr "Δυνατότητα μεταφοράς αιτημάτων (αιτημάτων) μεταξύ τμημάτων"
 
 msgid "Ability to view stats of other agents in allowed departments"
 msgstr "Δυνατότητα προβολής στατιστικών άλλων τεχνικών στα επιτρεπόμενα τμήματα"
@@ -846,7 +846,7 @@ msgid "Access Denied. Contact your help desk administrator to have an account re
 msgstr "Άρνηση Πρόσβασης. Επικοινωνήστε με τον διαχειριστή του κέντρου υποστήριξης για να ζητήσετε να δημιουργηθεί λογαριασμός για εσάς"
 
 msgid "Access Denied. Possibly invalid ticket ID"
-msgstr "Άρνηση Πρόσβασης. Ενδεχομένως μη έγκυρο αναγνωριστικό δελτίου"
+msgstr "Άρνηση Πρόσβασης. Ενδεχομένως μη έγκυρο αναγνωριστικό αιτήματος"
 
 msgid "Access denied"
 msgstr "Άρνηση Πρόσβασης"
@@ -912,10 +912,10 @@ msgid "Account registration"
 msgstr "Εγγραφή λογαριασμού"
 
 msgid "Action Denied. Ticket is locked by someone else!"
-msgstr "Άρνηση Ενέργειας. Το δελτίο είναι κλειδωμένο από κάποιον άλλο!"
+msgstr "Άρνηση Ενέργειας. Το αίτημα είναι κλειδωμένο από κάποιον άλλο!"
 
 msgid "Action Denied. You are not allowed to assign/reassign tickets."
-msgstr "Άρνηση Ενέργειας. Δεν έχετε δικαίωμα ανάθεσης/επανανάθεσης δελτίων."
+msgstr "Άρνηση Ενέργειας. Δεν έχετε δικαίωμα ανάθεσης/επανανάθεσης αιτημάτων."
 
 msgid "Action denied. Contact admin for access"
 msgstr "Άρνηση ενέργειας. Επικοινωνήστε με τον Διαχειριστή για πρόσβαση"
@@ -1188,7 +1188,7 @@ msgid "Add to Organization"
 msgstr "Προσθήκη στον Οργανισμό"
 
 msgid "Add to all tickets from this organization"
-msgstr "Προσθήκη σε όλα τα δελτία από αυτόν τον οργανισμό"
+msgstr "Προσθήκη σε όλα τα αιτήματα από αυτόν τον οργανισμό"
 
 msgid "Add, and remove the fields in this list using the options below. Drag columns to reorder them."
 msgstr "Προσθέστε και αφαιρέστε στήλες σε αυτή τη λίστα με τις παρακάτω επιλογές. Χρησιμοποιήστε τα βέλη για αναδιάταξη."
@@ -1260,7 +1260,7 @@ msgid "Advanced Search"
 msgstr "Σύνθετη Αναζήτηση"
 
 msgid "Advanced Ticket Search"
-msgstr "Σύνθετη Αναζήτηση Δελτίων"
+msgstr "Σύνθετη Αναζήτηση Αιτημάτων"
 
 msgid "Affected services"
 msgstr "Επηρεαζόμενες υπηρεσίες"
@@ -1322,7 +1322,7 @@ msgid "Agent Welcome Email"
 msgstr "Email Καλωσορίσματος Εκπροσώπου"
 
 msgid "Agent assigning the ticket"
-msgstr "Εκπρόσωπος που αναθέτει το δελτίο (αίτημα)"
+msgstr "Εκπρόσωπος που αναθέτει το αίτημα"
 
 msgid "Agent is unavailable for assignment"
 msgstr "Ο εκπρόσωπος δεν είναι διαθέσιμος για ανάθεση"
@@ -1343,7 +1343,7 @@ msgid "Agent performing the assignment"
 msgstr "Ο Αντιπρόσωπος που εκτελεί την ανάθεση"
 
 msgid "Agent's ticket view link"
-msgstr "Σύνδεσμος εκπροσώπου για την εμφάνιση δελτίου (αιτήματος)"
+msgstr "Σύνδεσμος εκπροσώπου για την εμφάνιση αιτήματος"
 
 msgid "Agents"
 msgstr "Χρήστες"
@@ -1358,22 +1358,22 @@ msgid "Alert"
 msgstr "Ειδοποίηση"
 
 msgid "Alert sent out to Agents when internal activity such as an internal note or an agent reply is appended to a ticket."
-msgstr "Ενημέρωση που αποστέλεται στους Χρήστες όταν υπάρχει εσωτερική δραστηριότητα όπως ένα εσωτερικό σημείωμα, ή ένα δελτίο ανατείθεται σε ένα χρήστη."
+msgstr "Ενημέρωση που αποστέλεται στους Χρήστες όταν υπάρχει εσωτερική δραστηριότητα όπως ένα εσωτερικό σημείωμα, ή ένα αίτημα ανατείθεται σε ένα χρήστη."
 
 msgid "Alert sent to agents on stale or overdue tickets."
-msgstr "Ειδοποίηση που αποστέλλεται στους εκπροσώπους σε περιπτώσεις παλαιών ή εκπρόθεσμων δελτίων."
+msgstr "Ειδοποίηση που αποστέλλεται στους εκπροσώπους σε περιπτώσεις παλαιών ή εκπρόθεσμων αιτημάτων."
 
 msgid "Alert sent to agents on ticket assignment."
 msgstr "Ειδοποίηση που αποστέλλεται στους εκπροσώπους κατά την ανάθεση αιτήματος."
 
 msgid "Alert sent to agents on ticket transfer."
-msgstr "Ειδοποίηση που αποστέλλεται στους εκπροσώπους κατά την μεταφορά ενός δελτίου."
+msgstr "Ειδοποίηση που αποστέλλεται στους εκπροσώπους κατά την μεταφορά ενός αιτήματος."
 
 msgid "Alert sent to agents, if enabled, on new ticket."
-msgstr "Ειδοποίηση που αποστέλλεται σε εκπροσώπους, εάν είναι ενεργοποιημένη, κατά την δημιουργία νέου δελτίου."
+msgstr "Ειδοποίηση που αποστέλλεται σε εκπροσώπους, εάν είναι ενεργοποιημένη, κατά την δημιουργία νέου αιτήματος."
 
 msgid "Alert sent to agents, if enabled, when user replies to an existing ticket."
-msgstr "Ειδοποίηση που αποστέλλεται στους εκπροσώπους, εάν είναι ενεργοποιημένη, όταν ο χρήστης απαντά σε ένα υπάρχον δελτίο."
+msgstr "Ειδοποίηση που αποστέλλεται στους εκπροσώπους, εάν είναι ενεργοποιημένη, όταν ο χρήστης απαντά σε ένα υπάρχον αίτημα."
 
 msgid "Alerts"
 msgstr "Ειδοποιήσεις"
@@ -1478,7 +1478,7 @@ msgid "Allow multiple selections"
 msgstr "Να επιτρέπονται οι πολλαπλές επιλογές"
 
 msgid "Allow tickets on this status to be reopened by end users"
-msgstr "Να επιτρέπεται το εκ νέου άνοιγμα των δελτίων αυτής της κατάστασης από τους τελικούς χρήστες"
+msgstr "Να επιτρέπεται το εκ νέου άνοιγμα των αιτημάτων αυτής της κατάστασης από τους τελικούς χρήστες"
 
 msgid "Almost done. If that address is valid we have sent a message with a link to confirm your subscription."
 msgstr "Σχεδόν έτοιμο. Αν η διεύθυνση είναι έγκυρη, στείλαμε μήνυμα με σύνδεσμο για να επιβεβαιώσετε την εγγραφή σας."
@@ -1571,7 +1571,7 @@ msgid "Are you sure want to <b>enable</b> %s?"
 msgstr "Είστε βέβαιοι ότι θέλετε να <b>ενεργοποιήσετε</b> το %s;"
 
 msgid "Are you sure want to flag the selected tasks as <font color=\"red\"><b>overdue</b></font>?"
-msgstr "Είστε βέβαιος/η ότι θέλετε να χαρακτηρίσετε τα επιλεγμένα δελτία ως <font color=\"red\"><b>εκπρόθεσμα</b></font>;"
+msgstr "Είστε βέβαιος/η ότι θέλετε να χαρακτηρίσετε τα επιλεγμένα αιτήματα ως <font color=\"red\"><b>εκπρόθεσμα</b></font>;"
 
 msgid "Are you sure you want to <b>REMOVE</b> %1$s from <strong>%2$s</strong>?"
 msgstr "Είστε βέβαιος/η ότι επιθυμείτε να <b>ΑΦΑΙΡΕΣΕΤΕ</b> το %1$s από το <strong>%2$s</strong>;"
@@ -1580,7 +1580,7 @@ msgid "Are you sure you want to <b>ban</b> %s?"
 msgstr "Είστε βέβαιος/η ότι θέλετε να <b>αποκλείσετε</b> το %s;"
 
 msgid "Are you sure you want to <b>change</b> ticket owner to %s?"
-msgstr "Είστε σίγουροι ότι επιθυμείτε να <b>αλλάξετε</b> τον ιδιοκτήτη του δελτίου σε %s;"
+msgstr "Είστε σίγουροι ότι επιθυμείτε να <b>αλλάξετε</b> τον ιδιοκτήτη του αιτήματος σε %s;"
 
 msgid "Are you sure you want to <b>disable</b> %s?"
 msgstr "Είστε σίγουροι ότι επιθυμείτε να <b>απενεργοποιήσετε</b> %s;"
@@ -1640,7 +1640,7 @@ msgid "Are you sure you want to flag the ticket as <b>unanswered</b>?"
 msgstr "Είστε βέβαιος/η ότι θέλετε να χαρακτηρίσετε το αίτημα ως <b>μη απαντημένο</b>;"
 
 msgid "Are you sure you want to flag the ticket as <font color=\"red\"><b>overdue</b></font>?"
-msgstr "Είστε βέβαιος/η ότι θέλετε να χαρακτηρίσετε το δελτίο ως <font color=\"red\"><b>εκπρόθεσμο</b></font>;"
+msgstr "Είστε βέβαιος/η ότι θέλετε να χαρακτηρίσετε το αίτημα ως <font color=\"red\"><b>εκπρόθεσμο</b></font>;"
 
 msgid "Are you sure you want to leave? Any changes or info you've entered will be discarded!"
 msgstr "Είστε σίγουροι ότι θέλετε να φύγετε; Οποιεσδήποτε αλλαγές ή πληροφορίες έχετε καταχωρίσει θα χαθούν!"
@@ -1688,7 +1688,7 @@ msgid "Assign To"
 msgstr "Ανάθεση Στον/Στην"
 
 msgid "Assign tickets from this organization to the <em>Account Manager</em>"
-msgstr "Ανάθεση δελτίων από αυτόν τον οργανισμό στον <em>Διαχειριστή Λογαριασμών</em>"
+msgstr "Ανάθεση αιτημάτων από αυτόν τον οργανισμό στον <em>Διαχειριστή Λογαριασμών</em>"
 
 msgid "Assign tickets from this organization to the account manager"
 msgstr "Ανάθεση των tickets αυτού του οργανισμού στον υπεύθυνο λογαριασμού"
@@ -1886,7 +1886,7 @@ msgid "Autoresponder Settings"
 msgstr "Ρυθμίσεις Αυτόματης Απόκρισης"
 
 msgid "Autoresponse sent to user, if enabled, on new ticket."
-msgstr "Αυτόματη απόκριση που αποστέλλεται στον χρήστη, αν είναι ενεργοποιημένη, όταν δημιουργείται νέο αίτημα υποστήριξης (νέο δελτίο)."
+msgstr "Αυτόματη απόκριση που αποστέλλεται στον χρήστη, αν είναι ενεργοποιημένη, όταν δημιουργείται νέο αίτημα υποστήριξης."
 
 msgid "Avatar"
 msgstr "Άβαταρ"
@@ -1979,7 +1979,7 @@ msgid "Basic Installation Completed"
 msgstr "Η Βασική Εγκατάσταση Ολοκληρώθηκε"
 
 msgid "Basic Ticket Information"
-msgstr "Βασικά Στοιχεία Δελτίου"
+msgstr "Βασικά Στοιχεία Αιτήματος"
 
 msgid "Be liberal, they're internal"
 msgstr "σημειώστε ελεύθερα ό,τι θέλετε, είναι εσωτερικά"
@@ -2063,7 +2063,7 @@ msgid "Can manage filters and list items"
 msgstr "Μπορεί να διαχειρίζεται φίλτρα και στοιχεία λιστών"
 
 msgid "Can read help topics, departments, teams and lists"
-msgstr "Μπορεί να διαβάζει θέματα βοήθειας, τμήματα, ομάδες και λίστες"
+msgstr "Μπορεί να διαβάζει τομείς βοήθειας, τμήματα, ομάδες και λίστες"
 
 msgid "Can read tickets and their attachments"
 msgstr "Μπορεί να διαβάζει αιτήματα και τα συνημμένα τους"
@@ -2174,7 +2174,7 @@ msgid "Change Tasks Status"
 msgstr "Αλλαγή κατάστασης Εργασίας"
 
 msgid "Change Tickets Ownership"
-msgstr "Αλλαγή Ιδιοκτησίας Δελτίων"
+msgstr "Αλλαγή Ιδιοκτησίας Αιτημάτων"
 
 msgid "Change Tickets Status"
 msgstr "Αλλαγή κατάστασης Αιτήματος"
@@ -2216,7 +2216,7 @@ msgid "Check"
 msgstr "Έλεγχος"
 
 msgid "Check Ticket Status"
-msgstr "Έλεγχος Κατάστασης Δελτίου"
+msgstr "Έλεγχος Κατάστασης Αιτήματος"
 
 msgid "Check all Holiday Schedules applicable to this schedule"
 msgstr "Επιλέξτε όλα τα προγράμματα αργιών που ισχύουν για αυτό το πρόγραμμα"
@@ -2555,7 +2555,7 @@ msgid "Confirm your status subscription"
 msgstr "Επιβεβαιώστε την εγγραφή σας στην κατάσταση συστημάτων"
 
 msgid "Confirmation sent to user when a new message is appended to an existing ticket."
-msgstr "Επιβεβαίωση που αποστέλλεται στον χρήστη όταν ένα νέο μήνυμα προσαρτάται σε ένα υπάρχον δελτίο (ticket)."
+msgstr "Επιβεβαίωση που αποστέλλεται στον χρήστη όταν ένα νέο μήνυμα προσαρτάται σε ένα υπάρχον αίτημα (ticket)."
 
 msgid "Confirmation text did not match."
 msgstr "Το κείμενο επιβεβαίωσης δεν ταίριαζε."
@@ -2729,7 +2729,7 @@ msgid "Current password is required"
 msgstr "Απαιτείται ο τρέχων κωδικός πρόσβασης"
 
 msgid "Current ticket status (%s) does not allow the end user to reply."
-msgstr "Η τρέχουσα κατάσταση του δελτίου (%s) δεν επιτρέπει απάντηση από τον τελικό χρήστη."
+msgstr "Η τρέχουσα κατάσταση του αιτήματος (%s) δεν επιτρέπει απάντηση από τον τελικό χρήστη."
 
 msgid "Currently locked by %s"
 msgstr "Κλειδωμένο απο %s"
@@ -2960,10 +2960,10 @@ msgid "Default Thank-You Page"
 msgstr "Προεπιλεγμένη Ευχαριστήρια Σελίδα"
 
 msgid "Default Ticket Number Format"
-msgstr "Προεπιλεγμένη Μορφή Αρίθμησης Δελτίων/Αιτημάτων"
+msgstr "Προεπιλεγμένη Μορφή Αρίθμησης Αιτημάτων/Αιτημάτων"
 
 msgid "Default Ticket Number Sequence"
-msgstr "Προεπιλεγμένη Ακολουθία Αρίθμησης Δελτίων"
+msgstr "Προεπιλεγμένη Ακολουθία Αρίθμησης Αιτημάτων"
 
 msgid "Default Ticket Queue"
 msgstr "Προεπιλεγμένη ουρά αιτημάτων"
@@ -3038,7 +3038,7 @@ msgid "Delete Tasks"
 msgstr "Διαγραφή Εργασίων"
 
 msgid "Delete Ticket"
-msgstr "Διαγραφή Δελτίου"
+msgstr "Διαγραφή Αιτήματος"
 
 msgid "Delete Token"
 msgstr "Διαγραφή διακριτικού"
@@ -3104,10 +3104,10 @@ msgid "Deleted tasks CANNOT be recovered, including any associated attachments."
 msgstr "Οι εργασίες που διαγράφονται ΕΙΝΑΙ ΑΔΥΝΑΤΟΝ να ανακτηθούν, συμπεριλαμβανομένων και των συνημμένων τους."
 
 msgid "Deleted tickets CANNOT be recovered, including any associated attachments."
-msgstr "Τα δελτία που διαγράφονται ΕΙΝΑΙ ΑΔΥΝΑΤΟΝ να ανακτηθούν, συμπεριλαμβανομένων τυχόν σχετικών συνημμένων."
+msgstr "Τα αιτήματα που διαγράφονται ΕΙΝΑΙ ΑΔΥΝΑΤΟΝ να ανακτηθούν, συμπεριλαμβανομένων τυχόν σχετικών συνημμένων."
 
 msgid "Deleted users and tickets CANNOT be recovered"
-msgstr "Οι χρήστες και τα δελτία που διαγράφονται ΔΕΝ ΕΙΝΑΙ ΔΥΝΑΤΟΝ να ανακτηθούν"
+msgstr "Οι χρήστες και τα αιτήματα που διαγράφονται ΔΕΝ ΕΙΝΑΙ ΔΥΝΑΤΟΝ να ανακτηθούν"
 
 msgid "Density"
 msgstr "Πυκνότητα λίστας"
@@ -3314,7 +3314,7 @@ msgid "Due Date"
 msgstr "Ημερομηνία Παράδοσης"
 
 msgid "Due date can NOT be set on a closed ticket"
-msgstr "Δεν μπορείτε να ορίσετε ημερομηνία παράδοσης σε κλεισμένο δελτίο"
+msgstr "Δεν μπορείτε να ορίσετε ημερομηνία παράδοσης σε κλεισμένο αίτημα"
 
 msgid "Due date must be in the future"
 msgstr "Η ημερομηνία παράδοσης πρέπει να είναι μελλοντική"
@@ -3383,7 +3383,7 @@ msgid "Edited on %s by %s"
 msgstr "Επεξεργάστηκε %s από %s"
 
 msgid "Editing Ticket #%s"
-msgstr "Επεξεργασία του Δελτίου #%s"
+msgstr "Επεξεργασία του Αιτήματος #%s"
 
 msgid "Editing does not email subscribers again."
 msgstr "Η επεξεργασία δεν στέλνει ξανά email στους εγγεγραμμένους."
@@ -3680,10 +3680,10 @@ msgid "Error sending Token - double check entry"
 msgstr "Σφάλμα κατά την αποστολή Token - κάντε διπλό έλεγχο της καταχώρισης"
 
 msgid "Error updating ticket status"
-msgstr "Σφάλμα κατά την ενημέρωση της κατάστασης του δελτίου"
+msgstr "Σφάλμα κατά την ενημέρωση της κατάστασης του αιτήματος"
 
 msgid "Error updating ticket status for %s"
-msgstr "Σφάλμα κατά την ενημέρωση της κατάστασης του εισιτηρίου για %s"
+msgstr "Σφάλμα κατά την ενημέρωση της κατάστασης του αιτήματος για %s"
 
 msgid "Errors"
 msgstr "Σφάλματα"
@@ -3988,7 +3988,7 @@ msgid "Forms"
 msgstr "Φόρμες"
 
 msgid "Forms add their fields to the new ticket form for this help topic."
-msgstr "Οι φόρμες προσθέτουν τα πεδία τους στη φόρμα νέου αιτήματος αυτού του θέματος βοήθειας."
+msgstr "Οι φόρμες προσθέτουν τα πεδία τους στη φόρμα νέου αιτήματος αυτού του τομέα βοήθειας."
 
 msgid "Forms are used to allow for collection of custom data"
 msgstr "Οι Φόρμες Χρησιμοποιούνται Για να Επιτρέπουν τη Συλλογή των Προσαρμοσμένων Δεδομένων"
@@ -4084,7 +4084,7 @@ msgid "Guest"
 msgstr "Επισκέπτης"
 
 msgid "Guest Ticket Access"
-msgstr "Πρόσβαση Επισκεπτών σε Δελτία"
+msgstr "Πρόσβαση Επισκεπτών σε Αιτήματα"
 
 msgid "Guest User"
 msgstr "Επισκέπτης"
@@ -4147,13 +4147,13 @@ msgid "Help text shown with the field"
 msgstr "Κείμενο βοήθειας που εμφανίζεται μαζί με αυτό το πεδίο"
 
 msgid "Help topic"
-msgstr "Τομέας βοήθειας"
+msgstr "Τομέας Βοήθειας"
 
 msgid "Help topic name is required"
-msgstr "Απαιτείται όνομα Τομέα βοήθειας"
+msgstr "Απαιτείται όνομα Τομέα Βοήθειας"
 
 msgid "Help topic selection is required"
-msgstr "Απαιτείται επιλογή Τομέα βοήθειας"
+msgstr "Απαιτείται επιλογή Τομέα Βοήθειας"
 
 msgid "Helpdesk Name"
 msgstr "Όνομα helpdesk"
@@ -4276,7 +4276,7 @@ msgid "If the information provided is valid a password reset email will be sent 
 msgstr "Αν τα στοιχεία που δώσατε είναι έγκυρα, θα σταλεί email επαναφοράς κωδικού στη διεύθυνση που έχουμε καταχωρισμένη. Αν δεν λάβετε το email ή αντιμετωπίζετε πρόβλημα με την επαναφορά, επικοινωνήστε με την υποστήριξη."
 
 msgid "If this is your first time contacting us or you've lost the ticket number, please %s open a new ticket %s"
-msgstr "Αν αυτή είναι η πρώτη φορά που επικοινωνείτε μαζί μας ή αν έχετε χάσει τον αριθμό του δελτίου, παρακαλούμε %s δημιουργήστε νέο αίτημα %s"
+msgstr "Αν αυτή είναι η πρώτη φορά που επικοινωνείτε μαζί μας ή αν έχετε χάσει τον αριθμό του αιτήματος, παρακαλούμε %s δημιουργήστε νέο αίτημα %s"
 
 msgid "If you are looking for a greater level of support, we provide <u>professional installation services</u> and commercial support with guaranteed response times, and access to the core development team. We can also help customize osTicket or even add new features to the system to meet your unique needs."
 msgstr "Εάν ψάχνετε για υψηλότερο επίπεδο υποστήριξης, παρέχουμε <u>επαγγελματικές υπηρεσίες εγκατάστασης</u> και εμπορική υποστήριξη με εγγυημένους χρόνους απόκρισης και πρόσβαση στην κεντρική ομάδα ανάπτυξης. Μπορούμε επίσης να προσαρμόσουμε το osTicket ή ακόμη να προσθέσουμε νέες λειτουργίες στο σύστημα για να καλύψουμε τις μοναδικές σας ανάγκες."
@@ -4360,7 +4360,7 @@ msgid "Increment"
 msgstr "Βήμα Αύξησης"
 
 msgid "Indicate ticket source"
-msgstr "Δηλώστε την προέλευση του Δελτίου"
+msgstr "Δηλώστε την προέλευση του Αιτήματος"
 
 msgid "Indicate what to do with fetched emails"
 msgstr "Υποδείξτε τι πρέπει να γίνει με τα ληφθέντα email"
@@ -4387,7 +4387,7 @@ msgid "Inherited Criteria"
 msgstr "Κληρονομούμενα κριτήρια"
 
 msgid "Initial response for the ticket"
-msgstr "Αρχική απόκριση για το δελτίο"
+msgstr "Αρχική απόκριση για το αίτημα"
 
 msgid "Inline"
 msgstr "Ενσωματωμένη"
@@ -4561,7 +4561,7 @@ msgid "Invalid template set specified"
 msgstr "Καθορίστηκε μη έγκυρο σετ προτύπων"
 
 msgid "Invalid ticket origin given"
-msgstr "Δόθηκε μη έγκυρη προέλευση Δελτίου"
+msgstr "Δόθηκε μη έγκυρη προέλευση Αιτήματος"
 
 msgid "Invalid user-id"
 msgstr "Μη έγκυρο αναγνωριστικό χρήστη"
@@ -4771,7 +4771,7 @@ msgid "Learn More!"
 msgstr "Μάθετε Περισσότερα!"
 
 msgid "Leave all unchecked to send events for all help topics."
-msgstr "Αν δεν επιλέξετε κανένα, τα συμβάντα στέλνονται για όλα τα θέματα βοήθειας."
+msgstr "Αν δεν επιλέξετε κανένα, τα συμβάντα στέλνονται για όλους τους τομείς βοήθειας."
 
 msgid "Leave selection empty for Floating Timezone"
 msgstr "Αφήστε την επιλογή κενή για Κυμαινόμενη Ζώνη ώρας"
@@ -5125,7 +5125,7 @@ msgid "Max allowed: %d"
 msgstr "Μέγιστος επιτρεπόμενος αριθμός: %d"
 
 msgid "Max open tickets (%1$d) reached for %2$s"
-msgstr "Ο μέγιστος αριθμός ανοικτών δελτίων (%1$d) συμπληρώθηκε για τον %2$s"
+msgstr "Ο μέγιστος αριθμός ανοικτών αιτημάτων (%1$d) συμπληρώθηκε για τον %2$s"
 
 msgid "Maximum <b>Open</b> Tickets"
 msgstr "Μέγιστος Αριθμός <b>Ανοικτών</b> Αιτημάτων"
@@ -5140,7 +5140,7 @@ msgid "Maximum Open Tickets"
 msgstr "Μέγιστος αριθμός ανοιχτών αιτημάτων"
 
 msgid "Maximum Open Tickets Limit (%s)"
-msgstr "Μέγιστο Όριο Ανοικτών Δελτίων (%s)"
+msgstr "Μέγιστο Όριο Ανοικτών Αιτημάτων (%s)"
 
 msgid "Maximum Page size"
 msgstr "Μέγιστο μέγεθος Σελίδας"
@@ -5155,7 +5155,7 @@ msgid "Maximum failed login attempts reached"
 msgstr "Συμπληρώθηκε ο μέγιστος αριθμός αποτυχημένων προσπαθειών σύνδεσης"
 
 msgid "Maximum open tickets (%1$d) reached for %2$s"
-msgstr "Ο μέγιστος αριθμός ανοικτών δελτίων (%1$d) συμπληρώθηκε για τον %2$s"
+msgstr "Ο μέγιστος αριθμός ανοικτών αιτημάτων (%1$d) συμπληρώθηκε για τον %2$s"
 
 msgid "Maximum open tickets reached for %s."
 msgstr "Συμπληρώθηκε ο μέγιστος αριθμός ανοικτών αιτημάτων για τον %s."
@@ -5482,22 +5482,22 @@ msgid "New Ticket"
 msgstr "Νέο Αίτημα"
 
 msgid "New Ticket Alert"
-msgstr "Ειδοποίηση Δημιουργίας Νέου Δελτίου"
+msgstr "Ειδοποίηση Δημιουργίας Νέου Αιτήματος"
 
 msgid "New Ticket Auto-reply"
 msgstr "Αυτόματη απάντηση σε Νέο Αίτημα"
 
 msgid "New Ticket Auto-response"
-msgstr "Αυτόματη Απόκριση σε Νέο Δελτίο"
+msgstr "Αυτόματη Απόκριση σε Νέο Αίτημα"
 
 msgid "New Ticket Notice"
-msgstr "Ενημέρωση σε περίπτωση Νέου Αιτήματος (Δελτίου)"
+msgstr "Ενημέρωση σε περίπτωση Νέου Αιτήματος"
 
 msgid "New Ticket Settings"
 msgstr "Ρυθμίσεις Νέων Αιτημάτων"
 
 msgid "New Ticket by Agent"
-msgstr "Νέο Δελτίο από Εκπρόσωπο"
+msgstr "Νέο Αίτημα από Εκπρόσωπο"
 
 msgid "New Version Notice"
 msgstr "Ειδοποίηση νέας έκδοσης"
@@ -5719,7 +5719,7 @@ msgid "No such field"
 msgstr "Δεν υπάρχει τέτοιο πεδίο"
 
 msgid "No such help topic"
-msgstr "Δεν υπάρχει τέτοιο θέμα βοήθειας"
+msgstr "Δεν υπάρχει τέτοιος τομέας βοήθειας"
 
 msgid "No such premade reply"
 msgstr "Δεν υπάρχει τέτοια έτοιμη απάντηση"
@@ -5734,7 +5734,7 @@ msgid "No such thread"
 msgstr "Δεν βρέθηκε τέτοιο νήμα"
 
 msgid "No such ticket"
-msgstr "Δεν υπάρχει τέτοιο δελτίο"
+msgstr "Δεν υπάρχει τέτοιο αίτημα"
 
 msgid "No tasks"
 msgstr "Δεν υπάρχουν εργασίες"
@@ -5860,7 +5860,7 @@ msgid "Notice sent to the user."
 msgstr "Απεστάλη ενημέρωση στον χρήστη."
 
 msgid "Notice sent to user, if enabled, on new ticket created by an agent on their behalf (e.g phone calls)."
-msgstr "Ενημέρωση που αποστέλλεται στον χρήστη, εάν είναι ενεργοποιημένη, σε περίπτωση δημιουργίας νέου δελτίου (αιτήματος) από ένα εκπρόσωπο για λογαριασμό του χρήστη (π.χ. τηλεφωνικές κλήσεις)."
+msgstr "Ενημέρωση που αποστέλλεται στον χρήστη, εάν είναι ενεργοποιημένη, σε περίπτωση δημιουργίας νέου αιτήματος από ένα εκπρόσωπο για λογαριασμό του χρήστη (π.χ. τηλεφωνικές κλήσεις)."
 
 msgid "November"
 msgstr "Νοεμβρίου"
@@ -5943,7 +5943,7 @@ msgid "Only for"
 msgstr "Μόνο για"
 
 msgid "Only open tickets can be assigned"
-msgstr "Μόνο τα ανοικτά δελτία μπορούν να ανατεθούν"
+msgstr "Μόνο τα ανοικτά αιτήματα μπορούν να ανατεθούν"
 
 msgid "Only the start of the key is kept; the full key was shown once when it was made"
 msgstr "Διατηρείται μόνο η αρχή του κλειδιού· ολόκληρο το κλειδί εμφανίστηκε μία φορά κατά τη δημιουργία"
@@ -5952,7 +5952,7 @@ msgid "Only these departments"
 msgstr "Μόνο αυτά τα τμήματα"
 
 msgid "Only these help topics"
-msgstr "Μόνο αυτά τα θέματα βοήθειας"
+msgstr "Μόνο αυτοί οι τομείς βοήθειας"
 
 msgid "Only used as a parent of other topics"
 msgstr "Χρησιμοποιείται μόνο ως γονικό άλλων θεμάτων"
@@ -6168,7 +6168,7 @@ msgid "Overdue Tasks"
 msgstr "Καθυστερημένες εργασίες"
 
 msgid "Overdue Ticket Alert"
-msgstr "Ειδοποίηση Εκπρόθεσμου Δελτίου"
+msgstr "Ειδοποίηση Εκπρόθεσμου Αιτήματος"
 
 msgid "Overdue events in the last %d days."
 msgstr "Εκπρόθεσμα συμβάντα τις τελευταίες %d ημέρες."
@@ -6234,7 +6234,7 @@ msgid "Paper Size"
 msgstr "Μέγεθος Χαρτιού"
 
 msgid "Paper size used when printing tickets to PDF"
-msgstr "Το μέγεθος σελίδας που χρησιμοποιείται κατά την εκτύπωση δελτίων σε PDF"
+msgstr "Το μέγεθος σελίδας που χρησιμοποιείται κατά την εκτύπωση αιτημάτων σε PDF"
 
 msgid "Parameter count does not match query"
 msgstr "Ο αριθμός παραμέτρων δεν συμφωνεί με το ερώτημα"
@@ -6336,16 +6336,16 @@ msgid "Permission Denied. You are not allowed to add collaborators"
 msgstr "Δεν επιτρέπεται. Δεν έχετε δικαίωμα να προσθέτετε συνεργάτες"
 
 msgid "Permission Denied. You are not allowed to assign/claim tickets."
-msgstr "Άρνηση Δικαιώματος. Δεν έχετε άδεια ανάθεσης/αξίωσης δελτίων."
+msgstr "Άρνηση Δικαιώματος. Δεν έχετε άδεια ανάθεσης/αξίωσης αιτημάτων."
 
 msgid "Permission Denied. You are not allowed to ban emails"
 msgstr "Δεν επετράπη η ενέργεια. Δεν έχετε άδεια αποκλεισμού ηλ. διευθύνσεων"
 
 msgid "Permission Denied. You are not allowed to edit tickets"
-msgstr "Άρνηση Δικαιώματος. Δεν έχετε άδεια επεξεργασίας δελτίων"
+msgstr "Άρνηση Δικαιώματος. Δεν έχετε άδεια επεξεργασίας αιτημάτων"
 
 msgid "Permission Denied. You are not allowed to flag tickets overdue"
-msgstr "Άρνηση Δικαιώματος. Δεν έχετε άδεια να σημάνετε δελτία ως εκπρόθεσμα"
+msgstr "Άρνηση Δικαιώματος. Δεν έχετε άδεια να σημάνετε αιτήματα ως εκπρόθεσμα"
 
 msgid "Permission Denied. You are not allowed to remove emails from banlist."
 msgstr "Άρνηση Δικαιώματος. Δεν έχετε άδεια αφαίρεσης ηλ. διευθύνσεων από την λίστα αποκλεισμού."
@@ -6441,7 +6441,7 @@ msgid "Please note the error(s), if any, when %1$s seeking help %2$s."
 msgstr "Παρακαλούμε σημειώστε τα σφάλματα, αν τυχόν εμφανιστούν, όταν %1$s ζητάτε βοήθεια %2$s."
 
 msgid "Please provide your email address and a ticket number."
-msgstr "Παρακαλούμε πληκτρολογήστε την ηλεκτρονική σας διεύθυνση και ένα αριθμό δελτίου."
+msgstr "Παρακαλούμε πληκτρολογήστε την ηλεκτρονική σας διεύθυνση και ένα αριθμό αιτήματος."
 
 msgid "Please re-enter the text again"
 msgstr "Παρακαλούμε πληκτρολογήστε το κείμενο ξανά"
@@ -6573,7 +6573,7 @@ msgid "Preview Task"
 msgstr "Προεπισκόπηση εργασίας"
 
 msgid "Preview Ticket"
-msgstr "Προεπισκόπηση Δελτίου"
+msgstr "Προεπισκόπηση Αιτήματος"
 
 msgid "Previous"
 msgstr "Προηγούμενο"
@@ -6747,7 +6747,7 @@ msgid "Re-enter your username or email"
 msgstr "Πληκτρολογήστε ξανά το όνομα χρήστη ή την ηλεκτρονική σας διεύθυνση"
 
 msgid "Reason for editing the task (optional)"
-msgstr "Λόγος επεξεργασίας του Δελτίου (απαιτείται)"
+msgstr "Λόγος επεξεργασίας του Αιτήματος (απαιτείται)"
 
 msgid "Reassign"
 msgstr "Επανανάθεση"
@@ -6834,7 +6834,7 @@ msgid "Related Resources"
 msgstr "Σχετικοί πόροι"
 
 msgid "Related Tickets"
-msgstr "Σχετικά Δελτία"
+msgstr "Σχετικά Αιτήματα"
 
 msgid "Related tickets"
 msgstr "Σχετικά αιτήματα"
@@ -6849,7 +6849,7 @@ msgid "Release"
 msgstr "Αποδέσμευση"
 
 msgid "Release (unassign) Ticket"
-msgstr "Αποδέσμευση (απο-ανάθεση) Δελτίου"
+msgstr "Αποδέσμευση (απο-ανάθεση) Αιτήματος"
 
 msgid "Release Notes"
 msgstr "Σημειώσεις Έκδοσης"
@@ -6993,7 +6993,7 @@ msgid "Require Client Login"
 msgstr "Απαιτείται Σύνδεση Πελάτη"
 
 msgid "Require Help Topic to Close"
-msgstr "Απαίτηση θέματος βοήθειας για κλείσιμο"
+msgstr "Απαίτηση τομέα βοήθειας για κλείσιμο"
 
 msgid "Require a password change at the next sign-in"
 msgstr "Απαίτηση αλλαγής κωδικού στην επόμενη σύνδεση"
@@ -7002,7 +7002,7 @@ msgid "Require agents to turn on 2FA"
 msgstr "Απαιτείται από τους αντιπρόσωπους να ενεργοποιήσουν το 2FA"
 
 msgid "Require email verification on \"Check Ticket Status\" page"
-msgstr "Απαίτηση επαλήθευσης email στη σελίδα \"Έλεγχος Κατάστασης Δελτίου\""
+msgstr "Απαίτηση επαλήθευσης email στη σελίδα \"Έλεγχος Κατάστασης Αιτήματος\""
 
 msgid "Require entry to close a thread"
 msgstr "Απαιτείται καταχώριση για το κλείσιμο νήματος"
@@ -7179,7 +7179,7 @@ msgid "SLA breaches by weekday"
 msgstr "Παραβιάσεις SLA ανά ημέρα εβδομάδας"
 
 msgid "SLA can be overridden on ticket transfer or help topic change"
-msgstr "Η SLA μπορεί να παρακαμφθεί κατά την μεταφορά δελτίου ή την αλλαγή Τομέα βοήθειας"
+msgstr "Η SLA μπορεί να παρακαμφθεί κατά την μεταφορά αιτήματος ή την αλλαγή Τομέα Βοήθειας"
 
 msgid "SLA compliance"
 msgstr "Συμμόρφωση με SLA"
@@ -7347,7 +7347,7 @@ msgid "Security Alerts"
 msgstr "Ειδοποιήσεις Ασφαλείας"
 
 msgid "See all tickets in search results, regardless of access"
-msgstr "Εμφάνιση όλων των δελτίων στα αποτελέσματα αναζήτησης, ανεξαρτήτως πρόσβασης"
+msgstr "Εμφάνιση όλων των αιτημάτων στα αποτελέσματα αναζήτησης, ανεξαρτήτως πρόσβασης"
 
 msgid "Select"
 msgstr "Επιλογή"
@@ -7688,7 +7688,7 @@ msgid "Show Images"
 msgstr "Εμφάνιση εικόνων"
 
 msgid "Show all tickets"
-msgstr "Εμφάνιση όλων των δελτίων"
+msgstr "Εμφάνιση όλων των αιτημάτων"
 
 msgid "Show date/time relative to user's timezone"
 msgstr "Εμφάνιση ημερομηνίας/ώρας σε σχέση με την ζώνη ώρας του χρήστη"
@@ -7802,7 +7802,7 @@ msgid "Someone chooses a new password: refuse it"
 msgstr "Κάποιος επιλέγει νέο κωδικό: απορρίψτε τον"
 
 msgid "Someone else could be working on the same ticket."
-msgstr "Κάποιος άλλος θα μπορούσε να δουλεύει στο ίδιο δελτίο."
+msgstr "Κάποιος άλλος θα μπορούσε να δουλεύει στο ίδιο αίτημα."
 
 msgid "Someone tries to sign in, or a guest opens a ticket: refuse it (captcha)"
 msgstr "Κάποιος προσπαθεί να συνδεθεί ή ένας επισκέπτης ανοίγει αίτημα: απορρίψτε το (captcha)"
@@ -7826,7 +7826,7 @@ msgid "Sort by %s"
 msgstr "Ταξινόμηση κατά %s"
 
 msgid "Sort the forms on this ticket by click and dragging on them. Use the box below the forms list to add new forms to the ticket."
-msgstr "Ταξινομήστε τις φόρμες σε αυτό το δελτίο κάνοντας κλικ πάνω τους και τραβώντας τες. Χρησιμοποιήστε το πλαίσιο κάτω από τις φόρμες για να προσθέσετε νέες φόρμες στο δελτίο."
+msgstr "Ταξινομήστε τις φόρμες σε αυτό το αίτημα κάνοντας κλικ πάνω τους και τραβώντας τες. Χρησιμοποιήστε το πλαίσιο κάτω από τις φόρμες για να προσθέσετε νέες φόρμες στο αίτημα."
 
 msgid "Sortable"
 msgstr "Ταξινομήσιμη"
@@ -8081,7 +8081,7 @@ msgid "Support Ticket System is offline"
 msgstr "Το σύστημα αιτημάτων υποστήριξης είναι εκτός λειτουργίας"
 
 msgid "Support ticket request created"
-msgstr "Το αίτημα για δελτίο υποστήριξης δημιουργήθηκε"
+msgstr "Το αίτημα υποστήριξης δημιουργήθηκε"
 
 msgid "Supported Variables"
 msgstr "Υποστηριζόμενες Μεταβλητές"
@@ -8153,7 +8153,7 @@ msgid "System upgrade is pending"
 msgstr "Εκκρεμεί αναβάθμιση του συστήματος"
 
 msgid "System-wide default ticket settings and options."
-msgstr "Προεπιλεγμένες ρυθμίσεις και επιλογές δελτίων που εφαρμόζονται σε ολόκληρο το σύστημα."
+msgstr "Προεπιλεγμένες ρυθμίσεις και επιλογές αιτημάτων που εφαρμόζονται σε ολόκληρο το σύστημα."
 
 msgid "TCP port"
 msgstr "Θύρα TCP"
@@ -8234,7 +8234,7 @@ msgid "Task created"
 msgstr "Η εργασία δημιουργήθηκε"
 
 msgid "Task doesn't have any collaborators."
-msgstr "Το Δελτίο δεν έχει συνεργάτες."
+msgstr "Το Αίτημα δεν έχει συνεργάτες."
 
 msgid "Tasks"
 msgstr "Εργασίες"
@@ -8402,7 +8402,7 @@ msgid "The issue summary must be a field that supports user input, such as short
 msgstr "Η περίληψη προβλήματος πρέπει να είναι ένα πεδίο που υποστηρίζει την πληκτρολόγηση εκ μέρους του χρήστη, όπως μια σύντομη απάντηση"
 
 msgid "The look of a number, such as HUA-#####, is the number format under Settings > Tickets or Tasks, or on a help topic."
-msgstr "Η εμφάνιση ενός αριθμού, π.χ. HUA-#####, ορίζεται από τη μορφή αριθμού στις Ρυθμίσεις > Αιτήματα ή Εργασίες, ή σε ένα θέμα βοήθειας."
+msgstr "Η εμφάνιση ενός αριθμού, π.χ. HUA-#####, ορίζεται από τη μορφή αριθμού στις Ρυθμίσεις > Αιτήματα ή Εργασίες, ή σε έναν τομέα βοήθειας."
 
 msgid "The name of your support system e.g [Company Name] Support"
 msgstr "Το όνομα του συστήματος υποστήριξης, π.χ. Υποστήριξη [Όνομα Εταιρείας]"
@@ -8436,8 +8436,8 @@ msgstr "Η αναζήτηση δεν εντόπισε κανένα FAQ."
 
 msgid "The selected Ticket"
 msgid_plural "The selected Tickets"
-msgstr[0] "τα επιλεγμένα εισιτήρια"
-msgstr[1] "τα επιλεγμένα εισιτήρια"
+msgstr[0] "τα επιλεγμένα αιτήματα"
+msgstr[1] "τα επιλεγμένα αιτήματα"
 
 msgid "The selected plugins, their settings and their instances are deleted."
 msgstr "Τα επιλεγμένα πρόσθετα, οι ρυθμίσεις και οι παρουσίες τους διαγράφονται."
@@ -8512,7 +8512,7 @@ msgid "This API key may not create tickets for that department"
 msgstr "Αυτό το κλειδί API δεν μπορεί να δημιουργεί αιτήματα για το τμήμα αυτό"
 
 msgid "This API key may not create tickets for that help topic"
-msgstr "Αυτό το κλειδί API δεν μπορεί να δημιουργεί αιτήματα για το θέμα βοήθειας αυτό"
+msgstr "Αυτό το κλειδί API δεν μπορεί να δημιουργεί αιτήματα για αυτόν τον τομέα βοήθειας"
 
 msgid "This Month"
 msgstr "Αυτός ο μήνας"
@@ -8533,7 +8533,7 @@ msgid "This Year"
 msgstr "Αυτό το έτος"
 
 msgid "This can be selected when replying to a thread"
-msgstr "(Αυτό μπορεί να επιλεγεί κατά την απάντηση σε ένα δελτίο)"
+msgstr "(Αυτό μπορεί να επιλεγεί κατά την απάντηση σε ένα αίτημα)"
 
 msgid "This category does not have any FAQs."
 msgstr "Αυτή η κατηγορία δεν διαθέτει κανένα FAQ."
@@ -8593,7 +8593,7 @@ msgid "This user already has an account"
 msgstr "Αυτός ο χρήστης έχει ήδη λογαριασμό"
 
 msgid "This will sign you in to view your ticket."
-msgstr "Με αυτή την ενέργεια θα συνδεθείτε για να εμφανίσετε το δελτίο σας."
+msgstr "Με αυτή την ενέργεια θα συνδεθείτε για να εμφανίσετε το αίτημά σας."
 
 msgid "Thread (%d)"
 msgstr "Νήμα (%d)"
@@ -8620,7 +8620,7 @@ msgid "Thread View Order"
 msgstr "Σειρά προβολής νήματος"
 
 msgid "Thread doesn't have any collaborators."
-msgstr "Το Δελτίο δεν έχει συνεργάτες."
+msgstr "Το Αίτημα δεν έχει συνεργάτες."
 
 msgid "Thu"
 msgstr "Πεμ"
@@ -8629,40 +8629,40 @@ msgid "Thursday"
 msgstr "Πέμπτη"
 
 msgid "Ticket"
-msgstr "Δελτίο"
+msgstr "Αίτημα"
 
 msgid "Ticket #"
-msgstr "Αρ. Δελτίου:"
+msgstr "Αρ. Αιτήματος:"
 
 msgid "Ticket #%1$s deleted by %2$s"
-msgstr "Το Δελτίο #%1$s διεγράφη από τον %2$s"
+msgstr "Το Αίτημα #%1$s διεγράφη από τον %2$s"
 
 msgid "Ticket #%1$s: %2$s"
 msgstr "Αίτημα #%1$s: %2$s"
 
 msgid "Ticket #%s"
-msgstr "Δελτίο #%s"
+msgstr "Αίτημα #%s"
 
 msgid "Ticket #%s deleted"
-msgstr "Το Δελτίο #%s διεγράφη"
+msgstr "Το Αίτημα #%s διεγράφη"
 
 msgid "Ticket #%s: %s"
-msgstr "Δελτίο #%s: %s"
+msgstr "Αίτημα #%s: %s"
 
 msgid "Ticket Activity"
-msgstr "Δραστηριότητα Δελτίου"
+msgstr "Δραστηριότητα Αιτήματος"
 
 msgid "Ticket Agent Email Templates"
 msgstr "Πρότυπα e-mail αιτημάτων προς τεχνικούς"
 
 msgid "Ticket Assigned to %s"
-msgstr "Το Δελτίο Ανατέθηκε στον %s"
+msgstr "Το Αίτημα Ανατέθηκε στον %s"
 
 msgid "Ticket Assignment"
-msgstr "Ανάθεση Δελτίων"
+msgstr "Ανάθεση Αιτημάτων"
 
 msgid "Ticket Assignment Alert"
-msgstr "Ειδοποίηση Ανάθεσης Δελτίου"
+msgstr "Ειδοποίηση Ανάθεσης Αιτήματος"
 
 msgid "Ticket Attachment Settings"
 msgstr "Ρυθμίσεις συνημμένων αιτημάτων"
@@ -8671,7 +8671,7 @@ msgid "Ticket Closed"
 msgstr "Κλείσιμο αιτήματος"
 
 msgid "Ticket Data"
-msgstr "Δεδομένα Δελτίου"
+msgstr "Δεδομένα Αιτήματος"
 
 msgid "Ticket Details"
 msgstr "Λεπτομέρειες αιτήματος"
@@ -8680,46 +8680,46 @@ msgid "Ticket End-User Email Templates"
 msgstr "Πρότυπα e-mail αιτημάτων προς τελικούς χρήστες"
 
 msgid "Ticket Filter"
-msgstr "Φίλτρο Δελτίων"
+msgstr "Φίλτρο Αιτημάτων"
 
 msgid "Ticket Filters"
-msgstr "Φίλτρα Δελτίων"
+msgstr "Φίλτρα Αιτημάτων"
 
 msgid "Ticket History"
 msgstr "Ιστορικό αιτήματος"
 
 msgid "Ticket ID"
-msgstr "Αναγνωριστικό Δελτίου (Αιτήματος)"
+msgstr "Αναγνωριστικό Αιτήματος"
 
 msgid "Ticket ID (internal ID)"
 msgstr "Ticket ID (internal ID)"
 
 msgid "Ticket Information"
-msgstr "Στοιχεία Δελτίου"
+msgstr "Στοιχεία Αιτήματος"
 
 msgid "Ticket Information and Options"
-msgstr "Στοιχεία και Επιλογές Δελτίου"
+msgstr "Στοιχεία και Επιλογές Αιτήματος"
 
 msgid "Ticket Marked Overdue"
-msgstr "Το Δελτίο έχει Σημανθεί Εκπρόθεσμο"
+msgstr "Το Αίτημα έχει Σημανθεί Εκπρόθεσμο"
 
 msgid "Ticket Notice"
-msgstr "Ενημέρωση για το Δελτίο"
+msgstr "Ενημέρωση για το Αίτημα"
 
 msgid "Ticket Number"
-msgstr "Αριθμός Δελτίου"
+msgstr "Αριθμός Αιτήματος"
 
 msgid "Ticket Number Format"
-msgstr "Μορφή Αρίθμησης Δελτίων (Αιτημάτων)"
+msgstr "Μορφή Αρίθμησης Αιτημάτων (Αιτημάτων)"
 
 msgid "Ticket Overdue Alerts"
 msgstr "Ειδοποιήσεις για Εκπρόθεσμα Αιτήματα"
 
 msgid "Ticket Owner"
-msgstr "Ιδιοκτήτης Δελτίου"
+msgstr "Ιδιοκτήτης Αιτήματος"
 
 msgid "Ticket Print Options"
-msgstr "Επιλογές Εκτύπωσης Δελτίων"
+msgstr "Επιλογές Εκτύπωσης Αιτημάτων"
 
 msgid "Ticket Queue"
 msgstr "Ουρά Αιτημάτων"
@@ -8728,7 +8728,7 @@ msgid "Ticket Queues"
 msgstr "Ουρές αιτημάτων"
 
 msgid "Ticket Settings and Options"
-msgstr "Ρυθμίσεις και Επιλογές Δελτίων"
+msgstr "Ρυθμίσεις και Επιλογές Αιτημάτων"
 
 msgid "Ticket Sharing"
 msgstr "Κοινή χρήση tickets"
@@ -8737,73 +8737,73 @@ msgid "Ticket Source"
 msgstr "Προέλευση Αιτήματος"
 
 msgid "Ticket State"
-msgstr "Κατάσταση Δελτίου"
+msgstr "Κατάσταση Αιτήματος"
 
 msgid "Ticket Status"
-msgstr "Κατάσταση Δελτίου (Αιτήματος)"
+msgstr "Κατάσταση Αιτήματος"
 
 msgid "Ticket Submitter"
 msgstr "Αποστολέας Αιτήματος"
 
 msgid "Ticket Summary"
-msgstr "Περίληψη Δελτίου"
+msgstr "Περίληψη Αιτήματος"
 
 msgid "Ticket Thread"
-msgstr "Νήμα Δελτίου"
+msgstr "Νήμα Αιτήματος"
 
 msgid "Ticket Thread (%d)"
-msgstr "Νήμα Δελτίου (%d)"
+msgstr "Νήμα Αιτήματος (%d)"
 
 msgid "Ticket Thread expansions"
-msgstr "Επεκτάσεις νήματος δελτίου"
+msgstr "Επεκτάσεις νήματος αιτήματος"
 
 msgid "Ticket Transfer Alert"
 msgstr "Ειδοποίηση κατά την μεταφορά"
 
 msgid "Ticket Updated"
-msgstr "Το Δελτίο Ενημερώθηκε"
+msgstr "Το Αίτημα Ενημερώθηκε"
 
 msgid "Ticket Variables"
-msgstr "Μεταβλητές Δελτίων (Αιτημάτων)"
+msgstr "Μεταβλητές Αιτημάτων (Αιτημάτων)"
 
 msgid "Ticket already set to %s status"
 msgstr "Το αίτημα έχει ήδη τεθεί σε κατάσταση %s"
 
 msgid "Ticket claimed by %s"
-msgstr "Το δελτίο αξιώθηκε από τον %s"
+msgstr "Το αίτημα αξιώθηκε από τον %s"
 
 msgid "Ticket count confirmation did not match."
 msgstr "Η επιβεβαίωση του αριθμού αιτημάτων δεν ταίριαζε."
 
 msgid "Ticket created successfully"
-msgstr "Το δελτίο δημιουργήθηκε με επιτυχία"
+msgstr "Το αίτημα δημιουργήθηκε με επιτυχία"
 
 msgid "Ticket denied"
-msgstr "Άρνηση του Δελτίου"
+msgstr "Άρνηση του Αιτήματος"
 
 msgid "Ticket denied - %s"
-msgstr "Άρνηση του δελτίου - %s"
+msgstr "Άρνηση του αιτήματος - %s"
 
 msgid "Ticket doesn't have any collaborators."
-msgstr "Το Δελτίο δεν έχει συνεργάτες."
+msgstr "Το Αίτημα δεν έχει συνεργάτες."
 
 msgid "Ticket flagged as overdue by %s"
-msgstr "Το δελτίο σημάνθηκε ως εκπρόθεσμο από τον %s"
+msgstr "Το αίτημα σημάνθηκε ως εκπρόθεσμο από τον %s"
 
 msgid "Ticket is already assigned to %s"
-msgstr "Το δελτίο έχει ήδη ανατεθεί στον %s"
+msgstr "Το αίτημα έχει ήδη ανατεθεί στον %s"
 
 msgid "Ticket is assigned to %s"
-msgstr "Το δελτίο έχει ανατεθεί στον %s"
+msgstr "Το αίτημα έχει ανατεθεί στον %s"
 
 msgid "Ticket is locked by %s"
-msgstr "Το δελτίο είναι κλειδωμένο από τον %s"
+msgstr "Το αίτημα είναι κλειδωμένο από τον %s"
 
 msgid "Ticket is not assigned!"
-msgstr "Το δελτίο δεν έχει ανατεθεί!"
+msgstr "Το αίτημα δεν έχει ανατεθεί!"
 
 msgid "Ticket is now assigned to you!"
-msgstr "Το δελτίο έχει τώρα ανατεθεί σε εσάς!"
+msgstr "Το αίτημα έχει τώρα ανατεθεί σε εσάς!"
 
 msgid "Ticket link"
 msgstr "Σύνδεσμος αιτήματος"
@@ -8818,31 +8818,31 @@ msgid "Ticket ownership changed to %s"
 msgstr "Η ιδιοκτησία του αιτήματος άλλαξε σε  %s"
 
 msgid "Ticket rejected (%s) (unregistered client)"
-msgstr "Το Δελτίο απορρίφθηκε (%s) (ο πελάτης δεν έχει εγγραφεί)"
+msgstr "Το Αίτημα απορρίφθηκε (%s) (ο πελάτης δεν έχει εγγραφεί)"
 
 msgid "Ticket rejected (%s) by filter \"%s\""
-msgstr "Απόρριψη Δελτίου (%s) από το φίλτρο \"%s\""
+msgstr "Απόρριψη Αιτήματος (%s) από το φίλτρο \"%s\""
 
 msgid "Ticket updated"
 msgstr "Το αίτημα ενημερώθηκε"
 
 msgid "Ticket updated successfully"
-msgstr "Το δελτίο ενημερώθηκε επιτυχώς"
+msgstr "Το αίτημα ενημερώθηκε επιτυχώς"
 
 msgid "Ticket will be reopened on message post"
-msgstr "Το Δελτίο θα ανοιχθεί ξανά κατά την αποστολή του μηνύματος"
+msgstr "Το Αίτημα θα ανοιχθεί ξανά κατά την αποστολή του μηνύματος"
 
 msgid "Tickets"
-msgstr "Δελτία (Αιτημάτων)"
+msgstr "Αιτήματα"
 
 msgid "Tickets (%d)"
-msgstr "Δελτία (%d)"
+msgstr "Αιτήματα (%d)"
 
 msgid "Tickets <b>(%d)</b>"
-msgstr "Δελτία <b>(%d)</b>"
+msgstr "Αιτήματα <b>(%d)</b>"
 
 msgid "Tickets are marked overdue on grace period violation."
-msgstr "Τα δελτία χαρακτηρίζονται εκπρόθεσμα όταν παραβιαστεί η περίοδος χάριτος."
+msgstr "Τα αιτήματα χαρακτηρίζονται εκπρόθεσμα όταν παραβιαστεί η περίοδος χάριτος."
 
 msgid "Tickets by channel"
 msgstr "Αιτήματα ανά κανάλι"
@@ -8863,7 +8863,7 @@ msgid "Tickets from this key may only use the ticked topics; tick none for any"
 msgstr "Τα αιτήματα από αυτό το κλειδί μπορούν να χρησιμοποιούν μόνο τα επιλεγμένα θέματα· καμία επιλογή σημαίνει οποιοδήποτε"
 
 msgid "Tickets page refresh rate in minutes."
-msgstr "Ρυθμός ανανέωσης σελίδας Δελτίων Αιτημάτων σε πρώτα λεπτά."
+msgstr "Ρυθμός ανανέωσης σελίδας Αιτημάτων Αιτημάτων σε πρώτα λεπτά."
 
 msgid "Time"
 msgstr "Ώρα"
@@ -9487,7 +9487,7 @@ msgid "Unknown or invalid target"
 msgstr "Άγνωστο ή μη έγκυρο σημείο προορισμού"
 
 msgid "Unknown or invalid ticket ID."
-msgstr "Άγνωστο ή μη έγκυρο αναγνωριστικό δελτίου αιτήματος."
+msgstr "Άγνωστο ή μη έγκυρο αναγνωριστικό αιτήματος αιτήματος."
 
 msgid "Unknown organization selected"
 msgstr "Επιλέχθηκε άγνωστος οργανισμός"
@@ -9580,7 +9580,7 @@ msgid "Update Template"
 msgstr "Ενημέρωση Προτύπου"
 
 msgid "Update Ticket #%s"
-msgstr "Ενημέρωση Δελτίου #%s"
+msgstr "Ενημέρωση Αιτήματος #%s"
 
 msgid "Update User"
 msgstr "Ενημέρωση Χρήστη"
@@ -9868,7 +9868,7 @@ msgid "Valid email address"
 msgstr "Έγκυρη διεύθυνση ηλεκτρονικού ταχυδρομείου"
 
 msgid "Valid email address and ticket number required"
-msgstr "Απαιτείται έγκυρη ηλ. διεύθυνση ή αριθμός δελτίου"
+msgstr "Απαιτείται έγκυρη ηλ. διεύθυνση ή αριθμός αιτήματος"
 
 msgid "Valid email address is required"
 msgstr "Απαιτείται έγκυρη ηλεκτρονική διεύθυνση"
@@ -9970,10 +9970,10 @@ msgid "View Task"
 msgstr "Προβολή Εργασίας"
 
 msgid "View Ticket"
-msgstr "Εμφάνιση Δελτίου"
+msgstr "Εμφάνιση Αιτήματος"
 
 msgid "View Ticket Thread"
-msgstr "Εμφάνιση Νήματος Δελτίου"
+msgstr "Εμφάνιση Νήματος Αιτήματος"
 
 msgid "View all"
 msgstr "Προβολή όλων"
@@ -9985,7 +9985,7 @@ msgid "View release"
 msgstr "Προβολή έκδοσης"
 
 msgid "View ticket status"
-msgstr "Εμφάνιση κατάστασης δελτίου (αιτήματος)"
+msgstr "Εμφάνιση κατάστασης αιτήματος"
 
 msgid "Viewed"
 msgstr "Προβλήθηκε"
@@ -10291,13 +10291,13 @@ msgid "You sure?"
 msgstr "Είστε βέβαιος/η;"
 
 msgid "You've confirmed your email address and successfully activated your account.  You may proceed to check on previously opened tickets or open a new ticket."
-msgstr "Επιβεβαιώσατε την ηλεκτρονική σας διεύθυνση και ενεργοποιήσατε με επιτυχία τον λογαριασμό σας. Μπορείτε να προχωρήσετε στην περιήγηση στα δελτία που έχουν ανοιχθεί παλαιότερα ή στην δημιουργία νέου αιτήματος υποστήριξης."
+msgstr "Επιβεβαιώσατε την ηλεκτρονική σας διεύθυνση και ενεργοποιήσατε με επιτυχία τον λογαριασμό σας. Μπορείτε να προχωρήσετε στην περιήγηση στα αιτήματα που έχουν ανοιχθεί παλαιότερα ή στην δημιουργία νέου αιτήματος υποστήριξης."
 
 msgid "You've reached maximum failed login attempts allowed."
 msgstr "Συμπληρώσατε τον μέγιστο επιτρεπόμενο αριθμό αποτυχημένων προσπαθειών σύνδεσης."
 
 msgid "You've reached the maximum open tickets allowed."
-msgstr "Έχετε συμπληρώσει τον μέγιστο επιτρεπόμενο αριθμό ανοικτών δελτίων."
+msgstr "Έχετε συμπληρώσει τον μέγιστο επιτρεπόμενο αριθμό ανοικτών αιτημάτων."
 
 msgid "Your Staff Control Panel"
 msgstr "Ο Πίνακας Ελέγχου του Προσωπικού σας"
@@ -10559,8 +10559,8 @@ msgstr "έχει τιμή"
 
 msgid "help topic"
 msgid_plural "help topics"
-msgstr[0] "θέμα βοήθειας"
-msgstr[1] "θέματα βοήθειας"
+msgstr[0] "τομέας βοήθειας"
+msgstr[1] "τομείς βοήθειας"
 
 msgid "hours"
 msgstr "ώρες"
@@ -10778,10 +10778,10 @@ msgid "one template set"
 msgstr "ένα σετ προτύπων"
 
 msgid "one ticket"
-msgstr "ένα δελτίο"
+msgstr "ένα αίτημα"
 
 msgid "one ticket filter"
-msgstr "ένα φίλτρο δελτίων"
+msgstr "ένα φίλτρο αιτημάτων"
 
 msgid "open it in the app"
 msgstr "ανοίξτε το στην εφαρμογή"
@@ -10793,7 +10793,7 @@ msgid "or %s register for an account %s for the best experience on our help desk
 msgstr "ή %s δημιουργήστε λογαριασμό %s για να έχετε την καλύτερη δυνατή εξυπηρέτηση στο σύστημα."
 
 msgid "or %s register for an account %s to access all your tickets."
-msgstr "ή %s εγγραφείτε για ένα λογαριασμό %s ώστε να έχετε πρόσβαση σε όλα τα δελτία (των αιτημάτων) σας."
+msgstr "ή %s εγγραφείτε για ένα λογαριασμό %s ώστε να έχετε πρόσβαση σε όλα τα αιτήματα (των αιτημάτων) σας."
 
 msgid "or drop them here"
 msgstr "ή σύρτε τις εδώ"
@@ -11040,13 +11040,13 @@ msgstr[1] "επιλεγμένα σετ προτύπων"
 
 msgid "selected ticket"
 msgid_plural "selected tickets"
-msgstr[0] "επιλεγμένο δελτίο"
-msgstr[1] "επιλεγμένα δελτία"
+msgstr[0] "επιλεγμένο αίτημα"
+msgstr[1] "επιλεγμένα αιτήματα"
 
 msgid "selected ticket filter"
 msgid_plural "selected ticket filters"
-msgstr[0] "επιλεγμένο φίλτρο δελτίων"
-msgstr[1] "επιλεγμένα φίλτρα δελτίων"
+msgstr[0] "επιλεγμένο φίλτρο αιτημάτων"
+msgstr[1] "επιλεγμένα φίλτρα αιτημάτων"
 
 msgid "selected user"
 msgid_plural "selected users"
@@ -11134,7 +11134,7 @@ msgid "this end user"
 msgstr "αυτός ο τελικός χρήστης"
 
 msgid "this help topic"
-msgstr "αυτός ο Τομέας βοήθειας"
+msgstr "αυτός ο Τομέας Βοήθειας"
 
 msgid "this message template"
 msgstr "αυτό το πρότυπο μηνύματος"
@@ -11164,10 +11164,10 @@ msgid "this template set"
 msgstr "το παρόν σετ προτύπων"
 
 msgid "this ticket"
-msgstr "το παρόν δελτίο"
+msgstr "το παρόν αίτημα"
 
 msgid "this ticket filter"
-msgstr "αυτό το φίλτρο δελτίων"
+msgstr "αυτό το φίλτρο αιτημάτων"
 
 msgid "this webhook"
 msgstr "αυτό το webhook"
@@ -11178,7 +11178,7 @@ msgstr[0] "αίτημα"
 msgstr[1] "αιτήματα"
 
 msgid "ticket filter"
-msgstr "φίλτρο δελτίων"
+msgstr "φίλτρο αιτημάτων"
 
 msgid "to a Team"
 msgstr "σε μια Ομάδα"
@@ -11187,25 +11187,25 @@ msgid "to an Agent"
 msgstr "σε έναν Υπάλληλο"
 
 msgid "to archive/delete tickets"
-msgstr "για αρχειοθέτηση/διαγραφή δελτίων"
+msgstr "για αρχειοθέτηση/διαγραφή αιτημάτων"
 
 msgid "to create tickets"
-msgstr "να δημιουργεί δελτία"
+msgstr "να δημιουργεί αιτήματα"
 
 msgid "to delete tickets"
 msgstr "να διαγράψετε αιτήματα"
 
 msgid "to mass manage tickets"
-msgstr "για μαζική διαχείριση δελτίων"
+msgstr "για μαζική διαχείριση αιτημάτων"
 
 msgid "to reopen tickets"
-msgstr "να ανοίξετε ξανά δελτία"
+msgstr "να ανοίξετε ξανά αιτήματα"
 
 msgid "to reply."
 msgstr "για να απαντήσετε."
 
 msgid "to resolve/close tickets"
-msgstr "για την επίλυση/κλείσιμο δελτίων"
+msgstr "για την επίλυση/κλείσιμο αιτημάτων"
 
 msgid "transfer"
 msgstr "μεταφορά"
@@ -11530,7 +11530,7 @@ msgid "Give the field a variable name before making it required"
 msgstr "Δώστε όνομα μεταβλητής στο πεδίο πριν το κάνετε υποχρεωτικό"
 
 msgid "Help Topic is already assigned this value"
-msgstr "Το θέμα βοήθειας έχει ήδη αυτή την τιμή"
+msgstr "Ο τομέας βοήθειας έχει ήδη αυτή την τιμή"
 
 msgid "IP address required when selecting panel"
 msgstr "Απαιτείται διεύθυνση IP όταν επιλέγεται πίνακας"
@@ -11872,10 +11872,10 @@ msgid "The default department has to stay active"
 msgstr "Το προεπιλεγμένο τμήμα πρέπει να μείνει ενεργό"
 
 msgid "The default help topic can't be deleted"
-msgstr "Το προεπιλεγμένο θέμα βοήθειας δεν διαγράφεται"
+msgstr "Ο προεπιλεγμένος τομέας βοήθειας δεν διαγράφεται"
 
 msgid "The default help topic must stay active"
-msgstr "Το προεπιλεγμένο θέμα βοήθειας πρέπει να μείνει ενεργό"
+msgstr "Ο προεπιλεγμένος τομέας βοήθειας πρέπει να μείνει ενεργός"
 
 msgid "The default queue cannot be deleted"
 msgstr "Η προεπιλεγμένη ουρά δεν διαγράφεται"
@@ -12055,7 +12055,7 @@ msgid "This ticket is merged into another ticket. Please reply there."
 msgstr "Αυτό το αίτημα έχει συγχωνευθεί με άλλο. Απαντήστε εκεί."
 
 msgid "This ticket is missing a Help Topic and cannot be closed"
-msgstr "Το αίτημα δεν έχει θέμα βοήθειας και δεν μπορεί να κλείσει"
+msgstr "Το αίτημα δεν έχει τομέα βοήθειας και δεν μπορεί να κλείσει"
 
 msgid "This ticket is not linked to another"
 msgstr "Αυτό το αίτημα δεν είναι συνδεδεμένο με άλλο"
@@ -12160,7 +12160,7 @@ msgid "Unknown group"
 msgstr "Άγνωστη ομάδα"
 
 msgid "Unknown help topic"
-msgstr "Άγνωστο θέμα βοήθειας"
+msgstr "Άγνωστος τομέας βοήθειας"
 
 msgid "Unknown holiday schedule"
 msgstr "Άγνωστο πρόγραμμα αργιών"
@@ -12337,7 +12337,7 @@ msgid "Unknown or invalid email"
 msgstr "Άγνωστη ή μη έγκυρη διεύθυνση e-mail"
 
 msgid "Unknown or invalid help topic"
-msgstr "Άγνωστο ή μη έγκυρο θέμα βοήθειας"
+msgstr "Άγνωστος ή μη έγκυρος τομέας βοήθειας"
 
 msgid "Unknown or invalid schedule"
 msgstr "Άγνωστο ή μη έγκυρο πρόγραμμα"
@@ -12460,3 +12460,15 @@ msgid "Successfully imported %s user"
 msgid_plural "Successfully imported %s users"
 msgstr[0] "Εισήχθη με επιτυχία %s χρήστης"
 msgstr[1] "Εισήχθησαν με επιτυχία %s χρήστες"
+
+msgid "Emergency priority"
+msgstr "Επείγουσα"
+
+msgid "High priority"
+msgstr "Υψηλή"
+
+msgid "Low priority"
+msgstr "Χαμηλή"
+
+msgid "Normal priority"
+msgstr "Κανονική"

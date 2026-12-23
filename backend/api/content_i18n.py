@@ -7,9 +7,12 @@ from django.db.models import Q
 
 from osticket.models import Translation
 
-from .i18n import current, resolve
+from .i18n import N_, current, resolve
+from .i18n.current import tr
 
 PAGE_TEXT = "page.name:body"
+PRIORITIES = {"Low": N_("Low priority"), "Normal": N_("Normal priority"), "High": N_("High priority"),
+              "Emergency": N_("Emergency priority")}
 
 
 def tag(subject: str, object_id: int) -> str:
@@ -56,6 +59,22 @@ def topic_name(topic) -> str:
 
 def dept_name(dept) -> str:
     return phrase("dept.name", dept.pk, dept.name)
+
+
+def team_name(team) -> str:
+    return phrase("team.name", team.pk, team.name)
+
+
+def sla_name(sla) -> str:
+    return phrase("sla.name", sla.pk, sla.name)
+
+
+def priority_name(priority) -> str:
+    """The four that come with osTicket are translated with the program; a renamed one stays as written."""
+    key = PRIORITIES.get(priority.priority_desc)
+    if key is None:
+        return priority.priority_desc
+    return priority.priority_desc if (found := tr(key)) == key else found
 
 
 def form_title(form) -> str:

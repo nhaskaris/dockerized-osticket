@@ -53,7 +53,7 @@ BUILTIN = ("topic", "sla", "source", "duedate")
 
 def _choices(field: FormField) -> list[dict]:
     if field.type == "priority":
-        return [{"key": str(p.pk), "name": p.priority_desc} for p in TicketPriority.objects.order_by("priority_urgency")]
+        return [{"key": str(p.pk), "name": content_i18n.priority_name(p)} for p in TicketPriority.objects.order_by("priority_urgency")]
     if number := list_of(field.type):
         items = ListItem.objects.filter(list=number).order_by("sort", "value", "pk")
         return [{"key": str(i.pk), "name": i.value} for i in items if i.status & 1]
@@ -96,7 +96,7 @@ def _builtin(ticket: Ticket, key: str, may_edit: bool) -> dict:
         return _info("topic", "Help Topic", "choice", str(ticket.topic_id or ""), names.get(ticket.topic_id, ""), choices, may_edit)
     if key == "sla":
         slas = list(Sla.objects.order_by("name"))
-        return _info("sla", "SLA Plan", "choice", str(ticket.sla_id or ""), ticket.sla.name if ticket.sla else "",
+        return _info("sla", "SLA Plan", "choice", str(ticket.sla_id or ""), content_i18n.sla_name(ticket.sla) if ticket.sla else "",
                      [{"key": str(s.pk), "name": s.name} for s in slas], may_edit)
     if key == "source":
         choices = [{"key": k, "name": n} for k, n in Ticket.SOURCES]

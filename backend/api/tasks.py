@@ -121,7 +121,7 @@ def assignee_name(task: Task) -> str | None:
     if task.staff_id and task.staff:
         names.append(actions._poster_name(task.staff))
     if task.team_id and task.team:
-        names.append(task.team.name)
+        names.append(content_i18n.team_name(task.team))
     return "/".join(names) or None
 
 

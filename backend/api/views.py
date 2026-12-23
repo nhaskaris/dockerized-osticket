@@ -334,11 +334,11 @@ def ticket_payload(t: Ticket, prio: dict) -> dict:
         "number": t.number or "",
         "subject": (cdata.subject if cdata else "") or "",
         "status": {"id": t.status_id, "name": content_i18n.status_name(t.status), "state": t.status.state} if t.status else None,
-        "priority": {"id": priority.pk, "name": priority.priority_desc, "color": priority.priority_color}
+        "priority": {"id": priority.pk, "name": content_i18n.priority_name(priority), "color": priority.priority_color}
         if priority else None,
         "department": {"id": t.dept_id, "name": content_i18n.dept_name(t.dept)} if t.dept else None,
         "assignee": person(t.staff),
-        "team": {"id": t.team_id, "name": t.team.name} if t.team else None,
+        "team": {"id": t.team_id, "name": content_i18n.team_name(t.team)} if t.team else None,
         "user": {"id": user.pk, "name": user.name,
                  "email": user.default_email.address if user.default_email else None} if user else None,
         "source": (t.source or "").lower(),

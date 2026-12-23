@@ -617,11 +617,11 @@ def choices(staff) -> dict:
         "statuses": [{"id": s.pk, "name": content_i18n.status_name(s)} for s in TicketStatus.objects.filter(state__in=("open", "closed")).order_by("sort", "name")],
         "departments": [{"id": d.pk, "name": content_i18n.dept_name(d)} for d in Department.objects.order_by("name") if not d.flags & actions.DEPT_ARCHIVED],
         "topics": topics,
-        "priorities": [{"id": p.pk, "name": p.priority_desc} for p in TicketPriority.objects.order_by("priority_urgency")],
+        "priorities": [{"id": p.pk, "name": content_i18n.priority_name(p)} for p in TicketPriority.objects.order_by("priority_urgency")],
         "sources": [{"id": k, "name": n} for k, n in Ticket.SOURCES],
         "agents": [{"id": s.pk, "name": " ".join(filter(None, [s.firstname, s.lastname])) or s.username}
                    for s in Staff.objects.filter(isactive=True, onvacation=False).order_by("firstname", "lastname")],
-        "teams": [{"id": t.pk, "name": t.name} for t in Team.objects.annotate(enabled=F("flags").bitand(1)).filter(enabled=1).order_by("name")],
+        "teams": [{"id": t.pk, "name": content_i18n.team_name(t)} for t in Team.objects.annotate(enabled=F("flags").bitand(1)).filter(enabled=1).order_by("name")],
         "periods": [{"id": k, "name": v} for k, v in PERIODS.items()],
     }
 

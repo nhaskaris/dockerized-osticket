@@ -165,8 +165,8 @@ export default function NewTicket({ from, forUser }: { from?: number; forUser?: 
           <div className="grid2">
             <label className="dfield">
               <span>{t('Help Topic')}</span>
-              <select value={topicId} onChange={(e) => setTopicId(Number(e.target.value))}>
-                <option value={0}>— {t('Select Help Topic')} —</option>
+              <select required value={topicId || ''} onChange={(e) => setTopicId(Number(e.target.value))}>
+                <option value="">— {t('Select Help Topic')} —</option>
                 {co.topics.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
               </select>
             </label>

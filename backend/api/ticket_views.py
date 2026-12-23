@@ -24,6 +24,7 @@ from osticket.models import (
 from . import actions, banlist, content_i18n, create, field_files, fields, files, from_entry, merge, relations
 from . import permissions as perm
 from .clientip import client_ip
+from .i18n import N_
 from .i18n.current import say, tr
 from .mail import notices
 from .mail.render import NameValue, render
@@ -251,7 +252,7 @@ class TicketOptions(APIView):
         if perm.ASSIGN in permissions and ticket.dept:
             agents = [{"id": a.pk, "name": " ".join(filter(None, [a.firstname, a.lastname])) or a.username}
                       for a in actions.assignable_agents(ticket.dept)]
-            teams = [{"id": t.pk, "name": t.name} for t in actions.assignable_teams(ticket.dept)]
+            teams = [{"id": t.pk, "name": content_i18n.team_name(t)} for t in actions.assignable_teams(ticket.dept)]
         return Response({
             "statuses": [{"id": s.pk, "name": content_i18n.status_name(s), "state": s.state} for s in statuses],
             "agents": agents,
@@ -479,6 +480,8 @@ class EntrySeed(APIView):
 
 class TicketCollection(TicketList):
     def post(self, request):
+        if not request.data.get("topic"):
+            raise create._fail("topic", N_("Help topic selection is required"))
         data = NewTicket(data=request.data)
         data.is_valid(raise_exception=True)
         staff = request.user.staff
@@ -513,7 +516,7 @@ class CreateOptions(APIView):
                   if (t.flags or 0) & create.TOPIC_ACTIVE]
         return Response({
             "topics": topics,
-            "priorities": [{"id": p.pk, "name": p.priority_desc} for p in TicketPriority.objects.order_by("priority_urgency")],
+            "priorities": [{"id": p.pk, "name": content_i18n.priority_name(p)} for p in TicketPriority.objects.order_by("priority_urgency")],
             "sources": [{"key": k, "name": n} for k, n in Ticket.SOURCES],
             "departments": [{"id": d.pk, "name": content_i18n.dept_name(d)} for d in Department.objects.order_by("name") if not d.flags & actions.DEPT_ARCHIVED],
             "defaults": {"topic": int(actions.core_config("default_topic_id", 0) or 0) or None,

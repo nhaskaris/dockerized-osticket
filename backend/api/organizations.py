@@ -8,7 +8,7 @@ from django.utils import timezone
 
 from osticket.models import Form, Organization, OrganizationCdata, Staff, Team, User
 
-from . import directory
+from . import content_i18n, directory
 from .directory import has_perm, invalid
 from .exports import stamp
 from .i18n.current import say
@@ -69,7 +69,7 @@ def manager_name(key: str | None) -> str:
     if key[0] == "s" and (agent := Staff.objects.filter(pk=int(key[1:])).first()):
         return " ".join(filter(None, [agent.firstname, agent.lastname]))
     if key[0] == "t" and (team := Team.objects.filter(pk=int(key[1:])).first()):
-        return team.name
+        return content_i18n.team_name(team)
     return ""
 
 
@@ -77,7 +77,7 @@ def managers() -> list[dict]:
     """Who can be an account manager: the active agents and teams."""
     agents = [{"key": f"s{a.pk}", "name": " ".join(filter(None, [a.firstname, a.lastname]))}
               for a in Staff.objects.filter(isactive=True, onvacation=False).order_by("firstname", "lastname")]
-    teams = [{"key": f"t{t.pk}", "name": t.name} for t in Team.objects.order_by("name") if t.flags & TEAM_ENABLED]
+    teams = [{"key": f"t{t.pk}", "name": content_i18n.team_name(t)} for t in Team.objects.order_by("name") if t.flags & TEAM_ENABLED]
     return agents + teams
 
 

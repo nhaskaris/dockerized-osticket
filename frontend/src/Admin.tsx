@@ -392,6 +392,7 @@ export function TeamPage({ id }: { id?: number }) {
         <option value="">＋ {t('Add an agent')}</option>{d.agents.filter((o) => !v.members.some((m) => m.id === o.id)).map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}
       </select>
       <label className="dfield"><span>{t('Internal Notes')}</span><textarea rows={4} value={v.notes} onChange={(e) => set('notes', e.target.value)} /></label>
+      {!d.isNew && id && <Translations kind="team" id={id} />}
     </FormPage>
   )
 }
