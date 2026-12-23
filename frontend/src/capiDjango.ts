@@ -104,7 +104,7 @@ async function status(p: Params) {
     updates: d.updates.map((u: Any) => ({ stage: u.stage, stageLabel: t(u.stage_label), body: u.body, created: dateTime(u.created) })),
   }
   return {
-    view: 'overview', flash: null, overall: d.overall, range: d.range, updated: d.updated ?? '',
+    view: 'overview', flash: d.flash ? { type: d.flash.type, text: t(d.flash.text) } : null, overall: d.overall, range: d.range, updated: d.updated ?? '',
     ago: d.updated ? Math.max(0, Math.round((Date.now() - new Date(d.updated).getTime()) / 1000)) : 0,
     health: d.health.map((h: Any) => ({ day: date(h.day), level: h.level })),
     services: d.services.map((s: Any) => ({ ...s, stateLabel: t(s.state_label), issues: s.issues.map((i: Any) => ({ ...i, stageLabel: t(i.stage_label) })) })),

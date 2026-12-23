@@ -97,7 +97,7 @@ class Status(PortalView):
             overall = "degraded"  # an open issue always counts as at least "experiencing issues"
         stamps = [Issue.objects.aggregate(m=Max("updated"))["m"], Service.objects.aggregate(m=Max("updated"))["m"]]
         return Response({
-            "overall": overall, "range": chosen, "updated": max((s for s in stamps if s), default=None),
+            "flash": request.session.pop("status_flash", None), "overall": overall, "range": chosen, "updated": max((s for s in stamps if s), default=None),
             "health": daily_health(), "services": services, "active": _rows(active), "history": _rows(list(past[:200])),
         })
 

@@ -5,6 +5,7 @@ import json
 import re
 import unicodedata
 
+from django.conf import settings
 from django.db.models import Count
 from django.http import HttpResponse, HttpResponseRedirect
 from django.middleware.csrf import get_token
@@ -125,7 +126,7 @@ class Logo(PortalView):
         value = core("client_logo_id")
         file = File.objects.filter(pk=int(value), ft="L", type__in=files.INLINE_IMAGES).first() if value.isdigit() else None
         if file is None:
-            raise Problem(404, "not-found", "No logo is set")
+            return HttpResponseRedirect(f"{settings.OST_ROOT_PATH}assets/default/images/logo.png")
         response = HttpResponse(files.content(file), content_type=file.type)
         response["X-Content-Type-Options"] = "nosniff"
         return response

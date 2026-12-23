@@ -82,6 +82,9 @@ OST_STOCK_DIR = os.environ.get(
 OST_STRINGS_FILE = os.environ.get("OST_STRINGS_FILE", "")
 # the site's /images/ folder, shared with the web container (Asset Manager); empty = not available
 OST_ASSETS_DIR = os.environ.get("OST_ASSETS_DIR", "")
+# the built screens (client.html for the old portal addresses) and the images shipped with the code
+OST_APP_DIR = os.environ.get("OST_APP_DIR", str(BASE_DIR.parent / "osTicket/upload/scp/app"))
+OST_IMAGES_DIR = str(BASE_DIR.parent / "osTicket/upload/images")
 OST_VERSION_FILE = os.environ.get("OST_VERSION_FILE", "/fork-version.txt")
 OST_TABLE_PREFIX = os.environ.get("OST_TABLE_PREFIX", "ost_")
 _root = os.environ.get("OST_ROOT_PATH", "").strip("/")

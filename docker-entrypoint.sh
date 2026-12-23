@@ -31,6 +31,15 @@ $PROTO_LINE
 ProxyPass        /api/v1/ $OST_BACKEND_URL/api/v1/ timeout=60
 ProxyPassReverse /api/v1/ $OST_BACKEND_URL/api/v1/
 CONF
+        # OST_BACKEND_PAGES=1: the addresses of the PHP pages (bookmarks, links in mails) are answered by the backend too
+        if [ "${OST_BACKEND_PAGES:-0}" = "1" ]; then
+            cat >> /etc/apache2/conf-available/$BACKEND_CONF.conf <<CONF
+ProxyPassMatch "^(/)\$"  "$OST_BACKEND_URL\$1"
+ProxyPassMatch "^/((?:index|open|tickets|view|login|logout|account|profile|pwreset|email-change|status|offline|logo|avatar)\.php)\$"  "$OST_BACKEND_URL/\$1"
+ProxyPassMatch "^/(kb/(?:index\.php|faq\.php)?|pages/[^.]*|pages/index\.php/[^.]*)\$"  "$OST_BACKEND_URL/\$1"
+ProxyPassMatch "^/(scp/(?:(?:index|login|pwreset|tickets|tasks|users|orgs|kb|faq|profile|logo|admin|apikeys|audits|banlist|canned|categories|dashboard|departments|directory|emails|emailsettings|filters|forms|helptopics|issues|lists|logs|pages|plugins|queues|roles|schedules|settings|slas|staff|system|teams|templates)\.php)?)\$"  "$OST_BACKEND_URL/\$1"
+CONF
+        fi
         a2enconf $BACKEND_CONF >/dev/null
         echo "Proxying /api/v1/ to $OST_BACKEND_URL"
     else
@@ -52,6 +61,12 @@ share_images() {
     [ -n "${OST_BACKEND_URL:-}" ] || return 0
     chgrp 10001 /var/www/html/images && chmod 2775 /var/www/html/images
 }
+
+# the backend serves the portal page under the old addresses, so it needs the built file of this image
+if [ -d /opt/osticket-app ] && [ -f /var/www/html/scp/app/client.html ]; then
+    cp /var/www/html/scp/app/client.html /opt/osticket-app/
+    chmod 0644 /opt/osticket-app/client.html
+fi
 
 # 2. Wait for MySQL (Ensures the DB is ready before we attempt installation)
 echo "Waiting for MySQL (db:3306) to become available..."

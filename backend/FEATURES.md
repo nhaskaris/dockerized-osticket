@@ -150,9 +150,10 @@ Checked against the code on 2026-12-23. Read this first when picking the work up
    still wanted.
 6. Settings screens for LDAP and OAuth2. Signing in works from the settings already in the database, but they can no
    longer be changed: the old plugin screens are gone and no new plugin replaces them.
-7. Public addresses that still point at PHP pages: mail links (`view.php`, `pwreset.php`, `email-change.php`,
-   `status.php`), the portal's page names (`kb/faq.php` ...), the heartbeat, the Admin / Settings / logo links of the
-   agent header and the redirect to `login.php`. Also logos, files and avatars served by `*.php`.
+7. Public addresses: the PHP page names, the mail links, the logos and avatars answer from Django
+   (`api/oldlinks.py`, off until the switch: `BACKEND_PAGES=1`). Still on PHP: `file.php` (its links expire after a
+   day), the print link of a ticket and the portal's translations fallback. At the switch the images, styles and built
+   screens in `osTicket/upload` must keep being served, and `SECRET_SALT` kept, or old ticket links stop working.
 8. The switch itself: workers on by default, PHP fallbacks removed from the React code, PHP removed.
 
 **B. Missing features**

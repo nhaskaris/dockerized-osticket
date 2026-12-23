@@ -435,6 +435,10 @@ header a visitor sent. Set in `.env`:
   place in `X-Forwarded-For`. A wrong value here lets one visitor pretend to be another for the sign-in limits.
 - `BACKEND_CSRF_TRUSTED_ORIGINS` only if the site is reached under several names.
 
+**The old addresses.** `BACKEND_PAGES=1` also sends the addresses of the PHP pages to the backend (`api/oldlinks.py`):
+the portal's pages (`index.php`, `view.php`, `status.php`, `kb/...`), the agents' old pages (redirected to `scp/app/`),
+the logos and avatars. It is off by default, because people signed in through PHP are not signed in to Django.
+
 Consequences of "port first, then switch": the backend's sign-in is the only sign-in in production, so no bridge to
 PHP sessions is needed; agents get their Argon2 hash at their first sign-in after the switch, and the PHP change that
 reads Argon2 (`class.passwd.php`) only matters while both run during development, or if the switch has to be rolled

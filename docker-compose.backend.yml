@@ -32,6 +32,7 @@ x-backend-base: &backend
       - OST_MAIL_ENABLED=${BACKEND_MAIL_ENABLED:-1}
       - OST_ROOT_PATH=${BACKEND_ROOT_PATH:-}
       - OST_ASSETS_DIR=/assets
+      - OST_APP_DIR=/app-build
       - OST_PLUGINS_ENABLED=${BACKEND_PLUGINS_ENABLED:-1}
       - OST_STOCK_DIR=/stock-templates
       - DB_HOST=db
@@ -49,6 +50,7 @@ x-backend-base: &backend
       # the site's /images/ (Asset Manager), and the version number for the update check
       - osticket_images:/assets
       - osticket_plugins:/plugins
+      - osticket_app:/app-build:ro
       - ./osTicket/upload/include/fork-version.txt:/fork-version.txt:ro
     read_only: true
     tmpfs:
@@ -101,11 +103,16 @@ services:
       # 1 = the PHP cron daemon stays off because the workers (profile "workers") do its jobs
       - OST_DISABLE_CRON=${BACKEND_DISABLE_PHP_CRON:-0}
       - OST_BACKEND_URL=http://backend:8000
+      # 1 = the addresses of the PHP pages are answered by the backend (part of the switch; see backend/README.md)
+      - OST_BACKEND_PAGES=${BACKEND_PAGES:-0}
       # "https" when the visitors reach the site over TLS ended in front of this container; empty = what this
       # server sees itself
       - OST_BACKEND_FORWARDED_PROTO=${BACKEND_FORWARDED_PROTO:-}
+    volumes:
+      - osticket_app:/opt/osticket-app
     depends_on:
       - backend
 
 volumes:
   osticket_plugins:
+  osticket_app:
