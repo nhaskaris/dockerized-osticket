@@ -31,6 +31,7 @@ from .admin_common import full_name
 from .admin_departments import ACTIVE, full_names
 from .directory import invalid
 from .mail import system
+from .mail.domain import accepts_mail
 from .passwords import hash_new
 from .phone import format_phone
 from .problems import Problem
@@ -190,6 +191,8 @@ def _identity(agent: Staff | None, data: dict, fields: dict) -> None:
             validate_email(address)
         except DjangoValidationError:
             raise invalid("email", "Valid email is required") from None
+        if not accepts_mail(address):
+            raise invalid("email", "Valid email is required")
         if Email.objects.filter(email__iexact=address).exists():
             raise invalid("email", "Already in use system email")
         if Staff.objects.filter(email__iexact=address).exclude(pk=pk).exists():

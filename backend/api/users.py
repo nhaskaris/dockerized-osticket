@@ -29,6 +29,7 @@ from .create import USER_FORM_ID, org_for_domain
 from .directory import has_perm, invalid, require
 from .exports import stamp
 from .mail import system
+from .mail.domain import accepts_mail
 from .passwords import hash_new
 from .permissions import DELETE as TICKET_DELETE
 from .permissions import ticket_permissions
@@ -139,7 +140,7 @@ def clean_email(value) -> str:
         validate_email(email)
     except ValidationError:
         raise invalid("email", "Valid email address is required") from None
-    if len(email) > 255:
+    if len(email) > 255 or not accepts_mail(email):
         raise invalid("email", "Valid email address is required")
     return email
 

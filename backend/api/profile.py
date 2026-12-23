@@ -22,6 +22,7 @@ from osticket.models import Attachment, Config, Email, File, Queue, Staff
 
 from . import files, richtext
 from . import languages as languages_of
+from .mail.domain import accepts_mail
 from .phone import format_phone
 from .problems import Problem
 
@@ -245,6 +246,8 @@ class ProfileInput(serializers.Serializer):
 
     def validate_email(self, value):
         value = value.strip()
+        if not accepts_mail(value):
+            raise serializers.ValidationError("Enter a valid email address.")
         if Email.objects.filter(email__iexact=value).exists():
             raise serializers.ValidationError("This address is already in use as a system email.")
         if Staff.objects.filter(email__iexact=value).exclude(pk=self.staff.pk).exists():

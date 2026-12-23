@@ -29,7 +29,7 @@ from osticket.models import (
     UserEmail,
 )
 
-from . import actions, field_files, files, filters, plugins, richtext, webhooks
+from . import actions, field_files, files, filters, kb_files, plugins, richtext, webhooks
 from . import permissions as perm
 from . import sla as sla_module
 from .actions import core_config, log_event
@@ -402,10 +402,13 @@ def _default_assignment(ticket: Ticket, staff: Staff, permissions: set[str], val
                 continue  # somebody who cannot take tickets in this department is skipped, as the PHP does
 
 
-def _canned_reply(ticket: Ticket, message: ThreadEntry, staff: Staff, canned_id: int, ip: str) -> None:
+def _canned_reply(ticket: Ticket, message: ThreadEntry, staff: Staff, canned_id: int, ip: str,
+                  mail: dict | None = None) -> bool:
+    """Ticket::postCannedReply(): the reply and its files are stored; with `mail` the requester is sent it too, using the
+    "ticket.autoreply" template (the dict holds the message-id headers of the mail being answered)."""
     canned = CannedResponse.objects.filter(pk=canned_id, isenabled=1).first()
     if canned is None:
-        return
+        return False
     owner = ticket.user
     cdata = TicketCdata.objects.filter(ticket=ticket).first()
     scope = notices.ticket_scope(ticket, owner, staff, owner.default_email.address if owner and owner.default_email else "",
@@ -413,9 +416,18 @@ def _canned_reply(ticket: Ticket, message: ThreadEntry, staff: Staff, canned_id:
     scope["recipient"] = {"name": NameValue(owner.name if owner else "")}
     text = render(canned.response, scope)
     now = timezone.now()
-    ThreadEntry.objects.create(
-        thread=actions.thread_of(ticket), pid_id=message.pk, staff=staff if staff.pk else None, user=None, type=ThreadEntry.RESPONSE, flags=0,
+    thread = actions.thread_of(ticket)
+    entry = ThreadEntry.objects.create(
+        thread=thread, pid_id=message.pk, staff=staff if staff.pk else None, user=None, type=ThreadEntry.RESPONSE, flags=0,
         poster="SYSTEM (Canned Reply)", source="", title="", body=richtext.clean(text), format="html", ip_address=ip[:64],
         created=now, updated=now)
+    for att in kb_files.Attachment.objects.filter(type=kb_files.CANNED, object_id=canned.pk):
+        kb_files.Attachment.objects.create(object_id=entry.pk, type=files.ENTRY, file_id=att.file_id, name=att.name,
+                                           inline=att.inline, lang=None)
+    thread.lastresponse = now
+    thread.save()
     ticket.isanswered = False
     ticket.save()
+    if mail is not None:
+        actions.after_commit(lambda: autoreply.canned_reply(ticket, message, entry, mail))
+    return True

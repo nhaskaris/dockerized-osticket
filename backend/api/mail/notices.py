@@ -230,11 +230,11 @@ def _notify_collaborators(ticket: Ticket, entry: ThreadEntry, signature: str) ->
             mime, _, sub = (att.file.type or "application/octet-stream").partition("/")
             message.add_attachment(files.content(att.file), maintype=mime or "application", subtype=sub or "octet-stream",
                                    filename=att.name or att.file.name)
-    _add_pictures(message, [entry.pk])
+    add_pictures(message, [entry.pk])
     return smtp.send(sender.pk, message, [a for _, a in to + cc], sender.email)
 
 
-def _add_pictures(message: EmailMessage, entry_ids: list[int], more: list[File] | tuple = ()) -> None:
+def add_pictures(message: EmailMessage, entry_ids: list[int], more: list[File] | tuple = ()) -> None:
     """The pictures the text shows as cid:<key> travel with the HTML part."""
     html = message.get_body(("html",))
     if html is None:
@@ -317,5 +317,5 @@ def _deliver(ticket: Ticket, thread: Thread, template_code: str, entry: ThreadEn
             mime, _, sub = (att.file.type or "application/octet-stream").partition("/")
             message.add_attachment(files.content(att.file), maintype=mime or "application", subtype=sub or "octet-stream",
                                    filename=att.name or att.file.name)
-    _add_pictures(message, [e.pk for e in attachments_of], signature_pictures(sig) if signature == "mine" else [])
+    add_pictures(message, [e.pk for e in attachments_of], signature_pictures(sig) if signature == "mine" else [])
     return smtp.send(sender.pk, message, [a for _, a in to + cc], sender.email)

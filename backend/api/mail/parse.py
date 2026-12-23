@@ -105,6 +105,16 @@ def _marker(msg: EmailMessage) -> str:
     return ""
 
 
+PRIORITY = re.compile(r"(?:priority|importance): (\w)", re.I)
+URGENCY = {"H": 2, "U": 2, "1": 2, "2": 2, "N": 3, "3": 3, "4": 3, "L": 4, "5": 4, "6": 4}
+
+
+def urgency_of(headers: str) -> int:
+    """MailParse::parsePriority(): the priority urgency the first Priority / Importance header asks for, else 0."""
+    found = PRIORITY.search(headers or "")
+    return URGENCY.get(found.group(1).upper(), 0) if found else 0
+
+
 def parse(raw: bytes) -> Incoming:
     if len(raw) > MAX_SIZE:
         raise ParseError("The message is too large")

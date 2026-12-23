@@ -280,8 +280,7 @@ def _create(request, user: User, topic: HelpTopic, subject: str, body: str, rich
     if state.state == "open":
         create._default_assignment(ticket, system, {perm.ASSIGN}, values, topic, user.org)
     respond = values.get("autorespond", True) and not topic.noautoresp
-    if respond and values.get("canned"):
-        create._canned_reply(ticket, first, system, values["canned"], ip)
+    if values.get("canned") and create._canned_reply(ticket, first, system, values["canned"], ip, mail={} if respond else None):
         respond = False
     ticket = Ticket.objects.get(pk=ticket.pk)
     webhooks.send("ticket.created", ticket, first)

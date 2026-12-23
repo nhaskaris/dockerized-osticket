@@ -195,12 +195,10 @@ bulk transfer, delete, merge and link.
 - [ ] Translations of help topics, forms, lists and pages (knowledge base only).
 - [ ] LDAP and OAuth2 settings (A6 above).
 
-**E-mail**
-- [ ] People in Cc are not added as collaborators (`add_email_collabs`).
-- [ ] The mail's own priority header is ignored (`use_email_priority`).
-- [ ] The task activity notice to collaborators is not sent.
-- [ ] The canned auto-reply of a ticket filter does not use the `ticket.autoreply` template.
-- [ ] Address check against the mail server's DNS records (`verify_email_addrs`).
+**E-mail:** people in To and Cc join as collaborators, the mail's priority header, a filter's canned auto-reply
+(`ticket.autoreply`, with its files) and the DNS check of addresses (`api/mail/domain.py`; it lets an address through
+when DNS cannot be reached) work as settings say. The task activity notice needs task entry re-sending (above): PHP
+sends it only then, no screen asks for it on a new task reply.
 
 **Differences that are probably fine** (decide): password rules come from Django and the password-policy plugin, not the
 `*_passwd_policy` settings; new files go to the storage plugin ticked for it, not `default_storage_bk`, so that box must

@@ -36,7 +36,7 @@ from . import autoreply, notices
 from .alerts import can_see
 from .messageid import decode
 from .notices import system_actor
-from .parse import Incoming, parse
+from .parse import Incoming, parse, urgency_of
 
 log = logging.getLogger("api.intake")
 ORIGINAL_MESSAGE, COLLABORATOR = 0x1, 0x20
@@ -266,6 +266,7 @@ def post(ticket: Ticket, parent: ThreadEntry | None, sender: dict, passive: bool
             merge._collaborate(ticket, thread, user.pk, now)
     _store_files(entry, inc)
     _remember(entry, inc, email_id)
+    _add_copied(ticket, thread, user, inc, email_id, now)
     thread.lastmessage = now
     thread.save()
     ticket.isanswered = False
@@ -285,6 +286,32 @@ def post(ticket: Ticket, parent: ThreadEntry | None, sender: dict, passive: bool
 
 def _headers(inc: Incoming) -> dict:
     return {"mid": inc.mid, "references": inc.references}
+
+
+def _add_copied(ticket: Ticket, thread: Thread, sender: User, inc: Incoming, email_id: int | None, now) -> None:
+    """Ticket::postMessage(): the other people in To and Cc join as collaborators ("add_email_collabs")."""
+    if actions.core_config("add_email_collabs", "1") in ("0", ""):
+        return
+    ours = {e.lower() for e in Email.objects.values_list("email", flat=True)}
+    if not (email_id or any(address in ours for _, address in inc.recipients)):
+        return
+    delivered = set(inc.delivered_to)
+    added = {}
+    for name, address in inc.recipients:
+        if address in ours or address in delivered or "@" not in address or banlist.is_banned(address):
+            continue
+        try:
+            user = _user_for(inc, address, name)
+        except Problem as exc:
+            log.warning("%s of %s not added as a collaborator: %s", address, inc.mid, exc.detail)
+            continue
+        if user.pk == ticket.user_id or ThreadCollaborator.objects.filter(thread=thread, user=user).exists():
+            continue
+        agent = actions.core_flag("disable_agent_collabs", False) and Staff.objects.filter(email__iexact=address).exists()
+        ThreadCollaborator.objects.create(thread=thread, user=user, flags=2 if agent else 3, role="M", created=now, updated=now)
+        added[str(user.pk)] = {"name": user.name, "src": "Email"}
+    if added:
+        actions.log_event(ticket, system_actor(), "collab", {"add": added}, username=sender.name, user_id=sender.pk)
 
 
 def _user_for(inc: Incoming, address: str, name: str) -> User:
@@ -334,7 +361,9 @@ def _open(inc: Incoming, email_id: int | None) -> Result:
     default_status = int(actions.core_config("default_ticket_status_id", 1))
     status = TicketStatus.objects.filter(pk=values.get("status") or (topic.status_id if topic else None) or default_status).first() \
         or TicketStatus.objects.get(pk=default_status)
+    urgency = urgency_of(inc.headers) if actions.core_flag("use_email_priority", False) else 0
     priority = (TicketPriority.objects.filter(pk=values["priority"]).first() if values.get("priority") else None) \
+        or (TicketPriority.objects.filter(priority_urgency=urgency).first() if urgency else None) \
         or (receiving.priority if receiving and receiving.priority_id else None) \
         or (topic.priority if topic and topic.priority_id else None) \
         or TicketPriority.objects.get(pk=int(actions.core_config("default_priority_id", 2)))
@@ -365,6 +394,7 @@ def _open(inc: Incoming, email_id: int | None) -> Result:
         source="Email", title=subject[:255], body=inc.body or "-", format=fmt, ip_address="", created=now, updated=now)
     _store_files(first, inc)
     _remember(first, inc, email_id)
+    _add_copied(ticket, thread, user, inc, email_id, now)
     thread.lastmessage = now
     thread.save()
     create.log_filter_events(ticket, system, outcome)
@@ -372,8 +402,8 @@ def _open(inc: Incoming, email_id: int | None) -> Result:
         create._default_assignment(ticket, system, {perm.ASSIGN}, values, topic, user.org)
     autorespond = values.get("autorespond", True) and not (inc.bounce or inc.auto_reply or _is_system_address(address))
     autorespond = autorespond and not (receiving and receiving.noautoresp) and not (topic and topic.noautoresp)
-    if autorespond and values.get("canned"):
-        create._canned_reply(ticket, first, system, values["canned"], "")
+    if values.get("canned") and create._canned_reply(ticket, first, system, values["canned"], "",
+                                                    mail=_headers(inc) if autorespond else None):
         autorespond = False
     ticket = Ticket.objects.get(pk=ticket.pk)
     webhooks.send("ticket.created", ticket, first)

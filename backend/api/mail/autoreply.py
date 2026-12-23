@@ -3,14 +3,15 @@ import logging
 from email.message import EmailMessage
 from email.utils import formataddr, formatdate, getaddresses
 
-from osticket.models import Email, Ticket, TicketCdata, User
+from osticket.models import Attachment, Email, Ticket, TicketCdata, User
 
-from .. import syslog
+from .. import files, syslog
 from . import alerts, smtp
 from .messageid import message_id
 from .notices import (
     ThreadEntry,
     _safely,
+    add_pictures,
     config,
     entry_html,
     sending_address,
@@ -32,9 +33,11 @@ def _from_address(ticket: Ticket) -> Email | None:
     return sending_address(dept)
 
 
-def _send(ticket: Ticket, code: str, recipient: User, entry: ThreadEntry | None, *, incoming: dict) -> bool:
+def _send(ticket: Ticket, code: str, recipient: User, entry: ThreadEntry | None, *, incoming: dict,
+          response: ThreadEntry | None = None) -> bool:
     dept = ticket.dept
-    sender, template = _from_address(ticket), template_for(dept, code)
+    sender = sending_address(dept) if response else _from_address(ticket)
+    template = template_for(dept, code)
     if sender is None or template is None or recipient.default_email is None:
         return False
     address = recipient.default_email.address
@@ -45,6 +48,8 @@ def _send(ticket: Ticket, code: str, recipient: User, entry: ThreadEntry | None,
         "signature": Raw((dept.signature or "") if dept and dept.ispublic else ""),
         "message": entry_html(entry) if entry else Raw(""),
     })
+    if response:
+        scope["response"] = entry_html(response)
     body = render(template.body, scope, is_html=True)
     mid = message_id(sender.email, utype="U", user_id=recipient.pk, entry_id=entry.pk if entry else 0,
                      thread_id=entry.thread_id if entry else 0)
@@ -63,7 +68,21 @@ def _send(ticket: Ticket, code: str, recipient: User, entry: ThreadEntry | None,
         message["References"] = " ".join(filter(None, [incoming.get("references"), incoming["mid"]]))
     message.set_content(html_to_text(body) + f"\nRef-Mid: {mid}\n")
     message.add_alternative(body, subtype="html")
+    if response:
+        if config("email_attachments", "1") not in ("0", ""):
+            for att in Attachment.objects.filter(type="H", object_id=response.pk, inline=0).select_related("file"):
+                mime, _, sub = (att.file.type or "application/octet-stream").partition("/")
+                message.add_attachment(files.content(att.file), maintype=mime or "application",
+                                       subtype=sub or "octet-stream", filename=att.name or att.file.name)
+        add_pictures(message, [response.pk])
     return smtp.send(sender.pk, message, [address], sender.email)
+
+
+def canned_reply(ticket: Ticket, message: ThreadEntry, response: ThreadEntry, incoming: dict) -> bool:
+    if ticket.user is None:
+        return False
+    return _safely("Canned auto-reply", ticket, lambda: _send(
+        ticket, "ticket.autoreply", ticket.user, message, incoming=incoming, response=response))
 
 
 def new_ticket(ticket: Ticket, entry: ThreadEntry, incoming: dict) -> bool:
