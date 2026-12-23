@@ -30,7 +30,19 @@ from osticket.models import (
     UserEmail,
 )
 
-from . import actions, create, directory, fields, files, filters, plugins, portal_fields, richtext, webhooks
+from . import (
+    actions,
+    content_i18n,
+    create,
+    directory,
+    fields,
+    files,
+    filters,
+    plugins,
+    portal_fields,
+    richtext,
+    webhooks,
+)
 from . import permissions as perm
 from . import sla as sla_module
 from .admin_common import validated
@@ -40,7 +52,7 @@ from .kb import topic_names
 from .mail import autoreply
 from .mail.notices import company, config, system_actor
 from .mail.render import NameValue, render
-from .portal import PortalView, core, switched_on, visitor
+from .portal import PortalView, core, language, switched_on, visitor
 from .portal_account import Limit
 from .portal_tickets import uploads
 from .problems import Problem
@@ -146,9 +158,10 @@ class TopicForm(PortalView):
                 elif field.name not in ("email", "name", "subject", "message", "priority") and (field.type in fields.KINDS or field.type == "files"):
                     listed.append(portal_fields.info(field))
             for field in FormField.objects.filter(form=form, type="thread") if form.type == "T" else []:
-                core_fields["message"] = core_fields["message"] or {"key": str(field.pk), "label": field.label}
+                core_fields["message"] = core_fields["message"] or {"key": str(field.pk), "label": content_i18n.phrase("field.label", field.pk, field.label)}
             if listed:
-                groups.append({"title": form.title, "instructions": richtext.clean(form.instructions or ""), "fields": listed})
+                groups.append({"title": content_i18n.form_title(form),
+                               "instructions": richtext.clean(content_i18n.form_instructions(form)), "fields": listed})
         return Response({"groups": groups, **core_fields})
 
 
@@ -223,7 +236,7 @@ def open_ticket(request) -> Response:
         ticket = _create(request, user, topic, data["subject"].strip(), body, rich, given, sent)
     out = {"id": ticket.pk, "number": ticket.number, "signed_in": who is not None}
     if who is None:
-        out["thanks"] = _thanks(ticket)
+        out["thanks"] = _thanks(request, ticket)
     return Response(out, status=status.HTTP_201_CREATED)
 
 
@@ -292,7 +305,7 @@ def _create(request, user: User, topic: HelpTopic, subject: str, body: str, rich
     return ticket
 
 
-def _thanks(ticket: Ticket) -> str:
+def _thanks(request, ticket: Ticket) -> str:
     """The thank-you page of the help topic, else the site's."""
     page_id = (ticket.topic.page_id if ticket.topic else 0) or int(core("thank-you_page_id") or 0)
     page = Content.objects.filter(pk=page_id).first() if page_id else None
@@ -301,4 +314,4 @@ def _thanks(ticket: Ticket) -> str:
         return ""
     scope = {"company": company(), "ticket": {"id": ticket.pk, "number": ticket.number or "",
                                               "name": NameValue(ticket.user.name if ticket.user else "")}}
-    return richtext.clean(render(page.body, scope, is_html=True))
+    return richtext.clean(render(content_i18n.page_text(page, language(request))["body"], scope, is_html=True))

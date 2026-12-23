@@ -160,7 +160,7 @@ const ADMIN_TABS = (audit = false): AdminTab[] => [
   { key: 'manage', name: t('Manage'), href: '#/admin/manage/topic', icon: 'manage', subs: [
     ['manage:topic', t('Help Topics'), '#/admin/manage/topic'], ['manage:filter', t('Filters'), '#/admin/manage/filter'], ['manage:sla', t('SLA'), '#/admin/manage/sla'],
     ['manage:schedule', t('Schedules'), '#/admin/manage/schedule'], ['manage:apikey', t('API'), '#/admin/manage/apikey'], ['manage:page', t('Pages'), '#/admin/manage/page'],
-    ['manage:form', t('Forms'), '#/admin/manage/form'], ['manage:list', t('Lists'), '#/admin/manage/list'], ['manage:plugin', t('Plugins'), '#/admin/manage/plugin'],
+    ['manage:form', t('Forms'), '#/admin/manage/form'], ['manage:list', t('Lists'), '#/admin/manage/list'], ['manage:sequence', t('Number Sequences'), '#/admin/manage/sequence'], ['manage:plugin', t('Plugins'), '#/admin/manage/plugin'],
   ] },
   { key: 'emails', name: t('Emails'), href: '#/admin/manage/email', icon: 'emails', subs: [
     ['manage:email', t('Emails'), '#/admin/manage/email'], ['manage:setemails', t('Settings'), '#/admin/manage/setemails'], ['manage:ban', t('Banlist'), '#/admin/manage/ban'], ['manage:tplset', t('Templates'), '#/admin/manage/tplset'], ['manage:emailtest', t('Diagnostic'), '#/admin/manage/emailtest'],

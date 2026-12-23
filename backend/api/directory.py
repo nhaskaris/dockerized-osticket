@@ -7,7 +7,7 @@ from django.utils import timezone
 
 from osticket.models import FormEntry, FormEntryValue, FormField, Note, Ticket
 
-from . import field_files, fields, richtext
+from . import content_i18n, field_files, fields, richtext
 from .exports import stamp
 from .fields import AGENT_EDIT, AGENT_REQUIRED, AGENT_VIEW, EXT_STORED
 from .problems import Problem
@@ -85,7 +85,7 @@ def groups(object_type: str, object_id: int, form_type: str, own: dict[str, str]
                 info["editable"] = may_edit and editable(field)
             listed.append(info)
         if listed:
-            out.append({"title": entry.form.title, "fields": listed})
+            out.append({"title": content_i18n.form_title(entry.form), "fields": listed})
     return out
 
 
@@ -197,7 +197,7 @@ def tickets_of(staff, **filters) -> list[dict]:
     for t in rows:
         cdata = getattr(t, "cdata", None)
         out.append({"id": t.pk, "number": t.number, "subject": (cdata.subject if cdata else "") or "",
-                    "status": t.status.name if t.status else "", "state": t.status.state if t.status else "",
+                    "status": content_i18n.status_name(t.status) if t.status else "", "state": t.status.state if t.status else "",
                     "department": t.dept.name if t.dept else "", "user": t.user.name if t.user else "",
                     "created": stamp(t.created, staff), "updated": stamp(t.lastupdate or t.updated, staff)})
     return out

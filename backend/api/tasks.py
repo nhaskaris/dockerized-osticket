@@ -32,7 +32,7 @@ from osticket.models import (
     Ticket,
 )
 
-from . import actions, create, directory, field_files, fields, files, richtext, syslog
+from . import actions, content_i18n, create, directory, field_files, fields, files, richtext, syslog
 from .actions import core_config
 from .permissions import _perms
 from .problems import Problem
@@ -413,7 +413,7 @@ def field_groups(task: Task) -> list[dict]:
     for entry, field, value in _form_entries(task):
         if _editable(field):
             info = field_files.with_urls(fields._custom(field, value, True), f"/api/v1/tasks/{task.pk}")
-            groups.setdefault(entry.pk, {"title": entry.form.title, "fields": []})["fields"].append(info)
+            groups.setdefault(entry.pk, {"title": content_i18n.form_title(entry.form), "fields": []})["fields"].append(info)
     return list(groups.values())
 
 

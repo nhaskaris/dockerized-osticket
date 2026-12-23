@@ -30,7 +30,19 @@ from osticket.models import (
     TicketPriority,
 )
 
-from . import banlist, files, ldap_auth, locks, plugins, richtext, screen_thread, security, throttle, twofa
+from . import (
+    banlist,
+    content_i18n,
+    files,
+    ldap_auth,
+    locks,
+    plugins,
+    richtext,
+    screen_thread,
+    security,
+    throttle,
+    twofa,
+)
 from .auth import StaffSessionAuthentication, enforce_csrf, fingerprint, sign_in, sign_out
 from .clientip import client_ip
 from .entries import shown as shown_entries
@@ -320,7 +332,7 @@ def ticket_payload(t: Ticket, prio: dict) -> dict:
         "id": t.pk,
         "number": t.number or "",
         "subject": (cdata.subject if cdata else "") or "",
-        "status": {"id": t.status_id, "name": t.status.name, "state": t.status.state} if t.status else None,
+        "status": {"id": t.status_id, "name": content_i18n.status_name(t.status), "state": t.status.state} if t.status else None,
         "priority": {"id": priority.pk, "name": priority.priority_desc, "color": priority.priority_color}
         if priority else None,
         "department": {"id": t.dept_id, "name": t.dept.name} if t.dept else None,
@@ -509,7 +521,7 @@ class TicketDetail(APIView):
         out["lock"] = locks.info(ticket, request.user.staff)
         address = ticket.user.default_email.address if ticket.user and ticket.user.default_email else ""
         out["banned"] = banlist.includes(address)
-        out["help_topic"] = ticket.topic.topic if ticket.topic else None
+        out["help_topic"] = content_i18n.topic_name(ticket.topic) if ticket.topic else None
         out["due"] = ticket.duedate or ticket.est_duedate
         out["close_blocker"] = actions_close_blocker(ticket)
         thread = Thread.objects.filter(object_id=ticket.pk, object_type__in=("T", "C")).first()

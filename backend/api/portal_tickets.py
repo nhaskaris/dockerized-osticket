@@ -27,7 +27,18 @@ from osticket.models import (
     TicketCdata,
 )
 
-from . import actions, directory, exports, field_files, fields, files, portal_fields, richtext, webhooks
+from . import (
+    actions,
+    content_i18n,
+    directory,
+    exports,
+    field_files,
+    fields,
+    files,
+    portal_fields,
+    richtext,
+    webhooks,
+)
 from .admin_common import validated
 from .entries import shown
 from .fields import EXT_STORED
@@ -156,7 +167,7 @@ class Tickets(PortalView):
             by_topic[pk] = by_topic.get(pk, 0) + 1
         return Response({
             "results": [{
-                "id": t.pk, "number": t.number, "created": t.created, "status": t.status.name, "state": t.status.state,
+                "id": t.pk, "number": t.number, "created": t.created, "status": content_i18n.status_name(t.status), "state": t.status.state,
                 "subject": subjects.get(t.pk) or "", "department": _public_department(t),
                 "unread": bool(t.isanswered and t.status.state == "open"), "collaborator": t.user_id != who.user.pk,
             } for t in (rows[i] for i in ids)],
@@ -205,7 +216,7 @@ def _sections(ticket: Ticket) -> list[dict]:
                 shown = str(info["display"])
                 rows.append({"label": field.label, "html": richtext.clean(shown) if field.type == "memo" else html.escape(shown)})
         if rows:
-            sections.append({"title": entry.form.title, "rows": rows})
+            sections.append({"title": content_i18n.form_title(entry.form), "rows": rows})
     return sections
 
 
@@ -256,7 +267,7 @@ def page_of(who: Visitor, ticket: Ticket) -> dict:
     allowed = [p.strip() for p in core("allowed_filetypes").replace("\n", ",").split(",") if p.strip()]
     return {
         "id": ticket.pk, "number": ticket.number, "subject": (cdata.subject if cdata else "") or "",
-        "status": ticket.status.name, "state": "closed" if ticket.status.state == "closed" else "open",
+        "status": content_i18n.status_name(ticket.status), "state": "closed" if ticket.status.state == "closed" else "open",
         "department": _public_department(ticket), "created": ticket.created,
         "name": owner.name if owner else "", "email": owner.default_email.address if owner and owner.default_email else "",
         "sections": _sections(ticket), "thread": _items(who, ticket),

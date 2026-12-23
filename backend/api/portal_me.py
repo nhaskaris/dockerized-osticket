@@ -20,7 +20,7 @@ from rest_framework.response import Response
 
 from osticket.models import Config, FormEntry, FormEntryValue, User, UserAccount, UserEmail
 
-from . import directory, kb_files, portal_fields
+from . import content_i18n, directory, kb_files, portal_fields
 from .admin_common import validated
 from .create import USER_FORM_ID
 from .directory import invalid
@@ -83,7 +83,7 @@ def profile(who: Visitor) -> dict:
                 info["editable"] = False
             listed.append(info)
         if listed:
-            groups.append({"title": entry.form.title, "fields": listed})
+            groups.append({"title": content_i18n.form_title(entry.form), "fields": listed})
     return {
         "name": display_name(user), "email": email_of(user), "groups": groups, "zones": zones(),
         "timezone": account.timezone or "", "lang": account.lang or "", "languages": kb_files.languages(),

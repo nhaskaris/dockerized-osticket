@@ -9,7 +9,7 @@ from django.utils.html import strip_tags
 
 from osticket.models import Attachment, Faq, FaqCategory, FaqTopic, HelpTopic, StaffDeptAccess
 
-from . import kb_files, richtext
+from . import content_i18n, kb_files, richtext
 from .directory import has_perm, invalid
 from .exports import TicketPDF, now_text, printable_body, stamp
 from .mail.text import html_to_text
@@ -54,8 +54,8 @@ def topic_names() -> dict[int, str]:
     def full(topic, seen=()):
         parent = topics.get(topic.topic_pid_id)
         if parent is None or parent.pk in seen:
-            return topic.topic
-        return f"{full(parent, (*seen, topic.pk))} / {topic.topic}"
+            return content_i18n.topic_name(topic)
+        return f"{full(parent, (*seen, topic.pk))} / {content_i18n.topic_name(topic)}"
 
     return {pk: full(t) for pk, t in topics.items() if (t.flags or 0) & TOPIC_ACTIVE}
 

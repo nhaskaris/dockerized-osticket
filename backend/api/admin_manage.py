@@ -15,7 +15,18 @@ from django.utils.html import strip_tags
 from rest_framework import serializers, status
 from rest_framework.response import Response
 
-from osticket.models import ApiKey, Config, Content, Department, FilterRule, HelpTopic, Schedule, Sla, Ticket
+from osticket.models import (
+    ApiKey,
+    Config,
+    Content,
+    Department,
+    FilterRule,
+    HelpTopic,
+    Schedule,
+    Sequence,
+    Sla,
+    Ticket,
+)
 
 from . import banlist, kb_files, richtext
 from .admin_common import AdminView, BulkInput, clean_name, each, validated
@@ -387,7 +398,62 @@ class Pages(Resource):
         p.delete()
 
 
-RESOURCES = {"sla-plans": SlaPlans(), "ban-rules": BanRules(), "api-keys": ApiKeys(), "pages": Pages()}
+INTERNAL_SEQUENCE = 0x1  # Sequence::FLAG_INTERNAL: the ones an installation starts with
+
+
+class Sequences(Resource):
+    """The counters behind ticket and task numbers; how a number looks is the format of the setting or help topic."""
+
+    model = Sequence
+    unknown = "Unknown or invalid sequence"
+    actions = ("delete",)
+
+    class Input(serializers.Serializer):
+        name = serializers.CharField(required=False, allow_blank=True, max_length=255)
+        next = serializers.IntegerField(required=False, min_value=1, max_value=10**15)
+        increment = serializers.IntegerField(required=False, min_value=1, max_value=1_000_000)
+        padding = serializers.CharField(required=False, allow_blank=True, max_length=1, trim_whitespace=False)
+
+    def used(self) -> set[int]:
+        ids = {core("ticket_sequence_id"), core("task_sequence_id")}
+        ids |= set(HelpTopic.objects.values_list("sequence_id", flat=True))
+        return {int(i) for i in ids if str(i or "").isdigit()}
+
+    def rows(self) -> list[dict]:
+        used = self.used()
+        return [{"id": s.pk, "name": s.name or "", "next": s.next, "increment": s.increment or 1,
+                 "padding": s.padding or "0", "in_use": s.pk in used, "built_in": bool((s.flags or 0) & INTERNAL_SEQUENCE),
+                 "updated": s.updated} for s in Sequence.objects.order_by("name", "pk")]
+
+    def values(self, s) -> dict:
+        return {"name": (s.name or "") if s else "", "next": s.next if s else 1,
+                "increment": (s.increment or 1) if s else 1, "padding": (s.padding or "0") if s else "0"}
+
+    @transaction.atomic
+    def save(self, obj, data: dict):
+        if obj is not None:  # a ticket opened meanwhile must not have its number handed out again
+            obj = Sequence.objects.select_for_update().get(pk=obj.pk)
+        values = self.values(obj) | data
+        name = clean_name(values["name"], "Sequence", 64)
+        if Sequence.objects.filter(name__iexact=name).exclude(pk=obj.pk if obj else None).exists():
+            raise invalid("name", "Name already exists")
+        obj = obj or Sequence(flags=0)
+        obj.name, obj.next, obj.increment = name, values["next"], values["increment"]
+        obj.padding, obj.updated = values["padding"] or "0", timezone.now()
+        obj.save()
+        return obj
+
+    def delete(self, pk: int) -> None:
+        s = self.find(pk)
+        if (s.flags or 0) & INTERNAL_SEQUENCE:
+            raise Problem(409, "built-in", "A built-in sequence cannot be deleted")
+        if s.pk in self.used():
+            raise Problem(409, "in-use", "The sequence is in use")
+        s.delete()
+
+
+RESOURCES = {"sla-plans": SlaPlans(), "ban-rules": BanRules(), "api-keys": ApiKeys(), "pages": Pages(),
+             "sequences": Sequences()}
 
 
 class Bulk(BulkInput):

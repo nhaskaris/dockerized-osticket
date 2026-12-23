@@ -1165,5 +1165,17 @@
  "New task": "Νέα εργασία",
  "New ticket": "Νέο αίτημα",
  "Removing a form deletes the values entered in it.": "Η αφαίρεση μιας φόρμας διαγράφει τις τιμές που έχουν καταχωριστεί σε αυτήν.",
- "or find a user in the directory": "ή βρείτε χρήστη στον κατάλογο"
+ "or find a user in the directory": "ή βρείτε χρήστη στον κατάλογο",
+ "Fills the number up to the length of the format, for example 0": "Συμπληρώνει τον αριθμό έως το μήκος της μορφής, για παράδειγμα 0",
+ "How much the number grows each time": "Πόσο αυξάνεται ο αριθμός κάθε φορά",
+ "Item": "Στοιχείο",
+ "Next Number": "Επόμενος αριθμός",
+ "Nothing to translate yet": "Δεν υπάρχει ακόμη κάτι προς μετάφραση",
+ "Number Sequences": "Ακολουθίες αρίθμησης",
+ "Save translations": "Αποθήκευση μεταφράσεων",
+ "The look of a number, such as HUA-#####, is the number format under Settings > Tickets or Tasks, or on a help topic.": "Η εμφάνιση ενός αριθμού, π.χ. HUA-#####, ορίζεται από τη μορφή αριθμού στις Ρυθμίσεις > Αιτήματα ή Εργασίες, ή σε ένα θέμα βοήθειας.",
+ "The number the next ticket or task gets": "Ο αριθμός που θα πάρει το επόμενο αίτημα ή εργασία",
+ "To translate these texts, add a secondary language under Settings > System.": "Για να μεταφράσετε αυτά τα κείμενα, προσθέστε μια δευτερεύουσα γλώσσα στις Ρυθμίσεις > Σύστημα.",
+ "Translations": "Μεταφράσεις",
+ "Translations saved": "Οι μεταφράσεις αποθηκεύτηκαν"
 }

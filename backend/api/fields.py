@@ -18,7 +18,7 @@ from osticket.models import (
     TicketPriority,
 )
 
-from . import actions, field_files, sla
+from . import actions, content_i18n, field_files, sla
 from . import permissions as perm
 from .actions import log_event, require
 from .problems import Problem
@@ -90,8 +90,8 @@ def _info(key, label, kind, value, display, choices=(), editable=True, required=
 def _builtin(ticket: Ticket, key: str, may_edit: bool) -> dict:
     if key == "topic":
         topics = list(HelpTopic.objects.order_by("topic"))
-        names = {t.pk: t.topic for t in topics}
-        choices = [{"key": str(t.pk), "name": t.topic} for t in topics if (t.flags or 0) & 2 or t.pk == ticket.topic_id]
+        names = {t.pk: content_i18n.topic_name(t) for t in topics}
+        choices = [{"key": str(t.pk), "name": names[t.pk]} for t in topics if (t.flags or 0) & 2 or t.pk == ticket.topic_id]
         return _info("topic", "Help Topic", "choice", str(ticket.topic_id or ""), names.get(ticket.topic_id, ""), choices, may_edit)
     if key == "sla":
         slas = list(Sla.objects.order_by("name"))
@@ -112,14 +112,25 @@ def _answers(ticket: Ticket):
             yield entry, field, values.get(field.pk)
 
 
+def _translated_items(field: FormField, choices: list[dict]) -> dict[str, str]:
+    """{key: name} for the list items that have a translation; what gets stored stays the original."""
+    if not list_of(field.type):
+        return {}
+    found = {c["key"]: content_i18n.phrase("listitem.value", int(c["key"]), c["name"]) for c in choices}
+    return {key: name for key, name in found.items() if name != next(c["name"] for c in choices if c["key"] == key)}
+
+
 def _custom(field: FormField, value, may_edit: bool) -> dict:
     flags = field.flags or 0
     kind = KINDS.get(field.type, "other")
     raw = (value.value if value else None) or ""
+    label = content_i18n.phrase("field.label", field.pk, field.label)
     choices = _choices(field)
+    translated = _translated_items(field, choices)
+    choices = [c | {"name": translated.get(c["key"], c["name"])} for c in choices]
     if field.type == "files":
         held = field_files.listed(raw)
-        out = _info(field.pk, field.label, "files", held, ", ".join(f["name"] for f in held), (),
+        out = _info(field.pk, label, "files", held, ", ".join(f["name"] for f in held), (),
                     may_edit and bool(flags & AGENT_EDIT), bool(flags & AGENT_REQUIRED), multi=True)
         return out | {"limits": field_files.rules(field)}
     if kind == "choice":
@@ -127,13 +138,14 @@ def _custom(field: FormField, value, may_edit: bool) -> dict:
         names = {c["key"]: c["name"] for c in choices}
         stored = _stored_choice(raw)
         if stored:  # an item since switched off still shows what was chosen
-            key, names = ",".join(stored), names | {",".join(stored): ", ".join(str(v) for v in stored.values())}
-        return _info(field.pk, field.label, kind, key, names.get(key, raw), choices, may_edit and (bool(flags & AGENT_EDIT) or field.type == "priority"),
+            key = ",".join(stored)
+            names |= {key: ", ".join(translated.get(str(k)) or str(v) for k, v in stored.items())}
+        return _info(field.pk, label, kind, key, names.get(key, raw), choices, may_edit and (bool(flags & AGENT_EDIT) or field.type == "priority"),
                      bool(flags & AGENT_REQUIRED))
     if kind == "bool":
-        return _info(field.pk, field.label, kind, raw == "1", "Yes" if raw == "1" else "No", (), may_edit and bool(flags & AGENT_EDIT),
+        return _info(field.pk, label, kind, raw == "1", "Yes" if raw == "1" else "No", (), may_edit and bool(flags & AGENT_EDIT),
                      bool(flags & AGENT_REQUIRED))
-    return _info(field.pk, field.label, kind, raw, raw, (), kind != "other" and may_edit and bool(flags & AGENT_EDIT),
+    return _info(field.pk, label, kind, raw, raw, (), kind != "other" and may_edit and bool(flags & AGENT_EDIT),
                  bool(flags & AGENT_REQUIRED))
 
 
@@ -169,7 +181,7 @@ def listing(ticket: Ticket, staff: Staff, permissions: set[str]) -> dict:
             head.append(info)
         elif field.type not in ("thread", "file"):
             field_files.with_urls(info, f"/api/v1/tickets/{ticket.pk}")
-            forms.setdefault(entry.pk, {"title": entry.form.title, "fields": []})["fields"].append(info)
+            forms.setdefault(entry.pk, {"title": content_i18n.form_title(entry.form), "fields": []})["fields"].append(info)
     return {"head": head, "core": [_builtin(ticket, k, may) for k in BUILTIN], "forms": [f for f in forms.values() if f["fields"]]}
 
 

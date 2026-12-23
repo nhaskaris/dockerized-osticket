@@ -21,7 +21,7 @@ from osticket.models import (
     User,
 )
 
-from . import actions, banlist, create, field_files, fields, files, from_entry, merge, relations
+from . import actions, banlist, content_i18n, create, field_files, fields, files, from_entry, merge, relations
 from . import permissions as perm
 from .clientip import client_ip
 from .mail import notices
@@ -252,7 +252,7 @@ class TicketOptions(APIView):
                       for a in actions.assignable_agents(ticket.dept)]
             teams = [{"id": t.pk, "name": t.name} for t in actions.assignable_teams(ticket.dept)]
         return Response({
-            "statuses": [{"id": s.pk, "name": s.name, "state": s.state} for s in statuses],
+            "statuses": [{"id": s.pk, "name": content_i18n.status_name(s), "state": s.state} for s in statuses],
             "agents": agents,
             "teams": teams,
             "can": can_payload(staff, ticket),
@@ -508,7 +508,8 @@ class CreateOptions(APIView):
         staff = request.user.staff
         if not create.can_create(staff):
             raise actions.denied()
-        topics = [{"id": t.pk, "name": t.topic} for t in HelpTopic.objects.order_by("topic") if (t.flags or 0) & create.TOPIC_ACTIVE]
+        topics = [{"id": t.pk, "name": content_i18n.topic_name(t)} for t in HelpTopic.objects.order_by("topic")
+                  if (t.flags or 0) & create.TOPIC_ACTIVE]
         return Response({
             "topics": topics,
             "priorities": [{"id": p.pk, "name": p.priority_desc} for p in TicketPriority.objects.order_by("priority_urgency")],
@@ -546,7 +547,7 @@ class TopicForm(APIView):
                 info["editable"] = True
                 rows.append(info)
             if rows:
-                groups.append({"title": form.title, "fields": rows})
+                groups.append({"title": content_i18n.form_title(form), "fields": rows})
         return Response({"groups": groups})
 
 

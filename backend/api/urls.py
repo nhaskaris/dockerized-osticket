@@ -13,6 +13,7 @@ from . import (
     admin_schedules,
     admin_settings,
     admin_topics,  # noqa: F401 - registers its resource
+    admin_translations,
     admin_views,
     audit,
     dashboard,
@@ -47,6 +48,7 @@ from . import (
 )
 
 urlpatterns = [
+    path("content-translations/<slug:kind>/<int:pk>", admin_translations.ContentTranslations.as_view(), name="content-translations"),
     path("auth/config", views.AuthConfig.as_view(), name="auth-config"),
     path("auth/logo", views.StaffLogo.as_view(), name="auth-logo"),
     path("auth/sessions", views.SessionCreate.as_view(), name="auth-sessions"),

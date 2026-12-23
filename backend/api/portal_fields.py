@@ -4,7 +4,7 @@ import json
 
 from osticket.models import FormField
 
-from . import directory, field_files, fields, files
+from . import content_i18n, directory, field_files, fields, files
 from .directory import invalid
 from .fields import CLIENT_EDIT, CLIENT_REQUIRED, CLIENT_VIEW, ENABLED, EXT_STORED
 
@@ -29,7 +29,7 @@ def required(field: FormField) -> bool:
 
 def info(field: FormField, value=None) -> dict:
     out = fields._custom(field, value, True)
-    out.update(name=field.name, required=required(field), hint=field.hint or "", time=_with_time(field),
+    out.update(name=field.name, required=required(field), hint=content_i18n.phrase("field.hint", field.pk, field.hint or ""), time=_with_time(field),
                editable=bool(field.flags & CLIENT_EDIT) and (field.type in fields.KINDS or field.type == "files"))
     return out
 

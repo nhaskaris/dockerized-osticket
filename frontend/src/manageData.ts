@@ -435,7 +435,21 @@ const email: Spec = {
   },
 }
 
-const specs = (): Record<string, Spec> => ({ topic, filter, sla, schedule, email, ban, page, apikey, tplset, webhook, form: forms.form, list: forms.list })
+const sequence: Spec = {
+  path: 'sequences', title: () => t('Number Sequences'), add: () => t('Add New Sequence'), acts: ['delete'],
+  cols: () => [['name', t('Name'), 'name'], ['next', t('Next Number'), 'next'], ['increment', t('Increment'), 'increment'], ['padding', t('Padding Character'), 'padding'], ['updated', t('Last Updated'), 'updated']],
+  row: (r) => ({ name: r.name + (r.in_use ? ` (${t('in-use')})` : ''), next: r.next, increment: r.increment, padding: r.padding, updated: dt(r.updated) }),
+  fields: () => [
+    field('name', t('Name'), 'text'),
+    field('next', t('Next Number'), 'number', { help: t('The number the next ticket or task gets') }),
+    field('increment', t('Increment'), 'number', { help: t('How much the number grows each time') }),
+    field('padding', t('Padding Character'), 'text', { help: t('Fills the number up to the length of the format, for example 0') }),
+    field('info', t('The look of a number, such as HUA-#####, is the number format under Settings > Tickets or Tasks, or on a help topic.'), 'info'),
+  ],
+  send: (v) => { delete v.info; dropBlank(v, 'next', 'increment'); return v },
+}
+
+const specs = (): Record<string, Spec> => ({ sequence, topic, filter, sla, schedule, email, ban, page, apikey, tplset, webhook, form: forms.form, list: forms.list })
 
 // ---- the screens' routes
 

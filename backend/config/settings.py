@@ -45,6 +45,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "api.plugin_activity.ActivityMiddleware",
+    "api.content_i18n.LanguageMiddleware",
 ]
 
 ROOT_URLCONF = "config.urls"

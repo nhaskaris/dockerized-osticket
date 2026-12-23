@@ -16,7 +16,7 @@ from osticket.models import (
     TicketStatus,
 )
 
-from . import exports, queues
+from . import content_i18n, exports, queues
 from . import permissions as perm
 from .profile import agent_config, system_page_size
 from .views import list_queryset
@@ -137,7 +137,7 @@ class TicketListOptions(APIView):
         found = queues.choices(staff)
         may_assign = any(perm.ASSIGN in p for p in _permissions(staff))
         return Response({
-            "statuses": [{"id": s.pk, "name": s.name, "state": s.state}
+            "statuses": [{"id": s.pk, "name": content_i18n.status_name(s), "state": s.state}
                          for s in TicketStatus.objects.filter(state__in=("open", "closed")).order_by("sort", "name")],
             "agents": found["agents"] if may_assign else [],
             "teams": found["teams"] if may_assign else [],

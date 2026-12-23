@@ -828,3 +828,6 @@ html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-mo
 .formlist .spacer, .dfield .row .spacer { flex: 1; }
 .filesinput { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
 .filelink { display: inline-block; margin-right: 12px; }
+
+.translations .translation-source { max-height: 12em; overflow: auto; }
+.translations .translation-source img { max-width: 100%; }

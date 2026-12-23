@@ -5,6 +5,7 @@ import { adminGet, adminSend, adminSendForm } from './api'
 import { Dialog } from './Actions'
 import { KeyReveal, RotateKey } from './ApiKeys'
 import RichEditor from './RichEditor'
+import Translations from './Translations'
 import { t } from './i18n'
 import { SkPage } from './Skeleton'
 
@@ -31,6 +32,8 @@ const Label = ({ s }: { s: string }) => <span dangerouslySetInnerHTML={{ __html:
 export type Sub = { kind: 'instance' | 'entry' | 'field' | 'item' | 'tpl'; n: number; code?: string }
 const SUB = { instance: { get: 'manageplugininstance', save: 'managepluginsaveinstance' }, entry: { get: 'managescheduleentry', save: 'managesaveentry' }, field: { get: 'managefieldconfig', save: 'managesavefieldconfig' }, item: { get: 'managelistitem', save: 'managesavelistitem' }, tpl: { get: 'managetemplate', save: 'managesavetemplate' } }
 
+const TRANSLATED: Record<string, string> = { topic: 'help-topic', form: 'form', list: 'list', page: 'page' }
+
 export function ManageForm({ res, id, sub, clone }: { res: string; id?: number; sub?: Sub; clone?: number }) {
   const back = sub ? `#/admin/manage/${res}/${id}` : `#/admin/manage/${res}`
   const { data, error } = useLoad<Item>(() => (sub ? adminGet<Item>(SUB[sub.kind].get, { res, id, xid: sub.n || undefined, code: sub.code }) : adminGet<Item>('manageitem', { res, id, clone })), [res, id, sub?.kind, sub?.n, sub?.code, clone])
@@ -56,6 +59,7 @@ export function ManageForm({ res, id, sub, clone }: { res: string; id?: number; 
       {d.fields.filter(shown).map((fl, i, all) => <Fragment key={fl.k}>{fl.group && fl.group !== all[i - 1]?.group && <h3 className="fgroup">{fl.group}</h3>}<FieldView fl={fl} v={v} set={set} fe={f.fe} isNew={d.isNew} ctx={{ id, csrf: d.csrf }} /></Fragment>)}
       {d.tabs && tab === 'forms' && d.extra?.forms && <TopicForms extra={d.extra as NonNullable<Item['extra']>} v={v} set={set} />}
       {res === 'apikey' && !sub && !d.isNew && id && <RotateKey id={id} csrf={d.csrf} />}
+      {TRANSLATED[res] && !sub && !d.isNew && id && (!d.tabs || tab === d.tabs[0][0]) && <Translations kind={TRANSLATED[res]} id={id} />}
       {res === 'plugin' && !sub && !d.isNew && d.extra && <Instances pid={id!} extra={d.extra as unknown as { instances: { id: number; name: string; enabled: boolean }[]; warn: string }} csrf={d.csrf} />}
       {(res === 'form' || res === 'list') && !sub && d.extra && (d.extra as unknown as EditorExtra).editor && <FieldsEditor res={res} id={id} extra={d.extra as unknown as EditorExtra} v={v} set={set} fe={f.fe} />}
       {(res === 'form' || res === 'list') && !sub && d.extra && (d.extra as unknown as EditorExtra).notes && <div className="dfield"><span>{t('Internal Notes')}</span><RichEditor initial={String(v.notes ?? '')} onChange={(h) => set('notes', h)} placeholder={t('Internal Notes')} label={t('Internal Notes')} /></div>}

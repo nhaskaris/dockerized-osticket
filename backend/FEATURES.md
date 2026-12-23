@@ -186,8 +186,9 @@ of a user or organization, adding and removing forms (`api/record_forms.py`), up
 tasks, and importing users from LDAP (`api/ldap_auth.py`).
 
 **Missing admin features**
-- [ ] Add and edit ticket and task number sequences (only choosing an existing one).
-- [ ] Translations of help topics, forms, lists and pages (knowledge base only).
+- [x] Add and edit ticket and task number sequences (`api/admin_manage.py`, `/sequences`; Manage > Number Sequences).
+- [x] Translations of help topics, forms, lists, ticket statuses and pages (`api/admin_translations.py`,
+      `api/content_i18n.py`), stored as PHP stores them. Not translated: exports, PDFs, e-mails and department names.
 - [ ] LDAP and OAuth2 settings (A6 above).
 
 **E-mail:** people in To and Cc join as collaborators, the mail's priority header, a filter's canned auto-reply
