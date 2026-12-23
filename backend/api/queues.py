@@ -31,6 +31,7 @@ from osticket.models import (
     FormEntry,
     FormField,
     HelpTopic,
+    Organization,
     Queue,
     QueueColumns,
     QueueConfig,
@@ -323,23 +324,23 @@ def _date_field(having, method: str, value) -> Q:
     return having(matched & Q(values__value__gt=""))
 
 
-def custom_field(name: str) -> FormField | None:
-    """The custom ticket or ticket-form field a criterion or column path names, if it is one."""
+def custom_field(name: str, form_type: str = "T") -> FormField | None:
+    """The field of the record's own form, or of an added one, that a criterion or column path names, if it is one."""
     if found := re.fullmatch(r"entries__answers!(\d+)__value", name):
-        return FormField.objects.filter(pk=int(found.group(1)), form__type__in=("T", "G")).first()
+        return FormField.objects.filter(pk=int(found.group(1)), form__type__in=(form_type, "G")).first()
     if not name.startswith("cdata__"):
         return None
     short = name.removeprefix("cdata__")
-    fields = FormField.objects.filter(form__type="T")
+    fields = FormField.objects.filter(form__type=form_type)
     if found := re.fullmatch(r"field_(\d+)", short):
         return fields.filter(pk=int(found.group(1))).first()
     return fields.filter(name=short).first()
 
 
-def _custom(field: FormField, method: str, value) -> Q:
+def _custom(field: FormField, method: str, value, object_type: str = "T") -> Q:
     if field.type in ("file", "thread"):
         raise Unsupported(f"{field.type} field")
-    answers = FormEntry.objects.filter(object_type="T", values__field_id=field.pk)
+    answers = FormEntry.objects.filter(object_type=object_type, values__field_id=field.pk)
 
     def having(q: Q) -> Q:
         return Q(pk__in=answers.filter(q).values("object_id"))
@@ -402,18 +403,44 @@ DATES = {"created": "created", "lastupdate": "lastupdate", "closed": "closed", "
          "est_duedate": "est_duedate", "reopened": "reopened"}
 TEXTS = {"number": "number", "cdata__subject": "cdata__subject", "ip_address": "ip_address"}
 BITS = {"merged": TICKET_MERGED, "linked": TICKET_LINKED}
-REQUESTER = {"user__name": "name", "user__emails__address": "emails", "user__org__name": "org__name"}
 
 
-def _requester(column: str, method: str, value) -> Q:
-    """A ticket's requester, any of their addresses, or their organisation."""
-    negated = method in ("nequal", "nset")
-    wanted = {"nequal": "equal", "nset": "set"}.get(method, method)
-    if column == "emails":
-        q = Q(user_id__in=UserEmail.objects.filter(_text("address", wanted, value)).values("user_id"))
-    else:
-        q = Q(user_id__in=User.objects.filter(_text(column, wanted, value)).values("pk"))
-    return ~q if negated else q
+# the records a ticket points at, and theirs, as osTicket's queue editor offers them
+RELATIONS = {
+    Ticket: {"user": ("user_id", User), "dept": ("dept_id", Department), "topic": ("topic_id", HelpTopic),
+             "staff": ("staff_id", Staff)},
+    User: {"org": ("org_id", Organization)},
+    Department: {"manager": ("manager_id", Staff)},
+    Staff: {"dept": ("dept_id", Department)},
+    HelpTopic: {"dept": ("dept_id", Department)},
+}
+RELATED_TEXTS = {User: {"name": "name"}, Organization: {"name": "name"}, Department: {"name": "name"},
+                 HelpTopic: {"topic": "topic"}, Staff: {"email": "email"}}
+OWN_FORMS = {User: "U", Organization: "O"}
+NEGATIONS = {"nequal": "equal", "nset": "set", "!includes": "includes"}
+
+
+def _related(staff, model, path: list[str], method: str, value) -> Q:
+    """A filter on `model` rows for a column of the row itself or of one it points at."""
+    name = "__".join(path)
+    if path[0] in RELATIONS.get(model, {}) and len(path) > 1:
+        column, target = RELATIONS[model][path[0]]
+        return Q(**{f"{column}__in": target.objects.filter(_related(staff, target, path[1:], method, value)).values("pk")})
+    if column := RELATED_TEXTS.get(model, {}).get(name):
+        return _text(column, method, value)
+    if model is User and name == "emails__address":
+        return Q(pk__in=UserEmail.objects.filter(_text("address", method, value)).values("user_id"))
+    if model is Department and name == "manager":
+        if method == "set":
+            return Q(manager_id__gt=0)
+        if method != "includes":
+            raise Unsupported(f"{name} {method}")
+        agents = [staff.pk if key == "M" else int(key.removeprefix("s"))
+                  for key in _members(value) if key == "M" or key.removeprefix("s").isdigit()]
+        return Q(manager_id__in=agents)
+    if (letter := OWN_FORMS.get(model)) and (field := custom_field(name, letter)):
+        return _custom(field, method, value, letter)
+    raise Unsupported(f"{name} {method}")
 
 
 def _per_ticket(rows, column: str):
@@ -471,8 +498,11 @@ def criterion_q(staff, name: str, method: str | None, value) -> Q:
         return hit if method == "set" else ~hit
     if name in COUNTS:
         return _count(COUNTS[name], method or "", value)
-    if name in REQUESTER:
-        return _requester(REQUESTER[name], method or "", value)
+    path = name.split("__")
+    if path[0] in RELATIONS[Ticket] and len(path) > 1 and name not in CHOICES:
+        wanted = NEGATIONS.get(method or "", method or "")
+        q = _related(staff, Ticket, path, wanted, value)
+        return ~q if wanted != method else q
     if name == "assignee":
         return _assignee(staff, method or "", value)
     if name in FLAGS and method in ("set", "nset"):

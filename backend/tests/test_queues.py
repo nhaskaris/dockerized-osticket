@@ -7,6 +7,7 @@ from django.utils import timezone
 
 from api import exports, queues
 from osticket.models import (
+    Department,
     Form,
     FormEntry,
     FormEntryValue,
@@ -297,3 +298,25 @@ def test_filters_on_the_requester_the_conversation_and_merged_tickets(world):
     assert found("task_count", "greater", "0") == [] and found("reopen_count", "equal", "0") == [plain, mine, late]
     assert found("collaborator_count", "equal", "0") and found("attachment_count", "equal", "0")
     assert Ticket.objects.filter(queues.regular_tickets(), pk=mine).exists()
+
+
+def test_criteria_on_records_the_ticket_points_at():
+    support = f.dept("Support")
+    boss = f.staff("boss", support)
+    Department.objects.filter(pk=support.pk).update(manager_id=boss.pk)
+    t = f.ticket("Fan", support, user=f.end_user("Karen", "karen@example.org"))
+    Organization.objects.create(name="Acme", manager="", status=0, domain="", created=f.NOW, updated=f.NOW)
+    User.objects.filter(pk=t.user_id).update(org_id=Organization.objects.get(name="Acme").pk)
+
+    def found(name, method, value):
+        return t.pk in Ticket.objects.filter(queues.criterion_q(boss, name, method, value)).values_list("pk", flat=True)
+
+    assert found("dept__name", "contains", "supp")
+    assert not found("dept__name", "nequal", "Support")
+    assert found("dept__manager", "includes", {f"s{boss.pk}": "Boss"})
+    assert found("dept__manager__email", "equal", boss.email)
+    assert found("user__org__name", "equal", "acme")
+    assert not found("user__org__name", "nset", None)
+    assert found("topic__topic", "nset", None)
+    with pytest.raises(queues.Unsupported):
+        found("dept__secret", "equal", "x")
