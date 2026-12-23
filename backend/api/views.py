@@ -495,6 +495,7 @@ class TicketDetail(APIView):
         staff = request.user.staff
         allowed, manager = ticket_permissions(staff, ticket), bool(ticket.dept_id) and ticket.dept.manager_id == staff.pk
         out["can"]["refer"] = manager or "ticket.refer" in allowed
+        out["can"]["answer"] = manager or "ticket.markanswered" in allowed
         everyone = manager or "thread.edit" in allowed
         out["thread"] = {
             "id": thread.pk if thread else None,

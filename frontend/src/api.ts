@@ -128,6 +128,7 @@ export type Entry = {
   avatar: string | null
   ts: number
   html: string
+  editable?: boolean
 }
 export type Ticket = {
   audit?: boolean // the Help Desk Audit plugin is on and the agent is an admin
@@ -151,7 +152,7 @@ export type Ticket = {
   statusId: number | null
   assigneeKey: string
   answered: boolean
-  can: { reply: boolean; note: boolean; assign: boolean; close: boolean; status: boolean; transfer: boolean; delete: boolean; edit: boolean }
+  can: { reply: boolean; note: boolean; assign: boolean; close: boolean; status: boolean; transfer: boolean; delete: boolean; edit: boolean; refer?: boolean; answer?: boolean }
   csrf: string
 }
 export type TicketState = Pick<Ticket, 'status' | 'statusId' | 'state' | 'assignee' | 'assigneeKey' | 'updated' | 'overdue' | 'can'>

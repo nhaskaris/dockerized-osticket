@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { actOnTicket, announceChange, fetchDepts, ticketPrintUrl, ticketZipUrl, AuthError, type ActPayload, type Ticket } from './api'
 import { AuditDialog } from './Audit'
 import { t } from './i18n'
+import { ReferDialog } from './TicketTools'
 
 export function Dialog({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {
   useEffect(() => {
@@ -21,7 +22,7 @@ export function Dialog({ title, onClose, children }: { title: string; onClose: (
 
 export default function Actions({ tk, onChange }: { tk: Ticket; onChange: (patch: Partial<Ticket>) => void }) {
   const [menu, setMenu] = useState(false)
-  const [dialog, setDialog] = useState<'transfer' | 'delete' | null>(null)
+  const [dialog, setDialog] = useState<'transfer' | 'refer' | 'delete' | null>(null)
   const [audit, setAudit] = useState(false)
   const [depts, setDepts] = useState<{ id: number; name: string }[]>([])
   const [deptId, setDeptId] = useState(0)
@@ -72,7 +73,8 @@ export default function Actions({ tk, onChange }: { tk: Ticket; onChange: (patch
       {menu && (
         <div className="pop" role="menu">
           {can.transfer && <button role="menuitem" onClick={openTransfer}>{t('Transfer')}…</button>}
-          {can.reply && (tk.answered
+          {can.refer && <button role="menuitem" onClick={() => { setMenu(false); setDialog('refer') }}>{t('Refer')}…</button>}
+          {(can.answer ?? can.reply) && (tk.answered
             ? <button role="menuitem" onClick={() => { setMenu(false); run({ action: 'unanswered' }) }}>{t('Mark as unanswered')}</button>
             : <button role="menuitem" onClick={() => { setMenu(false); run({ action: 'answered' }) }}>{t('Mark as answered')}</button>)}
           <a role="menuitem" href={ticketPrintUrl(tk.id, false)} target="_blank" rel="noopener">{t('Print')}</a>
@@ -105,6 +107,8 @@ export default function Actions({ tk, onChange }: { tk: Ticket; onChange: (patch
           </div>
         </Dialog>
       )}
+
+      {dialog === 'refer' && <ReferDialog tk={tk} onClose={() => setDialog(null)} />}
 
       {dialog === 'delete' && (
         <Dialog title={t('Delete Ticket')} onClose={() => setDialog(null)}>

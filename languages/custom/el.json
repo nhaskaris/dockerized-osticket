@@ -1143,5 +1143,19 @@
  "Transferred": "Μεταφέρθηκε",
  "Unlinked": "Αποσυνδέθηκε",
  "User Account": "Λογαριασμός χρήστη",
- "Viewed": "Προβλήθηκε"
+ "Viewed": "Προβλήθηκε",
+ "Delete %s selected tickets? This cannot be undone.": "Διαγραφή %s επιλεγμένων αιτημάτων; Η ενέργεια δεν αναιρείται.",
+ "Draft saved": "Το πρόχειρο αποθηκεύτηκε",
+ "Earlier versions": "Προηγούμενες εκδόσεις",
+ "Edit message": "Επεξεργασία μηνύματος",
+ "How": "Τρόπος",
+ "Internal note (optional)": "Εσωτερική σημείωση (προαιρετική)",
+ "Link only": "Μόνο σύνδεση",
+ "Main ticket": "Κύριο αίτημα",
+ "Merge or link": "Συγχώνευση ή σύνδεση",
+ "Merge the conversations": "Συγχώνευση των συνομιλιών",
+ "Merge, keep conversations apart": "Συγχώνευση, με χωριστές συνομιλίες",
+ "Refer to": "Παραπομπή σε",
+ "Save and send again": "Αποθήκευση και νέα αποστολή",
+ "Signature when sending again": "Υπογραφή στη νέα αποστολή"
 }

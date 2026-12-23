@@ -7,11 +7,11 @@ import type { BulkResult, CreateOptions, CreatePayload, Entry, FieldInfo, Fields
 type Person = { id: number; name: string } | null
 export type DjEntry = {
   id: number; type: string; poster: string; title: string; html: string; avatar: string; edited: boolean; created: string
-  staff: Person; user: Person
+  staff: Person; user: Person; editable?: boolean
   attachments: { id: number; name: string; size: number; type: string; inline: boolean }[]
 }
 type DjEvent = { id: number; html: string; created: string; who: string; avatar: string }
-type Can = { reply: boolean; close: boolean; assign: boolean; edit: boolean; transfer: boolean; delete: boolean }
+type Can = { reply: boolean; close: boolean; assign: boolean; edit: boolean; transfer: boolean; delete: boolean; refer?: boolean; answer?: boolean }
 type DjSummary = {
   id: number; number: string; subject: string; status: { id: number; name: string; state: string } | null
   priority: { name: string } | null; department: { name: string } | null; assignee: Person; team: Person
@@ -37,7 +37,7 @@ export function entry(ticket: number, e: DjEntry, base = `/api/v1/tickets/${tick
     id: e.id, type: system ? 'system' : (e.type as Entry['type']), poster: e.staff?.name ?? e.user?.name ?? e.poster,
     title: e.title, created: when(e.created), edited: e.edited, attachments: e.attachments.length,
     files: files.map((a) => ({ name: a.name, size: a.size, type: a.type, url: `${base}/attachments/${a.id}` })),
-    avatar: e.avatar || null, ts: Date.parse(e.created), html: e.html,
+    avatar: e.avatar || null, ts: Date.parse(e.created), html: e.html, editable: e.editable,
   }
 }
 
@@ -114,6 +114,26 @@ export async function changeMany(ids: number[], field: 'status' | 'assignee', va
   const d = (await django<{ done: number; failed: { id: number; number: string; detail: string }[] }>('POST', '/tickets/bulk', { ids, ...change(field, value) }))!
   return { ok: !d.failed.length, done: d.done, failed: d.failed.map((f) => ({ id: f.id, number: f.number, message: f.detail })) }
 }
+
+export type BulkExtra = { department: number; refer: boolean; comments: string } | { delete: true }
+export async function bulkMore(ids: number[], extra: BulkExtra): Promise<BulkResult> {
+  const d = (await django<{ done: number; failed: { id: number; number: string; detail: string }[] }>('POST', '/tickets/bulk', { ids, ...extra }))!
+  return { ok: !d.failed.length, done: d.done, failed: d.failed.map((f) => ({ id: f.id, number: f.number, message: f.detail })) }
+}
+
+export type ReferralKind = 'staff' | 'team' | 'department'
+export type Referrals = { results: { id: number; type: ReferralKind; name: string }[]; targets: Record<ReferralKind, { id: number; name: string }[]> }
+export const referrals = async (id: number) => (await django<Referrals>('GET', `/tickets/${id}/referrals`))!
+export const refer = (id: number, type: ReferralKind, target: number, comments: string) => django('POST', `/tickets/${id}/referrals`, { type, id: target, comments })
+export const removeReferral = (id: number, referral: number) => django('DELETE', `/tickets/${id}/referrals/${referral}`)
+
+export type EntrySource = { title: string; body: string; format: string; can_resend: boolean; history: { body: string; format: string }[] }
+export const entrySource = async (id: number, entry: number) => (await django<EntrySource>('GET', `/tickets/${id}/entries/${entry}`))!
+export const saveEntry = (id: number, entry: number, body: { title: string; body: string; resend: boolean; signature: string }) => django('PUT', `/tickets/${id}/entries/${entry}`, body)
+
+export type DraftKind = 'response' | 'note'
+export const draft = async (id: number, kind: DraftKind) => (await django<{ body: string }>('GET', `/tickets/${id}/drafts/${kind}`))?.body ?? ''
+export const saveDraft = (id: number, kind: DraftKind, body: string) => django('PUT', `/tickets/${id}/drafts/${kind}`, { body })
 
 export async function upload(files: File[]): Promise<string[]> {
   if (!files.length) return []

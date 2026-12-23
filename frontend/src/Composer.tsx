@@ -2,6 +2,8 @@ import { t } from './i18n'
 import { useEffect, useRef, useState } from 'react'
 import { postEntry, fetchCanned, fetchOptions, fetchReplyOptions, AuthError, type Entry, type Options, type ReplyOptions, type Ticket } from './api'
 import RichEditor from './RichEditor'
+import { live } from './django'
+import { draft, saveDraft, type DraftKind } from './tickets'
 
 type Kind = 'reply' | 'note'
 type ReplyTo = 'all' | 'user' | 'none'
@@ -23,6 +25,9 @@ export default function Composer({ ticket, onPosted }: { ticket: Ticket; onPoste
   const [signature, setSignature] = useState<'none' | 'mine' | 'dept'>('none')
   const [statusId, setStatusId] = useState<number | null>(null)
   const picker = useRef<HTMLInputElement>(null)
+  const typed = useRef(false)
+  const pending = useRef<number | undefined>(undefined)
+  const [saved, setSaved] = useState(false)
 
   useEffect(() => {
     let live = true
@@ -36,6 +41,36 @@ export default function Composer({ ticket, onPosted }: { ticket: Ticket; onPoste
     return () => { live = false }
   }, [ticket.id])
 
+  const box: DraftKind = kind === 'reply' ? 'response' : 'note'
+
+  useEffect(() => {
+    if (!live()) return
+    let on = true
+    const order: DraftKind[] = ticket.can.reply ? ['response', 'note'] : ['note']
+    Promise.all(order.map((k) => draft(ticket.id, k))).then((found) => {
+      const i = found.findIndex((x) => x)
+      if (!on || i < 0 || typed.current) return
+      setKind(order[i] === 'response' ? 'reply' : 'note')
+      setText(found[i])
+      setRev((n) => n + 1)
+    }).catch(() => {})
+    return () => { on = false }
+  }, [ticket.id, ticket.can.reply])
+
+  useEffect(() => {
+    if (!typed.current || !live()) return
+    pending.current = window.setTimeout(() => {
+      saveDraft(ticket.id, box, text).then(() => setSaved(!!text)).catch(() => {})
+    }, 1500)
+    return () => window.clearTimeout(pending.current)
+  }, [ticket.id, box, text])
+
+  const write = (value: string) => {
+    typed.current = true
+    setSaved(false)
+    setText(value)
+  }
+
   const rich = !!ro?.richText
   const empty = rich ? !visible(text) && !/<img/i.test(text) : !text.trim()
   const currentStatus = statusId ?? ticket.statusId
@@ -43,6 +78,7 @@ export default function Composer({ ticket, onPosted }: { ticket: Ticket; onPoste
   async function insertCanned(cid: number) {
     try {
       const r = await fetchCanned(ticket.id, cid)
+      typed.current = true
       setText((old) => (rich ? old + r.html : old ? old + '\n\n' + r.text : r.text))
       setRev((n) => n + 1)
     } catch (e) {
@@ -55,6 +91,7 @@ export default function Composer({ ticket, onPosted }: { ticket: Ticket; onPoste
     if (empty || busy) return
     setBusy(true)
     setError('')
+    window.clearTimeout(pending.current)
     try {
       const entry = await postEntry(ticket.csrf, {
         id: ticket.id,
@@ -66,6 +103,8 @@ export default function Composer({ ticket, onPosted }: { ticket: Ticket; onPoste
         signature: kind === 'reply' ? signature : undefined,
       }, files)
       onPosted(entry)
+      typed.current = false
+      setSaved(false)
       setText('')
       setRev((n) => n + 1)
       setFiles([])
@@ -99,12 +138,12 @@ export default function Composer({ ticket, onPosted }: { ticket: Ticket; onPoste
         </div>
       )}
       {rich ? (
-        <RichEditor key={`${kind}-${rev}`} initial={text} onChange={setText} placeholder={placeholder} disabled={busy} label={kind === 'reply' ? t('Reply') : t('Internal note')} />
+        <RichEditor key={`${kind}-${rev}`} initial={text} onChange={write} placeholder={placeholder} disabled={busy} label={kind === 'reply' ? t('Reply') : t('Internal note')} />
       ) : (
         <textarea
           key={`${kind}-${rev}`}
           value={text}
-          onChange={(e) => setText(e.target.value)}
+          onChange={(e) => write(e.target.value)}
           placeholder={placeholder}
           rows={6}
           disabled={busy}
@@ -125,6 +164,7 @@ export default function Composer({ ticket, onPosted }: { ticket: Ticket; onPoste
       <div className="composer-foot">
         <input ref={picker} type="file" multiple hidden onChange={(e) => { setFiles([...files, ...Array.from(e.target.files ?? [])]); e.target.value = '' }} />
         <button type="button" className="attach" onClick={() => picker.current?.click()} disabled={busy}>📎 {t('Attach files')}</button>
+        {saved && <small className="drafted" role="status">{t('Draft saved')}</small>}
         {kind === 'reply' ? (
           <>
             <label>

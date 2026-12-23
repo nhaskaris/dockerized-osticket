@@ -4,6 +4,7 @@ import Actions from './Actions'
 import Relations from './Relations'
 import Composer, { size } from './Composer'
 import { t } from './i18n'
+import { EditDialog } from './TicketTools'
 import { SkTicket } from './Skeleton'
 
 
@@ -33,7 +34,7 @@ function EventLine({ e }: { e: Entry }) {
   return <div className="event"><Avatar url={e.avatar} name={e.poster || '?'} size={18} /><span dangerouslySetInnerHTML={{ __html: e.html }} /></div>
 }
 
-function EntryCard({ e, folded, onToggle }: { e: Entry; folded: boolean; onToggle: () => void }) {
+function EntryCard({ e, folded, onToggle, onEdit }: { e: Entry; folded: boolean; onToggle: () => void; onEdit: () => void }) {
   const snippet = e.html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 140)
   return (
     <article className={`entry ${e.type}${folded ? ' folded' : ''}`}>
@@ -45,6 +46,7 @@ function EntryCard({ e, folded, onToggle }: { e: Entry; folded: boolean; onToggl
         {e.edited && <span className="kind">{t('Edited')}</span>}
         {e.files.length > 0 && <span className="kind">📎 {e.files.length}</span>}
         <span className="when">{e.created}</span>
+        {e.editable && !folded && <button type="button" className="link" onClick={(ev) => { ev.stopPropagation(); onEdit() }}>{t('Edit')}</button>}
         {folded && <span className="snippet">{snippet}</span>}
       </header>
       {!folded && <div className="entry-body" dangerouslySetInnerHTML={{ __html: e.html }} />}
@@ -217,6 +219,7 @@ export default function TicketPage({ id, embedded = false }: { id: number; embed
   const [error, setError] = useState('')
   const [open, setOpen] = useState<Record<number, boolean>>({})
   const [tick, setTick] = useState(0)
+  const [editing, setEditing] = useState(0)
 
   const entries = (d: Ticket) => d.thread.filter((e) => e.type !== 'event')
 
@@ -302,8 +305,9 @@ export default function TicketPage({ id, embedded = false }: { id: number; embed
             {tk.thread.map((e) =>
               e.type === 'event'
                 ? <EventLine key={e.id} e={e} />
-                : <EntryCard key={e.id} e={e} folded={!open[e.id]} onToggle={() => setOpen({ ...open, [e.id]: !open[e.id] })} />
+                : <EntryCard key={e.id} e={e} folded={!open[e.id]} onToggle={() => setOpen({ ...open, [e.id]: !open[e.id] })} onEdit={() => setEditing(e.id)} />
             )}
+            {editing > 0 && <EditDialog ticket={tk.id} entry={editing} onClose={() => setEditing(0)} />}
             <Composer
               ticket={tk}
               onPosted={(e) => {

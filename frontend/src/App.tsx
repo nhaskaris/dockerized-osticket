@@ -22,6 +22,8 @@ import { django, signOut } from './django'
 import { AuthError, send, bulkChange, ticketsExportUrl, fetchCounts, fetchOptions, fetchQueueData, deleteSearch, saveSearch, type Adv, type SavedSearch, fetchShell, fetchTickets, type Options, type QueueNode, type Shell, type Row, type TicketList } from './api'
 import { t } from './i18n'
 import TicketPage from './TicketPage'
+import { BulkMore } from './TicketTools'
+import { live } from './django'
 import { SkCards } from './Skeleton'
 
 export function applyTheme(set?: string) {
@@ -404,7 +406,7 @@ function Card({ row, cols, selected, queue, search, adv, checked, onCheck }: { r
   )
 }
 
-function BulkBar({ count, total, csrf, ids, onAll, onClear, onDone }: { count: number; total: number; csrf: string; ids: number[]; onAll: () => void; onClear: () => void; onDone: () => void }) {
+function BulkBar({ count, total, csrf, ids, rows, onAll, onClear, onDone }: { count: number; total: number; csrf: string; ids: number[]; rows: Row[]; onAll: () => void; onClear: () => void; onDone: () => void }) {
   const [opts, setOpts] = useState<Options | null>(null)
   const [busy, setBusy] = useState(false)
   const [msg, setMsg] = useState('')
@@ -448,6 +450,7 @@ function BulkBar({ count, total, csrf, ids, onAll, onClear, onDone }: { count: n
           )}
         </>
       )}
+      {live() && <BulkMore rows={rows} disabled={busy || !count} onDone={onDone} say={setMsg} />}
       {msg && <span className="bulkmsg" role="status">{msg}</span>}
     </div>
   )
@@ -561,7 +564,7 @@ function MainApp() {
             {data && <FiltersMenu sorts={data.sorts} onSort={(s) => { setData(null); setPage(1); setSort(s) }} />}
           </div>
           {shell && picked.length > 0 && data && (
-            <BulkBar count={picked.length} total={data.rows.length} csrf={shell.csrf} ids={picked}
+            <BulkBar count={picked.length} total={data.rows.length} csrf={shell.csrf} ids={picked} rows={data.rows.filter((r) => picked.includes(r.id))}
               onAll={() => setPicked(data.rows.map((r) => r.id))} onClear={() => setPicked([])}
               onDone={() => { setReload((n) => n + 1); fetchCounts(true).then(setCounts).catch(() => {}) }} />
           )}

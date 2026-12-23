@@ -176,26 +176,19 @@ Checked against the code on 2026-12-23. Read this first when picking the work up
 Compared by reading code: the settings, permissions, e-mail templates, scheduled jobs and the agent panel's AJAX actions.
 Not compared screen by screen in two running panels.
 
-**Security settings the admin screens save but Django does not apply**
-- [ ] Access list by IP address (`acl`, `acl_backend`): not enforced at sign-in or on any request.
-- [ ] Bind a staff session to its IP address (`staff_ip_binding`).
-- [ ] Failed and excessive sign-ins are not written to the system log, and the administrator is not alerted
-  (`send_login_errors`).
-- [ ] Agent password expiry (`passwd_reset_period`).
-- [ ] Session lifetime and idle timeout settings (`staff_session_*`, `client_session_max_lifetime`): Django uses a fixed
-  8 hours idle and 24 hours at most.
-- [ ] Permissions: "mark answered" asks for `ticket.reply` instead of `ticket.markanswered`, releasing for `ticket.assign`
-  instead of `ticket.release`; department managers get no exception.
+**Security settings the admin screens save** (access list, session binding and limits, password expiry, sign-in alerts,
+the "mark answered" and "release" permissions): applied by Django (`api/security.py`, `api/throttle.py`).
 
 **Missing agent features**
-- [ ] Refer a ticket and manage referrals (only "keep access" on transfer).
-- [ ] Edit or resend a thread entry; make a ticket or task from an entry (`thread.edit`).
-- [ ] Autosaved reply drafts.
+- [ ] Make a ticket or task from a thread entry.
+- [ ] Edit task thread entries (tickets only so far).
 - [ ] Add or remove forms on an existing ticket, user or organization.
-- [ ] Bulk transfer, delete, merge and link from the ticket list (status and assignment only).
 - [ ] From a user or organization: new ticket, export their tickets.
 - [ ] Search and import users from the LDAP directory.
 - [ ] Search of all tickets for agents with `search.all`.
+
+Done since the comparison: referrals, editing and resending a ticket entry, autosaved drafts (`api/thread_tools.py`),
+bulk transfer, delete, merge and link.
 
 **Missing admin features**
 - [ ] Add and edit ticket and task number sequences (only choosing an existing one).

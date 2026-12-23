@@ -816,3 +816,10 @@ html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-mo
 .plug-about dd { margin: 0; }
 .plug-about ul { margin: 6px 0 0; padding-left: 18px; line-height: 1.5; }
 .modal.plug-modal { z-index: 700; }
+.reflist { list-style: none; padding: 0; margin: 0 0 12px; }
+.reflist li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; }
+.reflist small, .drafted { color: var(--muted); }
+.reflist button.link, .entry header button.link { border: 0; background: transparent; color: var(--primary); cursor: pointer; padding: 4px 8px; }
+.history { margin-bottom: 12px; }
+.history summary { cursor: pointer; }
+.history .entry-body { border-top: 1px solid var(--border); }
