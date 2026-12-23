@@ -2,7 +2,7 @@
 import { django } from './django'
 import { t } from './i18n'
 import { moment, setZone, wall, when } from './when'
-import type { BulkResult, CreateOptions, CreatePayload, Entry, FieldInfo, FieldsData, Options, PostPayload, Relations, ReplyOptions, Ticket, TicketList, TicketState } from './api'
+import type { EntrySeed, BulkResult, CreateOptions, CreatePayload, Entry, FieldInfo, FieldsData, Options, PostPayload, Relations, ReplyOptions, Ticket, TicketList, TicketState } from './api'
 
 type Person = { id: number; name: string } | null
 export type DjEntry = {
@@ -250,6 +250,8 @@ export async function createOptions(): Promise<CreateOptions | undefined> {
   }
 }
 
+export const entrySeed = async (id: number) => django<EntrySeed>('GET', `/thread-entries/${id}/seed`)
+
 export async function topicForm(id: number): Promise<{ title: string; fields: FieldInfo[] }[] | undefined> {
   const d = await django<{ groups: { title: string; fields: FieldInfo[] }[] }>('GET', `/help-topics/${id}/form`)
   return d && d.groups.map((g) => ({ title: g.title, fields: g.fields.filter((f) => (f.kind as string) !== 'files') })).filter((g) => g.fields.length)
@@ -262,7 +264,7 @@ export async function create(p: CreatePayload, files: File[]): Promise<{ id: num
     user: p.uid, email: p.email, name: p.name, topic: p.topicId, department: p.deptId ?? null, source: p.source, subject: p.subject,
     text: p.text, html: sent.html, priority: p.priority || null, assignee: p.assignee ? assignee(p.assignee) : null,
     duedate: p.duedate ? moment(p.duedate).toISOString() : null, note: p.note ?? '', notify: p.notify, fields: p.fields ?? {},
-    attachments: [...await upload(files), ...sent.tokens],
+    attachments: [...await upload(files), ...sent.tokens], from_entry: p.from_entry ?? null,
   }))!
   return { id: d.id, number: d.number }
 }

@@ -29,7 +29,7 @@ from osticket.models import (
     UserEmail,
 )
 
-from . import actions, field_files, files, filters, kb_files, plugins, richtext, webhooks
+from . import actions, field_files, files, filters, from_entry, kb_files, plugins, richtext, webhooks
 from . import permissions as perm
 from . import sla as sla_module
 from .actions import core_config, log_event
@@ -289,6 +289,9 @@ def _create(staff: Staff, data: dict, ip: str) -> Ticket:
     if not subject:
         raise _fail("subject", "Issue Summary is required")
     fmt = "html" if data.get("html") else "text"
+    origin = data.get("from_entry")
+    if origin and fmt == "html":
+        data = data | {"html": from_entry.restore(staff, origin, data["html"])}
     message = richtext.clean(data["html"]) if fmt == "html" else actions.plain_body(data.get("text", ""))
     if richtext.is_blank(message) if fmt == "html" else not data.get("text", "").strip():
         raise _fail("message", "Message cannot be empty")
@@ -350,6 +353,8 @@ def _create(staff: Staff, data: dict, ip: str) -> Ticket:
         thread=thread, pid_id=None, staff=None, user=user, type=ThreadEntry.MESSAGE, flags=ORIGINAL_MESSAGE, poster=user.name,
         source=data["source"], title=subject[:255], body=message, format=fmt, ip_address=ip[:64], created=now, updated=now)
     files.attach(first.pk, uploads, files.shown_in(message, uploads))
+    if origin:
+        from_entry.ticket_created(staff, origin, ticket, first)
     thread.lastmessage = now
     thread.save()
 

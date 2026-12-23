@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { actTask, AuthError, createTask, deleteTask, fetchDepts, fetchOptions, fetchTask, fetchTaskFields, postTask, saveTaskFields, taskPrintUrl, type FieldInfo, type Options, type TaskPage, type Ticket } from './api'
+import { actTask, AuthError, createTask, deleteTask, fetchDepts, fetchEntrySeed, fetchOptions, fetchTask, fetchTaskFields, postTask, saveTaskFields, taskPrintUrl, type FieldInfo, type Options, type TaskPage, type Ticket } from './api'
 import { Dialog } from './Actions'
 import { t } from './i18n'
 import { SkPage } from './Skeleton'
@@ -17,7 +17,7 @@ function useFail(setError: (m: string) => void) {
 }
 
 // ticket null: a task of its own, which needs a department
-export function NewTask({ ticket, csrf, onClose, onChanged }: { ticket: Ticket | null; csrf: string; onClose: () => void; onChanged: (id: number) => void }) {
+export function NewTask({ ticket, csrf, from, onClose, onChanged }: { ticket: Ticket | null; csrf: string; from?: number; onClose: () => void; onChanged: (id: number) => void }) {
   const [title, setTitle] = useState('')
   const [text, setText] = useState('')
   const [assignee, setAssignee] = useState('')
@@ -29,6 +29,9 @@ export function NewTask({ ticket, csrf, onClose, onChanged }: { ticket: Ticket |
   const [error, setError] = useState('')
   const fail = useFail(setError)
   useEffect(() => {
+    if (from) fetchEntrySeed(from).then((s) => { if (s) setText(s.text.trim()) }).catch(fail)
+  }, [from]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
     fetchOptions().then(setOpts).catch(() => {})
     if (!ticket) fetchDepts().then((d) => { setDepts(d); setDept(d[0]?.id ?? 0) }).catch(() => {})
   }, [ticket])
@@ -36,7 +39,7 @@ export function NewTask({ ticket, csrf, onClose, onChanged }: { ticket: Ticket |
   async function save() {
     setBusy(true); setError('')
     try {
-      const r = await createTask(csrf, { ticket: ticket?.id, deptId: ticket ? undefined : dept, title: title.trim(), description: text.trim(), assignee: assignee || undefined, duedate: due ? due.replace('T', ' ') : undefined })
+      const r = await createTask(csrf, { ticket: ticket?.id, deptId: ticket ? undefined : dept, title: title.trim(), description: text.trim(), assignee: assignee || undefined, duedate: due ? due.replace('T', ' ') : undefined, from_entry: from })
       onChanged(r.id); onClose()
     } catch (e) { fail(e) } finally { setBusy(false) }
   }

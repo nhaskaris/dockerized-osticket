@@ -53,10 +53,10 @@ export async function task(id: number): Promise<TaskPage | undefined> {
   return d && taskPage(d)
 }
 
-export async function taskCreate(p: { ticket?: number; title: string; description: string; deptId?: number; assignee?: string; duedate?: string }) {
+export async function taskCreate(p: { ticket?: number; title: string; description: string; deptId?: number; assignee?: string; duedate?: string; from_entry?: number }) {
   await agentZone()
   const d = (await django<DjTask>('POST', '/tasks', {
-    title: p.title, description: p.description, ticket: p.ticket ?? null, department: p.deptId || null,
+    title: p.title, description: p.description, ticket: p.ticket ?? null, department: p.deptId || null, from_entry: p.from_entry ?? null,
     due: p.duedate ? moment(p.duedate.replace('T', ' ')).toISOString() : null, assignee: p.assignee ? assignee(p.assignee) : null,
   }))!
   return { ok: true, id: d.id }

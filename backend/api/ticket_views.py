@@ -21,7 +21,7 @@ from osticket.models import (
     User,
 )
 
-from . import actions, banlist, create, field_files, fields, files, merge, relations
+from . import actions, banlist, create, field_files, fields, files, from_entry, merge, relations
 from . import permissions as perm
 from .clientip import client_ip
 from .mail import notices
@@ -463,11 +463,17 @@ class NewTicket(serializers.Serializer):
     signature = serializers.ChoiceField(choices=["none", "mine", "dept"], required=False, default="none")
     fields = serializers.DictField(child=serializers.JSONField(), required=False, default=dict)
     attachments = serializers.ListField(child=serializers.CharField(max_length=120), required=False, default=list, max_length=20)
+    from_entry = serializers.IntegerField(min_value=1, required=False, allow_null=True, default=None)
 
     def validate(self, attrs):
         if not attrs.get("user") and not attrs.get("email"):
             raise serializers.ValidationError({"email": ["Valid email address is required"]})
         return attrs
+
+
+class EntrySeed(APIView):
+    def get(self, request, entry_id: int):
+        return Response(from_entry.seed(request.user.staff, entry_id))
 
 
 class TicketCollection(TicketList):

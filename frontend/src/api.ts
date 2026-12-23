@@ -152,7 +152,7 @@ export type Ticket = {
   statusId: number | null
   assigneeKey: string
   answered: boolean
-  can: { reply: boolean; note: boolean; assign: boolean; close: boolean; status: boolean; transfer: boolean; delete: boolean; edit: boolean; refer?: boolean; answer?: boolean }
+  can: { reply: boolean; note: boolean; assign: boolean; close: boolean; status: boolean; transfer: boolean; delete: boolean; edit: boolean; refer?: boolean; answer?: boolean; new_ticket?: boolean; new_task?: boolean }
   csrf: string
 }
 export type TicketState = Pick<Ticket, 'status' | 'statusId' | 'state' | 'assignee' | 'assigneeKey' | 'updated' | 'overdue' | 'can'>
@@ -169,7 +169,7 @@ export type TaskPage = {
   thread: Entry[]; can: { reply: boolean; close: boolean; reopen: boolean; assign: boolean; edit: boolean; transfer: boolean; delete: boolean }; csrf: string
 }
 export const fetchTask = async (id: number) => (await ppl.task(id)) ?? get<TaskPage>({ r: 'task', id })
-export const createTask = async (csrf: string, p: { ticket?: number; title: string; description: string; deptId?: number; assignee?: string; duedate?: string }) =>
+export const createTask = async (csrf: string, p: { ticket?: number; title: string; description: string; deptId?: number; assignee?: string; duedate?: string; from_entry?: number }) =>
   (await hasSession()) ? ppl.taskCreate(p) : send<{ ok: boolean; id: number }>('taskcreate', csrf, p)
 export const postTask = async (csrf: string, p: { id: number; kind: 'reply' | 'note'; text: string; status?: 'open' | 'closed' }) =>
   (await hasSession()) ? ppl.taskPost(p) : (await send<{ task: TaskPage }>('taskpost', csrf, p)).task
@@ -303,8 +303,13 @@ export const findUsers = async (q: string): Promise<{ id: number; name: string; 
 export type CreatePayload = {
   uid?: number; email: string; name: string; topicId: number; deptId?: number; priority: number; source: string
   subject: string; text: string; html?: string; assignee?: string; notify: boolean; note?: string
-  duedate?: string; fields?: Record<string, unknown>
+  duedate?: string; fields?: Record<string, unknown>; from_entry?: number
 }
+export type EntrySeed = {
+  format: 'html' | 'text'; body: string; text: string; user: { id: number; name: string; email: string } | null
+  files: { id: number; name: string; size: number }[]
+}
+export const fetchEntrySeed = async (id: number) => (await hasSession()) ? dj.entrySeed(id) : undefined
 export const createTicket = async (csrf: string, payload: CreatePayload, files: File[] = []): Promise<{ id: number; number: string }> => {
   if (await hasSession()) return dj.create(payload, files)
   if (!files.length) return send<{ id: number; number: string }>('create', csrf, payload)

@@ -23,7 +23,7 @@ from osticket.models import (
     TicketCdata,
 )
 
-from . import exports, files, tasks
+from . import exports, files, from_entry, tasks
 from .clientip import client_ip
 from .entries import shown
 from .problems import Problem
@@ -132,6 +132,7 @@ class CreateInput(serializers.Serializer):
     due = serializers.DateTimeField(required=False, allow_null=True, default=None)
     assignee = AssigneeField(required=False, allow_null=True, default=None)
     attachments = serializers.ListField(child=serializers.CharField(max_length=120), required=False, default=list, max_length=20)
+    from_entry = serializers.IntegerField(min_value=1, required=False, allow_null=True, default=None)
 
 
 class TaskList(APIView):
@@ -154,9 +155,15 @@ class TaskList(APIView):
         data.is_valid(raise_exception=True)
         v, staff = data.validated_data, request.user.staff
         ticket = visible_ticket(staff, v["ticket"]) if v["ticket"] else None
+        origin = from_entry.find(staff, v["from_entry"]) if v["from_entry"] else None
+        description = v["description"]
+        if origin and v["format"] == "html":
+            description = from_entry.restore(staff, v["from_entry"], description)
         task = tasks.open_task(
-            staff, ticket=ticket, title=v["title"], description=v["description"], fmt=v["format"], dept_id=v["department"],
+            staff, ticket=ticket, title=v["title"], description=description, fmt=v["format"], dept_id=v["department"],
             due=v["due"], assignee=_who(v["assignee"]), uploads=files.by_tokens(v["attachments"]), ip=client_ip(request))
+        if origin:
+            from_entry.copy_files(origin[0], ThreadEntry.objects.filter(thread=tasks.thread_of(task)).order_by("pk").first())
         response = Response(detail(staff, task.pk), status=status.HTTP_201_CREATED)
         response["Location"] = f"/api/v1/tasks/{task.pk}"
         return response

@@ -231,6 +231,7 @@ urlpatterns = [
     path("dashboard/export", dashboard.DashboardExport.as_view(), name="dashboard-export"),
     path("directory/agents", lookups.AgentDirectory.as_view(), name="directory-agents"),
     path("tickets", ticket_views.TicketCollection.as_view(), name="tickets"),
+    path("thread-entries/<int:entry_id>/seed", ticket_views.EntrySeed.as_view(), name="entry-seed"),
     path("tickets/create-options", ticket_views.CreateOptions.as_view(), name="ticket-create-options"),
     path("help-topics/<int:topic_id>/form", ticket_views.TopicForm.as_view(), name="topic-form"),
     path("tickets/export", exports.TicketExport.as_view(), name="tickets-export"),

@@ -342,7 +342,14 @@ def can_payload(staff, ticket) -> dict:
     allowed = ticket_permissions(staff, ticket)
     return {name: key in allowed for name, key in (
         ("reply", "ticket.reply"), ("close", "ticket.close"), ("assign", "ticket.assign"),
-        ("edit", "ticket.edit"), ("transfer", "ticket.transfer"), ("delete", "ticket.delete"))}
+        ("edit", "ticket.edit"), ("transfer", "ticket.transfer"), ("delete", "ticket.delete"))} | _can_start(staff)
+
+
+def _can_start(staff) -> dict:
+    """"Create Ticket" / "Create Task" on a message need the permission in any of the agent's roles."""
+    from . import create, tasks  # late: both import this module
+
+    return {"new_ticket": create.can_create(staff), "new_task": tasks.has_anywhere(staff, tasks.CREATE)}
 
 
 def all_tickets():

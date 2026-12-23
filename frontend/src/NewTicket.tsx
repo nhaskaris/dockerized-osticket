@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react'
-import { AuthError, createTicket, fetchCreateOptions, fetchOptions, fetchTopicForm, findUsers, type CreateOptions, type FieldInfo, type Options } from './api'
+import { AuthError, createTicket, fetchCreateOptions, fetchEntrySeed, fetchOptions, fetchTopicForm, findUsers, type CreateOptions, type EntrySeed, type FieldInfo, type Options } from './api'
 import RichEditor from './RichEditor'
 import { t } from './i18n'
 import { SkPage } from './Skeleton'
 
 type Hit = { id: number; name: string; email: string }
+const escaped = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\n/g, '<br>')
 const visible = (html: string) => html.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').trim()
 
-export default function NewTicket() {
+export default function NewTicket({ from }: { from?: number }) {
+  const [seed, setSeed] = useState<EntrySeed | null>(null)
   const [co, setCo] = useState<CreateOptions | null>(null)
   const [who, setWho] = useState<Options | null>(null)
   const [error, setError] = useState('')
@@ -44,6 +46,19 @@ export default function NewTicket() {
     }).catch(fail)
   }, [])
 
+  // started from a message: its text, sender and files come with it
+  useEffect(() => {
+    if (!from) return
+    fetchEntrySeed(from).then((s) => {
+      if (!s) return
+      if (s.user) { setUser(s.user); setEmail(s.user.email); setName(s.user.name) }
+      setSeed(s)
+    }).catch((e) => setError(e instanceof Error ? e.message : t('Something went wrong')))
+  }, [from])
+  useEffect(() => {
+    if (seed && co) setBody(co.richText ? (seed.format === 'html' ? seed.body : escaped(seed.text)) : seed.text)
+  }, [seed, co])
+
   // the fields a help topic adds to the form
   useEffect(() => {
     if (!topicId) { setGroups([]); return }
@@ -72,7 +87,7 @@ export default function NewTicket() {
         uid: user?.id, email, name, topicId, deptId: deptId || undefined, priority, source, subject,
         text: rich ? visible(body) : body, html: rich ? body : undefined,
         assignee: assignee || undefined, notify, note: note.trim() || undefined,
-        duedate: due ? due.replace('T', ' ') : undefined, fields: extra,
+        duedate: due ? due.replace('T', ' ') : undefined, fields: extra, from_entry: from,
       }, files)
       window.dispatchEvent(new Event('st-changed'))
       location.hash = `#/ticket/${r.id}`
@@ -84,7 +99,7 @@ export default function NewTicket() {
     }
   }
 
-  if (!co) return <section className="newticket">{error ? <div className="state err">{error}</div> : <SkPage />}</section>
+  if (!co || (from && !seed && !error)) return <section className="newticket">{error ? <div className="state err">{error}</div> : <SkPage />}</section>
   return (
     <section className="newticket" aria-label={t('Open a New Ticket')}>
       <h1>{t('Open a New Ticket')}</h1>
@@ -192,10 +207,11 @@ export default function NewTicket() {
             <span>{t('Issue Details')}</span>
             <div className="composer">
               {rich
-                ? <RichEditor initial="" onChange={setBody} placeholder="" label={t('Issue Details')} />
+                ? <RichEditor initial={seed ? body : ''} onChange={setBody} placeholder="" label={t('Issue Details')} />
                 : <textarea rows={8} value={body} onChange={(e) => setBody(e.target.value)} aria-label={t('Issue Details')} />}
             </div>
           </div>
+          {seed && seed.files.length > 0 && <p className="hint">{t('Files from the message: %s', seed.files.map((x) => x.name).join(', '))}</p>}
           <div className="dfield">
             <span>{t('Attachments')}</span>
             <input type="file" multiple onChange={(e) => { setFiles([...files, ...Array.from(e.target.files ?? [])]); e.target.value = '' }} />
