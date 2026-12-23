@@ -171,23 +171,46 @@ Checked against the code on 2026-12-23. Read this first when picking the work up
 - A large or migrated database, and a database time zone other than UTC.
 - No tool resets agents locked out of the PHP panel after an Argon2 rollback (matters only if PHP is used again).
 
-## Comparison with PHP (tick in the final check)
+## Comparison with the PHP panel on `main` (2026-12-23)
 
-| PHP | Django | Checked side by side |
-|---|---|---|
-| Agent panel: tickets, queues, tasks, users, organizations, knowledge base, dashboard, directory, profile | done | [ ] |
-| Admin: agents, teams, roles, departments | done | [ ] |
-| Admin: help topics, filters, SLA, schedules, forms, lists, queues, pages | done | [ ] |
-| Admin: settings, e-mails, templates, ban list, API keys, webhooks, logos, assets, system logs and information | done | [ ] |
-| Client portal and status page | done, page addresses open (A7) | [ ] |
-| Issues and system status | done | [ ] |
-| Incoming and outgoing e-mail, scheduled jobs | done, piping open (A2) | [ ] |
-| Sign-in: password, 2FA, LDAP, OAuth2, pass-through, captcha | done, LDAP/OAuth2 settings open (A6) | [ ] |
-| Plugin: audit | done | [ ] |
-| Plugins: password policy, storage (folder, S3), reCAPTCHA, Turnstile, project head sync, pass-through | done | [ ] |
-| Plugins: two-factor, LDAP, OAuth2 | built into Django (A6) | [ ] |
-| External API (`api/http.php`) | missing (A1) | [ ] |
-| Installer, upgrader, command line | missing (A3-A5) | [ ] |
+Compared by reading code: the settings, permissions, e-mail templates, scheduled jobs and the agent panel's AJAX actions.
+Not compared screen by screen in two running panels.
 
-`legacy/ported.yaml` covers only the routes the React screens used (not A1-A5); `legacy/rest-map.yaml` is that list.
-Its `manage*` entries show `todo` because they name a generic `{resource}`; the screens behind them are ported.
+**Security settings the admin screens save but Django does not apply**
+- [ ] Access list by IP address (`acl`, `acl_backend`): not enforced at sign-in or on any request.
+- [ ] Bind a staff session to its IP address (`staff_ip_binding`).
+- [ ] Failed and excessive sign-ins are not written to the system log, and the administrator is not alerted
+  (`send_login_errors`).
+- [ ] Agent password expiry (`passwd_reset_period`).
+- [ ] Session lifetime and idle timeout settings (`staff_session_*`, `client_session_max_lifetime`): Django uses a fixed
+  8 hours idle and 24 hours at most.
+- [ ] Permissions: "mark answered" asks for `ticket.reply` instead of `ticket.markanswered`, releasing for `ticket.assign`
+  instead of `ticket.release`; department managers get no exception.
+
+**Missing agent features**
+- [ ] Refer a ticket and manage referrals (only "keep access" on transfer).
+- [ ] Edit or resend a thread entry; make a ticket or task from an entry (`thread.edit`).
+- [ ] Autosaved reply drafts.
+- [ ] Add or remove forms on an existing ticket, user or organization.
+- [ ] Bulk transfer, delete, merge and link from the ticket list (status and assignment only).
+- [ ] From a user or organization: new ticket, export their tickets.
+- [ ] Search and import users from the LDAP directory.
+- [ ] Search of all tickets for agents with `search.all`.
+
+**Missing admin features**
+- [ ] Add and edit ticket and task number sequences (only choosing an existing one).
+- [ ] Translations of help topics, forms, lists and pages (knowledge base only).
+- [ ] LDAP and OAuth2 settings (A6 above).
+
+**E-mail**
+- [ ] People in Cc are not added as collaborators (`add_email_collabs`).
+- [ ] The mail's own priority header is ignored (`use_email_priority`).
+- [ ] The task activity notice to collaborators is not sent.
+- [ ] The canned auto-reply of a ticket filter does not use the `ticket.autoreply` template.
+- [ ] Address check against the mail server's DNS records (`verify_email_addrs`).
+
+**Differences that are probably fine** (decide): password rules come from Django and the password-policy plugin, not the
+`*_passwd_policy` settings; new files go to the storage plugin ticked for it, not `default_storage_bk`, so that box must
+be ticked when a site moves over; date and time format settings were not checked.
+
+**Also still open:** the external API, mail piping, installer, upgrader and command line (A1-A5).
