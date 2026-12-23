@@ -1157,5 +1157,13 @@
  "Merge, keep conversations apart": "Συγχώνευση, με χωριστές συνομιλίες",
  "Refer to": "Παραπομπή σε",
  "Save and send again": "Αποθήκευση και νέα αποστολή",
- "Signature when sending again": "Υπογραφή στη νέα αποστολή"
+ "Signature when sending again": "Υπογραφή στη νέα αποστολή",
+ "Already a user": "Είναι ήδη χρήστης",
+ "At least 3 characters": "Τουλάχιστον 3 χαρακτήρες",
+ "Export tickets": "Εξαγωγή αιτημάτων",
+ "Files from the message: %s": "Αρχεία από το μήνυμα: %s",
+ "New task": "Νέα εργασία",
+ "New ticket": "Νέο αίτημα",
+ "Removing a form deletes the values entered in it.": "Η αφαίρεση μιας φόρμας διαγράφει τις τιμές που έχουν καταχωριστεί σε αυτήν.",
+ "or find a user in the directory": "ή βρείτε χρήστη στον κατάλογο"
 }

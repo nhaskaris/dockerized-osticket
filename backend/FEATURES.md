@@ -155,8 +155,6 @@ Checked against the code on 2026-12-23. Read this first when picking the work up
 8. The switch itself: workers on by default, PHP fallbacks removed from the React code, PHP removed.
 
 **B. Missing features**
-- Upload (`files`) fields on user, organization and task forms (tickets only today), and filters on such fields.
-- Queues cannot filter on every related-record column (those answer 422).
 - `openapi.yaml` with a test against drift, and consistent error codes.
 
 **C. Differs from PHP**
@@ -179,16 +177,11 @@ Not compared screen by screen in two running panels.
 **Security settings the admin screens save** (access list, session binding and limits, password expiry, sign-in alerts,
 the "mark answered" and "release" permissions): applied by Django (`api/security.py`, `api/throttle.py`).
 
-**Missing agent features**
-- [ ] Make a ticket or task from a thread entry.
-- [ ] Edit task thread entries (tickets only so far).
-- [ ] Add or remove forms on an existing ticket, user or organization.
-- [ ] From a user or organization: new ticket, export their tickets.
-- [ ] Search and import users from the LDAP directory.
-- [ ] Search of all tickets for agents with `search.all`.
-
-Done since the comparison: referrals, editing and resending a ticket entry, autosaved drafts (`api/thread_tools.py`),
-bulk transfer, delete, merge and link.
+**Agent features:** nothing from the comparison is missing. Done since: referrals, editing and resending a ticket entry,
+autosaved drafts (`api/thread_tools.py`), bulk transfer, delete, merge and link, searching all tickets with `search.all`,
+a ticket or task from a message (`api/from_entry.py`), editing task entries, a user's new ticket, exporting the tickets
+of a user or organization, adding and removing forms (`api/record_forms.py`), upload fields on users, organizations and
+tasks, and importing users from LDAP (`api/ldap_auth.py`).
 
 **Missing admin features**
 - [ ] Add and edit ticket and task number sequences (only choosing an existing one).
@@ -197,8 +190,8 @@ bulk transfer, delete, merge and link.
 
 **E-mail:** people in To and Cc join as collaborators, the mail's priority header, a filter's canned auto-reply
 (`ticket.autoreply`, with its files) and the DNS check of addresses (`api/mail/domain.py`; it lets an address through
-when DNS cannot be reached) work as settings say. The task activity notice needs task entry re-sending (above): PHP
-sends it only then, no screen asks for it on a new task reply.
+when DNS cannot be reached) work as settings say. Task entries have no re-send: PHP
+mails only the task's collaborators, and no screen adds any to a task.
 
 **Differences that are probably fine** (decide): password rules come from Django and the password-policy plugin, not the
 `*_passwd_policy` settings; new files go to the storage plugin ticked for it, not `default_storage_bk`, so that box must
