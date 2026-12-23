@@ -12,11 +12,6 @@ osTicket/upload/include/i18n/*
 osTicket/upload/images/*
 !osTicket/upload/images/.htaccess
 
-# on phar customization folder ignore verything other than extract repack
-/phar_customization*
-!/phar_customization/extract.php
-!/phar_customization/repack.php
-
 # macOS Finder metadata
 .DS_Store
 
