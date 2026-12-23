@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { AuthError, addUserNote, fetchOrgs, fetchUser, saveUser, setUserOrg, userAccount, userAction, type AccountOp, type FieldInfo, type UserPageData } from './api'
+import { hasAudit, AuthError, addUserNote, fetchOrgs, fetchUser, saveUser, setUserOrg, userAccount, userAction, type AccountOp, type FieldInfo, type UserPageData } from './api'
 import { Dialog } from './Actions'
 import { AuditDialog } from './Audit'
 import { t } from './i18n'
@@ -193,7 +193,7 @@ export default function UserPage({ id }: Props) {
                 {u.account && (u.account.confirmed
                   ? <button type="button" role="menuitem" onClick={() => account({ op: 'reset' }, t('Password reset e-mail sent'))}>{t('Send Password Reset Email')}</button>
                   : <button type="button" role="menuitem" onClick={() => account({ op: 'activation' }, t('Account activation e-mail sent'))}>{t('Send Activation Email')}</button>)}
-                {u.audit && <button type="button" role="menuitem" onClick={() => { setMenu(false); setAudit(true) }}>{t('View Audit Log')}</button>}
+                {(u.audit || hasAudit()) && <button type="button" role="menuitem" onClick={() => { setMenu(false); setAudit(true) }}>{t('View Audit Log')}</button>}
                 {u.can.edit && <button type="button" role="menuitem" onClick={() => { setMenu(false); setDialog('org') }}>{u.org ? t('Change Organization') : t('Add Organization')}</button>}
               </div>
             )}

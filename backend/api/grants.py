@@ -15,6 +15,7 @@ ALL_WRITES = ("INSERT", "UPDATE", "DELETE")
 TABLES: dict[str, tuple[str, ...]] = {
     "api_key": ALL_WRITES,
     "attachment": ("INSERT", "DELETE"),
+    "audit": ("INSERT",),
     "canned_response": ALL_WRITES,
     "department": ALL_WRITES,
     "config": ALL_WRITES,
@@ -192,6 +193,22 @@ def missing(held: Held) -> list[Need]:
 
 # ---- GRANT statements ------------------------------------------------------------------------------------------------
 
+# Tables the setup of osTicket does not make, with the definition of the PHP plugin that used to.
+CREATED = {"audit": """CREATE TABLE IF NOT EXISTS {name} (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `object_type` char(1) NOT NULL DEFAULT '',
+  `object_id` int(10) unsigned NOT NULL,
+  `event_id` int(11) unsigned DEFAULT NULL,
+  `staff_id` int(10) unsigned NOT NULL DEFAULT '0',
+  `user_id` int(10) unsigned NOT NULL DEFAULT '0',
+  `data` text,
+  `ip` varchar(64) DEFAULT NULL,
+  `timestamp` datetime NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `staff_id` (`staff_id`),
+  KEY `object_type` (`object_type`,`object_id`)
+) CHARSET=utf8;"""}
+
 def quote(identifier: str) -> str:
     return "`" + identifier.replace("`", "``") + "`"
 
@@ -215,6 +232,8 @@ def statements(wanted: list[Need], database: str, prefix: str, user: str, host: 
         else:
             whole.setdefault(need.table, []).append(need.privilege)
     for table, privileges in whole.items():
+        if table in CREATED:
+            out.append(CREATED[table].format(name=f"{quote(database)}.{quote(prefix + table)}"))
         out.append(f"GRANT {', '.join(privileges)} ON {quote(database)}.{quote(prefix + table)} TO {who};")
     for (table, privilege), cols in columns.items():
         listed = ", ".join(quote(c) for c in sorted(cols))

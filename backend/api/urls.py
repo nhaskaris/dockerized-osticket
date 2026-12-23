@@ -14,6 +14,7 @@ from . import (
     admin_settings,
     admin_topics,  # noqa: F401 - registers its resource
     admin_views,
+    audit,
     dashboard,
     exports,
     issue_views,
@@ -168,6 +169,8 @@ urlpatterns = [
     path("departments/export", admin_views.DepartmentExport.as_view(), name="departments-export"),
     path("departments/bulk", admin_views.DepartmentsBulk.as_view(), name="departments-bulk"),
     path("departments/<int:dept_id>", admin_views.DepartmentDetail.as_view(), name="department"),
+    path("audits", audit.AuditLog.as_view(), name="audits"),
+    path("audits/export", audit.AuditExport.as_view(), name="audits-export"),
     path("system-logs", system_views.SystemLogs.as_view(), name="system-logs"),
     path("system-logs/bulk", system_views.SystemLogsBulk.as_view(), name="system-logs-bulk"),
     path("system-logs/<int:log_id>", system_views.SystemLog.as_view(), name="system-log"),

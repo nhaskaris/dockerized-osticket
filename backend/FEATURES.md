@@ -155,8 +155,8 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
   organisations and tasks take no files yet, and filters don't see them.
 
 **Areas not started**
-- Plugins: no screens of their own, no React screen for managing them and no captcha widget on the screens yet; audit has no viewer or export.
-- Rest of admin: diagnostics, audit export (the PHP original is `plugins/audit.phar` on `v2`).
+- Plugins: no screens of their own, no React screen for managing them and no captcha widget on the screens yet.
+- Rest of admin: diagnostics.
 - Client portal gaps: the React screens themselves.
 
 **Cross-cutting**

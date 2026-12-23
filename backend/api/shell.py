@@ -5,7 +5,7 @@ from rest_framework.views import APIView
 
 from osticket.models import Config
 
-from . import actions, canned, kb, languages, twofa
+from . import actions, audit, canned, kb, languages, twofa
 from .directory import has_perm
 from .permissions import CREATE
 from .profile import configured_languages
@@ -41,6 +41,7 @@ class Shell(APIView):
             "name": f"{staff.firstname or ''} {staff.lastname or ''}".strip() or staff.username,
             "first_name": staff.firstname or "",
             "admin": bool(staff.isadmin),
+            "audit": bool(staff.isadmin) and audit.available(),
             "force": bool(request._request.session.get("force_pw")) or twofa.needs_setup(staff),
             "languages": [{"code": c, "name": languages.describe(c)} for c in offered] if len(offered) > 1 else [],
             "language": staff.lang or actions.core_config("system_language", "en_US") or "en_US",

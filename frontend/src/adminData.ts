@@ -178,7 +178,11 @@ async function system() {
 
 // ---- the table of moved routes
 
+const audits = (p: Params) => api('GET', `/audits?${query(p)}`)
+const query = (p: Params) => new URLSearchParams(Object.entries(p).filter(([, v]) => v !== undefined && v !== '').map(([k, v]) => [k, String(v)])).toString()
+
 const READ: Record<string, (p: Params) => Promise<unknown>> = {
+  adminaudits: audits,
   adminagents: agents, adminagent: (p) => agent(Number(p.id) || undefined),
   adminteams: teams, adminteam: (p) => team(Number(p.id) || undefined),
   adminroles: async (p) => paged(await list('/roles'), p), adminrole: (p) => role(Number(p.id) || undefined),

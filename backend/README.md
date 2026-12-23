@@ -172,6 +172,9 @@ tools keep every installation in step with it:
 - The test run fails when the code writes to a table or column that `grants.py` does not list, so a new feature cannot ship
   without its right being added to the list (and then it reaches every install through the two tools above).
 
+`ost_audit` is the one table osTicket's setup does not make: the statements printed by `--sql` (and so `apply-grants.sh`)
+create it first, run by the root user.
+
 Without a right, the feature that needs it answers an error or, for logs, skips the write; nothing else is affected.
 
 ### Ticket actions (`api/actions.py`, `api/ticket_views.py`)
@@ -571,7 +574,7 @@ The PHP plugins rewritten for this format. Pack one with `python -m osticket_plu
 
 | Plugin | Notes |
 |---|---|
-| `audit` | writes to the existing `ost_audit` table (made by the PHP plugin); no screens or CSV export yet; views are not recorded |
+| `audit` | records sign-ins, changes and views in `ost_audit` (made by `apply-grants.sh`); Admin > Audit Logs and the histories of tickets, agents and users read it, with CSV export |
 | `password-policy` | can only be stricter than the built-in rules (12 characters and more) |
 | `passthru` | the proxy must send the user name and a shared secret; `POST auth/sessions/passthru` or `portal/sessions/passthru` |
 | `turnstile`, `recaptcha` | one setting per form: agent and user sign-in, guest ticket, registration, password reset (both sides), status subscription. The React screens read `GET auth/challenges` and send the answer as `challenge`. If both are enabled, only one passes: use one. |

@@ -76,7 +76,7 @@ const TAB_NAMES: Record<string, () => [string, string]> = {
   dashboard: () => [t('Dashboard'), t('Agent Dashboard')], users: () => [t('Users'), t('User Directory')], tasks: () => [t('Tasks'), t('Task Queue')],
   tickets: () => [t('Tickets'), t('Ticket Queue')], kbase: () => [t('Knowledgebase'), t('Knowledgebase')], issues: () => [t('Issues'), t('Issues & System Status')],
 }
-type DjShell = Pick<Shell, 'logo' | 'name' | 'admin' | 'force'> & { language: string; nav: Shell['nav']; logo_dark: string; first_name: string; languages: Shell['langs']; can_create: boolean; kb_manage: boolean; kb_canned: boolean }
+type DjShell = Pick<Shell, 'logo' | 'name' | 'admin' | 'force'> & { language: string; nav: Shell['nav']; logo_dark: string; first_name: string; languages: Shell['langs']; can_create: boolean; audit: boolean; kb_manage: boolean; kb_canned: boolean }
 async function shellData(): Promise<Shell> {
   const d = await django<DjShell>('GET', '/me/shell')
   if (!d) return get<Shell>({ r: 'shell' })
@@ -86,7 +86,7 @@ async function shellData(): Promise<Shell> {
     nav: d.nav.map((n) => { const [name, title] = TAB_NAMES[n.id]?.() ?? [n.name, n.title]; return { ...n, name, title, active: n.id === 'tickets' } }),
     logo: d.logo, logoDark: d.logo_dark, name: d.name, firstName: d.first_name, admin: d.admin, force: d.force, langs: d.languages, lang: d.language,
     canCreate: d.can_create, kbManage: d.kb_manage, kbCanned: d.kb_canned,
-    audit: php?.audit, logout: php?.logout ?? '', csrf: php?.csrf ?? 'session',
+    audit: d.audit, logout: php?.logout ?? '', csrf: php?.csrf ?? 'session',
   }
 }
 export const fetchShell = () => shellData().then((shell) => {
@@ -326,6 +326,9 @@ export type UserList = {
 }
 export const fetchUsers = async (p: { q?: string; page?: number; sort?: string; dir?: string }) =>
   (await ppl.userList(p)) ?? get<UserList>({ r: 'userlist', q: p.q, p: p.page, sort: p.sort, dir: p.dir })
+export const hasAudit = () => auditOn
+export const auditExportUrl = (params: Record<string, string>) =>
+  live() ? `/api/v1/audits/export?${new URLSearchParams(params)}` : `${API}?${new URLSearchParams({ r: 'adminauditexport', ...params })}`
 export const usersExportUrl = (q: string) => live() ? `/api/v1/users/export${q ? '?q=' + encodeURIComponent(q) : ''}` : `${API}?r=userlist&export=1${q ? '&q=' + encodeURIComponent(q) : ''}`
 export type UserAction = 'lock' | 'unlock' | 'reset' | 'register' | 'setorg' | 'delete'
 export const userAction = async (csrf: string, action: UserAction, ids: number[], extra: { orgId?: number; deleteTickets?: boolean } = {}) =>

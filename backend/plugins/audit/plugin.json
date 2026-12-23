@@ -1,8 +1,8 @@
 {
   "id": "audit",
   "name": "Audit log",
-  "version": "1.0",
-  "description": "Records who changed what and who signed in, in osTicket's audit table (ost_audit).",
+  "version": "1.1",
+  "description": "Records who viewed and changed what and who signed in, in osTicket's audit table (ost_audit).",
   "settings": [
     {
       "key": "sign_ins",
@@ -14,6 +14,12 @@
       "key": "changes",
       "type": "bool",
       "label": "Record changes",
+      "default": true
+    },
+    {
+      "key": "views",
+      "type": "bool",
+      "label": "Record when tickets, users, tasks and organizations are viewed",
       "default": true
     }
   ]

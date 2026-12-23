@@ -97,7 +97,7 @@ class Message:
 class Activity:
     actor_type: str  # "agent" or "user"
     actor_id: int
-    action: str  # created, edited, deleted, login, logout
+    action: str  # created, edited, deleted, viewed, login, logout
     object_type: str  # osTicket's letter: T ticket, U user, S agent, D department ...
     object_id: int
     ip: str

@@ -3,6 +3,6 @@ from osticket_plugin import on
 
 @on("activity")
 def record(event):
-    signing = event.activity.action in ("login", "logout")
-    if event.settings.get("sign_ins" if signing else "changes"):
+    kind = {"login": "sign_ins", "logout": "sign_ins", "viewed": "views"}.get(event.activity.action, "changes")
+    if event.settings.get(kind):
         event.activity.write_audit()

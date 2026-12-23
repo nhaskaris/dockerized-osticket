@@ -2,7 +2,7 @@ import { django } from './django'
 import { ActionsMenu, type MenuItem } from './ActionsMenu'
 import { useEffect, useState } from 'react'
 import { Dialog } from './Actions'
-import { adminGet, adminSend, AuthError } from './api'
+import { hasAudit, adminGet, adminSend, AuthError } from './api'
 import { EXPORTS, save } from './adminData'
 import { live } from './django'
 import { AuditDialog } from './Audit'
@@ -269,7 +269,7 @@ export function AgentPage({ id }: { id?: number }) {
   async function reset2fa() { try { if ((await django<null>('DELETE', `/agents/${id}/two-factor`)) === undefined) await adminSend('adminagentreset2fa', d.csrf, { id }); setInfo(t('Two factor authentication was reset.')); } catch (e) { fail(e, setPwErr) } }
   return (
     <FormPage title={d.isNew ? t('Add New Agent') : d.name} back="#/admin/agents" err={f.err} note={info} busy={f.busy} onSave={save} saveLabel={d.isNew ? t('Create Agent') : t('Save Changes')}>
-      {d.audit && !d.isNew && <p><button type="button" className="btn" onClick={() => setAudit(true)}>{t('View Audit Log')}</button></p>}
+      {(d.audit || hasAudit()) && !d.isNew && <p><button type="button" className="btn" onClick={() => setAudit(true)}>{t('View Audit Log')}</button></p>}
       {audit && d.values.id > 0 && <AuditDialog scope="staff" id={d.values.id} title={t('Audit Logs')} onClose={() => setAudit(false)} />}
       <Tabs cur={tab} onPick={setTab} tabs={[['account', t('Account')], ['access', t('Access')], ['perms', t('Permissions')], ['teams', t('Teams')]]} />
       {tab === 'account' && <>

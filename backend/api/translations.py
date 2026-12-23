@@ -154,6 +154,13 @@ def _wanted(path: str, modified: float) -> frozenset[str]:
         return frozenset()
 
 
+def translator(request, staff):
+    """t(text) for what the server itself writes out, such as a CSV."""
+    pack = pack_for(choose_language(request, staff))
+    words = _catalogue(str(pack), pack.stat().st_mtime) if pack else {}
+    return lambda text: words.get(text, text)
+
+
 class Translations(APIView):
     """The same answer signed in or not (the sign-in screens need it too)."""
 

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Dialog } from './Actions'
-import { adminGet } from './api'
+import { adminGet, auditExportUrl } from './api'
 import { Loading, useLoad } from './Admin'
 import { t } from './i18n'
 
@@ -13,9 +13,8 @@ type Data = {
 }
 export type AuditScope = { scope: 'ticket' | 'staff' | 'user'; id: number }
 
-const API = '/scp/app-api.php'
 // the links in an entry lead to classic page names, which forward to the React screens
-const link = (h: string) => (h.startsWith('tickets.php') ? '#/' + h.replace(/^tickets\.php\?id=/, 'ticket/') : '/scp/' + h)
+const link = (h: string) => (h.startsWith('#') ? h : h.startsWith('tickets.php') ? '#/' + h.replace(/^tickets\.php\?id=/, 'ticket/') : '/scp/' + h)
 
 function Entry({ parts }: { parts: Part[] }) {
   return <>{parts.map((p, i) => { const x = p.b ? <strong key={i}>{p.t}</strong> : <span key={i}>{p.t}</span>; return p.href ? <a key={i} href={link(p.href)}>{x}</a> : x })}</>
@@ -46,10 +45,10 @@ export function AuditLogs() {
   const { data, error } = useLoad<Data>(() => adminGet<Data>('adminaudits', { type: p.type, state: p.state, startDate: p.startDate, endDate: p.endDate, order: p.order, p: p.page }), [JSON.stringify(p)])
   const set = (k: string, v: string) => setP((c) => ({ ...c, [k]: v, ...(k === 'page' ? {} : { page: '1' }) }))
   if (!data) return <Loading error={error} />
-  const qs = new URLSearchParams({ r: 'adminauditexport', type: data.type, state: data.state, order: p.order ?? 'DESC', ...(p.startDate ? { startDate: p.startDate } : {}), ...(p.endDate ? { endDate: p.endDate } : {}) })
+  const href = auditExportUrl({ type: data.type, state: data.state, order: p.order ?? 'DESC', ...(p.startDate ? { startDate: p.startDate } : {}), ...(p.endDate ? { endDate: p.endDate } : {}) })
   return (
     <div className="users admin">
-      <div className="usershead"><h1>{t('Audit Logs')}<span className="count">{data.total}</span></h1><a className="btn" href={`${API}?${qs}`}>{t('Export')}</a></div>
+      <div className="usershead"><h1>{t('Audit Logs')}<span className="count">{data.total}</span></h1><a className="btn" href={href}>{t('Export')}</a></div>
       {data.notice && <p className="warn" role="status">{data.notice}</p>}
       <div className="row">
         <label>{t('Between')}: <input type="date" aria-label={t('From')} value={p.startDate ?? ''} onChange={(e) => set('startDate', e.target.value)} /> <input type="date" aria-label={t('To')} value={p.endDate ?? ''} onChange={(e) => set('endDate', e.target.value)} /></label>
@@ -70,7 +69,7 @@ export function AuditDialog({ scope, id, title, onClose }: AuditScope & { title:
     <Dialog title={title} onClose={onClose}>
       {!data ? <Loading error={error} /> : <Table d={data} order={order} onOrder={() => { setOrder(order === 'DESC' ? 'ASC' : 'DESC'); setPage(1) }} onPage={setPage} />}
       <div className="dfoot">
-        <a className="btn" href={`${API}?r=adminauditexport&scope=${scope}&id=${id}`}>{t('Export')}</a>
+        <a className="btn" href={auditExportUrl({ scope, id: String(id) })}>{t('Export')}</a>
         <button type="button" className="btn" onClick={onClose}>{t('Close')}</button>
       </div>
     </Dialog>

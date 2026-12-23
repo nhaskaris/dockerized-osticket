@@ -23,7 +23,7 @@ def full_set(database="osticket"):
 
 def test_every_listed_table_and_column_exists_in_the_models():
     tables = {m._meta.db_table: {f.column for f in m._meta.concrete_fields} for m in apps.get_app_config("osticket").get_models()}
-    for table in list(grants.TABLES) + list(grants.COLUMNS):
+    for table in [t for t in [*grants.TABLES, *grants.COLUMNS] if t not in grants.CREATED]:
         assert table in tables or PREFIX + table in tables or table.removeprefix(PREFIX) in {t.removeprefix(PREFIX) for t in tables}, table
     by_short = {t.removeprefix(PREFIX): cols for t, cols in tables.items()}
     for table, by_privilege in grants.COLUMNS.items():
@@ -87,7 +87,8 @@ def test_the_command_prints_every_statement(settings):
     out = io.StringIO()
     call_command("check_grants", "--sql", "--host", "10.0.%", stdout=out)
     text = out.getvalue()
-    assert text.count("GRANT ") == len(grants.statements(grants.needs(), DB, PREFIX, "u", "h")) and "@'10.0.%';" in text
+    assert text.count("GRANT ") == len(grants.statements(grants.needs(), DB, PREFIX, "u", "h")) - len(grants.CREATED) and "@'10.0.%';" in text
+    assert text.index("CREATE TABLE IF NOT EXISTS `") < text.index("GRANT INSERT ON")
     assert "ost_syslog" in text and "ost_ticket`" in text
 
 
