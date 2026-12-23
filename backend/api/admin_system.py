@@ -21,8 +21,8 @@ from osticket.models import Config, Syslog
 
 from . import actions, languages
 from .exports import stamp
+from .i18n.phar import phar_member
 from .problems import Problem
-from .translations import phar_member
 
 log = logging.getLogger("api.system")
 LOG_TYPES = ("Error", "Warning", "Debug")

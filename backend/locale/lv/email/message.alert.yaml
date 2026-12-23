@@ -1,0 +1,46 @@
+#Email template: message.alert.yaml
+#Sent to staff members when a new message is posted by a user to a ticket.
+#This can occur if the users responds to an email from the system or visits
+#the customer web portal and posts a new message there.
+---
+notes: |
+  Tiek nosūtīts atbalsta grupas darbiniekiem, kad lietotājs pievieno jaunu ziņojumu. Tas notiek, kad lietotājs atbild uz elektronisko vēstuli, kuru nosūtījusi sistēma vai apmeklē portāla lappusi un izveido jaunu ziņojumu tur.
+subject: |
+  Jauna ziņojuma signāls
+body: |
+  <h3><strong>Sveiki %{recipient.name},</strong></h3>
+  Pieteikumam pievienota jauna ziņa <a
+  href="%{ticket.staff_link}">#%{ticket.number}</a>
+  <br>
+  <br>
+  <table>
+  <tbody>
+  <tr>
+      <td>
+           <strong>No</strong>:
+      </td>
+      <td>
+           %{poster.name} &lt;%{ticket.email}&gt;
+      </td>
+  </tr>
+  <tr>
+      <td>
+           <strong>Nodaļa</strong>:
+      </td>
+      <td>
+           %{ticket.dept.name}
+      </td>
+  </tr>
+  </tbody>
+  </table>
+  <br>
+  %{message}
+  <br>
+  <br>
+  <hr>
+  <div>Lai apskatītu vai pievienotu atbildi pieteikumam, lūdzu <a
+  href="%{ticket.staff_link}"><span style="color: rgb(84, 141, 212);"
+  >pieslēdzies</span></a> pieteikumu sistēmai</div>
+  <em style="color: rgb(127,127,127); font-size: small; ">Jūsu draudzīgā Pieteikumu sistēma </em><br>
+  <img src="cid:b56944cb4722cc5cda9d1e23a3ea7fbc"
+  alt="Powered by osTicket" width="126" height="19" style="width: 126px;">

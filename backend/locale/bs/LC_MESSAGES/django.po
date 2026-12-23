@@ -1,0 +1,311 @@
+msgid ""
+msgstr "Language: bs\nContent-Type: text/plain; charset=UTF-8\nPlural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "%s - access link sent to your email!"
+msgstr "%s - pristupni link poslati na email!"
+
+msgid "%s: Unknown or invalid ID."
+msgstr "%s: Nepoznat ili nevažeći ID."
+
+msgid "Access Denied. Contact your help desk administrator to have an account registered for you"
+msgstr "Pristup odbijen. Obratite se svom administratoru za podršku on će imati registriran račun za vas"
+
+msgid "Access Denied. Possibly invalid ticket ID"
+msgstr "Pristup odbijen. Moguć nevažeći ID kartice"
+
+msgid "Advanced"
+msgstr "Napredno"
+
+msgid "Advanced Search"
+msgstr "Napredna pretraga"
+
+msgid "Archived"
+msgstr "Arhivirano"
+
+msgid "Assigned"
+msgstr "Dodijeljeno"
+
+msgid "Assigned To"
+msgstr "Dodijeljen(o)"
+
+msgid "Auto Refresh Rate"
+msgstr "Auto osvježavanje"
+
+msgid "Banned Email Addresses"
+msgstr "Banovane Email adrese"
+
+msgid "Check Ticket Status"
+msgstr "Provjerite status zahtjeva"
+
+msgid "Closed"
+msgstr "Zatvoreno"
+
+msgid "Company Information"
+msgstr "Informacije o Kompaniji"
+
+msgid "Confirm New Password"
+msgstr "Potvrdite novu lozinku"
+
+msgid "Confirm Password"
+msgstr "Potvrdite novu lozinku"
+
+msgid "Current Password"
+msgstr "Trenutna lozinka"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Default Paper Size"
+msgstr "Zadana velićina lista"
+
+msgid "Default SLA"
+msgstr "Zadana SLA"
+
+msgid "Default Signature"
+msgstr "Zadani potpis"
+
+msgid "Default System Email"
+msgstr "Podrazumijevana sistemska email adresa"
+
+msgid "Deleted"
+msgstr "Obrisano"
+
+msgid "Email Address"
+msgstr "Email adresa"
+
+msgid "Email already registered. Would you like to %1$s sign in %2$s?"
+msgstr "Email registriran. Želite li se %1$s Prijaviti %2$s?"
+
+msgid "Enter text shown on the image"
+msgstr "Unesite tekst za prikaz na slici"
+
+msgid "Enter your username or email address below"
+msgstr "Unesite svoje korisničko ime ili email adresu ispod"
+
+msgid "Error"
+msgstr "Greška"
+
+msgid "Errors configuring your profile. See messages below"
+msgstr "Pogreške konfiguriranja vašeg profila. Pogledajte poruke ispod"
+
+msgid "Export"
+msgstr "Izvoz"
+
+msgid "First Name"
+msgstr "Ime"
+
+msgid "From"
+msgstr "Od"
+
+msgid "Helpdesk Name"
+msgstr "Naziv helpdeska"
+
+msgid "I'm an agent"
+msgstr "Ja sam operater helpdeska"
+
+msgid "IP Address"
+msgstr "IP adresa"
+
+msgid "If this is your first time contacting us or you've lost the ticket number, please %s open a new ticket %s"
+msgstr "Ukoliko je ovo prvi put da nas kontaktirate ili ste zaboravili broj zahtjeva, %s podnesite novi zahtjev %s"
+
+msgid "Incomplete client information"
+msgstr "Nepotpune informacije klijenta"
+
+msgid "Internal list for email banning. Do not remove"
+msgstr "Unutarnja lista za email zabrane. Ne uklanjati"
+
+msgid "Last Name"
+msgstr "Prezime"
+
+msgid "Listing Type"
+msgstr "Vrsta objava"
+
+msgid "Log Date"
+msgstr "Datum dnevnika"
+
+msgid "Log Title"
+msgstr "Naslov dnevnika"
+
+msgid "Log Type"
+msgstr "Vrsta dnevnika"
+
+msgid "Message"
+msgstr "Poruka"
+
+msgid "Message Posted Successfully"
+msgstr "Poruka postavljena uspješno"
+
+msgid "Message required"
+msgstr "Potrebna poruka"
+
+msgid "MySQL Hostname"
+msgstr "MySQL Hostname"
+
+msgid "MySQL Table Prefix"
+msgstr "Prefiks MySQL tablice"
+
+msgid "Name"
+msgstr "Ime"
+
+msgid "New Password"
+msgstr "Nova lozinka"
+
+msgid "New password is required"
+msgstr "Potrebna nova lozinka."
+
+msgid "Not yet registered?"
+msgstr "Niste registrovani?"
+
+msgid "Open a New Ticket"
+msgstr "Podnesite novi zahtjev"
+
+msgid "Opened"
+msgstr "Otvoreno"
+
+msgid "Overdue"
+msgstr "Zaostale"
+
+msgid "Password"
+msgstr "Lozinka"
+
+msgid "Password change required to continue"
+msgstr "Promjena lozinke potrebna za nastavak"
+
+msgid "Password reset is not enabled for your account. Contact your administrator"
+msgstr "Nije moguće kreirati zahtjev za podrškom. Molimo Vas da ispravite greške i pokušate ponovno"
+
+msgid "Password resets are disabled"
+msgstr "Onemogućena podešavanja lozinke "
+
+msgid "Passwords do not match"
+msgstr "Lozinke se ne podudaraju"
+
+msgid "Plural Name"
+msgstr "Množina imena"
+
+msgid "Re-enter your username or email"
+msgstr "Ponovno unesite svoje korisničko ime ili email"
+
+msgid "Reopened"
+msgstr "Ponovo otvoreno"
+
+msgid "Report timeframe"
+msgstr "Prijavi vremenski okvir"
+
+msgid "Response Time"
+msgstr "Vrijeme odgovora"
+
+msgid "Service Time"
+msgstr "Vrijeme usluge"
+
+msgid "Sign In"
+msgstr "Prijava"
+
+msgid "Signature"
+msgstr "Potpis"
+
+msgid "Site Pages"
+msgstr "Stranice web stranice"
+
+msgid "Sort Order"
+msgstr "Redosljed sortiranja"
+
+msgid "State"
+msgstr "Stanje"
+
+msgid "Statistics"
+msgstr "Statistika"
+
+msgid "Subject"
+msgstr "Predmet"
+
+msgid "Support Center Home"
+msgstr "Naslovna tehničke podrške"
+
+msgid "Support Ticket System Offline"
+msgstr "Sustav tehničke podrške nije dostupan"
+
+msgid "Support ticket request created"
+msgstr "Kreiran je zahtjev za podrškom"
+
+msgid "System Logs"
+msgstr "Sistemski dnevnici"
+
+msgid "Test Outgoing Email"
+msgstr "Testiranje odlazne e-pošte"
+
+msgid "Ticket"
+msgstr "Zahtjev"
+
+msgid "Ticket Activity"
+msgstr "Aktivnost kartice"
+
+msgid "Ticket Variables"
+msgstr "Varijable kartice"
+
+msgid "Time Zone"
+msgstr "Vremenska zona"
+
+msgid "To"
+msgstr "Za"
+
+msgid "Type"
+msgstr "Vrsta"
+
+msgid "Unable to create local account. See messages below"
+msgstr "Nije moguće stvoriti lokalni račun. Pogledajte poruke ispod"
+
+msgid "Unable to register account. See messages below"
+msgstr "Nije moguće registrirati račun. Pogledajte poruke ispod"
+
+msgid "Unknown action"
+msgstr "Nepoznata naredba"
+
+msgid "Unknown or invalid file"
+msgstr "Nepoznate ili nevažeće datoteke"
+
+msgid "Unknown or invalid ticket ID."
+msgstr "Nepoznat ili nevažeći ID kartice."
+
+msgid "Username"
+msgstr "Korisničko ime"
+
+msgid "Valid CSRF Token Required"
+msgstr "Potreban je vrjedeći CSRF ključ"
+
+msgid "Valid email address and ticket number required"
+msgstr "Potrebna važeća email adresa i broj kartice"
+
+msgid "Valid username or email address is required"
+msgstr "Potrebno vrijedeće korisničko ime ili email adresa"
+
+msgid "Value"
+msgstr "Vrijednost"
+
+msgid "Web"
+msgstr "Web"
+
+msgid "Welcome to the Support Center"
+msgstr "Dobrodošli u Centar za podršku"
+
+msgid "cron.php only supports local cron calls - use http -> api/tasks/cron"
+msgstr "cron.php samo podržava lokalne cron pozive - koristi: http -> api/tasks/cron"
+
+msgid "log entry"
+msgstr "unos u dnevnik"
+
+msgid "pipe.php only supports local piping - use http -> api/tickets.email"
+msgstr "pipe.php podržava samo lokalne veze - koristite: http -> api/tickets.email"
+
+msgctxt "ticket state name"
+msgid "Archived"
+msgstr "Arhivirano"
+
+msgctxt "ticket state name"
+msgid "Closed"
+msgstr "Zatvoreno"
+
+msgctxt "ticket state name"
+msgid "Deleted"
+msgstr "Obrisano"

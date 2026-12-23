@@ -1,0 +1,90 @@
+msgid ""
+msgstr "Language: sw\nContent-Type: text/plain; charset=UTF-8\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Closed"
+msgstr "Imemalizwa"
+
+msgid "Company Information"
+msgstr "Habari ya kampuni "
+
+msgid "Confirm Password"
+msgstr "Thibitisha nywila"
+
+msgid "Default Alert Email"
+msgstr "Chaguo- msingi tahadhari barua pepe"
+
+msgid "Default SLA"
+msgstr "Chaguo-msingi SLA"
+
+msgid "Default System Email"
+msgstr "mfumo chaguo-msingi barua pepe"
+
+msgid "Email Address"
+msgstr "Anuani ya barua pepe"
+
+msgid "First Name"
+msgstr "JIna la Kwanza"
+
+msgid "Helpdesk Name"
+msgstr "Jina la dawati la usaidizi"
+
+msgid "Helpdesk Status"
+msgstr "Hali ya dawati la kusadia"
+
+msgid "Helpdesk URL"
+msgstr "Dawati la usaidizi anuani ya wavuti"
+
+msgid "Internal list for email banning. Do not remove"
+msgstr "Orodha ya ndani ya kupiga marufuku barua pepe. Usiondoe"
+
+msgid "Last Name"
+msgstr "Jina la mwisho"
+
+msgid "MySQL Database"
+msgstr "MySQL hifadhidata"
+
+msgid "MySQL Hostname"
+msgstr "MySQL Jina la mwenyeji"
+
+msgid "MySQL Password"
+msgstr "MySQL Nywila"
+
+msgid "MySQL Table Prefix"
+msgstr "MySQL Meza Kiambishi awali"
+
+msgid "MySQL Username"
+msgstr "MySQL JIna la mtumiaji"
+
+msgid "New Message Alert"
+msgstr "Ujumbe Mpya Onyo"
+
+msgid "New Ticket Alert"
+msgstr "Tiketi mpya tahadari"
+
+msgid "Offline"
+msgstr "Haipatikani"
+
+msgid "Overlimit Notice"
+msgstr " Juu ya kikomo notisi"
+
+msgid "Password"
+msgstr "nywila"
+
+msgid "Passwords do not match"
+msgstr "Nenosiri halilingani"
+
+msgid "Ticket Activity"
+msgstr "Kazi ya tikiti"
+
+msgid "Ticket Transfer Alert"
+msgstr "tahadhari juu ya uhamisho"
+
+msgid "Username"
+msgstr "Jina la mtumiaji"
+
+msgid "Web"
+msgstr "Mtandao"
+
+msgctxt "ticket state name"
+msgid "Closed"
+msgstr "Imemalizwa"

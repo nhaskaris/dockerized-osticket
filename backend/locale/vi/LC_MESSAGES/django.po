@@ -1,0 +1,7730 @@
+msgid ""
+msgstr "Language: vi\nContent-Type: text/plain; charset=UTF-8\nPlural-Forms: nplurals=1; plural=0;\n"
+
+msgid "\"1\" is recommended if AJAX is not working"
+msgstr "\"1\" được khuyến khích nếu AJAX không hoạt động"
+
+msgid "%1$d - %2$d of %3$d"
+msgstr "%1$d -%2$d của %3$d"
+
+msgid "%1$d consecutive errors. Maximum of %2$d allowed"
+msgstr "lỗi %1$d liên tiếp. Cho phép đạt mức tôi đa của %2$d"
+
+msgid "%1$d of %2$d %3$s %4$s"
+msgstr "%1$d of %2$d %3$s %4$s"
+
+msgid "%1$d of %2$d %3$s activated"
+msgstr "%1$d của %2$d%3$s đã được kích hoạt"
+
+msgid "%1$d of %2$d %3$s deleted"
+msgstr "%1$d của %2$d%3$s đã được xóa"
+
+msgid "%1$d of %2$d %3$s disabled"
+msgstr "%1$d của %2$d%3$s được vô hiệu hóa"
+
+msgid "%1$d of %2$d %3$s enabled"
+msgstr "%1$d của %2$d%3$s đã được kích hoạt"
+
+msgid "%1$d of %2$d %3$s made PRIVATE"
+msgstr "%1$d của %2$d%3$s đã được đặt chế độ riêng tư"
+
+msgid "%1$d of %2$d %3$s made PUBLIC"
+msgstr "%1$d của %2$d%3$s đã được công khai"
+
+msgid "%1$d of %2$d %3$s removed"
+msgstr "%1$d của %2$d%3$s đã được loại bỏ"
+
+msgid "%1$d of %2$d %3$s status changed to %4$s"
+msgstr "Thay đổi trạng thái %1$d của %2$d%3$s thành %4$s"
+
+msgid "%1$d of %2$d %3$s updated"
+msgstr "%1$d của %2$d %3$s đã được cập nhật"
+
+msgid "%1$d of %2$d selected tickets"
+msgstr "Lệnh chọn %1$d của %2$d"
+
+msgid "%1$s (%2$s) logged in [%3$s]"
+msgstr "%1$s (%2$s) đăng nhập [%3$s]"
+
+msgid "%1$s Contact us %2$s today for <u>expedited</u> help."
+msgstr "%1$s Liên hệ với chúng tôi %2$s ngày hôm nay <u>để nhận được </u>sự trợ giúp nhanh nhất."
+
+msgid "%1$s Ticket #%2$s"
+msgstr "lệnh %1$s #%2$s"
+
+msgid "%1$s after %2$s"
+msgstr "%1$s sau %2$s"
+
+msgid "%1$s before %2$s"
+msgstr "%1$s trước %2$s"
+
+msgid "%1$s between %2$s and %3$s"
+msgstr "%1$s ở giữa %2$s và %3$s"
+
+msgid "%1$s has %2$d open tasks and cannot be closed"
+msgstr "%1$s có %2$d tác vụ mở và không thể đóng lại"
+
+msgid "%1$s in the last %2$s"
+msgstr "%1$s trong %2$s sau cùng"
+
+msgid "%1$s in the next %2$s"
+msgstr "%1$s trong %2$s tiếp theo"
+
+msgid "%1$s is missing data on %2$s one or more required fields %3$s and cannot be closed"
+msgstr "%1$s thiếu dữ liệu trên %2$s một trong các trường yêu cầu %3$s và không thể đóng lại"
+
+msgid "%1$s transferred from %2$s to %3$s"
+msgstr "%1$s chuyển giao từ %2$s sang %3$s"
+
+msgid "%1$s: Invalid data: %2$s"
+msgstr "%1$s: dữ liệu bị vô hiệu hóa: %2$s"
+
+msgid "%d Closed Ticket"
+msgid_plural "%d Closed Tickets"
+msgstr[0] "%d Các thẻ đã đóng"
+
+msgid "%d FAQs matched your search criteria."
+msgstr "%d FAQs phù hợp với tiêu chí tìm kiếm."
+
+msgid "%d Open Ticket"
+msgid_plural "%d Open Tickets"
+msgstr[0] "%d Thẻ mở"
+
+msgid "%d days ago"
+msgstr "%d ngày trước"
+
+msgid "%d hours ago"
+msgstr "%d giờ trước"
+
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] "%d phút"
+
+msgid "%d minutes ago"
+msgstr "%d phút trước"
+
+msgid "%d months ago"
+msgstr "%d tháng trước"
+
+msgid "%d overdue tasks!"
+msgstr "%d tác vụ quá hạn!"
+
+msgid "%d seconds ago"
+msgstr "%d giây trước"
+
+msgid "%d years ago"
+msgstr "%d năm trước"
+
+msgid "%s #%s deleted successfully"
+msgstr "%s #%s đã xóa thành công"
+
+msgid "%s &mdash; Organization"
+msgstr "%s&mdash; tổ chức"
+
+msgid "%s (%d hours - %s)"
+msgstr "%s (%d giờ -%s)"
+
+msgid "%s - Relax!"
+msgstr "%s- Thư giãn!"
+
+msgid "%s - access link sent to your email!"
+msgstr "%s - truy cập liên kết được gửi tới email của bạn!"
+
+msgid "%s Note"
+msgstr "%s Ghi chú"
+
+msgid "%s Tickets"
+msgstr "%sThẻ"
+
+msgid "%s added as a collaborator"
+msgstr "%s được thêm vào như một điểm kết nối"
+
+msgid "%s already assigned to %s"
+msgstr "%s đã được gán cho %s"
+
+msgid "%s already in the department"
+msgstr "%s đã có trong phòng ban"
+
+msgid "%s assigned to %s"
+msgstr "%s chỉ định cho %s"
+
+msgid "%s assigned to this organization will be orphaned."
+msgstr "%s được chỉ định cho tổ chức này sẽ được làm dòng."
+
+msgid "%s by {somebody} {timestamp}"
+msgstr "%s bởi {somebody} {timestamp}"
+
+msgid "%s cannot be closed"
+msgstr "%s không thể đóng lại"
+
+msgid "%s cannot be more than 8760 hours"
+msgstr "%s không thể quá 8760 giờ"
+
+msgid "%s contains \"%s\""
+msgstr "%s chứa \"%s\""
+
+msgid "%s does not have a value"
+msgstr "%s không có giá trị"
+
+msgid "%s does not have any tasks"
+msgstr "%s không có tác vụ nào"
+
+msgid "%s does not have any tickets"
+msgstr "%s không có bất kì lệnh nào"
+
+msgid "%s does not include %s"
+msgstr "%s không gồm %s"
+
+msgid "%s has a value"
+msgstr "%s có giá trị"
+
+msgid "%s in (%s)"
+msgstr "%s trong (%s)"
+
+msgid "%s includes %s"
+msgstr "%s bao gồm %s"
+
+msgid "%s is %s"
+msgstr "%s là %s"
+
+msgid "%s is a required field"
+msgstr "yêu cầu mục %s"
+
+msgid "%s is already a collaborator"
+msgstr "%s đã là một kết nối"
+
+msgid "%s is available"
+msgstr "%s có sẵn"
+
+msgid "%s is currently assigned to <b>%s</b>"
+msgstr "%s hiện tại được chỉ định cho <b>%s</b>"
+
+msgid "%s is not %s"
+msgstr "%s không phải là %s"
+
+msgid "%s is required"
+msgstr "bắt buộc %s"
+
+msgid "%s logged in [%s], via %s"
+msgstr "%sđăng nhập trong [%s], thông qua%s"
+
+msgid "%s logged out [%s]"
+msgstr "%s đăng xuất [%s]"
+
+msgid "%s matches pattern %s"
+msgstr "%s phù hợp với %s"
+
+msgid "%s not in (%s)"
+msgstr "%s không có trong (%s)"
+
+msgid "%s or greater"
+msgstr "%s hoặc lớn hơn"
+
+msgid "%s or later"
+msgstr "%s hoặc sau đó"
+
+msgid "%s status changed to %s"
+msgstr "%s thay đổi trạng thái %s"
+
+msgid "%s successfully"
+msgstr "%s thành công"
+
+msgid "%s transferred to %s department"
+msgstr "%s đã chuyển tới %s bộ phận"
+
+msgid "%s: %s: Field not defined"
+msgstr "%s;%s: Thư mục không xác định"
+
+msgid "%s: Call to non-existing function"
+msgstr "%s: Sử dụng chức năng không tồn tại"
+
+msgid "%s: Call to undefined function"
+msgstr "%s: Chọn một cấu trúc không xác định"
+
+msgid "%s: Error parsing SQL schema! Get help from developers (#4)"
+msgstr "%s: Lỗi phân tích SQL! Trợ giúp từ các nhà phát triển (#4)"
+
+msgid "%s: Field must have `variable` set to be imported"
+msgstr "%s: Trường phải có biến số để nhập"
+
+msgid "%s: Invalid or unknown"
+msgstr "%s: Vô hiệu hoặc vô danh "
+
+msgid "%s: Model does not define meta.pk"
+msgstr "%s: Model không mô tả meta.pk"
+
+msgid "%s: Model does not define meta.table"
+msgstr "%s: Model không mô tả meta.table"
+
+msgid "%s: Not a valid email address"
+msgstr "%s: Địa chỉ email không đúng"
+
+msgid "%s: Poorly encoded base64 data"
+msgstr "%s: Dữ liệu base64 được mã hóa yếu"
+
+msgid "%s: Reply posted successfully"
+msgstr "%s: Câu trả lời đã được đăng tải thành công"
+
+msgid "%s: Reverse does not specify any constraints"
+msgstr "%s: Việc đảo ngước không có bất kì ràng buộc nào"
+
+msgid "%s: Unable to map header to the object field"
+msgstr "%s: Không thể đối chiếu tiêu đề với trường đối tượng"
+
+msgid "%s: Unable to process cleanup file"
+msgstr "%s: có thể thực hiện quá trình dọn sạch file"
+
+msgid "%s: Unable to retrieve template"
+msgstr "%s: Không thể lấy lại biểu mẫu"
+
+msgid "%s: Unexpected data received in API request"
+msgstr "%s: Nhận dữ liệu không mong muốn trong yêu cầu API"
+
+msgid "%s: Unknown or invalid"
+msgstr "%s: Vô danh hoặc vô hiệu"
+
+msgid "%s: Unknown or invalid %s"
+msgstr "%s: Không biết hoặc vô giá trị%s"
+
+msgid "%s: Unknown or invalid ID."
+msgstr "%s: Mã không hợp lệ."
+
+msgid "%s: Unknown or invalid number."
+msgstr "%s: số không biết hoặc không đúng."
+
+msgid "%s: Unknown or invalid schema signature (%s .. %s)"
+msgstr "%sChữ kí sơ đồ vô danh hoặc không hợp lệ(%s..%s)"
+
+msgid "%s: Unknown template style %s"
+msgstr "%s: Không biết mẫu biểu %s"
+
+msgid "(0 to disable)"
+msgstr "(0 đến vô hiệu)"
+
+msgid "(Default)"
+msgstr "(Mặc định)"
+
+msgid "(Enter a key). Value selected from the list initially"
+msgstr "( Nhập chìa khóa). Giá trị được lựa chọn cho danh sách đầu tiên"
+
+msgid "(Latest)"
+msgstr "(cuối cùng)"
+
+msgid "(Override global setting)"
+msgstr "(Cài đặt toàn cầu ghi đè)"
+
+msgid "(chars)"
+msgstr "(các kí tự)"
+
+msgid "(disabled)"
+msgstr "(Không kích hoạt)"
+
+msgid "(enabled by default)"
+msgstr "(được kích hoạt mặc định)"
+
+msgid "(faster performance)"
+msgstr "(hiệu suất nhanh hơn)"
+
+msgid "(for HTML email processing)"
+msgstr "(cho quá trình xử lý email HTML)"
+
+msgid "(for XML API)"
+msgstr "(for XML API)"
+
+msgid "(in-use and default template sets cannot be disabled)"
+msgstr "(bộ khung đang sử dụng hoặc bộ khung mẫu mặc định không thể bị vô hiệu hóa)"
+
+msgid "(in-use)"
+msgstr "(đang sử dụng)"
+
+msgid "(internal)"
+msgstr "(nội bộ)"
+
+msgid "(on front-page sidebar)"
+msgstr "(trên side bang trang chính)"
+
+msgid "(optional)"
+msgstr "(tùy chọn)"
+
+msgid "(publish)"
+msgstr "(phát hành)"
+
+msgid "(retired)"
+msgstr "Thu hồi"
+
+msgid "(root)"
+msgstr "(nguồn gốc)"
+
+msgid "(rows)"
+msgstr "(các hàng)"
+
+msgid "(truncated)"
+msgstr "Cắt ngắn"
+
+msgid "(type not set)"
+msgstr "( không cài đặt định dạng)"
+
+msgid "-- As Entered --"
+msgstr "-- Nhập vào --"
+
+msgid "<b>%s</b> posted %s"
+msgstr "<b>%s</b> được gửi %s"
+
+msgid "<b>Hi %s</b> - You must <a>change your password to continue</a>!"
+msgstr "<b>Chào %s</b> - Bạn phải <a>thay đổi mật khẩu để tiếp tục nhé</a>!"
+
+msgid "<b>Hi %s</b> - You must <a>configure and save Two Factor Authentication </a>!"
+msgstr "<b>Hi %s</b> - Bạn phải  <a>cấu hình và ghi lại tính năng xác thực 2FA </a>!"
+
+msgid "<b>Welcome back %s</b>! You are listed as 'on vacation' Please let your manager know that you are back."
+msgstr "<b>Chào mừng trở lại%s</b>! Bạn được nằm trong danh sách 'nghỉ phép'. Hãy để quản lý của bạn biết rằng bạn đã trở lại."
+
+msgid "<b>{somebody}</b> added <strong>%s</strong> as collaborators {timestamp}"
+msgstr "<b>{somebody}</b> thêm <strong>%s</strong> như là cộng tác viên {timestamp}"
+
+msgid "<b>{somebody}</b> assigned this to <strong>{<Staff>data.staff}</strong> {timestamp}"
+msgstr "<b>{somebody}</b> được gán cho <strong>{<Staff>data.staff}</strong> {timestamp}"
+
+msgid "<b>{somebody}</b> assigned this to <strong>{<Team>data.team}</strong> {timestamp}"
+msgstr "<b>{somebody}</b> được gán cho <strong>{<Team>data.team}</strong> {timestamp}"
+
+msgid "<b>{somebody}</b> changed ownership to {<User>data.owner} {timestamp}"
+msgstr "<b>{somebody}</b> thay đổi quyền sở hữu sang {<User>data.owner} {timestamp}"
+
+msgid "<b>{somebody}</b> changed the status to <strong>{<TicketStatus>data.status}</strong> {timestamp}"
+msgstr "<b>{somebody}</b> thay đổi trạng thái sang <strong>{<TicketStatus>data.status}</strong> {timestamp}"
+
+msgid "<b>{somebody}</b> claimed this {timestamp}"
+msgstr "<b>{somebody}</b> nhận nhiệm vụ này {timestamp}"
+
+msgid "<b>{somebody}</b> removed <strong>%s</strong> from the collaborators {timestamp}"
+msgstr "<b>{somebody}</b> gỡ bỏ <strong>%s</strong> từ cộng tác viên {timestamp}"
+
+msgid "<b>{somebody}</b> resent <strong><a href=\"#thread-entry-{data.entry}\">a previous response</a></strong> {timestamp}"
+msgstr "<b>{somebody}</b> gửi lại <strong><a href=\"#thread-entry-{data.entry}\"> một phản hồi trước</a></strong> {timestamp}"
+
+msgid "<b>{somebody}</b> transferred this to <strong>{dept}</strong> {timestamp}"
+msgstr "<b>{somebody}</b> chuyển giao cái này sang <strong>{dept}</strong> {timestamp}"
+
+msgid "<strong>%1$s</strong> changed from <strong>%2$s</strong> to <strong>%3$s</strong>"
+msgstr "<strong>%1$s</strong> thay đổi từ <strong>%2$s</strong> sang <strong>%3$s</strong>"
+
+msgid "<strong>%1$s</strong> set to <strong>%2$s</strong>"
+msgstr "<strong>%1$s</strong> đặt sang <strong>%2$s</strong>"
+
+msgid "<strong>Disable</strong> new ticket auto-response"
+msgstr "<strong>Vô hiệu hóa</strong> tự động phản hồi thẻ mới"
+
+msgid "<strong>Disable</strong> overdue alerts notices."
+msgstr "<strong>Vô hiệu hóa</strong>thông báo cảnh báo quá hạn."
+
+msgid "<strong>Stop</strong> processing further on match!"
+msgstr "<strong>Dừng</strong>xử lý kết hợp!"
+
+msgid "<strong>Use</strong> the Reply-To email header"
+msgstr "<strong>Sự dụng</strong> Reply-To trong tiêu đề email"
+
+msgid "A collaborator"
+msgstr "cộng tác viên"
+
+msgid "A confirmation email has been sent"
+msgstr "Email xác nhận đã được gửi"
+
+msgid "A one-time notice sent, if enabled, when user has reached the maximum allowed open tickets."
+msgstr "Một khi thông báo được gửi, người dùng sẽ có thể mở toàn bộ lệnh."
+
+msgid "A page currently in-use CANNOT be disabled!"
+msgstr "Trang hiện tại đang sử dụng được kích hoạt!"
+
+msgid "A primary system language is required"
+msgstr "Ngôn ngữ hệ thống chính cần phải có"
+
+msgid "API"
+msgstr "API"
+
+msgid "API Calls"
+msgstr "Các cuộc gọi API"
+
+msgid "API Error"
+msgstr "Lỗi API"
+
+msgid "API Key"
+msgstr "Mã API"
+
+msgid "API Key is auto-generated. Delete and re-add to change the key."
+msgstr "API key là tự động. Hãy xóa và thử thay đổi key."
+
+msgid "API Keys"
+msgstr "API Keys"
+
+msgid "API key not authorized"
+msgstr "API key không có bản quyền"
+
+msgid "API key not found/active or source IP not authorized"
+msgstr "chìa khóa API không tìm thấy/ không hoạt động hoặc nguồn IP không có bản quyền"
+
+msgid "Abbrev"
+msgstr "Từ viết tắt"
+
+msgid "Abbreviation"
+msgstr "Viết tắt"
+
+msgid "Ability to access the user directory"
+msgstr "Khả năng truy cập danh sách người dùng"
+
+msgid "Ability to add new users"
+msgstr "Khả năng thêm người dùng mới"
+
+msgid "Ability to add/remove emails from banlist via ticket interface"
+msgstr "Có thể thêm/ xóa email từ danh sách cấm thông qua giao diện thẻ"
+
+msgid "Ability to add/update/disable/delete canned responses"
+msgstr "Có thể thêm/ cập nhật/vô hiệu hóa/ xóa phản hồi và đính kèm trước"
+
+msgid "Ability to add/update/disable/delete knowledgebase categories and FAQs"
+msgstr "Có thể thêm/ cập nhật/ vô hiệu hóa/ xóa loại cơ sở dữ liệu và FAQ"
+
+msgid "Ability to assign tasks to agents or teams"
+msgstr "Khả năng gán tác vụ cho nhân viên hoặc đội"
+
+msgid "Ability to assign tickets to agents or teams"
+msgstr "Khả năng gán thẻ cho nhân viện hoặc đội"
+
+msgid "Ability to close tasks"
+msgstr "Khả năng đóng tác vụ"
+
+msgid "Ability to close tickets"
+msgstr "Khả năng đóng thẻ"
+
+msgid "Ability to create new organizations"
+msgstr "Khả năng tạo mới tổ chức"
+
+msgid "Ability to create tasks"
+msgstr "Khả năng tạo tác vụ"
+
+msgid "Ability to delete organizations"
+msgstr "Khả năng xóa tổ chức"
+
+msgid "Ability to delete tasks"
+msgstr "Khả năng xóa tác vụ"
+
+msgid "Ability to delete tickets"
+msgstr "Khả năng xóa thẻ"
+
+msgid "Ability to delete users"
+msgstr "Khả năng xóa người dùng"
+
+msgid "Ability to edit tasks"
+msgstr "Khả năng chỉnh sửa tác vụ"
+
+msgid "Ability to edit thread items of other agents"
+msgstr "Khả năng chỉnh sửa Luồng danh mục của nhân viên khác"
+
+msgid "Ability to edit tickets"
+msgstr "Khả năng chỉnh sửa thẻ"
+
+msgid "Ability to manage active user accounts"
+msgstr "Khả năng quản lý tài khoản người dùng khả dụng"
+
+msgid "Ability to manage organizations"
+msgstr "Khả năng quản lý tổ chức"
+
+msgid "Ability to manage user information"
+msgstr "Khả năng quản lý thông tin người dùng"
+
+msgid "Ability to open tickets on behalf of users"
+msgstr "Khả năng mở yêu cầu thay cho người dùng"
+
+msgid "Ability to post a ticket reply"
+msgstr "Có thể đăng trả lời thẻ"
+
+msgid "Ability to post task update"
+msgstr "Khả năng gửi cập nhật tác vụ"
+
+msgid "Ability to see Agents in all Departments"
+msgstr "Khả năng xem Nhân viên trong tất cả các Phòng ban"
+
+msgid "Ability to see all Departments"
+msgstr "Khả năng xem tất cả các Phòng ban"
+
+msgid "Ability to transfer tasks between departments"
+msgstr "Khả năng chuyển giao tác vụ giữa các phòng ban"
+
+msgid "Ability to transfer tickets between departments"
+msgstr "Có thể chuyển thẻ giữa các phòng ban"
+
+msgid "Ability to view stats of other agents in allowed departments"
+msgstr "Khả năng xem trạng thái của nhân viên khác trong phòng ban cho phép"
+
+msgid "About this osTicket Installation"
+msgstr "Về việc cài đặt osTicket"
+
+msgid "Accept All Emails"
+msgstr "Nhận tất cả các email"
+
+msgid "Accept Email Collaborators"
+msgstr "Nhận các email liên quan"
+
+msgid "Accept email from unknown Users"
+msgstr "Nhận email từ người dùng vô danh"
+
+msgid "Access"
+msgstr "Quyển truy nhập"
+
+msgid "Access Credentials"
+msgstr "Chứng nhận quyền truy nhập"
+
+msgid "Access Denied"
+msgstr "Truy cập bị từ chối"
+
+msgid "Access Denied. Contact Admin"
+msgstr "Phủ nhận quyền truy cập. Liên hệ với admin"
+
+msgid "Access Denied. Contact your help desk administrator to have an account registered for you"
+msgstr "Truy cập bị từ chối. Liên hệ với người quản trị để tạo một tài khoản cho bạn"
+
+msgid "Access Denied. Possibly invalid ticket ID"
+msgstr "Truy cập bị từ chối. Có thể do mã yêu cầu không hợp lệ"
+
+msgid "Access denied"
+msgstr "Truy cập bị từ chối"
+
+msgid "Access denied. Contact admin if you believe this is in error"
+msgstr "Quyền truy cập bị hủy. Liên hệ với admin nếu bạn tin đó là lỗi"
+
+msgid "Access link"
+msgstr "Đường dẫn truy cập"
+
+msgid "Account"
+msgstr "Tài khoản"
+
+msgid "Account Access"
+msgstr "Truy cập tài khoản"
+
+msgid "Account Confirmation Email"
+msgstr "Email xác nhận tài khoản"
+
+msgid "Account Confirmed Page"
+msgstr "Trang xác nhận tài khoản"
+
+msgid "Account Flags"
+msgstr "Đánh dấu tài khoản"
+
+msgid "Account Manager"
+msgstr "Quản lý tài khoản"
+
+msgid "Account Registration"
+msgstr "Đăng kí tài khoản"
+
+msgid "Account Type"
+msgstr "Loại tài khoản"
+
+msgid "Account activation email sent to %s"
+msgstr "Email kích hoạt tài khoản đã được gửi tới%s"
+
+msgid "Account confirmation required"
+msgstr "Yêu cầu xác nhận tài khoản"
+
+msgid "Account is administratively locked"
+msgstr "Tài khoản đã bị khóa"
+
+msgid "Account is already confirmed"
+msgstr "Tài khoản đã được xác nhận"
+
+msgid "Account password reset email sent to %s"
+msgstr "Email cài đặt lại mật khẩu đã được gửi tới%s"
+
+msgid "Acquiring Lock"
+msgstr "Yêu cầu khóa"
+
+msgid "Action Denied. Ticket is locked by someone else!"
+msgstr "Phủ nhận hành động. Thẻ bị khóa bởi người khác!"
+
+msgid "Action Denied. You are not allowed to assign/reassign tickets."
+msgstr "Phủ nhận hành động. Bạn không được  chỉ định/tái chỉ định lệnh."
+
+msgid "Action denied. Contact admin for access"
+msgstr "Quyền truy cập bị hủy. Liên hệ với admin để truy cập"
+
+msgid "Actions"
+msgstr "Hành động"
+
+msgid "Actions are executed in the order declared below"
+msgstr "Hành động bị loại trừ liệt kê dưới đây"
+
+msgid "Active"
+msgstr "Hoạt động"
+
+msgid "Active (Registered)"
+msgstr "Đã kích hoạt (đăng kí)"
+
+msgid "Activity Description"
+msgstr "Mô tả hoạt động"
+
+msgid "Activity Title"
+msgstr "Tiêu đề hoạt động"
+
+msgid "Add"
+msgstr "Thêm vào"
+
+msgid "Add \"Full Access\" permission for the \"Everyone\" user"
+msgstr "Thêm quyền 'Truy cập toàn bộ' cho phần người dùng 'Tất cả'"
+
+msgid "Add Arrow"
+msgstr "Thêm Mũi tên"
+
+msgid "Add Collaborator"
+msgstr "Thêm cộng tác viên"
+
+msgid "Add Custom Form"
+msgstr "Thêm biểu mẫu tùy chọn"
+
+msgid "Add Ellipse"
+msgstr "Thêm hình elip"
+
+msgid "Add FAQ"
+msgstr "Thêm FAQ"
+
+msgid "Add Filter"
+msgstr "Thêm bộ lọc"
+
+msgid "Add Form"
+msgstr "Thêm định dạng"
+
+msgid "Add Key"
+msgstr "thêm key"
+
+msgid "Add List"
+msgstr "Thêm danh sách"
+
+msgid "Add New"
+msgstr "Thêm mới"
+
+msgid "Add New API Key"
+msgstr "Tạo một API key"
+
+msgid "Add New Agent"
+msgstr "Thêm mới nhân viên"
+
+msgid "Add New Canned Response"
+msgstr "Thêm một phản hồi định trước"
+
+msgid "Add New Category"
+msgstr "Thêm hạng mục mới"
+
+msgid "Add New Custom Form"
+msgstr "Thêm định dạng tùy thích mới"
+
+msgid "Add New Custom List"
+msgstr "Thêm danh sách tùy thích mới"
+
+msgid "Add New Department"
+msgstr "Thêm phòng ban mới"
+
+msgid "Add New Email"
+msgstr "Thêm email mới"
+
+msgid "Add New Email Address"
+msgstr "Thêm địa chỉ email"
+
+msgid "Add New Email Address to Ban List"
+msgstr "Thêm địa chỉ email mới trong danh sách cấm"
+
+msgid "Add New FAQ"
+msgstr "Thêm FAQ mới"
+
+msgid "Add New Filter"
+msgstr "Thêm bộ lọc mới"
+
+msgid "Add New Help Topic"
+msgstr "Thêm tiêu đề trợ giúp mới"
+
+msgid "Add New Item"
+msgstr "Thêm mục"
+
+msgid "Add New List Item"
+msgstr "Thêm mục mới"
+
+msgid "Add New Organization"
+msgstr "Thêm tổ chức mới"
+
+msgid "Add New Page"
+msgstr "Thêm trang mới"
+
+msgid "Add New Plugin"
+msgstr "Thêm plugin mới"
+
+msgid "Add New Response"
+msgstr "Thêm phản hồi mới"
+
+msgid "Add New Role"
+msgstr "Thêm quyền"
+
+msgid "Add New SLA Plan"
+msgstr "Thêm kế hoạch SLA mới"
+
+msgid "Add New Sequence"
+msgstr "Thêm trình tự mới"
+
+msgid "Add New Task"
+msgstr "Thêm tác vụ mới"
+
+msgid "Add New Team"
+msgstr "Thêm đội mới"
+
+msgid "Add New Template"
+msgstr "Thêm khung mẫu mới"
+
+msgid "Add New Template Set"
+msgstr "Thêm bộ khung mẫu mới"
+
+msgid "Add New User"
+msgstr "Thêm người dùng mới"
+
+msgid "Add Organization"
+msgstr "Thêm tổ chức"
+
+msgid "Add Other Field"
+msgstr "Thêm trường khác"
+
+msgid "Add Page"
+msgstr "Thêm trang"
+
+msgid "Add Plan"
+msgstr "Thêm kế hoạch"
+
+msgid "Add Response"
+msgstr "Thêm phản hồi"
+
+msgid "Add Role"
+msgstr "Thêm vai trò"
+
+msgid "Add Rule"
+msgstr "Thêm luật"
+
+msgid "Add Template"
+msgstr "Thêm khung mẫu"
+
+msgid "Add Text"
+msgstr "Thêm chữ"
+
+msgid "Add Topic"
+msgstr "Thêm tiêu đề"
+
+msgid "Add User"
+msgstr "Thêm người dùng"
+
+msgid "Add a Language"
+msgstr "Thêm ngôn ngữ"
+
+msgid "Add a collaborator"
+msgstr "Thêm cộng tác viên"
+
+msgid "Add a custom form"
+msgstr "Thêm biểu mẫu tùy chọn"
+
+msgid "Add a form"
+msgstr "Thêm định dạng"
+
+msgid "Add a separate field for the extension"
+msgstr "Thêm thư mục riêng biệt để mở rộng"
+
+msgid "Add new custom form section"
+msgstr "Thêm lựa chọn định dạng tùy thích mới"
+
+msgid "Add to Organization"
+msgstr "Thêm tổ chức mới"
+
+msgid "Add to all tickets from this organization"
+msgstr "Thêm tất cả các thẻ từ tổ chức này"
+
+msgid "Additional File Type Filters"
+msgstr "Các bộ lọc định dạng file thêm"
+
+msgid "Addressee (To and Cc)"
+msgstr "Địa chỉ (To và Cc)"
+
+msgid "Admin"
+msgstr "Admin"
+
+msgid "Admin Dashboard"
+msgstr "Bảng điều khiển của Admin"
+
+msgid "Admin Email"
+msgstr "Email admin"
+
+msgid "Admin Notes"
+msgstr "Ghi chú của admin"
+
+msgid "Admin Panel"
+msgstr "Kênh admin"
+
+msgid "Admin User"
+msgstr "Người dùng admin"
+
+msgid "Admin's Email Address"
+msgstr "Địa chỉ email của admin"
+
+msgid "Admin's first name"
+msgstr "Tên của admin"
+
+msgid "Admin's last name"
+msgstr "Họ của admin"
+
+msgid "Admin's login name. Must be at least three (3) characters."
+msgstr "Tên đăng nhập của admin. Ít nhất 3 kí tự."
+
+msgid "Admin's personal email address. Must be different from system's default email."
+msgstr "Địa chỉ email cá nhân của admin. Phải khác với email mặc định của hệ thống."
+
+msgid "Administratively Locked"
+msgstr "Bị khóa hành chính"
+
+msgid "Administrator"
+msgstr "Quản trị viên"
+
+msgid "Advanced"
+msgstr "Nâng cao"
+
+msgid "Advanced Search"
+msgstr "Tìm kiếm nâng cao"
+
+msgid "Advanced Ticket Search"
+msgstr "Tìm kiếm lệnh nâng cao"
+
+msgid "After %d month"
+msgid_plural "After %d months"
+msgstr[0] "Sau %d tháng"
+
+msgid "Agent"
+msgstr "Nhân viên"
+
+msgid "Agent Assigned"
+msgstr "nhân viên được chỉ định"
+
+msgid "Agent Dashboard"
+msgstr "Bảng điều khiển nhân viên"
+
+msgid "Agent Directory"
+msgstr "Thư mục nhân viên "
+
+msgid "Agent Excessive Logins"
+msgstr "Lần đăng nhập tối đa của nhân viên"
+
+msgid "Agent Identity Masking"
+msgstr "Nhận dạng nhân viên"
+
+msgid "Agent Login"
+msgstr "Đăng nhập nhân viên"
+
+msgid "Agent Maximum File Size"
+msgstr "Dung lượng file tối đa của nhân viên"
+
+msgid "Agent Panel"
+msgstr "Kênh nhân viên"
+
+msgid "Agent Password Reset"
+msgstr "Cài đặt lại mật khẩu của nhân viên"
+
+msgid "Agent Session Timeout"
+msgstr "Thời gian tạm ngưng của nhân viên"
+
+msgid "Agent Settings and Options"
+msgstr "Cấu hìn và Tùy chọn Nhân viên"
+
+msgid "Agent Welcome Email"
+msgstr "Email chào mừng nhân viên"
+
+msgid "Agent assigning the ticket"
+msgstr "Nhân viên đang chỉ định lệnh"
+
+msgid "Agent has access to the admin panel"
+msgstr "Nhân viên đã truy cập vào trang quản trị"
+
+msgid "Agent is unavailable for assignment"
+msgstr "Nhân viên không khả thi cho nhiệm vụ"
+
+msgid "Agent logout"
+msgstr "Nhân viên đăng xuất"
+
+msgid "Agent name"
+msgstr "Tên Nhân viên"
+
+msgid "Agent performing the assignment"
+msgstr "Nhân viên thực hiện tác vụ"
+
+msgid "Agent posting the note or response"
+msgstr "Nhân viên gửi ghi chú hoặc phản hồi"
+
+msgid "Agent will have access to tickets assigned to a team they belong to regardless of the ticket's department. Alerts can be enabled for each associated team."
+msgstr "Nhân viên sẽ được truy cập vào thẻ được gán đến đội ngũ mà họ thuộc về bất kể thẻ của phòng ban nào. Cảnh báo có thể kích hoạt cho mỗi đội liên quan."
+
+msgid "Agent's ticket view link"
+msgstr "Link xem yêu cầu của nhân viên"
+
+msgid "Agents"
+msgstr "Nhân viên"
+
+msgid "Agents (%d)"
+msgstr "Nhân viên (%d)"
+
+msgid "Agents Settings"
+msgstr "Cấu hình Nhân viên"
+
+msgid "Alert"
+msgstr "Cảnh báo"
+
+msgid "Alert sent out to Agents when internal activity such as an internal note or an agent reply is appended to a ticket."
+msgstr "Cảnh báo gửi ra ngoài cho nhân viên khi các hoạt động nội bộ như ghi chú nội bộ hoặc một nhân biên trả lời yêu cầu."
+
+msgid "Alert sent to agents on stale or overdue task."
+msgstr "Gửi cảnh báo cho nhân viên khi tác vụ lỗi thời hoặc quá hạn."
+
+msgid "Alert sent to agents on stale or overdue tickets."
+msgstr "Cảnh báo được gửi đến nhân viên trên lệnh cũ hoặc quá hạn."
+
+msgid "Alert sent to agents on task assignment."
+msgstr "Cảnh báo được gửi đến nhân viên khi có công việc chỉ định."
+
+msgid "Alert sent to agents on task transfer."
+msgstr "Thông báo gửi cho nhân viên khi chuyển giao tác vụ."
+
+msgid "Alert sent to agents on ticket assignment."
+msgstr "Cảnh báo được gửi đến nhân viên khi có công việc chỉ định."
+
+msgid "Alert sent to agents on ticket transfer."
+msgstr "Cảnh báo được gửi đến nhân viên khi chuyển giao lệnh."
+
+msgid "Alert sent to agents, if enabled, on new task."
+msgstr "Cảnh báo gửi nhân viên, nếu kích hoạt, trên tác vụ mới."
+
+msgid "Alert sent to agents, if enabled, on new ticket."
+msgstr "Cảnh báo được gửi cho nhân viên khi có lệnh mới."
+
+msgid "Alert sent to agents, if enabled, when user replies to an existing ticket."
+msgstr "Cảnh báo được gửi đến nhân viên khi người dùng trả lời tin trước đó."
+
+msgid "Alert sent to selected agents, if enabled, on new activity."
+msgstr "Cảnh báo gửi nhân viên, nếu kích hoạt, trên tác vụ mới."
+
+msgid "Alerts"
+msgstr "Thông báo"
+
+msgid "Alerts &amp; Notices"
+msgstr "Thông báo &amp; Cảnh báo"
+
+msgid "Alerts and Notices"
+msgstr "Cảnh báo và Chú thích"
+
+msgid "All"
+msgstr "Tất cả"
+
+msgid "All Actions"
+msgstr "Tất cả các chức năng"
+
+msgid "All Active Policies"
+msgstr "Tất cả chính sách đang hoạt động"
+
+msgid "All Categories"
+msgstr "Tất cả các hạng mục"
+
+msgid "All Departments"
+msgstr "Tất cả các phòng ban"
+
+msgid "All Help Topics"
+msgstr "Tất cả các chủ đề trợ giúp"
+
+msgid "All Tasks (%s)"
+msgstr "Tất cả tác vụ (%s)"
+
+msgid "All Teams"
+msgstr "Tất cả các đội"
+
+msgid "All Tickets"
+msgstr "Tất cả các lệnh"
+
+msgid "All Topics"
+msgstr "Tất cả chủ đề"
+
+msgid "All logs"
+msgstr "Tất cả các bản ghi"
+
+msgid "All members see all tickets"
+msgstr "Tất cả thành viên xem thẻ"
+
+msgid "Allow External Images"
+msgstr "Cho phép sử dụng hình ảnh ngoài"
+
+msgid "Allow Future Dates"
+msgstr "Cho phép chọn ngày trước"
+
+msgid "Allow HTML input in this box"
+msgstr "Cho phép nhập HTML"
+
+msgid "Allow Password Resets"
+msgstr "Cho phép đặt lại mật khẩu"
+
+msgid "Allow Reopen"
+msgstr "Cho phép mở lại"
+
+msgid "Allow entries into the future"
+msgstr "Cho phép đăng trước"
+
+msgid "Allow multiple selections"
+msgstr "Cho phép lựa chọn nhiều mục"
+
+msgid "Allow tickets on this status to be reopened by end users"
+msgstr "Cho phép các lệnh trong trạng thái hiện tại được mở lại bởi người dùng cuối cùng"
+
+msgid "Alphabetical"
+msgstr "Thự tự bảng chữ cái"
+
+msgid "Alphabetical (Reversed)"
+msgstr "Thứ tự bảng chữ cái (Ngược lại)"
+
+msgid "Alphabetically"
+msgstr "Theo thứ tự ABC"
+
+msgid "Already in use system email"
+msgstr "Đã tồn tại trong hệ thống email"
+
+msgid "Already in-use as system email"
+msgstr "Đã được sử dụng như Hệ thống email"
+
+msgid "An access link will be emailed to you."
+msgstr "Link truy cập sẽ được gửi về email."
+
+msgid "Annotate"
+msgstr "Ghi chú"
+
+msgid "Answer"
+msgstr "Trả lời"
+
+msgid "Answered"
+msgstr "Đã trả lời"
+
+msgid "Any"
+msgstr "Bất kì"
+
+msgid "Append"
+msgstr "Thêm"
+
+msgid "Applications"
+msgstr "ứng dụng"
+
+msgid "Applied cleanup script %s"
+msgstr "Áp dụng sửa lại kịch bản %s"
+
+msgid "Apply"
+msgstr "Áp dụng"
+
+msgid "Applying updates to database stream: %s"
+msgstr "Áp dụng cập nhật tới dòng CSDL: %s"
+
+msgid "Archive"
+msgstr "Đạt được"
+
+msgid "Archived"
+msgstr "Đã lưu trữ"
+
+msgid "Are you sure want to <b>disable</b> %s?"
+msgstr "Chắc chắn muốn <b>vô hiệu</b> %s?"
+
+msgid "Are you sure want to <b>enable</b> %s?"
+msgstr "Chắc chắn muốn <b>kích hoạt</b> %s?"
+
+msgid "Are you sure want to flag the selected tasks as <font color=\"red\"><b>overdue</b></font>?"
+msgstr "Chắc chắn gắn cờ <font color=\"red\"><b>quá hạn</b></font> cho tác vụ được chọn?"
+
+msgid "Are you sure you want to <b>REMOVE</b> %1$s from <strong>%2$s</strong>?"
+msgstr "Bạn có chắc muốn<b> bỏ</b>%1$s từ<strong>%2$s</strong>?"
+
+msgid "Are you sure you want to <b>ban</b> %s?"
+msgstr "Bạn có chắc muốn <b>cấm</b>%s?"
+
+msgid "Are you sure you want to <b>change</b> ticket owner to %s?"
+msgstr "Bạn có chắc muốn <b>thay đổi</b> chủ sở hữu phiếu yêu cầu cho %s?"
+
+msgid "Are you sure you want to <b>disable</b> %s?"
+msgstr "Bạn có chắc chắn muốn <b>vô hiệu hoá</b>%s?"
+
+msgid "Are you sure you want to <b>disable</b> (lock) %s?"
+msgstr "Bạn có chắc muốn <b>vô hiệu hóa</b>( khóa) %s?"
+
+msgid "Are you sure you want to <b>enable</b> %s?"
+msgstr "Bạn có chắc muốn <b>kích hoạt</b> %s?"
+
+msgid "Are you sure you want to <b>enable</b> (unlock) %s?"
+msgstr "Bạn có chắc muốn<b>kích hoạt</b>( không khóa) %s?"
+
+msgid "Are you sure you want to <b>remove</b> %s from ban list?"
+msgstr "Bạn có chắc muốn <b>chuyển nó khỏi</b>%s danh sách cấm?"
+
+msgid "Are you sure you want to <b>unassign</b> ticket from <b>%s</b>?"
+msgstr " Bạn có chắc muốn<b>tái chỉ định</b>thẻ từ<b>%s</b>?"
+
+msgid "Are you sure you want to CLAIM %s?"
+msgstr "Bạn xác nhận gửi yêu cầu %s?"
+
+msgid "Are you sure you want to DELETE %s?"
+msgstr "Bạn có chắc chắn muốn Xóa %s?"
+
+msgid "Are you sure you want to change the user's organization?"
+msgstr "Bạn có chắc bạn muốn thay đổi tổ chức của người dùng không?"
+
+msgid "Are you sure you want to flag the ticket as <b>answered</b>?"
+msgstr "Bạn có chắc muốn đánh dấu thẻ là <b> đã trả lời </b>?"
+
+msgid "Are you sure you want to flag the ticket as <b>unanswered</b>?"
+msgstr "Bạn có chắc muốn đánh dấu thẻ là <b> chưa trả lời </b>?"
+
+msgid "Are you sure you want to flag the ticket as <font color=\"red\"><b>overdue</b></font>?"
+msgstr "Bạn có chắc muốn đánh dấu thẻ là <font color=\"red\"> quá hạn</b></font>?"
+
+msgid "Are you sure you want to leave? Any changes or info you've entered will be discarded!"
+msgstr "Bạn có chắc muốn từ bỏ? Bất kì thay đổi hoặc thông tin nào bạn nhập vào sẽ bị xóa!"
+
+msgid "Are you sure you want to make %s <b>private</b> (internal)?"
+msgstr "Bạn có chắc muốn tạo %s<b> riêng tư</b>?"
+
+msgid "Are you sure you want to make %s <b>public</b>?"
+msgstr "Bạn có chắc chắn muốn tạo %s<b> công khai</b>?"
+
+msgid "Are you sure you want to remove this attachment?"
+msgstr "Bạn có chắc muốn rời phần đính kèm này không?"
+
+msgid "Are you sure you want to send a <b>Password Reset Link</b> to <em> %s </em>?"
+msgstr "Bạn có chắc muốn gửi <b>link cài đặt lại mật khẩu </b> tới<em>%s</em>?"
+
+msgid "Are you sure you want to send an <b>Account Activation Link</b> to <em> %s </em>?"
+msgstr "Bạn có chắc muốn gửi <b> link kích hoạt tài khoản </b> tới <em>%s</em>?"
+
+msgid "Article Content"
+msgstr "Nội dung chuyên đề"
+
+msgid "Ascending"
+msgstr "Tăng dần"
+
+msgid "Assign"
+msgstr "Chỉ định"
+
+msgid "Assign Agent"
+msgstr "Chỉ định Nhân viên"
+
+msgid "Assign Tasks"
+msgstr "Tác vụ được gán"
+
+msgid "Assign Team"
+msgstr "Chỉ định Nhóm"
+
+msgid "Assign To"
+msgstr "Chỉ định cho"
+
+msgid "Assign tickets from this organization to the <em>Account Manager</em>"
+msgstr "Chỉ định thẻ từ tổ chức này tới <em> Quản lý tài khoản </em>"
+
+msgid "Assign to Agent"
+msgstr "Chỉ định Nhân viên"
+
+msgid "Assign to Team"
+msgstr "Chỉ định Nhóm"
+
+msgid "Assign/transfer comments"
+msgstr "Phân công/chuyển giao các bình luận"
+
+msgid "Assigned"
+msgstr "Chỉ định"
+
+msgid "Assigned Agent"
+msgstr "Nhân viên được chỉ định"
+
+msgid "Assigned Agent / Team"
+msgstr "Nhân viên/ Đội ngũ được chỉ định"
+
+msgid "Assigned Tasks"
+msgstr "Tác vụ được gán"
+
+msgid "Assigned Teams"
+msgstr "Các nhóm đã được chỉ định"
+
+msgid "Assigned To"
+msgstr "Phân công"
+
+msgid "Assigned/closing agent"
+msgstr "Chuyển nhượng/Kết thúc nhân viên"
+
+msgid "Assigned/closing team"
+msgstr "Chuyển nhượng/kết thúc nhóm"
+
+msgid "Assignee"
+msgstr "Người được ủy quyền"
+
+msgid "Assignee changed by <b>{somebody}</b> to <strong>{assignees}</strong> {timestamp}"
+msgstr "Người nhận thay đổi bởi <b>{somebody}</b> sang<strong>{assignees}</strong> {timestamp}"
+
+msgid "Assignee selection required"
+msgstr "Phải chọn người nhận yêu cầu"
+
+msgid "Assignment Alert"
+msgstr "Cảnh báo chỉ định lệnh"
+
+msgid "At least one Topic must be Active"
+msgstr "Ít nhất một chủ đề hoạt động"
+
+msgid "At least one Topic must be Public"
+msgstr "Ít nhất một chủ đề phải được Công khai"
+
+msgid "Attach Canned Response"
+msgstr "Đính kèm phản hồi định sẵn"
+
+msgid "Attached files"
+msgstr "Tệp đính kèm"
+
+msgid "Attachment Count"
+msgstr "Số lượng tệp đính kèm"
+
+msgid "Attachments"
+msgstr "đính kèm"
+
+msgid "Attachments (%d)"
+msgstr "Tập tin đính kèm (%d)"
+
+msgid "Attachments Storage and Settings"
+msgstr "Lưu trữ đính kèm và Cài đặt"
+
+msgid "Attachments for %s"
+msgstr "Đính kèm cho %s"
+
+msgid "Attempts"
+msgstr "Nỗ lực"
+
+msgid "Auth. token used for auto-login"
+msgstr "Xác thực mã thông báo được sử dụng cho việc đăng nhập tự động"
+
+msgid "Authentication"
+msgstr "Xác thực"
+
+msgid "Authentication Backend"
+msgstr "Phụ trợ xác thực"
+
+msgid "Authentication Required"
+msgstr "Yêu cầu đăng nhập để xác thực tài khoản"
+
+msgid "Authentication Settings"
+msgstr "Cấu hình xác thực"
+
+msgid "Authentication Sources"
+msgstr "Nguồn xác thực"
+
+msgid "Authentication Token"
+msgstr "Mã xác thực"
+
+msgid "Authentication and Registration Templates &amp; Pages"
+msgstr "Trang mẫu xác thực và đăng ký"
+
+msgid "Authentication backend does not support password updates"
+msgstr "Hệ thống xác thực không hỗ trợ đổi mật khẩu"
+
+msgid "Author"
+msgstr "Tác giả"
+
+msgid "Auto Add Members From"
+msgstr "Tự động thêm các thành viên từ"
+
+msgid "Auto Cron"
+msgstr "Auto Cron"
+
+msgid "Auto Detect"
+msgstr "Tự nhận dạng"
+
+msgid "Auto Refresh Rate"
+msgstr "Tỷ lệ tự động Refresh trang"
+
+msgid "Auto-Assignment"
+msgstr "Tự động chỉ định"
+
+msgid "Auto-Response"
+msgstr "Tự động phản hồi"
+
+msgid "Auto-Response Email"
+msgstr "Email phản hồi tự động"
+
+msgid "Auto-assign To"
+msgstr "Tự động chỉ định tới"
+
+msgid "Automated Collaboration"
+msgstr "Tự động hợp tác"
+
+msgid "Automatically add collaborators from email fields"
+msgstr "Tự động thêm cộng tác viên từ trường email"
+
+msgid "Autoresponder"
+msgstr "Tự động trả lời"
+
+msgid "Autoresponder Settings"
+msgstr "Chế độ phản hồi tự động"
+
+msgid "Autoresponse sent to user, if enabled, on new ticket."
+msgstr "Tự động trả lời cho người dùng trên lệnh mới."
+
+msgid "Avatar"
+msgstr "Hình đại diện"
+
+msgid "Avatar Source"
+msgstr "Nguồn Hình đại diện"
+
+msgid "Back To Index"
+msgstr "Trở lại chỉ mục"
+
+msgid "Back up the current database if you haven't done so already."
+msgstr "Sao lưu CSDL hiện tại nếu bạn vẫn chưa sao lưu."
+
+msgid "Backend"
+msgstr "Trang quản trị"
+
+msgid "Backtrace"
+msgstr "Vết lùi"
+
+msgid "Bad data. Expected: %s"
+msgstr "Dữ liệu lỗi. Hi vọng:%s"
+
+msgid "Bad prefix. Must have underscore (_) at the end. e.g 'ost_'"
+msgstr "Tiền tố không đúng. Phải có gạch dưới ở cuối. VD 'ost_'"
+
+msgid "Bad username"
+msgstr "Tên người dùng không đúng"
+
+msgid "Ban Email <%s>"
+msgstr "Cấm email<%s>"
+
+msgid "Ban New Email"
+msgstr "Cấm email mới"
+
+msgid "Ban Status"
+msgstr "Trạng tái cấm"
+
+msgid "Banlist"
+msgstr "Danh sách cấm"
+
+msgid "Banned Email Addresses"
+msgstr "Địa chỉ Email bị Cấm"
+
+msgid "Banned Emails"
+msgstr "Email bị cấm"
+
+msgid "Base Variables"
+msgstr "Các biến số cơ bản"
+
+msgid "Basic Fields"
+msgstr "Tệp chung"
+
+msgid "Basic Information"
+msgstr "Thông tin cơ bản"
+
+msgid "Basic Installation Completed"
+msgstr "Cài đặt cơ sở hoàn thành"
+
+msgid "Basic Ticket Information"
+msgstr "Thông tin thẻ cơ bản"
+
+msgid "Be liberal, they're internal"
+msgstr "Tự do, nội bộ"
+
+msgid "Be patient. The upgrade process will take a couple of seconds."
+msgstr "Hãy kiên nhẫn. Quá trình nâng cấp sẽ mất vài giây."
+
+msgid "Before we begin, we'll check your server configuration to make sure you meet the minimum requirements to run the latest version of osTicket."
+msgstr "Trước khi bắt đầu, chúng tôi sẽ kiểm tra cấu hình server của bạn để chắc chắn nó đáp ứng các yêu cầu chạy phiên bản mới nhất của osTicket."
+
+msgid "Below is a summary of the database patches to be applied."
+msgstr "Bên dưới là bản tổng kết việc áp dụng vá lỗi CSDL."
+
+msgid "Below, you'll find some useful links regarding your installation."
+msgstr "Bên dưới, bạn sẽ thấy một số link hữu ích liên quan đến cài đặt của bạn."
+
+msgid "Between"
+msgstr "Giữa"
+
+msgid "Bind Agent Session to IP"
+msgstr "Nối thời gian giao dịch của nhân viên tới IP"
+
+msgid "Bring Forward"
+msgstr "Mang ra trước"
+
+msgid "Bro, not sure how you got here!"
+msgstr "Không thể biết được làm cách nào mà bạn đến được đây nữa!"
+
+msgid "Built"
+msgstr "Đã xây dựng"
+
+msgid "Built-In"
+msgstr "Có sẵn"
+
+msgid "Built-in Forms"
+msgstr "Định dạng đã được xây dựng"
+
+msgid "CAPTCHA Text"
+msgstr "Nhận dạng văn bản"
+
+msgid "CLI"
+msgstr "CLI"
+
+msgid "Can Create Tickets <em>(XML/JSON/EMAIL)</em>"
+msgstr "Tạo lệnh <em>(XML/JSON/EMAIL)</em>"
+
+msgid "Can Execute Cron"
+msgstr "có thể thực hiện định kì"
+
+msgid "Cancel"
+msgstr "Hủy bỏ"
+
+msgid "Cancel Changes"
+msgstr "hủy thay đổi"
+
+msgid "Canned Attachments"
+msgstr "Thư mục đính kèm trước"
+
+msgid "Canned Auto-reply sent to user on new ticket, based on filter matches. Overwrites \"normal\" auto-response."
+msgstr "Tự động phản hồi của người dùng dựa trên việc khớp bộ lọc. Tự động phản hồi ghi đè là 'thông thường'. "
+
+msgid "Canned Response"
+msgstr "Phản hồi trước"
+
+msgid "Canned Responses"
+msgstr "Phản hồi trước"
+
+msgid "Canned response is in use by email filter(s)"
+msgstr "Phản hồi định sẵn được dùng bằng bộ lọc email"
+
+msgid "Canned response settings"
+msgstr "cài đặt phản hồi định sẵn"
+
+msgid "Cannot compile this regular expression"
+msgstr "Không thể biên soạn diễn đạt này"
+
+msgid "Categories"
+msgstr "các hạng mục"
+
+msgid "Category"
+msgstr "Danh mục"
+
+msgid "Category Description"
+msgstr "Miêu tả loại"
+
+msgid "Category Information"
+msgstr "Thông tin danh mục"
+
+msgid "Category Listing"
+msgstr "Danh sách loại"
+
+msgid "Category Name"
+msgstr "Tên loại"
+
+msgid "Category Type"
+msgstr "Các loại"
+
+msgid "Category already exists"
+msgstr "Danh mục đã tồn tại"
+
+msgid "Category description is required"
+msgstr "Yêu cầu mô tả danh mục"
+
+msgid "Category does not have FAQs"
+msgstr "Loại không có FAQs"
+
+msgid "Category is required"
+msgstr "yêu cầu danh mục"
+
+msgid "Category name is required"
+msgstr "Yêu cầu danh mục tên"
+
+msgid "Change"
+msgstr "Thay đổi"
+
+msgid "Change Department"
+msgstr "Thay đổi phòng ban"
+
+msgid "Change Owner"
+msgstr "Thay đổi người sở hữu"
+
+msgid "Change Password"
+msgstr "Thay mật khẩu"
+
+msgid "Change Primary Department"
+msgstr "Thay bộ phận chính"
+
+msgid "Change Status"
+msgstr "Thay đổi tình trạng"
+
+msgid "Change Status &mdash; %1$d %2$s selected"
+msgstr "Thay đổi trạng thái &mdash; %1$d %2$s được chọn"
+
+msgid "Change Tasks Status"
+msgstr "Thay đổi trạng thái tác vụ"
+
+msgid "Change Tickets Ownership"
+msgstr "Thay đổi quyền sở hữu thẻ"
+
+msgid "Change Tickets Status"
+msgstr "Sửa trạng thái Thẻ"
+
+msgid "Change User"
+msgstr "Thay đổi người dùng"
+
+msgid "Change permission of ost-config.php to remove write access as shown below."
+msgstr "Thay đổi quyền cấp phép với ost-config.php để loại bỏ quyền truy cập viết như trên."
+
+msgid "Change the primary department and primary role of the selected agents"
+msgstr "Thay đổi phòng ban và vai trò chính của nhân viên được chọn"
+
+msgid "Change user for ticket #%s"
+msgstr "Thay đổi người dùng cho lệnh #%s"
+
+msgid "Check Ticket Status"
+msgstr "Kiểm tra tình trạng Yêu cầu "
+
+msgid "Check applicable API services enabled for the key."
+msgstr "kiểm tra key kích hoat dịch vụ API."
+
+msgid "Check one or more"
+msgstr "Kiểm tra 1 hoặc hơn thế"
+
+msgid "Checkbox"
+msgstr "Nơi kiểm tra"
+
+msgid "Choices"
+msgstr "Các lựa chọn"
+
+msgid "Choose maximum size of a single file uploaded to this field"
+msgstr "Chọn kích thước lớn nhất cho một file đăng tải trong thư mục hiện tại"
+
+msgid "Claim"
+msgstr "Yêu cầu"
+
+msgid "Claim on Response"
+msgstr "Yêu cầu phản hồi"
+
+msgid "Cleaning up!..."
+msgstr "Làm sạch!..."
+
+msgid "Clear all filters and sort"
+msgstr "Xóa lọc và sắp xếp"
+
+msgid "Click on the category to browse FAQs or manage its existing FAQs."
+msgstr "Nhân vào loại để duyệt FAQ hoặc quản lý FAQ hiện có."
+
+msgid "Click on the category to browse FAQs."
+msgstr "Chọn thư mục cho trình duyệt FAQs."
+
+msgid "Click on the file, select change permission, and then giving all permissions to the file."
+msgstr "Nhấn vào file, chọn thay đổi quyền cho phép và sau đó bạn sẽ nhận được quyền dùng file."
+
+msgid "Click on the file, select change permission, and then remove write access."
+msgstr "Nhấn vào file, chọn quyền cho phép thay đổi, sau đó di rời quyền truy cập viết."
+
+msgid "Click on the title to edit."
+msgstr "Nhấn vào tiêu đề để chỉnh sửa."
+
+msgid "Click to create a new note"
+msgstr "Nhấn để tạo ghi chú mới"
+
+msgid "Clicking <strong>Save Changes</strong> will permanently delete data associated with the deleted forms"
+msgstr "Nhấn <strong> Lưu thay đổi </strong> sẽ vĩnh viễn xóa dữ liệu liên quan đến các định dạng đã xóa"
+
+msgid "Client"
+msgstr "Khách hàng"
+
+msgid "Client Quick Access"
+msgstr "Truy câp nhanh khách hàng"
+
+msgid "Client interface is disabled and ONLY admins can access staff control panel."
+msgstr "Giao diện khách hàng bị vô hiệu hóa và chỉ admin mới có thể truy cập vào kênh điều khiển nhân viên."
+
+msgid "Clone an existing agent"
+msgstr "Nhân đôi nhân viên hiện có"
+
+msgid "Clone an existing role"
+msgstr "Nhân bản vai trò có sẵn"
+
+msgid "Close"
+msgstr "Kết thúc"
+
+msgid "Close Date"
+msgstr "Ngày kết thúc"
+
+msgid "Close Task #%s"
+msgstr "Đóng Tác vụ #%s"
+
+msgid "Closed"
+msgstr "Đã đóng"
+
+msgid "Closed By"
+msgstr "Kết thúc bởi"
+
+msgid "Closed Date"
+msgstr "Ngày kết thúc"
+
+msgid "Closed Tickets"
+msgstr "các lệnh đóng/kín"
+
+msgid "Closed by <b>{somebody}</b> with status of {<TicketStatus>data.status} {timestamp}"
+msgstr "Được đóng bởi <b>{somebody}</b> với trạng thái {<TicketStatus>data.status} {timestamp}"
+
+msgid "Closed by <b>{somebody}</b> {timestamp}"
+msgstr "Đóng bởi <b>{somebody}</b> {timestamp}"
+
+msgid "Collaborator"
+msgstr "Đồng nghiệp"
+
+msgid "Collaborators"
+msgstr "Cộng tác viên"
+
+msgid "Collaborators (%d)"
+msgstr "Cộng tác viên (%d)"
+
+msgid "Collaborators for {<Organization>data.org} organization added"
+msgstr "Cộng tác viên cho {<Organization>data.org} thêm vào"
+
+msgid "Collision Avoidance Duration"
+msgstr "Khoảng tránh xung đột"
+
+msgid "Commercial Support Available"
+msgstr "Hỗ trợ thương mại có sẵn"
+
+msgid "Common Attachments"
+msgstr "Đính kèm dùng chung"
+
+msgid "Communication"
+msgstr "Liên lạc"
+
+msgid "Company"
+msgstr "Công ty"
+
+msgid "Company Information"
+msgstr "Thông tin công ty"
+
+msgid "Company Profile"
+msgstr "Hồ sơ công ty"
+
+msgid "Complete the form below and then click Next to verify the setup"
+msgstr "Hoàn thành biểu mẫu phía trên và bấm Tiếp tục để xác nhận cài đặt"
+
+msgid "Complete the form below to add a new organization."
+msgstr "Hoàn thành bảng biểu bên dưới để thêm một tổ chức mới."
+
+msgid "Complete the form below to create a user account for <b>%s</b>."
+msgstr "Hoàn thành bảng bên dưới để tạo một tài khoản người dùng cho <b>%s</b>."
+
+msgid "Completed"
+msgstr "Đã hoàn tất"
+
+msgid "Completed Tasks"
+msgstr "Tác vụ hoàn thành"
+
+msgid "Config"
+msgstr "Cấu hình"
+
+msgid "Config file permission"
+msgstr "Cấp phép file cấu hình"
+
+msgid "Config file rename required to continue!"
+msgstr "Bắt buộc đổi tên file cấu hình để tiếp tục!"
+
+msgid "Configuration file does NOT exist. Follow steps below to add one."
+msgstr "File cấu hình không tồn tại. Theo các bước say để thêm một file cấu hình."
+
+msgid "Configuration file is not writable"
+msgstr "File caias hình không thể viết được"
+
+msgid "Configuration file missing!"
+msgstr "File cấu hình bị mất!"
+
+msgid "Configuration file rename required!"
+msgstr "Tên file cấu hình được yêu cầu!"
+
+msgid "Configuration for deleted plugins CANNOT be recovered."
+msgstr "Cấu hình cho plugin đã xóa không thể được khôi phục."
+
+msgid "Configure Options"
+msgstr "Lựa chọn Cấu hình"
+
+msgid "Confirm New Password"
+msgstr "Xác nhận Mật khẩu Mới"
+
+msgid "Confirm Password"
+msgstr "Xác nhận mật khẩu"
+
+msgid "Confirm your current password and enter a new password to continue"
+msgstr "Xác nhận mật khẩu hiện tại và nhập mật khẩu mới để tiếp tục"
+
+msgid "Confirmation sent to user when a new message is appended to an existing ticket."
+msgstr "Xác nhận đã gửi người dùng khi tin nhắn mới xuất hiện trong mục đã tồn tại."
+
+msgid "Conflicts with system email above"
+msgstr "Xung đột với email hệ thống ở trên"
+
+msgid "Congratulations!"
+msgstr "Chúc mừng!"
+
+msgid "Congratulations! osTicket upgrade has been completed successfully."
+msgstr "Xin chúc mừng! Nâng cấp osTicket đã thành công."
+
+msgid "Contact Us"
+msgstr "Liên hệ"
+
+msgid "Contact admin for such access"
+msgstr "Liên hệ với quản lý về vấn đề quyền truy nhập"
+
+msgid "Contains"
+msgstr "Bao gồm"
+
+msgid "Content"
+msgstr "Nội dung"
+
+msgid "Continue"
+msgstr "Tiếp tục"
+
+msgid "Copy Paste"
+msgstr "Copy Paste"
+
+msgid "Copyright"
+msgstr "Bản quyền"
+
+msgid "Correct any errors below and try again"
+msgstr "Sửa các lỗi dưới đây và thử lại nhé tình yêu"
+
+msgid "Correct any errors below and try again."
+msgstr "Sửa các lỗi dưới đây và thử lại nhé bạn."
+
+msgid "Corresponding Role"
+msgstr "Vai trò liên quan"
+
+msgid "Could not find or read this file"
+msgstr "Không thể tìm thấy hay đọc thư mục"
+
+msgid "Cowardly refusing to remove or lock out the only active administrator"
+msgstr "Từ chối xóa hoặc khóa tài khoản quản trị duy nhất đang hoạt động"
+
+msgid "Cpanel"
+msgstr "Cpanel"
+
+msgid "Create"
+msgstr "Khởi tạo"
+
+msgid "Create Account"
+msgstr "Tạo tài khoản"
+
+msgid "Create Date"
+msgstr "Tạo ngày"
+
+msgid "Create Dept"
+msgstr "Tạo phòng ban"
+
+msgid "Create New Organization"
+msgstr "Tạo tổ chức mới"
+
+msgid "Create New Ticket"
+msgstr "Tạo lệnh mới"
+
+msgid "Create New User"
+msgstr "Tạo người dùng mới"
+
+msgid "Create Task"
+msgstr "Tạo tác vụ"
+
+msgid "Create Team"
+msgstr "Tạo nhóm"
+
+msgid "Create Ticket"
+msgstr "Gởi đi"
+
+msgid "Create a Password"
+msgstr "Tạo mật khẩu mới"
+
+msgid "Create an account"
+msgstr "Tạo tài khoản mới"
+
+msgid "Created"
+msgstr "Đã tạo"
+
+msgid "Created On"
+msgstr "Được tạo trên"
+
+msgid "Created by <b>{somebody}</b> {timestamp}"
+msgstr "Tạo bởi <b>{somebody}</b> {timestamp}"
+
+msgid "Cron Job"
+msgstr "Công việc định kì"
+
+msgid "Cron job executed"
+msgstr "Hoàn thành công việc định kì"
+
+msgid "Current Password"
+msgstr "Mật khẩu hiện tại"
+
+msgid "Current Status"
+msgstr "Tình trạng hiện tại"
+
+msgid "Current password is required"
+msgstr "Mật khẩu hiện thời được yêu cầu"
+
+msgid "Current ticket status (%s) does not allow the end user to reply."
+msgstr "Tình trạng thẻ hiện tại (%s) không cho phép người cùng đích trả lời."
+
+msgid "Currently locked by %s"
+msgstr "Đang khóa bởi %s"
+
+msgid "Currently selected user"
+msgstr "Người dùng đã chọn ở hiện tại"
+
+msgid "Custom"
+msgstr "Tùy thích"
+
+msgid "Custom (Regular Expression)"
+msgstr "Tùy chọn ( diễn đạt theo cách thông thường)"
+
+msgid "Custom Forms"
+msgstr "Định dạng tùy thích"
+
+msgid "Custom Lists"
+msgstr "Danh sách tùy thích"
+
+msgid "Custom lists are used to provide drop-down lists for custom forms."
+msgstr "Danh sách tùy thích được sử dụng để cung cấp danh sách thả xuống cho định dạng tùy thích."
+
+msgid "Customer Support System"
+msgstr "Hệ thống hỗ trợ khách hàng"
+
+msgid "DEBUG"
+msgstr "DEBUG"
+
+msgid "Dashboard"
+msgstr "Bảng điều khiển"
+
+msgid "Data Integrity"
+msgstr "Toàn vẹn dữ liệu"
+
+msgid "Data is required in this field in order to close the related ticket"
+msgstr "Dữ liệu được yêu cầu trên trường này để đóng thẻ liên quan"
+
+msgid "Database Information and Usage"
+msgstr "Thông tin CSDL và cách sử dụng"
+
+msgid "Database Settings"
+msgstr "Cài đặt CSDL"
+
+msgid "Database connection information"
+msgstr "Thông tin kết nối CSDL"
+
+msgid "Database doesn't exist"
+msgstr "CSDL không tồn tại"
+
+msgid "Database name required"
+msgstr "Tên CSDL bắt buộc"
+
+msgid "Date"
+msgstr "Ngày"
+
+msgid "Date Added"
+msgstr "Thêm dữ liệu"
+
+msgid "Date Closed"
+msgstr "Ngày đóng"
+
+msgid "Date Created"
+msgstr "Ngày tạo"
+
+msgid "Date Format"
+msgstr "Định dạng theo ngày"
+
+msgid "Date Installed"
+msgstr "Ngày đã cài đặt"
+
+msgid "Date and Time"
+msgstr "Ngày giờ"
+
+msgid "Date and Time Format"
+msgstr "Định dạng theo ngày và giờ"
+
+msgid "Date and Time Options"
+msgstr "Lựa chọn ngày và giờ"
+
+msgid "Date created"
+msgstr "Ngày tạo ra"
+
+msgid "Date format is required"
+msgstr "Yêu cầu định dạng ngày"
+
+msgid "Datetime format is required"
+msgstr "Yêu cầu định dạng kiểu ngày giờ"
+
+msgid "Day, Date and Time Format"
+msgstr "Định dạng theo ngày, giờ"
+
+msgid "Day, Datetime format is required"
+msgstr "Ngày, Yêu cầu định dạng ngày giờ"
+
+msgid "Debug logs"
+msgstr "Các bản ghi nhớ lỗi"
+
+msgid "Default"
+msgstr "Mặc định"
+
+msgid "Default 2FA"
+msgstr "Mặc định Xác thực 2 yếu tố"
+
+msgid "Default Alert Email"
+msgstr "Email cảnh báo mặc định"
+
+msgid "Default Basic Policy"
+msgstr "Chính sách mặt định"
+
+msgid "Default Department"
+msgstr "Phòng ban mặc định"
+
+msgid "Default Department is required"
+msgstr "Yêu cầu Phòng ban mặc định"
+
+msgid "Default Email"
+msgstr "Email mặc định"
+
+msgid "Default From Name"
+msgstr "Tên mặc định"
+
+msgid "Default Help Topic"
+msgstr "Tiêu đề trợ giúp mặc định"
+
+msgid "Default Locale"
+msgstr "Địa điểm mặc định"
+
+msgid "Default Log Level"
+msgstr "Mức độ đăng nhập mặc định"
+
+msgid "Default MTA"
+msgstr "MTA mặc định"
+
+msgid "Default Page Size"
+msgstr "Kích thước trang mặc định"
+
+msgid "Default Paper Size"
+msgstr "Kích thước trang giấy mặc định"
+
+msgid "Default Priority"
+msgstr "Quyền ưu tiên mặc định"
+
+msgid "Default SLA"
+msgstr "Mặc định SLA"
+
+msgid "Default Signature"
+msgstr "Chữ ký mặc định"
+
+msgid "Default Status"
+msgstr "Tình trạng mặc định"
+
+msgid "Default System Email"
+msgstr "Hệ thống Email mặc định"
+
+msgid "Default Task Number Format"
+msgstr "Định dạng số tác vụ mặc định"
+
+msgid "Default Task Number Sequence"
+msgstr "Chuỗi số tác vụ mặc định"
+
+msgid "Default Template Set"
+msgstr "Bộ khung mặc định"
+
+msgid "Default Thank-You Page"
+msgstr "Trang cảm ơn mặc định"
+
+msgid "Default Ticket Number Format"
+msgstr "Định dạng số thẻ mặc định"
+
+msgid "Default Ticket Number Sequence"
+msgstr "Trình tự số thẻ mặc định"
+
+msgid "Default Time Zone"
+msgstr "Khung giờ mặc định"
+
+msgid "Default Timezone is required"
+msgstr "Yêu cầu định dạng thời gian mặc định"
+
+msgid "Default email address"
+msgstr "Địa chỉ thư điện tử mặc định"
+
+msgid "Default email address e.g support@yourcompany.com - you can add more later!"
+msgstr "Địa chỉ email mặc định VD support@yourcompany.com- bạn có thể thêm nhiều địa chỉ hơn sau này!"
+
+msgid "Default email address of ticket owner"
+msgstr "Địa chỉ email mặc định của chủ thẻ"
+
+msgid "Default email is required"
+msgstr "yêu cầu email mặc định"
+
+msgid "Default email only applies to outgoing emails without SMTP setting."
+msgstr "Thư mặc định chỉ áp dụng cho thư đi mà không cài đặt SMTP."
+
+msgid "Default help topic must be set to active"
+msgstr "Chủ đề trợ giúp mặc định phải hoạt động"
+
+msgid "Default selection for this field"
+msgstr "Chọn mặc định cho Field"
+
+msgid "Definition"
+msgstr "Định nghĩa"
+
+msgid "Delete"
+msgstr "xóa"
+
+msgid "Delete %1$s %2$s %3$s and any associated attachments and data."
+msgstr "Xóa %1$s%2$s%3$s và bất kì các dữ liệu hay file đính kèm nào liên quan."
+
+msgid "Delete %s"
+msgstr "Xóa%s"
+
+msgid "Delete Category"
+msgstr "Xóa loại"
+
+msgid "Delete Draft"
+msgstr "Xóa nháp"
+
+msgid "Delete FAQ"
+msgstr "Xóa FAQ"
+
+msgid "Delete Organization"
+msgstr "Xóa tổ chức"
+
+msgid "Delete Selected Entries"
+msgstr "Xóa các thông tin đã nhập"
+
+msgid "Delete Tasks"
+msgstr "Tác vụ đã xóa"
+
+msgid "Delete Ticket"
+msgstr "Xóa thẻ"
+
+msgid "Delete User"
+msgstr "Xóa người dùng"
+
+msgid "Delete emails"
+msgstr "Xóa email"
+
+msgid "Deleted"
+msgstr "Đã xóa"
+
+msgid "Deleted data CANNOT be recovered, including any associated FAQs."
+msgstr "Xóa dữ liệu không thể hồi phục bao gồm tất cả vấn đề liên quan đến FAQs."
+
+msgid "Deleted data CANNOT be recovered, including any associated attachments."
+msgstr "Xóa lệnh Không thể phục hồi, bao gồm bất kì đính kèm nào."
+
+msgid "Deleted data CANNOT be recovered, including any associated rules."
+msgstr "Dữ liệu đã xóa không thể được khôi phục, bao gồm bất kì quy tắc liên quan nào."
+
+msgid "Deleted data CANNOT be recovered."
+msgstr "Xóa dữ liệu sẽ không thể khôi phục được."
+
+msgid "Deleted organization CANNOT be recovered"
+msgstr "Xóa tổ chức không thể được khổi phục"
+
+msgid "Deleted roles CANNOT be recovered."
+msgstr "Xóa dữ liệu sẽ không thể khôi phục được."
+
+msgid "Deleted tasks CANNOT be recovered, including any associated attachments."
+msgstr "Nhiệm vụ đã xóa rồi không thể phục hồi được, bao gồm cả những file đính kèm liên quan của nó."
+
+msgid "Deleted tickets CANNOT be recovered, including any associated attachments."
+msgstr "Xóa lệnh Không thể phục hồi, bao gồm bất kì đính kèm nào."
+
+msgid "Deleted users and tickets CANNOT be recovered"
+msgstr "Xóa người dùng và các lệnh có thể không được khôi phục"
+
+msgid "Department"
+msgstr "Phòng ban"
+
+msgid "Department Email"
+msgstr "Email phòng ban"
+
+msgid "Department Information"
+msgstr "Thông tin phòng ban"
+
+msgid "Department Manager"
+msgstr "Trưởng phòng"
+
+msgid "Department Members"
+msgstr "Các thành viên trong phòng ban"
+
+msgid "Department Name (%s)"
+msgstr "Tên phòng ban (%s)"
+
+msgid "Department Signature"
+msgstr "Chữ kí của Ban ngành"
+
+msgid "Department Signature (%s)"
+msgstr "Chữ kí phòng ban (%s)"
+
+msgid "Department already exists"
+msgstr "Phòng ban đã tồn tại"
+
+msgid "Department and extended access members"
+msgstr "Phòng ban mở rộng truy cập thành viên"
+
+msgid "Department is required"
+msgstr "Bắt buộc có Phòng ban"
+
+msgid "Department members only"
+msgstr "Chỉ các thành viên phòng ban"
+
+msgid "Department selection is required"
+msgstr "Hãy chọn bộ phận"
+
+msgid "Department selection required"
+msgstr "Yêu cầu chọn phòng ban"
+
+msgid "Department's Default"
+msgstr "Mặc định của phòng ban"
+
+msgid "Departments"
+msgstr "Phòng ban"
+
+msgid "Departments with agents can not be deleted. Move the agents first."
+msgstr "Các phòng ban với nhân viên không thể bị xóa. Hãy chuyển các nhân viên trước."
+
+msgid "Descending"
+msgstr "Giảm dần"
+
+msgid "Description"
+msgstr "Mô tả"
+
+msgid "Diagnostic"
+msgstr "Chuẩn đoán"
+
+msgid "Disable"
+msgstr "vô hiệu"
+
+msgid "Disable autoresponse"
+msgstr "Vô hiệu tự trả lời"
+
+msgid "Disabled"
+msgstr "Vô hiệu hóa"
+
+msgid "Disabled — All users are guests"
+msgstr "Vô hiệu hóa -Tất cả người dùng là khách"
+
+msgid "Disabling knowledge base disables clients' interface."
+msgstr "Vô hiệu hóa cơ sở dữ liệu vô hiệu giao diện của khách hàng ."
+
+msgid "Dispatcher compile error. Function not callable"
+msgstr "Lỗi điều phối biên dịch. Chức năng không thể sử dụng"
+
+msgid "Display format"
+msgstr "Định dạng màn hình"
+
+msgid "Do Not Email Reply"
+msgstr "Không trả lời email"
+
+msgid "Does Not Contain"
+msgstr "Không bao gồm"
+
+msgid "Does Not Match Regex"
+msgstr "Biểu thức không phù hợp"
+
+msgid "Doing stuff!"
+msgstr "Làm việc!"
+
+msgid "Domain"
+msgstr "Tên miền"
+
+msgid "Don't just make customers happy, make happy customers!"
+msgstr "Đừng chỉ khiến khách hàng vui vẻ, hãy trở thành các khách mời vui vẻ!"
+
+msgid "Don't let technical problems impact your osTicket implementation. Get guidance and hands-on expertise to address unique challenges and make sure your osTicket runs smoothly, efficiently, and securely."
+msgstr "Đừng để các vấn đề về kĩ thuật ảnh hưởng tới việc thi hình osTicket của bạn. Xem hướng dẫn và thực hành chuyên môn để giải quyết những thách thức và đảm bảo osTicket của bạn chạy tốt, hiệu quả và an toàn."
+
+msgid "Don't worry! We'll remind you to take away the write access post-install"
+msgstr "Đừng lo lắng! Chúng tôi sẽ nhắc bạn lấy các cài đặt sau khi truy cập"
+
+msgid "Done? Continue"
+msgstr "Chưa hoàn thành? Tiếp tục"
+
+msgid "Download"
+msgstr "Download"
+
+msgid "Draft body not found in request"
+msgstr "Nội dung nháp không có yêu cầu"
+
+msgid "Drop Down"
+msgstr "Thả xuống"
+
+msgid "Drop files here or %s choose them %s"
+msgstr "Nhập files tại đây hoặc %s chọn files%s"
+
+msgid "Due Date"
+msgstr "Ngày hết hạn"
+
+msgid "Due date can NOT be set on a closed ticket"
+msgstr "Dựa trên dữ liệu không thể thiết lập một lệnh đóng"
+
+msgid "Due date must be in the future"
+msgstr "Thời hạn phải là trong tương lai"
+
+msgid "Due date overrides SLA's grace period."
+msgstr "Ngày hết hạn ghi đè lên thời hạn hoãn lại của SLA."
+
+msgid "Dynamic Fields"
+msgstr "Trường chính"
+
+msgid "ERROR"
+msgstr "Lỗi"
+
+msgid "Earliest"
+msgstr "Sớm nhất"
+
+msgid "Earliest date selectable"
+msgstr "Lựa chọn ngày sớm"
+
+msgid "Edit"
+msgstr "Chỉnh sửa"
+
+msgid "Edit Category"
+msgstr "Chỉnh sửa loại"
+
+msgid "Edit FAQ"
+msgstr "Chỉnh sửa FAQ"
+
+msgid "Edit Thread"
+msgstr "Chỉnh sửa Luồng"
+
+msgid "Edit Thread Entry"
+msgstr "Sửa Luồng"
+
+msgid "Edit Ticket"
+msgstr "Sửa Thẻ"
+
+msgid "Editable"
+msgstr "Có thể chỉnh sửa"
+
+msgid "Edited"
+msgstr "Đã chỉnh sửa"
+
+msgid "Edited on %s by %s"
+msgstr "Chỉnh sửa vào lúc %s bởi %s"
+
+msgid "Editing Ticket #%s"
+msgstr "Chỉnh sửa lệnh #%s"
+
+msgid "Email %s added to banlist"
+msgstr "Email%sđã được thêm vào danh sách cấm"
+
+msgid "Email (%s)"
+msgstr "Email (%s)"
+
+msgid "Email Access Link"
+msgstr "Link truy cập email"
+
+msgid "Email Address"
+msgstr "Địa chỉ email"
+
+msgid "Email Address Name"
+msgstr "Địa chỉ email"
+
+msgid "Email Address — e.g. me@mycompany.com"
+msgstr "Địa chỉ thư điện tử - vd: tui@congty.com.canh"
+
+msgid "Email Addresses"
+msgstr "Địa chỉ email"
+
+msgid "Email Diagnostic"
+msgstr "Chuẩn đoán email"
+
+msgid "Email Domain"
+msgstr "Tên miền email"
+
+msgid "Email Fetching"
+msgstr "Truy cập email"
+
+msgid "Email Information and Settings"
+msgstr "Thông tin email và cài đặt"
+
+msgid "Email Mailbox"
+msgstr "Hôp thư điện tử"
+
+msgid "Email Meta-Data"
+msgstr "TĐặc tính email"
+
+msgid "Email Name"
+msgstr "Tên email"
+
+msgid "Email Settings"
+msgstr "Cài đặt email"
+
+msgid "Email Settings and Options"
+msgstr "Cài đặt email và các lựa chọn"
+
+msgid "Email Subject and Body"
+msgstr "Tiêu đề và nội dung email"
+
+msgid "Email Template Set"
+msgstr "Bộ khung mẫu email"
+
+msgid "Email Template Sets"
+msgstr "Bộ khung mẫu email"
+
+msgid "Email Templates"
+msgstr "Khung mẫu Email"
+
+msgid "Email address added to ban list successfully"
+msgstr "Địa chỉ email đã được thêm vào danh sách cấm thành công"
+
+msgid "Email already exists"
+msgstr "Email đã tồn tại"
+
+msgid "Email already in banlist"
+msgstr "Email đã nằm trong danh sách cấm"
+
+msgid "Email already in the ban list"
+msgstr "Email đã nằm trong danh sách cấm"
+
+msgid "Email already in use by another agent"
+msgstr "Email đã được sử dụng bởi nhân viên khác"
+
+msgid "Email already registered. Would you like to %1$s sign in %2$s?"
+msgstr "Email đã được đăng ký. Bạn có muốn %1$s đăng nhập %2$s?"
+
+msgid "Email already setup as system email"
+msgstr "Email phải cài đặt như yêu cầu của hệ thống email"
+
+msgid "Email already used as admin email!"
+msgstr "Email đã được sử dụng cho tài khoản admin!"
+
+msgid "Email attachments to the user"
+msgstr "Đính kèm email cho người dùng"
+
+msgid "Email in use by an agent"
+msgstr "Gửi email cho sử dụng bởi một nhân viên"
+
+msgid "Email is assigned to another user"
+msgstr "Email được chỉ định cho người dùng khác"
+
+msgid "Email is in banlist! Must be removed before any reply/response"
+msgstr "Các email đang nằm trong danh sách cấm! Phải được rời ra khỏi đó trước khi trả lời/ phản hồi"
+
+msgid "Email is in banlist. Must be removed to reply."
+msgstr "Email đang nằm trong danh sách cấm. Phải được chuyển ra để trả lời."
+
+msgid "Email is not in the banlist"
+msgstr "Email không nằm trong danh sách cấm"
+
+msgid "Email loop detected"
+msgstr "Khám phá ra sự lặp lại của email"
+
+msgid "Email name required"
+msgstr "Yêu cầu tên email"
+
+msgid "Email or Username"
+msgstr "Email hoặc tên đăng nhập"
+
+msgid "Email removed from banlist"
+msgstr "Email đã được rời khỏi danh sách cấm"
+
+msgid "Email templates must define both \"subject\" and \"body\" parts of the template"
+msgstr "Biểu mẫu email phải xác định có \"chủ đề\" và \"phần thân nội dung\" trong biểu mẫu"
+
+msgid "Emailed Tickets Priority"
+msgstr "Quyền ưu tiên của lệnh được gửi qua email"
+
+msgid "Emails"
+msgstr "Emails"
+
+msgid "Emails Per Fetch"
+msgstr "Số lượng Email mỗi lần truy cập"
+
+msgid "Enable"
+msgstr "kích hoạt"
+
+msgid "Enable Attachments"
+msgstr "Có thể đính kèm"
+
+msgid "Enable CAPTCHA on new web tickets."
+msgstr "Kích hoạt CAPTCHA trên thẻ web mới."
+
+msgid "Enable Canned Responses"
+msgstr "Kích hoạt phản hồi trước"
+
+msgid "Enable Knowledge Base"
+msgstr "Kích hoạt dữ liệu cơ sở"
+
+msgid "Enable Rich Text"
+msgstr "Bật Văn bản giàu"
+
+msgid "Enable html in thread entries and email correspondence."
+msgstr "Bật Html trong Luồng và email."
+
+msgid "Enable use of authentication tokens to auto-login users"
+msgstr "Bật tính năng mã xác thực cho người dùng đăng nhập tự động"
+
+msgid "Enabled"
+msgstr "Đã kích hoạt"
+
+msgid "Enables attachments, regardless of channel"
+msgstr "Kích hoạt đính kèm, ngoài trừ kênh thông tin"
+
+msgid "EndUser email address is not valid! Consider updating it before responding"
+msgstr "Địa chỉ thư điện tử của người dùng cuối không hợp lệ! Xem xét cập nhật lại nó trước khi trả lời"
+
+msgid "Ends With"
+msgstr "Kết thúc bằng"
+
+msgid "Enter a new password"
+msgstr "Nhập mật khẩu mới"
+
+msgid "Enter a number"
+msgstr "Nhập 1 số"
+
+msgid "Enter a phone number for the extension"
+msgstr "Nhập một số điện thoại để kết thúc mở rộng"
+
+msgid "Enter a valid IP address"
+msgstr "Nhập địa chỉ IP đúng"
+
+msgid "Enter a valid date"
+msgstr "Nhập vào ngày phù hợp"
+
+msgid "Enter a valid email address"
+msgstr "Nhập địa chỉ email đúng"
+
+msgid "Enter a valid email domain, like domain.com"
+msgstr "Nhập vào tên miền email chính xác như domain.com"
+
+msgid "Enter a valid phone extension"
+msgstr "Nhập một số điện thoại mở rộng đúng"
+
+msgid "Enter a valid phone number"
+msgstr "Nhập số điện thoại đúng"
+
+msgid "Enter lock time in minutes"
+msgstr "Nhập thời gian khóa theo phút"
+
+msgid "Enter one name and abbreviation per line."
+msgstr "Nhập một tên và từ viết tắt trên một hàng."
+
+msgid "Enter one name and email address per line."
+msgstr "Nhập một tên và địa chỉ email ở mỗi dòng."
+
+msgid "Enter text shown on the image"
+msgstr "Nhập văn bản Hiển thị trên hình ảnh"
+
+msgid "Enter the text shown on the image."
+msgstr "Nhập đoạn văn bản được hiển thị trên ảnh."
+
+msgid "Enter the token sent to you and click Verify"
+msgstr "Nhập vào mã xác nhận và nhấn xác thực"
+
+msgid "Enter valid numeric value"
+msgstr "Nhập giá trị số không hợp lệ"
+
+msgid "Enter your username or email address again in the form below and press the <strong>Login</strong> to access your account and reset your password."
+msgstr "Nhập tên truy cập hoặc địa chỉ email trong mẫu dưới đây và ấn <strong> Đăng nhập</strong> để truy cập tài khoản của bạn và làm mới Mật khẩu."
+
+msgid "Enter your username or email address below"
+msgstr "Nhập tên người dùng hoặc email địa chỉ dưới đây"
+
+msgid "Enter your username or email address in the form below and press the <strong>Send Email</strong> button to have a password reset link sent to your email account on file."
+msgstr "Sử dụng tên đăng nhập hoặc địa chỉ email ở mẫu phía dưới và ấn nút <strong> gửi mail</strong> để có link làm mới mật khẩu được gửi trong tài khoản email của bạn."
+
+msgid "Entered date span is invalid. Selection ignored."
+msgstr "Khoảng ngày nhập vô hiệu. Không chọn."
+
+msgid "Equal"
+msgstr "Bằng"
+
+msgid "Error"
+msgstr "Lỗi"
+
+msgid "Error accessing SQL file %s"
+msgstr "Lỗi quyền truy nhập file SQL %s"
+
+msgid "Error installing osTicket."
+msgstr "Lỗi cài đặt hệ thống."
+
+msgid "Error occurred.  Aborting..."
+msgstr "Xảy ra lỗi. Hủy bỏ..."
+
+msgid "Error parsing SQL schema"
+msgstr "Lỗi phân tích sơ đồ SQL"
+
+msgid "Error sending Token - double check entry"
+msgstr "Lỗi không gửi được mã token nhấp đúp để kiểm tra"
+
+msgid "Error updating ticket status"
+msgstr "Lỗi cập nhật trạng thái lệnh"
+
+msgid "Errors"
+msgstr "Lỗi"
+
+msgid "Errors configuring your profile. See messages below"
+msgstr "Lỗi trong khi thiết lập  hồ sơ của bạn. Xem thông báo dưới đây"
+
+msgid "Every minute"
+msgid_plural "Every %d minutes"
+msgstr[0] "Mỗi phút\nMỗi%dphút"
+
+msgid "Excessive failed login attempts"
+msgstr "Đăng nhập thất bại"
+
+msgid "Excessive login attempts (%s)"
+msgstr "Cố gắng đăng nhập quá nhiều (%s)"
+
+msgid "Excessive login attempts (user)"
+msgstr "Cố gắng đăng nhập quá nhiều ( người dùng)"
+
+msgid "Excessive login attempts by a user."
+msgstr "Người dùng cố gắng đăng nhập quá nhiều."
+
+msgid "Excessive login attempts by an agent?"
+msgstr "Đăng nhập quá nhiều bởi một nhân viên?"
+
+msgid "Execution Order"
+msgstr "Thứ tự thực hiện lệnh"
+
+msgid "Expandable Variables"
+msgstr "Những biến có thể mở rộng"
+
+msgid "Expecting NULL or instance of %s. Got a %s instead"
+msgstr "Trông đợi giá trị NULL hoặc thực thể của %s. Nhận giá trị %s"
+
+msgid "Expired OTP"
+msgstr "Mã OTP đã hết hạn"
+
+msgid "Expired password"
+msgstr "Mật khẩu hết hạn"
+
+msgid "Export"
+msgstr "Xuất ra"
+
+msgid "Ext"
+msgstr "Số máy lẻ"
+
+msgid "Extended Access"
+msgstr "Mở rộng truy cập"
+
+msgid "Extension"
+msgstr "Mở rộng"
+
+msgid "F. Last"
+msgstr "F.Last"
+
+msgid "FAQ"
+msgstr "FAQ"
+
+msgid "FAQ Categories"
+msgstr "các hạng mục FAQ"
+
+msgid "FAQ answer is required"
+msgstr "Yêu cầu câu trả lời FAQ"
+
+msgid "FAQ article"
+msgstr "Điều khoản FAQ"
+
+msgid "FAQ category"
+msgstr "Loại FAQ"
+
+msgid "FAQ category the question belongs to."
+msgstr "Loại câu hỏi FAQ thuộc về."
+
+msgid "FAQs"
+msgstr "FAQs"
+
+msgid "FTP"
+msgstr "FTP"
+
+msgid "Failed agent login attempt (%s)"
+msgstr "Nhân viên thất bại trong việc đăng nhập (%s)"
+
+msgid "Failed login attempt (user)"
+msgstr "Thất bại trong việc đăng nhập (người dùng)"
+
+msgid "Featured"
+msgstr "Tính năng"
+
+msgid "Featured (promote to front page)"
+msgstr "Tính năng (thăng hạng lên trang chủ)"
+
+msgid "Featured Questions"
+msgstr "Hỗ trợ nổi bật"
+
+msgid "Fetch Frequency"
+msgstr "Truy cập thường xuyên"
+
+msgid "Fetch interval required"
+msgstr "Yêu cầu giới hạn thời gian"
+
+msgid "Fetch on auto-cron"
+msgstr "Truy cập auto-cron"
+
+msgid "Fetched Emails"
+msgstr "Truy cập Email"
+
+msgid "Fewest digits allowed in a valid phone number"
+msgstr "Số lượng chữ số cho phép trong số điện thoại đúng"
+
+msgid "Field Configuration"
+msgstr "Cấu hình trường"
+
+msgid "Field Setup"
+msgstr "Cấu hình trường"
+
+msgid "Field has validation errors"
+msgstr "Trường có các lỗi xác nhận"
+
+msgid "Field variable name is not unique"
+msgstr "Trường tên biến không phải là duy nhất"
+
+msgid "Fields"
+msgstr "Trường"
+
+msgid "Fields marked editable allow agents and endusers to update the content of this field after the form entry has been created."
+msgstr "Trường được đánh dấu có thể chỉnh sửa cho phép nhân viên và người dùng cập nhật nội dung của trường này sau khi mẫu biểu được tạo."
+
+msgid "File Import Error"
+msgstr "Lỗi nhập file"
+
+msgid "File Upload"
+msgstr "Đăng tải file"
+
+msgid "File Upload Error"
+msgstr "Lỗi đăng tải file"
+
+msgid "File is too large"
+msgstr "Thư mục quá lớn"
+
+msgid "File size is too large"
+msgstr "Kích thước file quá lớn"
+
+msgid "File type is not allowed"
+msgstr "Không cho phép định dạng file này"
+
+msgid "Filter"
+msgstr "Bộ lọc"
+
+msgid "Filter Actions"
+msgstr "Lọc"
+
+msgid "Filter Name"
+msgstr "Tên bộ lọc"
+
+msgid "Filter Rules"
+msgstr "Quy tắc lọc"
+
+msgid "Filter Status"
+msgstr "Tình trạng bộ lọc"
+
+msgid "Filters are executed based on execution order. Filter can target specific ticket source."
+msgstr "Bộ lọc được thi hành dựa trên thứ tự thực hiện. Bộ lọc có thể nhắm đến nguồn thẻ cụ thể."
+
+msgid "First"
+msgstr "Đầu tiên"
+
+msgid "First L."
+msgstr "Đầu L."
+
+msgid "First Last"
+msgstr "Đầu cuối"
+
+msgid "First M. Last"
+msgstr "Đầu M.Last"
+
+msgid "First Name"
+msgstr "Họ"
+
+msgid "First name is required"
+msgstr "Bắt buộc nhập Tên thật"
+
+msgid "First name required"
+msgstr "Bắt buộc nhập tên"
+
+msgid "Flagged as overdue by the system {timestamp}"
+msgstr "Gắn cờ là quán hạn bở hệ thống {timestamp}"
+
+msgid "For Agents"
+msgstr "Dành cho Nhân viên"
+
+msgid "For EndUsers"
+msgstr "Dành cho người dùng cuối"
+
+msgid "For EndUsers Only"
+msgstr "Chỉ dành cho người dùng cuối cùng"
+
+msgid "For complete and upto date guide see %1$s osTicket wiki %2$s"
+msgstr "Để xem hướng dẫn cập nhật và hoàn thiện, %1$svào osTicket wiki%2$s"
+
+msgid "For details - please view %s or check your email."
+msgstr "Để biết thêm chi tiết - hãy xem %s hoặc kiểm tra email của bạn."
+
+msgid "Forgot My Password"
+msgstr "Quên mật khẩu"
+
+msgid "Forgot your login info? Contact Admin."
+msgstr "Bạn quên thông tin đăng nhập của mình? Hãy liên hệ với quản lý."
+
+msgid "Form Fields"
+msgstr "Trường định dạng"
+
+msgid "Format"
+msgstr "Định dạng"
+
+msgid "Forms"
+msgstr "Mẫu"
+
+msgid "Forms are used to allow for collection of custom data"
+msgstr "Biểu mẫu được sử dụng để thu thập dữ liệu chỉnh sửa"
+
+msgid "Free text shown in the form, such as a disclaimer"
+msgstr "sử dụng văn bản vô nguyên tắc trong biểu mẫu là một hành động vô trách nhiệm"
+
+msgid "Frequently Asked Questions"
+msgstr "Các câu hỏi hay được đưa ra"
+
+msgid "From"
+msgstr "Từ"
+
+msgid "From Email"
+msgstr "Lấy từ email"
+
+msgid "From name to use when replying to a thread"
+msgstr "Tên người gửi dùng khi trả lời một luồng"
+
+msgid "Full Name"
+msgstr "Họ và tên"
+
+msgid "General Settings"
+msgstr "Cài đặt chung"
+
+msgid "Get Professional Help"
+msgstr "Trợ giúp chuyên nghiệp"
+
+msgid "Getting ready!"
+msgstr "Sẵn sàng!"
+
+msgid "Global default task settings and options."
+msgstr "Tùy chọn tác vụ chung."
+
+msgid "Global setting - can be disabled at department or email level."
+msgstr "Thiết lập toàn cầu- có thể được vô hiệu hóa ở mức phòng ban hoặc email."
+
+msgid "Go!"
+msgstr "Go!"
+
+msgid "Good luck."
+msgstr "Chúc may mắn."
+
+msgid "Grace Period"
+msgstr "Thời hạn ưu đãi"
+
+msgid "Grace Period (hrs)"
+msgstr "Thời gian hoãn lại (theo giờ)"
+
+msgid "Grace period"
+msgstr "Thời gian chậm trễ"
+
+msgid "Grace period required"
+msgstr "yêu cầu giai đoạn ưu tiên"
+
+msgid "Guest"
+msgstr "Khách"
+
+msgid "Guest Ticket Access"
+msgstr "Truy cập thẻ khách hàng"
+
+msgid "Guest User"
+msgstr "Người dùng là khách"
+
+msgid "HTML"
+msgstr "HTML"
+
+msgid "Have an account with us?"
+msgstr "Bạn đã có tài khoản chưa?"
+
+msgid "Header Spoofing"
+msgstr "Header Spoofing"
+
+msgid "Height"
+msgstr "Chiều cao"
+
+msgid "Help Text"
+msgstr "Văn bản trợ giúp"
+
+msgid "Help Topic"
+msgstr "Tiêu đề trợ giúp"
+
+msgid "Help Topic Information"
+msgstr "Thông tin trợ giúp người dùng"
+
+msgid "Help Topics"
+msgstr "Chủ đề Trợ giúp"
+
+msgid "Help text shown with the field"
+msgstr "Văn bản trợ giúp được gắn cùng với trường"
+
+msgid "Help topic"
+msgstr "Chủ đề trợ giúp"
+
+msgid "Help topic full path"
+msgstr "Đường dẫn file trợ giúp"
+
+msgid "Help topic name is required"
+msgstr "Yêu cầu tên chủ đề trợ giúp"
+
+msgid "Help topic selection is required"
+msgstr "Lựa chọn chủ đề trợ giúp là bắt buộc"
+
+msgid "Helpdesk Name"
+msgstr "Tên bộ phận trợ giúp"
+
+msgid "Helpdesk Name/Title"
+msgstr "Tên bảng trợ giúp"
+
+msgid "Helpdesk Status"
+msgstr "Trạng thái bảng trợ giúp"
+
+msgid "Helpdesk URL"
+msgstr "bảng trợ giúp URL"
+
+msgid "Helpdesk URL is required"
+msgstr "Yêu cầu URL bảng trợ giúp"
+
+msgid "Helpdesk software - powered by osTicket"
+msgstr "Phần mềm bảng trợ giúp- được cung cấp bởi osTicket"
+
+msgid "Helpdesk title is required"
+msgstr "Yêu cầu tiêu đề bảng trợ giúp"
+
+msgid "Here you can manage the question and answer for the article. Multiple languages are available if enabled in the admin panel."
+msgstr "Tại đây bạn có thể quản lý câu hỏi và câu trả lời cho chủ đề. Đa ngôn ngữ có thể có nếu được kích hoạt trong trang quản trị,."
+
+msgid "Hidden"
+msgstr "Ẩn"
+
+msgid "Hide agent's name on responses."
+msgstr "Giấu tên nhân viên khi phản hồi."
+
+msgid "Highly recommended for non western european language content"
+msgstr "Khuyến khích cho các nội dung ngôn ngữ châu Âu"
+
+msgid "Highly recommended for plugins and language packs"
+msgstr "Khuyến khích cho gói ngôn ngữ và các gói bổ sung"
+
+msgid "Host name required"
+msgstr "Tên host là bắt buộc"
+
+msgid "Hostname"
+msgstr "Tên máy chủ"
+
+msgid "Human Verification"
+msgstr "Xác minh con người"
+
+msgid "I'd like to receive the following notifications"
+msgstr "Tôi muốn nhận được những thông báo sau"
+
+msgid "I'm an agent"
+msgstr "Tôi là một nhân viên"
+
+msgid "IP"
+msgstr "IP"
+
+msgid "IP Address"
+msgstr "Địa chỉ IP"
+
+msgid "IP address of remote user, for web submissions"
+msgstr "Địa chỉ IP của người dùng từ xa, dành cho gửi yêu cầu từ web"
+
+msgid "If sample config file is missing - please make sure you uploaded all files in 'upload' folder or refer to the %1$s Installation Guide %2$s"
+msgstr "Nếu file cấu hình mẫu bị thiếu- hãy chắc chắc bạn đã đăng tải tất cả các file trong thư mục 'upload' hoặc đề cập đến%1$sphần hướng dẫn cài đặt%2$s"
+
+msgid "If this is your first time contacting us or you've lost the ticket number, please %s open a new ticket %s"
+msgstr "Nếu đây là lần đầu tiên bạn liên hệ với chúng tôi hoặc bạn mất mã số, hãy %s mở một lệnh mới %s"
+
+msgid "If you are looking for a greater level of support, we provide <u>professional installation services</u> and commercial support with guaranteed response times, and access to the core development team. We can also help customize osTicket or even add new features to the system to meet your unique needs."
+msgstr "Nếu bạn đang tìm kiếm một mức độ hỗ trợ lơn hơn, chúng tôi sẽ cung cấp<u>dịch vụ cài đặt chuyên nghiệp</u> và hỗ trợ thương mại với số lần phản hồi đảm bảo và truy cập vào đội ngũ phát triển cốt lõi. Chúng tôi cũng có thể hỗ trợ tùy chỉnh osTicket hoặc thậm chí thêm các tính năng mới cho hệ thống để đáp ứng yêu cầu của bạn."
+
+msgid "If you believe this is in error, please try replacing the config file with a unchanged template copy and try again or get technical help."
+msgstr "Nếu bạn tin rằng đó là lỗi, hãy thử thay thế file cấu hình bằng một bản sao mẫu không thay đổi và thử lại hoặc nhờ sự trợ giúp về kĩ thuật."
+
+msgid "If you experience any problems, you can always restore your files/database backup."
+msgstr "Nếu bạn gặp vấn đề, bạn có thể khôi phục lại  sao lưu thư mục / CSDL của mình."
+
+msgid "Image is too square. Upload a wider image"
+msgstr "Hình ảnh quá vuông. Đăng tải hình ảnh rộng hơn"
+
+msgid "Immutable"
+msgstr "Không thể thay đổi được"
+
+msgid "Import"
+msgstr "Nhập"
+
+msgid "Import Items"
+msgstr "Thêm hạng mục"
+
+msgid "Import Remote User"
+msgstr "Người dùng nhập từ xa"
+
+msgid "Import Users"
+msgstr "tập hợp người dùng nhập vào"
+
+msgid "Import a CSV File"
+msgstr "Nhập một thư mục CSV"
+
+msgid "Improves overall performance"
+msgstr "Cải thiện hiệu năng toàn bộ"
+
+msgid "Improves performance creating and processing JSON"
+msgstr "Cải thiện hiệu suất và xử lý JSON"
+
+msgid "In order to upgrade to this version of osTicket, a database migration is required. This upgrader will automatically apply the database patches shipped with osTicket since your last upgrade."
+msgstr "Để nâng cấp tới phiên bản này của osTicket, việc chuyển CSDL là bắt buộc. Người nâng cấp sẽ tự động áp dụng việc vá lỗi CSDL cùng với osTicket kể từ lần cuối bạn cập nhật."
+
+msgid "In the database"
+msgstr "Trong Csdl"
+
+msgid "In-Use"
+msgstr "Đang sử dụng"
+
+msgid "In-use template set cannot be disabled!"
+msgstr "Biểu mẫu đang sử dụng được kích hoạt!"
+
+msgid "Incoming Emails"
+msgstr "Hộp thư đến"
+
+msgid "Incoming message"
+msgstr "Tin nhắn đang đến"
+
+msgid "Incomplete client information"
+msgstr "Thông tin khách hàng chưa hoàn thiện"
+
+msgid "Incomplete selection"
+msgstr "Lựa chọn không hoàn thành"
+
+msgid "Increment"
+msgstr "Lợi tức"
+
+msgid "Indicate ticket source"
+msgstr "Chỉ ra nguồn lệnh"
+
+msgid "Indicate what to do with fetched emails"
+msgstr "Chỉ ra việc cần làm với những email cần thiết"
+
+msgid "Information"
+msgstr "thông tin"
+
+msgid "Initial response for the ticket"
+msgstr "Phản hồi ban đầu cho thẻ này"
+
+msgid "Install"
+msgstr "Cài đặt"
+
+msgid "Install Now"
+msgstr "Vẫn đang cài đặt"
+
+msgid "Install a new plugin"
+msgstr "Cài đặt một plugin mới"
+
+msgid "Installation Guide"
+msgstr "Hướng dẫn cài đặt"
+
+msgid "Installed Language Packs"
+msgstr "Gói ngôn ngữ đã cài đặt"
+
+msgid "Installing osTicket %s"
+msgstr "Cài đặt osTicket%s"
+
+msgid "Instructions"
+msgstr "Hướng dẫn"
+
+msgid "Internal"
+msgstr "Nội bộ"
+
+msgid "Internal Activity Alert"
+msgstr "Cảnh báo Hoạt động nội bộ"
+
+msgid "Internal Note"
+msgstr "Ghi chú nội bộ"
+
+msgid "Internal Note details"
+msgstr "Chi tiết ghi chú nội bộ"
+
+msgid "Internal Notes"
+msgstr "Ghi chú nội bộ"
+
+msgid "Internal error occurred"
+msgstr "Xảy ra lỗi nội bộ"
+
+msgid "Internal list for email banning. Do not remove"
+msgstr "Danh sách email nội bộ bị cấm. Không được xóa"
+
+msgid "Internal note <em>(expandable)</em>"
+msgstr "Ghi chú bên trong<em> (mở rộng)</em>"
+
+msgid "Internal note posted successfully"
+msgstr "Ghi chú nội bộ được đăng tải thành công"
+
+msgid "Internal notes viewable by all admins."
+msgstr "Ghi chú nội bộ có thể được xem bởi tất cả các admin."
+
+msgid "Internal, Optional"
+msgstr "Nội bộ. Tùy chọn"
+
+msgid "Internal, Required"
+msgstr "Nội bộ, Yêu cầu"
+
+msgid "Interpreted as %s"
+msgstr "Thông dịch như %s"
+
+msgid "Invalid"
+msgstr "Vô hiệu"
+
+msgid "Invalid CSRF Token"
+msgstr "Mã thông báo CSRF không đúng"
+
+msgid "Invalid CSRF token [%1$s] on %2$s"
+msgstr "Mã thông báo CSRF không đúng [%1$s] trong %2$s"
+
+msgid "Invalid Code"
+msgstr "Mã không đúng"
+
+msgid "Invalid Code format"
+msgstr "Không đúng định dạng mã"
+
+msgid "Invalid action"
+msgstr "Hành động vô hiệu"
+
+msgid "Invalid character in variable name. Please use letters and numbers only."
+msgstr "Đặc điểm không phù hợp của tên biến số. Hãy sử dụng chữ cái và số."
+
+msgid "Invalid check function: Must be callable"
+msgstr "Chức năng kiểm tra không đúng: Phải xác minh"
+
+msgid "Invalid current password!"
+msgstr "Mật khẩu hiện thời không hợp lệ!"
+
+msgid "Invalid database port number"
+msgstr "Số địa chỉ CSDL vô hiệu"
+
+msgid "Invalid date format - must be MM/DD/YY"
+msgstr "Định dạng ngày không hợp lệ- phải có MM/DD/YY"
+
+msgid "Invalid due date"
+msgstr "Thời hạn không hợp lệ"
+
+msgid "Invalid image file type"
+msgstr "Dạng file hình ảnh không hợp lệ"
+
+msgid "Invalid input"
+msgstr "Đầu vào vô hiệu"
+
+msgid "Invalid login"
+msgstr "Đăng nhập vô hiệu"
+
+msgid "Invalid match selection"
+msgstr "Sự lựa chọn không hợp lệ"
+
+msgid "Invalid match type selection"
+msgstr "Loại lựa chọn không hợp lệ"
+
+msgid "Invalid object: %s: Expected class"
+msgstr "Chủ đề không hợp lệ:%s: Cấp dự kiến"
+
+msgid "Invalid or missing information"
+msgstr "Không hợp lệ hoặc thiếu thông tin"
+
+msgid "Invalid reset token"
+msgstr "Mã thông báo cài đặt lại không đúng"
+
+msgid "Invalid reset token. Logout and try again"
+msgstr "Mã thông báo cài đặt lại không đúng. Hãy đăng xuất và thử lại"
+
+msgid "Invalid source given - %s"
+msgstr "Nguồn đưa ra không có giá trị - %s"
+
+msgid "Invalid template set specified"
+msgstr "Biểu mẫu không hợp lệ "
+
+msgid "Invalid ticket origin given"
+msgstr "Nguồn gốc yêu cầu không hợp lệ"
+
+msgid "Invalid user-id"
+msgstr "ID người dùng không đúng"
+
+msgid "Invalid user-id given"
+msgstr "ID người dùng không đúng"
+
+msgid "It's important to keep your osTicket installation up to date. Get announcements, security updates and alerts delivered directly to you!"
+msgstr "Việc thiết lập osTicket được cập nhật là rất quan trọng. Các thông báo, cập nhật bảo mật và cảnh báo được gửi trực tiếp đến bạn!"
+
+msgid "Item Properties"
+msgstr "Thuộc tính hạng mục"
+
+msgid "Items (%d)"
+msgstr "Hạng mục (%d)"
+
+msgid "John Doe"
+msgstr "John Doe"
+
+msgid "Keep me Updated"
+msgstr "Luôn cập nhật"
+
+msgid "Keywords — Optional"
+msgstr "Từ khóa - Tùy chọn"
+
+msgid "Knowledge Base Settings and Options"
+msgstr "Cài đặt dữ liệu cơ sở và các lựa chọn"
+
+msgid "Knowledge Base Status"
+msgstr "Tình trạng Cơ sở tri thức"
+
+msgid "Knowledgebase"
+msgstr "Kiến thức chung"
+
+msgid "Knowledgebase Article Content"
+msgstr "Nội dung chuyên đề cơ sở tri thức"
+
+msgid "Knowledgebase Settings"
+msgstr "Cài đặt cơ sở thông tin "
+
+msgid "Label"
+msgstr "Nhãn hiệu"
+
+msgid "Label is required for custom form fields"
+msgstr "Yêu cầu có nhãn trong định dạng thư mục tùy chọn"
+
+msgid "Landing Page"
+msgstr "Trang đích"
+
+msgid "Language"
+msgstr "Ngôn ngữ"
+
+msgid "Language-Specific Attachments"
+msgstr "Đính kèm ngôn ngữ chỉ định"
+
+msgid "Last"
+msgstr "Cuối cùng"
+
+msgid "Last Login"
+msgstr "Lần truy nhập cuối cùng"
+
+msgid "Last Message"
+msgstr "Tin nhắn cuối cùng"
+
+msgid "Last Name"
+msgstr "Tên"
+
+msgid "Last Respondent"
+msgstr "Người phản hồi cuối cùng"
+
+msgid "Last Response"
+msgstr "Phản hồi cuối cùng"
+
+msgid "Last Updated"
+msgstr "Cập nhật Lần cuối"
+
+msgid "Last Updated %s"
+msgstr "Lần cập nhật cuối %s"
+
+msgid "Last month"
+msgstr "Tháng trước"
+
+msgid "Last name is required"
+msgstr "bắt buộc nhập Họ"
+
+msgid "Last name required"
+msgstr "bắt buộc nhập họ"
+
+msgid "Last, First"
+msgstr "Cuối, Đầu"
+
+msgid "Latest"
+msgstr "Muộn nhất"
+
+msgid "Latest date selectable"
+msgstr "Lựa chọn ngày muộn nhất"
+
+msgid "Launching a new customer support platform can be a daunting task. Let us get you started! We provide professional support services to help get osTicket up and running smoothly for your organization."
+msgstr "Ra mắt một phần mềm hỗ trợ khách hàng mới có thể là một nhiệm vụ khó khăn. Hãy để chúng tôi giúp bạn! Chúng tôi sẽ cung cấp những dịch vụ hỗ trợ chuyên nghiệp giúp bạn với osTicket và quản trị doanh nghiệp của bạn một cách hoàn hảo."
+
+msgid "Leading text shown before a value is selected"
+msgstr "Hiển thị văn bản trước khi chọn giá trị"
+
+msgid "Learn More!"
+msgstr "Tìm hiểu thêm!"
+
+msgid "Legal"
+msgstr "Hợp lệ"
+
+msgid "Letter"
+msgstr "Thư"
+
+msgid "Limit ticket access to ONLY assigned tickets"
+msgstr "Giới hạn thẻ truy cập chỉ thẻ được gán"
+
+msgid "Link to view the ticket"
+msgstr "Liên kết xem Thẻ"
+
+msgid "List Name"
+msgstr "Tên danh sách"
+
+msgid "List of all recipient names"
+msgstr "Danh sách những người nhận"
+
+msgid "List of email addresses"
+msgstr "Danh dách email"
+
+msgid "List of file names"
+msgstr "Danh sách tệp"
+
+msgid "List of names"
+msgstr "Danh dách tên"
+
+msgid "List of names and email addresses"
+msgstr "Danh sách tên và email"
+
+msgid "Listing Type"
+msgstr "Loại danh sách"
+
+msgid "Lists"
+msgstr "Danh sách"
+
+msgid "Loading"
+msgstr "Đang tải"
+
+msgid "Loading ..."
+msgstr "Đang tải..."
+
+msgid "Locale Defaults"
+msgstr "Địa điểm mặc định"
+
+msgid "Locale Defaults, 24-hour Time"
+msgstr "Địa điểm mặc định, 24 giờ"
+
+msgid "Localization"
+msgstr "Vị trí"
+
+msgid "Lock"
+msgstr "Khóa"
+
+msgid "Lock Semantics"
+msgstr "Khóa ngữ nghĩa"
+
+msgid "Lock denied!"
+msgstr "Khóa bị từ chối!"
+
+msgid "Lock on activity"
+msgstr "Khóa hoạt động"
+
+msgid "Lock on view"
+msgstr "Khóa hiển thị"
+
+msgid "Locked"
+msgstr "Đã khóa"
+
+msgid "Locked (Administrative)"
+msgstr "Đã khóa (quản lý)"
+
+msgid "Locked (Pending Activation)"
+msgstr "Đã khóa ( tạm dừng hoạt động)"
+
+msgid "Locked staff won't be able to login to Staff Control Panel."
+msgstr "Nhân viên đã bị khóa sẽ không thể đăng nhập vào khung điều khiển nhân viên."
+
+msgid "Log Date"
+msgstr "Nhật ký ngày"
+
+msgid "Log In"
+msgstr "Đăng nhập"
+
+msgid "Log Level"
+msgstr "Đăng cấp"
+
+msgid "Log Out"
+msgstr "Đăng xuất"
+
+msgid "Log Title"
+msgstr "Tiêu đề bản ghi"
+
+msgid "Log Type"
+msgstr "Loại nhật ký"
+
+msgid "Login Backdrop"
+msgstr "Nền đăng nhập"
+
+msgid "Login With"
+msgstr "Đăng nhập"
+
+msgid "Login via email"
+msgstr "Đăng nhập qua email"
+
+msgid "Logos"
+msgstr "Logo"
+
+msgid "Long Answer"
+msgstr "Đáp án đầy đủ"
+
+msgid "Longest Thread"
+msgstr "Luồng dài nhất"
+
+msgid "Looking for your other tickets?"
+msgstr "Bạn có đang nhìn vào những lệnh khác của mình?"
+
+msgid "Lookup a user"
+msgstr "Tìm kiếm người dùng"
+
+msgid "Lookup or create a user"
+msgstr "Chọn hoặc tạo người dùng"
+
+msgid "Mail Fetch Error"
+msgstr "Lỗi trình lọc thư"
+
+msgid "Mail Fetch Failure Alert"
+msgstr "Thông báo trình tải thư bị lỗi"
+
+msgid "Mail Fetcher"
+msgstr "Trình tải thư"
+
+msgid "Mail fetcher cron call [%s]"
+msgstr "cuộc gọi truy cập email[%s]"
+
+msgid "Mailbox"
+msgstr "Hộp thư"
+
+msgid "Mailer Error"
+msgstr "Lỗi trình gửi thư"
+
+msgid "Maintain access to current primary department"
+msgstr "Bảo trì truy cập đến phòng ban chính hiện tại"
+
+msgid "Make Internal"
+msgstr "Tạo riêng"
+
+msgid "Make Public"
+msgstr "Công bố "
+
+msgid "Make the title short and clear."
+msgstr "Tạo tiêu đề ngắn và rõ ràng."
+
+msgid "Making fields <em>visible</em> allows agents and endusers to view and create information in this field."
+msgstr "Tạo trường <em>hiện hữu</em> cho phép nhân viên và người dùng xem và tạo thông tin vào trường này."
+
+msgid "Malformed UTF-8 characters, possibly incorrectly encoded"
+msgstr "kí tự UTF-* lỗi có thể do mã hóa sai"
+
+msgid "Manage"
+msgstr "Quản lí"
+
+msgid "Manage 2FA Options"
+msgstr "Quản lý lựa chọn 2FA"
+
+msgid "Manage Access"
+msgstr "Quản lý truy cập"
+
+msgid "Manage Account"
+msgstr "Quản lý tài khoản"
+
+msgid "Manage Account Access"
+msgstr "Quản lý truy cập tài khoản"
+
+msgid "Manage Agent"
+msgstr "Nhân viên quản lý"
+
+msgid "Manage Agents"
+msgstr "Quản lý nhân viên"
+
+msgid "Manage Collaborators"
+msgstr "Quản lý cộng tác viên"
+
+msgid "Manage Content"
+msgstr "Quản lý nội dung"
+
+msgid "Manage FAQ Access"
+msgstr "Quản lý truy cập FAQ"
+
+msgid "Manage Forms"
+msgstr "Quản lý định dạng"
+
+msgid "Manage Options"
+msgstr "Các lựa chọn quản lý"
+
+msgid "Manage Organization"
+msgstr "Quản lý tổ chức"
+
+msgid "Manage Sequences"
+msgstr "Quản lý trình tự"
+
+msgid "Manage User"
+msgstr "Quản lý người dùng"
+
+msgid "Manage Your Profile Information"
+msgstr "Quản lý thông tin cá nhân của bạn"
+
+msgid "Manager"
+msgstr "Quản lý"
+
+msgid "Manual upgrade required (ajax failed)"
+msgstr "Yêu cầu nâng cấp thủ công (ajax thất bại)"
+
+msgid "Manually"
+msgstr "Thủ công"
+
+msgid "Manually Sorted"
+msgstr "Sắp xếp thủ công"
+
+msgid "Mark as Answered"
+msgstr "Đánh dấu đã trả lời"
+
+msgid "Mark as Overdue"
+msgstr "Đánh dấu quá hạn"
+
+msgid "Mark as Unanswered"
+msgstr "Đánh dấu chưa trả lời"
+
+msgid "Marked overdue!"
+msgstr "Đánh dấu quá hạn!"
+
+msgid "Match All"
+msgstr "Kết nối với tất cả"
+
+msgid "Match Any"
+msgstr "Kết nối với bất kì"
+
+msgid "Matches Regex"
+msgstr "Biểu thức phù hợp"
+
+msgid "Max Length"
+msgstr "Độ dài tối đa"
+
+msgid "Max allowed: %d"
+msgstr "Cho phéo tối đa: %d"
+
+msgid "Max open tickets (%1$d) reached for %2$s"
+msgstr "Mở tối đa lệnh %1$d để đạt được %2$s"
+
+msgid "Maximum <b>Open</b> Tickets"
+msgstr "<b>Thẻ</b> mở tối đa"
+
+msgid "Maximum File Size"
+msgstr "Kích thước file lớn nhất"
+
+msgid "Maximum Files"
+msgstr "Thư mục tối đa"
+
+msgid "Maximum Open Tickets Limit (%s)"
+msgstr "Giới hạn số lượng lệnh mở tối đa (%s)"
+
+msgid "Maximum Page size"
+msgstr "Kích cỡ trang tối đa"
+
+msgid "Maximum emails required"
+msgstr "Yêu cầu số lượng email"
+
+msgid "Maximum failed login attempts reached"
+msgstr "Số lượng đăng nhập thất bại tối đa"
+
+msgid "Maximum open tickets (%1$d) reached for %2$s"
+msgstr "Mở tối đa lệnh %1$d để đạt được %2$s"
+
+msgid "Maximum open tickets reached for %s."
+msgstr "lượng lệnh mở tối đa đạt được cho %s."
+
+msgid "Maximum stack depth exceeded"
+msgstr "Vượt quá giới hạn tối đa"
+
+msgid "Me"
+msgstr "Tôi"
+
+msgid "Members"
+msgstr "Thành viên"
+
+msgid "Message"
+msgstr "Tin nhắn"
+
+msgid "Message Posted Successfully"
+msgstr "Thông báo gửi thành công"
+
+msgid "Message body"
+msgstr "Nội dung thông điệp"
+
+msgid "Message content"
+msgstr "Nội dung thông điệp"
+
+msgid "Message content is required"
+msgstr "Yêu cầu nội dung tin nhắn"
+
+msgid "Message from the EndUser"
+msgstr "Thông điệp từ Người dùng cuối"
+
+msgid "Message recipient"
+msgstr "Thông điệp người nhận"
+
+msgid "Message required"
+msgstr "Phải nhập lời nhắn"
+
+msgid "Message shown to user if the input does not match the validator"
+msgstr "Tin nhắn hiển thị cho người dùng nếu đầu vào không đúng"
+
+msgid "Message shown to user if the item entered is not in the list"
+msgstr "Thông điệp đến người dùng nếu mục nhập vào không có trong danh sách"
+
+msgid "Migrate to osTicket %s"
+msgstr "Di chuyển tới osTicket%s"
+
+msgid "Minimum length"
+msgstr "chiều dài tối thiểu"
+
+msgid "Minimum requirements not met!"
+msgstr "Không đáp ứng các yêu cầu tối thiểu!"
+
+msgid "Minimum requirements not met! Refer to Release Notes for more information"
+msgstr "Không đáp ứng được các yêu cầu tối thiểu! Xem phần chú thích để biết thêm chi tiết"
+
+msgid "Miscellaneous"
+msgstr "Linh tinh"
+
+msgid "Missing or invalid data"
+msgstr "Dữ liệu bị mất hoặc không có giá trị"
+
+msgid "Mobile Number"
+msgstr "Số di động"
+
+msgid "More"
+msgstr "Hơn thế nữa"
+
+msgid "Most Recently Closed"
+msgstr "Đã đóng gần đây nhất"
+
+msgid "Most Recently Created"
+msgstr "Tạo gần nhất"
+
+msgid "Most Recently Updated"
+msgstr "Cập nhật gần nhất"
+
+msgid "Most hosts use 'localhost' for local database hostname. Check with your host if localhost fails. Default port set in php.ini is assumed."
+msgstr "Hầu hết các máy chủ sử dụng 'localhost' làm tên CSDL. Kiểm tra máy chủ của bạn nếu thất bại. Cài đặt địa chỉ mặc định php.ini ."
+
+msgid "Move to folder"
+msgstr "Rời tới thư mục"
+
+msgid "Mr. First M. Last Sr."
+msgstr "Mr. First M. Last Sr."
+
+msgid "Mr. Last"
+msgstr "Mr. Last"
+
+msgid "Multifactor Authentication"
+msgstr "Xác thực đa yếu tố"
+
+msgid "Multiselect"
+msgstr "lựa chọn nhiều mục"
+
+msgid "Must be numeric value"
+msgstr "Yêu cầu giá trị số"
+
+msgid "Must check at least one permission for the role"
+msgstr "Phải chọn ít nhất một quyền cho vai trò"
+
+msgid "My Account Profile"
+msgstr "Hồ sơ tài khoản của tôi"
+
+msgid "My Location"
+msgstr "Địa điểm của tui"
+
+msgid "My Name"
+msgstr "Tên của tui"
+
+msgid "My Profile"
+msgstr "Thông tin cá nhân của tôi"
+
+msgid "My Signature"
+msgstr "Chữ kí của tôi"
+
+msgid "My Tasks"
+msgstr "Tác vụ của Tui"
+
+msgid "MySQL Database"
+msgstr "Cơ sở dữ liệu MySQL"
+
+msgid "MySQL Hostname"
+msgstr "Tên máy chủ MYSQL"
+
+msgid "MySQL Password"
+msgstr "Mật khẩu MySQL "
+
+msgid "MySQL Table Prefix"
+msgstr "Tiền tố bảng của mysql"
+
+msgid "MySQL Username"
+msgstr "Tên người dùng MySQL"
+
+msgid "MySQL Version"
+msgstr "Phiên bản My SQL"
+
+msgid "MySQL password associated with above user."
+msgstr "Mật khẩu MySQL phải kết hợp với người dùng ở trên."
+
+msgid "MySQLi extension for PHP"
+msgstr "Mở rộng My SQLi cho PHP"
+
+msgid "Mystery Man"
+msgstr "Người Bí Ẩn"
+
+msgid "NO FAQs found"
+msgstr "Không tìm thấy FAQs"
+
+msgid "Name"
+msgstr "Tên"
+
+msgid "Name Expansion"
+msgstr "Tên mở rộng"
+
+msgid "Name Formatting"
+msgstr "Tên định dạng"
+
+msgid "Name already exists"
+msgstr "Tên đã tồn tại"
+
+msgid "Name already in use"
+msgstr "Tên đã được sử dụng"
+
+msgid "Name and Email"
+msgstr "Tên và email"
+
+msgid "Name is required"
+msgstr "Yêu cầu tên"
+
+msgid "Name is too short. 3 chars minimum"
+msgstr "Tên là quá ngắn. 3 ký tự tối thiểu"
+
+msgid "Name of the database osTicket will use."
+msgstr "Tên CSDL mà osTicket sẽ sử dụng."
+
+msgid "Name of ticket owner"
+msgstr "Tên chủ thẻ"
+
+msgid "Name required"
+msgstr "yêu cầu tên"
+
+msgid "Need Help?"
+msgstr "Cần sự trợ giúp?"
+
+msgid "Never Purge Logs"
+msgstr "Không bao giờ lọc bỏ log"
+
+msgid "New Activity Alert"
+msgstr "Thông báo hoạt động mới"
+
+msgid "New Activity Notice"
+msgstr "Thông báo hoạt động mới"
+
+msgid "New Internal Activity Alert"
+msgstr "Cảnh báo ghi chú nội bộ mới"
+
+msgid "New Internal Note"
+msgstr "Ghi chú nội bộ mới"
+
+msgid "New Message"
+msgstr "Tin nhắn mới"
+
+msgid "New Message Alert"
+msgstr "Cảnh báo khi có thông báo mới."
+
+msgid "New Message Auto-response"
+msgstr "Tin nhắn Tự động phản hồi mới"
+
+msgid "New Password"
+msgstr "Mật khẩu mới"
+
+msgid "New Response"
+msgstr "Phản hồi mới"
+
+msgid "New Sequence"
+msgstr "Trình tự mới"
+
+msgid "New Task"
+msgstr "Tác vụ mới"
+
+msgid "New Task Alert"
+msgstr "Thông báo tác vụ mới"
+
+msgid "New Ticket"
+msgstr "Lệnh mới"
+
+msgid "New Ticket Alert"
+msgstr "Yêu cầu cảnh báo mới"
+
+msgid "New Ticket Auto-reply"
+msgstr "Lệnh tự động phản hồi mới"
+
+msgid "New Ticket Auto-response"
+msgstr "Chế độ tự động phản hồi lệnh mới"
+
+msgid "New Ticket Notice"
+msgstr "Thông báo lệnh mới"
+
+msgid "New Ticket Settings"
+msgstr "Cài đặt thẻ mới"
+
+msgid "New Ticket by Agent"
+msgstr "Nhân viên tạo lệnh mới"
+
+msgid "New entries cannot be created unless all <em>required</em> fields have valid data."
+msgstr "Mục mới không thể được tạo trừ khi tất cả trường có giá trị đúng."
+
+msgid "New internal note posted"
+msgstr "Ghi chú nội bộ mới được gửi"
+
+msgid "New password MUST be different from the current password!"
+msgstr "Mật khẩu mới phải khác với mật khẩu hiện tại!"
+
+msgid "New password is required"
+msgstr "Yêu cầu mật khẩu mới"
+
+msgid "New response posted"
+msgstr "Phản hồi mới được gửi"
+
+msgid "New ticket options"
+msgstr "Lựa chọn thẻ mới"
+
+msgid "New tickets from the email address will be auto-rejected."
+msgstr "Thẻ mới từ địa chỉ email này sẽ được từ chối tự động."
+
+msgid "New tickets from the email address will be automatically rejected."
+msgstr "Thẻ mới từ địa chỉ email sẽ được từ chối tự động."
+
+msgid "News &amp; Announcements"
+msgstr "Tin tức&amp;Thông báo"
+
+msgid "Next"
+msgstr "Tiếp tục"
+
+msgid "No"
+msgstr "Không"
+
+msgid "No API keys found"
+msgstr "Không tìm thấy API keys"
+
+msgid "No FAQ categories found!"
+msgstr "Không tìm thấy hạng mục FAQ!"
+
+msgid "No SLA plans found"
+msgstr "Không tìm thấy kế hoạch SLA"
+
+msgid "No agents available for assignment"
+msgstr "Hiện không có nhân viên"
+
+msgid "No agents found!"
+msgstr "Không tìm thấy nhân viên!"
+
+msgid "No banned emails found!"
+msgstr "Không tìm thấy email cấm!"
+
+msgid "No banned emails matching the query found!"
+msgstr "Không phát hiện ra Email bị cấm đúng với truy vấn!"
+
+msgid "No canned responses"
+msgstr "Không có phản hồi định sẵn"
+
+msgid "No custom lists defined yet &mdash; %s add one %s!"
+msgstr "Không có danh sách tùy thích nào được xác định&mdash;%sthêm 1%s!"
+
+msgid "No departments found!"
+msgstr "Không tìm thấy phòng ban!"
+
+msgid "No emails found!"
+msgstr "Không tìm thấy email!"
+
+msgid "No entries have been posted to this thread."
+msgstr "Không có mục nào được gửi vào Luồng này."
+
+msgid "No errors"
+msgstr "Không có lỗi"
+
+msgid "No extra forms defined yet &mdash; %s add one! %s"
+msgstr "Không định dạng nào được xác định&mdash;%sthêm 1!%s"
+
+msgid "No fields selected for searching"
+msgstr "Không có trường nào được chọn cho tìm kiếm"
+
+msgid "No fields set up"
+msgstr "Không có trường nào được cài đặt"
+
+msgid "No filters found"
+msgstr "Không tìm thấy bộ lọc"
+
+msgid "No help topics found"
+msgstr "Không tìm thấy tiêu đề trợ giúp"
+
+msgid "No limit"
+msgstr "Không giới hạn"
+
+msgid "No logs found"
+msgstr "Không tìm thấy log"
+
+msgid "No one (disable Alerts and Notices)"
+msgstr "Không ai (vô hiệu hóa Cảnh báo và Thông báo)"
+
+msgid "No organizations found!"
+msgstr "Không tìm thấy tổ chức nào!"
+
+msgid "No pages found!"
+msgstr "Không tìm thấy trang!"
+
+msgid "No plugins installed yet &mdash; %s add one %s!"
+msgstr "Chưa có plugin nào được cài đặt&mdash;%s thêm 1%s!"
+
+msgid "No premade responses found!"
+msgstr "Không tìm thấy phản hồi được tạo sẵn!"
+
+msgid "No restrictions"
+msgstr "Không giới hạn"
+
+msgid "No roles defined yet &mdash; %s add one %s!"
+msgstr "Không có vai trò chỉ định &mdash; %s hãy thêm một %s!"
+
+msgid "No such agent"
+msgstr "Không có nhân viên này"
+
+msgid "No such task"
+msgstr "Không có lệnh"
+
+msgid "No such thread"
+msgstr "Không chủ đề"
+
+msgid "No such ticket"
+msgstr "Không có lệnh này"
+
+msgid "No teams available for assignment"
+msgstr "Không có nhân viên nào online"
+
+msgid "No teams found!"
+msgstr "Không tìm thấy nhóm nào!"
+
+msgid "No templates found!"
+msgstr "Không tìm thấy khung mẫu!"
+
+msgid "No thanks."
+msgstr "Không, cảm ơn."
+
+msgid "No users found!"
+msgstr "Không tìm thấy người dùng!"
+
+msgid "No, Cancel"
+msgstr "Không, Hủy"
+
+msgid "None"
+msgstr "Không "
+
+msgid "None (Disable Logger)"
+msgstr "Không (Vô hiệu hóa logger)"
+
+msgid "None: Use PHP mail function"
+msgstr "Không: Sử dụng chức năng mail PHP"
+
+msgid "Not Equal"
+msgstr "Không bằng"
+
+msgid "Not all selected items were updated"
+msgstr "Không phải tất cả các items đã lựa chọn được cập nhật hết"
+
+msgid "Not currently translated"
+msgstr "Không được dịch"
+
+msgid "Not yet registered?"
+msgstr "Bạn chưa đăng kí ?"
+
+msgid "Note content is required"
+msgstr "Yêu cầu nội dung chú ý"
+
+msgid "Note details"
+msgstr "Chi tiết ghi chú"
+
+msgid "Note posted successfully"
+msgstr "Ghi chú được gửi thành công"
+
+msgid "Note title - summary of the note (optional)"
+msgstr "Tiêu đề ghi chú -tổng hợp ghi chú (không bắt buộc)"
+
+msgid "Notes"
+msgstr "Ghi chú"
+
+msgid "Notes (%d)"
+msgstr "Ghi chú (%d)"
+
+msgid "Notes about the canned response."
+msgstr "Thông báo về phản hồi định sẵn."
+
+msgid "Nothing to do! System already upgraded to <b>%s</b> with no pending patches to apply."
+msgstr "Đã hoàn thành! Hệ thống đã được nâng cấp tới<b>%s</b>mà không có lỗi nào để áp dụng."
+
+msgid "Nothing to do! System already upgraded to the current version"
+msgstr "Đã hoàn thành! Hệ thống đã được nâng cấp tới phiên bản hiện tại"
+
+msgid "Notice sent to the user."
+msgstr "Thông báo được gửi đến người dùng."
+
+msgid "Notice sent to user, if enabled, on new ticket created by an agent on their behalf (e.g phone calls)."
+msgstr "Thông báo đã gửi cho người dùng, nhân viên sẽ tạo một lệnh mới dựa trên thái độ của họ (ví dụ như một cuộc gọi)."
+
+msgid "Number"
+msgstr "Con số"
+
+msgid "Numeric value required (in hours)"
+msgstr "yêu cầu giá trị bằng số (theo giờ)"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Offline"
+msgstr "Offline"
+
+msgid "Offline Page"
+msgstr "Trang offline"
+
+msgid "Once again, thank you for choosing osTicket as your new customer support platform! "
+msgstr "Một lần nữa, cảm ơn bạn vì đã chọn osTicket là phần mềm hỗ trợ khách hàng mới!"
+
+msgid "Once again, thank you for choosing osTicket."
+msgstr "Một lần nữa, cảm ơn các bạn đã chọn osTicket."
+
+msgid "One of my teams"
+msgstr "Một trong số đồng đội"
+
+msgid "One or more of the %s is in-use and CANNOT be disabled/deleted."
+msgstr "Một hoặc nhiều %s đang được sử dụng và không thể bị vô hiệu hóa/ xóa."
+
+msgid "One user"
+msgid_plural "%d users"
+msgstr[0] "Một người dùng\n%d người dùng"
+
+msgid "Online"
+msgstr "Online"
+
+msgid "Only open tickets can be assigned"
+msgstr "Chỉ các lệnh mở mới được chỉ định"
+
+msgid "Open"
+msgstr "Mở"
+
+msgid "Open Tasks"
+msgstr "Tác vụ mở"
+
+msgid "Open Tickets"
+msgstr "Mở Tickets"
+
+msgid "Open a New Task"
+msgstr "Mở tác vụ mới"
+
+msgid "Open a New Ticket"
+msgstr "Tạo hỗ trợ mới"
+
+msgid "Open tickets: %d"
+msgstr "Lệnh mở: %d"
+
+msgid "Opened"
+msgstr "Được khởi tạo"
+
+msgid "Optional"
+msgstr "Tùy chọn"
+
+msgid "Optional internal note (recommended on assignment)"
+msgstr "Ghi chú nội bộ không bắt buộc ( khuyến khích có khi chỉ định)"
+
+msgid "Optional reason for deleting %s"
+msgstr "Lý do hợp lý để xóa %s"
+
+msgid "Optional reason for status change (internal note)"
+msgstr "Lý do có thể có cho sự thay đổi trạng thái (ghi chú nội bộ)"
+
+msgid "Optional reason for the assignment"
+msgstr "Lý do phụ cho việc gán quyền"
+
+msgid "Optional reason for the claim"
+msgstr "Lý do phụ cho việc tự gán quyền"
+
+msgid "Optional reason for the deletion"
+msgstr "Lý do phụ cho việc xóa"
+
+msgid "Optional reason for the transfer"
+msgstr "Lý do phụ cho việc chuyển quyền"
+
+msgid "Optional response to the above issue."
+msgstr "Phản hồi không bắt buộc cho sự phát hành trên."
+
+msgid "Optional signature used on outgoing emails."
+msgstr "Chữ kí không bắt buộc được sử dụng khi viết thư đi."
+
+msgid "Optionally select a leader for the team"
+msgstr "Tùy chọn lựa chọn người đứng đầu đội"
+
+msgid "Optionally, choose acceptable file types."
+msgstr "Lựa chọn định dạng file phù hợp."
+
+msgid "Optionally, enter comma-separated list of additional file types, by extension. (e.g .doc, .pdf)."
+msgstr "Nhập danh sách có dấu phẩy cho định dạng file chèn thêm bằng cách mở rộng.( ví dụ.doc, .pdf)."
+
+msgid "Optionally, this field can prevent closing a thread until it has valid data."
+msgstr "Tùy chọn, trường này có thể chống đóng luồng cho đến khi có dữ liệu đúng."
+
+msgid "Options"
+msgstr "Lựa chọn"
+
+msgid "Order"
+msgstr "Yêu cầu"
+
+msgid "Order required"
+msgstr "Yêu cầu đặt trước"
+
+msgid "Organization"
+msgstr "Tổ chức"
+
+msgid "Organization Account Manager"
+msgstr "Quản lý tài khoản công ty"
+
+msgid "Organization Data"
+msgstr "Dữ liệu của tổ chức"
+
+msgid "Organization ID must be specified for import"
+msgstr "ID công ty phải cụ thể để đăng nhập"
+
+msgid "Organization Lookup"
+msgstr "Tra cứu, tìm kiếm tổ chức"
+
+msgid "Organization Members"
+msgstr "Các thành viên của tổ chức"
+
+msgid "Organization for %s"
+msgstr "Sắp xếp cho %s"
+
+msgid "Organization with the same name already exists"
+msgstr "Đã tồn tại Tổ chức với cùng tên "
+
+msgid "Organizations"
+msgstr "Tổ chức"
+
+msgid "Original"
+msgstr "Nguyên bản"
+
+msgid "Original Message"
+msgstr "Tin nhắn ban đầu"
+
+msgid "Original Thread Entry"
+msgstr "Luồng nguyên thủy"
+
+msgid "Oscar's A-Team"
+msgstr "Đội Hạng A"
+
+msgid "Other"
+msgstr "Khác"
+
+msgid "Other Languages"
+msgstr "Ngôn ngữ khác"
+
+msgid "Other Resources"
+msgstr "Nguồn khác"
+
+msgid "Other Variables"
+msgstr "Các biến số khác"
+
+msgid "Outgoing Email"
+msgstr "Thư đi"
+
+msgid "Outgoing Email Settings"
+msgstr "Cài đặt thư đi"
+
+msgid "Outgoing response"
+msgstr "Phản hồi bên ngoài"
+
+msgid "Overdue"
+msgstr "Quá hạn"
+
+msgid "Overdue Task Alert"
+msgstr "Cảnh báo tác vụ quá hạn"
+
+msgid "Overdue Tasks"
+msgstr "Tác vụ quá hạn"
+
+msgid "Overdue Ticket Alert"
+msgstr "Cảnh báo lệnh quá hạn"
+
+msgid "Overlimit Notice"
+msgstr "Chú thích lệnh đạt mức tối đa"
+
+msgid "PHP Extensions"
+msgstr "Mở rộng PHP"
+
+msgid "PHP Settings"
+msgstr "Cài đặt PHP"
+
+msgid "PHP Version"
+msgstr "Phiên bản PHP"
+
+msgid "PNG support is required for Image Captcha"
+msgstr "Hỗ trợ PNG yêu cầu hình ảnh xác nhận"
+
+msgid "POP mail servers do not support folders"
+msgstr "Máy chủ mail với giao thức POP không tìm thấy các thư mục yêu cầu"
+
+msgid "PS"
+msgstr "PS"
+
+msgid "Padding Character"
+msgstr "Padding Character"
+
+msgid "Page"
+msgstr "Trang"
+
+msgid "Page Content"
+msgstr "Trang Nội dung"
+
+msgid "Page Not Found"
+msgstr "Trang không tìm thấy"
+
+msgid "Page body is required"
+msgstr "Yêu cầu phần thân trang"
+
+msgid "Page information"
+msgstr "Thông tin trang"
+
+msgid "Page is in-use!"
+msgstr "Trang đang sử dụng!"
+
+msgid "Pages"
+msgstr "Các trang"
+
+msgid "Paper Size"
+msgstr "Cỡ giấy"
+
+msgid "Paper size used when printing tickets to PDF"
+msgstr "Cỡ giấy được sử dụng khi in thẻ ra PDF"
+
+msgid "Parameter count does not match query"
+msgstr "Thông số không đúng với yêu cầu"
+
+msgid "Parent"
+msgstr "Cha"
+
+msgid "Parent Topic"
+msgstr "Tiêu đề chính"
+
+msgid "Parent filter ID required"
+msgstr "yêu cầu bộ lọc ID gốc"
+
+msgid "Participants: Send new activity notice"
+msgstr "Người tham gia: gửi thông báo hoạt động mới"
+
+msgid "Password"
+msgstr "Mật khẩu"
+
+msgid "Password Change"
+msgstr "Thay đổi mật khẩu"
+
+msgid "Password Policy"
+msgstr "Chính sách đặt mật khẩu"
+
+msgid "Password Reset Email"
+msgstr "Email đặt lại mật khẩu"
+
+msgid "Password Reset Required"
+msgstr "Yêu cầu cài đặt lại mật khẩu"
+
+msgid "Password change required to continue"
+msgstr "Bắt buộc thay đổi mật khẩu để tiếp tục"
+
+msgid "Password must be at least 6 characters"
+msgstr "Mật khẩu phải có từ 6 ký tự trở lên"
+
+msgid "Password required"
+msgstr "Mật khẩu là bắt buộc"
+
+msgid "Password reset is not enabled for your account. Contact your administrator"
+msgstr "Đặt lại mật khẩu không được kích hoạt cho tài khoản của bạn. Liên hệ với người quản trị"
+
+msgid "Password resets are disabled"
+msgstr "Đặt lại mật khẩu bị vô hiệu hoá"
+
+msgid "Password update failed:"
+msgstr "Mật khẩu cập nhật lỗi:"
+
+msgid "Passwords do not match"
+msgstr "Mật khẩu không khớp"
+
+msgid "Patch %s applied successfully"
+msgstr "Áp dụng sửa lỗi %s thành công"
+
+msgid "Permission Denied. You are not allowed to assign/claim tickets."
+msgstr "Quyền cho phép bị hủy. Bạn không được chỉ định/ yêu cầu thẻ."
+
+msgid "Permission Denied. You are not allowed to ban emails"
+msgstr "Truy cập thất bại. Bạn không được cấm email"
+
+msgid "Permission Denied. You are not allowed to edit tickets"
+msgstr "Quyền cho phép bị hủy. Bạn không được phép chỉnh sửa các lệnh"
+
+msgid "Permission Denied. You are not allowed to flag tickets overdue"
+msgstr "Quyền truy cập thất bại. Bạn không được phép đảm nhiệm một lệnh đá quá hạn"
+
+msgid "Permission Denied. You are not allowed to remove emails from banlist."
+msgstr "Truy cập thất bại. Bạn không được rời email khỏi danh sách cấm."
+
+msgid "Permission denied"
+msgstr "Từ chối cấp phép"
+
+msgid "Permissions"
+msgstr "Quyền hạn"
+
+msgid "Personal name"
+msgstr "Tên cá nhân"
+
+msgid "Phone"
+msgstr "Điện thoại"
+
+msgid "Phone Number"
+msgstr "Số điện thoại"
+
+msgid "Phone number of ticket owner"
+msgstr "Điện thoại chủ thẻ"
+
+msgid "Phone number | ext"
+msgstr "Số điện thoại | Ext"
+
+msgid "Placeholder"
+msgstr "Trình giữ vị trí"
+
+msgid "Please Confirm"
+msgstr "Hãy xác nhận"
+
+msgid "Please Confirm Email Address Page"
+msgstr "Hãy xác nhận trang địa chỉ email"
+
+msgid "Please Wait!"
+msgstr "Hãy đợi 1 chút!"
+
+msgid "Please change permission of config file (%1$s) to remove write access. e.g <i>chmod 644 %2$s</i>"
+msgstr "Hãy thay đổi quyền cho phép của file cấu hình (%1$s) để bỏ quyền truy cập viết. VD<i>chmod 644%2$s</i>"
+
+msgid "Please confirm to continue."
+msgstr "Hãy xác nhận để tiếp tục."
+
+msgid "Please consider turning off register globals if possible"
+msgstr "Hãy cân nhắc việc tắt cài đặt đăng nhập toàn cầu nếu có thể"
+
+msgid "Please don't cancel or close the browser. Any errors at this stage will be fatal."
+msgstr "Đừng xóa hay đóng browser của bạn. Bất kì lỗi nào trong bước này sẽ rất nguy hiểm."
+
+msgid "Please enter the code you were sent"
+msgstr "Vui lòng nhập mã bạn đã được gửi"
+
+msgid "Please enter your username or email"
+msgstr "Điền tên người dùng hoặc email của bạn"
+
+msgid "Please fill in the form below to open a new ticket."
+msgstr "Hãy điền vào bảng dưới đây để mở lệnh mới."
+
+msgid "Please fill out the information below to continue your osTicket installation. All fields are required."
+msgstr "Hãy điền thông tin bên dưới để tiếp tục cài dặc osTicket của bạn. Tất cả các trường đều cần được điền."
+
+msgid "Please follow the instructions below to give read and write access to the web server user."
+msgstr "Hãy làm theo hướng dẫn bên dưới để đọc và viết truy cập tới người dùng web server."
+
+msgid "Please make at least {0} selections. {1} checked so far."
+msgstr "Hãy đưa ra ít nhất{0}sự lựa chọn.{1}kiểm tra cho đến thời điểm hiện tại."
+
+msgid "Please note that non-base variables depend on the context of use. Visit osTicket Wiki for up to date documentation."
+msgstr "Hãy đánh dấu rằng các biến số không căn bản phụ thuộc vào bối cảnh sử dụng. Sử dụng osTicket Wiki để cập nhật tài liệu tham khảo."
+
+msgid "Please note that updates will be reflected system-wide."
+msgstr "Ghi chú rằng các cập nhật sẽ được phản ánh trên toàn hệ thống."
+
+msgid "Please note the error(s), if any, when %1$s seeking help %2$s."
+msgstr "Ghi chú các lỗi này nếu có thể khi%1$s tìm kiếm sự trợ giúp %2$s."
+
+msgid "Please provide your email address and a ticket number."
+msgstr "Hãy cung cấp địa chỉ email và mã số của lệnh."
+
+msgid "Please re-enter the text again"
+msgstr "Hãy đánh lại đoạn văn bản dưới đây"
+
+msgid "Please refer to %s for more information about changes and/or new features."
+msgstr "Xem%s để biết thêm chi tiết về những thay đổi và/ hoặc những chức năng mới."
+
+msgid "Please refer to the %1$s Upgrade Guide %2$s for more information."
+msgstr "Xem %1$s phần Hướng dẫn nâng cấp %2$s để biết thêm chi tiết."
+
+msgid "Please remove {0} selection(s)."
+msgstr "Hãy xóa {0}vùng chọn."
+
+msgid "Please rename config file include/%s to include/ost-config.php to avoid possible conflicts"
+msgstr "Đặt alij tên file cấu hình bao gồm/ %s để chứa /ost-config.php để tránh những xung đột có thể xảy ra"
+
+msgid "Please wait... it will take a second!"
+msgstr "Hãy đợi 1 chút... Việc này sẽ kéo dài trong 1 giây!"
+
+msgid "Please wait... while we install your new support ticket system!"
+msgstr "Hãy đợi... trong khi chúng tôi cài đặt hệ thống hỗ trợ lệnh mới cho bạn!"
+
+msgid "Please wait... while we upgrade your osTicket installation!"
+msgstr "Hãy chờ đợi... trong khi chúng tôi cập nhật cài đặt osTicket của bạn!"
+
+msgid "Plugin Name"
+msgstr "Tên plugin"
+
+msgid "Plugins"
+msgstr "Phần bổ sung"
+
+msgid "Plural Name"
+msgstr "Tên số nhiều"
+
+msgid "Port Number"
+msgstr "Tên địa chỉ"
+
+msgid "Port required"
+msgstr "Phải nhập số cổng"
+
+msgid "Post Internal Note"
+msgstr "Đăng ghi chú nội bộ"
+
+msgid "Post Note"
+msgstr "Đăng tải ghi chú"
+
+msgid "Post Reply"
+msgstr "Đăng tải phản hồi"
+
+msgid "Post Update"
+msgstr "Cập nhật gửi"
+
+msgid "Post a Reply"
+msgstr "Đăng tải phản hồi"
+
+msgid "Post-Install Setup"
+msgstr "Chế độ sau cài đặt"
+
+msgid "Post-upgrade"
+msgstr "Sau nâng cấp"
+
+msgid "Poster"
+msgstr "Poster"
+
+msgid "Powered by"
+msgstr "Cung cấp bởi"
+
+msgid "Preferences"
+msgstr "Ưu tiên"
+
+msgid "Preferred Language"
+msgstr "Ngôn ngữ ưu tiên"
+
+msgid "Preferred Locale"
+msgstr "Vị trí ưa thích"
+
+msgid "Prefix already in-use"
+msgstr "Tiếp đầu ngữ đang được sử dụng"
+
+msgid "Premade"
+msgstr "Premade"
+
+msgid "Premade Replies"
+msgstr "Trả lời trước"
+
+msgid "Prerequisites"
+msgstr "Điều kiện tiên quyết"
+
+msgid "Preview Task"
+msgstr "Xem trước tác vụ"
+
+msgid "Preview Ticket"
+msgstr "Xem trước lệnh"
+
+msgid "Primary Contacts"
+msgstr "Danh bạ ban đầu"
+
+msgid "Primary Department"
+msgstr "Ban ngành ban đầu"
+
+msgid "Primary Language"
+msgstr "Ngôn ngữ ban đầu"
+
+msgid "Primary Role"
+msgstr "Vai trò chính"
+
+msgid "Primary contacts see all tickets"
+msgstr "Liên hệ chính xem toàn bộ thẻ"
+
+msgid "Print"
+msgstr "In"
+
+msgid "Print <b>Internal</b> Notes/Comments"
+msgstr "In <b> thẻ/ bình luận</b> nội bộ"
+
+msgid "Print Notes"
+msgstr "Ghi chú in thẻ"
+
+msgid "Priority"
+msgstr "Quyền ưu tiên"
+
+msgid "Priority Level"
+msgstr "Mức độ ưu tiên"
+
+msgid "Private"
+msgstr "Riêng tư"
+
+msgid "Private — Only agents can register users"
+msgstr "Riêng tư- Chỉ nhân viên có thể đăng kí người dùng"
+
+msgid "Private/Internal"
+msgstr "Riêng tư/ Nội bộ"
+
+msgid "Profile"
+msgstr "Thông tin cá nhân"
+
+msgid "Profile preferences and settings"
+msgstr "Cấu hình hồ sơ"
+
+msgid "Profile update error."
+msgstr "Lỗi cập nhật hồ sơ."
+
+msgid "Profile updated successfully"
+msgstr "Hồ sơ cá nhân cập nhật thành công"
+
+msgid "Prompt"
+msgstr "Thúc đẩy"
+
+msgid "Properties"
+msgstr "Thuộc tính"
+
+msgid "Public"
+msgstr "Phổ biến"
+
+msgid "Public URL"
+msgstr "Công khai URL"
+
+msgid "Public — Anyone can register"
+msgstr "Công khai- Mọi người đều có thể đăng kí"
+
+msgid "Published"
+msgstr "Công khai"
+
+msgid "Purge Logs"
+msgstr "từ chối đăng nhập"
+
+msgid "Query argument is required"
+msgstr "Yêu cầu truy vấn tham số"
+
+msgid "Query returned 0 results."
+msgstr "Câu hỏi trả về 0 kết quả."
+
+msgid "Query token not found"
+msgstr "Không tìm thấy mã truy vấn"
+
+msgid "QuerySet is read-only"
+msgstr "QuerySet chỉ cho phép đọc"
+
+msgid "Question"
+msgstr "Câu hỏi"
+
+msgid "Question already exists"
+msgstr "Câu hỏi đã tồn tại"
+
+msgid "Question required"
+msgstr "Câu hỏi được yêu cầu"
+
+msgid "Random"
+msgstr "Xác suất"
+
+msgid "Raw Email Headers"
+msgstr "Tiêu đề Email thô"
+
+msgid "Re-enter your username or email"
+msgstr "Nhập lại tên người dùng hoặc email của bạn"
+
+msgid "Reason for editing the task (optional)"
+msgstr "Lý do điều chỉnh tác vụ (tùy chọn)"
+
+msgid "Reassign"
+msgstr "Tái chỉ định"
+
+msgid "Received From: %1$s <%2$s>"
+msgstr "Đã nhận từ: %1$s <%2$s>"
+
+msgid "Recipient"
+msgstr "Người nhận"
+
+msgid "Recipients"
+msgstr "Người nhận"
+
+msgid "Recommended"
+msgstr "Khuyến khích"
+
+msgid "Refer to %1$s Upgrade Guide %2$s for the latest tips"
+msgstr "Xem phần %1$s Hướng dẫn cập nhật %2$s để xem các tip mới nhất"
+
+msgid "Refer to the %s Installation Guide %s on the wiki for more information."
+msgstr "Vào phần%sHướng dẫn cài đặt%strên wiki để biết thêm chi tiết."
+
+msgid "Refresh"
+msgstr "Làm mới"
+
+msgid "Refresh the current page to restore and continue your draft."
+msgstr "Làm mới trang hiện tại để tiếp tục nháp của bạn."
+
+msgid "Regex compile error: (#%s)"
+msgstr "Lỗi biên soạn biểu thức: (#%s)"
+
+msgid "Register"
+msgstr "Đăng kí"
+
+msgid "Register: %s"
+msgstr "Đăng kí:%s"
+
+msgid "Registered"
+msgstr "Đăng kí"
+
+msgid "Registration Method"
+msgstr "Phương pháp đăng kí"
+
+msgid "Registration Required"
+msgstr "Yêu cầu đăng kí"
+
+msgid "Regular Expression"
+msgstr "diễn đạt theo cách thông thường"
+
+msgid "Reject Ticket"
+msgstr "Từ chối lệnh"
+
+msgid "Related Resources"
+msgstr "Tài nguyên liên quan"
+
+msgid "Related Tickets"
+msgstr "Các thẻ liên quan"
+
+msgid "Relative Time"
+msgstr "Thời gian liên quan"
+
+msgid "Release (unassign) Ticket"
+msgstr "Phát hành thẻ(chưa chỉ định)"
+
+msgid "Release Notes"
+msgstr "Phát hành ghi chú"
+
+msgid "Relevance"
+msgstr "Xác đáng"
+
+msgid "Reload"
+msgstr "Tải lại"
+
+msgid "Remember to back up your osTicket database"
+msgstr "Hãy nhớ sao lưu CSDL osTicket của bạn"
+
+msgid "Remove"
+msgstr "Bỏ"
+
+msgid "Remove Existing Data?"
+msgstr "Bỏ dữ liệu hiện có?"
+
+msgid "Remove all data entered for <u> %s </u>?"
+msgstr "Bỏ tất cả các dữ liệu được nhập cho<u>%s</u>?"
+
+msgid "Rename file <b>include/settings.php</b> to <b>include/ost-config.php</b> and click continue below."
+msgstr "Đặt lại tên file <b> bao gồm/ Cài đặt.php</b> tới<b> bao gồm /ost-config.php</b> và nhấn Tiếp bên dưới."
+
+msgid "Rename the sample file <b>include/ost-sampleconfig.php</b> to <b>ost-config.php</b> and click continue below."
+msgstr "Đặt lại tên cho file mẫu<b>bao gồm/ost-sampleconfig.php</b>tới<b>ost-config.php</b>và nhấn vào nút tiếp tục bên dưới."
+
+msgid "Renew"
+msgstr "Tạo mới"
+
+msgid "Reopen"
+msgstr "Mở kại"
+
+msgid "Reopen Status"
+msgstr "Trạng thái mở lại"
+
+msgid "Reopen Task #%s"
+msgstr "Mở lại tác vụ #%s"
+
+msgid "Reopened"
+msgstr "Tái khởi tạo"
+
+msgid "Reopened by <b>{somebody}</b> {timestamp}"
+msgstr "Mở lại bởi <b>{somebody}</b> {timestamp}"
+
+msgid "Reply"
+msgstr "Trả lời"
+
+msgid "Reply Separator Tag"
+msgstr "Chế độ trả lời tách biệt"
+
+msgid "Reply posted successfully"
+msgstr "Trả lời được gửi thành công"
+
+msgid "Reply separator is required to strip quoted reply."
+msgstr "Khi trả lời có trích dẫn yêu cầu có dấu phân cách"
+
+msgid "Reply-To Email"
+msgstr "Trả lời thư"
+
+msgid "Reply-To Name"
+msgstr "Tên trả lời"
+
+msgid "Report timeframe"
+msgstr "Khung thời gian báo cáo"
+
+msgid "Request failed - retry again!"
+msgstr "Yêu cầu thất bại - thử lại một lần nữa!"
+
+msgid "Require Client Login"
+msgstr "Yêu cầu Người dung Đăng nhập"
+
+msgid "Require agents to turn on 2FA"
+msgstr "Yêu cầu nhân viên mở Xác thực hai yếu tố"
+
+msgid "Require email verification on \"Check Ticket Status\" page"
+msgstr "Yêu cầu email xác thực trên trang \"Kiểm tra tình trạng thẻ\""
+
+msgid "Require entry to close a thread"
+msgstr "Yêu cầu mục để đóng Luồng"
+
+msgid "Require password change at next login"
+msgstr "Yêu cầu thay đổi mật khẩu cho lần đăng nhập tới"
+
+msgid "Require password change on login"
+msgstr "Yêu cầu thay đổi mật khẩu khi đăng nhập"
+
+msgid "Require registration and login to create tickets"
+msgstr "Yêu cầu đăng kí và đăng nhập để tạo thẻ"
+
+msgid "Required"
+msgstr "Yêu cầu"
+
+msgid "Required for Agents"
+msgstr "Yêu cầu với nhân viên"
+
+msgid "Required for EndUsers"
+msgstr "Yêu cầu người dùng cuối"
+
+msgid "Required for mail fetching"
+msgstr "Yêu cầu truy cập mail"
+
+msgid "Required to close a thread"
+msgstr "Yêu cầu để đóng Luồng"
+
+msgid "Required to close ticket"
+msgstr "Yêu cầu đóng thẻ"
+
+msgid "Resend"
+msgstr "Gửi lại"
+
+msgid "Resend Entry"
+msgstr "Gửi lại chỉ mục"
+
+msgid "Resent"
+msgstr "Gửi lại"
+
+msgid "Reset"
+msgstr "làm mới"
+
+msgid "Reset 2FA"
+msgstr "Làm mới 2FA"
+
+msgid "Reset Access"
+msgstr "Khôi phục truy cập"
+
+msgid "Reset Agent Permissions"
+msgstr "Khôi phục quyền hỗ trợ viên"
+
+msgid "Reset Changes"
+msgstr "Cài đặt lại thay đổi"
+
+msgid "Reset Permissions"
+msgstr "Khôi phục quyền"
+
+msgid "Reset Token Expiration"
+msgstr "Cài đặt lại ngày hết hạn thẻ xác thực"
+
+msgid "Reset link used by the password reset feature"
+msgstr "Cài đặt lại link được sử dụng bởi tính năng cài đặt lại mật khẩu"
+
+msgid "Response"
+msgstr "Phản hồi"
+
+msgid "Response Time"
+msgstr "Thời gian phản hồi"
+
+msgid "Response content is required"
+msgstr "Yêu cầu nội dung phản hồi"
+
+msgid "Response required"
+msgstr "Phản hồi được yêu cầu"
+
+msgid "Response text is required"
+msgstr "Yêu cầu phản hồi văn bản"
+
+msgid "Response/Reply Template"
+msgstr "Mẫu phàn hồi"
+
+msgid "Restore your previous version from backup and try again or %1$s seek help %2$s."
+msgstr "Khôi phục phiên bản trước của bạn từ bản sao lưu và thử lại hoặc %1$s tìm kiếm sự trợ giúp %2$s."
+
+msgid "Restrict by File Type"
+msgstr "Hạn chế định dạng file"
+
+msgid "Retype Password"
+msgstr "Đánh lại mật khẩu"
+
+msgid "Retype admin's password. Must match."
+msgstr "Đnáh lại mật khẩu của admin. Phải khớp."
+
+msgid "Role"
+msgstr "Vai trò"
+
+msgid "Role for primary department is required"
+msgstr "Vai tròng cho phòng ban chính được yêu cầu"
+
+msgid "Role updated successfully"
+msgstr "Cập nhật vai trò thành công"
+
+msgid "Roles"
+msgstr "Vai trò"
+
+msgid "Roles are used to define agents' permissions"
+msgstr "Vai trò được dùng để chỉ định quyền của nhân viên"
+
+msgid "Rules"
+msgstr "Quy tắc"
+
+msgid "Rules Matching Criteria"
+msgstr "Tiêu chuẩn ghép lệnh"
+
+msgid "Rules are applied based on the criteria."
+msgstr "Quy tắc được áp dụng dựa trên các tiêu chí này."
+
+msgid "SLA"
+msgstr "SLA"
+
+msgid "SLA Plan"
+msgstr "Dự án SLA"
+
+msgid "SLA can be overridden on ticket transfer or help topic change"
+msgstr "SLA có thể bị ghi đè khi chuyển thẻ hoặc thay đổi tiêu đề trợ giúp"
+
+msgid "SMTP"
+msgstr "SMTP"
+
+msgid "SMTP Settings"
+msgstr "Cài đặt SMTP"
+
+msgid "SQL errors"
+msgstr "Lỗi SQL"
+
+msgid "SYSTEM"
+msgstr "Hệ thống"
+
+msgid "SYSTEM (Auto Assignment)"
+msgstr "Hệ thống( tự động chỉ định)"
+
+msgid "SYSTEM (Canned Reply)"
+msgstr "hệ thống ( trả lời theo khung định sẵn)"
+
+msgid "SYSTEM BAN LIST filter is <b>DISABLED</b>"
+msgstr "Bộ lọc danh sách cấm của hệ thống <b>bị vô hiệu hóa</b>"
+
+msgid "Save"
+msgstr "Lưu"
+
+msgid "Save Changes"
+msgstr "Lưu thay đổi"
+
+msgid "Save and Resend"
+msgstr "Lưu và gửi lại"
+
+msgid "Saving"
+msgstr "Lưu"
+
+msgid "Schema"
+msgstr "Sơ đồ"
+
+msgid "Schema Signature"
+msgstr "Sơ đồ chữ kí"
+
+msgid "Search"
+msgstr "Tìm kiếm"
+
+msgid "Search Results"
+msgstr "Kết quả tìm kiếm"
+
+msgid "Search by email, phone or name"
+msgstr "Tìm kiếm bằng email, điện thoại hoặc tên"
+
+msgid "Search existing organizations or add a new one."
+msgstr "Tìm kiếm các tổ chức đang tồn tại hoặc thêm mới."
+
+msgid "Search existing users or add a new user."
+msgstr "Tìm kiếm người dùng hiện tại hoặc thêm một người dùng mới."
+
+msgid "Search existing users."
+msgstr "Tìm kiếm người dùng có sẵn."
+
+msgid "Search items"
+msgstr "Tìm kiếm"
+
+msgid "Search our knowledge base"
+msgstr "Tìm kiếm hệ kiến thức"
+
+msgid "Secondary Languages"
+msgstr "Ngôn ngữ thứ hai"
+
+msgid "Section Break"
+msgstr "mục bị hỏng"
+
+msgid "Security Alerts"
+msgstr "Cảnh báo bảo mật"
+
+msgid "See all tickets in search results, regardless of access"
+msgstr "Xem tất cả thẻ trong kết quả tìm kiếm, trừ quyền truy cập"
+
+msgid "Select"
+msgstr "Lựa chọn"
+
+msgid "Select Action"
+msgstr "Chọn hành động"
+
+msgid "Select Agent"
+msgstr "Chọn Nhân viên"
+
+msgid "Select Contacts"
+msgstr "Chọn liên hệ"
+
+msgid "Select Default Department"
+msgstr "Chọn phòng ban mặc định"
+
+msgid "Select Default Email Template Set"
+msgstr "Chọn bộ khung email mặc định"
+
+msgid "Select Department"
+msgstr "Chọn phòng ban"
+
+msgid "Select FAQ Category"
+msgstr "Chọn loại FAQ"
+
+msgid "Select FROM Email"
+msgstr "Chọn từ email"
+
+msgid "Select Help Topic"
+msgstr "Chọn tiêu đề trợ giúp"
+
+msgid "Select Landing Page"
+msgstr "Chọn trang đích"
+
+msgid "Select Offline Page"
+msgstr "Chọn trang offline"
+
+msgid "Select One"
+msgstr "Chọn một"
+
+msgid "Select Organization"
+msgstr "Chọn tổ chức"
+
+msgid "Select Page Type"
+msgstr "Chọn loại trang"
+
+msgid "Select Print Paper Size"
+msgstr "Chọn cỡ giấy in"
+
+msgid "Select Role"
+msgstr "Chọn Vai trò"
+
+msgid "Select Source"
+msgstr "Chọn nguồn lệnh"
+
+msgid "Select Storage Backend"
+msgstr "Chọn quản trị lưu trữ"
+
+msgid "Select Team"
+msgstr "Chọn đội"
+
+msgid "Select Thank-You Page"
+msgstr "Chọn trang cảm ơn"
+
+msgid "Select User"
+msgstr "Chọn người dùng"
+
+msgid "Select a Channel"
+msgstr "Chọn một kênh"
+
+msgid "Select a Default"
+msgstr "Chọn một mặc định"
+
+msgid "Select a Help Topic"
+msgstr "Chọn một chủ đề trợ giúp"
+
+msgid "Select a Language"
+msgstr "Chọn Ngôn ngữ"
+
+msgid "Select a Team"
+msgstr "Chọn phòng ban"
+
+msgid "Select a canned response"
+msgstr "Chọn một phản hồi trước"
+
+msgid "Select a department"
+msgstr "Lựa chọn Phòng ban"
+
+msgid "Select a valid SLA"
+msgstr "Chọn lựa SLA có giá trị"
+
+msgid "Select a valid role"
+msgstr "Chọn vai trò đúng"
+
+msgid "Select a value from the list"
+msgstr "Chọn một giá trị từ danh sách có sẵn"
+
+msgid "Select an Action"
+msgstr "Chọn hành động"
+
+msgid "Select an Agent"
+msgstr "Chọn hỗ trợ viên"
+
+msgid "Select an Agent OR a Team"
+msgstr "Chọn một nhân viên hay một đội"
+
+msgid "Select an agent or team from the list"
+msgstr "Chọn một nhân viên hoặc nhóm trong danh sách"
+
+msgid "Select from email address"
+msgstr "Chọn một địa chỉ email"
+
+msgid "Select protocol"
+msgstr "Chọn giao thức"
+
+msgid "Select recipient(s)"
+msgstr "Chọn lựa người nhận"
+
+msgid "Selected date is earlier than permitted"
+msgstr "Chọn ngày sớm hơn ngày cho phép"
+
+msgid "Selected date is later than permitted"
+msgstr "Chọn ngày muộn hơn ngày cho phép"
+
+msgid "Selection required"
+msgstr "Yêu cầu lựa chọn"
+
+msgid "Send Activation Email"
+msgstr "Gửi email kích hoạt"
+
+msgid "Send Email"
+msgstr "Gửi email"
+
+msgid "Send Message"
+msgstr "Gửi tin nhắn"
+
+msgid "Send Password Reset Email"
+msgstr "Gửi email cài đặt lại mật khẩu"
+
+msgid "Send a welcome email with login information"
+msgstr "Gửi email chào mừng với thông tin đăng nhập"
+
+msgid "Send account activation email to %s."
+msgstr "Gửi email xác thực tài khoản tới %s."
+
+msgid "Send an Email"
+msgstr "Gửi thư điện tử"
+
+msgid "Send the agent a password reset email"
+msgstr "Gửi nhân viên email đặt lại mật khẩu"
+
+msgid "Sequence"
+msgstr "Trình tự"
+
+msgid "Server Information"
+msgstr "Thông tin server"
+
+msgid "Server configuration error"
+msgstr "Lỗi cấu hình server"
+
+msgid "Service Level Agreement"
+msgstr "Thỏa thuận mức dịch vụ"
+
+msgid "Service Level Agreements"
+msgstr "Thỏa thuận mức độ dịch vụ"
+
+msgid "Service Time"
+msgstr "Thời gian sử dụng dịch vụ"
+
+msgid "Services"
+msgstr "Dịch vụ"
+
+msgid "Session timed out due to inactivity"
+msgstr "Hết phiên thực hiện do không hoạt động"
+
+msgid "Set"
+msgstr "Đặt"
+
+msgid "Set Agent Password"
+msgstr "Đặt mật khẩu hỗ trợ viên"
+
+msgid "Set Department"
+msgstr "Thiết lập Phòng ban"
+
+msgid "Set Help Topic"
+msgstr "Thiết lập tiêu đề trợ giúp"
+
+msgid "Set Password"
+msgstr "Đặt mật khẩu"
+
+msgid "Set Priority"
+msgstr "Thiết lập độ ưu tiên"
+
+msgid "Set SLA Plan"
+msgstr "Thiết lập SLA"
+
+msgid "Set Ticket Status"
+msgstr "Thiết lập tình trạng yêu cầu"
+
+msgid "Setting default timezone is highly recommended"
+msgstr "Cài đặt khung thời gian mặc định được khuyến khích"
+
+msgid "Settings"
+msgstr "Cài đặt"
+
+msgid "Setup"
+msgstr "Cài đặt"
+
+msgid "Setup completed successfully"
+msgstr "Cài đặt hoàn tất"
+
+msgid "Short Answer"
+msgstr "Đáp án rút gọn"
+
+msgid "Short descriptive name."
+msgstr "Tên miêu tả ngắn."
+
+msgid "Show Avatars"
+msgstr "Hiển thị Hình đại diện"
+
+msgid "Show Avatars on thread view."
+msgstr "Hiển thị Hình đại diện trên luồng hiển thị."
+
+msgid "Show Images"
+msgstr "Hiển thị hình ảnh"
+
+msgid "Show all tickets"
+msgstr "Hiển thị tất cả các lệnh"
+
+msgid "Show date/time relative to user's timezone"
+msgstr "Hiển thị ngày/giờ có liên quan đến múi giờ của người dùng"
+
+msgid "Show time selection with date picker"
+msgstr "Lựa chọn thời gian với bảng chọn ngày"
+
+msgid "Showing"
+msgstr "Hiển thị"
+
+msgid "Sign In"
+msgstr "Đăng nhập"
+
+msgid "Sign Out"
+msgstr "Đăng xuất"
+
+msgid "Sign in with"
+msgstr "Đăng ký bằng"
+
+msgid "Sign-In Page"
+msgstr "Trang đăng nhập"
+
+msgid "Sign-in Login Banner"
+msgstr "Benner đăng nhập"
+
+msgid "Signature"
+msgstr "Chữ ký"
+
+msgid "Signature is made available as a choice, on ticket reply."
+msgstr "Chữ kí được tại ra như một lựa chọn, trên phản hồi thẻ."
+
+msgid "Site Pages"
+msgstr "Trang chủ"
+
+msgid "Size"
+msgstr "kích thước"
+
+msgid "Size and maximum uploads setting mainly apply to web tickets."
+msgstr "Cài đặt đăng tải tối đã và cơ chính áp dụng cho thẻ web."
+
+msgid "Small"
+msgstr "Nhỏ"
+
+msgid "Solution"
+msgstr "Giải pháp"
+
+msgid "Someone else could be working on the same ticket."
+msgstr "Ai đó có thể đang làm trên cùng thẻ này."
+
+msgid "Something went wrong"
+msgstr "Một số thứ đã xảy ra sai sót"
+
+msgid "Sort"
+msgstr "Sắp xếp"
+
+msgid "Sort Order"
+msgstr "Thứ tự các loại"
+
+msgid "Sort the forms on this ticket by click and dragging on them. Use the box below the forms list to add new forms to the ticket."
+msgstr "Lọc các định dạng trên thẻ này bằng cách nhấn và kéo. Sử dụng hộp bên dưới danh sách định dạng để thêm định dạng mới cho thẻ."
+
+msgid "Sorting Mode"
+msgstr "Chế độ lọc"
+
+msgid "Source"
+msgstr "Nguồn"
+
+msgid "Space Used"
+msgstr "Không gian đã sử dụng"
+
+msgid "Space for Attachments"
+msgstr "Không gian để đính kèm"
+
+msgid "Staff Control Panel"
+msgstr "Kênh điều khiển nhân viên"
+
+msgid "Stale Tasks"
+msgstr "Tác vụ lỗi thời"
+
+msgid "Start Upgrade Now"
+msgstr "Bắt đầu cập nhật"
+
+msgid "Start writing your response here. Use canned responses from the drop-down above"
+msgstr "Viết phản hồi của bạn ở đây. Sử dụng phản hồi trước từ danh sách thả xuống bên dưới"
+
+msgid "Start writing your update here."
+msgstr "Bắt đầu ghi cập nhật tại đây."
+
+msgid "Starts With"
+msgstr "Bắt đầu bằng"
+
+msgid "State"
+msgstr "Trạng thái"
+
+msgid "State name (e.g. open or closed)"
+msgstr "Tên trạng thái (vd: đóng hoặc mở)"
+
+msgid "Statistics"
+msgstr "Thống kê"
+
+msgid "Statistics of tickets organized by department, help topic, and agent."
+msgstr "Số liệu thống kê lệnh được tổ chức bởi phòng ban, tiêu đề trợ giúp và nhân viên."
+
+msgid "Stats"
+msgstr "Trạng thái"
+
+msgid "Status"
+msgstr "Tình trạng"
+
+msgid "Status Changed"
+msgstr "Trạng thái đã thay đổi"
+
+msgid "Status and Settings"
+msgstr "Trạng thái và Cấu hình"
+
+msgid "Status changed to %s"
+msgstr "Trạng thái thay đổi sang %s"
+
+msgid "Status label"
+msgstr "Nhãn trạng thái"
+
+msgid "Status selection required"
+msgstr "Phải chọn trạng thái"
+
+msgid "Stay up to date"
+msgstr "Cập nhật"
+
+msgid "Still busy... smile #"
+msgstr "Vẫn bận... cười#"
+
+msgid "Stock Templates"
+msgstr "Khung mẫu cổ phiếu"
+
+msgid "Store Attachments"
+msgstr "Gắn kho dự trữ"
+
+msgid "Strip Quoted Reply"
+msgstr "Gỡ bỏ chế độ trả lời trước đó"
+
+msgid "Subject"
+msgstr "Tiêu đề"
+
+msgid "Subject required"
+msgstr "Chủ đề được yêu cầu"
+
+msgid "Subject, if any"
+msgstr "Chủ đề, nếu có"
+
+msgid "Submit"
+msgstr "Đệ trình"
+
+msgid "Submitter of the thread item"
+msgstr "Người gửi luồng chỉ mục"
+
+msgid "Submitter: Send receipt confirmation"
+msgstr "Người đệ trình: gửi biên lai xác nhận"
+
+msgid "Successfully activated %s"
+msgstr "Kích hoạt thành công %s"
+
+msgid "Successfully added %s"
+msgstr "Thêm thành công %s"
+
+msgid "Successfully added %s."
+msgstr "Thêm thành công %s."
+
+msgid "Successfully changed status of %1$s to %2$s"
+msgstr "Thay đổi trạng thái thành công từ %1$s đến%2$s"
+
+msgid "Successfully deleted %s."
+msgstr "Xóa thành công %s."
+
+msgid "Successfully disabled %s"
+msgstr "Vô hiệu hóa thành công %s"
+
+msgid "Successfully enabled %s"
+msgstr "Kích hoạt thành công %s"
+
+msgid "Successfully imported %1$d %2$s"
+msgstr "Đăng nhập thành công %1$d%2$s"
+
+msgid "Successfully installed %s"
+msgstr "Cài đặt thành công %s"
+
+msgid "Successfully made %s PRIVATE"
+msgstr "Đặt chế độ riêng tư thành công%s"
+
+msgid "Successfully made %s PUBLIC"
+msgstr "Công khai thành công %s"
+
+msgid "Successfully managed selected end users"
+msgstr "Quản lý thành công người dùng được chọn"
+
+msgid "Successfully managed selected organizations"
+msgstr "Quản lý thành công tổ chức được chọn"
+
+msgid "Successfully published %s"
+msgstr "Xuất bản thành công %s"
+
+msgid "Successfully removed %s."
+msgstr "Hủy bỏ thành công %s."
+
+msgid "Successfully set sorting configuration"
+msgstr "Cài đặt cấu hình phân loại thành công"
+
+msgid "Successfully unpublished %s"
+msgstr "Không xuất bản thành công %s"
+
+msgid "Successfully updated %s"
+msgstr "Cập nhật thành công %s"
+
+msgid "Successfully updated %s."
+msgstr "Cập nhật thành công %s."
+
+msgid "Summary of the category."
+msgstr "Tổng hợp các loại."
+
+msgid "Support Center"
+msgstr "Trung tâm hỗ trợ"
+
+msgid "Support Center Home"
+msgstr "Trung tâm hỗ trợ"
+
+msgid "Support Ticket System"
+msgstr "hệ thống hỗ trợ lệnh"
+
+msgid "Support Ticket System Offline"
+msgstr "Hệ thống tạm ngừng hoạt động"
+
+msgid "Support ticket request created"
+msgstr "Yêu cầu hỗ trợ đã được tạo"
+
+msgid "Supported Variables"
+msgstr "Biến số hỗ trợ"
+
+msgid "Syntax error, malformed JSON"
+msgstr "Lỗi cú pháp, JSON sai"
+
+msgid "System"
+msgstr "hệ thống"
+
+msgid "System Alerts"
+msgstr "Hệ thống cảnh báo"
+
+msgid "System Default"
+msgstr "Hệ thống mặc định"
+
+msgid "System Default Backdrop"
+msgstr "Nền mặc định hệ thống"
+
+msgid "System Default Logo"
+msgstr "Logo mặc định của hệ thống"
+
+msgid "System Emails"
+msgstr "Email hệ thống"
+
+msgid "System Errors"
+msgstr "Lỗi hệ thống"
+
+msgid "System Languages"
+msgstr "Ngôn ngữ hệ thống"
+
+msgid "System Logs"
+msgstr "Lịch sử hệ thống"
+
+msgid "System Management Templates"
+msgstr "Biểu mẫu quản lý hệ thống"
+
+msgid "System Offline"
+msgstr "Hệ thống offline"
+
+msgid "System Settings"
+msgstr "Cài đặt hệ thống"
+
+msgid "System Settings and Preferences"
+msgstr "Cài đặt hệ thống và Ưu tiên"
+
+msgid "System admin email is required"
+msgstr "Yêu cầu có hệ thống quản lý email"
+
+msgid "System ban list is empty."
+msgstr "Danh sách cấm hệ thống bị trống."
+
+msgid "System default department cannot be private"
+msgstr "Hệ thống mặc định của Phòng ban công khai"
+
+msgid "System is set to offline mode"
+msgstr "Hệ thống được cài đặt chế độ offline"
+
+msgid "System upgrade is pending"
+msgstr "Nâng cấp hệ thống chưa được giải quyết"
+
+msgid "System-wide default ticket settings and options."
+msgstr "Cài đặt thẻ mặc định toàn hệ thống và các lựa chọn."
+
+msgid "Table prefix required"
+msgstr "Tiền tố bảng bắt buộc"
+
+msgid "Target"
+msgstr "Mục tiêu"
+
+msgid "Target Channel"
+msgstr "Kênh đích"
+
+msgid "Target required"
+msgstr "yêu cầu chính"
+
+msgid "Task"
+msgstr "Nhiệm vụ"
+
+msgid "Task #%1$s deleted by %2$s"
+msgstr "Tác vụ #%1$s được xóa bởi %2$s"
+
+msgid "Task #%s"
+msgstr "Tác vụ #%s"
+
+msgid "Task #%s deleted"
+msgstr "Tác vụ #%s đã xóa"
+
+msgid "Task #%s: %s"
+msgstr "Nhiệm vụ #%s: %s"
+
+msgid "Task Assignment Alert"
+msgstr "Cảnh báo chỉ định lệnh"
+
+msgid "Task Attachment Settings"
+msgstr "Cáu hình đính kèm tác vụ"
+
+msgid "Task Email Templates"
+msgstr "Mẫu biểu email tác vụ"
+
+msgid "Task Information"
+msgstr "Thông tin tác vụ"
+
+msgid "Task Number"
+msgstr "Tác vụ Số"
+
+msgid "Task Queue"
+msgstr "Hàng đợi tác vụ"
+
+msgid "Task Settings and Options"
+msgstr "Cấu hình và tùy chọn Tác vụ"
+
+msgid "Task Summary"
+msgstr "Tổng kết tác vụ"
+
+msgid "Task Thread"
+msgstr "Luồng tác vụ"
+
+msgid "Task Transfer Alert"
+msgstr "Cảnh báo chuyển lệnh"
+
+msgid "Task Visibility & Assignment"
+msgstr "Hiển thị Tác vụ & Gán quyền"
+
+msgid "Task already in the department"
+msgstr "Tác vụ đã có trong phòng ban"
+
+msgid "Task assigned to %s"
+msgstr "Tác vụ được gán cho %s"
+
+msgid "Task doesn't have any collaborators."
+msgstr "Tác vụ không có cộng tác viên."
+
+msgid "Tasks"
+msgstr "Tác vụ"
+
+msgid "Team"
+msgstr "Nhóm"
+
+msgid "Team Assigned"
+msgstr "Nhóm được chỉ định"
+
+msgid "Team Information"
+msgstr "Thông tin nhóm"
+
+msgid "Team Lead"
+msgstr "Nhóm trưởng"
+
+msgid "Team Members"
+msgstr "Thành viên trong nhóm"
+
+msgid "Team Name"
+msgstr "Tên nhóm"
+
+msgid "Team does not have members"
+msgstr "Đội không có thành viên"
+
+msgid "Team is disabled"
+msgstr "Đội đã tắt"
+
+msgid "Team name already exists"
+msgstr "Tên nhóm đã tồn tại"
+
+msgid "Team name is required"
+msgstr "bắt buộc có tên nhóm"
+
+msgid "Teams"
+msgstr "Nhóm"
+
+msgid "Teams (%d)"
+msgstr "Nhóm(%d)"
+
+msgid "Template Fetch Error"
+msgstr "Lỗi lấy biểu mẫu"
+
+msgid "Template Set"
+msgstr "Bộ các mẫu"
+
+msgid "Template Set To Clone"
+msgstr "Bộ khung mẫu để sao chép"
+
+msgid "Template information"
+msgstr "Thông tin khung mẫu"
+
+msgid "Template name already exists"
+msgstr "Tên biểu mẫu đã tồn tại"
+
+msgid "Template used on ticket response/reply"
+msgstr "Biểu mẫu sử dụng cho việc phản hồi"
+
+msgid "Template used to notify collaborators on task activity."
+msgstr "Mẫu biểu dùng để thông báo đồng nghiệp trên hoạt động cảu tác vụ."
+
+msgid "Template used to notify collaborators on ticket activity (e.g CC on reply)"
+msgstr "Biểu mẫu sử dụng cho việc thông báo hợp tác ( ví dụ CC khi trả lời)"
+
+msgid "Templates"
+msgstr "Biểu mẫu"
+
+msgid "Temporary Password"
+msgstr "Mật khẩu tạm thời"
+
+msgid "Term too short!"
+msgstr "Kì hạn quá ngắn!"
+
+msgid "Test Outgoing Email"
+msgstr "Kiểm tra Email gửi đi"
+
+msgid "Test email sent successfully to <%s>"
+msgstr "Kiểm tra email gửi thành công tới <%s>"
+
+msgid "Text"
+msgstr "Văn bản"
+
+msgid "Text Input"
+msgstr "Nhập liệu"
+
+msgid "Text shown in before any input from the user"
+msgstr "Hiển thị văn bản trước khi người dùng nhập dữ liệu"
+
+msgid "Text shown inline with the widget"
+msgstr "Hiển thị nội dung cùng với các tiện ích khác"
+
+msgid "Thank You for Choosing osTicket!"
+msgstr "Cảm ơn vì đã chọn osTicket!"
+
+msgid "Thank you for being a loyal osTicket user!"
+msgstr "Cảm ơn vì đã là người dùng trung thành của osTicket!"
+
+msgid "Thank you for taking the time to upgrade your osTicket intallation!"
+msgstr "Cảm ơn vì đã dành thời gian cập nhật cài đặt osTicket của bạn!"
+
+msgid "Thank you!"
+msgstr "Cảm ơn!"
+
+msgid "Thank-You Page"
+msgstr "Trang cảm ơn"
+
+msgid "Thanks for registering for an account."
+msgstr "Cảm ơn các bạn đã đăng kí tài khoản."
+
+msgid "The \"file_uploads\" directive is disabled in php.ini"
+msgstr "'Tệp_đăng tải' trực tiếp đã bị vô hiệu hóa trên php.ini"
+
+msgid "The %s task reports there is work to do"
+msgstr "Việc cần làm là báo cáo công việc %s "
+
+msgid "The GD extension is required"
+msgstr "Yêu cầu mở rộng GD"
+
+msgid "The MySQL user must have full rights to the database."
+msgstr "Người dùng MySQL phải có đầy đủ quyền với CSDL."
+
+msgid "The URL of your helpdesk, its name, and the default system email address"
+msgstr "URL trong phần hỗ trợ, tên và địa chỉ email hệ thống mặc định"
+
+msgid "The installer will guide you every step of the way in the installation process. You're minutes away from your awesome customer support system!"
+msgstr "Người cài đặt sẽ hướng dẫn bạn từng bước trong quá trình cài đặt. Bạn sắp đến với một hệ thống hỗ trợ khách hàng tuyệt vời!"
+
+msgid "The issue summary must be a field that supports user input, such as short answer"
+msgstr "Tổng kết vấn đề phải là một trường hỗ trợ thông tin nhập người dùng, như câu trả lời ngắn"
+
+msgid "The lock you hold on this ticket will expire soon. Would you like to renew the lock?"
+msgstr "Khóa sắp hết hạn. Muốn tạo khóa mới hơm?"
+
+msgid "The name of your support system e.g [Company Name] Support"
+msgstr "Tên hệ thống hỗ trợ của bạn VD [Tên công ty] Hỗ trợ"
+
+msgid "The order of thread entries"
+msgstr "Trật tự sắp xếp các mục trong luồng"
+
+msgid "The originator of this extension cannot be verified"
+msgstr "không thể xác minh người tạo ra sự mở rộng này"
+
+msgid "The search did not match any FAQs."
+msgstr "Tìm kiếm không phù hợp với bất kì FAQs."
+
+msgid "The upgrade wizard will guide you every step of the way in the upgrade process. While we try to ensure that the upgrade process is straightforward and painless, we can't guarantee it will be the case for every user."
+msgstr "Thuật sĩ nâng cấp sẽ giúp hướng dẫn bạn các bước trong quá trình nâng cấp. Mặc dù chúng tôi có thể đảm bảo quá trình nâng cấp khá đơn giản, chúng tôi không thể đảm bảo nó sẽ áp dụng với tất cả các người dùng."
+
+msgid "The upgrade wizard will now attempt to upgrade your database and core settings!"
+msgstr "Thuật sĩ cập nhật sẽ giúp nâng cấp CSDL và cài đặt gốc của bạn!"
+
+msgid "The upgrader does NOT support upgrading from the current patch [%s]!"
+msgstr "Người nâng cấp không hỗ trợ nâng cấp từ lỗi hiện tại[%s]!"
+
+msgid "The upgrader does NOT support upgrading from the current vesion!"
+msgstr "Người cập nhật không hỗ trợ cập nhật từ phiên bản hiện tại!"
+
+msgid "Their Signature"
+msgstr "Chữ ký của Họ"
+
+msgid "There are no tasks matching your criteria."
+msgstr "Không có tác vụ nào phù hợp."
+
+msgid "These attachments are always available, regardless of the language in which the article is rendered"
+msgstr "Những đính kèm này luôn khả dụng, không phụ thuộc ngôn ngữ mà nó được tạo thành"
+
+msgid "These attachments are only available when article is rendered in one of the following languages."
+msgstr "Đính kèm chỉ khả dụng khi chủ đề được tạo dưới một trong số các ngôn ngữ sau."
+
+msgid "These items are necessary in order to install and use osTicket."
+msgstr "Những hạng mục này cần để cài đặt và sử dụng osTicket."
+
+msgid "These items are necessary in order to run the latest version of osTicket."
+msgstr "Những điều khoản này cần thiết để chạy phiên bản mới nhất của osTicket."
+
+msgid "This can be selected when replying to a thread"
+msgstr "Chỉ có thể chọn khi trả lời một luồng"
+
+msgid "This category does not have any FAQs."
+msgstr "hạng mục này không tồn tại trong FAQs."
+
+msgid "This content is translatable"
+msgstr "Nội dung có thể dịch"
+
+msgid "This could be connection issues related to the mail server. Next delayed login attempt in aprox. %d minutes"
+msgstr "Đây có thể do vấn đề kết nối liên quan đến server thư. Đăng nhập bị chậm tiếp theo sẽ xuất hiện trong khoảng %d phút"
+
+msgid "This department is for internal use"
+msgstr "Phòng ban này chỉ dùng nội bộ"
+
+msgid "This field can be disabled which will remove it from the form for new entries, but will preserve the data on all current entries."
+msgstr "Trường này có thể vô hiệu tức là sẽ loại bỏ nó từ mẫu biểu mục mới, nhưng sẽ còn trong tất các mục dữ liệu hiện tại."
+
+msgid "This help desk is for use by authorized users only"
+msgstr "Mục trợ giúp này chỉ dành cho người dùng đã xác thực tài khoản"
+
+msgid "This is a required field"
+msgstr "Trường này bắt buộc nhập"
+
+msgid "This organization doesn't have any users yet"
+msgstr "Tổ chức này chưa có người dùng nào"
+
+msgid "This osTicket version is no longer supported. Please consider upgrading"
+msgstr "Phiên bản hệ thống không còn hỗ trợ. Vui lòng nâng cấp"
+
+msgid "This task"
+msgstr "Nhiệm vụ này"
+
+msgid "This ticket"
+msgstr "Lệnh này"
+
+msgid "This type of file is not allowed"
+msgstr "Loại thư mục này không được cho phép"
+
+msgid "This will sign you in to view your ticket."
+msgstr "bạn sẽ phải đăng nhập để nhìn lệnh."
+
+msgid "Thread (%d)"
+msgstr "Chủ đề (%d)"
+
+msgid "Thread + Internal Notes"
+msgstr "Chuỗi thẻ + Ghi chú nội bộ"
+
+msgid "Thread + Internal Notes + Attachments"
+msgstr "Chủ đề + Ghi chú nội bộ + Tệp đính kèm"
+
+msgid "Thread + Internal Notes + Attachments + Tasks"
+msgstr "Chủ đề + Ghi chú nội bộ + Tệp đính kèm + Nhiệm vụ"
+
+msgid "Thread Count"
+msgstr "Số lượng chủ đề"
+
+msgid "Thread Entry"
+msgstr "Nhập chủ đề"
+
+msgid "Thread Entry expansions"
+msgstr "Thread Entry expansions"
+
+msgid "Thread View Order"
+msgstr "Trật tự xem Luồng"
+
+msgid "Thread doesn't have any collaborators."
+msgstr "Luồng không có cộng tác viên nào."
+
+msgid "Ticket"
+msgstr "Yêu cầu"
+
+msgid "Ticket #"
+msgstr "Ticket #"
+
+msgid "Ticket #%1$s deleted by %2$s"
+msgstr "Lệnh #%1$s được xóa bởi %2$s"
+
+msgid "Ticket #%1$s: %2$s"
+msgstr "Thẻ #%1$s: %2$s"
+
+msgid "Ticket #%s"
+msgstr "Lệnh #%s"
+
+msgid "Ticket #%s deleted"
+msgstr "lệnh #%s đã xóa"
+
+msgid "Ticket #%s: %s"
+msgstr "Lệnh #%s:%s"
+
+msgid "Ticket Activity"
+msgstr "Hành động yêu cầu"
+
+msgid "Ticket Agent Email Templates"
+msgstr "Mẫu biểu email tác vụ nhân viên"
+
+msgid "Ticket Assigned to %s"
+msgstr "lệnh chỉ định đến %s"
+
+msgid "Ticket Assignment"
+msgstr "Chỉ định thẻ"
+
+msgid "Ticket Assignment Alert"
+msgstr "Cảnh báo chỉ định lệnh"
+
+msgid "Ticket Attachment Settings"
+msgstr "Cấu hình đính kèm thẻ"
+
+msgid "Ticket Data"
+msgstr "dữ liệu lệnh"
+
+msgid "Ticket End-User Email Templates"
+msgstr "Mẫu biểu email yêu cầu cho người dùng cuối"
+
+msgid "Ticket Filter"
+msgstr "Bộ lọc thẻ"
+
+msgid "Ticket Filters"
+msgstr "Bộ lọc lệnh"
+
+msgid "Ticket ID"
+msgstr "Mã số yêu cầu"
+
+msgid "Ticket ID (internal ID)"
+msgstr "Mã ticket"
+
+msgid "Ticket Information"
+msgstr "Thông tin thẻ"
+
+msgid "Ticket Information and Options"
+msgstr "Thông tin thẻ và các lựa chọn"
+
+msgid "Ticket Marked Overdue"
+msgstr "Lệnh được gán mác quá hạn"
+
+msgid "Ticket Notice"
+msgstr "Ghi chú thẻ"
+
+msgid "Ticket Number"
+msgstr "Mã yêu cầu"
+
+msgid "Ticket Number Format"
+msgstr "Định dạng số thẻ"
+
+msgid "Ticket Overdue Alerts"
+msgstr "Cảnh báo thẻ quá hạn"
+
+msgid "Ticket Owner"
+msgstr "Chủ sở hữu thẻ"
+
+msgid "Ticket Print Options"
+msgstr "Lựa chọn in thẻ"
+
+msgid "Ticket Queue"
+msgstr "Dãy các lệnh"
+
+msgid "Ticket Settings and Options"
+msgstr "Cài đặt thẻ và các lựa chọn"
+
+msgid "Ticket Sharing"
+msgstr "Chia sẻ Thẻ"
+
+msgid "Ticket Source"
+msgstr "Nguồn lệnh"
+
+msgid "Ticket State"
+msgstr "Trạng thái thẻ"
+
+msgid "Ticket Status"
+msgstr "Tình trạng yêu cầu"
+
+msgid "Ticket Submitter"
+msgstr "Người đệ trình thẻ"
+
+msgid "Ticket Summary"
+msgstr "Tổng kết thẻ"
+
+msgid "Ticket Thread"
+msgstr "Chuỗi thẻ"
+
+msgid "Ticket Thread (%d)"
+msgstr "Chuỗi thẻ (%d)"
+
+msgid "Ticket Thread expansions"
+msgstr "Mở rộng chủ đề của Phiếu yêu cầu"
+
+msgid "Ticket Transfer Alert"
+msgstr "Cảnh báo chuyển lệnh"
+
+msgid "Ticket Updated"
+msgstr "Ticket đã được cập nhật"
+
+msgid "Ticket Variables"
+msgstr "Các biến số lệnh"
+
+msgid "Ticket already set to %s status"
+msgstr "Lệnh luôn được đặt cho trạng thái %s"
+
+msgid "Ticket claimed by %s"
+msgstr "Thẻ được yêu cầu bởi %s"
+
+msgid "Ticket created successfully"
+msgstr "Lệnh được tạo thành công"
+
+msgid "Ticket denied"
+msgstr "lệnh bị từ chối"
+
+msgid "Ticket denied - %s"
+msgstr "Yêu cầu bị từ chối - %s"
+
+msgid "Ticket doesn't have any collaborators."
+msgstr "Thẻ không có cộng tác viên."
+
+msgid "Ticket flagged as overdue by %s"
+msgstr "Lệnh được đánh dấu là quá hạn bởi%s"
+
+msgid "Ticket is already assigned to %s"
+msgstr "Thẻ đã được chỉ định tới %s"
+
+msgid "Ticket is assigned to %s"
+msgstr "Thẻ được chỉ định tới%s"
+
+msgid "Ticket is locked by %s"
+msgstr "Thẻ bị khóa bởi %s"
+
+msgid "Ticket is not assigned!"
+msgstr "Thẻ chưa được chỉ định!"
+
+msgid "Ticket is now assigned to you!"
+msgstr "Lệnh hiện được chỉ định cho bạn!"
+
+msgid "Ticket ownership changed to %s"
+msgstr "Quyền sở hữu lệnh đã thay đổi tới%s"
+
+msgid "Ticket rejected (%s) (unregistered client)"
+msgstr "lệnh bị từ chối (%s) (khách hàng chưa đăng kí)"
+
+msgid "Ticket rejected (%s) by filter \"%s\""
+msgstr "Yêu cầu bị loại bỏ (%s) bởi bộ lọc \"%s\""
+
+msgid "Ticket updated successfully"
+msgstr "Lệnh cập nhật thành công"
+
+msgid "Ticket variables are only supported in thank-you pages."
+msgstr "Các giá trị thẻ chỉ hỗ trợ trong trang cảm-ơn."
+
+msgid "Ticket will be reopened on message post"
+msgstr "Phản hồi sẽ được mở lại trên phần tin nhắn"
+
+msgid "Tickets"
+msgstr "Lệnh"
+
+msgid "Tickets (%d)"
+msgstr "Lệnh (%d)"
+
+msgid "Tickets <b>(%d)</b>"
+msgstr "Lệnh <b>(%d)</b>"
+
+msgid "Tickets are marked overdue on grace period violation."
+msgstr "Thẻ được đánh dấu quá hạn nếu vi phạm thời gian hoãn lại."
+
+msgid "Tickets page refresh rate in minutes."
+msgstr "Trang thẻ làm mới trong vài phút."
+
+msgid "Time"
+msgstr "Thời gian"
+
+msgid "Time Format"
+msgstr "Định dạng theo giờ"
+
+msgid "Time Zone"
+msgstr "Múi giờ"
+
+msgid "Time format is required"
+msgstr "Yêu cầu định dạnh thời gian"
+
+msgid "Time is based on your time zone"
+msgstr "Thời gian được tính dựa trên khung giờ của bạn"
+
+msgid "Time of last update"
+msgstr "Thời gian cập nhật cuối"
+
+msgid "Timeout"
+msgstr "Thời gian chờ"
+
+msgid "Timezone"
+msgstr "Múi giờ"
+
+msgid "Timezone Aware"
+msgstr "Nhận thức múi giờ"
+
+msgid "Title"
+msgstr "Tiêu đề"
+
+msgid "Title already exists"
+msgstr "Tiêu đề đã tồn tại"
+
+msgid "Title is required"
+msgstr "Tiêu dề là bắt buộc"
+
+msgid "Title is too short. 3 chars minimum"
+msgstr "Tiêu đề quá ngắn. tối thiểu 3 kí tự"
+
+msgid "Title required"
+msgstr "Tiêu đề được yêu cầu"
+
+msgid "To"
+msgstr "Đến"
+
+msgid "To add a plugin into the system, download and place the plugin into the <code>include/plugins</code> folder. Once in the plugin is in the <code>plugins/</code> folder, it will be shown in the list below."
+msgstr "Để thêm một plugin vào hệ thống, download và đặt plugin này vào thư mục<code>include/plugins</code>. Một khi trong plugin có<code>thư mục plugins/</code>, nó sẽ được hiển thị trong danh sách bên dưới."
+
+msgid "To avoid possible conflicts, please take a minute to rename configuration file as shown below."
+msgstr "Để tránh những xung đột có thể xảy ra, hãy dành một phút đặt lại tên file cấu hình như bên dưới."
+
+msgid "To best assist you, we request that you be specific and detailed"
+msgstr "Để hỗ trợ tốt nhất, chúng tôi yêu cầu bạn phải cụ thể và chi tiết"
+
+msgid "To better serve you, we encourage our clients to register for an account and verify the email address we have on record."
+msgstr "Để phục vụ tốt hơn, chúng tôi khuyến khích khách hàng đăng kí tài khoản và xác nhận tài khoản email mà chúng tôi ghi nhận."
+
+msgid "To edit or add new pages go to %s Manage &gt; Site Pages %s"
+msgstr "Để chỉnh sửa hoặc thêm trang, đi tới%s Quản lý&gt;Trang %s"
+
+msgid "To import items with properties, use the Upload tab."
+msgstr "Để nhập mục và thuộc tính, sử dụng trang Tải lên."
+
+msgid "To import more other fields, use the Upload tab."
+msgstr "Để nhập nhiều trường khác, sử dụng tap Upload."
+
+msgid "Toggle"
+msgstr "Chuyển chế độ"
+
+msgid "Toggle Opacity"
+msgstr "Chỉnh độ trong suốt"
+
+msgid "Token sent to you!"
+msgstr "Mã token đã được gửi cho bạn!"
+
+msgid "Too many attempts"
+msgstr "Quá nhiều lần thử"
+
+msgid "Top-Level Department"
+msgstr "Phòng ban cao nhất"
+
+msgid "Top-Level Topic"
+msgstr "Tiêu đề mức cao"
+
+msgid "Topic"
+msgstr "Tiêu đề"
+
+msgid "Topic already exists"
+msgstr "Chủ đề đã tồn tại"
+
+msgid "Topic is too short. Five characters minimum"
+msgstr "Chủ đề quá ngắn. Ít nhất 5 kí tự"
+
+msgid "Topics"
+msgstr "Các chủ đề"
+
+msgid "Transfer"
+msgstr "Chuyển thẻ"
+
+msgid "Transfer Tasks"
+msgstr "Tác vụ chuyển giao"
+
+msgid "Transient"
+msgstr "Tạm thời"
+
+msgid "Translate"
+msgstr "Dịch"
+
+msgid "Trying to remove end users from an unknown organization"
+msgstr "Thử bỏ người dùng đích từ một tổ chức vô danh"
+
+msgid "Two Factor Authentication Email"
+msgstr "Email Xác thực hai yếu tố"
+
+msgid "Two Factor Authentication configuration required to continue"
+msgstr "Cần cấu hình xác thực hai yếu tố để tiếp tục"
+
+msgid "Type"
+msgstr "Loại"
+
+msgid "Type is required"
+msgstr "Yêu cầu định dạng"
+
+msgid "Type of recent activity"
+msgstr "Loại hoạt động gần đây"
+
+msgid "Typeahead"
+msgstr "Nhớ rồi gõ"
+
+msgid "Typeahead will work better for large lists"
+msgstr "Nhớ rồi gõ sẽ hiệu quả hơn khi làm việc với những danh sách lớn"
+
+msgid "URL not supported"
+msgstr "URL không hỗ trợ"
+
+msgid "Unable to %1$s %2$s"
+msgstr "Lỗi %1$s %2$s"
+
+msgid "Unable to activate %s"
+msgstr "Không thể kích hoạt %s"
+
+msgid "Unable to add %s."
+msgstr "Không thể thêm %s."
+
+msgid "Unable to add %s. Correct error(s) below and try again."
+msgstr "Không thể thêm %s. Sửa lỗi phía dưới và thử lại."
+
+msgid "Unable to add the email to banlist"
+msgstr "Không thể thêm email vào danh sách cấm"
+
+msgid "Unable to add user to organization."
+msgstr "Không thể thêm người dùng vào tổ chức."
+
+msgid "Unable to assign %s"
+msgstr "Không thể chỉ định công việc %s"
+
+msgid "Unable to assign task"
+msgstr "Không thể chị định nhiệm vụ"
+
+msgid "Unable to assign ticket"
+msgstr "Không thể chỉ định thẻ hỗ trợ"
+
+msgid "Unable to change status for %s"
+msgstr "Không thể thay đổi lệnh cho %s"
+
+msgid "Unable to change status of %1$s"
+msgstr "Không thể đổi trạng thái %1$s"
+
+msgid "Unable to change status of the task"
+msgstr "Không thể thay đổi trạng thái của tác vụ"
+
+msgid "Unable to claim task"
+msgstr "Không thể gửi yêu cầu nhiệm vụ"
+
+msgid "Unable to claim ticket"
+msgstr "Không thể chỉ định thẻ hỗ trợ"
+
+msgid "Unable to commit %s. Check validation errors"
+msgstr "Không thể cam kết %s. Kiểm tra lỗi xác nhận"
+
+msgid "Unable to connect to MySQL server: %s"
+msgstr "Không thể kết nối với server MySQL:%s"
+
+msgid "Unable to create %s."
+msgstr "Không thể tạo %s."
+
+msgid "Unable to create a ticket."
+msgstr "Không thể tạo thẻ hỗ trợ."
+
+msgid "Unable to create admin user (#6)"
+msgstr "Không thể tạo người dùng admin (#6)"
+
+msgid "Unable to create config settings"
+msgstr "Không thể tạo cài đặt cấu hình"
+
+msgid "Unable to create local account. See messages below"
+msgstr "Không thể tạo tài khoản nội bộ. Xem thông báo dưới đây"
+
+msgid "Unable to create organization."
+msgstr "Không thể tạo một tổ chức."
+
+msgid "Unable to create the database."
+msgstr "Không thể tạo CSDL."
+
+msgid "Unable to create the ticket."
+msgstr "Không thể tạo thẻ."
+
+msgid "Unable to delete %s."
+msgstr "Không thể xóa %s."
+
+msgid "Unable to delete %s. They may be in use."
+msgstr "Không thể xóa %s. Chúng có thể đang được dùng."
+
+msgid "Unable to delete task"
+msgstr "Không thể xóa nhiệm vụ"
+
+msgid "Unable to disable %s"
+msgstr "Không thể vô hiệu hóa %s"
+
+msgid "Unable to email via SMTP"
+msgstr "Không thể gửi email qua SMTP"
+
+msgid "Unable to enable %s"
+msgstr "Không thể kích hoạt %s"
+
+msgid "Unable to fetch \"%1$s\" template - id #%d"
+msgstr "Không thể lấy \"%1$s\" ID biểu mẫu #%d"
+
+msgid "Unable to find user in directory"
+msgstr "Không thể tìm thấy người dùng trong dữ liệu"
+
+msgid "Unable to import (%s): %s"
+msgstr "Không thể thêm (%s): %s"
+
+msgid "Unable to import item: %s"
+msgstr "Không thể nhập mục: %s"
+
+msgid "Unable to import user: %s"
+msgstr "Không thể nhập người dùng: %s"
+
+msgid "Unable to lock the ticket."
+msgstr "Không thể khóa thẻ."
+
+msgid "Unable to make %s PRIVATE"
+msgstr "Không thể đặt chế độ riêng tư %s"
+
+msgid "Unable to make %s PUBLIC."
+msgstr "Không thể công khai %s."
+
+msgid "Unable to make %s private. Possibly already private!"
+msgstr "Không thể đặt chế độ riêng tư %s. Có thể đã được đặt chế độ này!"
+
+msgid "Unable to manage any of the selected end users"
+msgstr "Không thể quản lý bất kỳ người dùng nào được chọn"
+
+msgid "Unable to manage any of the selected organizations"
+msgstr "Không thể quản lý bất kỳ tổ chức nào được chọn"
+
+msgid "Unable to open config file for writing. Permission denied! (#3)"
+msgstr "Không thể mở file cấu hình để viết. Truy cập thất bại!(#3)"
+
+msgid "Unable to parse submitted csv: "
+msgstr "Không thể phân tách tệp csv gửi lên: "
+
+msgid "Unable to parse submitted items"
+msgstr "Không thể phân tách các mục gửi lên"
+
+msgid "Unable to post internal note - missing or invalid data."
+msgstr "Không thể đăng ghi chú nội bộ- thất lạc hoặc dữ liệu vô giá trị."
+
+msgid "Unable to post the message."
+msgstr "Không thể đăng tin nhắn."
+
+msgid "Unable to post the note - missing or invalid data."
+msgstr "Không thể gửi ghi chú - thiếu hoặc dữ liệu không đúng."
+
+msgid "Unable to post the note."
+msgstr "Không thể gửi ghi chú."
+
+msgid "Unable to post the reply - missing or invalid data."
+msgstr "Không thể gửi ghi chú - thiếu hoặc dữ liệu không đúng."
+
+msgid "Unable to post the reply."
+msgstr "Không thể gửi trả lời."
+
+msgid "Unable to publish %s. Try editing it."
+msgstr "Không thể công bố %s. Thử biên tập lại."
+
+msgid "Unable to read config file. Permission denied! (#2)"
+msgstr "Không thể đọc file cấu hình. Cấp quyền thất bại!(#2)"
+
+msgid "Unable to read request body"
+msgstr "Không thể đọc phần yêu cầu"
+
+msgid "Unable to register account. See messages below"
+msgstr "Không thể đăng ký tài khoản. Xem thông báo dưới đây"
+
+msgid "Unable to remove %s"
+msgstr "Không thể loại bỏ %s"
+
+msgid "Unable to reset password"
+msgstr "Không thể lấy lại mật khẩu"
+
+msgid "Unable to reset password. Contact your administrator"
+msgstr "Không thể cài đặt lại mật khẩu. Liên hệ với quản trị viên"
+
+msgid "Unable to retrieve password reset email template"
+msgstr "không thể lấy lại mặt khẩu để cài đặt lại mẫu email"
+
+msgid "Unable to retrieve two factor authentication email template"
+msgstr "Không thể truy xuất mẫu email xác thực hai yếu tố"
+
+msgid "Unable to save draft."
+msgstr "Không thể lưu nháp."
+
+msgid "Unable to save file"
+msgstr "Không thể lưu file"
+
+msgid "Unable to select the database"
+msgstr "Không thể chọn CSDL"
+
+msgid "Unable to set sorting mode"
+msgstr "Không thể cài đặt chế độ phân loại"
+
+msgid "Unable to transfer %s"
+msgstr "Không thể chuyển công việc %s"
+
+msgid "Unable to transfer task"
+msgstr "Không thể chuyển công việc"
+
+msgid "Unable to transfer ticket"
+msgstr "Không thể chuyển hỗ trợ"
+
+msgid "Unable to unpublish %s. Try editing it."
+msgstr "Không thể không xuất bản%s. Thử biên tập lại."
+
+msgid "Unable to update %s."
+msgstr "Không thể Cập Nhật %s."
+
+msgid "Unable to update %s. Correct error(s) below and try again."
+msgstr "Không thể cập nhật %s.Sửa các lỗi bên dưới và thử lại."
+
+msgid "Unable to update account."
+msgstr "Không thể cập nhật tài khoản."
+
+msgid "Unable to update settings."
+msgstr "Không thể cập nhật cấu hình."
+
+msgid "Unable to update user account information"
+msgstr "Không thể cập nhật thông tin tài khoản người dùng"
+
+msgid "Unable to upload backdrop image: %s"
+msgstr "Không thể tải ảnh logo: %s"
+
+msgid "Unable to upload logo image: %s"
+msgstr "có thể đăng tải hình ảnh logo: %s"
+
+msgid "Unable to validate rules as entered"
+msgstr "Không thể nhập lệnh xác nhận quy tắc"
+
+msgid "Unable to verify the token - try again!"
+msgstr "Không thể đăng ký người dùng - hãy thử một lần nữa!"
+
+msgid "Unable to write to config file. Permission denied! (#5)"
+msgstr "Không thể viết file cấu hình. Truy cập thất bại!  (#5)"
+
+msgid "Unassigned"
+msgstr "Không được chỉ định"
+
+msgid "Unban Email <%s>"
+msgstr "Không cấm email <%s>"
+
+msgid "Unchanged"
+msgstr "Không thay đổi"
+
+msgid "Underflow or the modes mismatch"
+msgstr "Các lệnh ngầm hoặc các phương thức áp dụng không phù hợp"
+
+msgid "Unexpected control character found"
+msgstr "Phát hiện kí hiệu điều khiển không mong muốn"
+
+msgid "Unexpected or invalid data received"
+msgstr "Nhận dữ liệu không phù hợp hoặc không mong muốn"
+
+msgid "Unformatted"
+msgstr "Không theo định dạng"
+
+msgid "United States"
+msgstr "Hoa Kỳ"
+
+msgid "Unknown"
+msgstr "Vô danh"
+
+msgid "Unknown JSON parsing error"
+msgstr "Lỗi phân tích JSON vô danh"
+
+msgid "Unknown action"
+msgstr "Hành động không được xác định"
+
+msgid "Unknown assignee"
+msgstr "Không ủy quyền không biết"
+
+msgid "Unknown department"
+msgstr "Phòng ban không rõ"
+
+msgid "Unknown error"
+msgstr "Lỗi vô danh"
+
+msgid "Unknown object for \"%s\" tag"
+msgstr "Chủ đề vô danh cho tag %s"
+
+msgid "Unknown or invalid"
+msgstr "Không xác định hoặc không hợp lệ"
+
+msgid "Unknown or invalid FAQ category"
+msgstr "Loại FAQ không tồn tại hoặc vô giá trị"
+
+msgid "Unknown or invalid file"
+msgstr "Tập tin không xác định hoặc không hợp lệ"
+
+msgid "Unknown or invalid flag"
+msgstr "Gắn cờ vô danh hoặc vô hiệu"
+
+msgid "Unknown or invalid flag format"
+msgstr "Định dạng gắn cờ vô danh hoặc vô hiệu"
+
+msgid "Unknown or invalid input"
+msgstr "Dữ liệu không đúng hoặc không biết"
+
+msgid "Unknown or invalid state"
+msgstr "Trạng thái vô danh hoặc vô hiệu"
+
+msgid "Unknown or invalid target"
+msgstr "Mục tiêu không phù hợp hoặc không đúng"
+
+msgid "Unknown or invalid ticket ID."
+msgstr "Mã yêu cầu không xác định hoặc không hợp lệ."
+
+msgid "Unknown organization selected"
+msgstr "Đã chọn tổ chức vô danh"
+
+msgid "Unknown status"
+msgstr "Trạng thái bất định"
+
+msgid "Unknown system email"
+msgstr "Chưa xác định hệ thống email"
+
+msgid "Unknown user"
+msgstr "Người sử dụng vô danh"
+
+msgid "Unknown user selected"
+msgstr "lựa chọn người dùng vô danh"
+
+msgid "Unlock"
+msgstr "Mở Khóa"
+
+msgid "Unsupported data format"
+msgstr "Không hỗ trợ định dạng dữ liệu"
+
+msgid "Up to date"
+msgstr "Cập nhật"
+
+msgid "Update"
+msgstr "Cập nhật"
+
+msgid "Update %s"
+msgstr "Cập Nhật %s"
+
+msgid "Update API Key"
+msgstr "Cập nhật API key"
+
+msgid "Update Ban Rule"
+msgstr "Cập nhật luật lệ cấm"
+
+msgid "Update Canned Response"
+msgstr "Cập nhật phản hồi định sẵn"
+
+msgid "Update Category"
+msgstr "Cập nhật loại"
+
+msgid "Update Department"
+msgstr "Cập nhật phòng ban"
+
+msgid "Update Email Address"
+msgstr "Cập nhật email"
+
+msgid "Update FAQ"
+msgstr "Cập nhật FAQ"
+
+msgid "Update Filter"
+msgstr "Cập nhật bộ lọc"
+
+msgid "Update Help Topic"
+msgstr "Cập nhật tiêu đề trợ giúp"
+
+msgid "Update Organization"
+msgstr "Nâng cấp tổ chức"
+
+msgid "Update Page"
+msgstr "Trang cập nhật"
+
+msgid "Update Role"
+msgstr "Cập nhật vai trò"
+
+msgid "Update SLA Plan"
+msgstr "Cập nhật kế hoạch SLA"
+
+msgid "Update Team"
+msgstr "Đội ngũ cập nhật"
+
+msgid "Update Template"
+msgstr "Cập nhật khung mẫu"
+
+msgid "Update Ticket #%s"
+msgstr "Cập nhật thẻ #%s"
+
+msgid "Update User"
+msgstr "Cập nhật người dùng"
+
+msgid "Update custom list"
+msgstr "Cập nhật sanh sách tùy thích"
+
+msgid "Update form section"
+msgstr "Cập nhật một đoạn biểu mẩu"
+
+msgid "Update posted successfully"
+msgstr "Cập nhật thành công"
+
+msgid "Updated"
+msgstr "Cập nhật"
+
+msgid "Updated %s"
+msgstr "Đã cập nhật%s"
+
+msgid "Updated by <b>{somebody}</b> {timestamp} — %s"
+msgstr "Cập nhật bởi <b>{somebody}</b> {timestamp} — %s"
+
+msgid "Upgrade"
+msgstr "Nâng cấp"
+
+msgid "Upgrade Aborted!"
+msgstr "Nâng cấp bị hủy bỏ!"
+
+msgid "Upgrade Completed!"
+msgstr "Nâng cấp hoàn thành!"
+
+msgid "Upgrade Failed: Invalid or wrong hash [%s]"
+msgstr "Cập nhật thất bại: dữ liệu hỏng hoặc không phù hợp [%s]"
+
+msgid "Upgrade Now"
+msgstr "Nâng cấp ngay"
+
+msgid "Upgrade Tips"
+msgstr "Các tip cập nhật"
+
+msgid "Upgrade aborted due to errors. Any errors at this stage are fatal."
+msgstr "Nâng cấp bị hủy bỏ do lỗi. Bất kì lỗi nào trong bước này đều rất nguy hiểm."
+
+msgid "Upgrade osTicket to %s"
+msgstr "Cập nhật osTicket thành %s"
+
+msgid "Upgrade to %s"
+msgstr "Cập nhật %s"
+
+msgid "Upgraded to %s ... post-upgrade checks!"
+msgstr "Cập nhật đến %s... Kiểm tra cập nhật trước!"
+
+msgid "Upgrader"
+msgstr "Người cập nhật"
+
+msgid "Upgrader - %s (task pending)."
+msgstr "Cập nhật - %s (nhiệm vụ đang chờ)"
+
+msgid "Upgrader - %s applied"
+msgstr "Người cập nhật -  áp dụng %s"
+
+msgid "Upgrader - %s cleanup"
+msgstr "Người cập nhật -  dọn sạch %s"
+
+msgid "Upgrader Error"
+msgstr "Lỗi cập nhật"
+
+msgid "Upload"
+msgstr "Upload"
+
+msgid "Upload a new backdrop"
+msgstr "Tải nền mới"
+
+msgid "Upload a new logo"
+msgstr "Đăng tải một logo mới"
+
+msgid "Uploading ..."
+msgstr "Đang tải..."
+
+msgid "Use Browser Preference"
+msgstr "Sử dụng trình duyệt ưu tiên"
+
+msgid "Use Default System Email (above)"
+msgstr "Sử dụng email hệ thống mặc định (như trên)"
+
+msgid "Use Language Preference"
+msgstr "Tham chiếu ngôn ngữ"
+
+msgid "Use Reply-To Email"
+msgstr "Trả lời thư"
+
+msgid "Use a custom backdrop"
+msgstr "Dùng nền tùy chỉnh"
+
+msgid "Use a custom logo"
+msgstr "Sử dụng logo tùy thích"
+
+msgid "Use any available backend"
+msgstr "Sử dụng bất kì công cụ phụ trợ nào có sẵn"
+
+msgid "Use the columns shown in the table below. To add more fields, visit the Admin Panel -&gt; Manage -&gt; Forms -&gt; %s page to edit the available fields.  Only fields with `variable` defined can be imported."
+msgstr "Sử dụng các cột trong bảng bên dưới. Để thêm nhiều trường hơn, vào kênh admin -&gt;, Quản lý-&gt; Định dạng-&gt;%strang để chỉnh sửa lại các trường có sẵn. Chỉ các trường với biến xác định mới có thể được nhập."
+
+msgid "Use the columns shown in the table below. To add more properties, use the Properties tab.  Only properties with `variable` defined can be imported."
+msgstr "Sử dụng cột hiển thị trong bảng dưới. Thêm thuôc tính sử dụng tab Thuộc tính. Chỉ những thuộc tính với định nghĩa 'giá trị' có thể nhập."
+
+msgid "Use the following form to test whether your <strong>Outgoing Email</strong> settings are properly established."
+msgstr "Sử dụng hình thức sau để kiểm tra xem việc cài đặt thư đi <strong>của bạn</strong> có được thiết lập hoàn hảo hay không."
+
+msgid "Use the forms below to create or update the information we have on file for your account"
+msgstr "Sử dụng form bên dưới để tạo và cập nhật thông tin chúng ta có trên file trong tài khoản của bạn"
+
+msgid "Use the forms below to update the information we have on file for your account"
+msgstr "Sử dụng biểu mẫu bên dưới để cập nhật thông tin chúng tôi đã gửi vào tài khoản của bạn"
+
+msgid "Used for HTML email processing"
+msgstr "Được sử dụng để xử lý email HTML"
+
+msgid "Used for email fetching"
+msgstr "Được sử dụng để truy cập email"
+
+msgid "Used for image manipulation and PDF printing"
+msgstr "Được sử dụng để xử lý hình ảnh bằng tay và in PDF"
+
+msgid "Used to detect file types for uploads"
+msgstr "Dùng để phân biệt loại file khi tải lên"
+
+msgid "User"
+msgstr "Người dùng"
+
+msgid "User Account Login"
+msgstr "Đăng nhập tài khoản người dùng"
+
+msgid "User Data"
+msgstr "Dữ liệu người dùng"
+
+msgid "User Directory"
+msgstr "Thư mục người dùng"
+
+msgid "User Excessive Logins"
+msgstr "Số lần đăng nhập tối đa của người dùng"
+
+msgid "User Information"
+msgstr "Thông tin người sử dụng"
+
+msgid "User Information Fields"
+msgstr "Trường thông tin người dùng"
+
+msgid "User Preferences"
+msgstr "Người dùng ưu tiên"
+
+msgid "User Session Timeout"
+msgstr "Thời gian tạm ngưng của người dùng"
+
+msgid "User Settings and Options"
+msgstr "Cấu hình và tùy chọn Người dùng"
+
+msgid "User already belongs to this organization!"
+msgstr "Người dùng đã thuộc về tổ chức này!"
+
+msgid "User already registered"
+msgstr "Người dùng đã đăng ký"
+
+msgid "User cannot change password"
+msgstr "Người dùng không thể thay đổi mật khẩu"
+
+msgid "User login"
+msgstr "Người dùng đăng nhập"
+
+msgid "User logout"
+msgstr "Người dùng đăng xuất"
+
+msgid "User posting the message"
+msgstr "Người dùng gửi thông điệp"
+
+msgid "Username"
+msgstr "Tên đăng nhập"
+
+msgid "Username already in use"
+msgstr "Tên người dùng đã được sử dụng"
+
+msgid "Username contains invalid characters"
+msgstr "Tên người dùng bao gồm kí tự không cho phép"
+
+msgid "Username is required"
+msgstr "Bắt buộc có tên người dùng"
+
+msgid "Username must have at least two (2) characters"
+msgstr "Tên người dùng phải có ít nhất 2 kí tự"
+
+msgid "Username required"
+msgstr "Tên người dùng bắt buộc"
+
+msgid "Users"
+msgstr "Người dùng"
+
+msgid "Users Settings"
+msgstr "Cấu hình người dùng"
+
+msgid "Users can always sign in with their email address"
+msgstr "Người dùng có thể đăng kí với địa chỉ email"
+
+msgid "Users cannot upload more than this many files."
+msgstr "Người dùng không thể đăng tải nhiều hơn các files hiện tại."
+
+msgid "Using WS_FTP this would be right hand clicking on the file, selecting chmod, and then giving all permissions to the file."
+msgstr "Sử dụng WS_FTP bằng cách nhấn chuột phải vào file, chọn chmod và sau đó bạn sẽ được cấp quyền dùng file."
+
+msgid "Using WS_FTP this would be right hand clicking on the file, selecting chmod, and then remove write access"
+msgstr "Sử dụng WS_FTP bằng cách nhấn chuột phải vào file, chọn chmod, sau đó rời quyền truy cập viết"
+
+msgid "Vacation Mode"
+msgstr "Chế độ nghỉ"
+
+msgid "Valid API key required"
+msgstr "Yêu cầu API key phù hợp"
+
+msgid "Valid CSRF Token Required"
+msgstr "Hãy nhập mã CSRF hợp lệ"
+
+msgid "Valid IP is required"
+msgstr "IP hợp lệ là bắt buộc"
+
+msgid "Valid email address"
+msgstr "Địa chỉ email mặc định"
+
+msgid "Valid email address and ticket number required"
+msgstr "Email và mã hỗ trợ cần bắt buộc"
+
+msgid "Valid email address is required"
+msgstr "Bắt buộc địa chỉ email chính xác"
+
+msgid "Valid email is required"
+msgstr "Yêu cầu email đúng"
+
+msgid "Valid email required"
+msgstr "Yêu cầu email hợp lệ"
+
+msgid "Valid email required for the match type"
+msgstr "Yêu cầu email có giá trị phù hợp"
+
+msgid "Valid folder required"
+msgstr "yêu cầu thư mục phù hợp"
+
+msgid "Valid password reset window required"
+msgstr "Yêu cầu cài đặt lại mật khẩu hợp lệ"
+
+msgid "Valid phone number is required"
+msgstr "Bắt buộc số điện thoại đúng"
+
+msgid "Valid recipient email address required"
+msgstr "Bắt buộc địa chỉ email chính xác"
+
+msgid "Valid regular expression"
+msgstr "Biểu thức chính quy đúng"
+
+msgid "Valid username or email address is required"
+msgstr "Địa chỉ email hoặc tên người dùng hợp lệ là bắt buộc"
+
+msgid "Validation Error"
+msgstr "Lỗi xác nhận"
+
+msgid "Validator"
+msgstr "người xác nhận"
+
+msgid "Value"
+msgstr "Giá trị"
+
+msgid "Value already in use"
+msgstr "Giá trị đang được sử dụng"
+
+msgid "Value and Abbreviation"
+msgstr "Giá trị và viết tắt"
+
+msgid "Value does not match required pattern"
+msgstr "Giá trị không đúng với yêu cầu"
+
+msgid "Value required"
+msgstr "yêu cầu giá trị"
+
+msgid "Variable"
+msgstr "Biến"
+
+msgid "Variable name is required for required fields"
+msgstr "Yêu cầu tên biến số trong thư mục được yêu cầu"
+
+msgid "Verification Code"
+msgstr "Mã xác thực"
+
+msgid "Verification codes are sent by email"
+msgstr "Mã xác minh được gửi qua email"
+
+msgid "Verified"
+msgstr "Xác minh"
+
+msgid "Verified by %s"
+msgstr "Xác định bằng %s"
+
+msgid "Verify"
+msgstr "Xác thực"
+
+msgid "Verify Email Addresses"
+msgstr "Xác nhận email"
+
+msgid "Verify email address domain"
+msgstr "Xác nhận tên miền email"
+
+msgid "Verifying"
+msgstr "Đang xác thực"
+
+msgid "Version"
+msgstr "Phiên bản"
+
+msgid "View"
+msgstr "Xem"
+
+msgid "View Content"
+msgstr "Xem nội dung"
+
+msgid "View Task"
+msgstr "Xem tác vụ"
+
+msgid "View Ticket"
+msgstr "Nhìn lệnh"
+
+msgid "View Ticket Thread"
+msgstr "Hiển thị tất cả các chủ đề "
+
+msgid "View ticket status"
+msgstr "hiền thị trạng thái lệnh"
+
+msgid "Viewing"
+msgstr "Xem"
+
+msgid "Visibility"
+msgstr "Hiển thị"
+
+msgid "Visible"
+msgstr "Hiện hữu"
+
+msgid "WARN"
+msgstr "Cảnh báo"
+
+msgid "Warnings"
+msgstr "Cảnh báo"
+
+msgid "We are delighted you have chosen osTicket for your customer support ticketing system!"
+msgstr "Chúng tôi rất vui vì bạn đã chọn osTicket làm hệ thống hỗ trợ khách hàng!"
+
+msgid "We can help. Feel free to %1$s contact us %2$s for professional help."
+msgstr "Chúng tôi có thể trợ giúp. Liên hệ%1$s với chúng tôi %2$s để nhận được sự trợ giúp chuyên nghiệp."
+
+msgid "We have a problem - another installation with same table prefix exists!"
+msgstr "Chúng tôi có một vấn đề -cài đặt khác với cùng một tiền tố bảng hiện có!"
+
+msgid "We have a problem ... wait a sec."
+msgstr "Chúng tôi đang gặp một vấn đề... chờ đợi một chút."
+
+msgid "We highly recommend that you follow the steps below."
+msgstr "Chúng tôi khuyên bạn nên theo các bước dưới đây."
+
+msgid "We provide %1$s professional upgrade services %2$s and commercial support."
+msgstr "Chúng tôi cung cấp%1$s dịch vụ nâng cấp chuyên nghiệp %2$s và hỗ trợ thương mại."
+
+msgid "We provide <u>professional installation services</u> and commercial support with guaranteed response times, and access to the core development team."
+msgstr "Chúng tôi sẽ cung cấp <u>những dịch vụ cài đặt chuyên nghiệp</u>và hỗ trợ về thương mại với số lần phản hồi đảm bảo, và quyền truy cập tới đội ngũ phát triển cốt lõi."
+
+msgid "We provide <u>professional installation services</u> and commercial support."
+msgstr "Chúng tôi sẽ cung cấp <u>những dịch vụ cài đặt chuyên nghiệp</u>và hỗ trợ về thương mại."
+
+msgid "We take user feedback seriously and we're dedicated to making changes based on your input."
+msgstr "Chúng tôi rất chú trọng đến phản hồi của người dùng và mong muốn thay đổi dựa trên những phản hồi của bạn."
+
+msgid "We're done!"
+msgstr "Chúng tôi đã hoàn tất!"
+
+msgid "We've just sent you an email to the address you entered. Please follow the link in the email to confirm your account and gain access to your tickets."
+msgstr "Chúng tôi vừa gửi một email đến địa chỉ của bạn. Hãy ấn vào link trong email để xác nhận tài khoản và truy nhập vào lệnh."
+
+msgid "Web"
+msgstr "Web"
+
+msgid "Web Forms"
+msgstr "Định dạng web"
+
+msgid "Web Server Software"
+msgstr "Phần mềm Web Server"
+
+msgid "Welcome to the Support Center"
+msgstr "Chào mừng đến với Trung tâm hỗ trợ"
+
+msgid "Welcome, %s."
+msgstr "Chào mừng,%s."
+
+msgid "What to do?"
+msgstr "Phải làm gì?"
+
+msgid "What's Next?"
+msgstr "Tiếp theo?"
+
+msgid "Whoops. Perhaps you meant to send some CSV records"
+msgstr "Lỗi chính. Có lẽ bạn phải gửi một vài báo cáo CSV"
+
+msgid "Widget"
+msgstr "Tiện ích"
+
+msgid "Widget not defined for this field"
+msgstr "Tiện ích không thể xác định trong mục hiện tại"
+
+msgid "Width"
+msgstr "Chiều rộng"
+
+msgid "Windows PowerShell"
+msgstr "Windows PowerShell"
+
+msgid "Would you also like to remove data currently entered for this field? <em> If you opt not to remove the data now, you will have the option to delete the the data when editing it.</em>"
+msgstr "Bạn có muốn bỏ dữ liệu hiện đang nhập trong trường này không?<em>Nếu bạn không muốn bỏ dữ liệu hiện có, bạn sẽ phải lựa chọn xóa dữ liệu khi chỉnh sửa nó.</em>"
+
+msgid "Write access required to continue"
+msgstr "Bắt buộc quyền truy cập viết để tiếp tục"
+
+msgid "XML API"
+msgstr "XML API"
+
+msgid "XML error: %1$s at line %2$d:%3$d"
+msgstr "Lỗi XML:%1$s trên dòng%2$d:%3$d"
+
+msgid "XML extension not supported"
+msgstr "Phần mở rộng XML không được hỗ trợ"
+
+msgid "Yes"
+msgstr "Có"
+
+msgid "Yes, Delete"
+msgstr "Đúng, xóa"
+
+msgid "Yes, Delete User"
+msgstr "Đúng, xóa người dùng"
+
+msgid "Yes, Do it!"
+msgstr "Đúng, Hãy thực hiện!"
+
+msgid "You are about to delete %s fields."
+msgstr "Bạn sẽ xóa%scác trường."
+
+msgid "You are trying to upload too many files"
+msgstr "Bạn đang thử đăng tải quá nhiều thư mục"
+
+msgid "You can not disable/delete yourself - you could be the only admin!"
+msgstr "Bạn không thể vô hiệu hóa/ xóa bản thân- bạn có thể là admin duy nhất!"
+
+msgid "You can now go to %s to enable the system and explore the new features. For complete and up-to-date release notes see the %s"
+msgstr "Bạn có thể tới %s để kích hoạt hệ thống này và khám phá những chức năng mới. Để hoàn thành và phát hành ghi chú cập nhật, xem %s"
+
+msgid "You can now log in to %1$s Admin Panel %2$s with the username and password you created during the install process. After a successful log in, you can proceed with post-install setup."
+msgstr "Bạn có thể đăng nhập%1$sKênh admin%2$svới tên người dùng và mật khẩu bạn đã tạo trong quá trình cài đặt. Sau khi đăng nhập thành công, bạn có thể xử lý cài đặt sau đó."
+
+msgid "You can use osTicket without these, but you may not be able to use all features."
+msgstr "Bạn có thể sử dụng osTicket mà không có cái này, nhưng bạn không thể sử dụng tất cả các tính năng."
+
+msgid "You cannot delete a user with tickets!"
+msgstr "Bạn không thể xóa người dùng bằng những lệnh này!"
+
+msgid "You cannot disable/delete a default department. Select a new default department and try again."
+msgstr "Bạn không thể vô hiệu hóa/ xóa một phòng ban mặc định. Chọn một phòng ban mặc định mới và thử lại."
+
+msgid "You do not have permission %s"
+msgstr "Không có quyền %s"
+
+msgid "You do not have permission to %s tasks"
+msgstr "Bạn không có quyền xem task %s"
+
+msgid "You do not have permission to create users."
+msgstr "Tình yêu không có quyền tạo người dùng đâu nè!"
+
+msgid "You do not have permission to delete a user with tickets!"
+msgstr "Bạn không có quyền xóa một người dùng bằng lệnh!"
+
+msgid "You don't have a signature"
+msgstr "Bạn không có chữ ký"
+
+msgid "You have made changes that you need to save."
+msgstr "Bạn phải thay đổi nếu cần lưu."
+
+msgid "You must select action to perform"
+msgstr "Bạn phải chọn hành động để thực hiện"
+
+msgid "You must select at least %s to process."
+msgstr "Bạn phải chọn ít nhất %s để xử lý."
+
+msgid "You must select at least %s."
+msgstr "Bạn phải chọn ít nhất %s."
+
+msgid "You must select template"
+msgstr "Bạn phải chọn mẫu"
+
+msgid "You must set at least one rule."
+msgstr "Bạn phải đặt ít nhất 1 nội quy."
+
+msgid "You no longer have access to #%s."
+msgstr "Bạn không còn quyền truy cập vào #%s."
+
+msgid "You sure?"
+msgstr "Bạn có chắc chắn không?"
+
+msgid "You've confirmed your email address and successfully activated your account.  You may proceed to check on previously opened tickets or open a new ticket."
+msgstr "Bạn đã xác nhận địa chỉ email và kích hoạt tài khoản thành công. Bạn có thể kiểm tra lại các lệnh đã mở hoặc mở 1 lệnh mới."
+
+msgid "You've reached maximum failed login attempts allowed."
+msgstr "Bạn đã đăng nhập không thành công quá số lần cho phép."
+
+msgid "You've reached the maximum open tickets allowed."
+msgstr "Bạn đã xem số yêu cầu tối đa cho phép."
+
+msgid "Your Staff Control Panel"
+msgstr "Kênh kiểm soát nhân viên của bạn"
+
+msgid "Your browser is not supported"
+msgstr "Trình duyệt của bạn không được hỗ trợ"
+
+msgid "Your friendly support center"
+msgstr "Trung tâm trợ giúp thân thiện của bạn"
+
+msgid "Your lock is expiring soon."
+msgstr "Khóa của bạn sắp hết hạn."
+
+msgid "Your osTicket URL"
+msgstr "URL osTicket của bạn"
+
+msgid "Your osTicket installation has been completed successfully. Your next step is to fully configure your new support ticket system for use, but before you get to it please take a minute to cleanup."
+msgstr "Cài đặt osTicket của bạn đã thành công. Bước tiếp theo bạn cần cấu hình hoàn thiện hệ thống hỗ trợ lệnh mới để sử dụng, nhưng trước khi bạn làm điều đó, hãy dành thời gian làm sạch."
+
+msgid "Your primary administrator account - you can add more users later."
+msgstr "Tài khoản quản trị viên ban đầu của bạn- bạn có thể thêm nhiều người dùng sau này."
+
+msgid "Your query did not match any records"
+msgstr "Dãy của bạn không trùng với bất kì tài liệu nào"
+
+msgid "a SLA plan"
+msgstr "Kế hoạch SLA"
+
+msgid "a plugin"
+msgstr "một plugin"
+
+msgid "a template set"
+msgstr "Một bộ khung mẫu"
+
+msgid "a year ago"
+msgstr "một năm trước"
+
+msgid "about a minute ago"
+msgstr "khoảng một phút trước"
+
+msgid "about a month ago"
+msgstr "khoảng một tháng trước"
+
+msgid "about an hour ago"
+msgstr "khoảng một tiếng trước"
+
+msgid "added <strong>%1$s</strong>"
+msgstr "thêm <strong>%1$s</strong>"
+
+msgid "added <strong>%1$s</strong> and removed <strong>%2$s</strong>"
+msgstr "thêm <strong>%1$s</strong> và bỏ <strong>%2$s</strong>"
+
+msgid "advanced"
+msgstr "nâng cấp"
+
+msgid "after"
+msgstr "sau"
+
+msgid "agent"
+msgid_plural "agents"
+msgstr[0] "nhân viên"
+
+msgid "an API key"
+msgstr "một khóa API"
+
+msgid "assign"
+msgstr "chỉ định"
+
+msgid "assigned"
+msgstr "chỉ định"
+
+msgid "auto claim"
+msgstr "tự động nhận"
+
+msgid "ban list"
+msgstr "danh sách cấm"
+
+msgid "ban rule"
+msgstr "quy tắc cấm"
+
+msgid "before"
+msgstr "trước"
+
+msgid "between"
+msgstr "ở giữa"
+
+msgid "canned response"
+msgstr "Phản hồi trước"
+
+msgid "case-insensitive comparison"
+msgstr "so sánh các trường hợp không nhạy"
+
+msgid "changed from <strong>%1$s</strong> to <strong>%2$s</strong>"
+msgstr "thay đổi từ <strong>%1$s</strong> sang <strong>%2$s</strong>"
+
+msgid "changed to <strong>%1$s</strong>"
+msgstr "thay đổi <strong>%1$s</strong>"
+
+msgid "checked"
+msgstr "đã kiểm"
+
+msgid "claimed"
+msgstr "tuyên bố"
+
+msgid "clear"
+msgstr "xóa"
+
+msgid "contains"
+msgstr "chứa"
+
+msgid "cron.php only supports local cron calls - use http -> api/tasks/cron"
+msgstr "cron.php chỉ hỗ trợ cuộc gọi cron cục bộ - dùng http ->api/tasks/cron"
+
+msgid "current"
+msgstr "hiện tại"
+
+msgid "custom form"
+msgstr "dạng tùy chỉnh"
+
+msgid "custom list"
+msgid_plural "custom lists"
+msgstr[0] "danh sách tùy thích"
+
+msgid "custom list items"
+msgstr "Danh mục tùy chỉnh"
+
+msgid "delete"
+msgstr "xóa"
+
+msgid "deleted sucessfully"
+msgstr "Xóa thành công"
+
+msgid "department"
+msgid_plural "departments"
+msgstr[0] "phòng ban"
+
+msgid "does not have a value"
+msgstr "không có giá trị"
+
+msgid "does not include"
+msgstr "không bao gồm"
+
+msgid "e.g."
+msgstr "VD."
+
+msgid "e.g. 051243"
+msgstr "ví dụ 051243"
+
+msgid "e.g. John Doe, john.doe@osticket.com"
+msgstr "VD: John Doe, john.doe@osticket.com"
+
+msgid "e.g. My Location, MY"
+msgstr "v.d Sài Gòn, Chợ Lớn"
+
+msgid "e.g. john.doe@osticket.com"
+msgstr "ví dụ john.doe@osticket.com"
+
+msgid "e.g. me@mycompany.com"
+msgstr "vd: tui@canh.com"
+
+msgid "email"
+msgid_plural "emails"
+msgstr[0] "email"
+
+msgid "email message to send."
+msgstr "tin nhắn email để gửi."
+
+msgid "enable here"
+msgstr "Kích hoạt ở đây"
+
+msgid "end user"
+msgid_plural "end users"
+msgstr[0] "Định dạng số ít\nNgười dùng cuối\nĐịnh dạng số nhiều \nNhững người dùng cuối"
+
+msgid "end user account"
+msgstr "Tài khoản người dùng cuối"
+
+msgid "external ID"
+msgstr "ID mở rộng"
+
+msgid "failed login attempt(s) allowed before a lock-out is enforced"
+msgstr "Đăng nhập thất bại được phép trước khi bắt truy xuất"
+
+msgid "fields available where this form is used"
+msgstr "trường có sẵn khi định dạng này được dùng"
+
+msgid "filter"
+msgid_plural "filters"
+msgstr[0] "lọc"
+
+msgid "form"
+msgid_plural "forms"
+msgstr[0] "định dạng"
+
+msgid "has a value"
+msgstr "có một giá trị"
+
+msgid "help topic"
+msgid_plural "help topics"
+msgstr[0] "chủ đề Trợ giúp"
+
+msgid "if public"
+msgstr "nếu công cộng"
+
+msgid "if set"
+msgstr "nếu cài đặt"
+
+msgid "in %d days"
+msgstr "trong %d ngày"
+
+msgid "in %d hours"
+msgstr "trong %d giờ"
+
+msgid "in %d minutes"
+msgstr "trong %d phút"
+
+msgid "in %d months"
+msgstr "trong %d tháng"
+
+msgid "in %d seconds"
+msgstr "trong %d giây"
+
+msgid "in %d years"
+msgstr "trong %d năm"
+
+msgid "in a year"
+msgstr "trong một năm"
+
+msgid "in about a minute"
+msgstr "khoảng một phút"
+
+msgid "in about a month"
+msgstr "trong khoảng một tháng"
+
+msgid "in about an hour"
+msgstr "trong khoảng một tiếng"
+
+msgid "in hours"
+msgstr "theo giờ"
+
+msgid "in the last n days"
+msgstr "trong n ngày sau cùng"
+
+msgid "in the next n days"
+msgstr "trong n ngày tiếp theo"
+
+msgid "includes"
+msgstr "bao gồm"
+
+msgid "internal ID"
+msgstr "Mã nội bộ"
+
+msgid "is"
+msgstr "là"
+
+msgid "is not"
+msgstr "không là"
+
+msgid "john.doe@osticket.com"
+msgstr "john.doe@osticket.com"
+
+msgid "just now"
+msgstr "tức thì"
+
+msgid "link"
+msgstr "liên kết"
+
+msgid "list item"
+msgid_plural "list items"
+msgstr[0] "danh sách hạng mục"
+
+msgid "log entry"
+msgstr "Mục đăng nhập"
+
+msgid "matches"
+msgstr "tương thích"
+
+msgid "merge into this one"
+msgstr "Sát nhập vào đây"
+
+msgid "message template"
+msgstr "Khung tin nhắn"
+
+msgid "minutes"
+msgstr "phút"
+
+msgid "minutes locked out"
+msgstr "Số phút phải truy xuất"
+
+msgid "missing!"
+msgstr "Hỏng!"
+
+msgid "module loaded"
+msgstr "Mô đun đã được tải"
+
+msgid "never"
+msgstr "không bao giờ"
+
+msgid "next"
+msgstr "tiếp"
+
+msgid "not on"
+msgstr "không ở trên"
+
+msgid "now"
+msgstr "bây giờ"
+
+msgid "on"
+msgstr "trên"
+
+msgid "one API key"
+msgstr "một khóa API"
+
+msgid "one SLA plan"
+msgstr "Kết hoạch SLA"
+
+msgid "one agent"
+msgstr "một nhân viên"
+
+msgid "one canned response"
+msgstr "một phản hồi trước"
+
+msgid "one category"
+msgstr "một loại"
+
+msgid "one custom form"
+msgstr "một dạng tùy chỉnh"
+
+msgid "one custom list"
+msgstr "một danh sách tùy chỉnh"
+
+msgid "one department"
+msgstr "một phòng ban"
+
+msgid "one email"
+msgstr "một email"
+
+msgid "one end user"
+msgstr "một người dùng đích"
+
+msgid "one help topic"
+msgstr "một tiêu đề trợ giúp"
+
+msgid "one log entry"
+msgstr "thử đăng nhập"
+
+msgid "one organization"
+msgstr "Một Tổ chức"
+
+msgid "one plugin"
+msgstr "một plugin"
+
+msgid "one role"
+msgstr "một vai trò"
+
+msgid "one site page"
+msgstr "một trang web"
+
+msgid "one task"
+msgstr "một yêu cầu"
+
+msgid "one team"
+msgstr "Một đội"
+
+msgid "one template set"
+msgstr "một bộ khung mẫu"
+
+msgid "one ticket"
+msgstr "Lệnh"
+
+msgid "one ticket filter"
+msgstr "một bộ lọc thẻ"
+
+msgid "or %s register for an account %s for the best experience on our help desk."
+msgstr "hoặc %s đăng kí một tài khoản mới %s cho những trải nghiệm tuyệt nhất trên bảng trợ giúp."
+
+msgid "or %s register for an account %s to access all your tickets."
+msgstr "hoặc %s đăng kí để tạo tài khoản mới %s để truy cập tất cả các lệnh/yêu cầu."
+
+msgid "organizations"
+msgstr "các tổ chức"
+
+msgid "osTicket %s"
+msgstr "osTicket %s"
+
+msgid "osTicket :: Admin Control Panel"
+msgstr "osTicket: Kênh điều khiển admin"
+
+msgid "osTicket :: Staff Control Panel"
+msgstr "osTicket: Kênh điều khiển nhân viên"
+
+msgid "osTicket Alerts"
+msgstr "Thông báo osTicket "
+
+msgid "osTicket Basic Installation"
+msgstr "Cài đặt cơ sở osTicket"
+
+msgid "osTicket Forums"
+msgstr "Trang chủ osTicket"
+
+msgid "osTicket Installer"
+msgstr "Người cài đặt osTicket"
+
+msgid "osTicket Team."
+msgstr "Đội ngũ osTicket."
+
+msgid "osTicket Upgrader"
+msgstr "osTicket Upgrader"
+
+msgid "osTicket Version"
+msgstr "Phiên bản osTicket"
+
+msgid "osTicket installation has been completed successfully."
+msgstr "Cài đặt osTicket đã thành công."
+
+msgid "osTicket installer requires ability to write to the configuration file %s"
+msgstr "Người cài đặt osTicket yêu cầu khả năng viết với file cấu hình%s"
+
+msgid "osTicket installer requires ability to write to the configuration file, <b>include/ost-config.php</b>. A template copy is located in the include directory (<b>include/ost-sampleconfig.php</b>)."
+msgstr "Người cài đặt osTicket đòi hỏi khả năng viết các thư mục cấu hình,<b>bao gồm/ost-config.php</b>.Một bản sao chép mẫu được đặt trong phần thư mục tổng (<b>bao gồm/ost-sampleconfig.php</b>)."
+
+msgid "osTicket is already installed?"
+msgstr "osTicket vẫn chưa được cài đặt?"
+
+msgid "osTicket is having trouble fetching emails from the following mail account"
+msgstr "osTicket có vấn đề trong trình lọc email từ tài khoản thư đến sau"
+
+msgid "osTicket requires MySQL %s or later!"
+msgstr "osTicket yêu cầuMySQL %s hoặc sau đó!"
+
+msgid "osTicket requires table prefix in order to avoid possible table conflicts in a shared database."
+msgstr "osTicket yêu cầu tiền tố bảng để tránh xung đột có thể xảy ra trong CSDL chung."
+
+msgid "osTicket's base url (FQDN)"
+msgstr "URL chung của osTicket (FQDN)"
+
+msgid "per end user"
+msgstr "mỗi người dùng đích"
+
+msgid "per page."
+msgstr "mỗi trang."
+
+msgid "period"
+msgstr "kì"
+
+msgid "pipe.php only supports local piping - use http -> api/tickets.email"
+msgstr "pipe.php chỉ hỗ trợ gọi piping cục bộ - dùng http -> api/tickets.email"
+
+msgid "plugin"
+msgid_plural "plugins"
+msgstr[0] "plugin"
+
+msgid "premade response"
+msgid_plural "premade responses"
+msgstr[0] "Mẫu số ít\nPhản hồi được lập trước\nMẫu số nhiều\nCác phản hồi được lập trước"
+
+msgid "process"
+msgstr "thực hiện"
+
+msgid "properties definable for each item"
+msgstr "thuộc tính được xác định cho mỗi hạng mục"
+
+msgid "recommended for all installations"
+msgstr "Khuyến khích cho tất cả các cài đặt"
+
+msgid "recommended for improved localization"
+msgstr "lời khuyên để cải tiến địa điểm"
+
+msgid "recommended for plugins and language packs"
+msgstr "Khuyến khích sử dụng gói plugin và gói ngôn ngữ"
+
+msgid "removed <strong>%1$s</strong>"
+msgstr "xóa <strong>%1$s</strong>"
+
+msgid "reopen"
+msgstr "mở lại"
+
+msgid "role"
+msgid_plural "roles"
+msgstr[0] "vai trò"
+
+msgid "see name expansion"
+msgstr "Nhìn tên mở rộng"
+
+msgid "selected API key"
+msgid_plural "selected API keys"
+msgstr[0] "Mẫu số ít\nChọn API key\nMẫu số nhiều\nChọn API keys"
+
+msgid "selected SLA plan"
+msgid_plural "selected SLA plans"
+msgstr[0] "Kế hoạch SLA đã chọn"
+
+msgid "selected agent"
+msgid_plural "selected agents"
+msgstr[0] "nhân viên đã được chọn"
+
+msgid "selected ban rule"
+msgid_plural "selected ban rules"
+msgstr[0] "Mẫu số ít\nChọn luật cấm\nMẫu số nhiều\nChọn những luật cấm"
+
+msgid "selected canned response"
+msgid_plural "selected canned responses"
+msgstr[0] "Mẫu số ít\nLựa chọn phản hồi định sẵn\nMẫu số nhiều\nLựa chọn các phản hồi định sẵn"
+
+msgid "selected category"
+msgid_plural "selected categories"
+msgstr[0] "Mẫu số ít\nChọn hạng mục\nMẫu số nhiều\nChọn nhiều hạng mục"
+
+msgid "selected custom form"
+msgid_plural "selected custom forms"
+msgstr[0] "định dạng tùy thích đã chọn"
+
+msgid "selected custom list"
+msgid_plural "selected custom lists"
+msgstr[0] "danh sách tùy thích đã chọn"
+
+msgid "selected department"
+msgid_plural "selected departments"
+msgstr[0] "phòng ban đã chọn"
+
+msgid "selected email"
+msgid_plural "selected emails"
+msgstr[0] "email đã chọn"
+
+msgid "selected end user"
+msgid_plural "selected end users"
+msgstr[0] "chọn người dùng đích"
+
+msgid "selected filter"
+msgid_plural "selected filters"
+msgstr[0] "bộ lọc đã chọn"
+
+msgid "selected help topic"
+msgid_plural "selected help topics"
+msgstr[0] "tiêu đề trợ giúp đã chọn"
+
+msgid "selected image"
+msgid_plural "selected images"
+msgstr[0] "chọn hình ảnh"
+
+msgid "selected log entry"
+msgid_plural "selected log entries"
+msgstr[0] "Nhật kí đã được chọn"
+
+msgid "selected plugin"
+msgid_plural "selected plugins"
+msgstr[0] "plugin đã chọn"
+
+msgid "selected role"
+msgid_plural "selected roles"
+msgstr[0] "vai trò được chọn"
+
+msgid "selected site page"
+msgid_plural "selected site pages"
+msgstr[0] "trang web đã được chọn"
+
+msgid "selected task"
+msgid_plural "selected tasks"
+msgstr[0] "chọn yêu cầu"
+
+msgid "selected team"
+msgid_plural "selected teams"
+msgstr[0] "Nhóm đã được chọn"
+
+msgid "selected template set"
+msgid_plural "selected template sets"
+msgstr[0] "bộ khung mẫu đã chọn"
+
+msgid "selected ticket"
+msgid_plural "selected tickets"
+msgstr[0] "Thiểu số\nLệnh đã chọn\nĐa số\nCác lệnh đã được chọn"
+
+msgid "selected ticket filter"
+msgid_plural "selected ticket filters"
+msgstr[0] "một bộ lọc thẻ đã được chọn"
+
+msgid "selected user"
+msgid_plural "selected users"
+msgstr[0] "người dùng được chọn"
+
+msgid "set to <strong>%2$s</strong>"
+msgstr "thay đổi sang <strong>%2$s</strong>"
+
+msgid "show %s records"
+msgstr "Hiển thị%sghi chép"
+
+msgid "sign in here"
+msgstr "đăng nhập tại đây"
+
+msgid "site page"
+msgid_plural "site pages"
+msgstr[0] "Trang web"
+
+msgid "status"
+msgstr "tình trạng"
+
+msgid "system default"
+msgstr "Mặc định hệ thống"
+
+msgid "task"
+msgid_plural "tasks"
+msgstr[0] "tác vụ"
+
+msgid "team"
+msgid_plural "teams"
+msgstr[0] "đội"
+
+msgid "template"
+msgid_plural "templates"
+msgstr[0] "khung mẫu"
+
+msgid "template set"
+msgstr "Bộ khung mẫu"
+
+msgid "the agent"
+msgstr "nhân viên"
+
+msgid "the team"
+msgstr "đội ngũ"
+
+msgid "this API key"
+msgstr "Đây là API key"
+
+msgid "this FAQ article"
+msgstr "Tiêu đề FAQ"
+
+msgid "this SLA plan"
+msgstr "Kế hoạch SLA"
+
+msgid "this agent"
+msgstr "Nhân viên"
+
+msgid "this ban rule"
+msgstr "luật cấm này"
+
+msgid "this canned response"
+msgstr "Phản hồi có sẵn"
+
+msgid "this category"
+msgstr "loại này"
+
+msgid "this custom form"
+msgstr "dạng tùy chỉnh này"
+
+msgid "this custom list"
+msgstr "danh sách tùy chỉnh này"
+
+msgid "this department"
+msgstr "Phòng ban hiện tại"
+
+msgid "this email"
+msgstr "Email này"
+
+msgid "this end user"
+msgstr "Người dùng cuối"
+
+msgid "this help topic"
+msgstr "Đây là chủ đề trợ giúp"
+
+msgid "this message template"
+msgstr "Khung tin nhắn này"
+
+msgid "this role"
+msgstr "vai trò này"
+
+msgid "this site page"
+msgstr "Trang hiện tại"
+
+msgid "this task"
+msgstr "yêu cầu này"
+
+msgid "this team"
+msgstr "Nhóm hiện tại"
+
+msgid "this template"
+msgstr "Khung mẫu này"
+
+msgid "this template set"
+msgstr "tập hợp biểu mẫu hiện tại"
+
+msgid "this ticket"
+msgstr "Lệnh hiện tại"
+
+msgid "this ticket filter"
+msgstr "Bộ lọc lệnh"
+
+msgid "ticket"
+msgid_plural "tickets"
+msgstr[0] "thẻ"
+
+msgid "ticket filter"
+msgstr "lọc thẻ"
+
+msgid "to a Team"
+msgstr "tớ Nhóm"
+
+msgid "to an Agent"
+msgstr "tới hỗ trợ viên"
+
+msgid "to archive/delete tickets"
+msgstr "Nhận/xóa lệnh"
+
+msgid "to create tickets"
+msgstr "tạo các lệnh"
+
+msgid "to delete tickets"
+msgstr "để xóa thẻ"
+
+msgid "to mass manage tickets"
+msgstr "Quản lí số lượng nhiều lệnh"
+
+msgid "to reopen tickets"
+msgstr "Mở lại lệnh"
+
+msgid "to resolve/close tickets"
+msgstr "Giải quyết/đóng lệnh"
+
+msgid "transfer"
+msgstr "chuyển"
+
+msgid "transferred"
+msgstr "đã chuyển"
+
+msgid "unassigned"
+msgstr "không được chỉ định"
+
+msgid "unchecked"
+msgstr "không kiểm"
+
+msgid "unset <strong>%1$s</strong>"
+msgstr "hủy đặt <strong>%1$s</strong>"
+
+msgid "users"
+msgstr "Người dùng"
+
+msgid "vacation"
+msgstr "nghỉ"
+
+msgid "via %s"
+msgstr "Thông qua%s"
+
+msgid "yesterday"
+msgstr "hôm qua"
+
+msgid "you"
+msgstr "bạn"
+
+msgctxt "action-button"
+msgid "Open"
+msgstr "Mở"
+
+msgctxt "queue-name"
+msgid "Open"
+msgstr "Mở"
+
+msgctxt "ticket state action"
+msgid "Archive"
+msgstr "Đạt được"
+
+msgctxt "ticket state action"
+msgid "Close"
+msgstr "Kết thúc"
+
+msgctxt "ticket state action"
+msgid "Delete"
+msgstr "xóa"
+
+msgctxt "ticket state action"
+msgid "Open"
+msgstr "Mở"
+
+msgctxt "ticket state name"
+msgid "Archived"
+msgstr "Đã lưu trữ"
+
+msgctxt "ticket state name"
+msgid "Closed"
+msgstr "Đã đóng"
+
+msgctxt "ticket state name"
+msgid "Deleted"
+msgstr "Đã xóa"
+
+msgctxt "ticket state name"
+msgid "Open"
+msgstr "Mở"

@@ -1,0 +1,48 @@
+#Email template: note.alert.yaml
+#Sent to staff members when a new internal note is appended to a ticket.
+#Internal notes can only be added by staff members.
+---
+notes: |
+  내부 메모 또는 직원 답변과 같은 내부 조치가 티켓에 추가되면
+  직원에게 알림이 전송됩니다.
+subject: |
+  새 내부 활동 알림
+body: |
+  <h3><strong>안녕하세요. %{recipient.name} 고객님,</strong></h3>
+  직원이 티켓<a
+  href="%{ticket.staff_link}">#%{ticket.number}</a>에 대한 활동을 기록했습니다.
+  <br>
+  <br>
+  <table>
+  <tbody>
+  <tr>
+      <td>
+          <strong>보낸사람</strong>:
+      </td>
+      <td>
+          %{note.poster}
+      </td>
+  </tr>
+  <tr>
+      <td>
+          <strong>제목</strong>:
+      </td>
+      <td>
+          %{note.title}
+      </td>
+  </tr>
+  </tbody>
+  </table>
+  <br>
+  %{note.message}
+  <br>
+  <br>
+  <hr>
+  티켓을 확인/응답하려면 티켓 지원 시스템에 <a
+  href="%{ticket.staff_link}">로그인</a>하십시오.
+  <br>
+  <br>
+  <em style="font-size: small; ">티켓 지원 시스템</em>
+  <br>
+  <img src="cid:b56944cb4722cc5cda9d1e23a3ea7fbc"
+  alt="Powered by osTicket" width="126" height="19" style="width: 126px;">

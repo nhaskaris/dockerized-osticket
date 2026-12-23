@@ -1,0 +1,21 @@
+#Email template: task.activity.notice.yaml
+#Notice sent to collaborators on task activity e.g reply or message
+---
+notes: |
+  Oznámení o události úkolu, např. odpověď či zpráva, zaslané spolupracovníkům.
+subject: |
+  Re: %{task.title} [č. %{task.number}]
+body: |
+  <h3><strong>Vážený %{recipient.name.first},</strong></h3>
+  <div>
+       <em>%{poster.name}</em> právě přidal zprávu k úkolu, kterého se účastníte.
+  </div>
+  <br>
+  %{message}
+  <br>
+  <br>
+  <hr>
+  <div style="color: rgb(127, 127, 127); font-size: small; text-align: center;">
+  <em>Tento e-mail jste obdrželi, protože jste spolupracovníkem na úkolu
+  #%{task.number}. Chcete-li se zúčastnit, jednoduše odpovězte na tento e-mail.</em>
+  </div>

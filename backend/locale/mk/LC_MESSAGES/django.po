@@ -1,0 +1,5997 @@
+msgid ""
+msgstr "Language: mk\nContent-Type: text/plain; charset=UTF-8\nPlural-Forms: nplurals=2; plural=(n%10==1 && n%100 != 11 ? 0 : 1);\n"
+
+msgid "\"1\" is recommended if AJAX is not working"
+msgstr "«1» се препорачува, доколку не работи AJAX"
+
+msgid "%1$d - %2$d of %3$d"
+msgstr "%1$d - %2$d од %3$d"
+
+msgid "%1$d consecutive errors. Maximum of %2$d allowed"
+msgstr "%1$d редоследни грешки. Максимум %2$d дозволени"
+
+msgid "%1$d of %2$d %3$s %4$s"
+msgstr "%1$d од %2$d %3$s %4$s"
+
+msgid "%1$d of %2$d %3$s activated"
+msgstr "%1$d од %2$d %3$s е активно"
+
+msgid "%1$d of %2$d %3$s deleted"
+msgstr "%1$d од %2$d %3$s избришано"
+
+msgid "%1$d of %2$d %3$s disabled"
+msgstr "%1$d од %2$d %3$s оневозможени"
+
+msgid "%1$d of %2$d %3$s enabled"
+msgstr "%1$d од %2$d %3$s овозможени"
+
+msgid "%1$d of %2$d %3$s made PRIVATE"
+msgstr "%1$d од %2$d %3$s направени ПРИВАТНИ"
+
+msgid "%1$d of %2$d %3$s made PUBLIC"
+msgstr "%1$d од %2$d %3$s се направени ЈАВНИ"
+
+msgid "%1$d of %2$d %3$s removed"
+msgstr "%1$d од %2$d %3$s се избришани"
+
+msgid "%1$d of %2$d %3$s status changed to %4$s"
+msgstr "%1$d од %2$d %3$s статусот е променет во %4$s"
+
+msgid "%1$d of %2$d selected tickets"
+msgstr "%1$d од %2$d избрани тикети"
+
+msgid "%1$s (%2$s) logged in [%3$s]"
+msgstr "%1$s (%2$s) најавен во [%3$s]"
+
+msgid "%1$s Contact us %2$s today for <u>expedited</u> help."
+msgstr "%1$s Контактирај не %2$s денеска за <u>забрзан</u> помош."
+
+msgid "%1$s Ticket #%2$s"
+msgstr "%1$s Тикет #%2$s"
+
+msgid "%1$s: Invalid data: %2$s"
+msgstr "%1$s: Невалидни податоци: %2$s"
+
+msgid "%d Closed Ticket"
+msgid_plural "%d Closed Tickets"
+msgstr[0] "%d Затворен тикет"
+msgstr[1] "%d Затворени тикети"
+
+msgid "%d FAQs matched your search criteria."
+msgstr "%d ЧПП се совпаѓаат со критериумите од вашето пребарување."
+
+msgid "%d Open Ticket"
+msgid_plural "%d Open Tickets"
+msgstr[0] "%d Отворен Тикет"
+msgstr[1] "%d Отворени тикети"
+
+msgid "%d days ago"
+msgstr "пред %d денови"
+
+msgid "%d hours ago"
+msgstr "пред %d часови"
+
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] "%d минута"
+msgstr[1] "%d минути"
+
+msgid "%d minutes ago"
+msgstr "пред %d минути"
+
+msgid "%d months ago"
+msgstr "пред %d месеци"
+
+msgid "%d seconds ago"
+msgstr "пред %d секунди"
+
+msgid "%d years ago"
+msgstr "пред %d години"
+
+msgid "%s &mdash; Organization"
+msgstr "%s &mdash; Организација"
+
+msgid "%s (%d hours - %s)"
+msgstr "%s (%d часови - %s)"
+
+msgid "%s - Relax!"
+msgstr "%s - Опуштете се!"
+
+msgid "%s - access link sent to your email!"
+msgstr "%s - на вашата емаил адреса ви е испратен пристапниот линк!"
+
+msgid "%s Note"
+msgstr "Забелешка %s"
+
+msgid "%s Tickets"
+msgstr "%s Тикети"
+
+msgid "%s added as a collaborator"
+msgstr "%s е додаден како соработник"
+
+msgid "%s assigned to this organization will be orphaned."
+msgstr "%s доделен на оваа организација ќе биде самостоен."
+
+msgid "%s cannot be closed"
+msgstr "%s не може да биде затворен"
+
+msgid "%s contains \"%s\""
+msgstr "%s го содржи \"%s\""
+
+msgid "%s does not have a value"
+msgstr "%s нема вредност"
+
+msgid "%s does not have any tickets"
+msgstr "%s нема ниту еден тикет"
+
+msgid "%s does not include %s"
+msgstr "%s не го вклучува %s"
+
+msgid "%s has a value"
+msgstr "%s има вредност"
+
+msgid "%s includes %s"
+msgstr "%s го вклучува %s"
+
+msgid "%s is %s"
+msgstr "%s е %s"
+
+msgid "%s is a required field"
+msgstr "%s е задолжително поле"
+
+msgid "%s is already a collaborator"
+msgstr "%s веќе е соработник"
+
+msgid "%s is not %s"
+msgstr "%s не е %s"
+
+msgid "%s is required"
+msgstr "%s е задолжително"
+
+msgid "%s logged in [%s], via %s"
+msgstr "%s се најави во [%s], преку %s"
+
+msgid "%s logged out [%s]"
+msgstr "%s се одјави од [%s]"
+
+msgid "%s or greater"
+msgstr "%s или повеќе"
+
+msgid "%s or later"
+msgstr "%s или подоцна"
+
+msgid "%s status changed to %s"
+msgstr "%s статус промент во %s"
+
+msgid "%s: %s: Field not defined"
+msgstr "%s: %s: Полето не е дефинирано"
+
+msgid "%s: Call to non-existing function"
+msgstr "%s: Повикување на непостоечка функција"
+
+msgid "%s: Call to undefined function"
+msgstr "%s: Повик до недефинирана функција"
+
+msgid "%s: Error parsing SQL schema! Get help from developers (#4)"
+msgstr "%s: Грешка при парсирање на SQL шемата! Побарајте стручна помош (програмери) (#4)"
+
+msgid "%s: Field must have `variable` set to be imported"
+msgstr "%s: Полето мора да биде `променливо` за да може да биде увезено"
+
+msgid "%s: Invalid or unknown"
+msgstr "%s неисправно или непознато"
+
+msgid "%s: Not a valid email address"
+msgstr "%s: Не е валидна адреса на е-пошта"
+
+msgid "%s: Poorly encoded base64 data"
+msgstr "%s: Лошо кодирани податоци base64"
+
+msgid "%s: Reply posted successfully"
+msgstr "%s: Успешно одговорено"
+
+msgid "%s: Reverse does not specify any constraints"
+msgstr "%s: Обратното не специфицира ограничувања"
+
+msgid "%s: Unable to process cleanup file"
+msgstr "%s: Не е можно да се процесира датотеката за чистење"
+
+msgid "%s: Unable to retrieve template"
+msgstr "%s: Не е можно да се повлече шаблонот"
+
+msgid "%s: Unexpected data received in API request"
+msgstr "%s: Пристигнаа неочекувани податоци во API барањето"
+
+msgid "%s: Unknown or invalid"
+msgstr "%s: Непознато или невалидно"
+
+msgid "%s: Unknown or invalid %s"
+msgstr "%s: Непознато или неточно %s"
+
+msgid "%s: Unknown or invalid ID."
+msgstr "%s: Непознат или погрешен ID."
+
+msgid "%s: Unknown or invalid schema signature (%s .. %s)"
+msgstr "%s: Непознат или неправилен потпис на шемата (%s .. %s)"
+
+msgid "(0 to disable)"
+msgstr "(0 за да ја оневозможите оваа опција)"
+
+msgid "(Default)"
+msgstr "(Предодредено)"
+
+msgid "(Enter a key). Value selected from the list initially"
+msgstr "(Внесете клуч). Најпрво се бира вредност од листтата"
+
+msgid "(Latest)"
+msgstr "(Последни)"
+
+msgid "(Override global setting)"
+msgstr "(Промена на глобалните подесувања)"
+
+msgid "(chars)"
+msgstr "(карактери)"
+
+msgid "(disabled)"
+msgstr "(исклучено)"
+
+msgid "(enabled by default)"
+msgstr "(системски зададено - овозможено)"
+
+msgid "(faster performance)"
+msgstr "(побрзи перформанси)"
+
+msgid "(for HTML email processing)"
+msgstr "(за обработка на HTML електронската пошта)"
+
+msgid "(for XML API)"
+msgstr "(за XML API)"
+
+msgid "(in-use and default template sets cannot be disabled)"
+msgstr "(шаблон во употреба и предифиниран шаблон не може да се оневозможи)"
+
+msgid "(in-use)"
+msgstr "(во употреба)"
+
+msgid "(internal)"
+msgstr "(внатрешен)"
+
+msgid "(optional)"
+msgstr "(опционално)"
+
+msgid "(publish)"
+msgstr "(објавен)"
+
+msgid "(retired)"
+msgstr "(отпаднат)"
+
+msgid "(root)"
+msgstr "(root)"
+
+msgid "(rows)"
+msgstr "(редови)"
+
+msgid "(truncated)"
+msgstr "(скратен)"
+
+msgid "(type not set)"
+msgstr "(не е поставен тип)"
+
+msgid "-- As Entered --"
+msgstr "-- Како што е внесено --"
+
+msgid "<b>Welcome back %s</b>! You are listed as 'on vacation' Please let your manager know that you are back."
+msgstr "<b> Добредојдовте назад %s </b>! Вашиот статус сеуште се воде како \"годишен одмор\". Ве молиме информирајте го својот раководител, за да знае дека сте се вратиле."
+
+msgid "<strong>Disable</strong> new ticket auto-response"
+msgstr "<strong>Оневозможи</strong> автоматски одговор на нов тикет"
+
+msgid "<strong>Disable</strong> overdue alerts notices."
+msgstr "<strong> Исклучи </strong> на известувања за долгови."
+
+msgid "<strong>Stop</strong> processing further on match!"
+msgstr "<strong>Запри го</strong> понатамошното процесирање на совпаѓање!"
+
+msgid "A collaborator"
+msgstr "Соработник"
+
+msgid "A confirmation email has been sent"
+msgstr "Испратен вие емаил за потврда"
+
+msgid "A one-time notice sent, if enabled, when user has reached the maximum allowed open tickets."
+msgstr "Доколку е овозможена оваа опција, ќе биде испратено само еднаш известување кога корисниците ќе го достигнат максималниот број на отворени тикети."
+
+msgid "A page currently in-use CANNOT be disabled!"
+msgstr "Страница која моемнталн се користи НЕ МОЖЕ да се оневозможи!"
+
+msgid "API"
+msgstr "API"
+
+msgid "API Calls"
+msgstr "API повици"
+
+msgid "API Error"
+msgstr "API грешка"
+
+msgid "API Key"
+msgstr "API клуч"
+
+msgid "API Key is auto-generated. Delete and re-add to change the key."
+msgstr "API клучот е автоматски генериран. Избришете го и повторно додадете го за да го промените клучот."
+
+msgid "API Keys"
+msgstr "API клучеви"
+
+msgid "API key not authorized"
+msgstr "API клучот не е авторизиран"
+
+msgid "API key not found/active or source IP not authorized"
+msgstr "API клучот не е пронајден/активен или изворната IP адреса не е авторизирана"
+
+msgid "Abbrev"
+msgstr "Кратенка"
+
+msgid "About this osTicket Installation"
+msgstr "Подетално за инсталацијата на osTicket"
+
+msgid "Accept All Emails"
+msgstr "Прифати ги сите Емаил пораки"
+
+msgid "Accept Email Collaborators"
+msgstr "Примање на соработниците на електронската порака"
+
+msgid "Accept email from unknown Users"
+msgstr "Прифатите на емаил од непознати корисници"
+
+msgid "Access"
+msgstr "Пристап"
+
+msgid "Access Credentials"
+msgstr "Акредитација за пристап"
+
+msgid "Access Denied"
+msgstr "Забранет пристап"
+
+msgid "Access Denied. Contact Admin"
+msgstr "Пристапот е одбиен. Контактирајте го администраторот"
+
+msgid "Access Denied. Contact your help desk administrator to have an account registered for you"
+msgstr "Забранет пристап. Контактирајте со администраторот на системот, со барање да ви креира профил"
+
+msgid "Access Denied. Possibly invalid ticket ID"
+msgstr "Забранет пристап. Најверојатно неправилен ID на тикетот"
+
+msgid "Access denied"
+msgstr "Забранет пристап"
+
+msgid "Access denied. Contact admin if you believe this is in error"
+msgstr "Пристапот е одбиен. Контактирајте го администраторот ако сметате дека е грешка"
+
+msgid "Account Access"
+msgstr "Пристап на корисничка сметка"
+
+msgid "Account Confirmed Page"
+msgstr "Страна за потврдена корисничка сметка"
+
+msgid "Account Flags"
+msgstr "Ознаки на корисничката сметка"
+
+msgid "Account Manager"
+msgstr "Управување со корисничката сметка"
+
+msgid "Account Registration"
+msgstr "Регистрација на корисничка сметка"
+
+msgid "Account Type"
+msgstr "Тип на профил"
+
+msgid "Account activation email sent to %s"
+msgstr "Испратена е активациска порака на %s"
+
+msgid "Account confirmation required"
+msgstr "Потребна е потврда на корисничката сметка"
+
+msgid "Account is administratively locked"
+msgstr "Корисничката сметка е блокирана од администраторот"
+
+msgid "Account is already confirmed"
+msgstr "Корисничката сметка веќе е потврдена"
+
+msgid "Account password reset email sent to %s"
+msgstr "Порака за промена на лозинка е испратена на %s"
+
+msgid "Action Denied. Ticket is locked by someone else!"
+msgstr "Акцијата е одбиена. Тикетот е заклучен од некој друг!"
+
+msgid "Action Denied. You are not allowed to assign/reassign tickets."
+msgstr "Акцијата одбиена. Не ви е дозволено да доделувате тикети."
+
+msgid "Action denied. Contact admin for access"
+msgstr "Акцијата е одбиена. Контактирајте го администраторот за пристап"
+
+msgid "Active"
+msgstr "Активен"
+
+msgid "Active (Registered)"
+msgstr "Активен (Регистриран)"
+
+msgid "Add"
+msgstr "Додади"
+
+msgid "Add \"Full Access\" permission for the \"Everyone\" user"
+msgstr "Додадете \"Полн пристап\" за сите корисници"
+
+msgid "Add Collaborator"
+msgstr "Додавање соработник"
+
+msgid "Add FAQ"
+msgstr "Додај ЧПП"
+
+msgid "Add Filter"
+msgstr "Додади филтер"
+
+msgid "Add Form"
+msgstr "Додади форма"
+
+msgid "Add Key"
+msgstr "Додади клуч"
+
+msgid "Add List"
+msgstr "Додади листа"
+
+msgid "Add New API Key"
+msgstr "Додади нов API клуч"
+
+msgid "Add New Agent"
+msgstr "Додади нов агент"
+
+msgid "Add New Canned Response"
+msgstr "Додади нов предефиниран одговор"
+
+msgid "Add New Category"
+msgstr "Додади нова категорија"
+
+msgid "Add New Custom Form"
+msgstr "Додавање на нова прилагодена форма"
+
+msgid "Add New Custom List"
+msgstr "Додади нова прилагодена листа"
+
+msgid "Add New Department"
+msgstr "Додади нов оддел"
+
+msgid "Add New Email"
+msgstr "Додади нова емаил адреса"
+
+msgid "Add New Email Address to Ban List"
+msgstr "Додади нова емаил адреса во Листата на забранети"
+
+msgid "Add New FAQ"
+msgstr "Додади ново ЧПП"
+
+msgid "Add New Filter"
+msgstr "Додади нов филтер"
+
+msgid "Add New Help Topic"
+msgstr "Додади нова тема за поддршка"
+
+msgid "Add New Organization"
+msgstr "Додади нова организација"
+
+msgid "Add New Page"
+msgstr "Додади нова страница"
+
+msgid "Add New Plugin"
+msgstr "Додади нов додаток"
+
+msgid "Add New Response"
+msgstr "Додади нов одговор"
+
+msgid "Add New Role"
+msgstr "Додадете нов филтер"
+
+msgid "Add New SLA Plan"
+msgstr "Додади нов SLA план"
+
+msgid "Add New Sequence"
+msgstr "Додај нова низа"
+
+msgid "Add New Team"
+msgstr "Додади нов тим"
+
+msgid "Add New Template"
+msgstr "Додади нов шаблон"
+
+msgid "Add New Template Set"
+msgstr "Додади ново множество со шаблони"
+
+msgid "Add New User"
+msgstr "Додади нов корисник"
+
+msgid "Add Organization"
+msgstr "Додади организација"
+
+msgid "Add Page"
+msgstr "Додади страница"
+
+msgid "Add Plan"
+msgstr "Додади план"
+
+msgid "Add Response"
+msgstr "Додади одговор"
+
+msgid "Add Template"
+msgstr "Додади шаблон"
+
+msgid "Add Topic"
+msgstr "Додади тема"
+
+msgid "Add User"
+msgstr "Додади корисник"
+
+msgid "Add a form"
+msgstr "Додади форма"
+
+msgid "Add a separate field for the extension"
+msgstr "Додади одделно поле за екстензија"
+
+msgid "Add new custom form section"
+msgstr "Додај нова форма"
+
+msgid "Add to Organization"
+msgstr "Додади на Организација"
+
+msgid "Add to all tickets from this organization"
+msgstr "Додади на сите тикети од оваа организација"
+
+msgid "Additional File Type Filters"
+msgstr "Додатни филтри за тип на датотеката"
+
+msgid "Addressee (To and Cc)"
+msgstr "Приматели (То и Cc)"
+
+msgid "Admin"
+msgstr "Администратор"
+
+msgid "Admin Dashboard"
+msgstr "Администраторски панел"
+
+msgid "Admin Email"
+msgstr "Email на администратор"
+
+msgid "Admin Notes"
+msgstr "Забелешки на администратор"
+
+msgid "Admin Panel"
+msgstr "Администрациски панел"
+
+msgid "Admin User"
+msgstr "Администратор"
+
+msgid "Admin's Email Address"
+msgstr "Емаил адресата на администраторот"
+
+msgid "Admin's first name"
+msgstr "Име на администраторот"
+
+msgid "Admin's last name"
+msgstr "Презиме на администраторот"
+
+msgid "Admin's login name. Must be at least three (3) characters."
+msgstr "Корисничко име на админот. Мора да содржи најмалце (3) карактери."
+
+msgid "Admin's personal email address. Must be different from system's default email."
+msgstr "Персонална емаил адреса на админот. Мора да биде различна од предефинираните системски емаил адреси."
+
+msgid "Administratively Locked"
+msgstr "Административно заклучен"
+
+msgid "Advanced"
+msgstr "Напреден"
+
+msgid "Advanced Search"
+msgstr "Напредно пребарување"
+
+msgid "Advanced Ticket Search"
+msgstr "Напредно пребарување на тикет"
+
+msgid "After %d month"
+msgid_plural "After %d months"
+msgstr[0] "После %d месец"
+msgstr[1] "После %d месеци"
+
+msgid "Agent"
+msgstr "Агент"
+
+msgid "Agent Assigned"
+msgstr "Доделен агент"
+
+msgid "Agent Dashboard"
+msgstr "Агентска контролна табла"
+
+msgid "Agent Directory"
+msgstr "Агентски директориум"
+
+msgid "Agent Excessive Logins"
+msgstr "Прекумерна најава на агент"
+
+msgid "Agent Identity Masking"
+msgstr "Сокриј го идентитетот на агентот"
+
+msgid "Agent Login"
+msgstr "Најава за агенти"
+
+msgid "Agent Maximum File Size"
+msgstr "Максимална големина на датотека за агент"
+
+msgid "Agent Panel"
+msgstr "Панел за агенти"
+
+msgid "Agent Password Reset"
+msgstr "Ресетирање на лозинка на агент"
+
+msgid "Agent Session Timeout"
+msgstr "Истечено време на сесијата на агент"
+
+msgid "Agent Welcome Email"
+msgstr "Агент добредојдовте email"
+
+msgid "Agent assigning the ticket"
+msgstr "Агент кој доделува тикети"
+
+msgid "Agent logout"
+msgstr "Одјава за агенти"
+
+msgid "Agent name"
+msgstr "Име на агент"
+
+msgid "Agent's ticket view link"
+msgstr "Администраторски линк за преглед на тикетот"
+
+msgid "Agents"
+msgstr "Агенти"
+
+msgid "Agents (%d)"
+msgstr "Агенти (%d)"
+
+msgid "Alert"
+msgstr "Известување"
+
+msgid "Alert sent out to Agents when internal activity such as an internal note or an agent reply is appended to a ticket."
+msgstr "Известување кое се праќа до Агентите кога на тикетот ќе се додаде внатрешна активност, како што е внатрешна белешка или одговор на Агент."
+
+msgid "Alert sent to agents on stale or overdue tickets."
+msgstr "Известување кое се испраќа до агентите за тикетите на кои скоро ќе им заврши или им завршил рокот за одговор."
+
+msgid "Alert sent to agents on ticket assignment."
+msgstr "Известување кое се испраќа до агентите при доделување на тикет."
+
+msgid "Alert sent to agents on ticket transfer."
+msgstr "Известување кое се испраќа до агентите при трансфер на тикет."
+
+msgid "Alert sent to agents, if enabled, on new ticket."
+msgstr "Доколку е овозможена оваа опција, ќе биде испратено известување до агентите за нов тикет."
+
+msgid "Alert sent to agents, if enabled, when user replies to an existing ticket."
+msgstr "Доколку е овозможена оваа опција, ќе биде испратено известување до агентите кога корисник ќе одговори на постоечки тикет."
+
+msgid "Alerts and Notices"
+msgstr "Известувања и забелешки"
+
+msgid "All"
+msgstr "Сите"
+
+msgid "All Categories"
+msgstr "Сите категории"
+
+msgid "All Departments"
+msgstr "Сите оддели"
+
+msgid "All Help Topics"
+msgstr "Сите теми на поддршка"
+
+msgid "All Teams"
+msgstr "Сите тимови"
+
+msgid "All Tickets"
+msgstr "Сите тикети"
+
+msgid "All logs"
+msgstr "Сите записи"
+
+msgid "Allow Future Dates"
+msgstr "Дозволете датуми во иднина"
+
+msgid "Allow HTML input in this box"
+msgstr "Дозволи внес на HTML во ова поле"
+
+msgid "Allow Password Resets"
+msgstr "Овозможи ресетирање на лозинка"
+
+msgid "Allow Reopen"
+msgstr "Дозволи потворно отварање"
+
+msgid "Allow entries into the future"
+msgstr "Дозволете записи во иднина"
+
+msgid "Allow multiple selections"
+msgstr "Дозволи повеќекратен избор"
+
+msgid "Allow tickets on this status to be reopened by end users"
+msgstr "Дозволи тикетите со овој статус да бидат потворно отворени од страна на корисниците"
+
+msgid "Alphabetical"
+msgstr "Алфабетски"
+
+msgid "Alphabetical (Reversed)"
+msgstr "Алфабетски (во обратен редослед)"
+
+msgid "Alphabetically"
+msgstr "Алфабетски"
+
+msgid "Already in use system email"
+msgstr "Веќе е во употреба системската емаил адреса"
+
+msgid "Already in-use as system email"
+msgstr "Наведената емаил адреса е веќе во употреба како системска емаил адреса"
+
+msgid "An access link will be emailed to you."
+msgstr "Ќе ви биде испратен email со линк за пристап."
+
+msgid "Answer"
+msgstr "Одговор"
+
+msgid "Answered"
+msgstr "Одоговорени"
+
+msgid "Any"
+msgstr "Секој"
+
+msgid "Append"
+msgstr "Додади"
+
+msgid "Applications"
+msgstr "Апликации"
+
+msgid "Applied cleanup script %s"
+msgstr "Примена на скрипатата за чистење %s"
+
+msgid "Apply"
+msgstr "Примени"
+
+msgid "Applying updates to database stream: %s"
+msgstr "Применување на ажурирањата на database stream: %s"
+
+msgid "Archive"
+msgstr "Архивирај"
+
+msgid "Archived"
+msgstr "Архивирани"
+
+msgid "Are you sure you want to <b>REMOVE</b> %1$s from <strong>%2$s</strong>?"
+msgstr "Дали сте сигурни дека сакате да <b>ИЗБРИШЕТЕ</b> %1$s од <strong>%2$s</strong>?"
+
+msgid "Are you sure you want to <b>ban</b> %s?"
+msgstr "Сигурни ли сте дека сакате да <b>блокирате</b> %s?"
+
+msgid "Are you sure you want to <b>change</b> ticket owner to %s?"
+msgstr "Дали сте сигурни дека сакате да го <b> Промените </b> вашиот тикет на %s?"
+
+msgid "Are you sure you want to <b>disable</b> %s?"
+msgstr "Дали сте сигурни дека сакате да го <b>исклучите</b> %s?"
+
+msgid "Are you sure you want to <b>disable</b> (lock) %s?"
+msgstr "Дали сте сигурни дека сакате да го <b>оневозможите</b> (заклучите) %s?"
+
+msgid "Are you sure you want to <b>enable</b> %s?"
+msgstr "Дали сте сигурни дека сакате да го <b>вклучите</b> %s?"
+
+msgid "Are you sure you want to <b>enable</b> (unlock) %s?"
+msgstr "Дали сте сигурни дека сакате да <b>вклучите</b> (отклучување) %s?"
+
+msgid "Are you sure you want to <b>remove</b> %s from ban list?"
+msgstr "Дали си сигурен дека сакаш да го <b> избришеш </b> %s од листата на блокирани?"
+
+msgid "Are you sure you want to <b>unassign</b> ticket from <b>%s</b>?"
+msgstr "Дали сте сигурни дека сакате да <b>го одземите</b> тикетот од <b>%s</b>?"
+
+msgid "Are you sure you want to DELETE %s?"
+msgstr "Дали сте сигурни дека сакате да го ИЗБРИШЕТЕ %s?"
+
+msgid "Are you sure you want to change the user's organization?"
+msgstr "Дали сте сигурни дека сакате да ја промените организацијата на корисникот?"
+
+msgid "Are you sure you want to flag the ticket as <b>answered</b>?"
+msgstr "Дали сте сигурни дека сакате да го означите тикетото како  <b>одговорен</b>?"
+
+msgid "Are you sure you want to flag the ticket as <b>unanswered</b>?"
+msgstr "Дали сте сигурни дека сакате да го означите тикетото како  <b>неодговорен</b>?"
+
+msgid "Are you sure you want to flag the ticket as <font color=\"red\"><b>overdue</b></font>?"
+msgstr "Дали сте сигурни дека сакате да го означите тикетото како  <font color=\"red\"><b>поминат рок</b></font>?"
+
+msgid "Are you sure you want to leave? Any changes or info you've entered will be discarded!"
+msgstr "Дали сте сигурни дека сакате да го напуштите системот? Сите промени и податоци кои што ги имате внесено нема да бидат зачувани!"
+
+msgid "Are you sure you want to make %s <b>private</b> (internal)?"
+msgstr "Дали сте сигурни дека сакате да го направите %s <b>приватен</b> (внатрешен)?"
+
+msgid "Are you sure you want to make %s <b>public</b>?"
+msgstr "Дали сте сигурни дека сакате да го направите %s <b>јавен</b>?"
+
+msgid "Are you sure you want to remove this attachment?"
+msgstr "Дали сте сигурни дека сакате да го избришете ова прикачување?"
+
+msgid "Are you sure you want to send a <b>Password Reset Link</b> to <em> %s </em>?"
+msgstr "Дали сте сигурни дека сакате да испратите <b> линк за ресетирање на лозинка </b> за <em> %s </em>?"
+
+msgid "Are you sure you want to send an <b>Account Activation Link</b> to <em> %s </em>?"
+msgstr "Дали сте сигурни дека сакате да испратите <b> линк за активација на налогот</b> до <em>%s</em>?"
+
+msgid "Assign"
+msgstr "Додели"
+
+msgid "Assign To"
+msgstr "Доделен на"
+
+msgid "Assign tickets from this organization to the <em>Account Manager</em>"
+msgstr "Додели ги тикетите од оваа организација на <em>Управителот на корисничката сметка</em>"
+
+msgid "Assign/transfer comments"
+msgstr "Доделени/пренесени коментари"
+
+msgid "Assigned"
+msgstr "Доделени"
+
+msgid "Assigned Agent / Team"
+msgstr "Доделен агент/тим"
+
+msgid "Assigned Teams"
+msgstr "Тимови кои што се доделени"
+
+msgid "Assigned To"
+msgstr "Доделено на"
+
+msgid "Assigned/closing agent"
+msgstr "Доделени/завршни агенти"
+
+msgid "Assigned/closing team"
+msgstr "Доделен/завршен тим"
+
+msgid "Assignee"
+msgstr "Доделен на"
+
+msgid "Assignment Alert"
+msgstr "Доделување на известување"
+
+msgid "Attachment Count"
+msgstr "Број на додатоци"
+
+msgid "Attachments"
+msgstr "Додатоци"
+
+msgid "Attachments (%d)"
+msgstr "Додатоци (%d)"
+
+msgid "Attempts"
+msgstr "Обиди"
+
+msgid "Auth. token used for auto-login"
+msgstr "Автентикациски токен кој се користи за автоматска најава"
+
+msgid "Authentication"
+msgstr "Автентикација"
+
+msgid "Authentication Backend"
+msgstr "Backend автентикација"
+
+msgid "Authentication Required"
+msgstr "Автентикацијата е задолжителна"
+
+msgid "Authentication Sources"
+msgstr "Автентикациски извор"
+
+msgid "Author"
+msgstr "Автор"
+
+msgid "Auto Add Members From"
+msgstr "Автоматски додади корисници од"
+
+msgid "Auto Cron"
+msgstr "Auto Cron"
+
+msgid "Auto Refresh Rate"
+msgstr "Брзина на автоматско освежување"
+
+msgid "Auto-Assignment"
+msgstr "Автоматско доделување"
+
+msgid "Auto-Response"
+msgstr "Автоматски одговор"
+
+msgid "Auto-Response Email"
+msgstr "Email за автоматски одговори"
+
+msgid "Auto-assign To"
+msgstr "Автоматски додели на"
+
+msgid "Automated Collaboration"
+msgstr "Автоматизирана соработка"
+
+msgid "Automatically add collaborators from email fields"
+msgstr "Автоматско додавање на соработници од е-мејл полиња"
+
+msgid "Autoresponder"
+msgstr "Автоматски генератор на одговори"
+
+msgid "Autoresponder Settings"
+msgstr "Подесувања на автоматски одговори"
+
+msgid "Autoresponse sent to user, if enabled, on new ticket."
+msgstr "Доколку е овозможена оваа опција, ќе биде испратен автоматски одговор на корисникот за новите тикети."
+
+msgid "Avatar"
+msgstr "Аватар"
+
+msgid "Back To Index"
+msgstr "Назад на почетна"
+
+msgid "Back up the current database if you haven't done so already."
+msgstr "Направете резервна копија на моменталната база на податоци ако го немате тоа веќе направено."
+
+msgid "Backtrace"
+msgstr "Повратно следење"
+
+msgid "Bad data. Expected: %s"
+msgstr "Лоши податоци. Очекувано: %s"
+
+msgid "Bad prefix. Must have underscore (_) at the end. e.g 'ost_'"
+msgstr "Неточен префикс. Префиксот мора да содржи долна црта (_) на крајот пример 'osticket_'"
+
+msgid "Bad username"
+msgstr "Неточно корисничко име"
+
+msgid "Ban Email <%s>"
+msgstr "Блокирами меиловит <%s>"
+
+msgid "Ban New Email"
+msgstr "Блокирај нова емаил адреса"
+
+msgid "Ban Status"
+msgstr "Статус на забрана"
+
+msgid "Banlist"
+msgstr "Листа на блокирани кориснички сметки"
+
+msgid "Banned Email Addresses"
+msgstr "Блокирани емаил адреси"
+
+msgid "Banned Emails"
+msgstr "Блокирани емаил адреси"
+
+msgid "Base Variables"
+msgstr "Стандардни променливи"
+
+msgid "Basic Fields"
+msgstr "Основни полиња"
+
+msgid "Basic Information"
+msgstr "Основна информација"
+
+msgid "Basic Installation Completed"
+msgstr "Основната инсталација е завршена"
+
+msgid "Be patient. The upgrade process will take a couple of seconds."
+msgstr "Бидете трпеливи. Надградбата може да потрае."
+
+msgid "Before we begin, we'll check your server configuration to make sure you meet the minimum requirements to run the latest version of osTicket."
+msgstr "Пред да почнеме ќе ја провериме конфигурацијата на вашиот сервер за да бидеме сигурни дека osTicket ќе работи како што треба."
+
+msgid "Below is a summary of the database patches to be applied."
+msgstr "Подолу се наоѓа резиме на закрпи на базата на податоци која ќе биде применета."
+
+msgid "Below, you'll find some useful links regarding your installation."
+msgstr "Подолу ќе најдете некои корисни линкови поврзани со вашата инсталација."
+
+msgid "Between"
+msgstr "Помеѓу"
+
+msgid "Bind Agent Session to IP"
+msgstr "Врзување на сесијата на агентот до IP адресата"
+
+msgid "Bro, not sure how you got here!"
+msgstr "Но, не сме сигурни како сте завршиле овде!"
+
+msgid "Built"
+msgstr "Креирана на"
+
+msgid "Built-in Forms"
+msgstr "Вградени форми"
+
+msgid "CAPTCHA Text"
+msgstr "CAPTCHA текст"
+
+msgid "CLI"
+msgstr "CLI"
+
+msgid "Can Create Tickets <em>(XML/JSON/EMAIL)</em>"
+msgstr "Може да креирате тикети <em>(XML/JSON/EMAIL)</em>"
+
+msgid "Can Execute Cron"
+msgstr "Може да извршувате Cron задачи"
+
+msgid "Cancel"
+msgstr "Откажи"
+
+msgid "Cancel Changes"
+msgstr "Откажи промени"
+
+msgid "Canned Attachments"
+msgstr "Предефинирани додатоци"
+
+msgid "Canned Auto-reply sent to user on new ticket, based on filter matches. Overwrites \"normal\" auto-response."
+msgstr "Предефниран автоматски одговор испратен на корисникот за нов тикет, базиран на совпаѓање со филтрите. Го заменува \"нормалниот\" автоматски одговор."
+
+msgid "Canned Response"
+msgstr "Предефинирани одговори"
+
+msgid "Canned Responses"
+msgstr "Предефинирани одговори"
+
+msgid "Canned response is in use by email filter(s)"
+msgstr "Предефиниран одговор е користен од емаил филтерот"
+
+msgid "Canned response settings"
+msgstr "Опции за преденинирани одговори"
+
+msgid "Cannot compile this regular expression"
+msgstr "Регуларниот израз не може да се компајлира"
+
+msgid "Categories"
+msgstr "Категории"
+
+msgid "Category Description"
+msgstr "Опис на категорија"
+
+msgid "Category Listing"
+msgstr "Листа на категории"
+
+msgid "Category Name"
+msgstr "Име на категорија"
+
+msgid "Category Type"
+msgstr "Тип на категорија"
+
+msgid "Category already exists"
+msgstr "Категоријата веќе постои"
+
+msgid "Category description is required"
+msgstr "Потребен е опис на категоријата"
+
+msgid "Category does not have FAQs"
+msgstr "Категоријата нема ЧПП"
+
+msgid "Category is required"
+msgstr "Потребна е категорија"
+
+msgid "Category name is required"
+msgstr "Потребно е име на категорија"
+
+msgid "Change"
+msgstr "Промени"
+
+msgid "Change Owner"
+msgstr "Промени го сопственикот"
+
+msgid "Change Password"
+msgstr "Порменете лозинка"
+
+msgid "Change Primary Department"
+msgstr "Променете го Примарниот Оддел"
+
+msgid "Change Status"
+msgstr "Промени статус"
+
+msgid "Change Tickets Ownership"
+msgstr "Промени сопственост на тикетот"
+
+msgid "Change User"
+msgstr "Промени го корисникот"
+
+msgid "Change permission of ost-config.php to remove write access as shown below."
+msgstr "Сменете ја пермисијата на ost-config.php за да отстраните пристап за пишување како што е прикажано подолу."
+
+msgid "Change user for ticket #%s"
+msgstr "Промена на корисник за тикет #%s"
+
+msgid "Check Ticket Status"
+msgstr "Статус на Тикет"
+
+msgid "Check applicable API services enabled for the key."
+msgstr "Проверете ги достапните API сервиси овозможени за овој клуч."
+
+msgid "Check one or more"
+msgstr "Одбере една или повеќе"
+
+msgid "Checkbox"
+msgstr "Поле за избор"
+
+msgid "Choices"
+msgstr "Избор"
+
+msgid "Choose maximum size of a single file uploaded to this field"
+msgstr "Изберете макслимална големина на една датотека што треба да се прикачи"
+
+msgid "Claim"
+msgstr "Барај"
+
+msgid "Claim on Response"
+msgstr "Автоматско доделување при одговор"
+
+msgid "Cleaning up!..."
+msgstr "Чистење!..."
+
+msgid "Click on the category to browse FAQs or manage its existing FAQs."
+msgstr "Кликнете на категоријата за да пребарувате низ ЧПП или да уредите веќе постоечки."
+
+msgid "Click on the category to browse FAQs."
+msgstr "Изберете категорија за да пребарувате низ ЧПП."
+
+msgid "Click on the file, select change permission, and then giving all permissions to the file."
+msgstr "Кликнете на датотеката, изберете промени дозволи и потоа додадете ги сите дозволи на датотеката."
+
+msgid "Click on the file, select change permission, and then remove write access."
+msgstr "Кликнете на датотеката, изберете промени дозволи и потоа избришете го пристапот за запишување."
+
+msgid "Click on the title to edit."
+msgstr "Кликни на насловот за да го промениш."
+
+msgid "Click to create a new note"
+msgstr "Кликни за да додадеш нова белешка"
+
+msgid "Clicking <strong>Save Changes</strong> will permanently delete data associated with the deleted forms"
+msgstr "Со клик на <strong>Зачувај промени</strong> трајно ќе ги избришите податоци поврзани со избришаните форми"
+
+msgid "Client"
+msgstr "Клиент"
+
+msgid "Client Quick Access"
+msgstr "Кориснички брз пристап"
+
+msgid "Client interface is disabled and ONLY admins can access staff control panel."
+msgstr "Клиентскиот интерфејс е оневозможен и САМО администраторите може да го пристапат control panel на вработените."
+
+msgid "Close"
+msgstr "Затвори"
+
+msgid "Close Date"
+msgstr "Датум на затворање"
+
+msgid "Closed"
+msgstr "Затворен"
+
+msgid "Closed By"
+msgstr "Затворен од"
+
+msgid "Closed Tickets"
+msgstr "Затворени тикети"
+
+msgid "Collaborators"
+msgstr "Соработници"
+
+msgid "Collaborators (%d)"
+msgstr "Соработници (%d)"
+
+msgid "Commercial Support Available"
+msgstr "Достапна е комерцијална поддршка"
+
+msgid "Communication"
+msgstr "Комуникација"
+
+msgid "Company"
+msgstr "Компанија"
+
+msgid "Company Information"
+msgstr "Информации за компанијата"
+
+msgid "Company Profile"
+msgstr "Профил на компанијата"
+
+msgid "Complete the form below to add a new organization."
+msgstr "Потполнете ја формата подолу за да додадете нова организација."
+
+msgid "Complete the form below to create a user account for <b>%s</b>."
+msgstr "Потполнија формата подолу за да креираш кориснички акаунт за <b>%s</b>."
+
+msgid "Completed"
+msgstr "Завршено"
+
+msgid "Config"
+msgstr "Конфигурација"
+
+msgid "Config file permission"
+msgstr "Config file пермисија"
+
+msgid "Config file rename required to continue!"
+msgstr "Потребни е да се промени конфигурациската датотека, пред да се продолжи!"
+
+msgid "Configuration file does NOT exist. Follow steps below to add one."
+msgstr "Конфигурациската датотека не постои. Следете ги чекорите за да ја создадете."
+
+msgid "Configuration file is not writable"
+msgstr "Конфигурацискиот фајл не е достапен за пишување"
+
+msgid "Configuration file missing!"
+msgstr "Недостасува конфигурацискиот фајл!"
+
+msgid "Configuration file rename required!"
+msgstr "Задолжителна промена на името на кофигурацискиот фајл!"
+
+msgid "Configuration for deleted plugins CANNOT be recovered."
+msgstr "Конфигурациите на избришаните додатоци НЕ МОЖЕ да се вратат."
+
+msgid "Confirm New Password"
+msgstr "Потврди нова лозинка"
+
+msgid "Confirm Password"
+msgstr "Потврди лозинка"
+
+msgid "Confirmation sent to user when a new message is appended to an existing ticket."
+msgstr "Потврда испратена до корисникот кога ќе биде додадена нова порака на постоечки тикет."
+
+msgid "Conflicts with system email above"
+msgstr "Конфликт со системската меил адреса, наведена погоре"
+
+msgid "Congratulations!"
+msgstr "Честитки!"
+
+msgid "Congratulations! osTicket upgrade has been completed successfully."
+msgstr "Честитки! osTicket се надградувањето заврши успешно."
+
+msgid "Contact Us"
+msgstr "Контактирајте не"
+
+msgid "Contact admin for such access"
+msgstr "Контактирајте го администраторот за таков пристап"
+
+msgid "Contains"
+msgstr "Содржи"
+
+msgid "Content"
+msgstr "Содржина"
+
+msgid "Continue"
+msgstr "Продолжи"
+
+msgid "Copy Paste"
+msgstr "Копирај и залепи"
+
+msgid "Copyright"
+msgstr "Copyright"
+
+msgid "Correct any errors below and try again."
+msgstr "Поправете ја/ги грешката/грешките и обидете се потворно."
+
+msgid "Could not find or read this file"
+msgstr "Не може да се најде или прочита оваа датотека"
+
+msgid "Cowardly refusing to remove or lock out the only active administrator"
+msgstr "Се одбива барањето да се одстрани или исклучи единствениот активен администратор"
+
+msgid "Cpanel"
+msgstr "Cpanel"
+
+msgid "Create"
+msgstr "Креирај"
+
+msgid "Create Account"
+msgstr "Креирај акаунт"
+
+msgid "Create Date"
+msgstr "Датум на креирање"
+
+msgid "Create Dept"
+msgstr "Креирај оддел"
+
+msgid "Create New Organization"
+msgstr "Направи нова организација"
+
+msgid "Create New Ticket"
+msgstr "Креирај нов тикет"
+
+msgid "Create New User"
+msgstr "Креирај нов корисник"
+
+msgid "Create Team"
+msgstr "Креирај тим"
+
+msgid "Create Ticket"
+msgstr "Креирајте тикет"
+
+msgid "Create a Password"
+msgstr "Креирај лозинка"
+
+msgid "Create an account"
+msgstr "Креирајте корисничка сметка"
+
+msgid "Created"
+msgstr "Креиран"
+
+msgid "Created On"
+msgstr "Креиран(а) на"
+
+msgid "Cron Job"
+msgstr "Cron задача"
+
+msgid "Cron job executed"
+msgstr "Cron задачата е извршена"
+
+msgid "Current Password"
+msgstr "Моментална лозинка"
+
+msgid "Current Status"
+msgstr "Моментален статус"
+
+msgid "Current password is required"
+msgstr "Потребна е моменталната лозинка"
+
+msgid "Current ticket status (%s) does not allow the end user to reply."
+msgstr "Моменталниот статус на тикетот (%s) не дозволува крајниот корисник да одговара."
+
+msgid "Currently selected user"
+msgstr "Тековно одбраниот клиент"
+
+msgid "Custom"
+msgstr "Прилагодено"
+
+msgid "Custom (Regular Expression)"
+msgstr "Прилагоден (регуларен израз)"
+
+msgid "Custom Forms"
+msgstr "Прилагодени форми"
+
+msgid "Custom Lists"
+msgstr "Додатна листа"
+
+msgid "Custom lists are used to provide drop-down lists for custom forms."
+msgstr "Прилагодените листи се користат за паѓачките листи кај изработката на прилагодени форми."
+
+msgid "Customer Support System"
+msgstr "Систем за поддршка на клиенти"
+
+msgid "DEBUG"
+msgstr "DEBUG"
+
+msgid "Dashboard"
+msgstr "Контролен панел"
+
+msgid "Database Information and Usage"
+msgstr "Информации за базата и користење"
+
+msgid "Database Settings"
+msgstr "Опции за базата на податоци"
+
+msgid "Database connection information"
+msgstr "Информации за конекцијата со базата на податоци"
+
+msgid "Database doesn't exist"
+msgstr "Базата на податоци не постои"
+
+msgid "Database name required"
+msgstr "Потребно е име за базата на податоци"
+
+msgid "Date"
+msgstr "Датум"
+
+msgid "Date Added"
+msgstr "Датум на додавање"
+
+msgid "Date Closed"
+msgstr "Датум на затворање"
+
+msgid "Date Created"
+msgstr "Датум на креирање"
+
+msgid "Date Format"
+msgstr "Формат за датум"
+
+msgid "Date Installed"
+msgstr "Датум на инсталација"
+
+msgid "Date and Time"
+msgstr "Датум и време"
+
+msgid "Date and Time Format"
+msgstr "Формат за датум и време"
+
+msgid "Date and Time Options"
+msgstr "Опции за датум и време"
+
+msgid "Date created"
+msgstr "Датум на креирање"
+
+msgid "Date format is required"
+msgstr "Потребен е формат за датум"
+
+msgid "Datetime format is required"
+msgstr "Потребен е формат за датум и време"
+
+msgid "Day, Date and Time Format"
+msgstr "Формат за ден, датум и време"
+
+msgid "Day, Datetime format is required"
+msgstr "Потребен е формат за ден, датум и време"
+
+msgid "Debug logs"
+msgstr "Debug записи"
+
+msgid "Default"
+msgstr "Предефинирано"
+
+msgid "Default Alert Email"
+msgstr "Предефинирано известување за емаил"
+
+msgid "Default Department"
+msgstr "Предефиниран Оддел"
+
+msgid "Default Department is required"
+msgstr "Потребен е основен оддел"
+
+msgid "Default Email"
+msgstr "Предефиниран меил"
+
+msgid "Default Help Topic"
+msgstr "Основна тема"
+
+msgid "Default Log Level"
+msgstr "Основно ниво на логови"
+
+msgid "Default MTA"
+msgstr "Предефиниран МТА"
+
+msgid "Default Page Size"
+msgstr "Основна големина на страната"
+
+msgid "Default Paper Size"
+msgstr "Основна големина на страница"
+
+msgid "Default Priority"
+msgstr "Предефиниран приоритет"
+
+msgid "Default SLA"
+msgstr "Предефиниран SLA"
+
+msgid "Default Signature"
+msgstr "Основен потпис"
+
+msgid "Default Status"
+msgstr "Основен статус"
+
+msgid "Default System Email"
+msgstr "Системска адреса за електронска пошта"
+
+msgid "Default Template Set"
+msgstr "Предефинирано множество на шаблони"
+
+msgid "Default Thank-You Page"
+msgstr "Системски дефинирана Ви благодариме страница"
+
+msgid "Default Ticket Number Format"
+msgstr "Основен формат за нумерирање на тикети"
+
+msgid "Default Ticket Number Sequence"
+msgstr "Основна секвенца за нумерирање на тикети"
+
+msgid "Default Time Zone"
+msgstr "Временска зона"
+
+msgid "Default Timezone is required"
+msgstr "Потребна е основна временска зона"
+
+msgid "Default email address e.g support@yourcompany.com - you can add more later!"
+msgstr "Предефинирана емаил адреса пример support@yourcompany.com - покасно можеш да додадеш повеќе!"
+
+msgid "Default email is required"
+msgstr "Основниот меил е задолжителен"
+
+msgid "Default email only applies to outgoing emails without SMTP setting."
+msgstr "Предефиниран емаил се користи само за испратени пораки кои немаат подесување за SMTP."
+
+msgid "Default help topic must be set to active"
+msgstr "Основната тема за поддршка мора да биде активна"
+
+msgid "Default selection for this field"
+msgstr "Предефиниран избор за ова поле"
+
+msgid "Definition"
+msgstr "Дефиниција"
+
+msgid "Delete"
+msgstr "Избриши"
+
+msgid "Delete %1$s %2$s %3$s and any associated attachments and data."
+msgstr "Избриши %1$s %2$s %3$s и сите поврзани додатоци и податоци."
+
+msgid "Delete %s"
+msgstr "Избриши %s"
+
+msgid "Delete Category"
+msgstr "Избриши категорија"
+
+msgid "Delete Draft"
+msgstr "Избриши draft верзија"
+
+msgid "Delete FAQ"
+msgstr "Избриши ЧПП"
+
+msgid "Delete Organization"
+msgstr "Избриши организација"
+
+msgid "Delete Selected Entries"
+msgstr "Избришете ги избраните записи"
+
+msgid "Delete Ticket"
+msgstr "Избриши го тикетот"
+
+msgid "Delete User"
+msgstr "Бришење корисник"
+
+msgid "Delete emails"
+msgstr "Избриши емаил пораки"
+
+msgid "Deleted"
+msgstr "Избришани"
+
+msgid "Deleted data CANNOT be recovered, including any associated FAQs."
+msgstr "Избришаните податоци НЕ МОЖАТ да бидат вратени, вклучувајќи ги и поврзаните ЧПП."
+
+msgid "Deleted data CANNOT be recovered, including any associated attachments."
+msgstr "Избришаните тикети НЕ МОЖЕ да бидат вратени, вклучувајќи ги и сите нивни додатоци."
+
+msgid "Deleted data CANNOT be recovered, including any associated rules."
+msgstr "Избришаните податоци НЕ МОЖАТ да бидат вратени, вклучувајќи ги и доделените правила."
+
+msgid "Deleted data CANNOT be recovered."
+msgstr "Избришаните податоци НЕ МОЖЕ да се вратат."
+
+msgid "Deleted organization CANNOT be recovered"
+msgstr "Избришената организација НЕ МОЖЕ да биде вратена"
+
+msgid "Deleted tickets CANNOT be recovered, including any associated attachments."
+msgstr "Избришаните тикети НЕ МОЖЕ да бидат вратени, вклучувајќи ги и сите нивни додатоци."
+
+msgid "Deleted users and tickets CANNOT be recovered"
+msgstr "Избришаните корисници и тикети НЕ МОЖЕ да бидат вратени"
+
+msgid "Department"
+msgstr "Оддел"
+
+msgid "Department Email"
+msgstr "Емаил адреса на одделот"
+
+msgid "Department Information"
+msgstr "Информации за оддел"
+
+msgid "Department Manager"
+msgstr "Менаџер на Оддел"
+
+msgid "Department Members"
+msgstr "Членови на оддел"
+
+msgid "Department Signature"
+msgstr "Потпис од Одделот"
+
+msgid "Department Signature (%s)"
+msgstr "Потпис на одделот (%s)"
+
+msgid "Department already exists"
+msgstr "Одделот веќе постои"
+
+msgid "Department is required"
+msgstr "Потребен е оддел"
+
+msgid "Department members only"
+msgstr "Само членовите на одделот"
+
+msgid "Department selection is required"
+msgstr "Потребен е избор на оддел"
+
+msgid "Department's Default"
+msgstr "Основно за оддел"
+
+msgid "Departments"
+msgstr "Оддели"
+
+msgid "Departments with agents can not be deleted. Move the agents first."
+msgstr "Одделите со агенти не можат да бидат избришани. Најпрво преместете ги агентите."
+
+msgid "Description"
+msgstr "Опис"
+
+msgid "Diagnostic"
+msgstr "Дијагностика"
+
+msgid "Disable"
+msgstr "Исклучи"
+
+msgid "Disabled"
+msgstr "Исклучено"
+
+msgid "Disabled — All users are guests"
+msgstr "Оневозможено - Сите корисници се гости"
+
+msgid "Disabling knowledge base disables clients' interface."
+msgstr "Оневозможување на базата на знаења оневозможува и кориснички интерфејс."
+
+msgid "Dispatcher compile error. Function not callable"
+msgstr "Грешка при компилација на диспечерот. Не може да се повика функцијата"
+
+msgid "Display format"
+msgstr "Формат за приказ"
+
+msgid "Do Not Email Reply"
+msgstr "Не одговарај на емаил пораката"
+
+msgid "Does Not Contain"
+msgstr "Не содржи"
+
+msgid "Does Not Match Regex"
+msgstr "Не соодвествува на регуларниот израз"
+
+msgid "Doing stuff!"
+msgstr "Вршење на работи!"
+
+msgid "Don't just make customers happy, make happy customers!"
+msgstr "Не ги прави само клиентите среќни, направи среќни клиенти!"
+
+msgid "Don't let technical problems impact your osTicket implementation. Get guidance and hands-on expertise to address unique challenges and make sure your osTicket runs smoothly, efficiently, and securely."
+msgstr "Не дозволувајте техничките проблеми да влијаат на вашето користење на osTicket. Побарајте совет и професионалци кои ќе ги решат вашите единствени предизвици и ќе се погрижат вашиот osTicket систем да работи без проблеми, ефикасно сигурно и ефективно."
+
+msgid "Don't worry! We'll remind you to take away the write access post-install"
+msgstr "Не се грижете! Ќе ве потсетиме да ги вратите назад дозволите за запишување на старо после инсталацијата"
+
+msgid "Done? Continue"
+msgstr "Готово? Продолжете"
+
+msgid "Download"
+msgstr "Преземи"
+
+msgid "Draft body not found in request"
+msgstr "Нацртот не е пронајден во барањето"
+
+msgid "Drop Down"
+msgstr "Опаѓачко мени"
+
+msgid "Drop files here or %s choose them %s"
+msgstr "Ставете ги датотеките овде или %s одберете ги %s"
+
+msgid "Due Date"
+msgstr "Краен рок"
+
+msgid "Due date can NOT be set on a closed ticket"
+msgstr "Краен рок не може да се постави на затворен тикет"
+
+msgid "Due date must be in the future"
+msgstr "Крајниот рок мора да е во иднина"
+
+msgid "Due date overrides SLA's grace period."
+msgstr "Крајниот рок го надминува времето за одговор дефинирано во SLA."
+
+msgid "Dynamic Fields"
+msgstr "Динамички полиња"
+
+msgid "ERROR"
+msgstr "Грешка"
+
+msgid "Earliest"
+msgstr "Најрано"
+
+msgid "Earliest date selectable"
+msgstr "Најраниот датум кој може да се избери"
+
+msgid "Edit"
+msgstr "Измени"
+
+msgid "Edit Category"
+msgstr "Измени категорија"
+
+msgid "Edit FAQ"
+msgstr "Измени ЧПП"
+
+msgid "Editing Ticket #%s"
+msgstr "Уредување на Тикетот #%s"
+
+msgid "Email %s added to banlist"
+msgstr "Меилот %s е додаден во листата на блокирани"
+
+msgid "Email (%s)"
+msgstr "Електронска пошта (%s)"
+
+msgid "Email Access Link"
+msgstr "Испрати ми Email со линк за пристап"
+
+msgid "Email Address"
+msgstr "Емаил адреса"
+
+msgid "Email Addresses"
+msgstr "Емаил адреси"
+
+msgid "Email Diagnostic"
+msgstr "Емаил дијагностика"
+
+msgid "Email Fetching"
+msgstr "Превземање на емаил"
+
+msgid "Email Information and Settings"
+msgstr "Емаил информации и подесувања"
+
+msgid "Email Meta-Data"
+msgstr "Мета податоци на електронската пошта"
+
+msgid "Email Name"
+msgstr "Име на електронска пошта"
+
+msgid "Email Settings"
+msgstr "Емаил подесувања"
+
+msgid "Email Settings and Options"
+msgstr "Email подесувања и опции"
+
+msgid "Email Subject and Body"
+msgstr "Наслов и содржина на email"
+
+msgid "Email Template Set"
+msgstr "Поставување email шаблон"
+
+msgid "Email Template Sets"
+msgstr "Множество на шаблони за емаил пораки"
+
+msgid "Email Templates"
+msgstr "Емаил шаблони"
+
+msgid "Email address added to ban list successfully"
+msgstr "Емаил адресата е успешно додадена во листата за казнување"
+
+msgid "Email already exists"
+msgstr "Емаил адресата веќе постои"
+
+msgid "Email already in banlist"
+msgstr "Меилот веќе се наоѓа на листата на блокирани"
+
+msgid "Email already in the ban list"
+msgstr "Емаилот е веќе во листата за казнување"
+
+msgid "Email already in use by another agent"
+msgstr "Емаил адресата е веќе во употреба од друг агент"
+
+msgid "Email already registered. Would you like to %1$s sign in %2$s?"
+msgstr "Емаил-от е веќе регистриран. Дали сакате да се %1$s најавите %2$s?"
+
+msgid "Email already setup as system email"
+msgstr "Емаил адресата е веќе поставна како системска емаил адреса"
+
+msgid "Email already used as admin email!"
+msgstr "Емаил адресата веќе се користи како администраторски емаил!"
+
+msgid "Email attachments to the user"
+msgstr "Емаил додатоци на корисникот"
+
+msgid "Email in use by an agent"
+msgstr "Емаил адресата се корисити од агент"
+
+msgid "Email is assigned to another user"
+msgstr "Емаил адресата припаѓа на друг корисник"
+
+msgid "Email is in banlist! Must be removed before any reply/response"
+msgstr "Емаил адресата е во листата на блокирани! Мора да биде одблокирана пред било кој да одговори"
+
+msgid "Email is in banlist. Must be removed to reply."
+msgstr "Email се наоѓа на црна листа. Мора да биде отстранет за одговор."
+
+msgid "Email is not in the banlist"
+msgstr "Меилот не е во листата на блокирани"
+
+msgid "Email loop detected"
+msgstr "Откриен е циклус во електронската пошта"
+
+msgid "Email name required"
+msgstr "Потребна е емаил адреса"
+
+msgid "Email or Username"
+msgstr "Емаил или корисничко име"
+
+msgid "Email removed from banlist"
+msgstr "Меилот е избришан од листата на блокирани"
+
+msgid "Email templates must define both \"subject\" and \"body\" parts of the template"
+msgstr "Шаблоните за електронска пошта мора да дефинираат \"тема\" и \"содржина\" делови на шаблонот"
+
+msgid "Emailed Tickets Priority"
+msgstr "Приоритет на испраќање на емаил пораките"
+
+msgid "Emails"
+msgstr "Емаил пораки"
+
+msgid "Emails Per Fetch"
+msgstr "Меилови по преземање"
+
+msgid "Enable"
+msgstr "Вклучи"
+
+msgid "Enable Attachments"
+msgstr "Овозможете додатоци"
+
+msgid "Enable CAPTCHA on new web tickets."
+msgstr "Овозможи CAPTCHA на новите веб тикети."
+
+msgid "Enable Canned Responses"
+msgstr "Овозможи припремени одговори"
+
+msgid "Enable Knowledge Base"
+msgstr "Овозможи ја базата на знаење"
+
+msgid "Enabled"
+msgstr "Овозможи"
+
+msgid "EndUser email address is not valid! Consider updating it before responding"
+msgstr "Електронската пошта на крајниот корисник не е валидна! Размислете за ажурирање пред да одговорите"
+
+msgid "Ends With"
+msgstr "Завршува со"
+
+msgid "Enter a number"
+msgstr "Внесете број"
+
+msgid "Enter a phone number for the extension"
+msgstr "Внесете телефонски број за екстензијата"
+
+msgid "Enter a valid IP address"
+msgstr "Внесете валидна IP адреса"
+
+msgid "Enter a valid date"
+msgstr "Внесете валиден датум"
+
+msgid "Enter a valid email address"
+msgstr "Внесете валидна емаил адреса"
+
+msgid "Enter a valid email domain, like domain.com"
+msgstr "Внесете валиден емаил домен, на пр. domain.com"
+
+msgid "Enter a valid phone extension"
+msgstr "Внесете валиден телефонски локал"
+
+msgid "Enter a valid phone number"
+msgstr "Внесете валиден телефонски број"
+
+msgid "Enter lock time in minutes"
+msgstr "Внесете време за блокирање во минути"
+
+msgid "Enter one name and email address per line."
+msgstr "Внеси едно име и една емаил адреса на една линија."
+
+msgid "Enter text shown on the image"
+msgstr "Внесете го текстот прикажан на сликата"
+
+msgid "Enter the text shown on the image."
+msgstr "Внесете го текстот прикажан на сликата."
+
+msgid "Enter valid numeric value"
+msgstr "Внесете валидна нумеричка вредност"
+
+msgid "Enter your username or email address again in the form below and press the <strong>Login</strong> to access your account and reset your password."
+msgstr "Внесете го вашето корисничко име или емаил адреса повторно во формуларот подолу и притиснете на <strong> Најава </strong> за да пристапите до вашиот профил и да ја ресетирате вашата лозинка."
+
+msgid "Enter your username or email address below"
+msgstr "Внесете го вашето корисничко име или емаил адреса подолу"
+
+msgid "Enter your username or email address in the form below and press the <strong>Send Email</strong> button to have a password reset link sent to your email account on file."
+msgstr "Внесете го вашето корисничко име или емаил адреса во формуларот подолу и притиснете на копче <strong> Испрати Емаил </strong> за да имате линк за ресетирање на лозинката, која ќе биде испратен на вашиот емаил профил."
+
+msgid "Entered date span is invalid. Selection ignored."
+msgstr "Внесениот опсег на датуми е невалиден. Селекцијата е игнорирана."
+
+msgid "Equal"
+msgstr "Еднакво"
+
+msgid "Error"
+msgstr "Грешка"
+
+msgid "Error accessing SQL file %s"
+msgstr "Грешка при пристап до SQL датотеката %s"
+
+msgid "Error occurred.  Aborting..."
+msgstr "Се случи грешка. Прекинува..."
+
+msgid "Error parsing SQL schema"
+msgstr "Грешка при парсирање на SQL шемата"
+
+msgid "Error updating ticket status"
+msgstr "Грешка при обновување на статусот на тикетот"
+
+msgid "Errors"
+msgstr "Грешки"
+
+msgid "Errors configuring your profile. See messages below"
+msgstr "Грешки во конфигурирањето на вашиот профил. Видете ги пораките подолу"
+
+msgid "Every minute"
+msgid_plural "Every %d minutes"
+msgstr[0] "Секоја минута"
+msgstr[1] "Секои %d минути"
+
+msgid "Excessive failed login attempts"
+msgstr "Премногу неуспешни обиди за најава"
+
+msgid "Excessive login attempts (%s)"
+msgstr "Премногу обиди за најава (%s)"
+
+msgid "Excessive login attempts (user)"
+msgstr "Премногу обиди за најава (корисник)"
+
+msgid "Excessive login attempts by a user."
+msgstr "Премногу обиди за најава од корисник."
+
+msgid "Excessive login attempts by an agent?"
+msgstr "Премногу обиди за најава од агент?"
+
+msgid "Execution Order"
+msgstr "Редослед на извршување"
+
+msgid "Expandable Variables"
+msgstr "Проширувачки Променливи"
+
+msgid "Export"
+msgstr "Извоз"
+
+msgid "Ext"
+msgstr "Локал"
+
+msgid "Extension"
+msgstr "Екстензија"
+
+msgid "F. Last"
+msgstr "И. Презиме"
+
+msgid "FAQ"
+msgstr "ЧПП"
+
+msgid "FAQ Categories"
+msgstr "ЧПП Категории"
+
+msgid "FAQ answer is required"
+msgstr "Потребен е ЧПП одговор"
+
+msgid "FAQ article"
+msgstr "FAQ член"
+
+msgid "FAQ category"
+msgstr "FAQ категорија"
+
+msgid "FAQ category the question belongs to."
+msgstr "Категорија на ЧПП на која припаѓа прашањето."
+
+msgid "FAQs"
+msgstr "ЧПП"
+
+msgid "FTP"
+msgstr "FTP"
+
+msgid "Failed agent login attempt (%s)"
+msgstr "Неуспешен обид за најава на агент (%s)"
+
+msgid "Failed login attempt (user)"
+msgstr "Неуспешен обид за најава (корисник)"
+
+msgid "Fetch Frequency"
+msgstr "Честота на преземање"
+
+msgid "Fetch interval required"
+msgstr "Потребен е интервал на превземање"
+
+msgid "Fetch on auto-cron"
+msgstr "Превземи преку auto-cron"
+
+msgid "Fetched Emails"
+msgstr "Преземање меил пораки"
+
+msgid "Fewest digits allowed in a valid phone number"
+msgstr "Минимален број на цифри дозволен за валиден телефонски број"
+
+msgid "Field Configuration"
+msgstr "Конфигурација на полиња"
+
+msgid "Field has validation errors"
+msgstr "Полето има грешка при валидација"
+
+msgid "Field variable name is not unique"
+msgstr "Името на променливата за полето не е единствено"
+
+msgid "Fields"
+msgstr "Полиња"
+
+msgid "File Import Error"
+msgstr "Грешка при увоз на датотеката"
+
+msgid "File Upload"
+msgstr "Прикачување на датотека"
+
+msgid "File Upload Error"
+msgstr "Грешка при прикачување на датотеката"
+
+msgid "File is too large"
+msgstr "Датотеката е преголема"
+
+msgid "File size is too large"
+msgstr "Датотеката е премногу голема"
+
+msgid "File type is not allowed"
+msgstr "Типот на датотека не е дозволен"
+
+msgid "Filter"
+msgstr "Филтрирање"
+
+msgid "Filter Actions"
+msgstr "Акции со Филтри"
+
+msgid "Filter Name"
+msgstr "Име на филтер"
+
+msgid "Filter Rules"
+msgstr "Правила на филтрирање"
+
+msgid "Filter Status"
+msgstr "Статус на филтер"
+
+msgid "Filters are executed based on execution order. Filter can target specific ticket source."
+msgstr "Филтрите се применуваат по распоредот на поставување. Филтрите може да се применат на точно одреден извор на тикети."
+
+msgid "First"
+msgstr "Прво"
+
+msgid "First L."
+msgstr "Име П."
+
+msgid "First Last"
+msgstr "Име"
+
+msgid "First M. Last"
+msgstr "Име СредноИме. Презиме"
+
+msgid "First Name"
+msgstr "Име"
+
+msgid "First name is required"
+msgstr "Потребно е лично име"
+
+msgid "First name required"
+msgstr "Потребно е лично име"
+
+msgid "For EndUsers Only"
+msgstr "Само за корисници"
+
+msgid "For complete and upto date guide see %1$s osTicket wiki %2$s"
+msgstr "За комплетен и ажуриран водич посетете ја %1$s osTicket wiki %2$s"
+
+msgid "For details - please view %s or check your email."
+msgstr "За детали - ве молиме погледнете во %s или проверете го вашиот емаил."
+
+msgid "Forgot My Password"
+msgstr "Ја заборавив лозинката"
+
+msgid "Forgot your login info? Contact Admin."
+msgstr "Ги заборавивте вашите информации за најава? Контактирајте го администраторот."
+
+msgid "Form Fields"
+msgstr "Полиња за Форма"
+
+msgid "Format"
+msgstr "Формат"
+
+msgid "Forms"
+msgstr "Форми"
+
+msgid "Forms are used to allow for collection of custom data"
+msgstr "Формите се користат за собирање на сопствени податоци"
+
+msgid "Free text shown in the form, such as a disclaimer"
+msgstr "Слободен текст прикажан во формата, како \"одрекување на одговорноста\""
+
+msgid "Frequently Asked Questions"
+msgstr "Често Поставувани Прашања"
+
+msgid "From"
+msgstr "Од"
+
+msgid "From Email"
+msgstr "Од емаил адресата"
+
+msgid "Full Name"
+msgstr "Име и презиме"
+
+msgid "General Settings"
+msgstr "Општи опции"
+
+msgid "Get Professional Help"
+msgstr "Побарајте професионална помош"
+
+msgid "Getting ready!"
+msgstr "Подгответе се!"
+
+msgid "Global setting - can be disabled at department or email level."
+msgstr "Глобални подесувања - може да бидат оневозможени во одделот или емаил нивоата."
+
+msgid "Go!"
+msgstr "Барај!"
+
+msgid "Good luck."
+msgstr "Со среќа."
+
+msgid "Grace Period"
+msgstr "Грејс Период"
+
+msgid "Grace Period (hrs)"
+msgstr "Грејс период (во часови)"
+
+msgid "Grace period required"
+msgstr "Потребно е време за чекање"
+
+msgid "Guest"
+msgstr "Гостин"
+
+msgid "Guest Ticket Access"
+msgstr "Пристап на тикет за гости"
+
+msgid "Guest User"
+msgstr "Гостин корисник"
+
+msgid "HTML"
+msgstr "HTML"
+
+msgid "Have an account with us?"
+msgstr "Имаш корисничка сметка?"
+
+msgid "Header Spoofing"
+msgstr "Манипулација на заглавјето"
+
+msgid "Height"
+msgstr "Висина"
+
+msgid "Help Text"
+msgstr "Текст со помош"
+
+msgid "Help Topic"
+msgstr "Помош со тема"
+
+msgid "Help Topic Information"
+msgstr "Информации за помошната тема"
+
+msgid "Help Topics"
+msgstr "Теми на поддршка"
+
+msgid "Help text shown with the field"
+msgstr "Текст со помош ќе се покаже со полето"
+
+msgid "Help topic"
+msgstr "Теми за помош"
+
+msgid "Help topic name is required"
+msgstr "Потребно е име на темата за поддршка"
+
+msgid "Help topic selection is required"
+msgstr "Потребен е избор на тема за поддршка"
+
+msgid "Helpdesk Name"
+msgstr "Име на системот за поддршка"
+
+msgid "Helpdesk Name/Title"
+msgstr "Име/Наслов на системот за поддршка"
+
+msgid "Helpdesk Status"
+msgstr "Статус на системот за поддршка"
+
+msgid "Helpdesk URL"
+msgstr "URL на системот за поддршка"
+
+msgid "Helpdesk URL is required"
+msgstr "Потребно е URL на техничката поддршка"
+
+msgid "Helpdesk software - powered by osTicket"
+msgstr "Helpdesk софтвер - поддржан од osTicket"
+
+msgid "Helpdesk title is required"
+msgstr "Потребен е наслов на техничката поддршка"
+
+msgid "Hidden"
+msgstr "Скриен"
+
+msgid "Hide agent's name on responses."
+msgstr "Сокриј го името на агентот при одговор на тикет."
+
+msgid "Highly recommended for non western european language content"
+msgstr "Најчесто се препорачува како јазична содржина, за не западно-европските јазици"
+
+msgid "Highly recommended for plugins and language packs"
+msgstr "Најчесто се препорачува за додатоци и јазици"
+
+msgid "Host name required"
+msgstr "Потребно е име на хостот"
+
+msgid "Hostname"
+msgstr "Име на хост"
+
+msgid "Human Verification"
+msgstr "Човечка верификација"
+
+msgid "I'd like to receive the following notifications"
+msgstr "Би сакал да ги добивам следните известувања"
+
+msgid "I'm an agent"
+msgstr "Јас сум агент"
+
+msgid "IP"
+msgstr "IP"
+
+msgid "IP Address"
+msgstr "IP адреса"
+
+msgid "If sample config file is missing - please make sure you uploaded all files in 'upload' folder or refer to the %1$s Installation Guide %2$s"
+msgstr "Доколку ви недостасува основната config датотека - ве молиме проверете дали ги имате прикачено сите датотеки во 'upload' директориумот или погледнете го %1$s Упатството за инсталација %2$s"
+
+msgid "If this is your first time contacting us or you've lost the ticket number, please %s open a new ticket %s"
+msgstr "Доколку ова е прв пат да не контактирате или го имате изгубено бројот на тикетот, ве молиме %s отворете нов тикет %s"
+
+msgid "If you are looking for a greater level of support, we provide <u>professional installation services</u> and commercial support with guaranteed response times, and access to the core development team. We can also help customize osTicket or even add new features to the system to meet your unique needs."
+msgstr "Доколку ви е потребно подобро ниво на поддршка, ние ви нудиме <u>услуги з професионално инсталирање</u> и комерцијална поддржка, со гарантирано време за одговор и пристап до екипата која што го развива софтверот. Исто така може да ви помогнеме при подесување на osTicket дури и да додадеме нови финкционалности на системот за да ги задоволиме вашите специфични потреби."
+
+msgid "If you believe this is in error, please try replacing the config file with a unchanged template copy and try again or get technical help."
+msgstr "Доколку мислите дека ова е грешка, ве молиме обидете се да ја заменете кофигурациската датотека со копирање на непроменетиот шаблон и да се обдете потворно или да побарате техничка помош."
+
+msgid "If you experience any problems, you can always restore your files/database backup."
+msgstr "Ако имате било какви проблеми, секогаш може да се вратите на вашите датотеки / база на податоци со помош на резервната копија."
+
+msgid "Image is too square. Upload a wider image"
+msgstr "Сликата е квадратна. Прикачете поширока слика"
+
+msgid "Import"
+msgstr "Вметни"
+
+msgid "Import Items"
+msgstr "Увезете ставки"
+
+msgid "Import Remote User"
+msgstr "Увези корисници од друга локација"
+
+msgid "Import Users"
+msgstr "Увези корисници"
+
+msgid "Import a CSV File"
+msgstr "Импортирај CSV фајл"
+
+msgid "Improves performance creating and processing JSON"
+msgstr "Подобрува продуктивноста при креирање и обработка на JSON"
+
+msgid "In order to upgrade to this version of osTicket, a database migration is required. This upgrader will automatically apply the database patches shipped with osTicket since your last upgrade."
+msgstr "За да се надогради на оваа верзија на osTicket, миграцијата на базата на податоци е задолжителна. Овој надоградувач автоматски ќе ги примени закрпите на базата на податоци од osTicket до вашето следно надоградување."
+
+msgid "In the database"
+msgstr "Во базата на податоци"
+
+msgid "In-Use"
+msgstr "Во употреба"
+
+msgid "In-use template set cannot be disabled!"
+msgstr "Шаблонот кој моментално се корисни не може да биде оневозможен!"
+
+msgid "Incoming Emails"
+msgstr "Дојдовни меилови"
+
+msgid "Incoming message"
+msgstr "Влезни пораки"
+
+msgid "Incomplete client information"
+msgstr "Непотполни информации за клиентот"
+
+msgid "Incomplete selection"
+msgstr "Нецелосен избор"
+
+msgid "Increment"
+msgstr "Зголеми"
+
+msgid "Indicate ticket source"
+msgstr "Наведете го изворот на тикетот"
+
+msgid "Indicate what to do with fetched emails"
+msgstr "Посочува што сакате да направи со превземените емаил пораки"
+
+msgid "Information"
+msgstr "Информација"
+
+msgid "Initial response for the ticket"
+msgstr "Иницијален одговор на тикетот"
+
+msgid "Install"
+msgstr "Инсталација"
+
+msgid "Install Now"
+msgstr "Инсталирај веднаш"
+
+msgid "Install a new plugin"
+msgstr "инсталирај нов додаток"
+
+msgid "Installation Guide"
+msgstr "Упатство за инсталирање"
+
+msgid "Installed Language Packs"
+msgstr "Инсталирани јазични пакети"
+
+msgid "Installing osTicket %s"
+msgstr "Инсталирање на osTicket %s"
+
+msgid "Instructions"
+msgstr "Инструкции"
+
+msgid "Internal"
+msgstr "Внатрешен"
+
+msgid "Internal Activity Alert"
+msgstr "Известување за внатрешна активност"
+
+msgid "Internal Note"
+msgstr "Внатрешна забелешка"
+
+msgid "Internal Notes"
+msgstr "Забелешки"
+
+msgid "Internal error occurred"
+msgstr "Настана грешка во системот"
+
+msgid "Internal list for email banning. Do not remove"
+msgstr "Внатрешна листа за блокирање меилови. Не ги бришете"
+
+msgid "Internal note <em>(expandable)</em>"
+msgstr "Внатрешен запис <em>(проширливо)</em>"
+
+msgid "Internal note posted successfully"
+msgstr "Внатрешната белешка е успешно поставена"
+
+msgid "Internal notes viewable by all admins."
+msgstr "Внатрешни белешки видливи од сите администратори."
+
+msgid "Internal, Optional"
+msgstr "Внатрешно, Опционално"
+
+msgid "Internal, Required"
+msgstr "Внатрешно, Задолжително"
+
+msgid "Invalid"
+msgstr "Невалидно"
+
+msgid "Invalid CSRF Token"
+msgstr "Невалиден CSRF токен"
+
+msgid "Invalid CSRF token [%1$s] on %2$s"
+msgstr "Невалиден CSRF токен [%1$s] на %2$s"
+
+msgid "Invalid action"
+msgstr "Неисправна акција"
+
+msgid "Invalid character in variable name. Please use letters and numbers only."
+msgstr "Невалидни карактери во променливото име. Ве молиме користете само букви и бројки."
+
+msgid "Invalid check function: Must be callable"
+msgstr "Невалидна функција за проверка: Мора да може да се повикува"
+
+msgid "Invalid current password!"
+msgstr "Погрешна моментална лозинка!"
+
+msgid "Invalid database port number"
+msgstr "Неточна порта на базата на податоци"
+
+msgid "Invalid date format - must be MM/DD/YY"
+msgstr "Невалиден формат на датум - мора да биде MM/DD/GG"
+
+msgid "Invalid due date"
+msgstr "Невалиден краен рок"
+
+msgid "Invalid image file type"
+msgstr "Неисправен тип на датотеката за слика"
+
+msgid "Invalid input"
+msgstr "Невалиден влез"
+
+msgid "Invalid login"
+msgstr "Неуспешна најава"
+
+msgid "Invalid match selection"
+msgstr "Неправилен избор"
+
+msgid "Invalid match type selection"
+msgstr "Неправилен избор на тип"
+
+msgid "Invalid object: %s: Expected class"
+msgstr "Невалиден објект: %s: Очекувана класа"
+
+msgid "Invalid or missing information"
+msgstr "Погрешни или нецелосни информации"
+
+msgid "Invalid reset token"
+msgstr "Неисправен токен за ресетирање"
+
+msgid "Invalid reset token. Logout and try again"
+msgstr "Невалиден токен за ресетирате. Одјавете се и обидете се повторно"
+
+msgid "Invalid source given - %s"
+msgstr "Невалиден извор - %s"
+
+msgid "Invalid template set specified"
+msgstr "Специфицирано е невалидно множество на шаблони"
+
+msgid "Invalid ticket origin given"
+msgstr "Невалидно потекло на тикетот"
+
+msgid "Invalid user-id"
+msgstr "Невалиден ID на корисникот"
+
+msgid "Invalid user-id given"
+msgstr "Неисправно корисничко ID"
+
+msgid "It's important to keep your osTicket installation up to date. Get announcements, security updates and alerts delivered directly to you!"
+msgstr "Важно е редовно да го надградувате osTicket. Да примате известувања, безбедносни надградувања и известувања директно до вас!"
+
+msgid "Item Properties"
+msgstr "Својства на елементот"
+
+msgid "John Doe"
+msgstr "John Doe"
+
+msgid "Keep me Updated"
+msgstr "Информирај ме"
+
+msgid "Knowledge Base Settings and Options"
+msgstr "Подесувања и опции во базата на знаења"
+
+msgid "Knowledge Base Status"
+msgstr "Статус за базата на знање"
+
+msgid "Knowledgebase"
+msgstr "База на Знаење"
+
+msgid "Knowledgebase Settings"
+msgstr "Опции за базата на знаење"
+
+msgid "Label"
+msgstr "Ознака"
+
+msgid "Label is required for custom form fields"
+msgstr "Потребна е ознака за полињата на прилагодената форма"
+
+msgid "Landing Page"
+msgstr "Насловна страна"
+
+msgid "Language"
+msgstr "Јазик"
+
+msgid "Last"
+msgstr "Последен"
+
+msgid "Last Login"
+msgstr "Последно логиран"
+
+msgid "Last Message"
+msgstr "Последна порака"
+
+msgid "Last Name"
+msgstr "Презиме"
+
+msgid "Last Respondent"
+msgstr "Последен одговорил"
+
+msgid "Last Response"
+msgstr "Последен одговор"
+
+msgid "Last Updated"
+msgstr "Последно обновено"
+
+msgid "Last Updated %s"
+msgstr "Последно обновено %s"
+
+msgid "Last month"
+msgstr "Последниот месец"
+
+msgid "Last name is required"
+msgstr "Потребно е презиме"
+
+msgid "Last name required"
+msgstr "Потребно е презиме"
+
+msgid "Last, First"
+msgstr "Презиме, Име"
+
+msgid "Latest"
+msgstr "Последни"
+
+msgid "Latest date selectable"
+msgstr "Најдоцниот датум кој може да се одбери"
+
+msgid "Launching a new customer support platform can be a daunting task. Let us get you started! We provide professional support services to help get osTicket up and running smoothly for your organization."
+msgstr "Стартувањето на нова платформа за техничка поддршка може да биде тешка задача. Дозволете ни да ви помогнеме! Ние ви нудиме професионалнен сервис за поддршка, за да ви помогнеме да го конфигурирате osTicket да работи стабилно за вашата организација."
+
+msgid "Leading text shown before a value is selected"
+msgstr "Воведен текст кој се прикажува пред да се избере вредност"
+
+msgid "Learn More!"
+msgstr "Научете повеќе!"
+
+msgid "Legal"
+msgstr "Правен"
+
+msgid "Letter"
+msgstr "Писмо"
+
+msgid "List Name"
+msgstr "Име на листа"
+
+msgid "List of all recipient names"
+msgstr "Листа со имиња на сите примачи"
+
+msgid "Listing Type"
+msgstr "Тип на објави"
+
+msgid "Lists"
+msgstr "Листи"
+
+msgid "Loading ..."
+msgstr "Се вчитува..."
+
+msgid "Lock"
+msgstr "Заклучи"
+
+msgid "Lock denied!"
+msgstr "Забрането е заклучување!"
+
+msgid "Locked"
+msgstr "Заклучено"
+
+msgid "Locked (Administrative)"
+msgstr "Блокиран (Административно)"
+
+msgid "Locked (Pending Activation)"
+msgstr "Блокиран (Потребна е активација)"
+
+msgid "Locked staff won't be able to login to Staff Control Panel."
+msgstr "Заклучените вработени нема да се во можност да се најават во Контролниот панел за вработени."
+
+msgid "Log Date"
+msgstr "Датум на дневникот"
+
+msgid "Log In"
+msgstr "Најави се"
+
+msgid "Log Level"
+msgstr "Debug записи"
+
+msgid "Log Out"
+msgstr "Одјава"
+
+msgid "Log Title"
+msgstr "Наслов на дневникот"
+
+msgid "Log Type"
+msgstr "Тип на дневникот"
+
+msgid "Login With"
+msgstr "Најавете се со"
+
+msgid "Login via email"
+msgstr "Најави се преку емаил"
+
+msgid "Logos"
+msgstr "Лого"
+
+msgid "Long Answer"
+msgstr "Долг одговор"
+
+msgid "Looking for your other tickets?"
+msgstr "Ги барате останатите тикети?"
+
+msgid "Lookup or create a user"
+msgstr "Пребарај или креирај корисник"
+
+msgid "Mail Fetch Error"
+msgstr "Грешка при превземањето на е-поштата"
+
+msgid "Mail Fetch Failure Alert"
+msgstr "Известување за проблем при превземање на пораки"
+
+msgid "Mail Fetcher"
+msgstr "Програма која ги превзема пораките"
+
+msgid "Mail fetcher cron call [%s]"
+msgstr "Cron повик за емаил побарување [%s]"
+
+msgid "Mailer Error"
+msgstr "Грешка на Mailer-от"
+
+msgid "Make Internal"
+msgstr "Објави внатрешно"
+
+msgid "Make Public"
+msgstr "Направи го јавно"
+
+msgid "Make the title short and clear."
+msgstr "Направи го насловот краток и разбирлив."
+
+msgid "Malformed UTF-8 characters, possibly incorrectly encoded"
+msgstr "Грешка во UTF-8 карактерите, можна грешка при кодирање"
+
+msgid "Manage"
+msgstr "Управување"
+
+msgid "Manage Access"
+msgstr "Уреди пристап"
+
+msgid "Manage Account"
+msgstr "Управување со сметки"
+
+msgid "Manage Account Access"
+msgstr "Управување со пристап на сметки"
+
+msgid "Manage Agents"
+msgstr "Управување со агенти"
+
+msgid "Manage Collaborators"
+msgstr "Управување со соработници"
+
+msgid "Manage Content"
+msgstr "Управување со содржина"
+
+msgid "Manage FAQ Access"
+msgstr "Уреди ЧПП пристап"
+
+msgid "Manage Forms"
+msgstr "Уреди форми"
+
+msgid "Manage Options"
+msgstr "Управување со опции"
+
+msgid "Manage Organization"
+msgstr "Управување со организацијата"
+
+msgid "Manage Sequences"
+msgstr "Управување со низа"
+
+msgid "Manage User"
+msgstr "Управување со корисникот"
+
+msgid "Manage Your Profile Information"
+msgstr "Уреди ги информациите за твојот профил"
+
+msgid "Manager"
+msgstr "Менаџер"
+
+msgid "Manual upgrade required (ajax failed)"
+msgstr "Потребна е рачна надградба (ајах - не успеа)"
+
+msgid "Manually"
+msgstr "Рачно"
+
+msgid "Manually Sorted"
+msgstr "Рачно сортирана"
+
+msgid "Mark as Answered"
+msgstr "Означи како одговорен"
+
+msgid "Mark as Overdue"
+msgstr "Означи го како истечен"
+
+msgid "Mark as Unanswered"
+msgstr "Означи како неодговорен"
+
+msgid "Marked overdue!"
+msgstr "Обележано како истечено!"
+
+msgid "Match All"
+msgstr "Соодветствува на сите"
+
+msgid "Match Any"
+msgstr "Соодветствува на било кој"
+
+msgid "Matches Regex"
+msgstr "Соодвествува на регуларниот израз"
+
+msgid "Max Length"
+msgstr "Максимална должина"
+
+msgid "Max allowed: %d"
+msgstr "Максимум дозволено: %d"
+
+msgid "Max open tickets (%1$d) reached for %2$s"
+msgstr "Максимален број на отворени тикетит (%1$d) е достигнат за %2$s"
+
+msgid "Maximum <b>Open</b> Tickets"
+msgstr "Максимум <b>отворени</b> тикети"
+
+msgid "Maximum File Size"
+msgstr "Максимална големина на датотека"
+
+msgid "Maximum Files"
+msgstr "Максимум датотеки"
+
+msgid "Maximum Open Tickets Limit (%s)"
+msgstr "Максимална граница на отворени тикети (%s)"
+
+msgid "Maximum Page size"
+msgstr "Максимална големина на страна"
+
+msgid "Maximum emails required"
+msgstr "Потребен е максимален број на емаил адреси"
+
+msgid "Maximum failed login attempts reached"
+msgstr "Достигнат е максималниот број на неуспешни обиди за најава"
+
+msgid "Maximum open tickets (%1$d) reached for %2$s"
+msgstr "Максимален број на отворени тикети (%1$d) е достигнат за %2$s"
+
+msgid "Maximum open tickets reached for %s."
+msgstr "Достигнат е максималниот број на отворени тикети за %s."
+
+msgid "Maximum stack depth exceeded"
+msgstr "Достигната е максимална длабочина на стекот"
+
+msgid "Me"
+msgstr "мене"
+
+msgid "Members"
+msgstr "Членови"
+
+msgid "Message"
+msgstr "Порака"
+
+msgid "Message Posted Successfully"
+msgstr "Пораката е успешно објавена"
+
+msgid "Message content is required"
+msgstr "Потребна е содржина на пораката"
+
+msgid "Message from the EndUser"
+msgstr "Порака за крајниот корисник"
+
+msgid "Message recipient"
+msgstr "Примач на порака"
+
+msgid "Message required"
+msgstr "Потребно е да внесите порака"
+
+msgid "Message shown to user if the input does not match the validator"
+msgstr "Порака прикажана на корисникот ако внесените податоци не се совпаѓаат со валидаторот"
+
+msgid "Migrate to osTicket %s"
+msgstr "Мигрирајте на osTicket %s"
+
+msgid "Minimum length"
+msgstr "Минимална должина"
+
+msgid "Minimum requirements not met!"
+msgstr "Минималните побарувања не се исполнети!"
+
+msgid "Minimum requirements not met! Refer to Release Notes for more information"
+msgstr "Минималните барања не се исполнети. Погледнете во забелешките за повеќе информации"
+
+msgid "Missing or invalid data"
+msgstr "Недостасуваат или невалидни податоци"
+
+msgid "Mobile Number"
+msgstr "Мобилен телефон"
+
+msgid "More"
+msgstr "Повеќе"
+
+msgid "Most hosts use 'localhost' for local database hostname. Check with your host if localhost fails. Default port set in php.ini is assumed."
+msgstr "Најголем дел од хостовите користат 'localhost' за име на локалната база на податоци. Обратете се до вашата хостинг компанија доколку localhost не работи. Основната порта е поставена во php.ini се подразбира."
+
+msgid "Move to folder"
+msgstr "Премести во директориум"
+
+msgid "Mr. First M. Last Sr."
+msgstr "Г-дин. Име Презиме"
+
+msgid "Mr. Last"
+msgstr "Г-дин Презиме"
+
+msgid "Multiselect"
+msgstr "Повеќекратен избор"
+
+msgid "Must be numeric value"
+msgstr "Мора да биде бројна вредност"
+
+msgid "My Account Profile"
+msgstr "Профил на мојата корисничка сметка"
+
+msgid "My Profile"
+msgstr "Мој профил"
+
+msgid "My Signature"
+msgstr "Мој потпис"
+
+msgid "MySQL Database"
+msgstr "MySQL база на податоци"
+
+msgid "MySQL Hostname"
+msgstr "MySQL име на хостот"
+
+msgid "MySQL Password"
+msgstr "MySQL лозинка"
+
+msgid "MySQL Table Prefix"
+msgstr "Префикс на MySQL табелите"
+
+msgid "MySQL Username"
+msgstr "МySQL корисничко име"
+
+msgid "MySQL Version"
+msgstr "MySQL верзија"
+
+msgid "MySQL password associated with above user."
+msgstr "MySQL лозинка поврзана со корисникот наведен погоре."
+
+msgid "MySQLi extension for PHP"
+msgstr "MySQLi екстензија за PHP"
+
+msgid "NO FAQs found"
+msgstr "Не се пронајдени ЧПП"
+
+msgid "Name"
+msgstr "Име"
+
+msgid "Name Expansion"
+msgstr "Проширување на името"
+
+msgid "Name already exists"
+msgstr "Името веќе постои"
+
+msgid "Name already in use"
+msgstr "Името веќе се користи"
+
+msgid "Name and Email"
+msgstr "Име и меил"
+
+msgid "Name is required"
+msgstr "Потребно е име"
+
+msgid "Name is too short. 3 chars minimum"
+msgstr "Името е премногу кратко. Минимумот е 3 карактери"
+
+msgid "Name of the database osTicket will use."
+msgstr "Име на базата на податоци, која ќе ја користи osTicket ."
+
+msgid "Name required"
+msgstr "Потребно име"
+
+msgid "Need Help?"
+msgstr "Имате потреба од помош?"
+
+msgid "Never Purge Logs"
+msgstr "Никогаш не ги чисти дневниците со записи"
+
+msgid "New Activity Notice"
+msgstr "Известување за нова активност"
+
+msgid "New Internal Activity Alert"
+msgstr "Известување за внатрешна активност"
+
+msgid "New Internal Note"
+msgstr "Нова внатрешна белешка"
+
+msgid "New Message"
+msgstr "Нова порака"
+
+msgid "New Message Alert"
+msgstr "Внимание нова порака"
+
+msgid "New Message Auto-response"
+msgstr "Автоматски одговор на нова порака"
+
+msgid "New Password"
+msgstr "Нова лозинка"
+
+msgid "New Response"
+msgstr "Нов одговор"
+
+msgid "New Sequence"
+msgstr "Нова низа"
+
+msgid "New Ticket"
+msgstr "Нов тикет"
+
+msgid "New Ticket Alert"
+msgstr "Нов тикет алерт"
+
+msgid "New Ticket Auto-reply"
+msgstr "Автоматски одговор на новоотворен тикет"
+
+msgid "New Ticket Auto-response"
+msgstr "Автоматски одговор на нови тикети"
+
+msgid "New Ticket Notice"
+msgstr "Известување за нов тикет"
+
+msgid "New Ticket Settings"
+msgstr "Подесувања за нов тикет"
+
+msgid "New Ticket by Agent"
+msgstr "Нов тикет од агентот"
+
+msgid "New password MUST be different from the current password!"
+msgstr "Новата лозинка МОРА да биде различна од моменталната!"
+
+msgid "New password is required"
+msgstr "Новата лозинка е задолжителна"
+
+msgid "New ticket options"
+msgstr "Опции за нови тикети"
+
+msgid "New tickets from the email address will be auto-rejected."
+msgstr "Нови тикети од email адресата ќе бидат автоматски одбиени."
+
+msgid "New tickets from the email address will be automatically rejected."
+msgstr "Новите тикети од меил адресите автоматски ќе бидат отфрлени."
+
+msgid "News &amp; Announcements"
+msgstr "Новости и Објави"
+
+msgid "No"
+msgstr "Не"
+
+msgid "No API keys found"
+msgstr "Не се пронајдени API клучеви"
+
+msgid "No FAQ categories found!"
+msgstr "Нема пронајдени ЧПП категории!"
+
+msgid "No SLA plans found"
+msgstr "Не се пронајдени SLA плановите"
+
+msgid "No agents found!"
+msgstr "Не се пронајдени агенти!"
+
+msgid "No banned emails found!"
+msgstr "Нема пронајдено блокирани емаил адреси!"
+
+msgid "No banned emails matching the query found!"
+msgstr "Не се пронајдени забранети емаил адреси со ова query прашање!"
+
+msgid "No canned responses"
+msgstr "Нема предефинирани одговори"
+
+msgid "No custom lists defined yet &mdash; %s add one %s!"
+msgstr "Сеуште нема дефинирано прилагодена листа &mdash; %s додади листа %s!"
+
+msgid "No departments found!"
+msgstr "Не е пронајден оддел!"
+
+msgid "No emails found!"
+msgstr "Не се пронајдени електронски пораки!"
+
+msgid "No errors"
+msgstr "Нема грешки"
+
+msgid "No extra forms defined yet &mdash; %s add one! %s"
+msgstr "Сеуште не се дефинирани дополнителни форми &mdash; %s додади форма! %s"
+
+msgid "No fields set up"
+msgstr "Нема поставени полиња"
+
+msgid "No filters found"
+msgstr "Не се пронајдени филтри"
+
+msgid "No help topics found"
+msgstr "Нема пронајдени теми за поддршка"
+
+msgid "No limit"
+msgstr "Без ограничување"
+
+msgid "No logs found"
+msgstr "Не се пронајдени записи"
+
+msgid "No one (disable Alerts and Notices)"
+msgstr "Никој (исклучување на известувањата и зебелешките)"
+
+msgid "No organizations found!"
+msgstr "Нема пронајдено организации!"
+
+msgid "No pages found!"
+msgstr "Нема пронајдено страници!"
+
+msgid "No plugins installed yet &mdash; %s add one %s!"
+msgstr "Сеуште нема инсталирано додатоци &mdash; %s додади еден  %s!"
+
+msgid "No premade responses found!"
+msgstr "Не е пронајден предефиниран одговор!"
+
+msgid "No restrictions"
+msgstr "Без ограничувања"
+
+msgid "No such task"
+msgstr "Нема таков тикети"
+
+msgid "No such ticket"
+msgstr "Нема таков тикети"
+
+msgid "No teams found!"
+msgstr "Не се пронајдени тимови!"
+
+msgid "No templates found!"
+msgstr "Не е пронајден шаблон!"
+
+msgid "No thanks."
+msgstr "Не, ви благодарам."
+
+msgid "No users found!"
+msgstr "Не се пронајдени корисниците!"
+
+msgid "No, Cancel"
+msgstr "Не, откажи"
+
+msgid "None"
+msgstr "Ништо"
+
+msgid "None (Disable Logger)"
+msgstr "Ништо (Оневозможете ги пријавите)"
+
+msgid "None: Use PHP mail function"
+msgstr "Ништо: Користете PHP mail функција"
+
+msgid "Not Equal"
+msgstr "Нееднакво"
+
+msgid "Not all selected items were updated"
+msgstr "Некои од избраните ставки не се ажурирани"
+
+msgid "Not yet registered?"
+msgstr "Не сте регистрирани?"
+
+msgid "Note content is required"
+msgstr "Потребна е содржина на белешката"
+
+msgid "Note details"
+msgstr "Детали на белешката"
+
+msgid "Note title - summary of the note (optional)"
+msgstr "Наслов на белешката - краток опис (опционално)"
+
+msgid "Notes"
+msgstr "Белешки"
+
+msgid "Notes (%d)"
+msgstr "Забелешки (%d)"
+
+msgid "Notes about the canned response."
+msgstr "Белешки за предефинираниот одговор."
+
+msgid "Nothing to do! System already upgraded to <b>%s</b> with no pending patches to apply."
+msgstr "Не е потребно да се направи ништо! Системот е веќе надграден на <b>%s</b> без потреба за додатни закрпи."
+
+msgid "Nothing to do! System already upgraded to the current version"
+msgstr "Ништо не треба да се прави! Системот е веќе надграден во моменталната верзија"
+
+msgid "Notice sent to the user."
+msgstr "Испратено е известување до корисникот."
+
+msgid "Notice sent to user, if enabled, on new ticket created by an agent on their behalf (e.g phone calls)."
+msgstr "Доколку е овозможена оваа опција, ќе биде испратено известување до агентите за нов тикет креиран од агент на услуга на корисниците (пр. телефонски повик)."
+
+msgid "Number"
+msgstr "Број"
+
+msgid "Numeric value required (in hours)"
+msgstr "Потребна е нумеричка вредност (во часови)"
+
+msgid "OK"
+msgstr "Во ред"
+
+msgid "Offline"
+msgstr "Моментално недостапен"
+
+msgid "Offline Page"
+msgstr "Офлајн страна"
+
+msgid "Once again, thank you for choosing osTicket as your new customer support platform! "
+msgstr "Уште еднаш, фала што го одбравте osTicket како платформа за вашата техничка поддршка!"
+
+msgid "Once again, thank you for choosing osTicket."
+msgstr "Уште еднаш, во благодариме што го одбравте osTicket."
+
+msgid "One or more of the %s is in-use and CANNOT be disabled/deleted."
+msgstr "Еден или повеќе од %s е моментално во употреба и не може да биде избришан/оневозможен."
+
+msgid "One user"
+msgid_plural "%d users"
+msgstr[0] "Еден корисник"
+msgstr[1] "%d корисници"
+
+msgid "Online"
+msgstr "Вклучен"
+
+msgid "Only open tickets can be assigned"
+msgstr "Само отворените тикетит ќе бидат доделени"
+
+msgid "Open"
+msgstr "Отворен"
+
+msgid "Open Tickets"
+msgstr "Отворени тикети"
+
+msgid "Open a New Ticket"
+msgstr "Отвори Нов Тикет"
+
+msgid "Open tickets: %d"
+msgstr "Отворени тикети: %d"
+
+msgid "Opened"
+msgstr "Отворен"
+
+msgid "Optional"
+msgstr "Опционално"
+
+msgid "Optional internal note (recommended on assignment)"
+msgstr "Опционални внатрешни белешки (препорачано при доделување на задачата)"
+
+msgid "Optional reason for deleting %s"
+msgstr "Дополнителна причина за бришење на %s"
+
+msgid "Optional reason for status change (internal note)"
+msgstr "Опционална причина за промена на статусот (внатрешна белешка)"
+
+msgid "Optional response to the above issue."
+msgstr "Опционален одговор на проблемот погоре."
+
+msgid "Optional signature used on outgoing emails."
+msgstr "Опционален потпис користен за излезни email пораки."
+
+msgid "Optionally, choose acceptable file types."
+msgstr "Опционално, избери типови на датотеки што може да се прифатат."
+
+msgid "Optionally, enter comma-separated list of additional file types, by extension. (e.g .doc, .pdf)."
+msgstr "Опционално, внесете листа на додатни типови на датотеки, одделени со запирка. (пр. .doc, .pdf)."
+
+msgid "Options"
+msgstr "Опции"
+
+msgid "Order"
+msgstr "Редослед"
+
+msgid "Order required"
+msgstr "Потребен редослед"
+
+msgid "Organization"
+msgstr "Организација"
+
+msgid "Organization Account Manager"
+msgstr "Организација на сметката на менаџерот"
+
+msgid "Organization Data"
+msgstr "Податоци за организацијата"
+
+msgid "Organization ID must be specified for import"
+msgstr "IDто на организацијатата мора да биде специфицирано за импорт"
+
+msgid "Organization Lookup"
+msgstr "Пребарување на организација"
+
+msgid "Organization Members"
+msgstr "Членови на организацијата"
+
+msgid "Organization for %s"
+msgstr "Организација за %s"
+
+msgid "Organization with the same name already exists"
+msgstr "Веќе постои организација со исто име"
+
+msgid "Organizations"
+msgstr "Организации"
+
+msgid "Original Message"
+msgstr "Оригинална порака"
+
+msgid "Other"
+msgstr "Останато"
+
+msgid "Other Variables"
+msgstr "Останати променливи"
+
+msgid "Outgoing Email"
+msgstr "Испратени емаил пораки"
+
+msgid "Outgoing Email Settings"
+msgstr "Подесувања на испратените емаил пораки"
+
+msgid "Outgoing response"
+msgstr "Излезни одговори"
+
+msgid "Overdue"
+msgstr "Истечен"
+
+msgid "Overdue Ticket Alert"
+msgstr "Известување за задоцнет тикет"
+
+msgid "Overlimit Notice"
+msgstr "Известување за надминат број на тикети"
+
+msgid "PHP Extensions"
+msgstr "PHP додатоци"
+
+msgid "PHP Settings"
+msgstr "PHP подесувања"
+
+msgid "PHP Version"
+msgstr "PHP верзија"
+
+msgid "PNG support is required for Image Captcha"
+msgstr "Поддршка за PNG е потребна за Captcha сликите"
+
+msgid "POP mail servers do not support folders"
+msgstr "POP email серверите не подржуваат папки"
+
+msgid "PS"
+msgstr "PS"
+
+msgid "Padding Character"
+msgstr "Простор помеѓу знакови"
+
+msgid "Page"
+msgstr "Страница"
+
+msgid "Page Not Found"
+msgstr "Страницата не е пронајдена"
+
+msgid "Page body is required"
+msgstr "Потребна е содржина на страницата"
+
+msgid "Page information"
+msgstr "Информации за страница"
+
+msgid "Page is in-use!"
+msgstr "Страницата се користи!"
+
+msgid "Pages"
+msgstr "Страници"
+
+msgid "Paper Size"
+msgstr "Големина на листот"
+
+msgid "Paper size used when printing tickets to PDF"
+msgstr "Големина на лист која се користи кога се печатат тикети до PDF"
+
+msgid "Parameter count does not match query"
+msgstr "Бројот на параметри не одговара со query прашањето"
+
+msgid "Parent Topic"
+msgstr "Основна тема"
+
+msgid "Parent filter ID required"
+msgstr "Потребен е ID родителски филтер"
+
+msgid "Participants: Send new activity notice"
+msgstr "Членови: испраќат известување за нова активност"
+
+msgid "Password"
+msgstr "Лозинка"
+
+msgid "Password Change"
+msgstr "Промени ја лозинката"
+
+msgid "Password Reset Required"
+msgstr "Барање за промена на лозинка"
+
+msgid "Password change required to continue"
+msgstr "Потребно е да ја промените лозинката за да можете да продолжите"
+
+msgid "Password must be at least 6 characters"
+msgstr "Лозинката мора да биде најмалку 6 карактери"
+
+msgid "Password required"
+msgstr "Потребна е лозинка"
+
+msgid "Password reset is not enabled for your account. Contact your administrator"
+msgstr "Промената на лозинка е оневозможена за вашата корисничка сметка. Контактирајте го администраторот"
+
+msgid "Password resets are disabled"
+msgstr "Ресетирањето на лозинки е исклучено"
+
+msgid "Password update failed:"
+msgstr "Ажурирањето на лозинка не е успешно:"
+
+msgid "Passwords do not match"
+msgstr "Лозинките не се совпаѓаат"
+
+msgid "Patch %s applied successfully"
+msgstr "Закрпот %s беше успешно додаден"
+
+msgid "Permission Denied. You are not allowed to assign/claim tickets."
+msgstr "Забранет пристап. Немате дозвола за доделување/присвојување на тикетите."
+
+msgid "Permission Denied. You are not allowed to ban emails"
+msgstr "Немате дозвола да блокирате емаил адреси"
+
+msgid "Permission Denied. You are not allowed to edit tickets"
+msgstr "Пристапот е одбиен. Немате дозвола да променувате тикети"
+
+msgid "Permission Denied. You are not allowed to flag tickets overdue"
+msgstr "Забранет простап. Немате дозвола да ги означите тикетите како истечени"
+
+msgid "Permission Denied. You are not allowed to remove emails from banlist."
+msgstr "Немате дозвола да бришете меил адреси од листата на блокирани."
+
+msgid "Permission denied"
+msgstr "Немате дозвола"
+
+msgid "Phone"
+msgstr "Телефон"
+
+msgid "Phone Number"
+msgstr "Телефонски број"
+
+msgid "Phone number | ext"
+msgstr "Телефонски број | локал"
+
+msgid "Placeholder"
+msgstr "Placeholder"
+
+msgid "Please Confirm"
+msgstr "Ве молиме потврдете"
+
+msgid "Please Confirm Email Address Page"
+msgstr "Ве молиме потврдете ја email адресата страна"
+
+msgid "Please Wait!"
+msgstr "Ве молиме почекајте!"
+
+msgid "Please change permission of config file (%1$s) to remove write access. e.g <i>chmod 644 %2$s</i>"
+msgstr "Ве молиме сменете пермисија на config file (%1$s) за да се отстрани пристапот за пишување. пример <i>chmod 644 %2$s</i>"
+
+msgid "Please confirm to continue."
+msgstr "Ве молиме потврдете за да продолжите."
+
+msgid "Please consider turning off register globals if possible"
+msgstr "Ве молиме размислете за исклучувањето на глобалниот регистер, ако е возможно"
+
+msgid "Please don't cancel or close the browser. Any errors at this stage will be fatal."
+msgstr "Ве молиме не го откажувајте или затварајте пребарувачот. Било каква грешка во оваа фаза ќе биде фатална."
+
+msgid "Please enter your username or email"
+msgstr "Ве молиме внесете го вашето корисничко име или емаил"
+
+msgid "Please fill in the form below to open a new ticket."
+msgstr "Ве молиме потполнете ја следнава форма за да отворите нов тикет."
+
+msgid "Please fill out the information below to continue your osTicket installation. All fields are required."
+msgstr "Ве молиме потполнете ги информациите подолу за да продолжите со вашата osTicket инсталација. Сите полиња се задолжителни."
+
+msgid "Please follow the instructions below to give read and write access to the web server user."
+msgstr "Ве молиме следете ги инструкциите подоле за да додадете права за читање и запишување на корисникот на веб серверот."
+
+msgid "Please make at least {0} selections. {1} checked so far."
+msgstr "Ве молиме направете најмалку {0} селекции. {1} избрани до сега."
+
+msgid "Please note that non-base variables depend on the context of use. Visit osTicket Wiki for up to date documentation."
+msgstr "Ве молиме имајте во предвид дека нестандардните променливи зависат од контекстот на употреба. Посетете го Wiki-то на osTicket за најновата документација."
+
+msgid "Please note that updates will be reflected system-wide."
+msgstr "Ве молиме да имате предвит дека надградбите ќе се рефлектираат на целиот систем."
+
+msgid "Please note the error(s), if any, when %1$s seeking help %2$s."
+msgstr "Ве молиме обрнете внимание на грешка (и), ако има, тогаш %1$s барај помош %2$s."
+
+msgid "Please provide your email address and a ticket number."
+msgstr "Ве молиме внесете ги вашата email адреса и бројот на тикетот."
+
+msgid "Please re-enter the text again"
+msgstr "Ве молиме повторно да го внесете текстот"
+
+msgid "Please refer to %s for more information about changes and/or new features."
+msgstr "Ве молиме погледнете во %s за повеќе информации во врска со промените и/или новите функции."
+
+msgid "Please refer to the %1$s Upgrade Guide %2$s for more information."
+msgstr "Ве молиме погледнете го  %1$s прирачник за надградба %2$s за повеќе информации."
+
+msgid "Please remove {0} selection(s)."
+msgstr "Ве молиме избришете {0} одберени."
+
+msgid "Please rename config file include/%s to include/ost-config.php to avoid possible conflicts"
+msgstr "Ве молиме преименувајте го config file include/%s во include/ost-config.php да се избегнат можни конфликти"
+
+msgid "Please wait... it will take a second!"
+msgstr "Ве молиме почекајте... ќе потрае неколку секунди!"
+
+msgid "Please wait... while we install your new support ticket system!"
+msgstr "Ве молиме почекајте ... додека го инсталираме вашиот нов систем за поддршка на тикети!"
+
+msgid "Please wait... while we upgrade your osTicket installation!"
+msgstr "Ве молиме почекајте... додека ја надоградуваме инсталацијата на вашиот osTicket!"
+
+msgid "Plugin Name"
+msgstr "Име на додатокот"
+
+msgid "Plugins"
+msgstr "Додатоци"
+
+msgid "Plural Name"
+msgstr "Име во множина"
+
+msgid "Port Number"
+msgstr "Број на порта"
+
+msgid "Port required"
+msgstr "Потребна е порта"
+
+msgid "Post Internal Note"
+msgstr "Објави ја внатрешната белешка"
+
+msgid "Post Note"
+msgstr "Испрати ја белешката"
+
+msgid "Post Reply"
+msgstr "Одговор"
+
+msgid "Post a Reply"
+msgstr "Одговори"
+
+msgid "Post-Install Setup"
+msgstr "Подесувања после инсталација"
+
+msgid "Post-upgrade"
+msgstr "Пост-надградба"
+
+msgid "Poster"
+msgstr "Постер"
+
+msgid "Preferences"
+msgstr "Поставувања"
+
+msgid "Preferred Language"
+msgstr "Омилен јазик"
+
+msgid "Prefix already in-use"
+msgstr "Префиксот веќе се користи"
+
+msgid "Premade Replies"
+msgstr "Припремени одговори"
+
+msgid "Prerequisites"
+msgstr "Предуслов"
+
+msgid "Preview Ticket"
+msgstr "Прегледај тикет"
+
+msgid "Primary Contacts"
+msgstr "Основни контакти"
+
+msgid "Primary Department"
+msgstr "Основен Оддел"
+
+msgid "Primary Language"
+msgstr "Основен јазик"
+
+msgid "Print"
+msgstr "Печатење"
+
+msgid "Print <b>Internal</b> Notes/Comments"
+msgstr "Печати <b> внатрешни </b> Забелешки/Коментари"
+
+msgid "Print Notes"
+msgstr "Печатење забелешки"
+
+msgid "Priority"
+msgstr "Приоритет"
+
+msgid "Priority Level"
+msgstr "Ниво на приоритет"
+
+msgid "Private"
+msgstr "Приватно"
+
+msgid "Private — Only agents can register users"
+msgstr "Приватно - Само агентите може да регистрираат корисници"
+
+msgid "Private/Internal"
+msgstr "Приватно/Интерно"
+
+msgid "Profile"
+msgstr "Профил"
+
+msgid "Profile updated successfully"
+msgstr "Профилот е успешно ажуриран"
+
+msgid "Prompt"
+msgstr "Брзо"
+
+msgid "Properties"
+msgstr "Својства"
+
+msgid "Public"
+msgstr "Јавно"
+
+msgid "Public URL"
+msgstr "Јавен URL"
+
+msgid "Public — Anyone can register"
+msgstr "Јавно - Секој може да се регистрира"
+
+msgid "Published"
+msgstr "Објавен"
+
+msgid "Purge Logs"
+msgstr "Чистење на дневници"
+
+msgid "Query argument is required"
+msgstr "Потребен е Query аргумент"
+
+msgid "Query returned 0 results."
+msgstr "Прашањето резуллтираше со 0 пронајдени резултати."
+
+msgid "Query token not found"
+msgstr "Ознака за прашањето не е најдена"
+
+msgid "QuerySet is read-only"
+msgstr "QuerySet-от е само за читање"
+
+msgid "Question"
+msgstr "Прашање"
+
+msgid "Question already exists"
+msgstr "Прашањето веќе постои"
+
+msgid "Question required"
+msgstr "Потребно е прашање"
+
+msgid "Random"
+msgstr "Случајно"
+
+msgid "Re-enter your username or email"
+msgstr "Повторно внесете го вашето корисничко име или емаил"
+
+msgid "Reassign"
+msgstr "Повторно доделени"
+
+msgid "Recipient"
+msgstr "Примач"
+
+msgid "Recipients"
+msgstr "Примачи"
+
+msgid "Recommended"
+msgstr "Препорачано"
+
+msgid "Refer to %1$s Upgrade Guide %2$s for the latest tips"
+msgstr "Проучете %1$s Водич за надградување %2$s за најнови совети"
+
+msgid "Refer to the %s Installation Guide %s on the wiki for more information."
+msgstr "За повеќе информации погледнете го %s Упатството за инсталација %s на wiki страната."
+
+msgid "Refresh"
+msgstr "Освежи"
+
+msgid "Regex compile error: (#%s)"
+msgstr "Грешка при компајлирање на регуларниот израз: (#%s)"
+
+msgid "Register"
+msgstr "регистрирање"
+
+msgid "Register: %s"
+msgstr "Регистрирај: %s"
+
+msgid "Registered"
+msgstr "Регистриран"
+
+msgid "Registration Method"
+msgstr "Метод за регистрација"
+
+msgid "Registration Required"
+msgstr "Потребна е регистрација"
+
+msgid "Regular Expression"
+msgstr "Регуларен израз"
+
+msgid "Reject Ticket"
+msgstr "Одбивање тикет"
+
+msgid "Related Tickets"
+msgstr "Поврзани тикети"
+
+msgid "Release (unassign) Ticket"
+msgstr "Препушти (оддодели) го тикетот"
+
+msgid "Release Notes"
+msgstr "Белешки за изданието"
+
+msgid "Reload"
+msgstr "Превчитај"
+
+msgid "Remember to back up your osTicket database"
+msgstr "Запомнете да правите резервна копија на вашата osTicket база на податоци"
+
+msgid "Remove"
+msgstr "Отстрани"
+
+msgid "Remove Existing Data?"
+msgstr "Избриши ги постоечките податоци?"
+
+msgid "Remove all data entered for <u> %s </u>?"
+msgstr "Бришење на сите податоци внесени за <u>%s</u>?"
+
+msgid "Rename file <b>include/settings.php</b> to <b>include/ost-config.php</b> and click continue below."
+msgstr "Преименувајте ја датотеката <b>include/settings.php</b> во <b>include/ost-config.php</b> и кликнете продолжи."
+
+msgid "Rename the sample file <b>include/ost-sampleconfig.php</b> to <b>ost-config.php</b> and click continue below."
+msgstr "Преименувајте ја пример датотеката <b>include/ost-sampleconfig.php</b> во <b>ost-config.php</b> и изберете го копчето продолжи."
+
+msgid "Reopen Status"
+msgstr "Статус на повторно отворен"
+
+msgid "Reopened"
+msgstr "Повторно отворени"
+
+msgid "Reply"
+msgstr "Одговори"
+
+msgid "Reply Separator Tag"
+msgstr "Ознака за разделување на одговор"
+
+msgid "Reply separator is required to strip quoted reply."
+msgstr "Потребен е разделник на одговорот, за цитираните одговори."
+
+msgid "Reply-To Email"
+msgstr "Одговор на Email"
+
+msgid "Reply-To Name"
+msgstr "Одговори на име"
+
+msgid "Report timeframe"
+msgstr "Временски извештај"
+
+msgid "Request failed - retry again!"
+msgstr "Барањето е неуспешно - обидете се повторно!"
+
+msgid "Require Client Login"
+msgstr "Потребна е најава на клиентот"
+
+msgid "Require email verification on \"Check Ticket Status\" page"
+msgstr "Барање email потврда на страната \"Проверка на тикет статус\""
+
+msgid "Require password change on login"
+msgstr "Побарај промена на лозинката при логирање"
+
+msgid "Require registration and login to create tickets"
+msgstr "Потребна е регистрација и најава за да креирате тикет"
+
+msgid "Required"
+msgstr "Задолжително"
+
+msgid "Required for Agents"
+msgstr "Задолжително за агенти"
+
+msgid "Required for EndUsers"
+msgstr "Задолжително за крајни корисници"
+
+msgid "Required for mail fetching"
+msgstr "Потребно за превземање на електронската пошта"
+
+msgid "Reset"
+msgstr "Ресетирај"
+
+msgid "Reset Agent Permissions"
+msgstr "Ресетирајте ги дозволите на агентот"
+
+msgid "Reset Changes"
+msgstr "Ресетирај ги промените"
+
+msgid "Reset Token Expiration"
+msgstr "Token-от за поништување е истечен"
+
+msgid "Reset link used by the password reset feature"
+msgstr "Опцијата линк за ресетирање се користи за ресетирање на лозинк"
+
+msgid "Response"
+msgstr "Одговор"
+
+msgid "Response Time"
+msgstr "Време на одговор"
+
+msgid "Response content is required"
+msgstr "Потребна е содржина на одговорот"
+
+msgid "Response required"
+msgstr "Потребен одговор"
+
+msgid "Response text is required"
+msgstr "Текстот за одговор е задолжителен"
+
+msgid "Response/Reply Template"
+msgstr "Шаблон за одговор"
+
+msgid "Restore your previous version from backup and try again or %1$s seek help %2$s."
+msgstr "Вратете ја претходната верзија од резервна копија и обидете се повторно или %1$s барајте помош %2$s."
+
+msgid "Restrict by File Type"
+msgstr "Ограничи по тип на датотека"
+
+msgid "Retype Password"
+msgstr "Внеси ја лозинката повторно"
+
+msgid "Retype admin's password. Must match."
+msgstr "Повторно напишете ја лозинката на администраторот. Двете лозинки треба да се совпаѓаат."
+
+msgid "Rules"
+msgstr "Правила"
+
+msgid "Rules Matching Criteria"
+msgstr "Правила кои се совпаѓаат со критериумите"
+
+msgid "Rules are applied based on the criteria."
+msgstr "Правилата се применуваат во однос на поставените критериуми."
+
+msgid "SLA"
+msgstr "SLA"
+
+msgid "SLA Plan"
+msgstr "SLA План"
+
+msgid "SLA can be overridden on ticket transfer or help topic change"
+msgstr "SLA може да биде заменет во трансферот на тикети или при промена на темата за помош"
+
+msgid "SMTP"
+msgstr "SMTP"
+
+msgid "SMTP Settings"
+msgstr "SMTP подесувања"
+
+msgid "SQL errors"
+msgstr "SQL грешки"
+
+msgid "SYSTEM"
+msgstr "СИСТЕМ"
+
+msgid "SYSTEM (Auto Assignment)"
+msgstr "СИСТЕМ (Автоматски распоред)"
+
+msgid "SYSTEM (Canned Reply)"
+msgstr "СИСТЕМ (Предефиниран одговор)"
+
+msgid "SYSTEM BAN LIST filter is <b>DISABLED</b>"
+msgstr "Филтер на СИСТЕМСКАТА ЦРНА ЛИСТА е <b>ОНЕВОЗМОЖЕНА</b>"
+
+msgid "Save"
+msgstr "Зачувај"
+
+msgid "Save Changes"
+msgstr "Зачувај ги промените"
+
+msgid "Schema"
+msgstr "Шема"
+
+msgid "Schema Signature"
+msgstr "Потпис на шемата"
+
+msgid "Search"
+msgstr "Пребарај"
+
+msgid "Search Results"
+msgstr "Резултати од пребарувањето"
+
+msgid "Search by email, phone or name"
+msgstr "Пребарај по емаил, телефон или име"
+
+msgid "Search existing organizations or add a new one."
+msgstr "Пребарај ги постоечките организации или додади нова."
+
+msgid "Search existing users or add a new user."
+msgstr "Пребарај постоечки корисници или додади нов корисник."
+
+msgid "Section Break"
+msgstr "Крај на секција"
+
+msgid "Security Alerts"
+msgstr "Известувања за безбедност"
+
+msgid "Select"
+msgstr "Избери"
+
+msgid "Select Action"
+msgstr "Избери акција"
+
+msgid "Select Contacts"
+msgstr "Избери контакти"
+
+msgid "Select Default Department"
+msgstr "Избери основен оддел"
+
+msgid "Select Default Email Template Set"
+msgstr "Изберете основен e-mail шаблон"
+
+msgid "Select Department"
+msgstr "Селектирај оддел"
+
+msgid "Select FAQ Category"
+msgstr "Избери ЧПП категорија"
+
+msgid "Select FROM Email"
+msgstr "Одберете од емаил"
+
+msgid "Select Help Topic"
+msgstr "Одберете помошен наслов"
+
+msgid "Select Landing Page"
+msgstr "Изберете почетна страница"
+
+msgid "Select Offline Page"
+msgstr "Избери Offline страница"
+
+msgid "Select One"
+msgstr "Избери еден"
+
+msgid "Select Organization"
+msgstr "Избор на организација"
+
+msgid "Select Page Type"
+msgstr "Изберете тип на страна"
+
+msgid "Select Print Paper Size"
+msgstr "Изберете големина на листот за печатење"
+
+msgid "Select Source"
+msgstr "Изберете извор"
+
+msgid "Select Thank-You Page"
+msgstr "Избери Ви-благодариме страница"
+
+msgid "Select User"
+msgstr "Избери корисник"
+
+msgid "Select a Channel"
+msgstr "Избор на канал"
+
+msgid "Select a Default"
+msgstr "Избери основно"
+
+msgid "Select a Help Topic"
+msgstr "Изберете тема за помош"
+
+msgid "Select a canned response"
+msgstr "Избери предефиниран одговор"
+
+msgid "Select a valid SLA"
+msgstr "Изберете валиден SLA"
+
+msgid "Select a value from the list"
+msgstr "Одберете една од понудените вредности"
+
+msgid "Select an Agent OR a Team"
+msgstr "Избери агент или тим"
+
+msgid "Select an agent or team from the list"
+msgstr "Изберете агент или тим од листата"
+
+msgid "Select from email address"
+msgstr "Одберете од емаил адресата"
+
+msgid "Select protocol"
+msgstr "Изберете протокол"
+
+msgid "Select recipient(s)"
+msgstr "Избери примач(и)"
+
+msgid "Selected date is earlier than permitted"
+msgstr "Избраната дата е пред најрано дозволената"
+
+msgid "Selected date is later than permitted"
+msgstr "Избраната дата е после најдоцна дозволената"
+
+msgid "Selection required"
+msgstr "Изборот е задолжителен"
+
+msgid "Send Activation Email"
+msgstr "Испраќање активациски email"
+
+msgid "Send Email"
+msgstr "Испрати Емаил"
+
+msgid "Send Message"
+msgstr "Испрати порака"
+
+msgid "Send Password Reset Email"
+msgstr "Испраќање лозинка и ресетирање email"
+
+msgid "Send account activation email to %s."
+msgstr "Испрати активациски емаил за акаунт до %s."
+
+msgid "Send an Email"
+msgstr "Испрати е-пошта"
+
+msgid "Sequence"
+msgstr "Секвенца"
+
+msgid "Server Information"
+msgstr "Информации за серверот"
+
+msgid "Server configuration error"
+msgstr "Грешка во конфигурацијата на серверот"
+
+msgid "Service Level Agreement"
+msgstr "SLA"
+
+msgid "Service Level Agreements"
+msgstr "SLA"
+
+msgid "Service Time"
+msgstr "Време на услуга"
+
+msgid "Services"
+msgstr "Услуги"
+
+msgid "Session timed out due to inactivity"
+msgstr "Сесијата заврши заради неактивност"
+
+msgid "Set"
+msgstr "Поставете"
+
+msgid "Set Agent Password"
+msgstr "Поставете лозинка на Агентот"
+
+msgid "Set Department"
+msgstr "Постави оддел"
+
+msgid "Setting default timezone is highly recommended"
+msgstr "Се препорачува предефинирано поставување на временската зона"
+
+msgid "Settings"
+msgstr "Опции"
+
+msgid "Short Answer"
+msgstr "Краток одговор"
+
+msgid "Short descriptive name."
+msgstr "Кратко описно име."
+
+msgid "Show Images"
+msgstr "Прикажи слики"
+
+msgid "Show all tickets"
+msgstr "Приказ на сите тикети"
+
+msgid "Show date/time relative to user's timezone"
+msgstr "Прикажи датум/време во однос на корисничката временска зона"
+
+msgid "Show time selection with date picker"
+msgstr "Прикажи избор на време со избирач на датум"
+
+msgid "Showing"
+msgstr "Се прикажуваат"
+
+msgid "Sign In"
+msgstr "Најави се"
+
+msgid "Sign Out"
+msgstr "Одјави се"
+
+msgid "Signature"
+msgstr "Потпис"
+
+msgid "Signature is made available as a choice, on ticket reply."
+msgstr "Потписот се прави достапен по избор, или на одговарање на тикет."
+
+msgid "Site Pages"
+msgstr "Страници на сајтот"
+
+msgid "Size"
+msgstr "Големина"
+
+msgid "Size and maximum uploads setting mainly apply to web tickets."
+msgstr "Големина и максимален број на датотеки на веб тикетите."
+
+msgid "Small"
+msgstr "Мал/а"
+
+msgid "Solution"
+msgstr "Решение"
+
+msgid "Something went wrong"
+msgstr "Нешто не беше во ред"
+
+msgid "Sort Order"
+msgstr "Подредување"
+
+msgid "Sort the forms on this ticket by click and dragging on them. Use the box below the forms list to add new forms to the ticket."
+msgstr "Сортирај ги формите на овој тикет со кликање и влечење врз нив. Користи го полето под формата за да додадиш нова форма на тикетот."
+
+msgid "Sorting Mode"
+msgstr "Начин на сортирање"
+
+msgid "Source"
+msgstr "Извор"
+
+msgid "Space Used"
+msgstr "Искористен простор"
+
+msgid "Space for Attachments"
+msgstr "Простор за прикачивање на фајлови"
+
+msgid "Staff Control Panel"
+msgstr "Контролен панел за вработени"
+
+msgid "Start Upgrade Now"
+msgstr "Започни надградување сега"
+
+msgid "Start writing your response here. Use canned responses from the drop-down above"
+msgstr "Започнете да го пишувате вашиот одговор овде. Користете ги предефинираните одговори од листата погоре"
+
+msgid "Starts With"
+msgstr "Заполнува со"
+
+msgid "State"
+msgstr "Статус"
+
+msgid "Statistics"
+msgstr "Статистика"
+
+msgid "Statistics of tickets organized by department, help topic, and agent."
+msgstr "Статистика на тикетите организирани по оддел, тема на помош и агент."
+
+msgid "Status"
+msgstr "Статус"
+
+msgid "Status Changed"
+msgstr "Статусот е променет"
+
+msgid "Stay up to date"
+msgstr "Остани до датумот"
+
+msgid "Still busy... smile #"
+msgstr "Сеуште зафатено... насмевка #"
+
+msgid "Stock Templates"
+msgstr "Предлог шаблони"
+
+msgid "Store Attachments"
+msgstr "Складирање на додатоци"
+
+msgid "Strip Quoted Reply"
+msgstr "Приказ на цитиран одговор"
+
+msgid "Subject"
+msgstr "Наслов"
+
+msgid "Subject required"
+msgstr "Потребен е наслов"
+
+msgid "Submit"
+msgstr "Испрати"
+
+msgid "Submitter: Send receipt confirmation"
+msgstr "Испраќач: Испраќа примена потврда"
+
+msgid "Successfully activated %s"
+msgstr "Успешно активирано %s"
+
+msgid "Successfully added %s"
+msgstr "Успешно е додадено %s"
+
+msgid "Successfully changed status of %1$s to %2$s"
+msgstr "Успешно променет статус од %1$s во %2$s"
+
+msgid "Successfully deleted %s."
+msgstr "Успешно избришан %s."
+
+msgid "Successfully disabled %s"
+msgstr "Успешно оневозможен %s"
+
+msgid "Successfully enabled %s"
+msgstr "Успешно овозможени %s"
+
+msgid "Successfully imported %1$d %2$s"
+msgstr "Успешно импортирано %1$d %2$s"
+
+msgid "Successfully installed %s"
+msgstr "Успешно е инсталиран %s"
+
+msgid "Successfully made %s PRIVATE"
+msgstr "Успешно направени %s ПРИВАТНИ"
+
+msgid "Successfully made %s PUBLIC"
+msgstr "Успешно направени %s ЈАВНИ"
+
+msgid "Successfully managed selected end users"
+msgstr "Успешно се управувани избраните крајни корисници"
+
+msgid "Successfully managed selected organizations"
+msgstr "Успешно се управувани избраните организации"
+
+msgid "Successfully published %s"
+msgstr "Успешно објавено %s"
+
+msgid "Successfully set sorting configuration"
+msgstr "Успешно е направена конфигурацијата за сортирање"
+
+msgid "Successfully unpublished %s"
+msgstr "Успешно необјавено %s"
+
+msgid "Successfully updated %s"
+msgstr "Успешно обновени %s"
+
+msgid "Summary of the category."
+msgstr "Резиме на категорија."
+
+msgid "Support Center"
+msgstr "Центар за Поддршка"
+
+msgid "Support Center Home"
+msgstr "Центар за Поддршка"
+
+msgid "Support Ticket System"
+msgstr "Тикетинг систем за поддршка"
+
+msgid "Support Ticket System Offline"
+msgstr "Системот за техничка поддршка не е достапен"
+
+msgid "Support ticket request created"
+msgstr "Креирано е барање за поддршка"
+
+msgid "Supported Variables"
+msgstr "Поддржани променливи"
+
+msgid "Syntax error, malformed JSON"
+msgstr "Синтаксна грешка, неправилно формиран JSON"
+
+msgid "System"
+msgstr "Систем"
+
+msgid "System Alerts"
+msgstr "Системски известувања"
+
+msgid "System Default"
+msgstr "Системски поставувања"
+
+msgid "System Default Logo"
+msgstr "Избери основно лого"
+
+msgid "System Emails"
+msgstr "Системски емаил-и"
+
+msgid "System Errors"
+msgstr "Системски грешки"
+
+msgid "System Logs"
+msgstr "Системски логови"
+
+msgid "System Management Templates"
+msgstr "Системски шаблон за управување"
+
+msgid "System Offline"
+msgstr "Системот е offline"
+
+msgid "System Settings"
+msgstr "Системски опции"
+
+msgid "System Settings and Preferences"
+msgstr "Системски опции и параметри"
+
+msgid "System admin email is required"
+msgstr "Потребна е меил адресата на системскиот администратор"
+
+msgid "System ban list is empty."
+msgstr "Системската блокирачка листа е празна."
+
+msgid "System default department cannot be private"
+msgstr "Стандардниот системски одел не може да биде приватен"
+
+msgid "System is set to offline mode"
+msgstr "Системот е поставен на offline mode"
+
+msgid "System upgrade is pending"
+msgstr "Надоградувањето на системот е на чекање"
+
+msgid "System-wide default ticket settings and options."
+msgstr "Oсновни ситемски подесувања и опции на тикет."
+
+msgid "Table prefix required"
+msgstr "Потребен е префикс на табелата"
+
+msgid "Target"
+msgstr "Цел"
+
+msgid "Target Channel"
+msgstr "Целен канал"
+
+msgid "Target required"
+msgstr "Потребна цел"
+
+msgid "Team"
+msgstr "Тим"
+
+msgid "Team Assigned"
+msgstr "Доделен тим"
+
+msgid "Team Information"
+msgstr "Информации за тим"
+
+msgid "Team Lead"
+msgstr "Водечки тим"
+
+msgid "Team Members"
+msgstr "Членови на тимот"
+
+msgid "Team Name"
+msgstr "Име на тим"
+
+msgid "Team name already exists"
+msgstr "Веќе постои тим со тоа име"
+
+msgid "Team name is required"
+msgstr "Потребно е име на тимот"
+
+msgid "Teams"
+msgstr "Тимови"
+
+msgid "Teams (%d)"
+msgstr "Тимови (%d)"
+
+msgid "Template Fetch Error"
+msgstr "Грешка при превземање на шаблонот"
+
+msgid "Template Set"
+msgstr "Поставување темплејт"
+
+msgid "Template Set To Clone"
+msgstr "Множество на шаблони за копирање"
+
+msgid "Template information"
+msgstr "Информации за шаблонот"
+
+msgid "Template name already exists"
+msgstr "Името на шаблонот веќе постои"
+
+msgid "Template used on ticket response/reply"
+msgstr "Шаблон кој се кориснти при одговор на тикет"
+
+msgid "Template used to notify collaborators on ticket activity (e.g CC on reply)"
+msgstr "Шаблон користен да ги извести соработниците за активноста на тикетот (пр. CC на одговор)"
+
+msgid "Templates"
+msgstr "Шаблони"
+
+msgid "Temporary Password"
+msgstr "Привремена лозинка"
+
+msgid "Term too short!"
+msgstr "Поимот е премногу краток!"
+
+msgid "Test Outgoing Email"
+msgstr "Тестирај појдовен емаил"
+
+msgid "Test email sent successfully to <%s>"
+msgstr "Емаилот за тестирање е успешно испратен за <%s>"
+
+msgid "Text shown in before any input from the user"
+msgstr "Текст кој се прикажува пред било која форма за внес на корисникот"
+
+msgid "Text shown inline with the widget"
+msgstr "Текст кој се прикажува со widget-от"
+
+msgid "Thank You for Choosing osTicket!"
+msgstr "Ви благодариме што го одбравте osTicket!"
+
+msgid "Thank you for being a loyal osTicket user!"
+msgstr "Ви благодариме што сте верен корисник на osTicket!"
+
+msgid "Thank you for taking the time to upgrade your osTicket intallation!"
+msgstr "Ви благодариме, што одвоивте време за да ја надградите вашата osTicket инсталација!"
+
+msgid "Thank you!"
+msgstr "Ви благодариме!"
+
+msgid "Thank-You Page"
+msgstr "Страница на благодарност"
+
+msgid "Thanks for registering for an account."
+msgstr "Ви благодариме за регистрацијата на корисничката сметка."
+
+msgid "The \"file_uploads\" directive is disabled in php.ini"
+msgstr "Директивата \"file_uploads\" е оневозможена во php.ini"
+
+msgid "The %s task reports there is work to do"
+msgstr "%s задачата известува дека има работа за одработување"
+
+msgid "The GD extension is required"
+msgstr "Потребна е GD екстензија"
+
+msgid "The MySQL user must have full rights to the database."
+msgstr "MySQL корисникот мора да има целосен пристап до базата на податоци."
+
+msgid "The URL of your helpdesk, its name, and the default system email address"
+msgstr "URL адреса на вашиот систем за поддршка, неговото име и основната адреса на електронската пошта на системот"
+
+msgid "The installer will guide you every step of the way in the installation process. You're minutes away from your awesome customer support system!"
+msgstr "Инсталацискиот софтвер ќе ве насочи низ секој чекор на инсталацискиот процес. Вие сте само неколку минути од феноменалниот систем за техничка поддршка!"
+
+msgid "The issue summary must be a field that supports user input, such as short answer"
+msgstr "Прашањето сумарно мора да биде поле кое поддржува кориснички внес, како краток одговор"
+
+msgid "The name of your support system e.g [Company Name] Support"
+msgstr "Името на техничката поддршка пример [Име на компанија] поддршка"
+
+msgid "The originator of this extension cannot be verified"
+msgstr "Авторот на оваа екстензија не може да биде верифициран"
+
+msgid "The search did not match any FAQs."
+msgstr "Пребаруваните поими не се пронајдени во ЧПП."
+
+msgid "The upgrade wizard will guide you every step of the way in the upgrade process. While we try to ensure that the upgrade process is straightforward and painless, we can't guarantee it will be the case for every user."
+msgstr "Надоградувачкиот волшебник ќе ве води во секој чекор на патот во надоградувачкиот процес. Додека ние се обидуваме да се осигураме дека надоградувачкиот процес поминал едноставно и безболно, не може да гарантираме дека ќе биде ист случајот за поединци корисници."
+
+msgid "The upgrade wizard will now attempt to upgrade your database and core settings!"
+msgstr "Системот за надградување ќе се обиде да ја надогради вашата база на податоци и основните подесувања!"
+
+msgid "The upgrader does NOT support upgrading from the current patch [%s]!"
+msgstr "Надградувачот НЕ поддржува надградба од со сегашниот закрп [%s]!"
+
+msgid "The upgrader does NOT support upgrading from the current vesion!"
+msgstr "Програмот за надградување не поддржува надградување на моменталната верзија!"
+
+msgid "These items are necessary in order to install and use osTicket."
+msgstr "Овие компоненти се неопходни за инсталација и користење на osTicket."
+
+msgid "These items are necessary in order to run the latest version of osTicket."
+msgstr "Ова е потребно за да можете да ја стартувате најновата верзија на osTicket."
+
+msgid "This category does not have any FAQs."
+msgstr "Оваа категорија нема ЧПП."
+
+msgid "This could be connection issues related to the mail server. Next delayed login attempt in aprox. %d minutes"
+msgstr "Ова може да биде грешка поврзана со конекцијата со маил серверот. Повторен обид за најава ќе биде за %d минути"
+
+msgid "This help desk is for use by authorized users only"
+msgstr "Користењето на техничката поддршка е дозволено само за овластени корисници"
+
+msgid "This is a required field"
+msgstr "Ова е задолжително поле"
+
+msgid "This organization doesn't have any users yet"
+msgstr "Оваа организација нема корисници сеуште"
+
+msgid "This type of file is not allowed"
+msgstr "Овој тип на датотека не е дозволен"
+
+msgid "This will sign you in to view your ticket."
+msgstr "Ќе се најавите и ќе може да ги прегледате вашите тикети."
+
+msgid "Thread (%d)"
+msgstr "Тема (%d)"
+
+msgid "Thread + Internal Notes"
+msgstr "Тема + Внатрешни белешки"
+
+msgid "Thread Count"
+msgstr "Број на записи"
+
+msgid "Thread Entry"
+msgstr "Тема на записот"
+
+msgid "Thread Entry expansions"
+msgstr "Проширување на записот во темата"
+
+msgid "Ticket"
+msgstr "Тикет"
+
+msgid "Ticket #"
+msgstr "Тикет #"
+
+msgid "Ticket #%1$s deleted by %2$s"
+msgstr "Тикетот #%1$s е избришан од %2$s"
+
+msgid "Ticket #%s"
+msgstr "Тикет #%s"
+
+msgid "Ticket #%s deleted"
+msgstr "Тикетот #%s е избришан"
+
+msgid "Ticket #%s: %s"
+msgstr "Тикет #%s: %s"
+
+msgid "Ticket Activity"
+msgstr "Активност на тикетот"
+
+msgid "Ticket Assigned to %s"
+msgstr "Тикетот е доделен на %s"
+
+msgid "Ticket Assignment"
+msgstr "Распределба на тикет"
+
+msgid "Ticket Assignment Alert"
+msgstr "Известување за доделен тикет"
+
+msgid "Ticket Data"
+msgstr "Податоци за тикетот"
+
+msgid "Ticket Filter"
+msgstr "Филтер на тикети"
+
+msgid "Ticket Filters"
+msgstr "Филтри на тикети"
+
+msgid "Ticket ID"
+msgstr "ID на тикет"
+
+msgid "Ticket Information"
+msgstr "Информации за тикетот"
+
+msgid "Ticket Information and Options"
+msgstr "Информации и опции за тикет"
+
+msgid "Ticket Marked Overdue"
+msgstr "Тикетот е означен како задоцнет"
+
+msgid "Ticket Notice"
+msgstr "Известување за тикет"
+
+msgid "Ticket Number"
+msgstr "Број на Тикет"
+
+msgid "Ticket Number Format"
+msgstr "Формат на бројот на тикет"
+
+msgid "Ticket Overdue Alerts"
+msgstr "Известувања за задоцнети тикети"
+
+msgid "Ticket Owner"
+msgstr "Сопственик на тикетот"
+
+msgid "Ticket Print Options"
+msgstr "Опции за печатење на тикетот"
+
+msgid "Ticket Queue"
+msgstr "Редица на чекање за тикети"
+
+msgid "Ticket Settings and Options"
+msgstr "Опции и подесувања за тикет"
+
+msgid "Ticket Source"
+msgstr "Извор на тикетот"
+
+msgid "Ticket State"
+msgstr "Статус на тикетот"
+
+msgid "Ticket Status"
+msgstr "Статус на тикет"
+
+msgid "Ticket Submitter"
+msgstr "Испраќач на тикети"
+
+msgid "Ticket Summary"
+msgstr "Резиме на тикетот"
+
+msgid "Ticket Thread"
+msgstr "Тема на тикетот"
+
+msgid "Ticket Thread (%d)"
+msgstr "Тема на тикетот (%d)"
+
+msgid "Ticket Thread expansions"
+msgstr "Проширување на темата од тикетот"
+
+msgid "Ticket Transfer Alert"
+msgstr "Известување за пренесување на тикетот"
+
+msgid "Ticket Updated"
+msgstr "Тикетот е променет"
+
+msgid "Ticket Variables"
+msgstr "Тикет променливи"
+
+msgid "Ticket already set to %s status"
+msgstr "На тикетот веќе му е поставен %s статус"
+
+msgid "Ticket claimed by %s"
+msgstr "Тикетот е преземен од %s"
+
+msgid "Ticket created successfully"
+msgstr "Тикетот е успешно креиран"
+
+msgid "Ticket denied"
+msgstr "Тикетот е одбиен"
+
+msgid "Ticket denied - %s"
+msgstr "Тикетот е одбиен - %s"
+
+msgid "Ticket doesn't have any collaborators."
+msgstr "Тикетот нема соработници."
+
+msgid "Ticket flagged as overdue by %s"
+msgstr "Тикетот е означен како истечен од %s"
+
+msgid "Ticket is already assigned to %s"
+msgstr "Тикетот е веќе доделен %s"
+
+msgid "Ticket is assigned to %s"
+msgstr "Тикетот е доделен на %s"
+
+msgid "Ticket is locked by %s"
+msgstr "Тикетите се заклучени од %s"
+
+msgid "Ticket is not assigned!"
+msgstr "Тикетот не е доделен!"
+
+msgid "Ticket is now assigned to you!"
+msgstr "Тикетот сега ви е доделен вам!"
+
+msgid "Ticket ownership changed to %s"
+msgstr "Сопственикот на тикетот е променет на %s"
+
+msgid "Ticket rejected (%s) (unregistered client)"
+msgstr "Тикетот е одбиен (%s) (нерегистриран клиент)"
+
+msgid "Ticket rejected (%s) by filter \"%s\""
+msgstr "Тикетот е одбиен (%s) од страна на филтерот \"%s\""
+
+msgid "Ticket updated successfully"
+msgstr "Тикетот е надграден успешно"
+
+msgid "Ticket will be reopened on message post"
+msgstr "Тикетот ќе биде потворно отворен со новиот одговор"
+
+msgid "Tickets"
+msgstr "Тикети"
+
+msgid "Tickets (%d)"
+msgstr "Тикети (%d)"
+
+msgid "Tickets <b>(%d)</b>"
+msgstr "Тикети <b>(%d)</b>"
+
+msgid "Tickets are marked overdue on grace period violation."
+msgstr "Тикети што се означени како истечени после истекот на времето за одговор."
+
+msgid "Time"
+msgstr "Време"
+
+msgid "Time Format"
+msgstr "Формат за време"
+
+msgid "Time Zone"
+msgstr "Временска зона"
+
+msgid "Time format is required"
+msgstr "Потребен е формат за време"
+
+msgid "Time is based on your time zone"
+msgstr "Времето е врз основа на вашата временска зона"
+
+msgid "Timeout"
+msgstr "Истече времето"
+
+msgid "Timezone Aware"
+msgstr "Сметање на временските зони"
+
+msgid "Title"
+msgstr "Наслов"
+
+msgid "Title already exists"
+msgstr "Насловот веќе постои"
+
+msgid "Title is required"
+msgstr "Задолжителен е наслов"
+
+msgid "Title is too short. 3 chars minimum"
+msgstr "Насловот е премногу краток. Минимумот е 3 карактери"
+
+msgid "Title required"
+msgstr "Потребен е наслов"
+
+msgid "To"
+msgstr "До"
+
+msgid "To add a plugin into the system, download and place the plugin into the <code>include/plugins</code> folder. Once in the plugin is in the <code>plugins/</code> folder, it will be shown in the list below."
+msgstr "За да додадиш додаток во системот, превземи го и постави го во <code>include/plugins</code> директориумот. Откако додатокот ќе биде во <code>plugins/</code> директориумот, ќе се прикаже во листата подолу."
+
+msgid "To avoid possible conflicts, please take a minute to rename configuration file as shown below."
+msgstr "За да ги избегнете можните конфликти, ве молиме одделете минута време за да ја преименувате конфигурациската датотека како што е прикажано подолу."
+
+msgid "To best assist you, we request that you be specific and detailed"
+msgstr "За да можеме најдобро да ви помогнеме, ве молиме вашиот проблем да биде конкретен со детален опис"
+
+msgid "To better serve you, we encourage our clients to register for an account and verify the email address we have on record."
+msgstr "За да ве услужиме подобро, ги охрабруваме нашите клиенти да се регистираат и да ја потврдат нивната емаил адреса со која се регистрирале."
+
+msgid "To edit or add new pages go to %s Manage &gt; Site Pages %s"
+msgstr "За да измените или додадете нова страница одете во %s Управување&gt; Страници на сајтот %s"
+
+msgid "To import more other fields, use the Upload tab."
+msgstr "За да внесиш повеќе нови полиња, искористи го табот Прикачи."
+
+msgid "Toggle"
+msgstr "Обратните"
+
+msgid "Top-Level Topic"
+msgstr "Главна тема"
+
+msgid "Topic"
+msgstr "Тема"
+
+msgid "Topic already exists"
+msgstr "Темата веќе постои"
+
+msgid "Topic is too short. Five characters minimum"
+msgstr "Темата е премногу кратка. Минимум пет карактери"
+
+msgid "Topics"
+msgstr "Категории"
+
+msgid "Transfer"
+msgstr "Пренесување"
+
+msgid "Transient"
+msgstr "Преоден"
+
+msgid "Trying to remove end users from an unknown organization"
+msgstr "Обид да се избришат крајните корисници од непозната организација"
+
+msgid "Type"
+msgstr "Тип"
+
+msgid "Type is required"
+msgstr "Потребен е тип"
+
+msgid "Typeahead"
+msgstr "Автоматско комплетирање"
+
+msgid "Typeahead will work better for large lists"
+msgstr "Автоматското комплетирање ќе работи подобро при големи листи"
+
+msgid "URL not supported"
+msgstr "URL-то не е поддржано"
+
+msgid "Unable to activate %s"
+msgstr "Не може да се активира %s"
+
+msgid "Unable to add %s."
+msgstr "Не е можно да се додаде %s."
+
+msgid "Unable to add %s. Correct error(s) below and try again."
+msgstr "Не е можно да се додаде %s. Поправете ги грешките и обидете се повторно."
+
+msgid "Unable to add the email to banlist"
+msgstr "Не може да се додаваат меилови во листата на блокирани"
+
+msgid "Unable to add user to organization."
+msgstr "Не може да се додаде корисникот во организацијата."
+
+msgid "Unable to change status for %s"
+msgstr "Невозможно е да се промени статусот за %s"
+
+msgid "Unable to commit %s. Check validation errors"
+msgstr "не може да се изврши %s. Отстранете ги грешките при валидација"
+
+msgid "Unable to connect to MySQL server: %s"
+msgstr "Не може да се поврзе со MySQL серверот: %s"
+
+msgid "Unable to create %s."
+msgstr "Не е можно да се создаде %s."
+
+msgid "Unable to create a ticket."
+msgstr "Тикетот неможе да биде креиран."
+
+msgid "Unable to create admin user (#6)"
+msgstr "Не може да се креира администратор (#6)"
+
+msgid "Unable to create config settings"
+msgstr "Не може да се креира config подесување"
+
+msgid "Unable to create local account. See messages below"
+msgstr "Не може да се креира локален акаунт. Видете ја пораката подолу"
+
+msgid "Unable to create organization."
+msgstr "Не може да се креира организација."
+
+msgid "Unable to create the database."
+msgstr "Не може да се креира база на податоци."
+
+msgid "Unable to delete %s."
+msgstr "Не може да се избрише %s."
+
+msgid "Unable to disable %s"
+msgstr "Не е можно да се оневозможи %s"
+
+msgid "Unable to enable %s"
+msgstr "Не може да се овозможи %s"
+
+msgid "Unable to fetch \"%1$s\" template - id #%d"
+msgstr "Не може да се превземи шаблонот \"%1$s\" со id #%d"
+
+msgid "Unable to find user in directory"
+msgstr "Не беше пронајден корисникот во базата"
+
+msgid "Unable to import user: %s"
+msgstr "Не е можно да се увези корисникот: %s"
+
+msgid "Unable to make %s PRIVATE"
+msgstr "Не може да се направи %s ПРИВАТНИ"
+
+msgid "Unable to make %s PUBLIC."
+msgstr "Не може да се направат %s ЈАВНИ."
+
+msgid "Unable to make %s private. Possibly already private!"
+msgstr "Не може %s да се направи приватно. Можно е да е веќе приватно!"
+
+msgid "Unable to manage any of the selected end users"
+msgstr "Не може да управува со некоја од избраните организации"
+
+msgid "Unable to manage any of the selected organizations"
+msgstr "Не може да управува со некоја од избраните организации"
+
+msgid "Unable to open config file for writing. Permission denied! (#3)"
+msgstr "Не може да се отвори config фајлот. Пристапот е забранет (#3)"
+
+msgid "Unable to post internal note - missing or invalid data."
+msgstr "Не може да се постави внатрешна белешка - недостасуваат податоци или се неисправни."
+
+msgid "Unable to post the message."
+msgstr "Не е можно да се објави пораката. Обидете се повторно."
+
+msgid "Unable to publish %s. Try editing it."
+msgstr "Невозможно да се објави %s. Обидете се да го уредите."
+
+msgid "Unable to read config file. Permission denied! (#2)"
+msgstr "Не може да се прочита config фајлот. Пристапот е забранет (#2)"
+
+msgid "Unable to read request body"
+msgstr "Не може да се прочита текстот на барањето"
+
+msgid "Unable to register account. See messages below"
+msgstr "Не може да се регистрира акаунт. Видете ја пораката подолу"
+
+msgid "Unable to remove %s"
+msgstr "Не може да се избрише %s"
+
+msgid "Unable to reset password"
+msgstr "Не може да се промени лозинката"
+
+msgid "Unable to reset password. Contact your administrator"
+msgstr "Во моментот неможе да ја ресетирате лозинката. Контактирајте со вашиот администратор"
+
+msgid "Unable to retrieve password reset email template"
+msgstr "Не може да се повлече емаил шаблонот за ресетирање на лозинка"
+
+msgid "Unable to save file"
+msgstr "Датотеката не може да се зачува"
+
+msgid "Unable to select the database"
+msgstr "Не може да се избере база на податоци"
+
+msgid "Unable to set sorting mode"
+msgstr "Не може да се постави режим за сортирање"
+
+msgid "Unable to unpublish %s. Try editing it."
+msgstr "Не е можно да не се објави %s. Обидете се да го уредите."
+
+msgid "Unable to update %s."
+msgstr "Не е можно да се ажурира %s."
+
+msgid "Unable to update %s. Correct error(s) below and try again."
+msgstr "Не може да се обнови %s. Корегирајте ги грешките подолу и обидете се повторно."
+
+msgid "Unable to update user account information"
+msgstr "Не е можно да се ажурираат информациите за корисничката сметка"
+
+msgid "Unable to upload logo image: %s"
+msgstr "Не може да се прикачи сликата за лого: %s"
+
+msgid "Unable to validate rules as entered"
+msgstr "Не може да се потврдат правила на внесениот начин"
+
+msgid "Unable to write to config file. Permission denied! (#5)"
+msgstr "Не може да се запишува во config фајлот. Пристапот е забранет (#5)"
+
+msgid "Unassigned"
+msgstr "Недоделени"
+
+msgid "Unban Email <%s>"
+msgstr "Одблокирај ја емаил адресата <%s>"
+
+msgid "Unchanged"
+msgstr "Непроменето"
+
+msgid "Underflow or the modes mismatch"
+msgstr "Преоптоварување или неусогласеност на моделите"
+
+msgid "Unexpected control character found"
+msgstr "Пронајдени се неочекувани контролни карактери"
+
+msgid "Unexpected or invalid data received"
+msgstr "Добиени се неочекувани или погрешни податоци"
+
+msgid "Unformatted"
+msgstr "Неформатиран"
+
+msgid "United States"
+msgstr "USA"
+
+msgid "Unknown"
+msgstr "Непознато"
+
+msgid "Unknown JSON parsing error"
+msgstr "Непознат грешка при JSON парсирање"
+
+msgid "Unknown action"
+msgstr "Непозната акција"
+
+msgid "Unknown error"
+msgstr "Непозната грешка"
+
+msgid "Unknown object for \"%s\" tag"
+msgstr "Непознат објект за \"%s\" ознака"
+
+msgid "Unknown or invalid"
+msgstr "Непознат или погрешен"
+
+msgid "Unknown or invalid FAQ category"
+msgstr "Непозната или неточна FAQ категорија"
+
+msgid "Unknown or invalid file"
+msgstr "Непозната или невалидна датотека"
+
+msgid "Unknown or invalid flag"
+msgstr "Непозната или неправилна ознака"
+
+msgid "Unknown or invalid flag format"
+msgstr "Непознат или неправилен формат на ознаката"
+
+msgid "Unknown or invalid state"
+msgstr "Непознат или неправилен статус"
+
+msgid "Unknown or invalid target"
+msgstr "Непозната или невалидна цел"
+
+msgid "Unknown or invalid ticket ID."
+msgstr "Непознат или неправилен ID на тикетот."
+
+msgid "Unknown organization selected"
+msgstr "Избрана е непостоечка организација"
+
+msgid "Unknown status"
+msgstr "Непозната состојба"
+
+msgid "Unknown system email"
+msgstr "Непознат системски емаил"
+
+msgid "Unknown user"
+msgstr "Непознат корисник"
+
+msgid "Unknown user selected"
+msgstr "Избран е непостоечки корисник"
+
+msgid "Unlock"
+msgstr "Отклучи"
+
+msgid "Unsupported data format"
+msgstr "Неподдржан формат на податок"
+
+msgid "Update"
+msgstr "Ажурирај"
+
+msgid "Update %s"
+msgstr "Обнови %s"
+
+msgid "Update API Key"
+msgstr "Обнови API клуч"
+
+msgid "Update Ban Rule"
+msgstr "Ажурирај го правилото за забрана"
+
+msgid "Update Canned Response"
+msgstr "Ажурирај предефиниран одговор"
+
+msgid "Update Category"
+msgstr "Ажурирај категорија"
+
+msgid "Update Department"
+msgstr "Ажурирај оддел"
+
+msgid "Update FAQ"
+msgstr "Ажурирај ЧПП"
+
+msgid "Update Filter"
+msgstr "Ажурирај филтер"
+
+msgid "Update Help Topic"
+msgstr "Ажурирај тема за поддршка"
+
+msgid "Update Organization"
+msgstr "Ажурирај ја организацијата"
+
+msgid "Update Page"
+msgstr "Ажурирај страница"
+
+msgid "Update SLA Plan"
+msgstr "Надгради SLA план"
+
+msgid "Update Team"
+msgstr "Ажурирај тим"
+
+msgid "Update Template"
+msgstr "Надградена шема"
+
+msgid "Update Ticket #%s"
+msgstr "Надградени тикети #%s"
+
+msgid "Update User"
+msgstr "Надгради го корисникот"
+
+msgid "Update custom list"
+msgstr "Ажурирај прилагодена листа"
+
+msgid "Update form section"
+msgstr "Ажурирај од секција"
+
+msgid "Updated"
+msgstr "Надграден"
+
+msgid "Updated %s"
+msgstr "Надграден %s"
+
+msgid "Upgrade Aborted!"
+msgstr "Надоградувањето е прекинато!"
+
+msgid "Upgrade Completed!"
+msgstr "Надградувањето е успешно!"
+
+msgid "Upgrade Failed: Invalid or wrong hash [%s]"
+msgstr "Грешка при надградба: Неисправна или погрешна хеш вредност [%s]"
+
+msgid "Upgrade Now"
+msgstr "Надоградете сега"
+
+msgid "Upgrade Tips"
+msgstr "Совети за надградба"
+
+msgid "Upgrade aborted due to errors. Any errors at this stage are fatal."
+msgstr "Надоградувањето е прекинато заради грешки. Било каква грешка во овој стадиум може да биде фатална."
+
+msgid "Upgrade osTicket to %s"
+msgstr "Надгради го osTicket на %s"
+
+msgid "Upgrade to %s"
+msgstr "Надгради го на %s"
+
+msgid "Upgraded to %s ... post-upgrade checks!"
+msgstr "Надградено до %s ... проверки после надградба!"
+
+msgid "Upgrader"
+msgstr "Надградба"
+
+msgid "Upgrader - %s (task pending)."
+msgstr "Надоградување - %s (на чекање)."
+
+msgid "Upgrader - %s applied"
+msgstr "Надградба - %s завршено"
+
+msgid "Upgrader - %s cleanup"
+msgstr "Надградба - %s чистење"
+
+msgid "Upgrader Error"
+msgstr "Грешка при надградба"
+
+msgid "Upload"
+msgstr "Надгради"
+
+msgid "Upload a new logo"
+msgstr "Прикачи ново лого"
+
+msgid "Uploading ..."
+msgstr "Прикачување..."
+
+msgid "Use Browser Preference"
+msgstr "Користи ги поставките на пребарувачот"
+
+msgid "Use Default System Email (above)"
+msgstr "Користете основен системски емаил (погоре)"
+
+msgid "Use a custom logo"
+msgstr "Користи свое лого"
+
+msgid "Use any available backend"
+msgstr "Користење на секакви можности за автентикација"
+
+msgid "Use the columns shown in the table below. To add more fields, visit the Admin Panel -&gt; Manage -&gt; Forms -&gt; %s page to edit the available fields.  Only fields with `variable` defined can be imported."
+msgstr "Користи ги колоните прикажани во табелата подолу. За да додадеш повеќе полиња, посети го Админ панелот -&gt; Менаџирај -&gt; Форми -&gt; %s страницата за да ги измениш достапните полиња. Само полињата со дефинирани `променливи` можат да бидат импортирани."
+
+msgid "Use the following form to test whether your <strong>Outgoing Email</strong> settings are properly established."
+msgstr "Користете ја следнава форма да тестирате дали вашите <strong>Испратен email</strong>подесувања се правилно поставени."
+
+msgid "Use the forms below to create or update the information we have on file for your account"
+msgstr "Искористете ја формата подолу за да ги ажурирате податоците за вашата корисничка сметка"
+
+msgid "Use the forms below to update the information we have on file for your account"
+msgstr "Користете ја формата подолу за да ги освежите информациите за вашата корисничка сметка"
+
+msgid "Used for HTML email processing"
+msgstr "Се користи за обработка на HTML емаил адреси"
+
+msgid "Used for email fetching"
+msgstr "Се користи за преземање емаил"
+
+msgid "Used for image manipulation and PDF printing"
+msgstr "Се употребува за манипулација со слики и печатење на PDF"
+
+msgid "Used to detect file types for uploads"
+msgstr "Се користи за да се детектира типот на датотеки за прикачување"
+
+msgid "User"
+msgstr "Корисник"
+
+msgid "User Account Login"
+msgstr "Логирање за кориснички акаунт"
+
+msgid "User Data"
+msgstr "Кориснички податоци"
+
+msgid "User Directory"
+msgstr "Кориснички директориум"
+
+msgid "User Excessive Logins"
+msgstr "Прекумерен број на најавувања на корисник"
+
+msgid "User Information"
+msgstr "Кориснички информации"
+
+msgid "User Information Fields"
+msgstr "Полиња со информации за корисникот"
+
+msgid "User Preferences"
+msgstr "Кориснички подесувања"
+
+msgid "User Session Timeout"
+msgstr "Истекување на корисничката сесија"
+
+msgid "User already belongs to this organization!"
+msgstr "Корисникот веќе е дел од таа организација!"
+
+msgid "User already registered"
+msgstr "Корисникот е веќе регистриран"
+
+msgid "User cannot change password"
+msgstr "Корисникот не може да ја смени лозинката"
+
+msgid "User login"
+msgstr "Најава на корисник"
+
+msgid "User logout"
+msgstr "Одјава на корисник"
+
+msgid "Username"
+msgstr "Корисничко име"
+
+msgid "Username already in use"
+msgstr "Корисничкото име веќе е во употреба"
+
+msgid "Username contains invalid characters"
+msgstr "Корисничкото име содржи невалидни карактери"
+
+msgid "Username is required"
+msgstr "Потребно е корисничко име"
+
+msgid "Username must have at least two (2) characters"
+msgstr "Корисничкото име мора да има најмалку два (2) карактери"
+
+msgid "Username required"
+msgstr "Потребно е корисничко име"
+
+msgid "Users"
+msgstr "Корисници"
+
+msgid "Users can always sign in with their email address"
+msgstr "Корисниците може секогаш да се најавуваат со нивните емаил адреси"
+
+msgid "Users cannot upload more than this many files."
+msgstr "Корисниците не можат да прикачат повеќе од толку датотеки."
+
+msgid "Using WS_FTP this would be right hand clicking on the file, selecting chmod, and then giving all permissions to the file."
+msgstr "Корстење WS_FTP би значело десен клик на датотеката, избор на chmod и избор на сите дозволи на датотеката."
+
+msgid "Using WS_FTP this would be right hand clicking on the file, selecting chmod, and then remove write access"
+msgstr "Користење на WS_FTP - десен клик над датотеката, изберете chmod и потоа отстранате ја дозволата за пишување"
+
+msgid "Vacation Mode"
+msgstr "Период на одмор"
+
+msgid "Valid API key required"
+msgstr "Потребен е валиден API клуч"
+
+msgid "Valid CSRF Token Required"
+msgstr "Потребен е валиден CSRF токен"
+
+msgid "Valid IP is required"
+msgstr "Потребна е валидна IP адреса"
+
+msgid "Valid email address and ticket number required"
+msgstr "Потребна е валидна емаил адреса и бројот на тикетот"
+
+msgid "Valid email address is required"
+msgstr "Потребна е валидна адреса за електронска пошта"
+
+msgid "Valid email is required"
+msgstr "Потребна е валидна емаил адреса"
+
+msgid "Valid email required"
+msgstr "Потребна е валидна емаил адреса"
+
+msgid "Valid email required for the match type"
+msgstr "Потребна е валидна емаил адреса за избор"
+
+msgid "Valid folder required"
+msgstr "Потребен е валиден директориум"
+
+msgid "Valid password reset window required"
+msgstr "Потребен прозор за ресетирање на лозинката"
+
+msgid "Valid phone number is required"
+msgstr "Потребен е валиден телефонски број"
+
+msgid "Valid recipient email address required"
+msgstr "Потребна е валидна email адреса"
+
+msgid "Valid username or email address is required"
+msgstr "Потребно е валидно корисничко име или емаил адреса"
+
+msgid "Validation Error"
+msgstr "Грешка при валидација"
+
+msgid "Validator"
+msgstr "Валидатор"
+
+msgid "Value"
+msgstr "Вредност"
+
+msgid "Value already in use"
+msgstr "Вредноста веќе се користи"
+
+msgid "Value does not match required pattern"
+msgstr "Вредноста не се совпаѓа со потребниот примерок"
+
+msgid "Value required"
+msgstr "Потребна вредност"
+
+msgid "Variable"
+msgstr "Променлива"
+
+msgid "Variable name is required for required fields"
+msgstr "Потребно е променливо име за задолжителните полиња"
+
+msgid "Verified"
+msgstr "Проверено"
+
+msgid "Verified by %s"
+msgstr "Проверено од %s"
+
+msgid "Version"
+msgstr "Верзија"
+
+msgid "View"
+msgstr "Преглед"
+
+msgid "View Ticket"
+msgstr "Преглед на тикет"
+
+msgid "View Ticket Thread"
+msgstr "Преглед на темите на тикетите"
+
+msgid "View ticket status"
+msgstr "Преглед на статусот на тикетот"
+
+msgid "Viewing"
+msgstr "Гледа"
+
+msgid "Visibility"
+msgstr "Видливост"
+
+msgid "WARN"
+msgstr "ПРЕДУПРЕДУВАЊЕ"
+
+msgid "Warnings"
+msgstr "Предупредувања"
+
+msgid "We are delighted you have chosen osTicket for your customer support ticketing system!"
+msgstr "Воодушевени сме што го одбравте osTicket за ваш систем за техничка поддршка!"
+
+msgid "We can help. Feel free to %1$s contact us %2$s for professional help."
+msgstr "Ние може да ви помогнеме. Чувствувајте се слободно за %1$s контактирајте не нас %2$s за професионална помош."
+
+msgid "We have a problem - another installation with same table prefix exists!"
+msgstr "Имаме проблем - постои уште една инсталација со истиот префикс!"
+
+msgid "We have a problem ... wait a sec."
+msgstr "Настана проблем .. ве молиме почекајте."
+
+msgid "We highly recommend that you follow the steps below."
+msgstr "Строго препорачуваме да ги следите чекорите подолу."
+
+msgid "We provide %1$s professional upgrade services %2$s and commercial support."
+msgstr "Ние обезбедуваме %1$s професионални услуги за надградување %2$s и комерцијална подршка."
+
+msgid "We provide <u>professional installation services</u> and commercial support with guaranteed response times, and access to the core development team."
+msgstr "Ние нудиме <u>Услуги за професионално инсталирање</u> и комерцијална платена поддршка со гарантирано време за одговор и пристап до тимот кој што го развива софтверот."
+
+msgid "We provide <u>professional installation services</u> and commercial support."
+msgstr "Ние нудиме <u>Услуги за професионална инсталација</u> и комерцијална поддршка."
+
+msgid "We take user feedback seriously and we're dedicated to making changes based on your input."
+msgstr "Ние ги земаме сериозно повратните информации од корисниците и ние одлучуваме да направиме промени базирани на вашите информации."
+
+msgid "We're done!"
+msgstr "Готови сте!"
+
+msgid "We've just sent you an email to the address you entered. Please follow the link in the email to confirm your account and gain access to your tickets."
+msgstr "Ви испративме емаил порака на адресата која ја наведовте. Ве молиме следете го линкот во пораката за да ја потврдите вашата корисничка сметка и да добиете пристап до вашите тикети."
+
+msgid "Web"
+msgstr "Веб"
+
+msgid "Web Forms"
+msgstr "Веб форми"
+
+msgid "Web Server Software"
+msgstr "Софтвер за Веб Сервер"
+
+msgid "Welcome to the Support Center"
+msgstr "Добредојдовте во центарот за поддршка"
+
+msgid "Welcome, %s."
+msgstr "Добродојде, %s."
+
+msgid "What to do?"
+msgstr "Што да се прави?"
+
+msgid "What's Next?"
+msgstr "Што е следно?"
+
+msgid "Whoops. Perhaps you meant to send some CSV records"
+msgstr "Упс. Можеби сакате да ги испратите CSV записите"
+
+msgid "Widget"
+msgstr "Widget"
+
+msgid "Widget not defined for this field"
+msgstr "Не е дефиниран додаток за ова поле"
+
+msgid "Width"
+msgstr "Ширина"
+
+msgid "Windows PowerShell"
+msgstr "Windows PowerShell"
+
+msgid "Would you also like to remove data currently entered for this field? <em> If you opt not to remove the data now, you will have the option to delete the the data when editing it.</em>"
+msgstr "Сакате да ги избришете податоците моментално внесени во ова поле? <em>ако се одлучите да ги бришете податоците сега, имате опција да ги избрешете податоците кога ги едитирате.</em>"
+
+msgid "Write access required to continue"
+msgstr "Потребен е пристап за запишување за да продолжите"
+
+msgid "XML API"
+msgstr "XML API"
+
+msgid "XML error: %1$s at line %2$d:%3$d"
+msgstr "XML грешка: %1$s на линија %2$d:%3$d"
+
+msgid "XML extension not supported"
+msgstr "XML екстензија не е поддржана"
+
+msgid "Yes"
+msgstr "Да"
+
+msgid "Yes, Delete"
+msgstr "Да, избриши"
+
+msgid "Yes, Delete User"
+msgstr "Да, избриши корисник"
+
+msgid "Yes, Do it!"
+msgstr "Да, направи го!"
+
+msgid "You are about to delete %s fields."
+msgstr "Вие сакате да избришете %s полиња."
+
+msgid "You are trying to upload too many files"
+msgstr "Се обидувате да испратите премногу датотеки"
+
+msgid "You can not disable/delete yourself - you could be the only admin!"
+msgstr "Не може да се оневозмоѓите/избришете себе си- мора да сте администратор!"
+
+msgid "You can now go to %s to enable the system and explore the new features. For complete and up-to-date release notes see the %s"
+msgstr "Сега можете да одите %s за да го овозможите системот и дознаете нови карактеристики. За целосни известувања за белешките погледнете на %s"
+
+msgid "You can now log in to %1$s Admin Panel %2$s with the username and password you created during the install process. After a successful log in, you can proceed with post-install setup."
+msgstr "Сега може да се најавувате на %1$s Админ панел %2$s со корисничко име и лозинка кои ги креиравте за време на инсталацијата на процесот. После успешната најава, може да продолжите со подесувања на вашата нова инсталација."
+
+msgid "You can use osTicket without these, but you may not be able to use all features."
+msgstr "Можете да го користете osTicket и без ова, но може да не можете да ги користите сите негови можности."
+
+msgid "You cannot delete a user with tickets!"
+msgstr "Не може да избришете корисник со тикети!"
+
+msgid "You cannot disable/delete a default department. Select a new default department and try again."
+msgstr "Не можете да оневозможите/избришете предефиниран оддел. Одберете нов предифиниран оддел и обидете се повторно."
+
+msgid "You do not have permission to delete a user with tickets!"
+msgstr "Немате дозвола да избришете корисник кој има тикети!"
+
+msgid "You don't have a signature"
+msgstr "Немате потпис"
+
+msgid "You have made changes that you need to save."
+msgstr "Вие ги имате направено промените кои треба да ги зачувате."
+
+msgid "You must select action to perform"
+msgstr "Морате да одберете акција која што сакате да се изврши"
+
+msgid "You must select at least %s to process."
+msgstr "Мора да селектирате најмалку %s за да се процесира."
+
+msgid "You must select at least %s."
+msgstr "Мора да изберете најмалку %s."
+
+msgid "You must select template"
+msgstr "Мора да изберете темплејт"
+
+msgid "You must set at least one rule."
+msgstr "Мора да поставите најмалку едно правило."
+
+msgid "You sure?"
+msgstr "Дали сте сигурни?"
+
+msgid "You've confirmed your email address and successfully activated your account.  You may proceed to check on previously opened tickets or open a new ticket."
+msgstr "Вие ја потврдивте вашата емаил адреса и успешно ја активиравте вашата корисничка сметка. Може да продолжите да ги проверувате претходно отворените тикети или да отворите нов тикет."
+
+msgid "You've reached maximum failed login attempts allowed."
+msgstr "Го достигнавте максималниот број на неуспешни обдии за најава."
+
+msgid "You've reached the maximum open tickets allowed."
+msgstr "Вие го достигнавте максималниот дозволен број на отворени тикети."
+
+msgid "Your Staff Control Panel"
+msgstr "Control panel на вашите вработени"
+
+msgid "Your browser is not supported"
+msgstr "Твојот пребарувач не е поддршан"
+
+msgid "Your friendly support center"
+msgstr "Вашиот пријател - центарот за техничка поддршка"
+
+msgid "Your osTicket URL"
+msgstr "URL до вашиот osTicket"
+
+msgid "Your osTicket installation has been completed successfully. Your next step is to fully configure your new support ticket system for use, but before you get to it please take a minute to cleanup."
+msgstr "Вашата osTicket инсталација беше успешно завршена. Следен чекор е целосно да го кофигурате системот за поддршка за употреба, но пред тоа ве молиме да оддвоите неколку минути за чистење на датотеките што не требаат."
+
+msgid "Your primary administrator account - you can add more users later."
+msgstr "Вашиот основна администраторска корисничка сметка - може да додавате повеќе корисници подоцна."
+
+msgid "Your query did not match any records"
+msgstr "Твоето прашање не одговара на ниеден запис"
+
+msgid "a SLA plan"
+msgstr "SLA план"
+
+msgid "a plugin"
+msgstr "додаток"
+
+msgid "a template set"
+msgstr "множеството на шаблони"
+
+msgid "a year ago"
+msgstr "пред 1 година"
+
+msgid "about a minute ago"
+msgstr "пред околу 1 минута"
+
+msgid "about a month ago"
+msgstr "пред околу 1 месец"
+
+msgid "about an hour ago"
+msgstr "пред околу 1 час"
+
+msgid "advanced"
+msgstr "напредно"
+
+msgid "agent"
+msgid_plural "agents"
+msgstr[0] "агент"
+msgstr[1] "агенти"
+
+msgid "an API key"
+msgstr "API клуч"
+
+msgid "assigned"
+msgstr "доделена"
+
+msgid "ban list"
+msgstr "листа на казни"
+
+msgid "ban rule"
+msgstr "правило за казнување"
+
+msgid "canned response"
+msgstr "поврзан одговор"
+
+msgid "case-insensitive comparison"
+msgstr "споредба не осетлива на големи и мали букви"
+
+msgid "clear"
+msgstr "исчисти"
+
+msgid "contains"
+msgstr "содржи"
+
+msgid "cron.php only supports local cron calls - use http -> api/tasks/cron"
+msgstr "cron.php поддржува само локални cron повици - користете http -> api/tasks/cron"
+
+msgid "current"
+msgstr "моментално"
+
+msgid "custom form"
+msgstr "форма за уредување"
+
+msgid "custom list"
+msgid_plural "custom lists"
+msgstr[0] "прилагодена листа"
+msgstr[1] "прилагодени листи"
+
+msgid "custom list items"
+msgstr "прилагодена листа на ставки"
+
+msgid "delete"
+msgstr "избриши"
+
+msgid "deleted sucessfully"
+msgstr "избришан успешно"
+
+msgid "e.g."
+msgstr "на пр."
+
+msgid "e.g. 051243"
+msgstr "пр. 051243"
+
+msgid "e.g. John Doe, john.doe@osticket.com"
+msgstr "пр. John Doe, john.doe@osticket.com"
+
+msgid "e.g. john.doe@osticket.com"
+msgstr "пр. john.doe@osticket.com"
+
+msgid "email message to send."
+msgstr "Email порака за праќање."
+
+msgid "enable here"
+msgstr "овозможи тука"
+
+msgid "end user"
+msgid_plural "end users"
+msgstr[0] "краен корисник"
+msgstr[1] "крајни корисници"
+
+msgid "end user account"
+msgstr "профилот на крајниот корисник"
+
+msgid "external ID"
+msgstr "надворешно ID"
+
+msgid "failed login attempt(s) allowed before a lock-out is enforced"
+msgstr "број на неуспешни обиди за најавување пред блокирање на корисник"
+
+msgid "fields available where this form is used"
+msgstr "полињата се достапни, таму каде што се користи оваа форма"
+
+msgid "filter"
+msgid_plural "filters"
+msgstr[0] "филтер"
+msgstr[1] "филтри"
+
+msgid "form"
+msgid_plural "forms"
+msgstr[0] "форма"
+msgstr[1] "форми"
+
+msgid "if set"
+msgstr "ако е поставено"
+
+msgid "in %d days"
+msgstr "за %d денови"
+
+msgid "in %d hours"
+msgstr "за %d часови"
+
+msgid "in %d minutes"
+msgstr "за %d минути"
+
+msgid "in %d months"
+msgstr "за %d месеци"
+
+msgid "in %d seconds"
+msgstr "за %d секунди"
+
+msgid "in %d years"
+msgstr "за %d години"
+
+msgid "in a year"
+msgstr "за 1 година"
+
+msgid "in about a minute"
+msgstr "за околу 1 минута"
+
+msgid "in about a month"
+msgstr "за околу 1 месец"
+
+msgid "in about an hour"
+msgstr "за околу 1 час"
+
+msgid "in hours"
+msgstr "во часови"
+
+msgid "includes"
+msgstr "вклучува"
+
+msgid "internal ID"
+msgstr "внатрешно ID"
+
+msgid "john.doe@osticket.com"
+msgstr "john.doe@osticket.com"
+
+msgid "just now"
+msgstr "баш сега"
+
+msgid "log entry"
+msgstr "лог запис"
+
+msgid "message template"
+msgstr "шаблон на пораката"
+
+msgid "minutes"
+msgstr "минути"
+
+msgid "minutes locked out"
+msgstr "време на блокирање во минути"
+
+msgid "missing!"
+msgstr "недостасува!"
+
+msgid "module loaded"
+msgstr "модулот е вчитан"
+
+msgid "now"
+msgstr "сега"
+
+msgid "one API key"
+msgstr "еден API клуч"
+
+msgid "one SLA plan"
+msgstr "еден SLA план"
+
+msgid "one agent"
+msgstr "еден агент"
+
+msgid "one canned response"
+msgstr "еден поврзан одговор"
+
+msgid "one category"
+msgstr "една категорија"
+
+msgid "one custom form"
+msgstr "една прилагодена форма"
+
+msgid "one custom list"
+msgstr "една прилагодена листа"
+
+msgid "one department"
+msgstr "еден оддел"
+
+msgid "one email"
+msgstr "еден емаил"
+
+msgid "one end user"
+msgstr "еден краен корисник"
+
+msgid "one help topic"
+msgstr "еден помошен наслов"
+
+msgid "one log entry"
+msgstr "еден запис во дневникот"
+
+msgid "one organization"
+msgstr "Една организација"
+
+msgid "one plugin"
+msgstr "еден додаток"
+
+msgid "one site page"
+msgstr "една веб страна"
+
+msgid "one team"
+msgstr "Еден тим"
+
+msgid "one template set"
+msgstr "едно множество на шаблони"
+
+msgid "one ticket"
+msgstr "еден тикет"
+
+msgid "one ticket filter"
+msgstr "еден тикет филтер"
+
+msgid "or %s register for an account %s for the best experience on our help desk."
+msgstr "или %s регистрирај се %s за најдобро користење на нашиот систем за техничка поддршка."
+
+msgid "or %s register for an account %s to access all your tickets."
+msgstr "или %s регистрирај се %s за да пристапиш до твоите тикети."
+
+msgid "organizations"
+msgstr "организации"
+
+msgid "osTicket %s"
+msgstr "osTicket %s"
+
+msgid "osTicket :: Admin Control Panel"
+msgstr "osTicket :: Панел за управување со Администраторот"
+
+msgid "osTicket :: Staff Control Panel"
+msgstr "osTicket :: Контролен панел за персонал"
+
+msgid "osTicket Alerts"
+msgstr "osTicket известувања"
+
+msgid "osTicket Basic Installation"
+msgstr "osTicket основна инсталација"
+
+msgid "osTicket Forums"
+msgstr "Форуми на osTicket"
+
+msgid "osTicket Installer"
+msgstr "osTicket инсталација"
+
+msgid "osTicket Team."
+msgstr "Тимот на osTicket."
+
+msgid "osTicket Upgrader"
+msgstr "osTicket надграден"
+
+msgid "osTicket Version"
+msgstr "Верзија на osTicket"
+
+msgid "osTicket installation has been completed successfully."
+msgstr "osTicket инсталацијата беше завршена успешно."
+
+msgid "osTicket installer requires ability to write to the configuration file %s"
+msgstr "Инсталацијата на osTicket бара можност за пишување во конфигурацискиот фајл %s"
+
+msgid "osTicket installer requires ability to write to the configuration file, <b>include/ost-config.php</b>. A template copy is located in the include directory (<b>include/ost-sampleconfig.php</b>)."
+msgstr "На osTicket инсталерот потребни му се пермисии за запишување во конфигурациската датотека, <b>include/ost-config.php</b>. Копија на шаблонот се наоѓа во директориумот (<b>include/ost-sampleconfig.php</b>)."
+
+msgid "osTicket is already installed?"
+msgstr "osTicket e веќе инсталиран?"
+
+msgid "osTicket is having trouble fetching emails from the following mail account"
+msgstr "osTicket има проблеми при превземањето на електронските пораки од следната маил корисничка сметка"
+
+msgid "osTicket requires MySQL %s or later!"
+msgstr "osTicket има потреба од  MySQL %s или понова верзија!"
+
+msgid "osTicket requires table prefix in order to avoid possible table conflicts in a shared database."
+msgstr "osTicket побарува префикс на табелите се со цел да спречи можни конфликити во споделени бази."
+
+msgid "osTicket's base url (FQDN)"
+msgstr "osTicket основно URL (FQDN)"
+
+msgid "per end user"
+msgstr "по краен корисник"
+
+msgid "per page."
+msgstr "по страна."
+
+msgid "period"
+msgstr "период"
+
+msgid "pipe.php only supports local piping - use http -> api/tickets.email"
+msgstr "pipe.php поддржува само локалнен piping - користете http -> api/tickets.email"
+
+msgid "plugin"
+msgid_plural "plugins"
+msgstr[0] "додаток"
+msgstr[1] "додатоци"
+
+msgid "premade response"
+msgid_plural "premade responses"
+msgstr[0] "предефиниран одговор"
+msgstr[1] "предефинирани одговори"
+
+msgid "properties definable for each item"
+msgstr "прилагодени својства за секој елемент"
+
+msgid "recommended for all installations"
+msgstr "препорачано за сите инсталации"
+
+msgid "recommended for plugins and language packs"
+msgstr "препорачано за додатоци и јазични пакети"
+
+msgid "see name expansion"
+msgstr "види го проширеното име"
+
+msgid "selected API key"
+msgid_plural "selected API keys"
+msgstr[0] "избран API клуч"
+msgstr[1] "избрани API клучеви"
+
+msgid "selected SLA plan"
+msgid_plural "selected SLA plans"
+msgstr[0] "одбран SLA план"
+msgstr[1] "одбрани SLA планови"
+
+msgid "selected agent"
+msgid_plural "selected agents"
+msgstr[0] "одбраниот агент"
+msgstr[1] "одбраниот агент"
+
+msgid "selected ban rule"
+msgid_plural "selected ban rules"
+msgstr[0] "избрано правило за блокирање"
+msgstr[1] "избрани правила за блокирање"
+
+msgid "selected canned response"
+msgid_plural "selected canned responses"
+msgstr[0] "избран предефиниран одговор"
+msgstr[1] "избрани предефинирани одговори"
+
+msgid "selected category"
+msgid_plural "selected categories"
+msgstr[0] "избрана категорија"
+msgstr[1] "избрани категории"
+
+msgid "selected custom form"
+msgid_plural "selected custom forms"
+msgstr[0] "избрана прилагодена форма"
+msgstr[1] "избрани прилагодени форми"
+
+msgid "selected custom list"
+msgid_plural "selected custom lists"
+msgstr[0] "избрана прилагодена листа"
+msgstr[1] "избрани прилагодени листи"
+
+msgid "selected department"
+msgid_plural "selected departments"
+msgstr[0] "Одбран оддел"
+msgstr[1] "Одбрани оддели"
+
+msgid "selected email"
+msgid_plural "selected emails"
+msgstr[0] "избрана емаил порака"
+msgstr[1] "избрани емаил пораки"
+
+msgid "selected end user"
+msgid_plural "selected end users"
+msgstr[0] "одберен е крајниот корисник"
+msgstr[1] "одберани се крајните корисници"
+
+msgid "selected filter"
+msgid_plural "selected filters"
+msgstr[0] "избран филтер"
+msgstr[1] "избрани филтри"
+
+msgid "selected help topic"
+msgid_plural "selected help topics"
+msgstr[0] "Избрана тема за поддршка"
+msgstr[1] "Избрани теми за поддршка"
+
+msgid "selected log entry"
+msgid_plural "selected log entries"
+msgstr[0] "избери запис од дневникот"
+msgstr[1] "избери запис од дневникот/дневниците"
+
+msgid "selected plugin"
+msgid_plural "selected plugins"
+msgstr[0] "избран додаток"
+msgstr[1] "избрани додатоци"
+
+msgid "selected site page"
+msgid_plural "selected site pages"
+msgstr[0] "избери страница на сајтот"
+msgstr[1] "избери страници на сајтот"
+
+msgid "selected team"
+msgid_plural "selected teams"
+msgstr[0] "избран тим"
+msgstr[1] "избрани тимови"
+
+msgid "selected template set"
+msgid_plural "selected template sets"
+msgstr[0] "добери множество на шаблони"
+msgstr[1] "добери множество на шаблони"
+
+msgid "selected ticket"
+msgid_plural "selected tickets"
+msgstr[0] "избран тикет"
+msgstr[1] "избрани тикети"
+
+msgid "selected ticket filter"
+msgid_plural "selected ticket filters"
+msgstr[0] "одберете филтер на тикетот"
+msgstr[1] "одберете филтер на тикетот/тикетите"
+
+msgid "selected user"
+msgid_plural "selected users"
+msgstr[0] "избран корисник"
+msgstr[1] "избран корисник"
+
+msgid "show %s records"
+msgstr "прикажување на %s записи"
+
+msgid "sign in here"
+msgstr "најави се овде"
+
+msgid "site page"
+msgid_plural "site pages"
+msgstr[0] "страница на сајтот"
+msgstr[1] "страници на сајтот"
+
+msgid "status"
+msgstr "статус"
+
+msgid "system default"
+msgstr "стандардно за системот"
+
+msgid "template"
+msgid_plural "templates"
+msgstr[0] "шаблон"
+msgstr[1] "шаблони"
+
+msgid "template set"
+msgstr "множество на шаблони"
+
+msgid "the agent"
+msgstr "агентот"
+
+msgid "the team"
+msgstr "тимот"
+
+msgid "this API key"
+msgstr "овој API клуч"
+
+msgid "this FAQ article"
+msgstr "оваа ЧПП статија"
+
+msgid "this SLA plan"
+msgstr "овој SLA план"
+
+msgid "this agent"
+msgstr "овој агент"
+
+msgid "this ban rule"
+msgstr "ова правило за казнување"
+
+msgid "this canned response"
+msgstr "овој предефиниран одговор"
+
+msgid "this category"
+msgstr "оваа категорија"
+
+msgid "this custom form"
+msgstr "оваа прилагодена форма"
+
+msgid "this custom list"
+msgstr "оваа прилагодена листа"
+
+msgid "this department"
+msgstr "овој оддел"
+
+msgid "this email"
+msgstr "овој емаил"
+
+msgid "this end user"
+msgstr "овој краен корисник"
+
+msgid "this help topic"
+msgstr "оваа тема за поддршка"
+
+msgid "this message template"
+msgstr "овој шаблон на порака"
+
+msgid "this site page"
+msgstr "оваа страница"
+
+msgid "this task"
+msgstr "оваа задача"
+
+msgid "this team"
+msgstr "овој тим"
+
+msgid "this template"
+msgstr "овој шаблон"
+
+msgid "this template set"
+msgstr "ова множество на шаблони"
+
+msgid "this ticket"
+msgstr "овој тикет"
+
+msgid "this ticket filter"
+msgstr "овој тикет филтер"
+
+msgid "ticket filter"
+msgstr "тикет филтер"
+
+msgid "to an Agent"
+msgstr "до агент"
+
+msgid "to archive/delete tickets"
+msgstr "за архивирање/бришење на тикет"
+
+msgid "to create tickets"
+msgstr "за да направите тикет"
+
+msgid "to mass manage tickets"
+msgstr "за масовно управување на тикетите"
+
+msgid "to reopen tickets"
+msgstr "за повторно отворање на тикет"
+
+msgid "to resolve/close tickets"
+msgstr "за решавање/затворање на тикет"
+
+msgid "transferred"
+msgstr "префрлена"
+
+msgid "users"
+msgstr "корисници"
+
+msgid "vacation"
+msgstr "одмор"
+
+msgid "via %s"
+msgstr "преку %s"
+
+msgid "yesterday"
+msgstr "вчера"
+
+msgid "you"
+msgstr "ти"
+
+msgctxt "action-button"
+msgid "Open"
+msgstr "Отворен"
+
+msgctxt "queue-name"
+msgid "Open"
+msgstr "Отворен"
+
+msgctxt "ticket state action"
+msgid "Archive"
+msgstr "Архивирај"
+
+msgctxt "ticket state action"
+msgid "Close"
+msgstr "Затвори"
+
+msgctxt "ticket state action"
+msgid "Delete"
+msgstr "Избриши"
+
+msgctxt "ticket state action"
+msgid "Open"
+msgstr "Отворен"
+
+msgctxt "ticket state name"
+msgid "Archived"
+msgstr "Архивирани"
+
+msgctxt "ticket state name"
+msgid "Closed"
+msgstr "Затворен"
+
+msgctxt "ticket state name"
+msgid "Deleted"
+msgstr "Избришани"
+
+msgctxt "ticket state name"
+msgid "Open"
+msgstr "Отворен"

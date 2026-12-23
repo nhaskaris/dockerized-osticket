@@ -1,0 +1,44 @@
+#Email template: assigned.alert.yaml
+#Sent to staff members when a ticket is assigned to them. Tickets can be
+#assigned automatically by the system or manually by another staff member.
+#Use %{assigner} to distinguish who made the assignment.
+---
+notes: |
+  Munkatársnak küldve, mikor hozzárendelnek egy jegyet. A jegyek vagy automatikusan a rendszer által, vagy manuálisan egy munkatárs által rendelhetőek valakihez. Használja a %{assigner} változót hogy meg lehessen határozni a hozzárendelőt.
+subject: |
+  Hozzád rendelt jegyek
+body: |
+  <h3><strong>Tisztelt %{assignee.name.first}!</strong></h3>!
+  %{assigner.name.short} a <a href="%{ticket.staff_link}">#%{ticket.number}</a> számú
+  jegyet hozzád rendelte.
+  <br>
+  <br>
+  <table>
+  <tbody>
+  <tr>
+      <td>
+           <strong>Feladó</strong>:
+      </td>
+      <td>
+           %{ticket.name} &lt;%{ticket.email}&gt;
+      </td>
+  </tr>
+  <tr>
+      <td>
+           <strong>Tárgy</strong>:
+      </td>
+      <td>
+           %{ticket.subject}
+      </td>
+  </tr>
+  </tbody>
+  </table>
+  <br>
+  %{comments}
+  <br>
+  <br>
+  <hr>
+  <div>A jegy megtekintéséhez/megválaszolásához, kérjük, <a
+  href="%{ticket.staff_link}"><span style="color: rgb(84, 141, 212);"
+  >jelentkezzen be</span></a> a rendszerbe.</div>
+  <em style="font-size: small; ">Üdvözlettel</em>

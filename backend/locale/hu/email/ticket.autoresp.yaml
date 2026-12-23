@@ -1,0 +1,24 @@
+#Email template: ticket.autoresp.yaml
+#Sent to a user when a new ticket is created
+---
+notes: |
+  Felhasználónak küldve új hibajegy létrehozásakor
+subject: |
+  Támogatási hibajegy megnyitva [#%{ticket.number}]
+body: |
+  <h3><strong>Tisztelt %{recipient.name.first}!</strong></h3>
+  <p>
+  Kérése a #%{ticket.number} számú jegyen létrejött.
+  A lehető leghamarabb munkatársunk felveszi Önnel a kapcsolatot.
+  Ügyének állapotát
+  <a href="%{recipient.ticket_link}">online nyomon tudja követni</a>.
+  </p>
+  <br>
+  <div style="color: rgb(127, 127, 127)">
+  %{company.name},
+  <br>
+  %{signature}
+  </div>
+  <hr>
+  <div style="color: rgb(127, 127, 127); font-size: small; "><em>További megjegyzés vagy információ esetén, kérjük, jelen emailre válaszoljon vagy <a href="%{recipient.ticket_link}"><span
+  style="color: rgb(84, 141, 212);" >jelentkezzen be</span></a> a rendszerben.</em></div>

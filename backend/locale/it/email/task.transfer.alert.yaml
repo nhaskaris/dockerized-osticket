@@ -1,0 +1,28 @@
+#Email template: task.transfer.alert.yaml
+#Sent to agents when a task is transfered to their department.
+---
+notes: |
+  Inviato agli operatori quanto un'attività viene trasferita a un reparto di
+  cui sono membri.
+subject: |
+  Trasferimento attività n°%{task.number} - %{task.dept.name}
+body: |
+  <h3>Buongiorno %{recipient.name},</h3>
+  <strong>%{staff.name.short}</strong> ha trasferito
+  l'attività <a href="%{task.staff_link}">n°%{task.number}</a>
+  al reparto %{task.dept.name}
+  <br>
+  <br>
+  <blockquote>
+      %{comments}
+  </blockquote>
+  <hr>
+  <div>Per visualizzare o rispondere all'attività, <a
+  href="%{task.staff_link}">accedi</a> al sistema di supporto.
+  </div>
+  <em style="font-size: small; ">Il tuo sistema di supporto
+  clienti</em>
+  <br>
+  <a href="https://osticket.com/"><img width="126" height="19"
+      alt="Con tecnologia osTicket" style="width: 126px;"
+      src="cid:b56944cb4722cc5cda9d1e23a3ea7fbc"/></a>

@@ -1,0 +1,46 @@
+#Email template: ticket.alert.yaml
+#Sent to a staff member when a new ticket is created in the system. This
+#applies to tickets created via email, the web portal, or the api.
+---
+notes: |
+  د کارمندانو غړي ته لیږل کیږي کله چې په سیسټم کې نوی ټکټ رامینځته شي. دا
+  د بریښنالیک ، ویب پورټل ، یا API( application programming interface) له لارې رامینځته شوي ټکټونو باندې پلي کیږي.
+subject: |
+  د نوي ټکټ خبرتیا
+body: |
+  <h2>سلام %{recipient.name},</h2>
+  نوی ټکټ #%{ticket.number} جوړ شو
+  <br>
+  <br>
+  <میز>
+  <tbody>
+  <tr>
+       <td>
+           له <strong>څخه</strong>:
+       </td>
+       <td>
+           %{ticket.name} &lt;%{ticket.email}&gt;
+       </td>
+  </tr>
+  <tr>
+       <td>
+           <strong>ډیپارټمنټ</strong>:
+       </td>
+       <td>
+           %{ticket.dept.name}
+       </td>
+  </tr>
+  </tbody>
+  </table>
+  <br>
+  %{message}
+  <br>
+  <br>
+  <hr>
+  <div>ټیکټ ته د لیدلو یا ځواب ورکولو لپاره، مهرباني وکړئ <a
+  href="%{ticket.staff_link}">ننوتل</a> د ملاتړ ټکټ سیسټم ته</div>
+  <em style="font-size: small">ستاسو دوستانه پیرودونکي ملاتړ سیسټم</em>
+  <br>
+  <a href="https://osticket.com/"><img width="126" height="19"
+       style="width: 126px; " alt="د osTicket لخوا ځواکمن شوی"
+       src="cid:b56944cb4722cc5cda9d1e23a3ea7fbc"/></a>

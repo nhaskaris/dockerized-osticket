@@ -1,0 +1,48 @@
+#Email template: task.activity.alert.yaml
+#Sent to agents when a new note/message is posted to a task.
+#This can occur if a collaborator or an agent responds to an email from the
+#system or visits the web portal and posts a new message there.
+---
+notes: |
+  Trimis agenților atunci când un nou mesaj / notă este postat la o sarcină. Acesta poate
+  apare dacă un colaborator sau un agent răspunde la un e-mail de la sistem
+  sau vizitează portalul web și trimite un mesaj nou acolo.
+subject: |
+  Activitatea Task-ului [#%{task.number}] - %{activity.title}
+body: |
+  <h3><strong>Salut %{assignee.name.first},</strong></h3>
+  Tichetul <a href="%{ticket.staff_link}">#%{ticket.number}</a> ti-a fost atribuit de %{assigner.name.short}
+  <br>
+  <br>
+  <table>
+  <tbody>
+  <tr>
+   <td>
+   <strong>De la</strong>:
+   </td>
+   <td>
+   %{ticket.name} &lt;%{ticket.email}&gt;
+   </td>
+  </tr>
+  <tr>
+   <td>
+   <strong>Subiect</strong>:
+   </td>
+   <td>
+   %{ticket.subject}
+   </td>
+  </tr>
+  </tbody>
+  </table>
+  <br>
+  %{comments}
+  <br>
+  <br>
+  <hr>
+  <div>Pentru a vizualiza/raspunde la acest tichet, te rugam <a
+  href="%{ticket.staff_link}"><span style="color: rgb(84, 141, 212);"
+  >logheaza-te</span></a> la centrul de suport tehnic.</div>
+  <em style="font-size: small; ">Cu respect, din partea centului de suport tehnic</em>
+  <br>
+  <img src="cid:b56944cb4722cc5cda9d1e23a3ea7fbc"
+  alt="Powered by osTicket" width="126" height="19" style="width: 126px;">

@@ -1,0 +1,32 @@
+#Email template: task.overdue.alert.yaml
+#Sent to agents when a tasks transitions to overdue in the system.
+#Overdue tasks occur based on set due-date.
+---
+notes: |
+  اجنټانو ته لیږل کیږي کله چې یو کار په سیسټم کې ډیر وخت ته لیږدول کیږي.
+  د ټاکل شوې نیټې پراساس اوږد شوي دندې ترسره کیږي.
+subject: |
+  د سټیل ټاسک خبرتیا
+body: |
+  <h3><strong>سلام </strong>,</h3>%{recipient.name}
+  یوه دنده، <a href="%{task.staff_link}">#%{task.number}</a> دی
+  په جدي توګه ځنډول شوی.
+  <br>
+  <br>
+  موږ ټول باید سخت کار وکړو ترڅو تضمین کړو چې ټولې دندې ترسره کیږي
+  په وخت سره حل شي.
+  <br>
+  <br>
+  لاسلیک شوی،<br>
+  %{task.dept.manager.name}
+  <hr>
+  <div> دندې ته د لیدلو یا ځواب ورکولو لپاره، مهرباني وکړئ <a
+  href="%{task.staff_link}"><span style="color: rgb(84, 141, 212);"
+  >ننوتل</span></a> د ملاتړ سیسټم ته. تاسو دا ترلاسه کوئ
+  خبرتیا ځکه چې دنده په مستقیم ډول تاسو یا یوې ډلې ته سپارل شوې ده
+  هغه څانګه چې تاسو یې غړی یاست.</div>
+  <em style="font-size: small">ستاسو دوستانه <span style="font-size: smaller"
+  >(که څه هم د محدود صبر سره)</span> د پیرودونکي ملاتړ
+  سیسټم</em><br>
+  <img src="cid:b56944cb4722cc5cda9d1e23a3ea7fbc" height="19"
+       alt="د osTicket لخوا ځواکمن شوی" width="126" style="width: 126px;">

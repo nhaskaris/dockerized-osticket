@@ -1,0 +1,16 @@
+#Email template: ticket.overlimit.yaml
+#Sent to users when they have exceeded the maximum open ticket limit. The
+#limit is configurable in the Admin Panel, and is defined by the number of
+#tickets open by a particular email address.
+---
+notes: |
+  Felhasználóknak küldve, mikor elérik a nyitott jegyek maximális számát. Ez a szám az Admin felületen adható meg és a nyitott jegyek számát határozza meg az egyes email címekhez.
+subject: |
+  Elérte a maximális nyitott jegyek számát
+body: |
+  <h3><strong>Tisztelt %{ticket.name.first}!</strong></h3>
+  Elérte a maximálisan nyitható jegyek számát. Ahhoz, hogy új jegyet küldjön be, egy folyamatban lévő jegyet le kell zárni. Egy nyitott jegy állapotának frissítéséhez vagy megjegyzéséhez egyszerűen <a
+  href="%{url}/tickets.php?e=%{ticket.email}">lépjen be az online ügyfélszolgálatra</a>.
+  <br>
+  <br>
+  Üdvözlettel

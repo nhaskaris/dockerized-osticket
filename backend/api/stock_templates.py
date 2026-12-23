@@ -6,7 +6,8 @@ from pathlib import Path
 
 from django.conf import settings
 
-from .translations import pack_for, phar_member
+from .i18n.phar import phar_member
+from .translations import pack_for
 
 BLOCK = re.compile(r"^(\w+):[ \t]*\|[ \t]*\n((?:(?:[ \t]+[^\n]*)?\n)*)", re.M)
 

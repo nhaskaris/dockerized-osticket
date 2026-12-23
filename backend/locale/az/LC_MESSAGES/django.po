@@ -1,0 +1,4743 @@
+msgid ""
+msgstr "Language: az\nContent-Type: text/plain; charset=UTF-8\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "\"1\" is recommended if AJAX is not working"
+msgstr "Əgər AJAX işləməsə \"1\" tövsiyə olunur"
+
+msgid "%1$d - %2$d of %3$d"
+msgstr "%1$d - %2$d %3$d-dan"
+
+msgid "%1$d consecutive errors. Maximum of %2$d allowed"
+msgstr "%1$d ardıcıl xətalar. %2$d maksimumu qəbul olunub"
+
+msgid "%1$d of %2$d %3$s status changed to %4$s"
+msgstr "%1$d-ın %2$d %3$s statusu %4$s-a dəyişdirildi"
+
+msgid "%1$d of %2$d selected tickets"
+msgstr "%2$d-un %1$d seçilmiş sorğuları"
+
+msgid "%1$s (%2$s) logged in [%3$s]"
+msgstr "%1$s (%2$s) daxil olunub [%3$s]"
+
+msgid "%1$s Ticket #%2$s"
+msgstr "%1$s Sorğu #%2$s"
+
+msgid "%1$s: Invalid data: %2$s"
+msgstr "%1$s: Yanlış məlumat: %2$s"
+
+msgid "%d Closed Ticket"
+msgid_plural "%d Closed Tickets"
+msgstr[0] "%d bağlı sorğu"
+msgstr[1] "%d bağlı sorğular"
+
+msgid "%d FAQs matched your search criteria."
+msgstr "%d FAQ sizin axtarış kriteriyalarınıza uyğun gəlir."
+
+msgid "%d Open Ticket"
+msgid_plural "%d Open Tickets"
+msgstr[0] "%d açıq sorğu"
+msgstr[1] "%d açıq sorğular"
+
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] "%d dəqiqə"
+msgstr[1] "%d dəqiqə"
+
+msgid "%s &mdash; Organization"
+msgstr "%s &mdash; Təşkilat"
+
+msgid "%s (%d hours - %s)"
+msgstr "%s (%d saat - %s)"
+
+msgid "%s - Relax!"
+msgstr "% s - istirahət edin!"
+
+msgid "%s - access link sent to your email!"
+msgstr "%s - giriş linki e-poçtunuza göndərildi!"
+
+msgid "%s Note"
+msgstr "%s Qeyd"
+
+msgid "%s Tickets"
+msgstr "%s sorğular"
+
+msgid "%s added as a collaborator"
+msgstr "%s əməkdaş kimi əlavə olundu"
+
+msgid "%s does not have any tickets"
+msgstr "%s heç bir sorğusu yoxdur"
+
+msgid "%s is a required field"
+msgstr "%s tələb olunan sahə"
+
+msgid "%s is already a collaborator"
+msgstr "%s artıq əməkdaşdır"
+
+msgid "%s is required"
+msgstr "%s lazımdır"
+
+msgid "%s logged in [%s], via %s"
+msgstr "%s daxil olunub [%s], %s vasitəsilə"
+
+msgid "%s logged out [%s]"
+msgstr "%s çıxdı [%s]"
+
+msgid "%s or later"
+msgstr "%s və ya sonra"
+
+msgid "%s status changed to %s"
+msgstr "%s statusu %s dəyişdirildi"
+
+msgid "%s: %s: Field not defined"
+msgstr "%s: %s: Sahə müəyyən deyil"
+
+msgid "%s: Call to non-existing function"
+msgstr "%s: mövcud olmayan funksiyaya çağırış"
+
+msgid "%s: Call to undefined function"
+msgstr "%s: Qeyri-müəyyən funksiya çağırışı"
+
+msgid "%s: Field must have `variable` set to be imported"
+msgstr "%s: İdxal olunma üçün sahədə `dəyişkən` olmalıdır"
+
+msgid "%s: Poorly encoded base64 data"
+msgstr "%s: pis kodlaşdırılmış baza64 məlumatı"
+
+msgid "%s: Reverse does not specify any constraints"
+msgstr "%s: Tərsi hər hansı məhdudiyyəti müəyyən etmir"
+
+msgid "%s: Unable to process cleanup file"
+msgstr "%s: fayl təmizlənməsini həyata keçirtmək mümkün deyil"
+
+msgid "%s: Unable to retrieve template"
+msgstr "%s: Şablon əldə etmək mümkün deyil"
+
+msgid "%s: Unexpected data received in API request"
+msgstr "%s: API təklifində gözlənilməyən məlumat alındı"
+
+msgid "%s: Unknown or invalid ID."
+msgstr "%s: Naməlum və ya yanlış ID."
+
+msgid "(0 to disable)"
+msgstr "(deaktiv etmək üçün 0)"
+
+msgid "(Default)"
+msgstr "(Cari)"
+
+msgid "(Enter a key). Value selected from the list initially"
+msgstr "(Açar daxil edin). İlkin siyahıdan seçilmiş dəyər"
+
+msgid "(Latest)"
+msgstr "(sonuncu)"
+
+msgid "(Override global setting)"
+msgstr "(Qlobal tənzimləmənin üstündən keçmək)"
+
+msgid "(chars)"
+msgstr "(simvollar)"
+
+msgid "(disabled)"
+msgstr "(deaktiv edildi)"
+
+msgid "(enabled by default)"
+msgstr "(cari olaraq aktiv edilib)"
+
+msgid "(in-use)"
+msgstr "(istifadə olunur)"
+
+msgid "(internal)"
+msgstr "(daxili)"
+
+msgid "(optional)"
+msgstr "(ixtiyari)"
+
+msgid "(publish)"
+msgstr "(yayımlamaq)"
+
+msgid "(retired)"
+msgstr "(ayrı)"
+
+msgid "(root)"
+msgstr "(kök)"
+
+msgid "(rows)"
+msgstr "(sıralar)"
+
+msgid "(truncated)"
+msgstr "(qısaldılıb)"
+
+msgid "(type not set)"
+msgstr "(tip quraşdırılmayıb)"
+
+msgid "-- As Entered --"
+msgstr "--daxil edilmiş kimi--"
+
+msgid "<strong>Disable</strong> new ticket auto-response"
+msgstr "Yeni sorğu avtocavabını <strong>deaktiv etmək</strong>"
+
+msgid "<strong>Disable</strong> overdue alerts notices."
+msgstr "Vaxt bitməsi xəbərdarlığını <strong>deaktiv etmək</strong>."
+
+msgid "<strong>Stop</strong> processing further on match!"
+msgstr "Növbəti uyğunlaşmalarda prosesi <strong>dayandırmaq</strong>!"
+
+msgid "A collaborator"
+msgstr "Əməkdaş"
+
+msgid "A confirmation email has been sent"
+msgstr "Təsdiq e-poçtu göndərildi"
+
+msgid "A one-time notice sent, if enabled, when user has reached the maximum allowed open tickets."
+msgstr "Əgər aktivdirsə, istifadəçi sorğu açma limitinə çatanda bir dəfə xəbərdarlıq göndərilir."
+
+msgid "A page currently in-use CANNOT be disabled!"
+msgstr "Hazırda istifadə olunan səhifə deaktiv edilə BİLMƏZ!"
+
+msgid "API"
+msgstr "API"
+
+msgid "API Calls"
+msgstr "API zəngləri"
+
+msgid "API Error"
+msgstr "API xətası"
+
+msgid "API Key"
+msgstr "API açarı"
+
+msgid "API Key is auto-generated. Delete and re-add to change the key."
+msgstr "API açarı avtomatik yaranır. Açarı dəyişmək üçün silin və yenidən əlavə edin."
+
+msgid "API Keys"
+msgstr "API açarları"
+
+msgid "API key not authorized"
+msgstr "API açarına icazə verilmir"
+
+msgid "API key not found/active or source IP not authorized"
+msgstr "API açarı tapılmadı/aktiv edilmədi və ya IP-in mənbəyinə icazə yoxdur"
+
+msgid "Abbrev"
+msgstr "İxtisarlamaq"
+
+msgid "About this osTicket Installation"
+msgstr "Bu osTicket quraşdırması haqda"
+
+msgid "Accept All Emails"
+msgstr "Bütün e-poçtları qəbul edin"
+
+msgid "Accept Email Collaborators"
+msgstr "E-poçt əməkdaşları qəbul edin"
+
+msgid "Accept email from unknown Users"
+msgstr "Naməlum istifadəçilərdən e-poçt qəbul etmək"
+
+msgid "Access"
+msgstr "Giriş"
+
+msgid "Access Credentials"
+msgstr "Giriş üçün məlumatlar"
+
+msgid "Access Denied"
+msgstr "Giriş bağlıdır"
+
+msgid "Access Denied. Contact your help desk administrator to have an account registered for you"
+msgstr "Giriş qadağandır. Sizin üçün hesab qeydiyyatdan keçirtməsi üçün help desk administratorunuzla əlaqə saxlayın."
+
+msgid "Access Denied. Possibly invalid ticket ID"
+msgstr "Giriş qadağandır. Ola bilsin ki, sorğu ID yanlışdır"
+
+msgid "Access denied"
+msgstr "Giriş bağlıdır"
+
+msgid "Account Access"
+msgstr "Hesab girişi"
+
+msgid "Account Confirmed Page"
+msgstr "Hesab təsdiqlənmə səhifəsi"
+
+msgid "Account Flags"
+msgstr "Hesab işarələri"
+
+msgid "Account Manager"
+msgstr "Hesab idarəedicisi"
+
+msgid "Account Registration"
+msgstr "Hesab qeydiyyatdan keçirtmək"
+
+msgid "Account Type"
+msgstr "Hesab tipi"
+
+msgid "Account confirmation required"
+msgstr "Hesab təsdiqi tələb olunur"
+
+msgid "Account is administratively locked"
+msgstr "Hesab administrativ şəkildə kilidlidir"
+
+msgid "Active"
+msgstr "Aktiv"
+
+msgid "Active (Registered)"
+msgstr "Aktiv (qeydiyyatlı)"
+
+msgid "Add"
+msgstr "Əlavə etmək"
+
+msgid "Add Collaborator"
+msgstr "Əməkdaş əlavə etmək"
+
+msgid "Add FAQ"
+msgstr "FAQ əlavə etmək"
+
+msgid "Add Filter"
+msgstr "Filter əlavə etmək"
+
+msgid "Add Form"
+msgstr "Form əlavə etmək"
+
+msgid "Add Key"
+msgstr "Açar əlavə etmək"
+
+msgid "Add List"
+msgstr "Siyahı əlavə etmək"
+
+msgid "Add New API Key"
+msgstr "Yeni API açarı əlavə etmək"
+
+msgid "Add New Agent"
+msgstr "Yeni agent əlavə et"
+
+msgid "Add New Canned Response"
+msgstr "Yeni hazır cavab əlavə etmək"
+
+msgid "Add New Category"
+msgstr "Yeni kateqoriya əlavə etmək"
+
+msgid "Add New Custom Form"
+msgstr "Yeni xüsusi form əlavə etmək"
+
+msgid "Add New Custom List"
+msgstr "Yeni xüsusi siyahı əlavə etmək"
+
+msgid "Add New Department"
+msgstr "Yeni şöbə əlavə etmək"
+
+msgid "Add New Email"
+msgstr "Yeni e-poçt əlavə etmək"
+
+msgid "Add New Email Address to Ban List"
+msgstr "Ban siyahısına yeni e-poçt ünvanı əlavə etmək"
+
+msgid "Add New FAQ"
+msgstr "Yeni FAQ əlavə etmək"
+
+msgid "Add New Filter"
+msgstr "Yeni filter əlavə etmək"
+
+msgid "Add New Help Topic"
+msgstr "Yeni kömək mövzusu əlavə etmək"
+
+msgid "Add New Organization"
+msgstr "Yeni təşkilat əlavə edin"
+
+msgid "Add New Page"
+msgstr "Yeni səhifə əlavə etmək"
+
+msgid "Add New Plugin"
+msgstr "Yeni plagin əlavə etmək"
+
+msgid "Add New Response"
+msgstr "Yeni cavab əlavə etmək"
+
+msgid "Add New SLA Plan"
+msgstr "Yeni SLA plan əlavə etmək"
+
+msgid "Add New Sequence"
+msgstr "Yeni ardıcıllıq əlavə etmək"
+
+msgid "Add New Team"
+msgstr "Yeni komanda əlavə etmək"
+
+msgid "Add New Template"
+msgstr "Yeni şablon əlavə etmək"
+
+msgid "Add New Template Set"
+msgstr "Yeni şablon quraşdırması əlavə etmək"
+
+msgid "Add New User"
+msgstr "Yeni istifadəçi əlavə et"
+
+msgid "Add Organization"
+msgstr "Təşkilat əlavə etmək"
+
+msgid "Add Page"
+msgstr "Səhifə əlavə etmək"
+
+msgid "Add Plan"
+msgstr "Plan əlavə etmək"
+
+msgid "Add Response"
+msgstr "Cavab əlavə etmək"
+
+msgid "Add Template"
+msgstr "Şablon əlavə etmək"
+
+msgid "Add Topic"
+msgstr "Mövzu əlavə etmək"
+
+msgid "Add User"
+msgstr "İstifadəçi əlavə et"
+
+msgid "Add a form"
+msgstr "Form əlavə etmək"
+
+msgid "Add a separate field for the extension"
+msgstr "Daxili nömrə üçün ayrıca sahə əlavə etmək"
+
+msgid "Add new custom form section"
+msgstr "Yeni xüsusi form bölməsi əlavə etmək"
+
+msgid "Add to Organization"
+msgstr "Təşkilata əlavə etmək"
+
+msgid "Add to all tickets from this organization"
+msgstr "Bütün sorğulara bu təşkilatdan əlavə etmək"
+
+msgid "Additional File Type Filters"
+msgstr "Əlavə fayl tipi filterləri"
+
+msgid "Addressee (To and Cc)"
+msgstr "Mesajı alan (To və CC)"
+
+msgid "Admin"
+msgstr "Admin"
+
+msgid "Admin Dashboard"
+msgstr "Admin idarə lövhəsi"
+
+msgid "Admin Email"
+msgstr "Admin e-poçtu"
+
+msgid "Admin Notes"
+msgstr "Adminin qeydləri"
+
+msgid "Admin Panel"
+msgstr "Admin panel"
+
+msgid "Admin's Email Address"
+msgstr "Adminin e-poçt ünvanı"
+
+msgid "Administratively Locked"
+msgstr "İdarəçi kilidi"
+
+msgid "Advanced"
+msgstr "Ətraflı"
+
+msgid "Advanced Search"
+msgstr "Ətraflı axtarış"
+
+msgid "After %d month"
+msgid_plural "After %d months"
+msgstr[0] "%d ay sonra"
+msgstr[1] "%d ay sonra"
+
+msgid "Agent"
+msgstr "Agent"
+
+msgid "Agent Assigned"
+msgstr "Agent təyin olundu"
+
+msgid "Agent Dashboard"
+msgstr "Agent idarə lövhəsi"
+
+msgid "Agent Directory"
+msgstr "Agent rəhbərliyi"
+
+msgid "Agent Excessive Logins"
+msgstr "Agentin həddən artıq girişi"
+
+msgid "Agent Identity Masking"
+msgstr "Agent anonimliyi"
+
+msgid "Agent Login"
+msgstr "Agent girişi"
+
+msgid "Agent Maximum File Size"
+msgstr "Agent maksimum fayl ölçüsü"
+
+msgid "Agent Panel"
+msgstr "Agent Panel"
+
+msgid "Agent Password Reset"
+msgstr "Agent şifrə sıfırlaması"
+
+msgid "Agent Session Timeout"
+msgstr "Agent seansı vaxtının bitməsi"
+
+msgid "Agent Welcome Email"
+msgstr "Agenti salamlama e-poçtu"
+
+msgid "Agent assigning the ticket"
+msgstr "Sorğunu təyin edən agent"
+
+msgid "Agent logout"
+msgstr "Agent çıxışı"
+
+msgid "Agent's ticket view link"
+msgstr "Agentin sorğusunun linki"
+
+msgid "Agents"
+msgstr "Agentlər"
+
+msgid "Agents (%d)"
+msgstr "Agentlər (%d)"
+
+msgid "Alert"
+msgstr "Xəbərdarlıq"
+
+msgid "Alert sent to agents on stale or overdue tickets."
+msgstr "Köhnə və ya vaxtı bitmiş sorğularla bağlı agentlərə göndərilən siqnal."
+
+msgid "Alert sent to agents on ticket assignment."
+msgstr "Sorğu təyin olunduqda agentlərə göndərilən siqnal."
+
+msgid "Alert sent to agents on ticket transfer."
+msgstr "Sorğu transferində agentlərə göndərilən siqnal."
+
+msgid "Alert sent to agents, if enabled, on new ticket."
+msgstr "Əgər aktivdirsə, yeni sorğu haqda agentlərə siqnal göndərilir."
+
+msgid "Alert sent to agents, if enabled, when user replies to an existing ticket."
+msgstr "Aktivdirsə, istifadəçi mövcud sorğuya cavab verəndə agentlərə siqnal göndərilir."
+
+msgid "Alerts and Notices"
+msgstr "Siqnallar və xəbərdarlıqlar"
+
+msgid "All"
+msgstr "Hamısı"
+
+msgid "All Categories"
+msgstr "Bütün kateqoriyalar"
+
+msgid "All Departments"
+msgstr "Bütün şöbələr"
+
+msgid "All Help Topics"
+msgstr "Bütün kömək mövzuları"
+
+msgid "All Teams"
+msgstr "Komandaların hamısı"
+
+msgid "All Tickets"
+msgstr "Bütün sorğular"
+
+msgid "All logs"
+msgstr "Bütün girişlər"
+
+msgid "Allow Future Dates"
+msgstr "Gələcək tarixləri qəbul etmək"
+
+msgid "Allow HTML input in this box"
+msgstr "Bu sahəyə HTML daxil edilməsinə icazə"
+
+msgid "Allow Password Resets"
+msgstr "Şifrələrin sıfırlanmasına icazə vermək"
+
+msgid "Allow Reopen"
+msgstr "Yenidən açmağa icazə"
+
+msgid "Allow entries into the future"
+msgstr "Gələcəkdə daxil edilənləri qəbul etmək"
+
+msgid "Allow multiple selections"
+msgstr "Çoxlu seçimə icazə"
+
+msgid "Allow tickets on this status to be reopened by end users"
+msgstr "Son istifadəçilər tərəfindən sorğuların bu statusda yenidən açılmasına icazə vermək"
+
+msgid "Alphabetical"
+msgstr "Əlifba sırası ilə"
+
+msgid "Alphabetical (Reversed)"
+msgstr "Əlifba sırası ilə (tərsinə)"
+
+msgid "Alphabetically"
+msgstr "Əlifba sırası ilə"
+
+msgid "Already in use system email"
+msgstr "Sistem e-poçtu artıq istifadə olunur"
+
+msgid "Already in-use as system email"
+msgstr "Sistem e-poçtu kimi istifadədədir"
+
+msgid "An access link will be emailed to you."
+msgstr "Giriş linki e-poçtunuza göndəriləcək."
+
+msgid "Answer"
+msgstr "Cavab"
+
+msgid "Answered"
+msgstr "Cavab verildi"
+
+msgid "Any"
+msgstr "Hər hansı"
+
+msgid "Append"
+msgstr "Əlavə etmək"
+
+msgid "Applications"
+msgstr "Tətbiqetmələr"
+
+msgid "Applied cleanup script %s"
+msgstr "Tətbiq olunan təmizləmə skripti %s"
+
+msgid "Apply"
+msgstr "Müraciət"
+
+msgid "Archive"
+msgstr "Arxiv"
+
+msgid "Archived"
+msgstr "Arxivləşdirildi"
+
+msgid "Are you sure you want to <b>ban</b> %s?"
+msgstr "%s <b>ban etmək</b> istədiyinizə əminsiniz?"
+
+msgid "Are you sure you want to <b>disable</b> %s?"
+msgstr "%s <b>deaktiv etmək</b> istədiyinizə əminsiniz?"
+
+msgid "Are you sure you want to <b>disable</b> (lock) %s?"
+msgstr "%s <b>deaktiv etmək</b> (lock) istədiyinizə əminsiniz?"
+
+msgid "Are you sure you want to <b>enable</b> %s?"
+msgstr "%s <b>aktiv etmək</b> istədiyinizə əminsiniz?"
+
+msgid "Are you sure you want to <b>enable</b> (unlock) %s?"
+msgstr "%s <b>aktiv etmək</b> (unlock) istədiyinizə əminsiniz?"
+
+msgid "Are you sure you want to <b>remove</b> %s from ban list?"
+msgstr "%s ban listdən <b>silmək</b> istədiyinizə əminsiniz?"
+
+msgid "Are you sure you want to <b>unassign</b> ticket from <b>%s</b>?"
+msgstr "Sorğunu <b>%s</b>-dan <b>təyin edilməmiş</b> kimi göstərmək istədiyinizə əminsiniz?"
+
+msgid "Are you sure you want to DELETE %s?"
+msgstr "%s SİLMƏK istədiyinizdən əminsiniz?"
+
+msgid "Are you sure you want to change the user's organization?"
+msgstr "İstifadəçinin təşkilatını dəyişmək istədiyinizə əminsiniz?"
+
+msgid "Are you sure you want to flag the ticket as <b>answered</b>?"
+msgstr "Sorğunu <b>cavablanmış</b> kimi göstərmək istədiyinizə əminsiniz?"
+
+msgid "Are you sure you want to flag the ticket as <b>unanswered</b>?"
+msgstr "Sorğunu <b>cavablanmamış</b> kimi işarələmək istədiyinizə əminsiniz?"
+
+msgid "Are you sure you want to flag the ticket as <font color=\"red\"><b>overdue</b></font>?"
+msgstr "Sorğunu <font color=\"red\"><b>vaxtı bitmiş</b></font> kimi qeyd etmək istədiyinizə əminsiniz?"
+
+msgid "Are you sure you want to leave? Any changes or info you've entered will be discarded!"
+msgstr "Çıxmaq istədiyinizə əminsiniz? Daxil etdiyiniz hər hansı dəyişiklik və ya məlumat ləğv ediləcək!"
+
+msgid "Are you sure you want to make %s <b>private</b> (internal)?"
+msgstr "%s <b>şəxsi</b> (daxili) etmək istədiyinizə əminsiniz?"
+
+msgid "Are you sure you want to make %s <b>public</b>?"
+msgstr "%s <b>ictimailəşdirmək</b> istədiyinizə əminsiniz?"
+
+msgid "Are you sure you want to remove this attachment?"
+msgstr "Bu əlavəni silmək istədiyinizdən əminsiniz?"
+
+msgid "Are you sure you want to send a <b>Password Reset Link</b> to <em> %s </em>?"
+msgstr "<b>Şifrə sıfırlama linkini</b> <em> %s </em> göndərmək istədiyinizə əminsiniz?"
+
+msgid "Are you sure you want to send an <b>Account Activation Link</b> to <em> %s </em>?"
+msgstr "<b>Hesab aktivləşdirmə linkini</b> <em> %s </em>  göndərmək istədiyinizə əminsiniz?"
+
+msgid "Assign"
+msgstr "Təyin etmək"
+
+msgid "Assign To"
+msgstr "Təyin olunub"
+
+msgid "Assign tickets from this organization to the <em>Account Manager</em>"
+msgstr "Bu təşkilatdan <em>hesab idarəçisinə</em> sorğular təyin etmək"
+
+msgid "Assign/transfer comments"
+msgstr "Şərhlərı təyin/transfer edin"
+
+msgid "Assigned"
+msgstr "Təyin edilib"
+
+msgid "Assigned Agent / Team"
+msgstr "Məsuliyyətli Agent / Komanda"
+
+msgid "Assigned Teams"
+msgstr "Təyin edilmiş komandalar"
+
+msgid "Assigned To"
+msgstr "Təyin olunub"
+
+msgid "Assigned/closing agent"
+msgstr "Təyin olunmuş/yekun agent"
+
+msgid "Assigned/closing team"
+msgstr "Təyin olunmuş/yekun komanda"
+
+msgid "Assignment Alert"
+msgstr "Tapşırıq siqnalı"
+
+msgid "Attachment Count"
+msgstr "Əlavə sayı"
+
+msgid "Attachments"
+msgstr "Əlavələr"
+
+msgid "Attachments (%d)"
+msgstr "Əlavələr (%d)"
+
+msgid "Attempts"
+msgstr "Cəhdlər"
+
+msgid "Auth. token used for auto-login"
+msgstr "Avtomatik girişdə istifadə olunmuş əlamətin müəllifi"
+
+msgid "Authentication"
+msgstr "İdentifikasiya"
+
+msgid "Authentication Backend"
+msgstr "Xidmət identifikasiyası"
+
+msgid "Authentication Required"
+msgstr "Şəxsiyyət təsdiqləməsi tələb olunur"
+
+msgid "Author"
+msgstr "Müəllif"
+
+msgid "Auto Add Members From"
+msgstr "Avtomatik üzv əlavə etmək"
+
+msgid "Auto Refresh Rate"
+msgstr "Avtomatik yenilənmə müddəti"
+
+msgid "Auto-Assignment"
+msgstr "Avtotəyin"
+
+msgid "Auto-Response"
+msgstr "Avtomatik cavab"
+
+msgid "Auto-Response Email"
+msgstr "Avtomatik cavab e-poçtu"
+
+msgid "Auto-assign To"
+msgstr "Avtomatik təyin"
+
+msgid "Automated Collaboration"
+msgstr "Avtomatlaşdırılmış əməkdaşlıq"
+
+msgid "Automatically add collaborators from email fields"
+msgstr "E-poçt sahələrindən əməkdaşları avtomatik əlavə etmək"
+
+msgid "Autoresponder"
+msgstr "Avtomatik cavab verən"
+
+msgid "Autoresponder Settings"
+msgstr "Avtomatik cavab tənzimləmələri"
+
+msgid "Autoresponse sent to user, if enabled, on new ticket."
+msgstr "Avtomatik cavab yeni sorğuda aktivdirsə istifadəçiyə göndərilir."
+
+msgid "Back To Index"
+msgstr "Göstəriciyə geri qayıtmaq"
+
+msgid "Back up the current database if you haven't done so already."
+msgstr "Əgər hələ etməmisinizsə hazırki məlumat bazasının nüsxəsini yaradın."
+
+msgid "Bad data. Expected: %s"
+msgstr "Yanlış məlumat. Gözlənilən: %s"
+
+msgid "Ban Email <%s>"
+msgstr "<%s> e-poçtunu ban etmək"
+
+msgid "Ban New Email"
+msgstr "Yeni e-poçtu ban etmək"
+
+msgid "Ban Status"
+msgstr "Ban statusu"
+
+msgid "Banlist"
+msgstr "Ban siyahısı"
+
+msgid "Banned Email Addresses"
+msgstr "Qadağan olunmuş e-poçt ünvanları"
+
+msgid "Banned Emails"
+msgstr "Ban olunmuş e-poçtlar"
+
+msgid "Base Variables"
+msgstr "Baza dəyişkənlikləri"
+
+msgid "Basic Fields"
+msgstr "Əsas sahələr"
+
+msgid "Basic Information"
+msgstr "Əsas məlumat"
+
+msgid "Basic Installation Completed"
+msgstr "Əsas quraşdırma tamamlandı"
+
+msgid "Be patient. The upgrade process will take a couple of seconds."
+msgstr "Səbrli olun. Yenilənmə prosesi bir neçə saniyə çəkəcək."
+
+msgid "Before we begin, we'll check your server configuration to make sure you meet the minimum requirements to run the latest version of osTicket."
+msgstr "Başlamazdan əvvəl osTicketin son versiyasını yüklədikdə sizin çox az tələblə qarşılaşacağınıza əmin olmaq üçün serverinizin konfiqurasiyasını yoxlayacağıq."
+
+msgid "Between"
+msgstr "Arasında"
+
+msgid "Bro, not sure how you got here!"
+msgstr "Bura necə gəldiyinizi bilmirik!"
+
+msgid "Built"
+msgstr "Qurulub"
+
+msgid "Built-in Forms"
+msgstr "Qurulmuş formlar"
+
+msgid "CAPTCHA Text"
+msgstr "CAPTCHA mətni"
+
+msgid "Can Create Tickets <em>(XML/JSON/EMAIL)</em>"
+msgstr "Sorğu yaratmaq olar <em>(XML/JSON/EMAIL)</em>"
+
+msgid "Can Execute Cron"
+msgstr "Kronla yerinə yetirilə bilər"
+
+msgid "Cancel"
+msgstr "Ləğv etmək"
+
+msgid "Cancel Changes"
+msgstr "Dəyişiklikləri ləğv etmək"
+
+msgid "Canned Attachments"
+msgstr "Hazır əlavələr"
+
+msgid "Canned Auto-reply sent to user on new ticket, based on filter matches. Overwrites \"normal\" auto-response."
+msgstr "Hazır avtomatik cavab yeni sorğuda filter uyğunluğu əsasında istifadəçiyə göndərilir. \"Normal\"ı avtomatik cavabla əvəzləmək."
+
+msgid "Canned Response"
+msgstr "Hazır cavab"
+
+msgid "Canned Responses"
+msgstr "Hazır cavablar"
+
+msgid "Canned response is in use by email filter(s)"
+msgstr "Hazır cavab e-poçt filter(lər)i tərəfindən istifadə olunur"
+
+msgid "Canned response settings"
+msgstr "Hazır cavab tənzimləmələri"
+
+msgid "Cannot compile this regular expression"
+msgstr "Bu müntəzəm ifadəni tərtib etmək olmur"
+
+msgid "Categories"
+msgstr "Kateqoriyalar"
+
+msgid "Category Description"
+msgstr "Kateqoriya təsviri"
+
+msgid "Category Listing"
+msgstr "Kateqoriya siyahısı"
+
+msgid "Category Name"
+msgstr "Kateqoriya adı"
+
+msgid "Category Type"
+msgstr "Kateqoriya tipi"
+
+msgid "Category already exists"
+msgstr "Kateqoriya artıq mövcuddur"
+
+msgid "Category description is required"
+msgstr "Kateqoriya təsviri vacibdir"
+
+msgid "Category does not have FAQs"
+msgstr "Kateqoriyada FAQlar yoxdur"
+
+msgid "Category is required"
+msgstr "Kateqoriya tələb olunur"
+
+msgid "Category name is required"
+msgstr "Kateqoriya adı tələb olunur"
+
+msgid "Change"
+msgstr "Dəyişmək"
+
+msgid "Change Owner"
+msgstr "Sahibi dəyişmək"
+
+msgid "Change Status"
+msgstr "Statusu dəyişmək"
+
+msgid "Change Tickets Ownership"
+msgstr "Sorğuların müəllifini dəyişmək"
+
+msgid "Change user for ticket #%s"
+msgstr "#%s sorğu üçün istifadəçini dəyiş"
+
+msgid "Check Ticket Status"
+msgstr "Sorğu statusunu yoxlayın"
+
+msgid "Check applicable API services enabled for the key."
+msgstr "Açar üçün aktiv olan uyğun API xidmətlərini yoxlayın."
+
+msgid "Checkbox"
+msgstr "Yoxlama xanası"
+
+msgid "Choices"
+msgstr "Seçimlər"
+
+msgid "Choose maximum size of a single file uploaded to this field"
+msgstr "Bu sahəyə yüklənəcək tək faylın maksimum ölçüsünü seçin"
+
+msgid "Claim"
+msgstr "Tələb"
+
+msgid "Claim on Response"
+msgstr "Cavabda tələb"
+
+msgid "Cleaning up!..."
+msgstr "Təmizlənir!..."
+
+msgid "Click on the category to browse FAQs or manage its existing FAQs."
+msgstr "FAQlara baxmaq və ya mövcud FAQları idarə etmək üçün bu kateqoriyaya klikləyin."
+
+msgid "Click on the category to browse FAQs."
+msgstr "FAQ-a baxmaq üçün kateqoriyaya klikləyin."
+
+msgid "Click on the title to edit."
+msgstr "Redaktə üçün başlığa klikləyin."
+
+msgid "Click to create a new note"
+msgstr "Yeni qeyd yaratmaq üçün klikləyin"
+
+msgid "Clicking <strong>Save Changes</strong> will permanently delete data associated with the deleted forms"
+msgstr "<strong>Dəyişiklikləri saxla</strong>ya basanda silinmiş formalarla əlaqəli məlumatlar silinəcək"
+
+msgid "Client"
+msgstr "Müştəri"
+
+msgid "Client Quick Access"
+msgstr "Müştərinin tez girişi"
+
+msgid "Close"
+msgstr "Bağlı"
+
+msgid "Close Date"
+msgstr "Bağlanma tarixi"
+
+msgid "Closed"
+msgstr "Qapalı"
+
+msgid "Closed By"
+msgstr "Bağlı"
+
+msgid "Closed Tickets"
+msgstr "Bağlı sorğular"
+
+msgid "Collaborators"
+msgstr "Əməkdaşlar"
+
+msgid "Collaborators (%d)"
+msgstr "Əməkdaşlar (%d)"
+
+msgid "Company"
+msgstr "Şirkət"
+
+msgid "Company Information"
+msgstr "Şirkət haqda məlumat"
+
+msgid "Company Profile"
+msgstr "Şirkət profili"
+
+msgid "Complete the form below to add a new organization."
+msgstr "Yeni təşkilat əlavə etmək üçün aşağıdakı formu doldurun."
+
+msgid "Complete the form below to create a user account for <b>%s</b>."
+msgstr "<b>%s</b> üçün istifadəçi hesabını aşağıdakı formanı dolduraraq yarada bilərsiniz."
+
+msgid "Config"
+msgstr "Konfiqurasiya"
+
+msgid "Configuration for deleted plugins CANNOT be recovered."
+msgstr "Silinmiş plaginlər üçün konfiqurasiya bərpa EDİLMİR."
+
+msgid "Confirm New Password"
+msgstr "Yeni şifrəni təsdiq edin"
+
+msgid "Confirm Password"
+msgstr "Şifrəni təsdiqlə"
+
+msgid "Confirmation sent to user when a new message is appended to an existing ticket."
+msgstr "Mövcud sorğuya yeni mesaj gələndə istifadəçiyə göndərilən təsdiqləmə."
+
+msgid "Congratulations! osTicket upgrade has been completed successfully."
+msgstr "Təbriklər! osTicketin yenilənməsi uğurla tamamlandı."
+
+msgid "Contact admin for such access"
+msgstr "Belə giriş üçün adminlə əlaqə saxlayın"
+
+msgid "Contains"
+msgstr "Daxildir"
+
+msgid "Content"
+msgstr "Məzmun"
+
+msgid "Continue"
+msgstr "Davam etmək"
+
+msgid "Copy Paste"
+msgstr "Surət yapışdır"
+
+msgid "Copyright"
+msgstr "Müəllif hüququ"
+
+msgid "Could not find or read this file"
+msgstr "Bu faylı tapa və ya oxuya bilmirəm"
+
+msgid "Cowardly refusing to remove or lock out the only active administrator"
+msgstr "Mövcud yeganə administratorun silinmə və ya bloklama cəhdi təxirə salındı"
+
+msgid "Create"
+msgstr "Yarat"
+
+msgid "Create Date"
+msgstr "Yaranma tarixi"
+
+msgid "Create Dept"
+msgstr "Şöbə yaratmaq"
+
+msgid "Create New Organization"
+msgstr "Yeni təşkilat yaratmaq"
+
+msgid "Create New Ticket"
+msgstr "Yeni sorğu yaratmaq"
+
+msgid "Create New User"
+msgstr "Yeni istifadəçi yaratmaq"
+
+msgid "Create Team"
+msgstr "Komanda yaratmaq"
+
+msgid "Create Ticket"
+msgstr "Sorğu yaratmaq"
+
+msgid "Create a Password"
+msgstr "Şifrə yaradın"
+
+msgid "Create an account"
+msgstr "Hesab yaratmaq"
+
+msgid "Created"
+msgstr "Yaradıldı"
+
+msgid "Created On"
+msgstr "Yaradılıb"
+
+msgid "Cron Job"
+msgstr "Kron iş"
+
+msgid "Cron job executed"
+msgstr "Kron iş yerinə yetirildi"
+
+msgid "Current Password"
+msgstr "Hazırki şifrə"
+
+msgid "Current Status"
+msgstr "Hazırki status"
+
+msgid "Current password is required"
+msgstr "İndiki şifrəniz lazımdır"
+
+msgid "Current ticket status (%s) does not allow the end user to reply."
+msgstr "Hazırki sorğu statusu (%s) son istifadəçinin cavab verməsinə icazə vermir."
+
+msgid "Currently selected user"
+msgstr "Hazırda seçilmiş istifadəçi"
+
+msgid "Custom"
+msgstr "Xüsusi"
+
+msgid "Custom (Regular Expression)"
+msgstr "Xüsusi (müntəzəm ifadə)"
+
+msgid "Custom Forms"
+msgstr "Xüsusi formlar"
+
+msgid "Custom Lists"
+msgstr "Xüsusi siyahılar"
+
+msgid "Custom lists are used to provide drop-down lists for custom forms."
+msgstr "Xüsusi siyahılar xüsusi formlar üçün açılan siyahıları təmin etməkdə istifadə olunur."
+
+msgid "Customer Support System"
+msgstr "Müştəri dəstək sistemi"
+
+msgid "DEBUG"
+msgstr "SAZLAMA"
+
+msgid "Dashboard"
+msgstr "İdarə lövhəsi"
+
+msgid "Database Information and Usage"
+msgstr "Məlumat bazası məlumatı və istifadəsi"
+
+msgid "Date"
+msgstr "Tarix"
+
+msgid "Date Added"
+msgstr "Tarix əlavə olundu"
+
+msgid "Date Format"
+msgstr "Tarix formatı"
+
+msgid "Date Installed"
+msgstr "Quraşdırılma tarixi"
+
+msgid "Date and Time"
+msgstr "Tarix və vaxt"
+
+msgid "Date and Time Format"
+msgstr "Tarix və vaxt formatı"
+
+msgid "Date and Time Options"
+msgstr "Tarix və vaxt parametrləri"
+
+msgid "Date created"
+msgstr "Tarix yaradıldı"
+
+msgid "Date format is required"
+msgstr "Tarix formatı tələb olunur"
+
+msgid "Datetime format is required"
+msgstr "Tarix-vaxt formatı tələb olunur"
+
+msgid "Day, Date and Time Format"
+msgstr "Gün, tarix və vaxt formatı"
+
+msgid "Day, Datetime format is required"
+msgstr "Gün, tarix-vaxt formatı tələb olunur"
+
+msgid "Default"
+msgstr "Cari"
+
+msgid "Default Alert Email"
+msgstr "Cari e-poçt siqnalı"
+
+msgid "Default Department"
+msgstr "Cari şöbə"
+
+msgid "Default Department is required"
+msgstr "Cari şöbə tələb olunur"
+
+msgid "Default Help Topic"
+msgstr "Cari kömək mövzusu"
+
+msgid "Default Log Level"
+msgstr "Cari giriş səviyyəsi"
+
+msgid "Default MTA"
+msgstr "Cari MTA"
+
+msgid "Default Page Size"
+msgstr "Cari səhifə ölçüsü"
+
+msgid "Default Paper Size"
+msgstr "Susmaya görə kağızın ölçüsü"
+
+msgid "Default Priority"
+msgstr "Cari prioritet"
+
+msgid "Default SLA"
+msgstr "Mövcud SLA"
+
+msgid "Default Signature"
+msgstr "Susmaya görə imza"
+
+msgid "Default Status"
+msgstr "Cari status"
+
+msgid "Default System Email"
+msgstr "Mövcud sistem e-poçtu"
+
+msgid "Default Template Set"
+msgstr "Standart şablon quraşdırması"
+
+msgid "Default Thank-You Page"
+msgstr "Cari təşəkkür səhifəsi"
+
+msgid "Default Ticket Number Format"
+msgstr "Cari sorğu nömrə formatı"
+
+msgid "Default Ticket Number Sequence"
+msgstr "Cari sorğu nömrə ardıcıllığı"
+
+msgid "Default Time Zone"
+msgstr "Cari saat qurşağı"
+
+msgid "Default Timezone is required"
+msgstr "Cari vaxt qurşağı tələb olunur"
+
+msgid "Default email is required"
+msgstr "Cari e-poçt tələb olunur"
+
+msgid "Default email only applies to outgoing emails without SMTP setting."
+msgstr "Cari e-poçt ancaq SMTP tənzimləməsiz gedən e-poçtlara tətbiq edilir."
+
+msgid "Default help topic must be set to active"
+msgstr "Cari kömək mövzusu aktiv olunmalıdır"
+
+msgid "Default selection for this field"
+msgstr "Bu sahə üçün cari seçim"
+
+msgid "Definition"
+msgstr "Təyin"
+
+msgid "Delete"
+msgstr "Silmək"
+
+msgid "Delete %1$s %2$s %3$s and any associated attachments and data."
+msgstr "%1$s %2$s %3$s və hər hansı əlaqəli əlavələr və məlumatı silmək."
+
+msgid "Delete %s"
+msgstr "%s Silmək"
+
+msgid "Delete Category"
+msgstr "Kateqoriyanı silmək"
+
+msgid "Delete FAQ"
+msgstr "FAQı silmək"
+
+msgid "Delete Organization"
+msgstr "Təşkilatı silmək"
+
+msgid "Delete Selected Entries"
+msgstr "Seçilmiş daxilolmaları silmək"
+
+msgid "Delete Ticket"
+msgstr "Sorğunu silmək"
+
+msgid "Delete emails"
+msgstr "E-poçtları silmək"
+
+msgid "Deleted"
+msgstr "Silindi"
+
+msgid "Deleted data CANNOT be recovered, including any associated FAQs."
+msgstr "Silinmiş məlumat bərpa oluna BİLMƏZ, hər hansı əlaqəli FAQlar daxil olmaqla."
+
+msgid "Deleted data CANNOT be recovered, including any associated attachments."
+msgstr "Silinmiş məlumat bərpa edilmir, əlaqəli əlavələr də daxil olmaqla."
+
+msgid "Deleted data CANNOT be recovered, including any associated rules."
+msgstr "Silinmiş məlumat bərpa olunmur, hər hansı əlaqəli qaydalar da daxil olmaqla."
+
+msgid "Deleted data CANNOT be recovered."
+msgstr "Silinmiş məlumat bərpa edilə BİLMƏZ."
+
+msgid "Deleted organization CANNOT be recovered"
+msgstr "Silinmiş təşkilat bərpa edilə BİLMİR"
+
+msgid "Deleted tickets CANNOT be recovered, including any associated attachments."
+msgstr "Silinmiş sorğular bərpa olunmur, hər hansı əlavələr daxil olmaqla."
+
+msgid "Deleted users and tickets CANNOT be recovered"
+msgstr "Silinmiş istifadəçilər və sorğular bərpa edilmir"
+
+msgid "Department"
+msgstr "Şöbə"
+
+msgid "Department Email"
+msgstr "Şöbə e-poçtu"
+
+msgid "Department Information"
+msgstr "Şöbə məlumatı"
+
+msgid "Department Manager"
+msgstr "Şöbə meneceri"
+
+msgid "Department Members"
+msgstr "Şöbə üzvləri"
+
+msgid "Department Signature"
+msgstr "Şöbə imzası"
+
+msgid "Department Signature (%s)"
+msgstr "Şöbə imzası (%s)"
+
+msgid "Department already exists"
+msgstr "Şöbə artıq mövcuddur"
+
+msgid "Department is required"
+msgstr "Şöbə lazımdır"
+
+msgid "Department members only"
+msgstr "Ancaq şöbə üzvlərinə"
+
+msgid "Department selection is required"
+msgstr "Şöbə seçimi tələb olunur"
+
+msgid "Department's Default"
+msgstr "Şöbənin cari vəziyyəti"
+
+msgid "Departments"
+msgstr "Şöbələr"
+
+msgid "Description"
+msgstr "Təsvir"
+
+msgid "Diagnostic"
+msgstr "Diaqnostik"
+
+msgid "Disable"
+msgstr "Deaktiv etmək"
+
+msgid "Disabled"
+msgstr "Deaktiv"
+
+msgid "Disabled — All users are guests"
+msgstr "Deaktiv edildi - bütün istifadəçilər qonaqdır"
+
+msgid "Disabling knowledge base disables clients' interface."
+msgstr "Bilik bazası bağlandıqda, müştəri interfeysi də bağlanır."
+
+msgid "Dispatcher compile error. Function not callable"
+msgstr "Dispetçer xəta tərtib edir. Geri qaytarıla bilən funksiya deyil"
+
+msgid "Display format"
+msgstr "Görüntü formatı"
+
+msgid "Do Not Email Reply"
+msgstr "Cavabı göndərməyin"
+
+msgid "Does Not Contain"
+msgstr "Daxil deyil"
+
+msgid "Does Not Match Regex"
+msgstr "Uyğun gəlməyən təsvir"
+
+msgid "Don't just make customers happy, make happy customers!"
+msgstr "Müştəriləri sadəcə xoşbəxt etməyin, xoşbəxt müştərilər yaradın!"
+
+msgid "Download"
+msgstr "Yükləmək"
+
+msgid "Drop Down"
+msgstr "Aşağı düşən"
+
+msgid "Drop files here or %s choose them %s"
+msgstr "Faylları bura atın və ya %s seçin %s"
+
+msgid "Due Date"
+msgstr "Vaxtı"
+
+msgid "Due date can NOT be set on a closed ticket"
+msgstr "Bitmə tarixi bağlı sorğuda quraşdırıla bilməz"
+
+msgid "Due date must be in the future"
+msgstr "Bitmə vaxtı gələcəkdə olmalıdır"
+
+msgid "Dynamic Fields"
+msgstr "Fəal sahələr"
+
+msgid "ERROR"
+msgstr "XƏTA"
+
+msgid "Earliest"
+msgstr "Ən tez"
+
+msgid "Earliest date selectable"
+msgstr "Seçilmiş ən tez tarix"
+
+msgid "Edit"
+msgstr "Redaktə et"
+
+msgid "Edit Category"
+msgstr "Kateqoriyanı redaktə etmək"
+
+msgid "Edit FAQ"
+msgstr "FAQı redaktə etmək"
+
+msgid "Editing Ticket #%s"
+msgstr "#%s sorğunun redaktəsi"
+
+msgid "Email (%s)"
+msgstr "E-poçt (%s)"
+
+msgid "Email Access Link"
+msgstr "Giriş linki göndərmək"
+
+msgid "Email Address"
+msgstr "E-poçt ünvanı"
+
+msgid "Email Addresses"
+msgstr "E-poçt ünvanları"
+
+msgid "Email Diagnostic"
+msgstr "E-poçt diaqnostikası"
+
+msgid "Email Fetching"
+msgstr "E-poçt alınması"
+
+msgid "Email Information and Settings"
+msgstr "E-poçt məlumatı və tənzimləmələri"
+
+msgid "Email Meta-Data"
+msgstr "Meta məlumatları e-poçtu"
+
+msgid "Email Name"
+msgstr "E-poçt adı"
+
+msgid "Email Settings"
+msgstr "E-poçt tənzimləmələri"
+
+msgid "Email Settings and Options"
+msgstr "E-poçt tənzimləmələri və seçimləri"
+
+msgid "Email Template Sets"
+msgstr "E-poçt şablon quraşdırması"
+
+msgid "Email Templates"
+msgstr "E-poçt şablonları"
+
+msgid "Email already exists"
+msgstr "E-poçt artıq mövcuddur"
+
+msgid "Email already in use by another agent"
+msgstr "E-poçt artıq başqa agent tərəfindən istifadə olunur"
+
+msgid "Email already registered. Would you like to %1$s sign in %2$s?"
+msgstr "E-poçt artıq qeydiyyatdadır. %1$s Daxil olmaq %2$s istəyirsiniz?"
+
+msgid "Email already setup as system email"
+msgstr "E-poçt artıq sistem e-poçtu kimi quraşdırılıb"
+
+msgid "Email already used as admin email!"
+msgstr "E-poçt artıq admin e-poçtu kimi istifadə olunur!"
+
+msgid "Email attachments to the user"
+msgstr "İstifadəçiyə göndəriləcək əlavələr"
+
+msgid "Email in use by an agent"
+msgstr "E-poçt agent tərəfindən istifadədədir"
+
+msgid "Email is assigned to another user"
+msgstr "E-poçt başqa istifadəçiyə təyin olunub"
+
+msgid "Email is in banlist! Must be removed before any reply/response"
+msgstr "E-poçt ban siyahıdadır! Hər hansı cavabdan əvvəl silinməlidir"
+
+msgid "Email loop detected"
+msgstr "E-poçt dövrü aşkar edildi"
+
+msgid "Email name required"
+msgstr "E-poçt adı lazımdır"
+
+msgid "Email or Username"
+msgstr "E-poçt və ya istifadəçi adı"
+
+msgid "Email templates must define both \"subject\" and \"body\" parts of the template"
+msgstr "E-poçt şablonları şablonun \"mövzu\" və \"mətn\" hissələrini müəyyən etməlidir"
+
+msgid "Emailed Tickets Priority"
+msgstr "E-poçtla göndərilmiş sorğuların prioriteti"
+
+msgid "Emails"
+msgstr "E-poçtlar"
+
+msgid "Emails Per Fetch"
+msgstr "Alınan hər e-poçt"
+
+msgid "Enable"
+msgstr "Aktiv etmək"
+
+msgid "Enable Attachments"
+msgstr "Aktiv əlavələr"
+
+msgid "Enable CAPTCHA on new web tickets."
+msgstr "CAPTCHA-nı yeni veb sorğularda aktiv etmək."
+
+msgid "Enable Canned Responses"
+msgstr "Hazır cavabları aktiv etmək"
+
+msgid "Enable Knowledge Base"
+msgstr "Bilik bazasını aktiv etmək"
+
+msgid "Enabled"
+msgstr "Aktivdir"
+
+msgid "EndUser email address is not valid! Consider updating it before responding"
+msgstr "Son istifadəçinin e-poçtu yanlışdır! Cavab verməmişdən əvvəl yenilənməsini düşünün"
+
+msgid "Ends With"
+msgstr "Qurtarır"
+
+msgid "Enter a number"
+msgstr "Nömrəni daxil edin"
+
+msgid "Enter a phone number for the extension"
+msgstr "Daxili telefon üçün nömrə daxil edin"
+
+msgid "Enter a valid IP address"
+msgstr "Doğru IP ünvanı daxil edin"
+
+msgid "Enter a valid date"
+msgstr "Doğru tarixi daxil edin"
+
+msgid "Enter a valid email address"
+msgstr "Doğru e-poçt ünvanı daxil edin"
+
+msgid "Enter a valid email domain, like domain.com"
+msgstr "Doğru e-poçt domenini daxil edin, domain.com kimi"
+
+msgid "Enter a valid phone extension"
+msgstr "Doğru daxili telefonu daxil edin"
+
+msgid "Enter a valid phone number"
+msgstr "Doğru telefon nömrəsi daxil edin"
+
+msgid "Enter lock time in minutes"
+msgstr "Dəqiqə içində kilid vaxtını daxil edin"
+
+msgid "Enter one name and email address per line."
+msgstr "Hər sıraya bir ad və e-poçt daxil edin."
+
+msgid "Enter text shown on the image"
+msgstr "Şəkildəki yazını daxil edin"
+
+msgid "Enter the text shown on the image."
+msgstr "Şəkildə göstərilən mətni daxil edin."
+
+msgid "Enter valid numeric value"
+msgstr "Doğru qiymət sayını daxil edin"
+
+msgid "Enter your username or email address again in the form below and press the <strong>Login</strong> to access your account and reset your password."
+msgstr "Aşağıdakı forma istifadəçi adınız və ya e-poçt ünvanınızı daxil edin və hesabınıza giriş və şifrənizi sıfırlamaq üçün <strong>Giriş</strong> basın."
+
+msgid "Enter your username or email address below"
+msgstr "Aşağıda istifadəçi adı və ya e-poçtunuzu daxil edin"
+
+msgid "Enter your username or email address in the form below and press the <strong>Send Email</strong> button to have a password reset link sent to your email account on file."
+msgstr "Aşağıdakı forma istifadəçi adınız və ya e-poçt ünvanınızı daxil edin və şifrə sıfırlaması üçün poçtunuza link göndərilməsi üçün <strong>E-poçt göndər</strong> düyməsinə basın."
+
+msgid "Entered date span is invalid. Selection ignored."
+msgstr "Daxil edilmiş tarix yanlışdır. Seçim qəbul edilmədi."
+
+msgid "Equal"
+msgstr "Bərabər"
+
+msgid "Error"
+msgstr "Xəta"
+
+msgid "Error accessing SQL file %s"
+msgstr "%s SQL fayla girişdə xəta"
+
+msgid "Error occurred.  Aborting..."
+msgstr "Xəta baş verdi. Ləğv edilir..."
+
+msgid "Error parsing SQL schema"
+msgstr "SQL sxeminin təhlilində xəta"
+
+msgid "Error updating ticket status"
+msgstr "Sorğu statusunun yenilənmə xətası"
+
+msgid "Errors"
+msgstr "Xətalar"
+
+msgid "Errors configuring your profile. See messages below"
+msgstr "Sizin profilinizdə xətalar var. Aşağıdakı mesajlara baxın"
+
+msgid "Every minute"
+msgid_plural "Every %d minutes"
+msgstr[0] "Hər dəqiqə"
+msgstr[1] "Hər %d dəqiqə"
+
+msgid "Excessive failed login attempts"
+msgstr "Həddən çox uğursuz giriş cəhdləri"
+
+msgid "Excessive login attempts (%s)"
+msgstr "Həddən artıq giriş cəhdləri (%s)"
+
+msgid "Excessive login attempts (user)"
+msgstr "Həddən artıq giriş cəhdləri (istifadəçi)"
+
+msgid "Excessive login attempts by a user."
+msgstr "İstifadəçi tərəfindən həddən artıq giriş cəhdləri."
+
+msgid "Excessive login attempts by an agent?"
+msgstr "Agent tərəfindən həddən artıq giriş cəhdləri?"
+
+msgid "Execution Order"
+msgstr "Tamamlanan sifariş"
+
+msgid "Expandable Variables"
+msgstr "Genişləndirilə bilən dəyişkənliklər"
+
+msgid "Export"
+msgstr "Xaric etmək"
+
+msgid "Ext"
+msgstr "Genişlənmə"
+
+msgid "Extension"
+msgstr "Daxili nömrə"
+
+msgid "F. Last"
+msgstr "A. Soyad"
+
+msgid "FAQ"
+msgstr "FAQ"
+
+msgid "FAQ Categories"
+msgstr "FAQ kateqoriyaları"
+
+msgid "FAQ answer is required"
+msgstr "FAQ cavabı tələb olunur"
+
+msgid "FAQ category the question belongs to."
+msgstr "Sualın aid olduğu FAQ kateqoriyası."
+
+msgid "FAQs"
+msgstr "FAQ"
+
+msgid "Failed agent login attempt (%s)"
+msgstr "Agent girişi cəhdi uğursuz oldu (%s)"
+
+msgid "Failed login attempt (user)"
+msgstr "Giriş cəhdi uğursuz oldu (istifadəçi)"
+
+msgid "Fetch Frequency"
+msgstr "Tezliyi almaq"
+
+msgid "Fetch interval required"
+msgstr "İnterval seçimi tələb olunur"
+
+msgid "Fetch on auto-cron"
+msgstr "Avto krondan almaq"
+
+msgid "Fetched Emails"
+msgstr "Alınan e-poçtlar"
+
+msgid "Fewest digits allowed in a valid phone number"
+msgstr "Doğru telefon nömrəsinə çox az rəqəm icazə verilib"
+
+msgid "Field Configuration"
+msgstr "Sahə konfiqurasiyası"
+
+msgid "Field variable name is not unique"
+msgstr "Sahə dəyişəninin adı unikal deyil"
+
+msgid "Fields"
+msgstr "Sahələr"
+
+msgid "File Import Error"
+msgstr "Fayl idxalında xəta"
+
+msgid "File Upload"
+msgstr "Fayl yükləmək"
+
+msgid "File Upload Error"
+msgstr "Fayl yüklənməsində xəta"
+
+msgid "File is too large"
+msgstr "Fayl çox böyükdür"
+
+msgid "File size is too large"
+msgstr "Faylın ölçüsü çox böyükdür"
+
+msgid "File type is not allowed"
+msgstr "Bu fayl tipi qəbul olunmur"
+
+msgid "Filter"
+msgstr "Filter"
+
+msgid "Filter Actions"
+msgstr "Filter əməliyyatları"
+
+msgid "Filter Name"
+msgstr "Filter adı"
+
+msgid "Filter Rules"
+msgstr "Filter qaydaları"
+
+msgid "Filter Status"
+msgstr "Filter statusu"
+
+msgid "Filters are executed based on execution order. Filter can target specific ticket source."
+msgstr "Filtrlər icra sifarişi əsasında həyata keçirilir. Filtr xüsusi sorğu mənbəyini hədəf seçə bilər."
+
+msgid "First"
+msgstr "Ad"
+
+msgid "First L."
+msgstr "Ad S."
+
+msgid "First Last"
+msgstr "Ad Soyad"
+
+msgid "First M. Last"
+msgstr "Ad Soyad"
+
+msgid "First Name"
+msgstr "Ad"
+
+msgid "First name is required"
+msgstr "Ad tələb olunur"
+
+msgid "First name required"
+msgstr "Ad lazımdır"
+
+msgid "For EndUsers Only"
+msgstr "Yalnız son istifadəçilər üçün"
+
+msgid "Forgot My Password"
+msgstr "Şifrəmi unutmuşam"
+
+msgid "Forgot your login info? Contact Admin."
+msgstr "Giriş məlumatınızı unutmusunuz? Adminlə əlaqə saxlayın."
+
+msgid "Form Fields"
+msgstr "Form sahələri"
+
+msgid "Format"
+msgstr "Format"
+
+msgid "Forms"
+msgstr "Formalar"
+
+msgid "Forms are used to allow for collection of custom data"
+msgstr "Formlar xüsusi məlumatların yığımına icazə üçün istifadə olunur"
+
+msgid "Free text shown in the form, such as a disclaimer"
+msgstr "Formda sərbəst mətn göstərilib, imtina edilmiş kimi"
+
+msgid "Frequently Asked Questions"
+msgstr "Tez-tez verilən suallar"
+
+msgid "From"
+msgstr "Kimdən"
+
+msgid "From Email"
+msgstr "E-poçtdan"
+
+msgid "Full Name"
+msgstr "Tam ad"
+
+msgid "General Settings"
+msgstr "Ümumi tənzimləmələr"
+
+msgid "Getting ready!"
+msgstr "Hazırlanır!"
+
+msgid "Global setting - can be disabled at department or email level."
+msgstr "Qlobal tənzimləmə - şöbə və ya e-poçt səviyyəsində deaktiv edilə bilər."
+
+msgid "Go!"
+msgstr "Gedin!"
+
+msgid "Good luck."
+msgstr "Uğurlar."
+
+msgid "Grace Period"
+msgstr "Güzəşt müddəti"
+
+msgid "Grace Period (hrs)"
+msgstr "Güzəşt müddəti (saat)"
+
+msgid "Grace period required"
+msgstr "Güzəşt müddəti tələb olunur"
+
+msgid "Guest"
+msgstr "Qonaq"
+
+msgid "Guest Ticket Access"
+msgstr "Sorğulara qonaq girişi"
+
+msgid "Guest User"
+msgstr "Qonaq istifadəçi"
+
+msgid "HTML"
+msgstr "HTML"
+
+msgid "Have an account with us?"
+msgstr "Bizdə hesabınız var?"
+
+msgid "Header Spoofing"
+msgstr "Başlıq sızdırma"
+
+msgid "Height"
+msgstr "Hündürlük"
+
+msgid "Help Text"
+msgstr "Kömək mətni"
+
+msgid "Help Topic"
+msgstr "Kömək mövzusu"
+
+msgid "Help Topic Information"
+msgstr "Kömək mövzusu məlumatı"
+
+msgid "Help Topics"
+msgstr "Kömək mövzuları"
+
+msgid "Help text shown with the field"
+msgstr "Sahə ilə göstərilən kömək mətni"
+
+msgid "Help topic"
+msgstr "Kömək mövzusu"
+
+msgid "Help topic name is required"
+msgstr "Kömək mövzusu adı lazımdır"
+
+msgid "Help topic selection is required"
+msgstr "Kömək mövzusu seçimi tələb olunur"
+
+msgid "Helpdesk Name"
+msgstr "Helpdesk adı"
+
+msgid "Helpdesk Name/Title"
+msgstr "Helpdesk ad/başlıq"
+
+msgid "Helpdesk Status"
+msgstr "Helpdesk statusu"
+
+msgid "Helpdesk URL"
+msgstr "Helpdesk URL"
+
+msgid "Helpdesk URL is required"
+msgstr "Helpdesk URL tələb olunur"
+
+msgid "Helpdesk software - powered by osTicket"
+msgstr "Helpdesk proqram təminatı - osTicket tərəfindən"
+
+msgid "Helpdesk title is required"
+msgstr "Helpdesk adı tələb olunur"
+
+msgid "Hide agent's name on responses."
+msgstr "Cavablarda agentin adını gizlətmək."
+
+msgid "Highly recommended for non western european language content"
+msgstr "Qərb olmayan Avropa dili kontenti üçün tövsiyə olunur"
+
+msgid "Highly recommended for plugins and language packs"
+msgstr "Plaginlər və dil paketləri üçün tövsiyə olunur"
+
+msgid "Host name required"
+msgstr "Host adı lazımdır"
+
+msgid "Hostname"
+msgstr "Host adı"
+
+msgid "Human Verification"
+msgstr "İnsan təsdiqləməsi"
+
+msgid "I'd like to receive the following notifications"
+msgstr "Bu bildirişləri almaq istəyirəm"
+
+msgid "I'm an agent"
+msgstr "Mən agentəm"
+
+msgid "IP"
+msgstr "IP"
+
+msgid "IP Address"
+msgstr "İP ünvan"
+
+msgid "If this is your first time contacting us or you've lost the ticket number, please %s open a new ticket %s"
+msgstr "Əgər bu, sizin bizimlə ilk əlaqənizdirsə və ya siz sorğu nömrənizi itirmisinizsə, xahiş edirik, %s yeni sorğu açın %s"
+
+msgid "Image is too square. Upload a wider image"
+msgstr "Şəkil çox kvadratdır. Geniş şəkil yükləyin"
+
+msgid "Import"
+msgstr "İdxal"
+
+msgid "Import Remote User"
+msgstr "Silinmiş istifadəçi daxil et"
+
+msgid "Import Users"
+msgstr "İstifadəçiləri daxil et"
+
+msgid "Import a CSV File"
+msgstr "CSV fayl idxal etmək"
+
+msgid "In-Use"
+msgstr "İstifadə olunur"
+
+msgid "Incoming Emails"
+msgstr "Gələn e-poçtlar"
+
+msgid "Incoming message"
+msgstr "Gələn mesaj"
+
+msgid "Incomplete client information"
+msgstr "Tamamlanmamış müştəri məlumatı"
+
+msgid "Incomplete selection"
+msgstr "Tamamlanmamış seçim"
+
+msgid "Increment"
+msgstr "Artım"
+
+msgid "Indicate ticket source"
+msgstr "Sorğu mənbəyini göstərin"
+
+msgid "Indicate what to do with fetched emails"
+msgstr "Seçilmiş e-poçtlarla nə etmək lazım olduğunu göstərin"
+
+msgid "Information"
+msgstr "Məlumat"
+
+msgid "Initial response for the ticket"
+msgstr "Sorğu üçün ilkin cavab"
+
+msgid "Install"
+msgstr "Quraşdırmaq"
+
+msgid "Install a new plugin"
+msgstr "Yeni plagin quraşdırmaq"
+
+msgid "Installed Language Packs"
+msgstr "Yüklənmiş dil paketləri"
+
+msgid "Instructions"
+msgstr "Təlimatlar"
+
+msgid "Internal"
+msgstr "Daxili"
+
+msgid "Internal Activity Alert"
+msgstr "Daxili fəaliyyət siqnalı"
+
+msgid "Internal Note"
+msgstr "Daxili qeyd"
+
+msgid "Internal Notes"
+msgstr "Daxili qeydlər"
+
+msgid "Internal error occurred"
+msgstr "Daxili xəta baş verdi"
+
+msgid "Internal list for email banning. Do not remove"
+msgstr "E-poçtun ban olunması üçün daxili siyahı. Silməyin"
+
+msgid "Internal note <em>(expandable)</em>"
+msgstr "Daxili qeyd <em>(genişləndirilə bilən)</em>"
+
+msgid "Internal note posted successfully"
+msgstr "Daxili qeyd uğurla göndərildi"
+
+msgid "Internal notes viewable by all admins."
+msgstr "Bütün adminlər tərəfindən görüləbilən daxili qeydlər."
+
+msgid "Internal, Optional"
+msgstr "Daxili, ixtiyari"
+
+msgid "Internal, Required"
+msgstr "Daxili, tələb olunan"
+
+msgid "Invalid CSRF Token"
+msgstr "Yanlış CSRF nişanı"
+
+msgid "Invalid CSRF token [%1$s] on %2$s"
+msgstr "%2$s-da yanlış CSRF nişanı [%1$s]"
+
+msgid "Invalid character in variable name. Please use letters and numbers only."
+msgstr "Dəyişən adda yanlış simvol var. Xahiş edirik ancaq hərflər və rəqəmlər istifadə edin."
+
+msgid "Invalid check function: Must be callable"
+msgstr "Yanlış funksiya yoxlanılması: ödənməsi mümkün olan olmalıdır"
+
+msgid "Invalid current password!"
+msgstr "İndiki şifrə yanlışdır!"
+
+msgid "Invalid date format - must be MM/DD/YY"
+msgstr "Yanlış tarix formatı - ay/gün/il olmalıdır"
+
+msgid "Invalid due date"
+msgstr "Yanlış bitmə vaxtı"
+
+msgid "Invalid image file type"
+msgstr "Yanlış şəkil fayl tipi"
+
+msgid "Invalid input"
+msgstr "Yanlış daxiletmə"
+
+msgid "Invalid match selection"
+msgstr "Yanlış uyğunluq seçimi"
+
+msgid "Invalid match type selection"
+msgstr "Yanlış uyğunluq tipi seçimi"
+
+msgid "Invalid object: %s: Expected class"
+msgstr "Yanlış obyekt: %s: gözlənilən sinif"
+
+msgid "Invalid or missing information"
+msgstr "Yanlış və ya çatışmayan məlumat"
+
+msgid "Invalid reset token"
+msgstr "Yanlış şifrə sıfırlaması"
+
+msgid "Invalid reset token. Logout and try again"
+msgstr "Yanlış şifrə sıfırlanması. Çıxış edin və yenidən yoxlayın"
+
+msgid "Invalid source given - %s"
+msgstr "Yanlış mənbə verilib - %s"
+
+msgid "Invalid template set specified"
+msgstr "Yanlış şablon quraşdırılması göstərilib"
+
+msgid "Invalid ticket origin given"
+msgstr "Yanlış sorğu mənşəyi"
+
+msgid "Invalid user-id"
+msgstr "Yanlış istifadəçi ID-si"
+
+msgid "Invalid user-id given"
+msgstr "Yanlış istifadəçi adı verilib"
+
+msgid "It's important to keep your osTicket installation up to date. Get announcements, security updates and alerts delivered directly to you!"
+msgstr "osTicket quraşdırmasını yeniləməyiniz vacibdir. Elanlar, təhlükəsizlik haqda yeniliklər və xəbərdarlıqlar birbaşa sizə çatacaq!"
+
+msgid "Item Properties"
+msgstr "Elementin xüsusiyyətləri"
+
+msgid "John Doe"
+msgstr "John Doe"
+
+msgid "Keep me Updated"
+msgstr "Məni yeniliklər haqda məlumatlandırın"
+
+msgid "Knowledge Base Settings and Options"
+msgstr "Bilik bazası tənzimləmələri və seçimləri"
+
+msgid "Knowledge Base Status"
+msgstr "Məlumat bazası statusu"
+
+msgid "Knowledgebase"
+msgstr "Bilik bazası"
+
+msgid "Label"
+msgstr "Etiket"
+
+msgid "Label is required for custom form fields"
+msgstr "Etiket xüsusi form sahələri üçün tələb olunur"
+
+msgid "Landing Page"
+msgstr "Açılış səhifə"
+
+msgid "Language"
+msgstr "Dil"
+
+msgid "Last"
+msgstr "Soyad"
+
+msgid "Last Login"
+msgstr "Son giriş"
+
+msgid "Last Message"
+msgstr "Son mesaj"
+
+msgid "Last Name"
+msgstr "Soyad"
+
+msgid "Last Respondent"
+msgstr "Son cavab verən"
+
+msgid "Last Response"
+msgstr "Son cavab"
+
+msgid "Last Updated"
+msgstr "Son yenilənmə"
+
+msgid "Last Updated %s"
+msgstr "Son yenilənmə %s"
+
+msgid "Last name is required"
+msgstr "Soyad tələb olunur"
+
+msgid "Last name required"
+msgstr "Soyad lazımdır"
+
+msgid "Last, First"
+msgstr "Soyad, Ad"
+
+msgid "Latest"
+msgstr "Ən gec"
+
+msgid "Latest date selectable"
+msgstr "Seçilmiş ən gec tarix"
+
+msgid "Leading text shown before a value is selected"
+msgstr "Əsas mətn qiymət seçiləndən əvvəl görünür"
+
+msgid "Legal"
+msgstr "Qanuni"
+
+msgid "Letter"
+msgstr "Məktub"
+
+msgid "List Name"
+msgstr "Siyahı adı"
+
+msgid "List of all recipient names"
+msgstr "Bütün qəbul edənlərin adlarının siyahısı"
+
+msgid "Listing Type"
+msgstr "Siyahılama tipi"
+
+msgid "Lists"
+msgstr "Siyahılar"
+
+msgid "Loading ..."
+msgstr "Yüklənir ..."
+
+msgid "Lock"
+msgstr "Kilid"
+
+msgid "Lock denied!"
+msgstr "Kilidləmə qəbul olunmadı!"
+
+msgid "Locked"
+msgstr "Kilidli"
+
+msgid "Locked (Administrative)"
+msgstr "Kilidli (administrativ)"
+
+msgid "Locked (Pending Activation)"
+msgstr "Kilidli (gözləyən aktivasiya)"
+
+msgid "Locked staff won't be able to login to Staff Control Panel."
+msgstr "Heyət idarə panelinə kilidlənmiş heyət daxil ola bilməyəcək."
+
+msgid "Log Date"
+msgstr "Giriş tarixi"
+
+msgid "Log In"
+msgstr "Giriş"
+
+msgid "Log Level"
+msgstr "Giriş səviyyəsi"
+
+msgid "Log Out"
+msgstr "Çıxış"
+
+msgid "Log Title"
+msgstr "Giriş başlığı"
+
+msgid "Log Type"
+msgstr "Giriş tipi"
+
+msgid "Login With"
+msgstr "Daxil olun"
+
+msgid "Login via email"
+msgstr "E-poçt ilə giriş"
+
+msgid "Logos"
+msgstr "Girişlər"
+
+msgid "Long Answer"
+msgstr "Uzun cavab"
+
+msgid "Looking for your other tickets?"
+msgstr "Başqa sorğunuzu axtarırsınız?"
+
+msgid "Lookup or create a user"
+msgstr "İstifadəçi axtar və ya yarat"
+
+msgid "Mail Fetch Error"
+msgstr "Poçt alan xətası"
+
+msgid "Mail Fetcher"
+msgstr "Poçt alan"
+
+msgid "Mailer Error"
+msgstr "Xəta haqda poçt"
+
+msgid "Make Internal"
+msgstr "Daxili etmək"
+
+msgid "Make Public"
+msgstr "İctimailəşdirmək"
+
+msgid "Make the title short and clear."
+msgstr "Başlığı qısa və aydın yazın."
+
+msgid "Malformed UTF-8 characters, possibly incorrectly encoded"
+msgstr "UTF-8 simvollarının yanlış formatı, ola bilər səhv kodlaşdırılıb"
+
+msgid "Manage"
+msgstr "İdarə etmək"
+
+msgid "Manage Access"
+msgstr "Girişi idarə etmək"
+
+msgid "Manage Agents"
+msgstr "Agentləri idarə edin"
+
+msgid "Manage Collaborators"
+msgstr "Əməkdaşları idarə etmək"
+
+msgid "Manage Content"
+msgstr "Kontenti idarə etmək"
+
+msgid "Manage Forms"
+msgstr "Formaları idarə"
+
+msgid "Manage Options"
+msgstr "Parametrləri idarə"
+
+msgid "Manage Organization"
+msgstr "Təşkilatı idarə etmək"
+
+msgid "Manage Sequences"
+msgstr "Ardıcıllığı idarə etmək"
+
+msgid "Manage User"
+msgstr "İstifadəçini idarə etmək"
+
+msgid "Manage Your Profile Information"
+msgstr "Profil məlumatlarınızı idarə etmək"
+
+msgid "Manager"
+msgstr "İdarəçi"
+
+msgid "Manual upgrade required (ajax failed)"
+msgstr "Əl ilə yeniləmə tələb olunur (ajax alınmadı)"
+
+msgid "Manually"
+msgstr "Əl ilə"
+
+msgid "Manually Sorted"
+msgstr "Əllə sıralama"
+
+msgid "Mark as Answered"
+msgstr "Cavablanmış kimi işarələmək"
+
+msgid "Mark as Overdue"
+msgstr "Vaxtı bitmiş kimi işarələmək"
+
+msgid "Mark as Unanswered"
+msgstr "Cavablanmamış kimi işarələmək"
+
+msgid "Marked overdue!"
+msgstr "Vaxtı bitmiş kimi işarələnib!"
+
+msgid "Match All"
+msgstr "Hamısını uyğunlaşdır"
+
+msgid "Match Any"
+msgstr "Hər hansını uyğunlaşdır"
+
+msgid "Matches Regex"
+msgstr "Uyğun təsvir"
+
+msgid "Max Length"
+msgstr "Maksimum uzunluq"
+
+msgid "Max allowed: %d"
+msgstr "Maks. icazə verilən: %d"
+
+msgid "Max open tickets (%1$d) reached for %2$s"
+msgstr "Maksimum açıq sorğular (%1$d) %2$s çatdı"
+
+msgid "Maximum <b>Open</b> Tickets"
+msgstr "Maksimum <b>açıq</b> sorğular"
+
+msgid "Maximum File Size"
+msgstr "Maksimum fayl ölçüsü"
+
+msgid "Maximum Files"
+msgstr "Maksimum fayllar"
+
+msgid "Maximum Open Tickets Limit (%s)"
+msgstr "Maksimum açıq sorğu limiti (%s)"
+
+msgid "Maximum Page size"
+msgstr "Səhifənin maksimum ölçüsü"
+
+msgid "Maximum emails required"
+msgstr "Maksimum e-poçtlar tələb olunur"
+
+msgid "Maximum failed login attempts reached"
+msgstr "Maksimum səhv daxil olma haqqınız bitdi"
+
+msgid "Maximum open tickets (%1$d) reached for %2$s"
+msgstr "Maksimum açıq sorğular (%1$d) %2$s çatdı"
+
+msgid "Maximum open tickets reached for %s."
+msgstr "Maksimum açıq sorğular %s çatdı."
+
+msgid "Members"
+msgstr "Üzvlər"
+
+msgid "Message"
+msgstr "Mesaj"
+
+msgid "Message Posted Successfully"
+msgstr "Mesaj uğurla yazıldı"
+
+msgid "Message content is required"
+msgstr "Mesaj mətni tələb olunur"
+
+msgid "Message required"
+msgstr "Mesaj tələb olunur"
+
+msgid "Message shown to user if the input does not match the validator"
+msgstr "Daxil edilən təsdiqləyici ilə uyğun gəlməyəndə mesaj istifadəçiyə görünür"
+
+msgid "Minimum length"
+msgstr "Minimum uzunluq"
+
+msgid "Missing or invalid data"
+msgstr "Çatışmayan və ya yanlış məlumat"
+
+msgid "Mobile Number"
+msgstr "Mobil telefon"
+
+msgid "More"
+msgstr "Daha çox"
+
+msgid "Move to folder"
+msgstr "Qovluğa köçürmək"
+
+msgid "Mr. First M. Last Sr."
+msgstr "Cənab ad, soyad"
+
+msgid "Mr. Last"
+msgstr "Cənab Soyad"
+
+msgid "Multiselect"
+msgstr "Çoxlu seçim"
+
+msgid "Must be numeric value"
+msgstr "Rəqəmli dəyər olmalıdır"
+
+msgid "My Account Profile"
+msgstr "Hesab profilim"
+
+msgid "My Profile"
+msgstr "Profilim"
+
+msgid "My Signature"
+msgstr "İmzam"
+
+msgid "MySQL Database"
+msgstr "MySQL məlumat bazası"
+
+msgid "MySQL Hostname"
+msgstr "MySQL Host adı"
+
+msgid "MySQL Password"
+msgstr "MySQL şifrə"
+
+msgid "MySQL Table Prefix"
+msgstr "MySQL cədvəl prefiksi"
+
+msgid "MySQL Username"
+msgstr "MySQL istifadəçi adı"
+
+msgid "MySQL Version"
+msgstr "MySQL versiyası"
+
+msgid "MySQLi extension for PHP"
+msgstr "PHP üçün MySQLi uzantısı"
+
+msgid "NO FAQs found"
+msgstr "FAQ tapılmadı"
+
+msgid "Name"
+msgstr "Ad"
+
+msgid "Name Expansion"
+msgstr "Adlandırma"
+
+msgid "Name already exists"
+msgstr "Ad artıq mövcuddur"
+
+msgid "Name already in use"
+msgstr "Ad artıq istifadə olunur"
+
+msgid "Name and Email"
+msgstr "Ad və e-poçt"
+
+msgid "Name is required"
+msgstr "Ad tələb olunur"
+
+msgid "Name is too short. 3 chars minimum"
+msgstr "Ad çox qısadır. Minimum 3 simvol olmalidir"
+
+msgid "Name required"
+msgstr "Ad tələb olunur"
+
+msgid "Never Purge Logs"
+msgstr "Heç vaxt girişləri silməyin"
+
+msgid "New Activity Notice"
+msgstr "Yeni fəaliyyət haqda xəbərdarlıq"
+
+msgid "New Internal Activity Alert"
+msgstr "Yeni daxili fəaliyyət siqnalı"
+
+msgid "New Internal Note"
+msgstr "Yeni daxili qeyd"
+
+msgid "New Message"
+msgstr "Yeni mesaj"
+
+msgid "New Message Alert"
+msgstr "Siqnal: yeni mesaj"
+
+msgid "New Message Auto-response"
+msgstr "Yeni mesaj avtomatik cavabı"
+
+msgid "New Password"
+msgstr "Yeni şifrə"
+
+msgid "New Response"
+msgstr "Yeni cavab"
+
+msgid "New Sequence"
+msgstr "Yeni ardıcıllıq"
+
+msgid "New Ticket"
+msgstr "Yeni sorğu"
+
+msgid "New Ticket Alert"
+msgstr "Yeni sorğu siqnalı"
+
+msgid "New Ticket Auto-reply"
+msgstr "Yeni sorğu mesaja avtomatik cavab"
+
+msgid "New Ticket Auto-response"
+msgstr "Yeni sorğu avtomatik cavabı"
+
+msgid "New Ticket Notice"
+msgstr "Yeni sorğu xəbərdarlığı"
+
+msgid "New Ticket Settings"
+msgstr "Yeni sorğu tənzimləmələri"
+
+msgid "New Ticket by Agent"
+msgstr "Agent tərəfindən yeni sorğu"
+
+msgid "New password MUST be different from the current password!"
+msgstr "Yeni şifrə indiki şifrədən fərqli OLMALIDIR!"
+
+msgid "New password is required"
+msgstr "Yeni şifrə tələb olunur"
+
+msgid "New ticket options"
+msgstr "Yeni sorğu nizamlamaları"
+
+msgid "New tickets from the email address will be auto-rejected."
+msgstr "E-poçt ünvanından olan yeni sorğular avtomatik olaraq rədd ediləcək."
+
+msgid "New tickets from the email address will be automatically rejected."
+msgstr "E-poçt ünvanından olan yeni sorğulardan avtomatik imtina olunacaq."
+
+msgid "News &amp; Announcements"
+msgstr "Xəbərlər &amp; elanlar"
+
+msgid "No"
+msgstr "Xeyr"
+
+msgid "No API keys found"
+msgstr "API açarları tapılmadı"
+
+msgid "No FAQ categories found!"
+msgstr "FAQ kateqoriyaları tapılmadı!"
+
+msgid "No SLA plans found"
+msgstr "SLA planları tapılmadı"
+
+msgid "No agents found!"
+msgstr "Agent tapılmadı!"
+
+msgid "No banned emails found!"
+msgstr "Ban olunmuş e-poçtlar tapılmadı!"
+
+msgid "No banned emails matching the query found!"
+msgstr "Sorğuya uyğun gələn ban olunmuş e-poçtlar tapılmadı!"
+
+msgid "No canned responses"
+msgstr "Hazır cavablar yoxdur"
+
+msgid "No custom lists defined yet &mdash; %s add one %s!"
+msgstr "Hələ xüsusi siyahı təyin olunmayıb &mdash; %s birini əlavə etmək %s!"
+
+msgid "No departments found!"
+msgstr "Şöbə tapılmadı!"
+
+msgid "No emails found!"
+msgstr "E-poçtlar tapılmadı!"
+
+msgid "No errors"
+msgstr "Xəta yoxdur"
+
+msgid "No extra forms defined yet &mdash; %s add one! %s"
+msgstr "Hələ ki, əlavə formlar təyin edilməyib &mdash; %s birini əlavə edin! %s"
+
+msgid "No fields set up"
+msgstr "Quraşdırılmış sahə yoxdur"
+
+msgid "No filters found"
+msgstr "Filterlər tapılmadı"
+
+msgid "No help topics found"
+msgstr "Kömək mövzuları tapılmadı"
+
+msgid "No limit"
+msgstr "Limitsiz"
+
+msgid "No logs found"
+msgstr "Giriş tapılmadı"
+
+msgid "No one (disable Alerts and Notices)"
+msgstr "Heç kim (siqnallar və xəbərdarlıqları deaktiv etmək)"
+
+msgid "No organizations found!"
+msgstr "Təşkilat tapılmadı!"
+
+msgid "No pages found!"
+msgstr "Səhifə tapılmadı!"
+
+msgid "No plugins installed yet &mdash; %s add one %s!"
+msgstr "Hələ heç bir plagin quraşdırılmayıb &mdash; %s birini əlavə etmək %s!"
+
+msgid "No premade responses found!"
+msgstr "Əvvəldən hazırlanmış cavablar tapılmadı!"
+
+msgid "No restrictions"
+msgstr "Məhdudiyyət yoxdur"
+
+msgid "No such ticket"
+msgstr "Belə sorğu yoxdur"
+
+msgid "No teams found!"
+msgstr "Komanda tapılmadı!"
+
+msgid "No templates found!"
+msgstr "Şablon tapılmadı!"
+
+msgid "No thanks."
+msgstr "Yox, çox sağ olun."
+
+msgid "No users found!"
+msgstr "İstifadəçilər tapılmadı!"
+
+msgid "No, Cancel"
+msgstr "Xeyr, ləğv etmək"
+
+msgid "None"
+msgstr "Heç biri"
+
+msgid "None (Disable Logger)"
+msgstr "Heç biri (girişin deaktivliyi)"
+
+msgid "None: Use PHP mail function"
+msgstr "Olmaz: PHP poçt funksiyasını istifadə etmək"
+
+msgid "Not Equal"
+msgstr "Qeyri-bərabər"
+
+msgid "Not yet registered?"
+msgstr "Hələ qeydiyyatdan keçməmisiniz?"
+
+msgid "Note content is required"
+msgstr "Qeyd mətni tələb olunur"
+
+msgid "Note details"
+msgstr "Qeydin detalları"
+
+msgid "Note title - summary of the note (optional)"
+msgstr "Qyed başlığı - qeydin təsviri (istəyə uyğun)"
+
+msgid "Notes"
+msgstr "Qeydlər"
+
+msgid "Notes (%d)"
+msgstr "Qeydlər (%d)"
+
+msgid "Notes about the canned response."
+msgstr "Hazır cavab haqda qeydlər."
+
+msgid "Notice sent to the user."
+msgstr "Xəbərdarlıq istifadəçiyə göndərildi."
+
+msgid "Notice sent to user, if enabled, on new ticket created by an agent on their behalf (e.g phone calls)."
+msgstr "Əgər aktivdirsə yeni sorğu agent tərəfindən onların adından yaradılanda istifadəçiyə göndərilən xəbərdarlıq (məs., telefon zəngləri)."
+
+msgid "Number"
+msgstr "Nömrə"
+
+msgid "Numeric value required (in hours)"
+msgstr "Ədədi kəmiyyət tələb olunur (saatlar içərisində)"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Offline"
+msgstr "Offline"
+
+msgid "Offline Page"
+msgstr "Offline səhifə"
+
+msgid "Once again, thank you for choosing osTicket as your new customer support platform! "
+msgstr "osTicketi öz yeni müştəri dəstək platformanız seçdiyiniz üçün bir də çox sağ olun! "
+
+msgid "Once again, thank you for choosing osTicket."
+msgstr "osTicketi seçdiyiniz üçün bir də təşəkkürlər."
+
+msgid "One user"
+msgid_plural "%d users"
+msgstr[0] "Bir istifadəçi"
+msgstr[1] "%d istifadəçi"
+
+msgid "Online"
+msgstr "Online"
+
+msgid "Only open tickets can be assigned"
+msgstr "Yalnız açıq biletlər təyin edilə bilər."
+
+msgid "Open"
+msgstr "Açmaq"
+
+msgid "Open Tickets"
+msgstr "Açıq sorğular"
+
+msgid "Open a New Ticket"
+msgstr "Yeni sorğu açın"
+
+msgid "Open tickets: %d"
+msgstr "Sorğuların açılması: %d"
+
+msgid "Opened"
+msgstr "Açıqdır"
+
+msgid "Optional"
+msgstr "Ətraflı"
+
+msgid "Optional internal note (recommended on assignment)"
+msgstr "Ətraflı daxili qeyd (tapşırıq vaxtı tövsiyə olunur)"
+
+msgid "Optional reason for deleting %s"
+msgstr "%s silinməsinin ətraflı səbəbi"
+
+msgid "Optional reason for status change (internal note)"
+msgstr "Statusun dəyişməsi üçün səbəb (daxili qeyd)"
+
+msgid "Optional response to the above issue."
+msgstr "Yuxarıdakı problemə ətraflı cavab."
+
+msgid "Optional signature used on outgoing emails."
+msgstr "Gedən mesajlarda istifadə olunan qeyri-məcburi imza."
+
+msgid "Optionally, choose acceptable file types."
+msgstr "Ancaq qəbul olunmuş fayl tipini yükləməyə icazə vermək."
+
+msgid "Options"
+msgstr "Seçimlər"
+
+msgid "Order"
+msgstr "Sifariş"
+
+msgid "Order required"
+msgstr "Sifariş lazımdır"
+
+msgid "Organization"
+msgstr "Təşkilat"
+
+msgid "Organization Account Manager"
+msgstr "Təşkilatın hesab idarəçisi"
+
+msgid "Organization Data"
+msgstr "Təşkilat məlumatları"
+
+msgid "Organization Lookup"
+msgstr "Təşkilata müraciət"
+
+msgid "Organization Members"
+msgstr "Təşkilat üzvləri"
+
+msgid "Organization for %s"
+msgstr "%s üçün təşkilat"
+
+msgid "Organization with the same name already exists"
+msgstr "Eyniadlı təşkilat artıq mövcuddur"
+
+msgid "Organizations"
+msgstr "Təşkilatlar"
+
+msgid "Original Message"
+msgstr "Orijinal mesaj"
+
+msgid "Other"
+msgstr "Digər"
+
+msgid "Other Variables"
+msgstr "Digər dəyişkənliklər"
+
+msgid "Outgoing Email"
+msgstr "Gedən e-poçt"
+
+msgid "Outgoing Email Settings"
+msgstr "Gedən e-poçtlar tənzimləməsi"
+
+msgid "Outgoing response"
+msgstr "Gedən cavab"
+
+msgid "Overdue"
+msgstr "Müddəti bitib"
+
+msgid "Overdue Ticket Alert"
+msgstr "Gecikmiş sorğu siqnalı"
+
+msgid "Overlimit Notice"
+msgstr "Limitin dolması xəbərdarlığı"
+
+msgid "PHP Extensions"
+msgstr "PHP genişlənmələri"
+
+msgid "PHP Settings"
+msgstr "PHP tənzimləmələri"
+
+msgid "PHP Version"
+msgstr "PHP versiyası"
+
+msgid "PNG support is required for Image Captcha"
+msgstr "Captcha şəkli üçün PNG dəstəyi tələb olunur"
+
+msgid "POP mail servers do not support folders"
+msgstr "POP poçt serveri qovluqları dəstəkləmir"
+
+msgid "PS"
+msgstr "Qeyd"
+
+msgid "Padding Character"
+msgstr "Doldurma simvolu"
+
+msgid "Page"
+msgstr "Səhifə"
+
+msgid "Page body is required"
+msgstr "Səhifə mətni tələb olunur"
+
+msgid "Page information"
+msgstr "Səhifə məlumatı"
+
+msgid "Page is in-use!"
+msgstr "Səhifə istifadə olunur!"
+
+msgid "Pages"
+msgstr "Səhifələr"
+
+msgid "Paper Size"
+msgstr "Kağızın ölçüsü"
+
+msgid "Paper size used when printing tickets to PDF"
+msgstr "Sorğuları PDF-də çap edəndə istifadə olunan kağız ölçüsü"
+
+msgid "Parameter count does not match query"
+msgstr "Parametr sayı sorğuya uyğun gəlmir"
+
+msgid "Parent Topic"
+msgstr "Valideynlər üçün"
+
+msgid "Parent filter ID required"
+msgstr "Valideyn filter İD-si lazımdır"
+
+msgid "Participants: Send new activity notice"
+msgstr "İştirakçılar: Yeni fəaliyyət qeydi göndərmək"
+
+msgid "Password"
+msgstr "Şifrə"
+
+msgid "Password Reset Required"
+msgstr "Şifrə sıfırlaması tələb olunur"
+
+msgid "Password change required to continue"
+msgstr "Şifrə dəyişilməsi davam etməlidir"
+
+msgid "Password must be at least 6 characters"
+msgstr "Şifrə ən azı 6 simvol olmalıdır"
+
+msgid "Password required"
+msgstr "Şifrə lazımdır"
+
+msgid "Password reset is not enabled for your account. Contact your administrator"
+msgstr "Hesabınız üçün şifrə sıfırlaması aktiv deyil. Administratorunuzla əlaqə saxlayın"
+
+msgid "Password resets are disabled"
+msgstr "Şifrə sıfırlaması deaktivdir"
+
+msgid "Passwords do not match"
+msgstr "Şifrələr uyğun gəlmir"
+
+msgid "Patch %s applied successfully"
+msgstr "%s yamaq uğurla tətbiq olundu"
+
+msgid "Permission Denied. You are not allowed to assign/claim tickets."
+msgstr "İcazə rədd edildi. Siz biletləri təyin edə/iddia edə bilməzsiniz."
+
+msgid "Permission Denied. You are not allowed to edit tickets"
+msgstr "İcazə rədd edildi. Siz biletləri redaktə edə bilməzsiniz"
+
+msgid "Phone"
+msgstr "Telefon"
+
+msgid "Phone Number"
+msgstr "Telefon nömrəsi"
+
+msgid "Phone number | ext"
+msgstr "Telefon nömrəsi | ext"
+
+msgid "Placeholder"
+msgstr "Yertutan"
+
+msgid "Please Confirm"
+msgstr "Xahiş edirik təsdiq edin"
+
+msgid "Please Confirm Email Address Page"
+msgstr "Xahiş edirik e-poçt ünvanı səhifəsini təsdiq edin"
+
+msgid "Please Wait!"
+msgstr "Xahiş edirik gözləyin!"
+
+msgid "Please confirm to continue."
+msgstr "Davam etmək üçün təsdiq edin."
+
+msgid "Please fill in the form below to open a new ticket."
+msgstr "Xahiş edirik yeni sorğu açmaq üçün aşağıdakı formu doldurun."
+
+msgid "Please make at least {0} selections. {1} checked so far."
+msgstr "Xahiş edirik ən azı {0} seçim edin. {1} bu zamana qədər yoxlanılır."
+
+msgid "Please note that non-base variables depend on the context of use. Visit osTicket Wiki for up to date documentation."
+msgstr "Xahiş edirik,  bazaya daxil olmayan dəyişkənliklərin istifadə olunan konteksdən asılı olduğunu qeyd edin. Bu günə kimi olan sənədləşdirmə üçün osTicket  Wikini ziyarət edin."
+
+msgid "Please note that updates will be reflected system-wide."
+msgstr "Xahiş edirik qeyd edin ki, yenilənmələr bütün sistemdə əks olunacaq."
+
+msgid "Please provide your email address and a ticket number."
+msgstr "Xahiş edirik e-poçt ünvanı və sorğu nömrənizi qeyd edin."
+
+msgid "Please re-enter the text again"
+msgstr "Xahiş edirik mətni yenidən daxil edin"
+
+msgid "Please refer to %s for more information about changes and/or new features."
+msgstr "Xahiş edirik dəyişiklik və/və ya yeni xüsusiyyətlər haqda məlumat üçün %s-a baxın."
+
+msgid "Please remove {0} selection(s)."
+msgstr "Xahiş edirik {0} seçim(lər)i silin."
+
+msgid "Please wait... it will take a second!"
+msgstr "Xahiş edirik gözləyin... az vaxtınızı alacaq!"
+
+msgid "Please wait... while we install your new support ticket system!"
+msgstr "Xahiş edirik gözləyin... Sizin yeni sorğu dəstək sisteminizi quraşdırırıq!"
+
+msgid "Plugin Name"
+msgstr "Plagin adı"
+
+msgid "Plugins"
+msgstr "Pluginlər"
+
+msgid "Plural Name"
+msgstr "Cəm adı"
+
+msgid "Port Number"
+msgstr "Port nömrəsi"
+
+msgid "Port required"
+msgstr "Port lazımdır"
+
+msgid "Post Internal Note"
+msgstr "Daxili qeydi yazmaq"
+
+msgid "Post Note"
+msgstr "Qeydi yazmaq"
+
+msgid "Post Reply"
+msgstr "Cavab vermək"
+
+msgid "Post a Reply"
+msgstr "Cavab göndərmək"
+
+msgid "Post-upgrade"
+msgstr "Yenilənmədən sonra"
+
+msgid "Poster"
+msgstr "Afişa"
+
+msgid "Preferences"
+msgstr "Üstünlüklər"
+
+msgid "Preferred Language"
+msgstr "Üstünlük verilən dil"
+
+msgid "Premade Replies"
+msgstr "Cavabları əvvəldən hazırlamaq"
+
+msgid "Prerequisites"
+msgstr "İlkin şərtlər"
+
+msgid "Preview Ticket"
+msgstr "Əvvəlcə baxış"
+
+msgid "Primary Contacts"
+msgstr "Əsas əlaqələr"
+
+msgid "Primary Department"
+msgstr "Əsas şöbə"
+
+msgid "Print"
+msgstr "Çap"
+
+msgid "Print <b>Internal</b> Notes/Comments"
+msgstr "<b>Daxili</b> qeydləri/şərhləri çap etmək"
+
+msgid "Print Notes"
+msgstr "Qeydləri çap etmək"
+
+msgid "Priority"
+msgstr "Prioritet"
+
+msgid "Priority Level"
+msgstr "Prioritet səviyyəsi"
+
+msgid "Private"
+msgstr "Şəxsi"
+
+msgid "Private — Only agents can register users"
+msgstr "Şəxsi - ancaq agentlər istifadəçiləri qeydiyyatdan keçirdə bilər"
+
+msgid "Private/Internal"
+msgstr "Şəxsi/daxili"
+
+msgid "Profile"
+msgstr "Profil"
+
+msgid "Prompt"
+msgstr "Cəld"
+
+msgid "Properties"
+msgstr "Xüsusiyyətlər"
+
+msgid "Public"
+msgstr "İctimai"
+
+msgid "Public URL"
+msgstr "İctimai URL"
+
+msgid "Public — Anyone can register"
+msgstr "İctimai - hər kəs qeydiyyatdan keçə bilər"
+
+msgid "Published"
+msgstr "Paylaşıldı"
+
+msgid "Purge Logs"
+msgstr "Girişləri təmizlə"
+
+msgid "Query argument is required"
+msgstr "Sorğu arqumenti tələb olunur"
+
+msgid "Query returned 0 results."
+msgstr "Sorğu 0 nəticə göstərdi."
+
+msgid "QuerySet is read-only"
+msgstr "QuerySet ancaq oxumaq üçündür"
+
+msgid "Question"
+msgstr "Sual"
+
+msgid "Question already exists"
+msgstr "Sual artıq mövcuddur"
+
+msgid "Question required"
+msgstr "Sual tələb olunur"
+
+msgid "Random"
+msgstr "Təsadüfi"
+
+msgid "Re-enter your username or email"
+msgstr "İstifadəçi adı və ya e-poçtu yenidən daxil edin"
+
+msgid "Reassign"
+msgstr "Yenidən təyin"
+
+msgid "Recipients"
+msgstr "Qəbul edənlər"
+
+msgid "Refresh"
+msgstr "Yeniləmək"
+
+msgid "Regex compile error: (#%s)"
+msgstr "Təsvir tərtibetmə xətası: (#%s)"
+
+msgid "Register: %s"
+msgstr "Qeydiyyat: %s"
+
+msgid "Registered"
+msgstr "Qeydiyyatlı"
+
+msgid "Registration Method"
+msgstr "Qeydiyyat üsulu"
+
+msgid "Registration Required"
+msgstr "Qeydiyyat tələb olunur"
+
+msgid "Regular Expression"
+msgstr "Müntəzəm ifadə"
+
+msgid "Reject Ticket"
+msgstr "Sorğunu rədd etmək"
+
+msgid "Related Tickets"
+msgstr "Əlaqəli sorğular"
+
+msgid "Release (unassign) Ticket"
+msgstr "Sorğunu buraxmaq (təyin edilməmiş)"
+
+msgid "Release Notes"
+msgstr "Sərbəst qeydlər"
+
+msgid "Reload"
+msgstr "Yüklənir"
+
+msgid "Remember to back up your osTicket database"
+msgstr "osTicket məlumat bazanızın nüsxəsini yaratmağı unutmayın"
+
+msgid "Remove"
+msgstr "Silmək"
+
+msgid "Remove Existing Data?"
+msgstr "Mövcud məlumatı silmək?"
+
+msgid "Remove all data entered for <u> %s </u>?"
+msgstr "<u> %s </u> üçün daxil edilmiş bütün məlumatlar silinsin?"
+
+msgid "Reopen Status"
+msgstr "Statusu yenidən açmaq"
+
+msgid "Reopened"
+msgstr "Yenidən açılıb"
+
+msgid "Reply"
+msgstr "Cavab"
+
+msgid "Reply Separator Tag"
+msgstr "Cavab ayırıcı nişanı"
+
+msgid "Reply separator is required to strip quoted reply."
+msgstr "Verilmiş cavabı təmizləmək üçün cavab ayırıcı tələb olunur."
+
+msgid "Reply-To Email"
+msgstr "E-poçta cavab vermək"
+
+msgid "Reply-To Name"
+msgstr "'Cavab ver' adı"
+
+msgid "Report timeframe"
+msgstr "Hesabat müddəti"
+
+msgid "Request failed - retry again!"
+msgstr "Təklif uğursuz oldu - yenidən cəhd edin!"
+
+msgid "Require Client Login"
+msgstr "Tələb olunan müştəri girişi"
+
+msgid "Require email verification on \"Check Ticket Status\" page"
+msgstr "\"Sorğu statusunu yoxlamaq\" səhifəsində e-poçt təsdiqləməsini tələb etmək"
+
+msgid "Require registration and login to create tickets"
+msgstr "Sorğu yaratmaq üçün qeydiyyat və giriş tələb etmək"
+
+msgid "Required"
+msgstr "Tələb olunur"
+
+msgid "Required for Agents"
+msgstr "Agentlər üçün tələb olunur"
+
+msgid "Required for EndUsers"
+msgstr "Son istifadəçilər üçün tələb olunur"
+
+msgid "Reset"
+msgstr "Sıfırlamaq"
+
+msgid "Reset Changes"
+msgstr "Dəyişiklikləri sıfırlamaq"
+
+msgid "Reset link used by the password reset feature"
+msgstr "Şifrə sıfırlaması xüsusiyyəti tərəfindən istifadə olunmuş sıfırlama linki"
+
+msgid "Response"
+msgstr "Cavab"
+
+msgid "Response Time"
+msgstr "Cavab müddəti"
+
+msgid "Response content is required"
+msgstr "Cavab mətni tələb olunur"
+
+msgid "Response text is required"
+msgstr "Cavab mətni tələb olunur"
+
+msgid "Response/Reply Template"
+msgstr "Cavab şablonu"
+
+msgid "Restrict by File Type"
+msgstr "Fayl tipi tərəfindən məhdudiyyət"
+
+msgid "Rules"
+msgstr "Qaydalar"
+
+msgid "Rules Matching Criteria"
+msgstr "Kriteriyalarln uyğun gəlməsi qaydaları"
+
+msgid "Rules are applied based on the criteria."
+msgstr "Qaydalar kriteriyalar əsasında tətbiq edilir."
+
+msgid "SLA"
+msgstr "SLA"
+
+msgid "SLA Plan"
+msgstr "SLA plan"
+
+msgid "SLA can be overridden on ticket transfer or help topic change"
+msgstr "SLA sorğu transferi və ya kömək mövzusu dəyişikliyində aradan qaldırıla bilər"
+
+msgid "SMTP Settings"
+msgstr "SMTP tənzimləmələri"
+
+msgid "SQL errors"
+msgstr "SQL xətaları"
+
+msgid "SYSTEM"
+msgstr "SİSTEM"
+
+msgid "SYSTEM (Auto Assignment)"
+msgstr "SİSTEM (avtomatik təyin)"
+
+msgid "SYSTEM (Canned Reply)"
+msgstr "SİSTEM (hazır cavab)"
+
+msgid "Save"
+msgstr "Yadda saxlamaq"
+
+msgid "Save Changes"
+msgstr "Dəyişiklikləri yadda saxlamaq"
+
+msgid "Schema"
+msgstr "Sxem"
+
+msgid "Schema Signature"
+msgstr "Sxem imzası"
+
+msgid "Search"
+msgstr "Axtarış"
+
+msgid "Search Results"
+msgstr "Axtarış nəticələri"
+
+msgid "Search by email, phone or name"
+msgstr "E-poçt, telefon nömrəsi və ya ad ilə axtarmaq"
+
+msgid "Search existing organizations or add a new one."
+msgstr "Mövcud təşkilat axtarmaq və ya yenisini əlavə etmək."
+
+msgid "Search existing users or add a new user."
+msgstr "Mövcud istifadəçi axtarmaq və ya yeni istifadəçi əlavə etmək."
+
+msgid "Section Break"
+msgstr "Bölmə ayırıcı"
+
+msgid "Security Alerts"
+msgstr "Təhlükəsizlik xəbərdarlıqları"
+
+msgid "Select"
+msgstr "Seçmək"
+
+msgid "Select Action"
+msgstr "Hərəkət seçmək"
+
+msgid "Select Contacts"
+msgstr "Əlaqələri seçmək"
+
+msgid "Select Default Department"
+msgstr "Cari şöbə seçmək"
+
+msgid "Select Default Email Template Set"
+msgstr "Standart e-poçt şablon quraşdırması seçin"
+
+msgid "Select Department"
+msgstr "Şöbə seçmək"
+
+msgid "Select FAQ Category"
+msgstr "FAQ kateqoriya seçmək"
+
+msgid "Select Help Topic"
+msgstr "Kömək mövzusu seçin"
+
+msgid "Select Landing Page"
+msgstr "Açılış səhifəsi seçin"
+
+msgid "Select Offline Page"
+msgstr "Offline səhifə seçin"
+
+msgid "Select One"
+msgstr "Birini seçmək"
+
+msgid "Select Organization"
+msgstr "Təşkilat seçin"
+
+msgid "Select Page Type"
+msgstr "Səhifə tipi seçmək"
+
+msgid "Select Print Paper Size"
+msgstr "Kağızın çap ölçüsünü seçin"
+
+msgid "Select Source"
+msgstr "Mənbə seçin"
+
+msgid "Select Thank-You Page"
+msgstr "Təşəkkür səhifəsi seçin"
+
+msgid "Select User"
+msgstr "İstifadəçi seç"
+
+msgid "Select a Channel"
+msgstr "Kanal seçmək"
+
+msgid "Select a Default"
+msgstr "Cari seçin"
+
+msgid "Select a Help Topic"
+msgstr "Kömək mövzusu seçmək"
+
+msgid "Select a canned response"
+msgstr "Hazır cavab seçin"
+
+msgid "Select a valid SLA"
+msgstr "Doğru SLA seçin"
+
+msgid "Select a value from the list"
+msgstr "Siyahıdan qiymət seçin"
+
+msgid "Select an Agent OR a Team"
+msgstr "Agent və ya komanda seçin"
+
+msgid "Select an agent or team from the list"
+msgstr "Siyahıdan agent və ya komanda seçin"
+
+msgid "Select protocol"
+msgstr "Protokol seçin"
+
+msgid "Select recipient(s)"
+msgstr "Qəbul edən(lər) seçin"
+
+msgid "Selected date is earlier than permitted"
+msgstr "İcazə verilmiş vaxtdan tez seçilmiş tarix"
+
+msgid "Selected date is later than permitted"
+msgstr "İcazə verilmiş vaxtdan gec seçilmiş tarix"
+
+msgid "Selection required"
+msgstr "Seçim tələb olunur"
+
+msgid "Send Email"
+msgstr "E-poçt göndərmək"
+
+msgid "Sequence"
+msgstr "Ardıcıllıq"
+
+msgid "Server Information"
+msgstr "Server məlumatı"
+
+msgid "Service Level Agreement"
+msgstr "Xidmət səviyyəsi razılaşması"
+
+msgid "Service Level Agreements"
+msgstr "Xidmət səviyyəsi razılaşması"
+
+msgid "Service Time"
+msgstr "Xidmət müddəti"
+
+msgid "Services"
+msgstr "Xidmətlər"
+
+msgid "Setting default timezone is highly recommended"
+msgstr "Saat qurşağının cari vəziyyəti tənzimləməsi tövsiyə olunur"
+
+msgid "Settings"
+msgstr "Tənzimləmələr"
+
+msgid "Short Answer"
+msgstr "Qısa cavab"
+
+msgid "Short descriptive name."
+msgstr "Qısa təsviri ad."
+
+msgid "Show Images"
+msgstr "Şəkilləri göstərmək"
+
+msgid "Show all tickets"
+msgstr "Bütün sorğuları göstərmək"
+
+msgid "Show date/time relative to user's timezone"
+msgstr "İstifadəçilərin saat qurşağına görə tarixi/vaxtı göstərmək"
+
+msgid "Show time selection with date picker"
+msgstr "Vaxt seçimini tarix seçimi ilə birlikdə göstərmək"
+
+msgid "Showing"
+msgstr "Göstərilən"
+
+msgid "Sign In"
+msgstr "Giriş"
+
+msgid "Sign Out"
+msgstr "Çıxış"
+
+msgid "Signature"
+msgstr "İmza"
+
+msgid "Signature is made available as a choice, on ticket reply."
+msgstr "Sorğuya cavabda imza seçim kimi qeyd edilib."
+
+msgid "Site Pages"
+msgstr "Sayt səhifələri"
+
+msgid "Size"
+msgstr "Ölçü"
+
+msgid "Size and maximum uploads setting mainly apply to web tickets."
+msgstr "Ölçü və maksimum yüklənmələr tənzimləməsi əsasən veb sorğularda tətbiq edilir."
+
+msgid "Small"
+msgstr "Kiçik"
+
+msgid "Something went wrong"
+msgstr "Xəta baş verdi"
+
+msgid "Sort Order"
+msgstr "Sifariş sıralaması"
+
+msgid "Sort the forms on this ticket by click and dragging on them. Use the box below the forms list to add new forms to the ticket."
+msgstr "Bu sorğuda formaları çeşidləmək üçün onlara klikləyərək daşıyın. Sorğuya yeni formalar əlavə etmək üçün formalar siyahısının aşağısındakı xanadan istifadə edin."
+
+msgid "Sorting Mode"
+msgstr "Çeşidləmə rejimi"
+
+msgid "Source"
+msgstr "Mənbə"
+
+msgid "Space Used"
+msgstr "İstifadə olunmuş yer"
+
+msgid "Space for Attachments"
+msgstr "Əlavələr üçün yer"
+
+msgid "Staff Control Panel"
+msgstr "Heyət idarə paneli"
+
+msgid "Start Upgrade Now"
+msgstr "Yenilənməyə indi başlayın"
+
+msgid "Start writing your response here. Use canned responses from the drop-down above"
+msgstr "Cavabınızı buraya yazmağa başlayın. Yuxarıdakı hazır cavablardan istifadə etmək"
+
+msgid "Starts With"
+msgstr "Başlayır"
+
+msgid "State"
+msgstr "Vəziyyət"
+
+msgid "Statistics"
+msgstr "Statistika"
+
+msgid "Status"
+msgstr "Vəziyyət"
+
+msgid "Status Changed"
+msgstr "Status dəyişildi"
+
+msgid "Stay up to date"
+msgstr "Ən yeni versiyası istifadə edin"
+
+msgid "Still busy... smile #"
+msgstr "Hələ də məşğuldur... gülümsəyin #"
+
+msgid "Stock Templates"
+msgstr "Satılan şablonlar"
+
+msgid "Store Attachments"
+msgstr "Əlavələri saxlamaq"
+
+msgid "Strip Quoted Reply"
+msgstr "Cavaba istinad edilən zolaq"
+
+msgid "Subject"
+msgstr "Mövzu"
+
+msgid "Submit"
+msgstr "Təsdiqləmə"
+
+msgid "Submitter: Send receipt confirmation"
+msgstr "Göndərən: Qəbul təsdiqi göndərmək"
+
+msgid "Successfully changed status of %1$s to %2$s"
+msgstr "%1$s statusu %2$s-a uğurla dəyişdirildi"
+
+msgid "Successfully deleted %s."
+msgstr "Uğurla silindi %s."
+
+msgid "Successfully made %s PUBLIC"
+msgstr "% s uğurla İCTİMAİ edildi"
+
+msgid "Summary of the category."
+msgstr "Kateqoriya icmalı."
+
+msgid "Support Center"
+msgstr "Dəstək mərkəzi"
+
+msgid "Support Center Home"
+msgstr "Dəstək mərkəzi əsas səhifə"
+
+msgid "Support Ticket System"
+msgstr "Dəstək sorğu sistemi"
+
+msgid "Support Ticket System Offline"
+msgstr "Sorğu sistemini online dəstəklə"
+
+msgid "Support ticket request created"
+msgstr "Sorğu təklifi yaradılmasına dəstək"
+
+msgid "Supported Variables"
+msgstr "Dəstəklənən dəyişkənliklər"
+
+msgid "Syntax error, malformed JSON"
+msgstr "Sintaksis xəta, yanlış JSON formatı"
+
+msgid "System"
+msgstr "Sistem"
+
+msgid "System Alerts"
+msgstr "Sistem siqnalları"
+
+msgid "System Default"
+msgstr "Sistemin cari vəziyyəti"
+
+msgid "System Default Logo"
+msgstr "Sistemin cari loqosu"
+
+msgid "System Emails"
+msgstr "Sistem e-poçtları"
+
+msgid "System Errors"
+msgstr "Sistem xətaları"
+
+msgid "System Logs"
+msgstr "Sistemə girişlər"
+
+msgid "System Management Templates"
+msgstr "Sistem idarəçiliyi şablonu"
+
+msgid "System Settings"
+msgstr "Sistem tənzimləmələri"
+
+msgid "System Settings and Preferences"
+msgstr "Sistem tənzimləmələri və parametrləri"
+
+msgid "System admin email is required"
+msgstr "Sistem admininin e-poçtu tələb olunur"
+
+msgid "System default department cannot be private"
+msgstr "Sistemin cari şöbəsi şəxsi ola bilməz"
+
+msgid "System-wide default ticket settings and options."
+msgstr "Genişsistemli cari sorğu tənzimləmələri və parametrləri."
+
+msgid "Target"
+msgstr "Hədəf"
+
+msgid "Target Channel"
+msgstr "Hədəf kanal"
+
+msgid "Target required"
+msgstr "Hədəf lazımdır"
+
+msgid "Team"
+msgstr "Komanda"
+
+msgid "Team Assigned"
+msgstr "Komanda təyin olundu"
+
+msgid "Team Information"
+msgstr "Komanda məlumatı"
+
+msgid "Team Lead"
+msgstr "Komanda idarəçisi"
+
+msgid "Team Members"
+msgstr "Komanda üzvləri"
+
+msgid "Team Name"
+msgstr "Komanda adı"
+
+msgid "Team name already exists"
+msgstr "Komanda adı artıq mövcuddur"
+
+msgid "Team name is required"
+msgstr "Komanda adı lazımdır"
+
+msgid "Teams"
+msgstr "Komandalar"
+
+msgid "Teams (%d)"
+msgstr "Komandalar (%d)"
+
+msgid "Template Fetch Error"
+msgstr "Şablonun seçilməsində xəta"
+
+msgid "Template Set"
+msgstr "Şablon quraşdırılması"
+
+msgid "Template Set To Clone"
+msgstr "Şablonu klonlamaq üçün quraşdırmaq"
+
+msgid "Template information"
+msgstr "Şablon məlumatı"
+
+msgid "Template name already exists"
+msgstr "Şablon adı artıq mövcuddur"
+
+msgid "Template used on ticket response/reply"
+msgstr "Sorğuya cavabda istifadə olunan şablon"
+
+msgid "Templates"
+msgstr "Şablonlar"
+
+msgid "Term too short!"
+msgstr "Müddət çox qısadır!"
+
+msgid "Test Outgoing Email"
+msgstr "Gedən e-poçtları test edin"
+
+msgid "Text shown in before any input from the user"
+msgstr "Mətn istifadəçi hər hansı bir şey daxil etməmişdən əvvəl görünür"
+
+msgid "Text shown inline with the widget"
+msgstr "Mətn widgetlə birlikdə sətiriçi görünür"
+
+msgid "Thank you for being a loyal osTicket user!"
+msgstr "osTicketin sadiq istifadəçisi olduğunuz üçün təşəkkürlər!"
+
+msgid "Thank you!"
+msgstr "Çox sağ olun!"
+
+msgid "Thank-You Page"
+msgstr "Təşəkkür səhifəsi"
+
+msgid "Thanks for registering for an account."
+msgstr "Qeydiyyatdan keçdiyiniz üçün təşəkkürlər."
+
+msgid "The \"file_uploads\" directive is disabled in php.ini"
+msgstr "\"file_uploads\" php.ini-də deaktiv edilib"
+
+msgid "The %s task reports there is work to do"
+msgstr "%s tapşırıq burada görülməli iş olduğunu deyir"
+
+msgid "The GD extension is required"
+msgstr "GD artımı tələb olunur"
+
+msgid "The originator of this extension cannot be verified"
+msgstr "Bu genişlənmənin müəllifi təsdiqlənməyib"
+
+msgid "The search did not match any FAQs."
+msgstr "Axtarış hər hansı FAQ-a uyğun gəlmir."
+
+msgid "These items are necessary in order to run the latest version of osTicket."
+msgstr "Bu elementlər osTicketin son versiyasını işə salmaq üçün vacibdir."
+
+msgid "This category does not have any FAQs."
+msgstr "Bu kateqoriyada hər hansı FAQ (tez-tez verilən suallar) yoxdur."
+
+msgid "This could be connection issues related to the mail server. Next delayed login attempt in aprox. %d minutes"
+msgstr "Bu, poçt serverinə aid olan əlaqə problemi ola bilər. Növbəti təxirə salınmış giriş cəhdi təxminən %d dəqiqə sonra"
+
+msgid "This help desk is for use by authorized users only"
+msgstr "Bu help desk ancaq səlahiyyətli istifadəçilər tərəfindən istifadə üçündür"
+
+msgid "This type of file is not allowed"
+msgstr "Bu tip fayl qəbul olunmur"
+
+msgid "This will sign you in to view your ticket."
+msgstr "Bu giriş sorğunuza baxmaq üçündür."
+
+msgid "Thread (%d)"
+msgstr "Detallar (%d)"
+
+msgid "Thread + Internal Notes"
+msgstr "Tor + daxili qeydlər"
+
+msgid "Thread Count"
+msgstr "Mövzu sayı"
+
+msgid "Thread Entry"
+msgstr "Mövzuya giriş"
+
+msgid "Thread Entry expansions"
+msgstr "Daxilolma mövzusu genişlənmələri"
+
+msgid "Ticket"
+msgstr "Sorğu"
+
+msgid "Ticket #"
+msgstr "Sorğu #"
+
+msgid "Ticket #%1$s deleted by %2$s"
+msgstr "Sorğu #%1$s %2$s tərəfindən silindi"
+
+msgid "Ticket #%s"
+msgstr "Sorğu #%s"
+
+msgid "Ticket #%s deleted"
+msgstr "Sorğu #%s silindi"
+
+msgid "Ticket #%s: %s"
+msgstr "Sorğu #%s: %s"
+
+msgid "Ticket Activity"
+msgstr "Sorğu aktivliyi"
+
+msgid "Ticket Assigned to %s"
+msgstr "Sorğu %s-a təyin olundu"
+
+msgid "Ticket Assignment"
+msgstr "Sorğu təyini"
+
+msgid "Ticket Assignment Alert"
+msgstr "Sorğu tapşırığı siqnalı"
+
+msgid "Ticket Data"
+msgstr "Sorğu məlumatı"
+
+msgid "Ticket Filter"
+msgstr "Sorğu filteri"
+
+msgid "Ticket Filters"
+msgstr "Sorğu filterləri"
+
+msgid "Ticket ID"
+msgstr "Sorğu ID"
+
+msgid "Ticket Information"
+msgstr "Sorğu məlumatı"
+
+msgid "Ticket Information and Options"
+msgstr "Sorğu məlumatı və parametrləri"
+
+msgid "Ticket Marked Overdue"
+msgstr "Sorğu vaxtı bitmiş kimi işarələndi"
+
+msgid "Ticket Notice"
+msgstr "Sorğu bildirişi"
+
+msgid "Ticket Number"
+msgstr "Sorğu nömrəsi"
+
+msgid "Ticket Number Format"
+msgstr "Sorğu nömrəsi formatı"
+
+msgid "Ticket Overdue Alerts"
+msgstr "Sorğu vaxtının bitməsi siqnalı"
+
+msgid "Ticket Owner"
+msgstr "Sorğu sahibi"
+
+msgid "Ticket Print Options"
+msgstr "Sorğu çapı parametrləri"
+
+msgid "Ticket Queue"
+msgstr "Sorğu cərgəsi"
+
+msgid "Ticket Settings and Options"
+msgstr "Sorğu tənzimləmələri və parametrləri"
+
+msgid "Ticket Source"
+msgstr "Sorğu mənbəyi"
+
+msgid "Ticket State"
+msgstr "Sorğu vəziyyəti"
+
+msgid "Ticket Status"
+msgstr "Sorğu statusu"
+
+msgid "Ticket Submitter"
+msgstr "Sorğunu göndərən"
+
+msgid "Ticket Summary"
+msgstr "Sorğu təsviri"
+
+msgid "Ticket Thread"
+msgstr "Sorğu mövzusu"
+
+msgid "Ticket Thread expansions"
+msgstr "Sorğu mövzusu genişlənmələri"
+
+msgid "Ticket Transfer Alert"
+msgstr "Sorğu transferi siqnalı"
+
+msgid "Ticket Updated"
+msgstr "Sorğu yeniləndi"
+
+msgid "Ticket Variables"
+msgstr "Sorğu dəyişkənlikləri"
+
+msgid "Ticket already set to %s status"
+msgstr "Sorğu artıq %s statusuna quraşdırılıb"
+
+msgid "Ticket claimed by %s"
+msgstr "Sorğu %s tərəfindən təsdiqləndi"
+
+msgid "Ticket denied"
+msgstr "Sorğu qəbul edilmədi"
+
+msgid "Ticket denied - %s"
+msgstr "Sorğu qəbul edilmədi - %s"
+
+msgid "Ticket doesn't have any collaborators."
+msgstr "Sorğunun əməkdaşları yoxdur."
+
+msgid "Ticket is already assigned to %s"
+msgstr "Bilet artıq %s üçün təyin edilib"
+
+msgid "Ticket is assigned to %s"
+msgstr "Sorğu %s-a təyin olunub"
+
+msgid "Ticket is locked by %s"
+msgstr "Sorğu %s tərəfindən kilidlənib"
+
+msgid "Ticket is not assigned!"
+msgstr "Bilet təyin edilməyib!"
+
+msgid "Ticket is now assigned to you!"
+msgstr "Bilet indi sizə təyin edildi!"
+
+msgid "Ticket rejected (%s) by filter \"%s\""
+msgstr "Sorğu %s filter tərəfindən imtina edildi (%s)"
+
+msgid "Ticket updated successfully"
+msgstr "Bilet uğurla yeniləndi."
+
+msgid "Ticket will be reopened on message post"
+msgstr "Sorğu mesajda yenidən açılacaq"
+
+msgid "Tickets"
+msgstr "Sorğular"
+
+msgid "Tickets (%d)"
+msgstr "Sorğular (%d)"
+
+msgid "Tickets <b>(%d)</b>"
+msgstr "Sorğular <b>(%d)</b>"
+
+msgid "Tickets are marked overdue on grace period violation."
+msgstr "Güzəşt müddəti pozulduqda sorğular vaxtı bitmiş kimi qeyd edilir."
+
+msgid "Time"
+msgstr "Vaxt"
+
+msgid "Time Format"
+msgstr "Vaxt formatı"
+
+msgid "Time Zone"
+msgstr "Saat qurşağı"
+
+msgid "Time format is required"
+msgstr "Vaxt qurşağı tələb olunur"
+
+msgid "Time is based on your time zone"
+msgstr "Vaxt sizin saat qurşağına əsaslanır"
+
+msgid "Timeout"
+msgstr "Vaxt bitdi"
+
+msgid "Timezone Aware"
+msgstr "Saat qurşağı xəbərdarı"
+
+msgid "Title"
+msgstr "Başlıq"
+
+msgid "Title already exists"
+msgstr "Ad artıq mövcuddur"
+
+msgid "Title is required"
+msgstr "Başlıq lazımdır"
+
+msgid "Title is too short. 3 chars minimum"
+msgstr "Ad çox qısadır. Minimum 3 simvol olmalıdır"
+
+msgid "Title required"
+msgstr "Ad tələb olunur"
+
+msgid "To"
+msgstr "Kimə"
+
+msgid "To add a plugin into the system, download and place the plugin into the <code>include/plugins</code> folder. Once in the plugin is in the <code>plugins/</code> folder, it will be shown in the list below."
+msgstr "Sistemə plagin əlavə etmək üçün plagini yükləyin və <code>daxildir/plaginlər</code> qovluğuna yerləşdirin. Plagin <code>plaginlər/</code> qovluğundadırsa, aşağıdakı siyahıda göstəriləcək."
+
+msgid "To best assist you, we request that you be specific and detailed"
+msgstr "Sizə daha yaxşı kömək etmək üçün təklif edirik ki, istəyinizi daha konkret və detallı bildirin"
+
+msgid "To better serve you, we encourage our clients to register for an account and verify the email address we have on record."
+msgstr "Sizə daha yaxşı xidmət üçün tövsiyə edirik ki, hesab üçün qeydiyyatdan keçin və bizdə olan e-poçt ünvanınızı yoxlayın (təsdiq edin)."
+
+msgid "To edit or add new pages go to %s Manage &gt; Site Pages %s"
+msgstr "Yeni səhifələri redaktə və yenisini etmək üçün %s Sayt səhifələrini &gt; idarə %s bölməsinə gedin"
+
+msgid "To import more other fields, use the Upload tab."
+msgstr "Daha çox başqa sahələr idxal etmək üçün yükləmək bölməsindən istifadə edin."
+
+msgid "Toggle"
+msgstr "Keçid"
+
+msgid "Top-Level Topic"
+msgstr "Yuxarı səviyyəli mövzu"
+
+msgid "Topic"
+msgstr "Mövzu"
+
+msgid "Topic already exists"
+msgstr "Mövzu artıq mövcuddur"
+
+msgid "Topic is too short. Five characters minimum"
+msgstr "Mövzu çox qısadır. Minimum 5 simvol"
+
+msgid "Topics"
+msgstr "Mövzular"
+
+msgid "Transfer"
+msgstr "Transfer"
+
+msgid "Transient"
+msgstr "Müvəqqəti"
+
+msgid "Type"
+msgstr "Tip"
+
+msgid "Type is required"
+msgstr "Tip tələb olunur"
+
+msgid "Typeahead"
+msgstr "Yazı maşını"
+
+msgid "Typeahead will work better for large lists"
+msgstr "Yazı maşını ən yaxşı geniş siyahılarda işləyəcək"
+
+msgid "URL not supported"
+msgstr "URL dəstəklənmir"
+
+msgid "Unable to add %s."
+msgstr "%s əlavə etmək mümkün deyil."
+
+msgid "Unable to add %s. Correct error(s) below and try again."
+msgstr "%s əlavə etmək mümkün deyil. Aşağıdakı xətaları düzəldin və yenidən cəhd edin."
+
+msgid "Unable to add user to organization."
+msgstr "İstifadəçi və ya təşkilat əlavə etmək mümkün deyil."
+
+msgid "Unable to change status for %s"
+msgstr "Statusu %s üçün dəyişmək mümkün deyil"
+
+msgid "Unable to create %s."
+msgstr "%s yaratmaq mümkün deyil."
+
+msgid "Unable to create local account. See messages below"
+msgstr "Yerli hesab yaratmaq mümkün deyil. Aşağıdakı mesajlara baxın"
+
+msgid "Unable to create organization."
+msgstr "Təşkilat yaratmaq mümkün deyil."
+
+msgid "Unable to find user in directory"
+msgstr "Rəhbərlikdə istifadəçi tapmaq mümkün deyil"
+
+msgid "Unable to import user: %s"
+msgstr "İstifadəçini idxal etmək mümkün deyil: %s"
+
+msgid "Unable to post internal note - missing or invalid data."
+msgstr "Daxili qeydi göndərmək alınmadı - çatışmayan və ya etibarsız verilənlər."
+
+msgid "Unable to read request body"
+msgstr "Təklif mesajını oxumaq mümkün deyil"
+
+msgid "Unable to register account. See messages below"
+msgstr "Hesabı qeydiyyatdan keçirtmək mümkün deyil. Aşağıdakı mesajlara baxın"
+
+msgid "Unable to reset password"
+msgstr "Şifrəni sıfırlamaq mümkün deyil"
+
+msgid "Unable to reset password. Contact your administrator"
+msgstr "Şifrəni sıfırlamaq mümkün olmadı. İnzibatçı ilə əlaqə saxlayın"
+
+msgid "Unable to retrieve password reset email template"
+msgstr "Şifrə sıfırlama e-poçt şablonunu bərpa etmək mümkün deyil"
+
+msgid "Unable to save file"
+msgstr "Fayla yadda saxlamaq mümkün deyil"
+
+msgid "Unable to update %s."
+msgstr "%s yeniləmək mümkün deyil."
+
+msgid "Unable to upload logo image: %s"
+msgstr "Loqonu yükləmək mümkün deyil: %s"
+
+msgid "Unable to validate rules as entered"
+msgstr "Daxil edilmiş qaydaları təsdiq etmək mümkün deyil"
+
+msgid "Unassigned"
+msgstr "Təyin olunmayıb"
+
+msgid "Unban Email <%s>"
+msgstr "<%s> e-poçtuna olan qadağanı yığışdırmaq"
+
+msgid "Unchanged"
+msgstr "Dəyişilməyib"
+
+msgid "Underflow or the modes mismatch"
+msgstr "Çatmamazlıq və ya müvafiq rejimlərin olmaması"
+
+msgid "Unexpected control character found"
+msgstr "Gözlənilməz nəzarət simvolu aşkar edildi"
+
+msgid "Unexpected or invalid data received"
+msgstr "Gözlənilməz və ya yanlış məlumat alındı"
+
+msgid "Unformatted"
+msgstr "Formatlanmamış"
+
+msgid "United States"
+msgstr "Amerika Birləşmiş Ştatları"
+
+msgid "Unknown"
+msgstr "Naməlum"
+
+msgid "Unknown JSON parsing error"
+msgstr "Naməlum JSON analiz səhvi"
+
+msgid "Unknown action"
+msgstr "Naməlum əməliyyat"
+
+msgid "Unknown error"
+msgstr "Naməlum xəta"
+
+msgid "Unknown object for \"%s\" tag"
+msgstr "\"%s\" teqi üçün naməlum obyekt"
+
+msgid "Unknown or invalid"
+msgstr "Naməlum və ya yanlış"
+
+msgid "Unknown or invalid file"
+msgstr "Bilinməyən və ya etibarız fayl"
+
+msgid "Unknown or invalid flag"
+msgstr "Naməlum və ya yanlış bayraq"
+
+msgid "Unknown or invalid flag format"
+msgstr "Naməlum və ya yanlış bayraq formatı"
+
+msgid "Unknown or invalid state"
+msgstr "Naməlum və ya yanlış vəziyyət"
+
+msgid "Unknown or invalid target"
+msgstr "Naməlum və ya yanlış hədəf"
+
+msgid "Unknown or invalid ticket ID."
+msgstr "Naməlum və ya yanlış sorğu ID."
+
+msgid "Unknown organization selected"
+msgstr "Naməlum təşkilat seçilib"
+
+msgid "Unknown system email"
+msgstr "Naməlum sistem e-poçtu"
+
+msgid "Unknown user"
+msgstr "Naməlum istifadəçi"
+
+msgid "Unknown user selected"
+msgstr "Naməlum istifadəçi seçilib"
+
+msgid "Unlock"
+msgstr "Kilidi açmaq"
+
+msgid "Unsupported data format"
+msgstr "Dəstəklənməyən məlumat formatı"
+
+msgid "Update"
+msgstr "Yeniləmək"
+
+msgid "Update %s"
+msgstr "Yenilə %s"
+
+msgid "Update API Key"
+msgstr "API açarını yeniləmək"
+
+msgid "Update Ban Rule"
+msgstr "Ban qaydasını yeniləmək"
+
+msgid "Update Canned Response"
+msgstr "Hazır cavabı yeniləmək"
+
+msgid "Update Category"
+msgstr "Kateqoriyanı yeniləmək"
+
+msgid "Update Department"
+msgstr "Şöbəni yeniləmək"
+
+msgid "Update FAQ"
+msgstr "FAQı yeniləmək"
+
+msgid "Update Filter"
+msgstr "Filteri yeniləmək"
+
+msgid "Update Help Topic"
+msgstr "Kömək mövzusunu yeniləmək"
+
+msgid "Update Organization"
+msgstr "Təşkilatı yeniləmək"
+
+msgid "Update Page"
+msgstr "Səhifəni yeniləmək"
+
+msgid "Update SLA Plan"
+msgstr "SLA planı yeniləmək"
+
+msgid "Update Team"
+msgstr "Komandanı yeniləmək"
+
+msgid "Update Template"
+msgstr "Şablonu yeniləmək"
+
+msgid "Update Ticket #%s"
+msgstr "#%s sorğunu yeniləmək"
+
+msgid "Update custom list"
+msgstr "xüsusi siyahını yeniləmək"
+
+msgid "Update form section"
+msgstr "Form bölməsini yeniləmək"
+
+msgid "Updated %s"
+msgstr "Yeniləndi %s"
+
+msgid "Upgrade Failed: Invalid or wrong hash [%s]"
+msgstr "Təkmilləşmə alınmadı: yanlış hash [%s]"
+
+msgid "Upgrade Tips"
+msgstr "Yenilənmə məsləhətləri"
+
+msgid "Upgrade osTicket to %s"
+msgstr "osTicketi %s-a yeniləmək"
+
+msgid "Upgrade to %s"
+msgstr "%s-a yeniləmək"
+
+msgid "Upgraded to %s ... post-upgrade checks!"
+msgstr "%s təkmilləşdirildi ... yükləmədən sonrakı yoxlamalar!"
+
+msgid "Upgrader"
+msgstr "Yenilənmə"
+
+msgid "Upgrader - %s (task pending)."
+msgstr "Yenilənmə - %s (tapşırıq həll olunur)."
+
+msgid "Upgrader - %s applied"
+msgstr "Yenilənmə - %s tətbiq olundu"
+
+msgid "Upgrader - %s cleanup"
+msgstr "Yenilənmə - %s təmizləmə"
+
+msgid "Upgrader Error"
+msgstr "Yenilənmə xətası"
+
+msgid "Upload"
+msgstr "Yükləmək"
+
+msgid "Upload a new logo"
+msgstr "Yeni logo yüklə"
+
+msgid "Uploading ..."
+msgstr "Yüklənir ..."
+
+msgid "Use Browser Preference"
+msgstr "Browser üstünlüklərini istifadə etmək"
+
+msgid "Use Default System Email (above)"
+msgstr "Cari sistem e-poçtunu istifadə etmək (yuxarıdakı)"
+
+msgid "Use a custom logo"
+msgstr "Şəxsi loqonuzu istifadə edin"
+
+msgid "Use any available backend"
+msgstr "Hər hansı mövcud xidmətdən istifadə"
+
+msgid "Use the columns shown in the table below. To add more fields, visit the Admin Panel -&gt; Manage -&gt; Forms -&gt; %s page to edit the available fields.  Only fields with `variable` defined can be imported."
+msgstr "Aşağıdakı cədvəldə göstərilən sütunlardan istifadə edin. Daha çox sahə əlavə etmək üçün admin panel &gt; idarə etmək &gt; formlar &gt; %s səhifəsinə keçin mövcud sahələri redaktə etmək üçün. Ancaq `dəyişən` yazılmış sahələr idxal oluna bilər."
+
+msgid "Use the forms below to create or update the information we have on file for your account"
+msgstr "Hesabınız üçün olan faylda məlumat yaratmaq və ya yeniləmək üçün aşağıdakı formadan istifadə edin"
+
+msgid "Use the forms below to update the information we have on file for your account"
+msgstr "Hesabınıza aid bizdə olan faylın məlumatını yeniləmək üçün aşağıdakı formlardan istifadə edin"
+
+msgid "Used for HTML email processing"
+msgstr "HTML e-poçt prosesi üçün istifadə olunur"
+
+msgid "Used for email fetching"
+msgstr "E-poçt almaq üçün istifadə olunur"
+
+msgid "Used for image manipulation and PDF printing"
+msgstr "Şəkil manipulyasiyası və PDF çapında istifadə olunur"
+
+msgid "Used to detect file types for uploads"
+msgstr "Yükləmələrdə fayl tipi aşkar etmək üçün istifadə olunur"
+
+msgid "User"
+msgstr "İstifadəçi"
+
+msgid "User Data"
+msgstr "İstifadəçi məlumatı"
+
+msgid "User Directory"
+msgstr "İstifadəçi rəhbərliyi"
+
+msgid "User Excessive Logins"
+msgstr "Həddən artıq istifadəçi girişi"
+
+msgid "User Information"
+msgstr "İstifadəçi məlumatı"
+
+msgid "User Information Fields"
+msgstr "İstifadəçi məlumatı sahələri"
+
+msgid "User Preferences"
+msgstr "İstifadəçinin üstünlük verdikləri"
+
+msgid "User Session Timeout"
+msgstr "İstifadəçi seansı vaxtının bitməsi"
+
+msgid "User already belongs to this organization!"
+msgstr "İstifadəçi artıq bu təşkilata aiddir!"
+
+msgid "User already registered"
+msgstr "İstifadəçi artıq qeydiyyatdan keçib"
+
+msgid "User login"
+msgstr "İstifadəçi girişi"
+
+msgid "User logout"
+msgstr "İstifadəçi çıxışı"
+
+msgid "Username"
+msgstr "İstifadəçi adı"
+
+msgid "Username already in use"
+msgstr "İstifadəçi adı artıq istifadədədir"
+
+msgid "Username contains invalid characters"
+msgstr "İstifadəçi adı yanlış simvollar təşkil edir"
+
+msgid "Username is required"
+msgstr "İstifadəçi adı lazımdır"
+
+msgid "Username must have at least two (2) characters"
+msgstr "İstifadəçi adı ən azı iki (2) simvol olmalıdır"
+
+msgid "Users"
+msgstr "İstifadəçilər"
+
+msgid "Users can always sign in with their email address"
+msgstr "İstifadəçilər həmişə öz e-poçt ünvanları ilə daxil ola bilərlər"
+
+msgid "Users cannot upload more than this many files."
+msgstr "İstifadəçilər bundan artıq fayl yükləyə bilməzlər."
+
+msgid "Vacation Mode"
+msgstr "Məzuniyyət rejimi"
+
+msgid "Valid API key required"
+msgstr "Doğru API açarı tələb olunur"
+
+msgid "Valid CSRF Token Required"
+msgstr "Qüvvədə olan CSRF əlaməti tələb olunur"
+
+msgid "Valid IP is required"
+msgstr "Doğru IP tələb olunur"
+
+msgid "Valid email address and ticket number required"
+msgstr "Qüvvədə olan e-poçt ünvanı və sorğu nömrəsi tələb olunur"
+
+msgid "Valid email address is required"
+msgstr "Doğru e-poçt tələb olunur"
+
+msgid "Valid email is required"
+msgstr "Doğru e-poçt tələb olunur"
+
+msgid "Valid email required"
+msgstr "Qüvvədə olan e-poçt tələb olunur"
+
+msgid "Valid email required for the match type"
+msgstr "Uyğunluq tipi üçün doğru e-poçt tələb olunur"
+
+msgid "Valid folder required"
+msgstr "Doğru qovluq lazımdır"
+
+msgid "Valid password reset window required"
+msgstr "Həqiq şifrə sıfırlama pəncərəsi lazımdır"
+
+msgid "Valid phone number is required"
+msgstr "Doğru telefon nömrəsi tələb olunur"
+
+msgid "Valid username or email address is required"
+msgstr "Qüvvədə olan istifadəçi adı və ya e-poçt ünvanı tələb olunur"
+
+msgid "Validation Error"
+msgstr "Yoxlanış xətası"
+
+msgid "Validator"
+msgstr "Təsdiqləyici"
+
+msgid "Value"
+msgstr "Dəyər"
+
+msgid "Value does not match required pattern"
+msgstr "Qiymət tələb olunan şablona uyğun gəlmir"
+
+msgid "Value required"
+msgstr "Dəyər tələb olunur"
+
+msgid "Variable"
+msgstr "Dəyişkən"
+
+msgid "Variable name is required for required fields"
+msgstr "Dəyişən ad tələb olunan sahələr üçün tələb olunur"
+
+msgid "Verified"
+msgstr "Yoxlanılıb"
+
+msgid "Verified by %s"
+msgstr "%s tərəfindən yoxlanılıb"
+
+msgid "Version"
+msgstr "Variant"
+
+msgid "View"
+msgstr "Gör"
+
+msgid "View Ticket"
+msgstr "Sorğuya baxmaq"
+
+msgid "View Ticket Thread"
+msgstr "Sorğu detallarını görmək"
+
+msgid "View ticket status"
+msgstr "Sorğu statusunu görmək"
+
+msgid "Visibility"
+msgstr "Görünmə"
+
+msgid "WARN"
+msgstr "XƏBƏRDARLIQ"
+
+msgid "Warnings"
+msgstr "Xəbərdarlıqlar"
+
+msgid "We have a problem ... wait a sec."
+msgstr "Problemimiz var .. bir az gözləyin."
+
+msgid "We highly recommend that you follow the steps below."
+msgstr "Aşağıdakı addımları izləməyinizi şiddətlə tövsiyə edirik."
+
+msgid "We take user feedback seriously and we're dedicated to making changes based on your input."
+msgstr "Biz istifadəçinin fikrini ciddi qəbul edirik və istəyini yerinə yetirmək üçün maksimum çalışırıq."
+
+msgid "We're done!"
+msgstr "Biz bunu etdik!"
+
+msgid "We've just sent you an email to the address you entered. Please follow the link in the email to confirm your account and gain access to your tickets."
+msgstr "Daxil etdiyiniz ünvana  e-poçt göndərdik. Xahiş edirik hesabınızı təsdiqləmək və sorğularınıza giriş qazanmaq üçün poçtdakı linkə daxil olun."
+
+msgid "Web"
+msgstr "Veb"
+
+msgid "Web Forms"
+msgstr "Veb formalar"
+
+msgid "Web Server Software"
+msgstr "Veb server proqram təminatı"
+
+msgid "Welcome to the Support Center"
+msgstr "Dəstək mərkəzinə xoş gəlmisiniz"
+
+msgid "Welcome, %s."
+msgstr "Xoş gəlmisiniz, %s."
+
+msgid "What's Next?"
+msgstr "Növbədə nə var?"
+
+msgid "Whoops. Perhaps you meant to send some CSV records"
+msgstr "Xəta. Ola bilər ki, siz bəzi CSV yazılar göndərmək istəmisiniz"
+
+msgid "Widget"
+msgstr "Widget"
+
+msgid "Widget not defined for this field"
+msgstr "Bu sahə üçün widget müəyyən olunmadı"
+
+msgid "Width"
+msgstr "Eni"
+
+msgid "Would you also like to remove data currently entered for this field? <em> If you opt not to remove the data now, you will have the option to delete the the data when editing it.</em>"
+msgstr "Siz həmçinin bu sahə üçün daxil edilmiş hazırki məlumatları silmək istəyirsiniz? <em> Əgər siz siz məlumatı indi silmək istəmirsinizsə, onları redaktə edəndə silə bilərsiniz.</em>"
+
+msgid "XML API"
+msgstr "XML API"
+
+msgid "XML error: %1$s at line %2$d:%3$d"
+msgstr "XML xəta: %1$s %2$d:%3$d sırasında"
+
+msgid "XML extension not supported"
+msgstr "XML uzantısı dəstəklənmir"
+
+msgid "Yes"
+msgstr "Bəli"
+
+msgid "Yes, Delete"
+msgstr "Bəli, silin"
+
+msgid "Yes, Delete User"
+msgstr "Bəli, istifadəçini silin"
+
+msgid "Yes, Do it!"
+msgstr "Bəli, bunu etmək!"
+
+msgid "You are about to delete %s fields."
+msgstr "Siz %s sahələri silirsiniz."
+
+msgid "You are trying to upload too many files"
+msgstr "Siz həddən çox fayl yükləməyə çalışırsınız"
+
+msgid "You can now go to %s to enable the system and explore the new features. For complete and up-to-date release notes see the %s"
+msgstr "Siz artıq sistemi aktiv etmək və yeni funksiyalar üçün %s gedə bilərsiniz. Tamamlama və sərbəst qeydlər üçün bura %s baxın"
+
+msgid "You cannot delete a user with tickets!"
+msgstr "Sorğuları olan istifadəçiləri silə bilmərsiniz!"
+
+msgid "You do not have permission to delete a user with tickets!"
+msgstr "Sorğuları olan istifadəçiləri silməyə icazəniz yoxdur!"
+
+msgid "You don't have a signature"
+msgstr "Sizin imzanız yoxdur"
+
+msgid "You have made changes that you need to save."
+msgstr "Saxlanması lazım olan dəyişikliklər etmisiniz."
+
+msgid "You must select at least %s."
+msgstr "Ən azı %s seçməlisiniz."
+
+msgid "You must select template"
+msgstr "Siz şablon seçməlisiniz"
+
+msgid "You must set at least one rule."
+msgstr "Ən azı bir qayda quraşdırmalısınız."
+
+msgid "You sure?"
+msgstr "Əminsiniz?"
+
+msgid "You've confirmed your email address and successfully activated your account.  You may proceed to check on previously opened tickets or open a new ticket."
+msgstr "Siz e-poçt ünvanınızı təsdiq etdiniz və uğurla hesabınızı aktiv olundu. Əvvəl açılmış sorğuları yoxlaya və ya yeni sorğu aça bilərsiniz."
+
+msgid "You've reached maximum failed login attempts allowed."
+msgstr "Siz maksimum uğursuz giriş cəhdlərini keçmisiniz."
+
+msgid "You've reached the maximum open tickets allowed."
+msgstr "Siz maksimum sorğu açma icazəsinə çatmısınız."
+
+msgid "Your browser is not supported"
+msgstr "Sizin browser dəstəkləmir"
+
+msgid "Your friendly support center"
+msgstr "Sizin dost dəstək mərkəziniz"
+
+msgid "Your query did not match any records"
+msgstr "Sizin sorğunuz hər hansı yazıyla uyğun gəlmir"
+
+msgid "advanced"
+msgstr "Genişləndirilmiş"
+
+msgid "agent"
+msgid_plural "agents"
+msgstr[0] "agent"
+msgstr[1] "agentlər"
+
+msgid "case-insensitive comparison"
+msgstr "qeydiyyatsız müqayisə"
+
+msgid "clear"
+msgstr "təmizləmək"
+
+msgid "cron.php only supports local cron calls - use http -> api/tasks/cron"
+msgstr "cron.php ancaq yerli cron zəngləri dəstəkləyir - istifadə edin http -> api/tasks/cron"
+
+msgid "current"
+msgstr "hazırki"
+
+msgid "custom list"
+msgid_plural "custom lists"
+msgstr[0] "xüsusi siyahı"
+msgstr[1] "xüsusi siyahılar"
+
+msgid "deleted sucessfully"
+msgstr "Uğurla silindi"
+
+msgid "e.g."
+msgstr "nüm."
+
+msgid "e.g. 051243"
+msgstr "məs., 051243"
+
+msgid "e.g. John Doe, john.doe@osticket.com"
+msgstr "məs., John Doe, john.doe@osticket.com"
+
+msgid "e.g. john.doe@osticket.com"
+msgstr "məs., ad.soyad@osticket.com"
+
+msgid "end user"
+msgid_plural "end users"
+msgstr[0] "son istifadəçi"
+msgstr[1] "son istifadəçilər"
+
+msgid "external ID"
+msgstr "xarici ID"
+
+msgid "failed login attempt(s) allowed before a lock-out is enforced"
+msgstr "uğursuz giriş cəhdləri hesab kilidlənməmişdən əvvəl qəbul edilib"
+
+msgid "fields available where this form is used"
+msgstr "Sahələr bu form istifadə olunan yerdə mövcuddur"
+
+msgid "filter"
+msgid_plural "filters"
+msgstr[0] "filter"
+msgstr[1] "filterlər"
+
+msgid "form"
+msgid_plural "forms"
+msgstr[0] "form"
+msgstr[1] "formlar"
+
+msgid "if set"
+msgstr "əgər quraşdırılıbsa"
+
+msgid "in hours"
+msgstr "saatda"
+
+msgid "internal ID"
+msgstr "Daxili ID"
+
+msgid "john.doe@osticket.com"
+msgstr "john.doe@osticket.com"
+
+msgid "log entry"
+msgstr "Giriş sayı"
+
+msgid "minutes"
+msgstr "dəqiqələr"
+
+msgid "missing!"
+msgstr "çatışmır!"
+
+msgid "module loaded"
+msgstr "modul yükləndi"
+
+msgid "one custom form"
+msgstr "bir xüsusi forma"
+
+msgid "one ticket"
+msgstr "Bir sorğu"
+
+msgid "or %s register for an account %s for the best experience on our help desk."
+msgstr "və ya bizim help deskdə daha yaxşı təcrübə üçün %s hesab qeydiyyatdan keçirin %s."
+
+msgid "or %s register for an account %s to access all your tickets."
+msgstr "və ya bütün sorğularınıza giriş üçün %s qeydiyyatdan keçin %s."
+
+msgid "osTicket %s"
+msgstr "osTicket %s"
+
+msgid "osTicket Alerts"
+msgstr "osTicket siqnalları"
+
+msgid "osTicket Team."
+msgstr "osTicket komandası."
+
+msgid "osTicket Upgrader"
+msgstr "osTicket yenilənmə"
+
+msgid "osTicket Version"
+msgstr "osTicket versiyası"
+
+msgid "osTicket installation has been completed successfully."
+msgstr "osTicket quraşdırılması uğurla başa çatdı."
+
+msgid "osTicket is having trouble fetching emails from the following mail account"
+msgstr "Növbəti poçt hesabından e-poçtların alınması üçün osTicketdə problem baş verdi"
+
+msgid "osTicket's base url (FQDN)"
+msgstr "osTicketin baza url (FQDN)"
+
+msgid "per end user"
+msgstr "hər son istifadəçiyə"
+
+msgid "per page."
+msgstr "hər səhifəyə."
+
+msgid "pipe.php only supports local piping - use http -> api/tickets.email"
+msgstr "pipe.php ancaq yerli səsi dəstəkləyir - istifadə edin http -> api/tickets.email"
+
+msgid "plugin"
+msgid_plural "plugins"
+msgstr[0] "plagin"
+msgstr[1] "plaginlər"
+
+msgid "premade response"
+msgid_plural "premade responses"
+msgstr[0] "əvvəldən hazırlanmış cavab"
+msgstr[1] "əvvəldən hazırlanmış cavablar"
+
+msgid "properties definable for each item"
+msgstr "Xüsusiyyətlər hər element üçün təyin olunandır"
+
+msgid "see name expansion"
+msgstr "Adın açıqlaması"
+
+msgid "selected API key"
+msgid_plural "selected API keys"
+msgstr[0] "seçilmiş API açarı"
+msgstr[1] "seçilmiş API açarları"
+
+msgid "selected SLA plan"
+msgid_plural "selected SLA plans"
+msgstr[0] "seçilmiş SLA planı"
+msgstr[1] "seçilmiş SLA planları"
+
+msgid "selected agent"
+msgid_plural "selected agents"
+msgstr[0] "seçilmiş agent"
+msgstr[1] "seçilmiş agentlər"
+
+msgid "selected ban rule"
+msgid_plural "selected ban rules"
+msgstr[0] "Seçilmiş ban qaydası"
+msgstr[1] "Seçilmiş ban qaydaları"
+
+msgid "selected canned response"
+msgid_plural "selected canned responses"
+msgstr[0] "Seçilmiş hazır cavab"
+msgstr[1] "Seçilmiş hazır cavablar"
+
+msgid "selected category"
+msgid_plural "selected categories"
+msgstr[0] "seçilmiş kateqoriya"
+msgstr[1] "seçilmiş kateqoriyalar"
+
+msgid "selected custom form"
+msgid_plural "selected custom forms"
+msgstr[0] "seçilmiş xüsusi form"
+msgstr[1] "seçilmiş xüsusi formlar"
+
+msgid "selected custom list"
+msgid_plural "selected custom lists"
+msgstr[0] "seçilmiş xüsusi siyahı"
+msgstr[1] "seçilmiş xüsusi siyahılar"
+
+msgid "selected department"
+msgid_plural "selected departments"
+msgstr[0] "seçilmiş şöbə"
+msgstr[1] "seçilmiş şöbələr"
+
+msgid "selected email"
+msgid_plural "selected emails"
+msgstr[0] "seçilmiş e-poçt"
+msgstr[1] "seçilmiş e-poçtlar"
+
+msgid "selected filter"
+msgid_plural "selected filters"
+msgstr[0] "seçilmiş filter"
+msgstr[1] "seçilmiş filterlər"
+
+msgid "selected help topic"
+msgid_plural "selected help topics"
+msgstr[0] "seçilmiş kömək mövzusu"
+msgstr[1] "seçilmiş kömək mövzuları"
+
+msgid "selected log entry"
+msgid_plural "selected log entries"
+msgstr[0] "seçilmiş giriş"
+msgstr[1] "seçilmiş girişlər"
+
+msgid "selected plugin"
+msgid_plural "selected plugins"
+msgstr[0] "seçilmiş plagin"
+msgstr[1] "seçilmiş plaginlər"
+
+msgid "selected site page"
+msgid_plural "selected site pages"
+msgstr[0] "seçilmiş sayt səhifəsi"
+msgstr[1] "seçilmiş sayt səhifələri"
+
+msgid "selected team"
+msgid_plural "selected teams"
+msgstr[0] "seçilmiş komanda"
+msgstr[1] "seçilmiş komandalar"
+
+msgid "selected template set"
+msgid_plural "selected template sets"
+msgstr[0] "seçilmiş şablon quraşdırması"
+msgstr[1] "seçilmiş şablon quraşdırmaları"
+
+msgid "selected ticket"
+msgid_plural "selected tickets"
+msgstr[0] "Seçilmiş sorğu"
+msgstr[1] "Seçilmiş sorğular"
+
+msgid "show %s records"
+msgstr "%s yazılarını göstərmək"
+
+msgid "sign in here"
+msgstr "buradan daxil olun"
+
+msgid "site page"
+msgid_plural "site pages"
+msgstr[0] "saytın səhifəsi"
+msgstr[1] "saytın səhifələri"
+
+msgid "status"
+msgstr "Status"
+
+msgid "system default"
+msgstr "standart sistem"
+
+msgid "template"
+msgid_plural "templates"
+msgstr[0] "şablon"
+msgstr[1] "şablonlar"
+
+msgid "this API key"
+msgstr "bu API açarı"
+
+msgid "this FAQ article"
+msgstr "bu FAQ məqaləsi"
+
+msgid "this SLA plan"
+msgstr "bu SLA plan"
+
+msgid "this agent"
+msgstr "bu agent"
+
+msgid "this canned response"
+msgstr "bu hazır cavab"
+
+msgid "this department"
+msgstr "bu şöbə"
+
+msgid "this email"
+msgstr "bu e-poçt"
+
+msgid "this help topic"
+msgstr "bu kömək mövzusu"
+
+msgid "this site page"
+msgstr "bu sayt səhifəsi"
+
+msgid "this team"
+msgstr "bu komanda"
+
+msgid "this template set"
+msgstr "bu şablon quraşdırması"
+
+msgid "this ticket"
+msgstr "bu sorğu"
+
+msgid "this ticket filter"
+msgstr "bu sorğu filteri"
+
+msgid "to archive/delete tickets"
+msgstr "sorğuları arxivləşdirmək/silmək"
+
+msgid "to mass manage tickets"
+msgstr "kütləvi bilet idarəsi"
+
+msgid "to reopen tickets"
+msgstr "sorğuları yenidən açmaq üçün"
+
+msgid "to resolve/close tickets"
+msgstr "sorğuları həll etmək/bağlamaq"
+
+msgid "vacation"
+msgstr "məzuniyyət"
+
+msgid "via %s"
+msgstr "%s vasitəsilə"
+
+msgctxt "action-button"
+msgid "Open"
+msgstr "Açmaq"
+
+msgctxt "queue-name"
+msgid "Open"
+msgstr "Açmaq"
+
+msgctxt "ticket state action"
+msgid "Archive"
+msgstr "Arxiv"
+
+msgctxt "ticket state action"
+msgid "Close"
+msgstr "Bağlı"
+
+msgctxt "ticket state action"
+msgid "Delete"
+msgstr "Silmək"
+
+msgctxt "ticket state action"
+msgid "Open"
+msgstr "Açmaq"
+
+msgctxt "ticket state name"
+msgid "Archived"
+msgstr "Arxivləşdirildi"
+
+msgctxt "ticket state name"
+msgid "Closed"
+msgstr "Qapalı"
+
+msgctxt "ticket state name"
+msgid "Deleted"
+msgstr "Silindi"
+
+msgctxt "ticket state name"
+msgid "Open"
+msgstr "Açmaq"

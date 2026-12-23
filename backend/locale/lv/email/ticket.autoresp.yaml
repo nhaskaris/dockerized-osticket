@@ -1,0 +1,25 @@
+#Email template: ticket.autoresp.yaml
+#Sent to a user when a new ticket is created
+---
+notes: |
+  Tiek nosūtīts lietotājam, kad jauns pieteikums ticis izveidots
+subject: |
+  Pieteikums atvērts  [#%{ticket.number}]
+body: |
+  <h3><strong>Sveiki %{recipient.name.first},</strong></h3>
+  <p>
+  Palīdzības pieteikums tika izveidots ar šādu numuru #%{ticket.number}.
+  Mūsu pārstāvis pēc iespējas ātrāk sazināsies ar jums. Jūs varat
+  <a href="%{recipient.ticket_link}">skatīt šī pieteikuma progresu
+  šeit</a>.
+  </p>
+  <br>
+  <div style="color: rgb(127, 127, 127)">
+  Jūsu %{company.name} Komanda,
+  <br>
+  %{signature}
+  </div>
+  <hr>
+  <div style="color: rgb(127, 127, 127); font-size: small; "><em>Ja vēlaties sniegt papildu komentārus vai informāciju, lūdzu, atbildiet uz šo e-pastu vai  <a href="%{recipient.ticket_link}"><span
+  style="color: rgb(84, 141, 212);" >autentificējaties Jūsu kontā</span></a> lai 
+  pārskatītu visus Jūsu izveidotos pieteikumus.</em></div>

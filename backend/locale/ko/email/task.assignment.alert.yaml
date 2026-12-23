@@ -1,0 +1,26 @@
+#Email template: task.assignment.alert.yaml
+#Sent to agents when a task is assigned to them or the team to which
+#they belong.
+#Use %{assigner} to distinguish who made the assignment.
+---
+notes: |
+  작업이 배정된 직원 또는 그들이 속한 팀에 전송됩니다.
+  %{assigner}를 사용하여 누가 배정했는지 식별하십시오.
+subject: |
+  고객님에게 배정된 작업
+body: |
+  <h3><strong>안녕하세요. %{assignee.name.first} 고객님,</strong></h3>
+  작업 <a href="%{task.staff_link}">#%{task.number}</a>이 %{assigner.name.short}에 의해 고객님에게 배정되었습니다.
+  <br>
+  <br>
+  %{comments}
+  <br>
+  <br>
+  <hr>
+  <div>작업을 보기/응답하려면 티켓 지원 시스템에 <a
+  href="%{task.staff_link}"><span style="color: rgb(84, 141, 212);"
+  >로그인</span></a> 하십시오.</div>
+  <em style="font-size: small; ">티켓 지원 시스템</em>
+  <br>
+  <img src="cid:b56944cb4722cc5cda9d1e23a3ea7fbc"
+  alt="Powered by osTicket" width="126" height="19" style="width: 126px;">

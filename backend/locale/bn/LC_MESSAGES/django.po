@@ -1,0 +1,346 @@
+msgid ""
+msgstr "Language: bn\nContent-Type: text/plain; charset=UTF-8\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%s: Unknown or invalid ID."
+msgstr "%s: অজানা বা অবৈধ আইডি."
+
+msgid "Access Denied. Contact your help desk administrator to have an account registered for you"
+msgstr "প্রবেশাধিকার অস্বীকার আপনার জন্য নিবন্ধিত একটি অ্যাকাউন্ট আছে আপনার সাহায্য ডেস্ক প্রশাসক সাথে যোগাযোগ করুন"
+
+msgid "Access Denied. Possibly invalid ticket ID"
+msgstr "প্রবেশাধিকার অস্বীকার. সম্ভাব্য অবৈধ টিকিট আইডি"
+
+msgid "Account is administratively locked"
+msgstr "অ্যাকাউন্ট প্রশাসনিকভাবে লক করা হয়"
+
+msgid "Add New Organization"
+msgstr "নতুন সংস্থা যোগ করুন"
+
+msgid "Add User"
+msgstr "ব্যবহারকারী যোগ করুন"
+
+msgid "Agent"
+msgstr "প্রতিনিধি"
+
+msgid "Agent assigning the ticket"
+msgstr "এজেন্ট টিকেট বরাদ্দ"
+
+msgid "Agent's ticket view link"
+msgstr "এজেন্ট এর টিকেট দেখুন লিঙ্ক"
+
+msgid "Are you sure you want to change the user's organization?"
+msgstr "আপনি কি ব্যবহারকারীর সংগঠনটি পরিবর্তন করতে চান?"
+
+msgid "Assigned/closing agent"
+msgstr "সীমাবদ্ধ / বন্ধ এজেন্ট"
+
+msgid "Assigned/closing team"
+msgstr "বরাদ্দ / সমাপ্তি দল"
+
+msgid "Auth. token used for auto-login"
+msgstr "প্রমাণীকরণ। স্বয়ংক্রিয় লগইন জন্য ব্যবহৃত টোকেন"
+
+msgid "Base Variables"
+msgstr "বেস ভেরিয়েবল"
+
+msgid "Check Ticket Status"
+msgstr "টিকেট অবস্থা চেক করুন"
+
+msgid "Confirm Password"
+msgstr "পাসওয়ার্ড  পুনরায় লিখুন"
+
+msgid "Date created"
+msgstr "তারিখ তৈরী"
+
+msgid "Default SLA"
+msgstr "ডিফল্ট এসএলএ"
+
+msgid "Default System Email"
+msgstr "ডিফল্ট সিস্টেমের ইমেইল"
+
+msgid "Deleted tickets CANNOT be recovered, including any associated attachments."
+msgstr "মুছে ফেলা টিকিট কোনও সংযুক্ত, সংযুক্তিগুলি সহ উদ্ধার করা যাবে না."
+
+msgid "Edit"
+msgstr "সম্পাদন করা"
+
+msgid "Email already registered. Would you like to %1$s sign in %2$s?"
+msgstr "পাসওয়ার্ডগুলি মেলান না ই-মেইল ইতিমধ্যে নিবন্ধিত আপনি কি %1$ সাইন ইন %2$ করতে চান?"
+
+msgid "Enter text shown on the image"
+msgstr "ছবিতে প্রদর্শিত টেক্সট লিখুন"
+
+msgid "Enter your username or email address below"
+msgstr "নীচের আপনার ব্যবহারকারী নাম বা ইমেল ঠিকানা লিখুন"
+
+msgid "Error"
+msgstr "এরর"
+
+msgid "Errors configuring your profile. See messages below"
+msgstr "আপনার প্রোফাইল কনফিগার ত্রুটি নীচের বার্তা দেখুন"
+
+msgid "Expandable Variables"
+msgstr "এক্সপেন্ডেবল ভেরিয়েবল"
+
+msgid "F. Last"
+msgstr "এফ. সর্বশেষ"
+
+msgid "First L."
+msgstr "প্রথম এল."
+
+msgid "First Last"
+msgstr "শুরু শেষ"
+
+msgid "First Name"
+msgstr "নামের প্রথম অংশ"
+
+msgid "Guest User"
+msgstr "অতিথি ব্যবহারকারী"
+
+msgid "Help topic"
+msgstr "সাহায্যের বিষয়"
+
+msgid "Helpdesk Name"
+msgstr "সাহায্যকেন্দ্র"
+
+msgid "Import Users"
+msgstr "ব্যবহারকারীদের আমদানি করুন"
+
+msgid "Incoming message"
+msgstr "আসন্ন বার্তা"
+
+msgid "Incomplete client information"
+msgstr "অসম্পূর্ণ ক্লায়েন্ট তথ্য"
+
+msgid "Last Message"
+msgstr "শেষ বার্তা"
+
+msgid "Last Name"
+msgstr "নামের শেষ অংশ"
+
+msgid "Last, First"
+msgstr "শেষ, প্রথম"
+
+msgid "List of all recipient names"
+msgstr "সব প্রাপকের নাম তালিকা"
+
+msgid "Lock denied!"
+msgstr "লক অস্বীকার!"
+
+msgid "Message Posted Successfully"
+msgstr "বার্তা সফলভাবে পোস্ট করা হয়েছে"
+
+msgid "Message required"
+msgstr "বার্তা প্রয়োজন"
+
+msgid "MySQL Database"
+msgstr "মাইএসকিউএল ডাটাবেজ"
+
+msgid "MySQL Hostname"
+msgstr "মাইএসকিউএল হোস্টনাম"
+
+msgid "MySQL Password"
+msgstr "মাইএসকিউএল পাসওয়ার্ড"
+
+msgid "MySQL Table Prefix"
+msgstr "মাইএসকিউএল টেবিল প্রিফিক্স"
+
+msgid "MySQL Username"
+msgstr "মাইএসকিউএল ব্যবহারকারী নাম"
+
+msgid "Name Expansion"
+msgstr "নাম সম্প্রসারণ"
+
+msgid "New password is required"
+msgstr "নতুন পাসওয়ার্ড প্রয়োজন"
+
+msgid "No such ticket"
+msgstr "এমন কোনও টিকিট নেই"
+
+msgid "Open a New Ticket"
+msgstr "একটি নতুন টিকিট খুলুন"
+
+msgid "Organization Lookup"
+msgstr "প্রতিষ্ঠানের সন্ধান"
+
+msgid "Original Message"
+msgstr "আসল বার্তা"
+
+msgid "Other Variables"
+msgstr "অন্যান্য ভেরিয়েবল"
+
+msgid "Outgoing response"
+msgstr "আউটগোয়িং প্রতিক্রিয়া"
+
+msgid "Pages"
+msgstr "পাতাগুলি"
+
+msgid "Password"
+msgstr "পাসওয়ার্ড"
+
+msgid "Password change required to continue"
+msgstr "পাসওয়ার্ড পরিবর্তন অবিরত করতে প্রয়োজন"
+
+msgid "Password reset is not enabled for your account. Contact your administrator"
+msgstr "আপনার অ্যাকাউন্টের জন্য পাসওয়ার্ড পুনরায় সেট করা সক্ষম করা হয়নি। আপনার প্রশাসকের সঙ্গে যোগাযোগ করুন"
+
+msgid "Password resets are disabled"
+msgstr "পাসওয়ার্ড রিসেটগুলি অক্ষম করা আছে"
+
+msgid "Passwords do not match"
+msgstr "পাসওয়ার্ড মিলছে না"
+
+msgid "Phone number | ext"
+msgstr "ফোন নম্বর | বিস্তার"
+
+msgid "Please note that non-base variables depend on the context of use. Visit osTicket Wiki for up to date documentation."
+msgstr "দয়া করে নোট করুন যে অ-বেস ভেরিয়েবল ব্যবহার প্রসঙ্গে নির্ভর করে। আপ টু ডেট ডকুমেন্টেশন জন্য ওএস টিকেট উইকিতিচকে."
+
+msgid "Poster"
+msgstr "পোস্টার"
+
+msgid "Re-enter your username or email"
+msgstr "আপনার ব্যবহারকারী নাম বা ইমেল পুনরায় লিখুন"
+
+msgid "Request failed - retry again!"
+msgstr "অনুরোধ ব্যর্থ হয়েছে - পুনরায় চেষ্টা করুন!"
+
+msgid "Reset link used by the password reset feature"
+msgstr "পাসওয়ার্ড রিসেট বৈশিষ্ট্য দ্বারা ব্যবহৃত লিঙ্ক পুনরায় সেট করুন"
+
+msgid "Select Organization"
+msgstr "সংগঠন নির্বাচন করুন"
+
+msgid "Sign In"
+msgstr "সাইন ইন"
+
+msgid "State"
+msgstr "অবস্থা"
+
+msgid "Statistics"
+msgstr "পরিসংখ্যান"
+
+msgid "Support Center"
+msgstr "সাপোর্ট সেন্টার"
+
+msgid "Support Ticket System Offline"
+msgstr "সমর্থন টিকেট সিস্টেম অফলাইন"
+
+msgid "Support ticket request created"
+msgstr "সমর্থন টিকেট অনুরোধ তৈরি"
+
+msgid "Thread Entry expansions"
+msgstr "থ্রেড এণ্ট্রি এক্সপ্রেশন"
+
+msgid "Ticket Activity"
+msgstr "টিকেটের কার্যক্রম"
+
+msgid "Ticket ID"
+msgstr "টিকিট আইডি"
+
+msgid "Ticket Thread"
+msgstr "টিকেট থ্রেড"
+
+msgid "Ticket Thread expansions"
+msgstr "টিকেট থ্রেড এক্সপ্যানশন"
+
+msgid "Ticket Variables"
+msgstr "টিকেট ভেরিয়েবল"
+
+msgid "Topics"
+msgstr "টপিক"
+
+msgid "Unable to create local account. See messages below"
+msgstr "স্থানীয় অ্যাকাউন্ট তৈরি করতে অক্ষম। নীচের বার্তা দেখুন"
+
+msgid "Unable to find user in directory"
+msgstr "ইউজারনেম ডিরেক্টরীতে খুঁজে পাওয়া যায়নি"
+
+msgid "Unable to register account. See messages below"
+msgstr "অ্যাকাউন্ট নিবন্ধন করতে অক্ষম নীচের বার্তা দেখুন"
+
+msgid "Unknown action"
+msgstr "অজানা কর্ম"
+
+msgid "Unknown or invalid"
+msgstr "অজানা বা অবৈধ"
+
+msgid "Unknown or invalid file"
+msgstr "অজানা বা অবৈধ ফাইল"
+
+msgid "Unknown or invalid ticket ID."
+msgstr "অজানা বা অবৈধ টিকিট আইডি."
+
+msgid "Unknown user selected"
+msgstr "অজানা ব্যবহারকারী নির্বাচিত"
+
+msgid "Unsupported data format"
+msgstr "অসমর্থিত ডেটা বিন্যাস"
+
+msgid "User already belongs to this organization!"
+msgstr "ব্যবহারকারী ইতিমধ্যেই এই সংস্থার অন্তর্গত!"
+
+msgid "User login"
+msgstr "ব্যবহারকারী লগ - ইন"
+
+msgid "User logout"
+msgstr "ব্যবহারকারী লগআউট"
+
+msgid "Username"
+msgstr "ব্যবহারকারী নাম"
+
+msgid "Valid CSRF Token Required"
+msgstr "বৈধ সী এসা আর আফ টোকেন প্রয়োজনীয়"
+
+msgid "Valid email address and ticket number required"
+msgstr "বৈধ ইমেইল ঠিকানা এবং টিকেট নম্বর প্রয়োজন"
+
+msgid "Valid username or email address is required"
+msgstr "বৈধ ব্যবহারকারী নাম বা ইমেল ঠিকানা প্রয়োজন"
+
+msgid "View"
+msgstr "দৃশ্য"
+
+msgid "Welcome to the Support Center"
+msgstr "সহায়তা কেন্দ্রে স্বাগতম"
+
+msgid "You cannot delete a user with tickets!"
+msgstr "আপনি টিকিট সহ কোনও ব্যবহারকারীকে মুছতে পারবেন না!"
+
+msgid "You do not have permission to delete a user with tickets!"
+msgstr "আপনার কাছে টিকিট সহ কোনও ব্যবহারকারীকে মুছে দেওয়ার অনুমতি নেই!"
+
+msgid "deleted sucessfully"
+msgstr "সফলভাবে মুছে ফেলা হয়েছে"
+
+msgid "external ID"
+msgstr "বাহ্যিক আইডি"
+
+msgid "internal ID"
+msgstr "অভ্যন্তরীণ আইডি"
+
+msgid "log entry"
+msgstr "লগ এন্ট্রি"
+
+msgid "one ticket"
+msgstr "এক টিকিট"
+
+msgid "see name expansion"
+msgstr "নাম বিস্তার দেখুন"
+
+msgid "selected ticket"
+msgid_plural "selected tickets"
+msgstr[0] "নির্বাচিত টিকেট"
+msgstr[1] "নির্বাচিত টিকেট"
+
+msgid "this ticket"
+msgstr "এই টিকেট"
+
+msgid "to archive/delete tickets"
+msgstr "সংরক্ষণাগার / টিকিট মুছে ফেলতে"
+
+msgid "to reopen tickets"
+msgstr "টিকেট পুনরায় খুলতে"
+
+msgid "to resolve/close tickets"
+msgstr "সমাধান / বন্ধ টিকিট"

@@ -1,0 +1,26 @@
+#Email template: task.assignment.alert.yaml
+#Sent to agents when a task is assigned to them or the team to which
+#they belong.
+#Use %{assigner} to distinguish who made the assignment.
+---
+notes: |
+  Munkatársaknak küldve, ha feladatot rendelnek hozzájuk, vagy ahhoz a csapathoz, amelyhez 
+  tartoznak. Használja a %{assigner} -t hogy kiderüjön ki végezte a hozzárendelést.
+subject: |
+  Hozzád rendelt feladatok
+body: |
+  <h3><strong>Tisztelt %{assignee.name.first},</strong></h3>
+  Feladat <a href="%{task.staff_link}">#%{task.number}</a> hozzá lett rendelve Önhöz %{assigner.name.short}
+  <br>
+  <br>
+  %{comments}
+  <br>
+  <br>
+  <hr>
+  <div>A feladat megnézéséhez, válaszoláshoz kerjük <a
+  href="%{task.staff_link}"><span style="color: rgb(84, 141, 212);"
+  >jelentkezzen be</span></a> a rendszerbe</div>
+  <em style="font-size: small; ">Üdvözlettel</em>
+  <br>
+  <img src="cid:b56944cb4722cc5cda9d1e23a3ea7fbc"
+  alt="Powered by osTicket" width="126" height="19" style="width: 126px;">

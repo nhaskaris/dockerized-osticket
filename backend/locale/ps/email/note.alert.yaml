@@ -1,0 +1,49 @@
+#Email template: note.alert.yaml
+#Sent to staff members when a new internal note is appended to a ticket.
+#Internal notes can only be added by staff members.
+---
+notes: |
+  خبرتیا اجنټانو ته لیږل کیږي کله چې داخلي فعالیت لکه داخلي
+  یادښت یا د اجنټ ځواب په ټکټ کې ضمیمه شوی.
+subject: |
+  د نوي داخلي فعالیت خبرتیا
+body: |
+  <h3><strong>سلام %{recipient.name},</strong></h3>
+  یو اجنټ په ټکټ کې فعالیت ثبت کړی دی <a
+  href="%{ticket.staff_link}">#%{ticket.number}</a>
+  <br>
+  <br>
+  <میز>
+  <tbody>
+  <tr>
+       <td>
+           له <strong>څخه</strong>:
+       </td>
+       <td>
+           %{note.poster}
+       </td>
+  </tr>
+  <tr>
+       <td>
+           <strong>عنوان</strong>:
+       </td>
+       <td>
+           %{note.title}
+       </td>
+  </tr>
+  </tbody>
+  </table>
+  <br>
+  %{note.message}
+  <br>
+  <br>
+  <hr>
+  ټکټ ته د لیدو/ځواب ورکولو لپاره، مهرباني وکړئ <a
+  د ملاتړ ټکټ سیسټم ته href="%{ticket.staff_link}">ننوتل</a>
+  <br>
+  <br>
+  <em style="font-size: small; ">ستاسو دوستانه پیرودونکي ملاتړ
+  سیسټم</em>
+  <br>
+  <img src="cid:b56944cb4722cc5cda9d1e23a3ea7fbc"
+  alt="د osTicket لخوا ځواکمن شوی" width="126" height="19" style="width: 126px;">

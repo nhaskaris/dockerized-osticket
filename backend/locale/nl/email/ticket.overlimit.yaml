@@ -1,0 +1,16 @@
+#Email template: ticket.overlimit.yaml
+#Sent to users when they have exceeded the maximum open ticket limit. The
+#limit is configurable in the Admin Panel, and is defined by the number of
+#tickets open by a particular email address.
+---
+notes: |
+  Verzonden naar gebruikers wanneer zij het maximum open ticket limiet hebben overschreden. De limiet is configureerbaar in het Beheer Paneel en word bepaald door het aantal openstaande tickets die door een bepaald e-mailadres geopend zijn.
+subject: |
+  Aantal open Tickets limiet bereikt
+body: |
+  <h3><strong>Beste %{ticket.name.first},</strong></h3>
+  U heeft het maximale aantal toegestane openstaande tickets bereikt. Om een ander ticket te kunnen openen, moet één van uw openstaande tickets worden gesloten. Om een open ticket bij te werken of opmerkingen toe te voegen, kunt u gewoon <a href="%{url}/tickets.php?e=%{ticket.email}">inloggen op onze helpdesk</a>.
+  <br>
+  <br>
+  Dank u wel,<br/>
+  Support Ticket Systeem

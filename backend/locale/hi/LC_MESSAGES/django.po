@@ -1,0 +1,209 @@
+msgid ""
+msgstr "Language: hi\nContent-Type: text/plain; charset=UTF-8\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Account Type"
+msgstr "खाते का प्रकार"
+
+msgid "Admin Notes"
+msgstr "व्यवस्थापक नोट्स"
+
+msgid "Advanced"
+msgstr "उन्नत"
+
+msgid "Advanced Search"
+msgstr "उन्नत खोज"
+
+msgid "Archived"
+msgstr "संग्रहीत"
+
+msgid "Assigned"
+msgstr "सौंपा गया"
+
+msgid "Assigned To"
+msgstr "को सौपा"
+
+msgid "Banned Email Addresses"
+msgstr "प्रतिबंधित ईमेल पते"
+
+msgid "Canned Responses"
+msgstr "पूर्व आरक्षित प्रतिक्रियाएँ"
+
+msgid "Closed"
+msgstr "बंद"
+
+msgid "Company Information"
+msgstr "कंपनी की जानकारी"
+
+msgid "Confirm New Password"
+msgstr "नए पासवर्ड की पुष्टि करें"
+
+msgid "Confirm Password"
+msgstr "पासवर्ड की पुष्टि करें"
+
+msgid "Current Password"
+msgstr "वर्तमान पासवर्ड"
+
+msgid "Date"
+msgstr "दिनांक"
+
+msgid "Default SLA"
+msgstr "पूर्वनिर्धारित सेवा स्तर समझौता"
+
+msgid "Default System Email"
+msgstr "डिफ़ॉल्ट/मूल सिस्टम ईमेल"
+
+msgid "Deleted"
+msgstr "मिटाया गया"
+
+msgid "Department"
+msgstr "विभाग"
+
+msgid "Department Manager"
+msgstr "विभाग प्रबंधक"
+
+msgid "Email Address"
+msgstr "ईमेल पता"
+
+msgid "Export"
+msgstr "निर्यात"
+
+msgid "First Name"
+msgstr "प्रथम नाम"
+
+msgid "From"
+msgstr "द्वारा"
+
+msgid "Help Topic"
+msgstr "सहायक विषय"
+
+msgid "Helpdesk Name"
+msgstr "सहायता प्रणाली के लिये नाम"
+
+msgid "Internal Notes"
+msgstr "आंतरिक टिप्पणियां"
+
+msgid "Internal list for email banning. Do not remove"
+msgstr "ईमेल पर प्रतिबंध लगाने के लिए आंतरिक सूची । दूर नहीं करते"
+
+msgid "Knowledge Base Status"
+msgstr "ज्ञानकोश स्थिति"
+
+msgid "Last Name"
+msgstr "अंतिम नाम"
+
+msgid "Manage Agents"
+msgstr "एजेंटों का प्रबंधन"
+
+msgid "Message"
+msgstr "संदेश"
+
+msgid "MySQL Database"
+msgstr "MySQL डाटाबेस"
+
+msgid "MySQL Hostname"
+msgstr "MySQL होस्ट-नाम"
+
+msgid "MySQL Password"
+msgstr "MySQL पासवर्ड"
+
+msgid "MySQL Table Prefix"
+msgstr "MySQL टेबल प्रि्फिक्स"
+
+msgid "MySQL Username"
+msgstr "MySQL उपयोगकर्ता का नाम"
+
+msgid "Name"
+msgstr "नाम"
+
+msgid "New Message Alert"
+msgstr "नया संदेश सूचना"
+
+msgid "New Password"
+msgstr "नया पासवर्ड"
+
+msgid "New Ticket Alert"
+msgstr "नया टिकट अधिसूचना"
+
+msgid "Offline"
+msgstr "ऑफ़लाइन"
+
+msgid "Opened"
+msgstr "खोला गया"
+
+msgid "Overdue"
+msgstr "अतिदेय"
+
+msgid "Password"
+msgstr "पासवर्ड"
+
+msgid "Plural Name"
+msgstr "बहुवचन नाम"
+
+msgid "Priority"
+msgstr "प्राथमिकता"
+
+msgid "Reject Ticket"
+msgstr "टिकट अस्वीकार"
+
+msgid "Reopened"
+msgstr "पुनः खोला गया"
+
+msgid "Report timeframe"
+msgstr "रिपोर्ट समय सीमा"
+
+msgid "Response Time"
+msgstr "प्रतिक्रिया में लगा समय"
+
+msgid "SLA"
+msgstr "सेवा स्तर समझौता"
+
+msgid "SLA Plan"
+msgstr "SLA योजना"
+
+msgid "Service Time"
+msgstr "सेवा में लगा समय"
+
+msgid "Signature"
+msgstr "हस्ताक्षर"
+
+msgid "Sort Order"
+msgstr "क्रमबद्ध"
+
+msgid "Statistics"
+msgstr "आंकड़े"
+
+msgid "Subject"
+msgstr "विषय"
+
+msgid "Test Outgoing Email"
+msgstr "निवर्तमान ईमेल परीक्षण"
+
+msgid "Ticket"
+msgstr "टिकट"
+
+msgid "Ticket Activity"
+msgstr "टिकट गतिविधि"
+
+msgid "Time Zone"
+msgstr "समय क्षेत्र"
+
+msgid "To"
+msgstr "के लिये"
+
+msgid "Username"
+msgstr "उपयोगकर्ता का नाम"
+
+msgid "Web"
+msgstr "वेब"
+
+msgctxt "ticket state name"
+msgid "Archived"
+msgstr "संग्रहीत"
+
+msgctxt "ticket state name"
+msgid "Closed"
+msgstr "बंद"
+
+msgctxt "ticket state name"
+msgid "Deleted"
+msgstr "मिटाया गया"

@@ -1,0 +1,21 @@
+#Email template: task.activity.notice.yaml
+#Notice sent to collaborators on task activity e.g reply or message
+---
+notes: |
+  Notice sent to collaborators on task activity e.g reply or message.
+subject: |
+  Re: %{task.title} [#%{task.number}]
+body: |
+  <h3><strong>Sveiki %{recipient.name.first},</strong></h3>
+  <div>
+      <em>%{poster.name}</em> tikko pievienoja ziņu uzdevumam, kurā tu esi dalībnieks.
+  </div>
+  <br>
+  %{message}
+  <br>
+  <br>
+  <hr>
+  <div style="color: rgb(127, 127, 127); font-size: small; text-align: center;">
+  <em>Jūs saņemat šo ziņu e-pastu, jo esat līdzdalībnieks uzdevumā
+  #%{task.number}. Lai piedalītos, vienkārši atbildi uz šo e-pastu.</em>
+  </div>

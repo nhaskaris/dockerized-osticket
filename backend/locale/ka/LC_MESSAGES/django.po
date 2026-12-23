@@ -1,0 +1,134 @@
+msgid ""
+msgstr "Language: ka\nContent-Type: text/plain; charset=UTF-8\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Archived"
+msgstr "დაარქივებული"
+
+msgid "Assigned"
+msgstr "მინიჭებული"
+
+msgid "Closed"
+msgstr "დახურული"
+
+msgid "Company Information"
+msgstr "ინფორმაცია კომპანიის შესახებ"
+
+msgid "Confirm Password"
+msgstr "დაადასურეთ პაროლი"
+
+msgid "Default Alert Email"
+msgstr "გაფრთხილების ნაგულისხმევი ელ.ფოსტა"
+
+msgid "Default SLA"
+msgstr "ძირითადი შეთანხმება"
+
+msgid "Default System Email"
+msgstr "სისტემის ძირითადი ელფოსტა"
+
+msgid "Deleted"
+msgstr "წაშლილი"
+
+msgid "Email Address"
+msgstr "ელფოსტის მისამართი"
+
+msgid "First Name"
+msgstr "სახელი"
+
+msgid "Helpdesk Name"
+msgstr "დახმარების ცენტრის სახელი"
+
+msgid "Helpdesk Status"
+msgstr "დახმარების ცენტრის სტატუსი"
+
+msgid "Helpdesk URL"
+msgstr "დახმარების ცენტრის URL"
+
+msgid "Internal list for email banning. Do not remove"
+msgstr "ბლოკირებული ელ. მისამართების შიდა მოხმარების სია. არ წაშალოთ"
+
+msgid "Last Name"
+msgstr "გვარი"
+
+msgid "MySQL Database"
+msgstr "MySQL მონაცემთა ბაზა"
+
+msgid "MySQL Hostname"
+msgstr "MySQL ჰოსტი"
+
+msgid "MySQL Password"
+msgstr "MySQL პაროლი"
+
+msgid "MySQL Table Prefix"
+msgstr "MySQL-ის ცხრილეის პრეფიქსი"
+
+msgid "MySQL Username"
+msgstr "MySQL მოხმარებელი"
+
+msgid "Name"
+msgstr "სახელი"
+
+msgid "New Message Alert"
+msgstr "ახალი შეტყობინების უწყისი"
+
+msgid "New Ticket"
+msgstr "ახალი მოთხოვნა"
+
+msgid "New Ticket Alert"
+msgstr "ახალი ბილეთის გაფრთხილება"
+
+msgid "Offline"
+msgstr "კავშირგარეშე"
+
+msgid "Open a New Ticket"
+msgstr "ახალი პრობლემის გახსნა"
+
+msgid "Opened"
+msgstr "ღია"
+
+msgid "Overdue"
+msgstr "ვადაგადაცილებული"
+
+msgid "Overlimit Notice"
+msgstr "ლიმიტს გადაცილებული შეტყობინება"
+
+msgid "Password"
+msgstr "პაროლი"
+
+msgid "Reopened"
+msgstr "კვლავ გახსნილი"
+
+msgid "Response Time"
+msgstr "რეაგირების დრო"
+
+msgid "Select a Help Topic"
+msgstr "აირჩიეთ თემა"
+
+msgid "Service Time"
+msgstr "მომსახურების დრო"
+
+msgid "Statistics"
+msgstr "სტატისტიკა"
+
+msgid "Ticket Activity"
+msgstr "ბილეთის აქტიურობა"
+
+msgid "Ticket Transfer Alert"
+msgstr "გაფრთხილება გადაცემაზე"
+
+msgid "Username"
+msgstr "მომხმარებელი"
+
+msgid "Web"
+msgstr "ვები"
+
+msgctxt "ticket state name"
+msgid "Archived"
+msgstr "დაარქივებული"
+
+msgctxt "ticket state name"
+msgid "Closed"
+msgstr "დახურული"
+
+msgctxt "ticket state name"
+msgid "Deleted"
+msgstr "წაშლილი"

@@ -1,0 +1,31 @@
+#Email template: task.overdue.alert.yaml
+#Sent to agents when a tasks transitions to overdue in the system.
+#Overdue tasks occur based on set due-date.
+---
+notes: |
+  Zasláno pracovníkům, pokud se nějaký úkol v systému stal zastaralý.
+  Zpožděné úkoly nastávají po vypršenín termínu splnění.
+subject: |
+  Upozornění na zastaralý úkol
+body: |
+  <h3><strong>Dobrý den %{recipient.name}</strong>,</h3>
+  Úkol, <a href="%{task.staff_link}">#%{task.number}</a> je
+  vážně po termínu splnění.
+  <br>
+  <br>
+  Všichni bychom měli tvrdě pracovat, abychom zajistili, že všechny úkoly budou splněny
+  včas.
+  <br>
+  <br>
+  S pozdravem <br>
+  %{task.dept.manager.name}
+  <hr>
+  <div>Chcete-li zobrazit úkol nebo na něj odpovědět, <a
+  href="%{task.staff_link}"><span style="color: rgb(84, 141, 212);"
+  >přihlaste se</span></a> do systému podpory. Toto 
+  upozornění jste dostal, protože úkol je přidělen přímo vám nebo týmu nebo
+  oddělení, jehož jste členem.</div>
+  <em style="font-size: small">Váše  zákaznická podpora
+  </em><br>
+  <img src="cid:b56944cb4722cc5cda9d1e23a3ea7fbc" height="19"
+       alt="Powered by osTicket" width="126" style="width: 126px;">

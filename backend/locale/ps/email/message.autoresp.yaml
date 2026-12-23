@@ -1,0 +1,26 @@
+#Email template: message.autoresp.yaml
+#Sent to a user when the user posts a new message to a ticket. This can
+#happen if the users responds to an email from the system or visits the
+#customer web portal and posts a new message there.
+---
+notes: |
+  یو کارونکي ته لیږل کیږي کله چې کاروونکي ټیکټ ته نوی پیغام پوسټ کړي. دا کولی شي
+  واقع کیږي که چیرې کارونکي د سیسټم څخه بریښنالیک ته ځواب ووایی یا لیدنه وکړي
+  د پیرودونکي ویب پورټل او هلته یو نوی پیغام پوسټ کوي.
+subject: |
+  د پیغام تایید
+body: |
+  <h3><strong>ګرانه%{recipient.name.first},</strong></h3>
+  د ملاتړ غوښتنې ته ستاسو ځواب <a
+  href="%{recipient.ticket_link}">#%{ticket.number}</a> یادونه شوې ده
+  <br>
+  <br>
+  <div style="color: rgb(127, 127, 127); ">
+  ستاسو%{company.name} ټیم،<br>
+  %{signature}
+  </div>
+  <hr>
+  <div style="color: rgb(127, 127, 127); font-size: small; text-align:
+  center"><em>تاسو کولی شئ د ملاتړ غوښتنې پرمختګ وګورئ<a
+  href="%{recipient.ticket_link}">آنلاین دلته</a></em>
+  </div>

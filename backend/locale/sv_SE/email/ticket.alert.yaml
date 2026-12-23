@@ -1,0 +1,45 @@
+#Email template: ticket.alert.yaml
+#Sent to a staff member when a new ticket is created in the system. This
+#applies to tickets created via email, the web portal, or the api.
+---
+notes: |
+  Skickas till en handläggare när ett nytt ärende skapas i systemet. Detta gäller för ärenden som skapas via e-post, systemet eller api.
+subject: |
+  Nytt ärende
+body: |
+  <h2>Hej %{recipient.name},</h2>
+  Nytt ärende %{ticket.number} skapat
+  <br>
+  <br>
+  <table>
+  <tbody>
+  <tr>
+      <td>
+          <strong>Från</strong>:
+      </td>
+      <td>
+          %{ticket.name} &lt;%{ticket.email}&gt;
+      </td>
+  </tr>
+  <tr>
+      <td>
+          <strong>Avdelning</strong>:
+      </td>
+      <td>
+          %{ticket.dept.name}
+      </td>
+  </tr>
+  </tbody>
+  </table>
+  <br>
+  %{message}
+  <br>
+  <br>
+  <hr>
+  <div>För att visa eller kommentera ärendet, <a
+  href="%{ticket.staff_link}">logga in</a> till supportsystemet</div>
+  <em style="font-size: small">Ditt vänliga supportsystem</em>
+  <br>
+  <a href="https://osticket.com/"><img width="126" height="19"
+      style="width: 126px; " alt="Powered By osTicket"
+      src="cid:b56944cb4722cc5cda9d1e23a3ea7fbc"/></a>

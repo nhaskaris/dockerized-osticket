@@ -1,0 +1,1099 @@
+msgid ""
+msgstr "Language: sr\nContent-Type: text/plain; charset=UTF-8\nPlural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "%1$d of %2$d %3$s status changed to %4$s"
+msgstr "%1$d од %2$d %3$s статус промјењен у %4$s"
+
+msgid "%1$d of %2$d selected tickets"
+msgstr "%1$d од %2$d изабраних тикета"
+
+msgid "%1$s (%2$s) logged in [%3$s]"
+msgstr "%1$s (%2$s) Пријављен [%3$s]"
+
+msgid "%1$s Ticket #%2$s"
+msgstr "%1$s Тикет #%2$s"
+
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] "%d минута"
+msgstr[1] ""
+msgstr[2] "%d минуте"
+
+msgid "%s &mdash; Organization"
+msgstr "%s &mdash; Организација"
+
+msgid "%s - access link sent to your email!"
+msgstr "%s - линк за приступ је послат на Вашу еМаил адресу!"
+
+msgid "%s added as a collaborator"
+msgstr "%s додат је као сарадник"
+
+msgid "%s is a required field"
+msgstr "%s је неопходно поље"
+
+msgid "%s is already a collaborator"
+msgstr "%s је већ учесник"
+
+msgid "%s logged in [%s], via %s"
+msgstr "%s пријављен у [%s], преко %s"
+
+msgid "%s logged out [%s]"
+msgstr "%s Одјављени [%s]"
+
+msgid "%s status changed to %s"
+msgstr "%s статус промјењен у %s"
+
+msgid "%s: Call to non-existing function"
+msgstr "%s: Позив непостојеће функције"
+
+msgid "%s: Call to undefined function"
+msgstr "%s: Позив недефинисане функције"
+
+msgid "%s: Poorly encoded base64 data"
+msgstr "%s: Оскудно еnкодирани base64 подаци"
+
+msgid "%s: Unexpected data received in API request"
+msgstr "%s: Примљени неочекивани подаци у API захтјеву"
+
+msgid "%s: Unknown or invalid ID."
+msgstr "%s: Непознат или погрешан ИД."
+
+msgid "(Enter a key). Value selected from the list initially"
+msgstr "(Унесите кључ). Иницијално изабрана вриједност са листе"
+
+msgid "(chars)"
+msgstr "(chars)"
+
+msgid "(retired)"
+msgstr "(retired)"
+
+msgid "(rows)"
+msgstr "(врсте)"
+
+msgid "API Error"
+msgstr "API грешка"
+
+msgid "API key not authorized"
+msgstr "API кључ није ауторизован"
+
+msgid "API key not found/active or source IP not authorized"
+msgstr "API кључ није пронађен/активан или изворна ИП адреса није ауторизована"
+
+msgid "Abbrev"
+msgstr "Skraćenica"
+
+msgid "Access Denied"
+msgstr "Забрањен приступ"
+
+msgid "Access Denied. Contact your help desk administrator to have an account registered for you"
+msgstr "Zabranje pristup. Kontaktirajte administratora za sistema za pružawe pomoći da bi dobili nalog"
+
+msgid "Access Denied. Possibly invalid ticket ID"
+msgstr "Забрањен приступ. Могућу разлог је неисправан идентификатор тикета"
+
+msgid "Access denied"
+msgstr "Забрањен приступ"
+
+msgid "Account confirmation required"
+msgstr "Неопходна потврда налога"
+
+msgid "Account is administratively locked"
+msgstr "Налог је административно закључан"
+
+msgid "Add New Organization"
+msgstr "Додавање нове организације"
+
+msgid "Add New User"
+msgstr "Додај новог корисника"
+
+msgid "Add User"
+msgstr "Додавање орисника"
+
+msgid "Add a separate field for the extension"
+msgstr "Додајте одвојено поље за екстензију"
+
+msgid "Agent"
+msgstr "Агент"
+
+msgid "Agent Assigned"
+msgstr "Додјељено агенту"
+
+msgid "Agent assigning the ticket"
+msgstr "Агент који је додјелио тикет"
+
+msgid "Agent logout"
+msgstr "Одјављивање агента"
+
+msgid "Agent's ticket view link"
+msgstr "Линк за преглед агентових тикета"
+
+msgid "Allow Future Dates"
+msgstr "Дозволи будуће датуме"
+
+msgid "Allow HTML input in this box"
+msgstr "Дозволите унос HTML у ово поље"
+
+msgid "Allow entries into the future"
+msgstr "Дозволи уносе у будућности"
+
+msgid "Allow multiple selections"
+msgstr "Дозволити вишеструки избор"
+
+msgid "Alphabetically"
+msgstr "Алфабетски"
+
+msgid "Answered"
+msgstr "Одговорено"
+
+msgid "Archived"
+msgstr "Архивиран"
+
+msgid "Are you sure you want to DELETE %s?"
+msgstr "Да ли сте сигурни да желите да ОБРИШЕТЕ %s?"
+
+msgid "Are you sure you want to change the user's organization?"
+msgstr "Да ли сте сигурни да желите да промјените организацију корисника?"
+
+msgid "Assign/transfer comments"
+msgstr "Додјела/пренос коментара"
+
+msgid "Assigned/closing agent"
+msgstr "Агент додјељен/затварање"
+
+msgid "Assigned/closing team"
+msgstr "Тим додјељен/затварање"
+
+msgid "Attachment Count"
+msgstr "Број прилога"
+
+msgid "Attachments (%d)"
+msgstr "Прилози (%d)"
+
+msgid "Attempts"
+msgstr "Покушаји"
+
+msgid "Auth. token used for auto-login"
+msgstr "Токен за идентификацију кориштен за ауто-пријављивање"
+
+msgid "Authentication Required"
+msgstr "Захтјевана провјера идентитета"
+
+msgid "Base Variables"
+msgstr "Основне промјењљиве"
+
+msgid "Cannot compile this regular expression"
+msgstr "Регуларни израз се не може компајлирати"
+
+msgid "Category already exists"
+msgstr "Категорија већ постоји"
+
+msgid "Category description is required"
+msgstr "Неопходан је опис категорије"
+
+msgid "Category name is required"
+msgstr "Неопходно је име категорије"
+
+msgid "Change user for ticket #%s"
+msgstr "Промјени корисника за тикет #%s"
+
+msgid "Check Ticket Status"
+msgstr "Провјера статуса тикета"
+
+msgid "Company Information"
+msgstr "Информације о фирми"
+
+msgid "Confirm Password"
+msgstr "Потврда лозинке"
+
+msgid "Contact admin for such access"
+msgstr "Контактирајте администратора за такав приступ"
+
+msgid "Create a Password"
+msgstr "Нова лозинка"
+
+msgid "Cron Job"
+msgstr "Cron посао"
+
+msgid "Cron job executed"
+msgstr "Cron посао је завршен"
+
+msgid "Current Status"
+msgstr "Тренутни статус"
+
+msgid "Current password is required"
+msgstr "Неопходна је тренутна лозинка"
+
+msgid "Custom (Regular Expression)"
+msgstr "Прилагођено (Регуларни израз)"
+
+msgid "Date created"
+msgstr "Датум креирања"
+
+msgid "Date format is required"
+msgstr "Неопходан је Date формат"
+
+msgid "Datetime format is required"
+msgstr "Неопхода је Datetime формат"
+
+msgid "Day, Datetime format is required"
+msgstr "Неопходан је Day, Datetime формат"
+
+msgid "Default"
+msgstr "Подразумјевано"
+
+msgid "Default Department is required"
+msgstr "Неопходна је подразумјевана организациона јединица"
+
+msgid "Default SLA"
+msgstr "Подразумевани SLA"
+
+msgid "Default System Email"
+msgstr "Подразумевана адреса е-поште"
+
+msgid "Default Timezone is required"
+msgstr "Неопходна је подразумјеана временска зона"
+
+msgid "Default email is required"
+msgstr "Неопходан је подразумјеваи еМаил"
+
+msgid "Default help topic must be set to active"
+msgstr "Подразумјевана тема помоћи мора бити подешена као активна"
+
+msgid "Deleted"
+msgstr "Обрисан"
+
+msgid "Deleted tickets CANNOT be recovered, including any associated attachments."
+msgstr "Обрисани тикети се неће моћи вратити, као ни припадајући прилози."
+
+msgid "Department already exists"
+msgstr "Организациона јединица већ постоји."
+
+msgid "Description"
+msgstr "Опис"
+
+msgid "Dispatcher compile error. Function not callable"
+msgstr "Грешка код диспечера превођења. Функцију није могуће позвати"
+
+msgid "Display format"
+msgstr "Формат дисплеја"
+
+msgid "Drop Down"
+msgstr "Узми и Спусти"
+
+msgid "Due Date"
+msgstr "Рок за завршетак"
+
+msgid "Earliest"
+msgstr "Раније"
+
+msgid "Earliest date selectable"
+msgstr "Селектован ранији датум"
+
+msgid "Edit"
+msgstr "Уређивање"
+
+msgid "Email Address"
+msgstr "Адреса е-поште"
+
+msgid "Email already exists"
+msgstr "Емаил већ постоји"
+
+msgid "Email already registered. Would you like to %1$s sign in %2$s?"
+msgstr "Email је већ регистрован. Желите ли се пријавити на %1$s sign in %2$s?"
+
+msgid "Email already setup as system email"
+msgstr "еМаил је већ подешен као системски еМаил"
+
+msgid "Email already used as admin email!"
+msgstr "Емаил се већ користи као емаил администратора!"
+
+msgid "Email in use by an agent"
+msgstr "Емаил користи агент"
+
+msgid "Email name required"
+msgstr "Неопходно је еМаил име"
+
+msgid "Enter a number"
+msgstr "Унесите број"
+
+msgid "Enter a phone number for the extension"
+msgstr "Унесите број телефона за екстензију"
+
+msgid "Enter a valid IP address"
+msgstr "Унесите важећу ИП адресу"
+
+msgid "Enter a valid email address"
+msgstr "Унесите важећу еМаил адресу"
+
+msgid "Enter a valid phone extension"
+msgstr "Унесите исправну екстензију телефона"
+
+msgid "Enter a valid phone number"
+msgstr "Унесите важећи број телефона"
+
+msgid "Enter lock time in minutes"
+msgstr "Унесите вријеме закључавања у минутама"
+
+msgid "Enter text shown on the image"
+msgstr "Унесите текст који ће се приказати на слици"
+
+msgid "Enter valid numeric value"
+msgstr "Унесите валидну нумеричку вриједност"
+
+msgid "Enter your username or email address below"
+msgstr "Унесите Ваше корисничко име или еМаил адресу испод"
+
+msgid "Error"
+msgstr "Грешка"
+
+msgid "Error updating ticket status"
+msgstr "Грешка при ажурирању статуса тикета"
+
+msgid "Errors configuring your profile. See messages below"
+msgstr "Грешке конфигурисанја Вашег профила. Погледајте поруку испод"
+
+msgid "Excessive login attempts (%s)"
+msgstr "Превелики број покушаја пријаве (%s)"
+
+msgid "Excessive login attempts (user)"
+msgstr "Превелики број покушаја пријављивања (корисник)"
+
+msgid "Excessive login attempts by a user."
+msgstr "Превелики број покушаја пријављивања за корисника."
+
+msgid "Excessive login attempts by an agent?"
+msgstr "Превелики број покушаја пријаве од стране агента?"
+
+msgid "Expandable Variables"
+msgstr "Прошириве промјењљиве"
+
+msgid "Extension"
+msgstr "Естензија"
+
+msgid "F. Last"
+msgstr "Прв. Посљедњи"
+
+msgid "Failed agent login attempt (%s)"
+msgstr "Неуспјешан покушај пријаве агента (%s)"
+
+msgid "Failed login attempt (user)"
+msgstr "Неуспјешан покушај пријављивања (корисник)"
+
+msgid "Fetch interval required"
+msgstr "Неопходан је интервал за преузимање"
+
+msgid "Fewest digits allowed in a valid phone number"
+msgstr "Дозволјено је неколико цифара у исправном броју телефона"
+
+msgid "First L."
+msgstr "Први Посљ."
+
+msgid "First Last"
+msgstr "Први Посљедњи"
+
+msgid "First Name"
+msgstr "Име"
+
+msgid "For EndUsers Only"
+msgstr "Само за крејње кориснике"
+
+msgid "Forgot your login info? Contact Admin."
+msgstr "Заборавили сте Ваше приступне податке? Контактирајте администратора."
+
+msgid "From Email"
+msgstr "Од еМаил"
+
+msgid "HTML"
+msgstr "HTML"
+
+msgid "Height"
+msgstr "Висина"
+
+msgid "Help topic"
+msgstr "Тема помоћи"
+
+msgid "Helpdesk Name"
+msgstr "Назив тикетинг система"
+
+msgid "Helpdesk URL is required"
+msgstr "Неопходан је URL система за пружање помоћи"
+
+msgid "Helpdesk title is required"
+msgstr "Неопходан је наслов за систем за пружање помоћи"
+
+msgid "Host name required"
+msgstr "Неопходно је име хоста"
+
+msgid "IP"
+msgstr "IP"
+
+msgid "Import Remote User"
+msgstr "Увоз корисника са другог корисничког каталога"
+
+msgid "Import Users"
+msgstr "Увоз корисника"
+
+msgid "Incoming message"
+msgstr "Долазна порука"
+
+msgid "Incomplete client information"
+msgstr "Непотпуне информације о клијенту"
+
+msgid "Indicate what to do with fetched emails"
+msgstr "Наведите шта треба урадити са преузетим еМаиловима"
+
+msgid "Internal error occurred"
+msgstr "Дошло је до интерне грешке"
+
+msgid "Internal list for email banning. Do not remove"
+msgstr "Интерна листа за блокирање емаилова. Не уклањати"
+
+msgid "Internal note <em>(expandable)</em>"
+msgstr "Интерна биљешка <em>(прошириво)</em>"
+
+msgid "Internal, Optional"
+msgstr "Интерно, Опционо"
+
+msgid "Internal, Required"
+msgstr "Интерно, Неопходно"
+
+msgid "Invalid character in variable name. Please use letters and numbers only."
+msgstr "Недозвољен карактер у имену промјењљиве. Користите само слова екнглеске абецеде и цифре."
+
+msgid "Invalid current password!"
+msgstr "Погрешна тренутна лозинка!"
+
+msgid "Invalid or missing information"
+msgstr "Погрешне или недостајуће информације"
+
+msgid "Invalid reset token"
+msgstr "Неважећи токен за ресетовање"
+
+msgid "Invalid reset token. Logout and try again"
+msgstr "Погрешан ресет токен. Одјавите се и покушајте поново"
+
+msgid "Invalid user-id given"
+msgstr "Погрешно одређен кориснички-ид"
+
+msgid "Label is required for custom form fields"
+msgstr "Натпис је неопходан за додатна поља форме"
+
+msgid "Last Message"
+msgstr "Посљедња порука"
+
+msgid "Last Name"
+msgstr "Презиме"
+
+msgid "Last Updated"
+msgstr "Посљедња нагодрадња"
+
+msgid "Last, First"
+msgstr "Посљедњи, Први"
+
+msgid "Latest"
+msgstr "Посљедњи"
+
+msgid "Latest date selectable"
+msgstr "Посљедњи изабрани датум"
+
+msgid "Leading text shown before a value is selected"
+msgstr "Уводни текст се приказује прије изабране вриједности"
+
+msgid "Legal"
+msgstr "Легалан"
+
+msgid "Letter"
+msgstr "Letter"
+
+msgid "List of all recipient names"
+msgstr "Листа имена примаоца"
+
+msgid "Lock denied!"
+msgstr "Закључавање је забрањено!"
+
+msgid "Lookup or create a user"
+msgstr "Претражите или креирајте корисника"
+
+msgid "Manually"
+msgstr "Ручно"
+
+msgid "Max Length"
+msgstr "Максимална дужина"
+
+msgid "Maximum emails required"
+msgstr "Неопходан је максимум еМаилова"
+
+msgid "Maximum failed login attempts reached"
+msgstr "Достигнут максималан број неуспјешних пријава"
+
+msgid "Message Posted Successfully"
+msgstr "Порука је успјешно послата"
+
+msgid "Message required"
+msgstr "Порука је обавезна"
+
+msgid "Message shown to user if the input does not match the validator"
+msgstr "Порука се приказује кориснику ако улаз не пролази провјеру"
+
+msgid "Minimum length"
+msgstr "Минимална дужина"
+
+msgid "Multiselect"
+msgstr "Вишеструки избор"
+
+msgid "MySQL Database"
+msgstr "MySQL база података"
+
+msgid "MySQL Hostname"
+msgstr "Назив MySQL хоста"
+
+msgid "MySQL Password"
+msgstr "MySQL лозинка"
+
+msgid "MySQL Table Prefix"
+msgstr "Префикс MySQL табела"
+
+msgid "MySQL Username"
+msgstr "MySQL корисничко име"
+
+msgid "Name"
+msgstr "Име"
+
+msgid "Name Expansion"
+msgstr "Проширење имена"
+
+msgid "Name is too short. 3 chars minimum"
+msgstr "Име је прекратко. 3 карактера је минимум"
+
+msgid "Name required"
+msgstr "Неопходно је име"
+
+msgid "New Message Alert"
+msgstr "Упозорење Нова порука"
+
+msgid "New Ticket Alert"
+msgstr "Упозоренје на нови тикет"
+
+msgid "New password MUST be different from the current password!"
+msgstr "Нова лозинка МОРА бити различита од тренутне лозинке!"
+
+msgid "New password is required"
+msgstr "Потребна је нова лозинка"
+
+msgid "No"
+msgstr "Не"
+
+msgid "No such ticket"
+msgstr "Нема таквог тикета"
+
+msgid "None"
+msgstr "Не"
+
+msgid "Number"
+msgstr "Број"
+
+msgid "Offline"
+msgstr "Тренутно недоступан"
+
+msgid "Open a New Ticket"
+msgstr "Отвори Нови тикет"
+
+msgid "Optional"
+msgstr "Опционо"
+
+msgid "Optional reason for deleting %s"
+msgstr "Опционо разлог брисања %s"
+
+msgid "Organization"
+msgstr "Организација"
+
+msgid "Organization Lookup"
+msgstr "Претрага организације"
+
+msgid "Organization for %s"
+msgstr "Организација за %s"
+
+msgid "Original Message"
+msgstr "Оригинална порука"
+
+msgid "Other Variables"
+msgstr "Остале промјењљиве"
+
+msgid "Outgoing response"
+msgstr "Одлазни одговор"
+
+msgid "PNG support is required for Image Captcha"
+msgstr "PNG подршка је неопходна за Image Captcha"
+
+msgid "POP mail servers do not support folders"
+msgstr "POP еМаил сервер не подржава фолдере"
+
+msgid "Pages"
+msgstr "Странице"
+
+msgid "Password"
+msgstr "Лозинка"
+
+msgid "Password change required to continue"
+msgstr "За наставак, потребно је промјенити лозинку"
+
+msgid "Password must be at least 6 characters"
+msgstr "Lozinka mora biti duža od 6 karaktera"
+
+msgid "Password required"
+msgstr "Неопходна је лозинка"
+
+msgid "Password reset is not enabled for your account. Contact your administrator"
+msgstr "Није могуће ресетовање лозинке за Ваш налог. Контактирајте администратора"
+
+msgid "Password resets are disabled"
+msgstr "Ресетовање лозинке је онемогућено"
+
+msgid "Passwords do not match"
+msgstr "Лозинке се не подударају"
+
+msgid "Phone number | ext"
+msgstr "Број телефона  | ехт"
+
+msgid "Placeholder"
+msgstr "Службеник"
+
+msgid "Please note that non-base variables depend on the context of use. Visit osTicket Wiki for up to date documentation."
+msgstr "Молимо Вас забиљежите које небазне промјењљиве зависе од контекста у којем се користе. Посјетите osTicket Wiki за допуњавање документације."
+
+msgid "Port required"
+msgstr "Неопходан је порт"
+
+msgid "Poster"
+msgstr "Постер"
+
+msgid "Prompt"
+msgstr "Промпт"
+
+msgid "Query argument is required"
+msgstr "Неопходан је аргумент упита"
+
+msgid "Re-enter your username or email"
+msgstr "Поново унесите Ваше корисничко име или еМаил адресу"
+
+msgid "Regular Expression"
+msgstr "Регуларан израз"
+
+msgid "Reply separator is required to strip quoted reply."
+msgstr "За уклањање цитираног одговора неопходан је сепаратор одговора."
+
+msgid "Request failed - retry again!"
+msgstr "Захтјев није успио - покушајте поново!"
+
+msgid "Required"
+msgstr "Неопходно"
+
+msgid "Required for Agents"
+msgstr "Неопходно за Агенте"
+
+msgid "Required for EndUsers"
+msgstr "Неопходно за крејње кориснике"
+
+msgid "Reset link used by the password reset feature"
+msgstr "Ресет линк кориштен за ресетовање лозинке"
+
+msgid "Response text is required"
+msgstr "Неопходан је одговарајући текст"
+
+msgid "Select Organization"
+msgstr "Избор организације"
+
+msgid "Select User"
+msgstr "Изаберите корисника"
+
+msgid "Select a Default"
+msgstr "Изаберите подразумјевано"
+
+msgid "Select a value from the list"
+msgstr "Izaberite vrijednos sa liste"
+
+msgid "Select protocol"
+msgstr "Изаберите протокол"
+
+msgid "Select recipient(s)"
+msgstr "Изаберите примаоца(е)"
+
+msgid "Selection required"
+msgstr "Неопходна је селекција"
+
+msgid "Show date/time relative to user's timezone"
+msgstr "Прикажи датум/вријеме у зависности од временске зоне корисника"
+
+msgid "Show time selection with date picker"
+msgstr "За избор времена прикажите \"date picker\""
+
+msgid "Size"
+msgstr "Величина"
+
+msgid "Source"
+msgstr "Извор"
+
+msgid "State"
+msgstr "Стање"
+
+msgid "Successfully changed status of %1$s to %2$s"
+msgstr "Успјешно промјењен статус од један %1$s до %2$s"
+
+msgid "Successfully deleted %s."
+msgstr "Успјешно обрисан %s."
+
+msgid "Support Ticket System Offline"
+msgstr "Систем за подршку је недоступан"
+
+msgid "Support ticket request created"
+msgstr "Захтјев за тикет за подршку је креиран"
+
+msgid "System admin email is required"
+msgstr "Неопходан је еМаил систем администратора"
+
+msgid "System default department cannot be private"
+msgstr "Системски подразумјевана организациона јединица не може бити приватна"
+
+msgid "Team Assigned"
+msgstr "Додјељено тиму"
+
+msgid "Text shown in before any input from the user"
+msgstr "Текст приказан прије било ког уноса од корисника"
+
+msgid "Text shown inline with the widget"
+msgstr "Текст се приказује у линији са виџетом"
+
+msgid "The GD extension is required"
+msgstr "Неопходна је GD екстензија"
+
+msgid "Thread Count"
+msgstr "Број низаних порука"
+
+msgid "Thread Entry expansions"
+msgstr "Проширење уноса низа"
+
+msgid "Ticket #%s"
+msgstr "Тикет #%s"
+
+msgid "Ticket #%s: %s"
+msgstr "Тикет #%s: %s"
+
+msgid "Ticket Data"
+msgstr "Тикет подаци"
+
+msgid "Ticket ID"
+msgstr "Тикет ИД"
+
+msgid "Ticket Number"
+msgstr "Број тикета"
+
+msgid "Ticket Thread"
+msgstr "Низ порука/активности тикета"
+
+msgid "Ticket Thread expansions"
+msgstr "Проширење тикет низа"
+
+msgid "Ticket Transfer Alert"
+msgstr "Обавештење о прерасподели тикета"
+
+msgid "Ticket Variables"
+msgstr "Тикет промјењљиве"
+
+msgid "Ticket already set to %s status"
+msgstr "Статус тикета је подешен на статус %s"
+
+msgid "Ticket denied"
+msgstr "Забрањен тикет"
+
+msgid "Time"
+msgstr "Вријеме"
+
+msgid "Time format is required"
+msgstr "Неопходане је Time формат"
+
+msgid "Timeout"
+msgstr "Тајм-аут"
+
+msgid "Timezone Aware"
+msgstr "Временска зона"
+
+msgid "Title already exists"
+msgstr "Наслов већ постоји"
+
+msgid "Title is too short. 3 chars minimum"
+msgstr "Наслов је прекратак. 3 карактера је минимум"
+
+msgid "Title required"
+msgstr "Неопходан наслов"
+
+msgid "Topics"
+msgstr "Теме"
+
+msgid "Typeahead"
+msgstr "Унапријед написано"
+
+msgid "Typeahead will work better for large lists"
+msgstr "Унапријед написано ће радити боље за велике листе"
+
+msgid "URL not supported"
+msgstr "URL није подржан"
+
+msgid "Unable to add %s."
+msgstr "Није могуће додати %s."
+
+msgid "Unable to add %s. Correct error(s) below and try again."
+msgstr "Није могуће додати %s. Исправите грешку(е) испод и покушајте поново."
+
+msgid "Unable to add user to organization."
+msgstr "Није могуће додати корисника у организацију."
+
+msgid "Unable to change status for %s"
+msgstr "Немогуће је промјенити статус за %s"
+
+msgid "Unable to create %s."
+msgstr "Није могуће креирати %s."
+
+msgid "Unable to create local account. See messages below"
+msgstr "Није могуће креирати локални налог. Погледајте поруке испод"
+
+msgid "Unable to create organization."
+msgstr "Није могуће креирати организацију."
+
+msgid "Unable to find user in directory"
+msgstr "Nije moguće pronaći korisnika u direktoriju"
+
+msgid "Unable to read request body"
+msgstr "Није могуће прочитати тијело захтјева"
+
+msgid "Unable to register account. See messages below"
+msgstr "Није могуће регистровати налог. Погледајте поруке испод"
+
+msgid "Unable to reset password"
+msgstr "Није могуће ресетовати лозинку"
+
+msgid "Unable to update %s."
+msgstr "Није могуће урадити ажурирање %s."
+
+msgid "Unable to upload logo image: %s"
+msgstr "Није могуће поставити лого слику: %s"
+
+msgid "Unexpected or invalid data received"
+msgstr "Непредвиђен или погрешан пријем података"
+
+msgid "Unformatted"
+msgstr "Неформатирано"
+
+msgid "United States"
+msgstr "САД"
+
+msgid "Unknown action"
+msgstr "Непозната акција"
+
+msgid "Unknown or invalid"
+msgstr "Непознато или погрешно"
+
+msgid "Unknown or invalid file"
+msgstr "Непозната или некоректна датотека"
+
+msgid "Unknown or invalid ticket ID."
+msgstr "Непознат или неисправан идентификатор tiketa."
+
+msgid "Unknown organization selected"
+msgstr "Изабрана непозната организација"
+
+msgid "Unknown user"
+msgstr "Непознат корисник"
+
+msgid "Unknown user selected"
+msgstr "Изабран непознати корисник"
+
+msgid "Unsupported data format"
+msgstr "Неподржан формат података"
+
+msgid "Update %s"
+msgstr "Ажурирање %s"
+
+msgid "Upgrade Failed: Invalid or wrong hash [%s]"
+msgstr "Грешка при надоградњи: Неважећи или погрешан хасх [%s]"
+
+msgid "Upgraded to %s ... post-upgrade checks!"
+msgstr "Надограђено на %s ... контрола после надоградње!"
+
+msgid "User"
+msgstr "Корисник"
+
+msgid "User Data"
+msgstr "Кориснички подаци"
+
+msgid "User already belongs to this organization!"
+msgstr "Корисник већ припада овој организацији!"
+
+msgid "User already registered"
+msgstr "Корисник је већ регистрован"
+
+msgid "User login"
+msgstr "Пријава корисника"
+
+msgid "User logout"
+msgstr "Одјава корисника"
+
+msgid "Username"
+msgstr "Корисничко име"
+
+msgid "Valid API key required"
+msgstr "Неопходан је важећи API кључ"
+
+msgid "Valid CSRF Token Required"
+msgstr "Захтјева се исправан CSRF токен"
+
+msgid "Valid IP is required"
+msgstr "Neophodna je važeća IP adresa"
+
+msgid "Valid email address and ticket number required"
+msgstr "Неопходна је важећа еМаил адреса и број тикета"
+
+msgid "Valid email required"
+msgstr "Неопходан важећи еМаил"
+
+msgid "Valid folder required"
+msgstr "Неопходан је валидан фолдер"
+
+msgid "Valid password reset window required"
+msgstr "Неопходан је валидан прозор за ресетовање лозинке"
+
+msgid "Valid username or email address is required"
+msgstr "Zahtjeva se važeće korisničko ime i lozinka"
+
+msgid "Validation Error"
+msgstr "Грешка при провјери"
+
+msgid "Validator"
+msgstr "Валидатор"
+
+msgid "Value does not match required pattern"
+msgstr "Вриједност није у обавезном формату"
+
+msgid "Variable name is required for required fields"
+msgstr "Име промјењљиве је неопходно за неопходна поља"
+
+msgid "View"
+msgstr "Преглед"
+
+msgid "We have a problem ... wait a sec."
+msgstr "Имамо проблем ... сачекајте тренутак."
+
+msgid "We're done!"
+msgstr "Ми смо урадили!"
+
+msgid "Web"
+msgstr "Веб"
+
+msgid "Welcome to the Support Center"
+msgstr "Добро дошли у Центар за подршку"
+
+msgid "Widget"
+msgstr "Widget"
+
+msgid "Widget not defined for this field"
+msgstr "Виџет није дефинисан за ово поље"
+
+msgid "Width"
+msgstr "Ширина"
+
+msgid "XML extension not supported"
+msgstr "XML проширење није подржано"
+
+msgid "Yes"
+msgstr "Да"
+
+msgid "You cannot delete a user with tickets!"
+msgstr "Ви неможете обрисати корисника са тикетима!"
+
+msgid "You do not have permission to delete a user with tickets!"
+msgstr "Ви немате дозволе за брисање корисника који има тикете!"
+
+msgid "You must select at least %s."
+msgstr "Морате изабрати најмање %s."
+
+msgid "You must select template"
+msgstr "Морате изабрати шаблон"
+
+msgid "You've reached maximum failed login attempts allowed."
+msgstr "Дoостигли сте максималан дозвољени број неуспјешних покушаја пријављивања."
+
+msgid "cron.php only supports local cron calls - use http -> api/tasks/cron"
+msgstr "cron.php подржава само локалне cron позиве - користите http -> api/tasks/cron"
+
+msgid "deleted sucessfully"
+msgstr "успјешно обрисано"
+
+msgid "end user"
+msgid_plural "end users"
+msgstr[0] "крајњи корисник"
+msgstr[1] ""
+msgstr[2] "крајњи корисници"
+
+msgid "external ID"
+msgstr "екстерни ИД"
+
+msgid "internal ID"
+msgstr "интерни ИД"
+
+msgid "log entry"
+msgstr "унос у лог фајл"
+
+msgid "one ticket"
+msgstr "један тикет"
+
+msgid "osTicket's base url (FQDN)"
+msgstr "osTicket's базни url адреса (FQDN)"
+
+msgid "pipe.php only supports local piping - use http -> api/tickets.email"
+msgstr "pipe.php подржава само local piping - користите http -> api/tickets.email"
+
+msgid "see name expansion"
+msgstr "погледајте проширење имена"
+
+msgid "selected ticket"
+msgid_plural "selected tickets"
+msgstr[0] "изабрани тикет"
+msgstr[1] ""
+msgstr[2] "изабрани тикети"
+
+msgid "status"
+msgstr "статус"
+
+msgid "this API key"
+msgstr "овај АPI кључ"
+
+msgid "this canned response"
+msgstr "овај одговор је ван понуђене листе"
+
+msgid "this department"
+msgstr "ова организациона јединица"
+
+msgid "this email"
+msgstr "овај еМаил"
+
+msgid "this ticket"
+msgstr "овај тикет"
+
+msgid "to archive/delete tickets"
+msgstr "атхивирати/обрисати тикете"
+
+msgid "to mass manage tickets"
+msgstr "за масовно управљање тикетима"
+
+msgid "to reopen tickets"
+msgstr "поново отворити тикете"
+
+msgid "to resolve/close tickets"
+msgstr "ријешити/затворити тикете"
+
+msgctxt "ticket state name"
+msgid "Archived"
+msgstr "Архивиран"
+
+msgctxt "ticket state name"
+msgid "Deleted"
+msgstr "Обрисан"

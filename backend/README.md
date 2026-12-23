@@ -558,3 +558,10 @@ The PHP plugins rewritten for this format. Pack one with `python -m osticket_plu
 | `project-head-sync` | the e-mail text is a setting |
 
 2FA, LDAP and OAuth2 / single sign-on are built in and need no plugin.
+
+## Languages
+
+`backend/locale/<code>/` holds a language: `LC_MESSAGES/django.po` (screen and server texts) and `email/` (the stock
+texts of the message templates). A site that moves over with its own language pack turns it into these files with:
+
+    python manage.py convert_language_packs /path/to/el.phar

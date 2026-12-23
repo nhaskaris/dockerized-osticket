@@ -1,0 +1,24 @@
+#Email template: task.activity.alert.yaml
+#Sent to agents when a new note/message is posted to a task.
+#This can occur if a collaborator or an agent responds to an email from the
+#system or visits the web portal and posts a new message there.
+---
+notes: |
+  새로운 메시지/노트가 작업에 게시 될 때 직원에게 전송됩니다. 이것은 공동작업자 또는직원이 시스템의 메일에 응답하거나 웹포털을 방문하여 새로운 메시지를 게시하는 경우에 발생할 수 있습니다.
+subject: |
+  작업 활동 [#%{task.number}] - %{activity.title}
+body: |
+  <h3><strong>안녕하세요. %{recipient.name} 고객님,</strong></h3>
+  작업 <a href="%{task.staff_link}">#%{task.number}</a>이 업데이트 되었습니다: %{activity.description}
+  <br>
+  <br>
+  %{message}
+  <br>
+  <br>
+  <hr>
+  <div>작업을 보거나 응답하려면 티켓 지원 시스템에 <a
+  href="%{task.staff_link}"><span style="color: rgb(84, 141, 212);"
+  >로그인</span></a> 하십시오.</div>
+  <em style="color: rgb(127,127,127); font-size: small; ">티켓 지원 시스템</em><br>
+  <img src="cid:b56944cb4722cc5cda9d1e23a3ea7fbc"
+  alt="Powered by osTicket" width="126" height="19" style="width: 126px;">

@@ -1,0 +1,27 @@
+#Email template: transfer.alert.yaml
+#Sent to staff members when a ticket is assigned to them. Tickets can be
+#assigned automatically by the system or manually by another staff member.
+#Use %{assigner} to distinguish who made the assignment.
+---
+notes: |
+  Nosūtīts aģentiem, kad pieteikums ir pārvietots uz nodaļu, kurā tie ir dalībnieki.
+subject: |
+  Pieteikums #%{ticket.number} nodots- %{ticket.dept.name}
+body: |
+  <h3>Sveiki %{recipient.name},</h3>
+
+  Pieteikumu <a href="%{ticket.staff_link}">#%{ticket.number}</a> <strong>%{staff.name.short}</strong> pārvietoja uz %{ticket.dept.name} nodaļu.
+  <br>
+  <br>
+  <blockquote>
+      %{comments}
+  </blockquote>
+  <hr>
+  <div>Lai apskatītu pieteikumu vai atbildētu uz to, lūdzu <a
+  href="%{ticket.staff_link}">pieslēdzies</a> pieteikumu sistēmai.
+  </div>
+  <em style="font-size: small; ">Jūsu draudzīgā klientu atbalsta sistēma</em>
+  <br>
+  <a href="https://osticket.com/"><img width="126" height="19"
+      alt="Powered By osTicket" style="width: 126px;"
+      src="cid:b56944cb4722cc5cda9d1e23a3ea7fbc"/></a>

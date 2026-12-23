@@ -1,0 +1,41 @@
+#Email template: ticket.notice.yaml
+#Sent to a user when a staff member creates a ticket on the user's behalf.
+#This is most commonly performed when user's call in on the phone.
+---
+notes: |
+  Tiek nosūtīs lietotājam, kad atbalsta grupas darbinieks izveido pieteikumu lietotāja vārdā.
+  Tas visbiežāk tiek darīts, ja lietotājs pieteikumu veic telefoniski.
+subject: |
+  %{ticket.subject} [#%{ticket.number}]
+body: |
+  <h3><strong>Cienītais/ā %{recipient.name.first},</strong></h3>
+  Mūsu klientu apkalpošanas komanda ir izveidojusi pieteikumu, <a
+  href="%{recipient.ticket_link}">#%{ticket.number}</a> jūsu vārdā ar
+  šādu informāciju un kopsavilkumu:
+  <br>
+  <br>
+  Temats: <strong>%{ticket.topic.name}</strong>
+  <br>
+  Subjekts: <strong>%{ticket.subject}</strong>
+  <br>
+  <br>
+  %{message}
+  <br>
+  <br>
+  %{response}
+  <br>
+  <br>
+  Ja nepieciešams, pārstāvis sazināsies ar jums tiklīdz
+  iespējams. Varat arī <a href="%{recipient.ticket_link}">skatīt šo
+  pieteikuma norisi tiešsaistē</a>.
+  <br>
+  <br>
+  <div style="color: rgb(127, 127, 127);">
+  Jūsu %{company.name} Komanda,<br>
+  %{signature}</div>
+  <hr>
+  <div style="color: rgb(127, 127, 127); font-size: small; "><em>Ja jūs
+  vēlaties sniegt papildu komentārus vai informāciju par problēmu,
+  lūdzu, atbildiet uz šo e-pasta ziņojumu vai <a href="%{recipient.ticket_link}"><span
+  style="color: rgb(84, 141, 212);" >pieslēdzieties savā kontā</span></a>
+  pilnam jūsu atbalsta pieprasījumu arhīvam.</em></div>

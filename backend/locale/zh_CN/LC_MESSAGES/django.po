@@ -1,0 +1,8162 @@
+msgid ""
+msgstr "Language: zh_CN\nContent-Type: text/plain; charset=UTF-8\nPlural-Forms: nplurals=1; plural=0;\n"
+
+msgid "\"1\" is recommended if AJAX is not working"
+msgstr "AJAX 不工作时，推荐“1”"
+
+msgid "%1$d - %2$d of %3$d"
+msgstr "%3$d 的 %1$d - %2$d "
+
+msgid "%1$d consecutive errors. Maximum of %2$d allowed"
+msgstr "连续出现 %1$d  次错误，允许的最大出错数为 %2$d。"
+
+msgid "%1$d of %2$d %3$s %4$s"
+msgstr "%2$d %3$s %4$s的%1$d"
+
+msgid "%1$d of %2$d %3$s activated"
+msgstr "%2$d %3$s 的 %1$d 已激活"
+
+msgid "%1$d of %2$d %3$s deleted"
+msgstr "检测到 %2$d %3$s 的 %1$d"
+
+msgid "%1$d of %2$d %3$s disabled"
+msgstr "已禁用 %2$d%3$s 的 %1$d"
+
+msgid "%1$d of %2$d %3$s enabled"
+msgstr "已启用 %2$d %3$s 的 %1$d"
+
+msgid "%1$d of %2$d %3$s made PRIVATE"
+msgstr "%2$d %3$s 的 %1$d  已更改为私有"
+
+msgid "%1$d of %2$d %3$s made PUBLIC"
+msgstr "%2$d %3$s 的 %1$d  已更改为公共"
+
+msgid "%1$d of %2$d %3$s removed"
+msgstr "%2$d %3$s 的 %1$d 已删除"
+
+msgid "%1$d of %2$d %3$s status changed to %4$s"
+msgstr "%2$d %3$s 的 %1$d  状态已更改至 %4$s"
+
+msgid "%1$d of %2$d %3$s updated"
+msgstr "%2$d %3$s 的 %1$d 更新"
+
+msgid "%1$d of %2$d selected tickets"
+msgstr "%2$d 个所选咨询的第 %1$d 个"
+
+msgid "%1$s (%2$s) logged in [%3$s]"
+msgstr "%1$s (%2$s) 已登录 [%3$s]"
+
+msgid "%1$s Contact us %2$s today for <u>expedited</u> help."
+msgstr "立即%1$s联系我们%2$s，获取<u>紧急</u>帮助。"
+
+msgid "%1$s Ticket #%2$s"
+msgstr "%1$s 咨询 #%2$s"
+
+msgid "%1$s after %2$s"
+msgstr "%1$s 在 %2$s 之后"
+
+msgid "%1$s before %2$s"
+msgstr "%1$s 在 %2$s 之前"
+
+msgid "%1$s between %2$s and %3$s"
+msgstr "%1$s 在 %2$s 与 %3$s 之间"
+
+msgid "%1$s has %2$d open tasks and cannot be closed"
+msgstr "%1$s 有 %2$d 个未完成任务，不能关闭工单。"
+
+msgid "%1$s in the last %2$s"
+msgstr "%1$s 在过去的 %2$s 内"
+
+msgid "%1$s in the next %2$s"
+msgstr "%1$s 在将来的 %2$s 内"
+
+msgid "%1$s is %2$s"
+msgstr "%1$s是%2$s"
+
+msgid "%1$s is missing data on %2$s one or more required fields %3$s and cannot be closed"
+msgstr "%1$s 数据缺失在 %2$s 一个或多个字段 %3$s 并且无法被关闭"
+
+msgid "%1$s transferred from %2$s to %3$s"
+msgstr "%1$s 从 %2$s 移交至 %3$s"
+
+msgid "%1$s: Invalid data: %2$s"
+msgstr "%1$s：无效数据：%2$s"
+
+msgid "%d"
+msgstr "%d"
+
+msgid "%d Closed Ticket"
+msgid_plural "%d Closed Tickets"
+msgstr[0] "%d 个已关闭咨询"
+
+msgid "%d FAQs matched your search criteria."
+msgstr "匹配搜索条件的 %d 常见问题。"
+
+msgid "%d Open Ticket"
+msgid_plural "%d Open Tickets"
+msgstr[0] "%d 个未完成咨询"
+
+msgid "%d days ago"
+msgstr "%d 天前"
+
+msgid "%d hours ago"
+msgstr "%d 小时前"
+
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] "%d 分钟"
+
+msgid "%d minutes ago"
+msgstr "%d 分钟前"
+
+msgid "%d months ago"
+msgstr "%d 个月前"
+
+msgid "%d overdue tasks!"
+msgstr "%d 个逾期任务！"
+
+msgid "%d seconds ago"
+msgstr "%d 秒前"
+
+msgid "%d years ago"
+msgstr "%d 年前"
+
+msgid "%s #%s deleted successfully"
+msgstr "%s #%s 删除成功"
+
+msgid "%s &mdash; Organization"
+msgstr "%s &mdash; 组织"
+
+msgid "%s (%d hours - %s)"
+msgstr "%s（%d 小时 - %s）"
+
+msgid "%s - Relax!"
+msgstr "%s - 放轻松！"
+
+msgid "%s - access link sent to your email!"
+msgstr "%s - 访问链接已通过电子邮件发送给您！"
+
+msgid "%s Note"
+msgstr "%s 说明"
+
+msgid "%s Tickets"
+msgstr "%s 咨询"
+
+msgid "%s added as a collaborator"
+msgstr "%s 已添加为合作伙伴"
+
+msgid "%s already assigned to %s"
+msgstr "%s 已经分配至 %s"
+
+msgid "%s already in the department"
+msgstr "%s 已在该部门"
+
+msgid "%s assigned to %s"
+msgstr "%s 已分配至 %s"
+
+msgid "%s assigned to this organization will be orphaned."
+msgstr "未配对已分配至组织的 %s。"
+
+msgid "%s by {somebody} {timestamp}"
+msgstr "%s 由 {somebody} 发表于 {timestamp}"
+
+msgid "%s cannot be closed"
+msgstr "%s 无法被关闭"
+
+msgid "%s contains \"%s\""
+msgstr "%s 包含 “%s”"
+
+msgid "%s does not have a value"
+msgstr "%s 没有任何咨询"
+
+msgid "%s does not have any tasks"
+msgstr "%s 没有任何任务"
+
+msgid "%s does not have any tickets"
+msgstr "%s 没有任何咨询"
+
+msgid "%s does not include %s"
+msgstr "%s 不包含 %s"
+
+msgid "%s has a value"
+msgstr "%s 是一个值"
+
+msgid "%s in (%s)"
+msgstr "%s 在 (%s) 中"
+
+msgid "%s includes %s"
+msgstr "%s 包含 %s"
+
+msgid "%s is %s"
+msgstr "%s 是 %s"
+
+msgid "%s is a required field"
+msgstr "%s 是必填的字段"
+
+msgid "%s is already a collaborator"
+msgstr "%s 已经是一名合作伙伴"
+
+msgid "%s is available"
+msgstr "%s 可用"
+
+msgid "%s is currently assigned to <b>%s</b>"
+msgstr "%s 当前已分配至 <b>%s</b>"
+
+msgid "%s is marked as closed and cannot be reopened."
+msgstr "%s 已被关闭，无法重新打开"
+
+msgid "%s is not %s"
+msgstr "%s 不是 %s"
+
+msgid "%s is required"
+msgstr "需要 %s"
+
+msgid "%s logged in [%s], via %s"
+msgstr "通过 %s，%s 已登录 [%s] "
+
+msgid "%s logged out [%s]"
+msgstr "%s 已注销 [%s]"
+
+msgid "%s matches pattern %s"
+msgstr "%s 匹配 %s"
+
+msgid "%s not in (%s)"
+msgstr "%s 不在 (%s) 中"
+
+msgid "%s of the Month"
+msgstr "每月的%s日"
+
+msgid "%s or greater"
+msgstr "%s 或更大"
+
+msgid "%s or later"
+msgstr "%s 或更高"
+
+msgid "%s status changed to %s"
+msgstr "%s 状态已更改为 %s"
+
+msgid "%s successfully"
+msgstr "成功%s"
+
+msgid "%s transferred to %s department"
+msgstr "%s转移到 %s 部门"
+
+msgid "%s: %s: Field not defined"
+msgstr "%s: %s：未定义字段"
+
+msgid "%s: Call to non-existing function"
+msgstr "%s：调用不存在函数"
+
+msgid "%s: Call to undefined function"
+msgstr "%s：调用未定义函数"
+
+msgid "%s: Error parsing SQL schema! Get help from developers (#4)"
+msgstr "%s：解析 SQL 架构出错！获取开发者帮助 (#4)"
+
+msgid "%s: Field must have `variable` set to be imported"
+msgstr "%s：字段必须包含要导入的“变量”集"
+
+msgid "%s: Invalid or unknown"
+msgstr "%s：无效或未知"
+
+msgid "%s: Model does not define meta.pk"
+msgstr "%s: 模型未定义元数据主键"
+
+msgid "%s: Model does not define meta.table"
+msgstr "%s: 模型未定义元数据表"
+
+msgid "%s: Not a valid email address"
+msgstr "%s: 无效的电子邮件地址"
+
+msgid "%s: Poorly encoded base64 data"
+msgstr "%s：较差的 Base64 编码数据"
+
+msgid "%s: Reply posted successfully"
+msgstr "%s：回复已成功发布"
+
+msgid "%s: Reverse does not specify any constraints"
+msgstr "%s：反向未指定任何约束"
+
+msgid "%s: Unable to map header to the object field"
+msgstr "%s：无法映射标题至对象字段"
+
+msgid "%s: Unable to process cleanup file"
+msgstr "%s：无法处理清除文件"
+
+msgid "%s: Unable to retrieve template"
+msgstr "%s：无法检索模板"
+
+msgid "%s: Unexpected data received in API request"
+msgstr "%s：API 请求中接收到意外数据"
+
+msgid "%s: Unknown or invalid"
+msgstr "%s：未知或无效"
+
+msgid "%s: Unknown or invalid %s"
+msgstr "%s：未知或无效 %s"
+
+msgid "%s: Unknown or invalid ID."
+msgstr "%s：未知或无效 ID。"
+
+msgid "%s: Unknown or invalid number."
+msgstr "%s 未知或无效"
+
+msgid "%s: Unknown or invalid schema signature (%s .. %s)"
+msgstr "%s：未知或无效架构签名 (%s .. %s)"
+
+msgid "%s: Unknown template style %s"
+msgstr "%s: 未知模板样式 %s"
+
+msgid "(0 to disable)"
+msgstr "（0 以禁用）"
+
+msgid "(Default)"
+msgstr "（默认）"
+
+msgid "(Enter a key). Value selected from the list initially"
+msgstr "（输入一个密钥）。从初始列表中选择的值"
+
+msgid "(Latest)"
+msgstr "（最新）"
+
+msgid "(Override global setting)"
+msgstr "（编辑全局设置）"
+
+msgid "(chars)"
+msgstr "（字符）"
+
+msgid "(disabled)"
+msgstr "（已禁用）"
+
+msgid "(enabled by default)"
+msgstr "（默认启用）"
+
+msgid "(faster performance)"
+msgstr "（性能更快）"
+
+msgid "(for HTML email processing)"
+msgstr "（用于 HTML 电子邮件处理）"
+
+msgid "(for XML API)"
+msgstr "（用于 XML API）"
+
+msgid "(in-use and default template sets cannot be disabled)"
+msgstr "（无法禁用使用中和默认的模板集合）"
+
+msgid "(in-use)"
+msgstr "（使用中）"
+
+msgid "(internal)"
+msgstr "（内部）"
+
+msgid "(on front-page sidebar)"
+msgstr "(在首页侧边栏)"
+
+msgid "(optional)"
+msgstr "（可选项）"
+
+msgid "(publish)"
+msgstr "（公布）"
+
+msgid "(retired)"
+msgstr "（已退役）"
+
+msgid "(root)"
+msgstr "（根目录）"
+
+msgid "(rows)"
+msgstr "（行）"
+
+msgid "(truncated)"
+msgstr "（已拦截）"
+
+msgid "(type not set)"
+msgstr "（类型未设置）"
+
+msgid "-- As Entered --"
+msgstr "--如输入所示--"
+
+msgid "<b>%s</b> posted %s"
+msgstr "<b>%s</b> 发表了 %s"
+
+msgid "<b>Hi %s</b> - You must <a>change your password to continue</a>!"
+msgstr "<b>%s ，您好！</b> - 您必须 <a>更改密码</a>以继续!"
+
+msgid "<b>Welcome back %s</b>! You are listed as 'on vacation' Please let your manager know that you are back."
+msgstr "<b>欢迎回来 %s</b>！您已被列为“休假中”，请告知管理者您已回来。"
+
+msgid "<b>{somebody}</b> added <strong>%s</strong> as collaborators {timestamp}"
+msgstr "<b>{somebody}</b> 将 <strong>%s</strong> 添加成合作伙伴 {timestamp}"
+
+msgid "<b>{somebody}</b> assigned this to <strong>{<Staff>data.staff}</strong> {timestamp}"
+msgstr "<b>{somebody}</b> 被分配给 <strong>{<Staff>data.staff}</strong> {timestamp}"
+
+msgid "<b>{somebody}</b> assigned this to <strong>{<Team>data.team}</strong> {timestamp}"
+msgstr "<b>{somebody}</b> 被分配给 <strong>{<Team>data.team}</strong> {timestamp}"
+
+msgid "<b>{somebody}</b> changed ownership to {<User>data.owner} {timestamp}"
+msgstr "<b>{somebody}</b> 将所有权变更给 {<User>data.owner} {timestamp}"
+
+msgid "<b>{somebody}</b> changed the status to <strong>{<TicketStatus>data.status}</strong> {timestamp}"
+msgstr "<b>{somebody}</b> 将状态变更为 <strong>{<TicketStatus>data.status}</strong> {timestamp}"
+
+msgid "<b>{somebody}</b> claimed this {timestamp}"
+msgstr "<b>{somebody}</b> 公告于 {timestamp}"
+
+msgid "<b>{somebody}</b> linked this ticket with %s{data.id}%s<b>{data.ticket}</b>%s {timestamp}"
+msgstr "<b>{somebody}</b> 关联了工单 %s{data.id}%s<b>{data.ticket}</b>%s {timestamp}"
+
+msgid "<b>{somebody}</b> merged this ticket with %s{data.id}%s<b>{data.ticket}</b>%s {timestamp}"
+msgstr "<b>{somebody}</b> 合并了工单 %s{data.id}%s<b>{data.ticket}</b>%s {timestamp}"
+
+msgid "<b>{somebody}</b> removed <strong>%s</strong> from the collaborators {timestamp}"
+msgstr "<b>{somebody}</b> 将 <strong>%s</strong> 从合作伙伴中移除 {timestamp}"
+
+msgid "<b>{somebody}</b> resent <strong><a href=\"#thread-entry-{data.entry}\">a previous response</a></strong> {timestamp}"
+msgstr "<b>{somebody}</b> 重新发送了 <strong><a href=\"#thread-entry-{data.entry}\">前一条回复</a></strong> {timestamp}"
+
+msgid "<b>{somebody}</b> transferred this to <strong>{dept}</strong> {timestamp}"
+msgstr "<b>{somebody}</b> 将此移交给 <strong>{dept}</strong> {timestamp}"
+
+msgid "<b>{somebody}</b> unlinked this ticket from %s{data.id}%s<b>{data.ticket}</b>%s {timestamp}"
+msgstr "<b>{somebody}</b> 解除关联工单 %s{data.id}%s<b>{data.ticket}</b>%s {timestamp}"
+
+msgid "<strong>%1$s</strong> changed from <strong>%2$s</strong> to <strong>%3$s</strong>"
+msgstr "<strong>%1$s</strong> 从 <strong>%2$s</strong> 变更为 <strong>%3$s</strong>"
+
+msgid "<strong>%1$s</strong> set to <strong>%2$s</strong>"
+msgstr "<strong>%1$s</strong> 设置为 <strong>%2$s</strong>"
+
+msgid "<strong>Disable</strong> new ticket auto-response"
+msgstr "<strong>禁用</strong>新咨询自动回复"
+
+msgid "<strong>Disable</strong> overdue alerts notices."
+msgstr "<strong>禁用</strong>过期提醒通知。"
+
+msgid "<strong>Stop</strong> processing further on match!"
+msgstr "<strong>停止</strong>进一步的匹配处理！"
+
+msgid "<strong>Use</strong> the Reply-To email header"
+msgstr "<strong>使用</strong> Reply-To 电子邮件模板的首段"
+
+msgid "A collaborator"
+msgstr "一名合作伙伴"
+
+msgid "A confirmation email has been sent"
+msgstr "已发送确认电子邮件"
+
+msgid "A one-time notice sent, if enabled, when user has reached the maximum allowed open tickets."
+msgstr "启用此功能，即可在用户达到容许未完成咨询最大条数时，发送一次性通知。"
+
+msgid "A page currently in-use CANNOT be disabled!"
+msgstr "无法禁用当前使用中的页面！"
+
+msgid "A primary system language is required"
+msgstr "需要系统默认语言"
+
+msgid "API"
+msgstr "API"
+
+msgid "API Calls"
+msgstr "API 调用"
+
+msgid "API Error"
+msgstr "API 错误"
+
+msgid "API Key"
+msgstr "API 密钥"
+
+msgid "API Key is auto-generated. Delete and re-add to change the key."
+msgstr "自动生成 API 密钥。删除和重新添加以更改密钥。"
+
+msgid "API Keys"
+msgstr "API 密钥"
+
+msgid "API key not authorized"
+msgstr "API 密钥未授权"
+
+msgid "API key not found/active or source IP not authorized"
+msgstr "API 密钥未找到/激活或源 IP 未授权"
+
+msgid "Abbrev"
+msgstr "缩写"
+
+msgid "Abbreviation"
+msgstr "简写"
+
+msgid "Ability to access the user directory"
+msgstr "允许访问用户目录"
+
+msgid "Ability to add new users"
+msgstr "允许添加新用户"
+
+msgid "Ability to add/remove emails from banlist via ticket interface"
+msgstr "可通过咨询界面添加/删除拦截列表中的电子邮件。"
+
+msgid "Ability to add/update/disable/delete canned responses"
+msgstr "可 添加/更新/禁用/删除 封装回复和附件"
+
+msgid "Ability to add/update/disable/delete knowledgebase categories and FAQs"
+msgstr "可添加/更新/禁用/删除知识库类别和常见问题。"
+
+msgid "Ability to assign tasks to agents or teams"
+msgstr "允许分配任务给代理或团队"
+
+msgid "Ability to assign tickets to agents or teams"
+msgstr "允许分配咨询给代理或团队"
+
+msgid "Ability to close tasks"
+msgstr "允许关闭任务"
+
+msgid "Ability to close tickets"
+msgstr "允许关闭任务"
+
+msgid "Ability to create new organizations"
+msgstr "允许创建新的组织"
+
+msgid "Ability to create tasks"
+msgstr "允许创建任务"
+
+msgid "Ability to delete organizations"
+msgstr "允许删除组织"
+
+msgid "Ability to delete tasks"
+msgstr "允许删除任务"
+
+msgid "Ability to delete tickets"
+msgstr "允许删除工单"
+
+msgid "Ability to delete users"
+msgstr "允许删除用户"
+
+msgid "Ability to edit tasks"
+msgstr "允许编辑任务"
+
+msgid "Ability to edit thread items of other agents"
+msgstr "允许编辑其它代理的帖子"
+
+msgid "Ability to edit tickets"
+msgstr "可编辑咨询。"
+
+msgid "Ability to link tickets"
+msgstr "可关联的工单"
+
+msgid "Ability to manage active user accounts"
+msgstr "允许管理活跃用户账号"
+
+msgid "Ability to manage organizations"
+msgstr "允许管理组织"
+
+msgid "Ability to manage user information"
+msgstr "允许管理用户信息"
+
+msgid "Ability to mark a ticket as Answered/Unanswered"
+msgstr "可以标记一个工单状态未已回复/未回复"
+
+msgid "Ability to merge tickets"
+msgstr "可合并的工单"
+
+msgid "Ability to open tickets on behalf of users"
+msgstr "允许用户的代理人打开咨询"
+
+msgid "Ability to post a ticket reply"
+msgstr "可发布咨询回复。"
+
+msgid "Ability to post task update"
+msgstr "允许发布任务更新"
+
+msgid "Ability to transfer tasks between departments"
+msgstr "允许跨部门移交任务"
+
+msgid "Ability to transfer tickets between departments"
+msgstr "可在部门间传输咨询。"
+
+msgid "Ability to view stats of other agents in allowed departments"
+msgstr "可在允许部门内查看其它代理状态。"
+
+msgid "About this osTicket Installation"
+msgstr "关于此 osTicket 安装"
+
+msgid "Accept All Emails"
+msgstr "接受所有电子邮件"
+
+msgid "Accept Email Collaborators"
+msgstr "接受电子邮件合作伙伴"
+
+msgid "Accept email from unknown Users"
+msgstr "接受未知用户的电子邮件"
+
+msgid "Access"
+msgstr "访问"
+
+msgid "Access Credentials"
+msgstr "访问凭据"
+
+msgid "Access Denied"
+msgstr "访问被拒绝"
+
+msgid "Access Denied!!!"
+msgstr "拒绝连接"
+
+msgid "Access Denied. Contact Admin"
+msgstr "访问被拒绝。请联系管理员"
+
+msgid "Access Denied. Contact your help desk administrator to have an account registered for you"
+msgstr "访问已拒绝。联系您的帮助中心管理员以为您注册账户。"
+
+msgid "Access Denied. Possibly invalid ticket ID"
+msgstr "访问被拒绝。咨询 ID 可能无效"
+
+msgid "Access Token"
+msgstr "连接令牌"
+
+msgid "Access Token Required"
+msgstr "需要令牌"
+
+msgid "Access denied"
+msgstr "访问被拒绝"
+
+msgid "Access denied. Contact admin if you believe this is in error"
+msgstr "访问被拒绝。如果您确信出错，请联系管理员"
+
+msgid "Access link"
+msgstr "访问链接"
+
+msgid "Account"
+msgstr "帐户"
+
+msgid "Account Access"
+msgstr "账户访问"
+
+msgid "Account Confirmation Email"
+msgstr "账号确认邮件"
+
+msgid "Account Confirmed Page"
+msgstr "账户确认页面"
+
+msgid "Account Flags"
+msgstr "账户旗标"
+
+msgid "Account Manager"
+msgstr "账户管理者"
+
+msgid "Account Registration"
+msgstr "帐户注册"
+
+msgid "Account Type"
+msgstr "账户类型"
+
+msgid "Account activation email sent to %s"
+msgstr "账户激活电子邮件已发送至 %s"
+
+msgid "Account confirmation required"
+msgstr "需要账户信息"
+
+msgid "Account is administratively locked"
+msgstr "账户已被管理员锁定"
+
+msgid "Account is already confirmed"
+msgstr "账户已确认"
+
+msgid "Account password reset email sent to %s"
+msgstr "账户密码重置电子邮件已发送至 %s"
+
+msgid "Acquiring Lock"
+msgstr "需要锁定"
+
+msgid "Action Denied. Ticket is locked by someone else!"
+msgstr "操作被拒绝。某人已锁定咨询！"
+
+msgid "Action Denied. You are not allowed to assign/reassign tickets."
+msgstr "操作被拒绝。您未被允许分配/重新分配咨询。"
+
+msgid "Action denied. Contact admin for access"
+msgstr "操作被拒绝。请联系管理员获取权限"
+
+msgid "Actions"
+msgstr "行动"
+
+msgid "Actions are executed in the order declared below"
+msgstr "动作是按照以下顺序执行的"
+
+msgid "Active"
+msgstr "激活"
+
+msgid "Active (Registered)"
+msgstr "激活（已注册）"
+
+msgid "Activity Description"
+msgstr "活动描述"
+
+msgid "Activity Title"
+msgstr "活动标题"
+
+msgid "Add"
+msgstr "添加"
+
+msgid "Add \"Full Access\" permission for the \"Everyone\" user"
+msgstr "添加“完全访问”权限以用于“每个人”用户"
+
+msgid "Add Arrow"
+msgstr "添加箭头"
+
+msgid "Add Collaborator"
+msgstr "添加合作伙伴"
+
+msgid "Add Custom Form"
+msgstr "添加自定义表单"
+
+msgid "Add Ellipse"
+msgstr "添加椭圆形"
+
+msgid "Add FAQ"
+msgstr "添加常见问题"
+
+msgid "Add Filter"
+msgstr "添加筛选"
+
+msgid "Add Form"
+msgstr "添加表单"
+
+msgid "Add Instance"
+msgstr "添加实例"
+
+msgid "Add Key"
+msgstr "添加密钥"
+
+msgid "Add List"
+msgstr "添加列表"
+
+msgid "Add New"
+msgstr "新增"
+
+msgid "Add New API Key"
+msgstr "添加新 API 密钥"
+
+msgid "Add New Agent"
+msgstr "添加新代理"
+
+msgid "Add New Canned Response"
+msgstr "新增封装回复"
+
+msgid "Add New Category"
+msgstr "新增类别"
+
+msgid "Add New Custom Form"
+msgstr "添加新自定义表单"
+
+msgid "Add New Custom List"
+msgstr "新增自定义列表"
+
+msgid "Add New Department"
+msgstr "新增部门"
+
+msgid "Add New Email"
+msgstr "新增电子邮件"
+
+msgid "Add New Email Address"
+msgstr "添加新的邮件地址"
+
+msgid "Add New Email Address to Ban List"
+msgstr "添加新电子邮件地址至拦截列表"
+
+msgid "Add New FAQ"
+msgstr "新增常见问题"
+
+msgid "Add New Filter"
+msgstr "添加新筛选"
+
+msgid "Add New Help Topic"
+msgstr "新增帮助主题"
+
+msgid "Add New Instance"
+msgstr "新增实例"
+
+msgid "Add New Intance"
+msgstr "新建实例"
+
+msgid "Add New Item"
+msgstr "添加新项目"
+
+msgid "Add New List Item"
+msgstr "添加新列表项目"
+
+msgid "Add New Organization"
+msgstr "添加新组织"
+
+msgid "Add New Page"
+msgstr "新增页面"
+
+msgid "Add New Plugin"
+msgstr "新增插件"
+
+msgid "Add New Response"
+msgstr "新增回复"
+
+msgid "Add New Role"
+msgstr "新增角色"
+
+msgid "Add New SLA Plan"
+msgstr "新增 SLA 计划"
+
+msgid "Add New Sequence"
+msgstr "新增序列"
+
+msgid "Add New Task"
+msgstr "新建任务"
+
+msgid "Add New Team"
+msgstr "新增团队"
+
+msgid "Add New Template"
+msgstr "新增模板"
+
+msgid "Add New Template Set"
+msgstr "新增模板集合"
+
+msgid "Add New User"
+msgstr "新增用户"
+
+msgid "Add Organization"
+msgstr "添加组织"
+
+msgid "Add Other Field"
+msgstr "添加其它字段"
+
+msgid "Add Page"
+msgstr "添加页面"
+
+msgid "Add Plan"
+msgstr "添加计划"
+
+msgid "Add Response"
+msgstr "添加回复"
+
+msgid "Add Role"
+msgstr "新增角色"
+
+msgid "Add Rule"
+msgstr "添加规则"
+
+msgid "Add Template"
+msgstr "添加模板"
+
+msgid "Add Text"
+msgstr "添加文本"
+
+msgid "Add Topic"
+msgstr "添加主题"
+
+msgid "Add User"
+msgstr "添加用户"
+
+msgid "Add a Language"
+msgstr "添加一个语言"
+
+msgid "Add a collaborator"
+msgstr "添加协作者"
+
+msgid "Add a custom form"
+msgstr "添加自定义表单"
+
+msgid "Add a form"
+msgstr "添加表单"
+
+msgid "Add a separate field for the extension"
+msgstr "添加分机单独字段"
+
+msgid "Add new custom form section"
+msgstr "新增自定义表单部分"
+
+msgid "Add to Organization"
+msgstr "添加到组织"
+
+msgid "Add to all tickets from this organization"
+msgstr "添加此组织中的所有咨询"
+
+msgid "Added"
+msgstr "已添加"
+
+msgid "Added Successfully"
+msgstr "添加成功"
+
+msgid "Additional File Type Filters"
+msgstr " 其他文件类筛选"
+
+msgid "Addressee (To and Cc)"
+msgstr "收件人（收件人和抄送）"
+
+msgid "Admin"
+msgstr "管理员"
+
+msgid "Admin Dashboard"
+msgstr "管理员面板"
+
+msgid "Admin Email"
+msgstr "管理员电子邮件"
+
+msgid "Admin Notes"
+msgstr "管理员通知"
+
+msgid "Admin Panel"
+msgstr "管理员面板"
+
+msgid "Admin User"
+msgstr "管理员用户"
+
+msgid "Admin's Email Address"
+msgstr "管理员电子邮件地址"
+
+msgid "Admin's first name"
+msgstr "管理员名字"
+
+msgid "Admin's last name"
+msgstr "管理员姓氏"
+
+msgid "Admin's login name. Must be at least three (3) characters."
+msgstr "管理员登录名。必须包括至少 3 个字符。"
+
+msgid "Admin's personal email address. Must be different from system's default email."
+msgstr "管理员个人电子邮件地址。必须和系统默认电子邮件地址不同。"
+
+msgid "Administratively Locked"
+msgstr "管理员已锁定"
+
+msgid "Administrator"
+msgstr "管理员"
+
+msgid "Advanced"
+msgstr "高级"
+
+msgid "Advanced Search"
+msgstr "高级搜索"
+
+msgid "Advanced Ticket Search"
+msgstr "高级咨询搜索"
+
+msgid "After"
+msgstr "以后"
+
+msgid "After %d month"
+msgid_plural "After %d months"
+msgstr[0] "在%d个月后"
+
+msgid "Agent"
+msgstr "代理"
+
+msgid "Agent Assigned"
+msgstr "代理已分配"
+
+msgid "Agent Dashboard"
+msgstr "代理面板"
+
+msgid "Agent Directory"
+msgstr "代理目录"
+
+msgid "Agent Excessive Logins"
+msgstr "代理登录次数过多"
+
+msgid "Agent Identity Masking"
+msgstr "代理身份屏蔽"
+
+msgid "Agent Login"
+msgstr "代理登录"
+
+msgid "Agent Maximum File Size"
+msgstr "客服最大文件大小"
+
+msgid "Agent Panel"
+msgstr "代理面板"
+
+msgid "Agent Password Reset"
+msgstr "代理密码重置"
+
+msgid "Agent Session Timeout"
+msgstr "代理会话超时"
+
+msgid "Agent Settings and Options"
+msgstr "用户设置和选项"
+
+msgid "Agent Welcome Email"
+msgstr "代理欢迎邮件"
+
+msgid "Agent assigning the ticket"
+msgstr "代理正在分配咨询"
+
+msgid "Agent has access to the admin panel"
+msgstr "代理具有访问管理员控制面板的权限"
+
+msgid "Agent is unavailable for assignment"
+msgstr "没有代理可以分配"
+
+msgid "Agent logout"
+msgstr "代理注销"
+
+msgid "Agent name"
+msgstr "代理姓名"
+
+msgid "Agent performing the assignment"
+msgstr "代理正在执行分配"
+
+msgid "Agent posting the note or response"
+msgstr "代理发布了摘要或回复"
+
+msgid "Agent will have access to tickets assigned to a team they belong to regardless of the ticket's department. Alerts can be enabled for each associated team."
+msgstr "代理人将有权访问分配给其所属团队的工单，而忽略工单所属的部门设置。 可以为每个关联的团队启用告警。"
+
+msgid "Agent's ticket view link"
+msgstr "代理咨询查看链接"
+
+msgid "Agents"
+msgstr "代理"
+
+msgid "Agents (%d)"
+msgstr "代理 (%d)"
+
+msgid "Agents Settings"
+msgstr "代理设定"
+
+msgid "Alert"
+msgstr "提醒"
+
+msgid "Alert All"
+msgstr "全部提醒"
+
+msgid "Alert sent out to Agents when internal activity such as an internal note or an agent reply is appended to a ticket."
+msgstr "警报发送给代理的时候，内部活动如内部提醒或代理人的答复会附加到一张工单上。"
+
+msgid "Alert sent to agents on stale or overdue task."
+msgstr "发送旧或过期任务提醒至代理。"
+
+msgid "Alert sent to agents on stale or overdue tickets."
+msgstr "发送旧或过期咨询提醒至代理。"
+
+msgid "Alert sent to agents on task assignment."
+msgstr "发送任务分配提醒至代理。"
+
+msgid "Alert sent to agents on task transfer."
+msgstr "发送任务移交提醒至代理。"
+
+msgid "Alert sent to agents on ticket assignment."
+msgstr "发送咨询分配提醒至代理。"
+
+msgid "Alert sent to agents on ticket transfer."
+msgstr "发送咨询传输提醒至代理。"
+
+msgid "Alert sent to agents, if enabled, on new task."
+msgstr "启用此功能，即可发送新任务提醒至代理。"
+
+msgid "Alert sent to agents, if enabled, on new ticket."
+msgstr "启用此功能，即可发送新咨询提醒至代理。"
+
+msgid "Alert sent to agents, if enabled, when user replies to an existing ticket."
+msgstr "启用此功能，用户即可在回复现有咨询时，发送提醒至代理。"
+
+msgid "Alert sent to selected agents, if enabled, on new activity."
+msgstr "启用此功能，即可发送新活动提醒至代理。"
+
+msgid "Alerts"
+msgstr "提醒"
+
+msgid "Alerts &amp; Notices"
+msgstr "提醒&amp;通知"
+
+msgid "Alerts and Notices"
+msgstr "提醒和通知"
+
+msgid "All"
+msgstr "所有"
+
+msgid "All Categories"
+msgstr "所有类别"
+
+msgid "All Day"
+msgstr "全日"
+
+msgid "All Departments"
+msgstr "所有部门"
+
+msgid "All Help Topics"
+msgstr "所有的帮助主题"
+
+msgid "All Tasks (%s)"
+msgstr "全部任务(%s)"
+
+msgid "All Teams"
+msgstr "所有团队"
+
+msgid "All Tickets"
+msgstr "所有咨询"
+
+msgid "All Topics"
+msgstr "所有主题"
+
+msgid "All logs"
+msgstr "所有日志"
+
+msgid "All members see all tickets"
+msgstr "所有成员可见所有票"
+
+msgid "Allow Future Dates"
+msgstr "允许未来日期"
+
+msgid "Allow HTML input in this box"
+msgstr "允许此方框输入 HTML"
+
+msgid "Allow Password Resets"
+msgstr "允许密码重置"
+
+msgid "Allow Reopen"
+msgstr "允许重新打开"
+
+msgid "Allow entries into the future"
+msgstr "允许未来条目"
+
+msgid "Allow multiple selections"
+msgstr "允许多选"
+
+msgid "Allow tickets on this status to be reopened by end users"
+msgstr "允许终端用户重新打开此状态的咨询"
+
+msgid "Alphabetical"
+msgstr "按字母顺序"
+
+msgid "Alphabetical (Reversed)"
+msgstr "按字母顺序（反向）"
+
+msgid "Alphabetically"
+msgstr "按字母顺序"
+
+msgid "Already in use system email"
+msgstr "系统电子邮件已使用"
+
+msgid "Already in-use as system email"
+msgstr "已作为系统电子邮件使用"
+
+msgid "An access link will be emailed to you."
+msgstr "将通过电子邮件发送访问链接给您。"
+
+msgid "Annotate"
+msgstr "标注"
+
+msgid "Answer"
+msgstr "回答"
+
+msgid "Answered"
+msgstr "已回答"
+
+msgid "Any"
+msgstr "任意"
+
+msgid "Append"
+msgstr "附加"
+
+msgid "Applications"
+msgstr "应用程序"
+
+msgid "Applied cleanup script %s"
+msgstr "已应用清除脚本 %s"
+
+msgid "Apply"
+msgstr "应用"
+
+msgid "Applying updates to database stream: %s"
+msgstr "应用更新至数据库流：%s"
+
+msgid "April"
+msgstr "四月"
+
+msgid "Archive"
+msgstr "归档"
+
+msgid "Archived"
+msgstr "已归档"
+
+msgid "Are you sure want to <b>disable</b> %s?"
+msgstr "您是否确定要<b>禁用</b> %s？"
+
+msgid "Are you sure want to <b>enable</b> %s?"
+msgstr "您是否确定要<b>启用</b> %s？"
+
+msgid "Are you sure want to flag the selected tasks as <font color=\"red\"><b>overdue</b></font>?"
+msgstr "确定要将选定的任务标记为<font color=\"red\"><b>超期</b></font>吗？"
+
+msgid "Are you sure you want to <b>REMOVE</b> %1$s from <strong>%2$s</strong>?"
+msgstr "您是否确定要<b>删除</b><strong>%2$s</strong>中的 %1$s？"
+
+msgid "Are you sure you want to <b>ban</b> %s?"
+msgstr "您是否确定要<b>拦截</b> %s？"
+
+msgid "Are you sure you want to <b>change</b> ticket owner to %s?"
+msgstr "您是否确定要<b>更改</b>咨询持有人为 %s？"
+
+msgid "Are you sure you want to <b>disable</b> %s?"
+msgstr "确定要<b>禁用</b>%s吗?"
+
+msgid "Are you sure you want to <b>disable</b> (lock) %s?"
+msgstr "您是否确定要<b>禁用</b>（锁定）%s？"
+
+msgid "Are you sure you want to <b>enable</b> %s?"
+msgstr "确定要<b>启用</b>%s吗?"
+
+msgid "Are you sure you want to <b>enable</b> (unlock) %s?"
+msgstr "您是否确定要<b>启用</b>（解锁）%s？"
+
+msgid "Are you sure you want to <b>remove</b> %s from ban list?"
+msgstr "您是否确定要<b>删除</b>拦截列表中的 %s？"
+
+msgid "Are you sure you want to <b>unassign</b> ticket from <b>%s</b>?"
+msgstr "您是否确定要<b>取消分配</b> <b>%s</b> 中的咨询？"
+
+msgid "Are you sure you want to CLAIM %s?"
+msgstr "你确定要认领 %s 吗？"
+
+msgid "Are you sure you want to DELETE %s?"
+msgstr "您是否确定要删除 %s？"
+
+msgid "Are you sure you want to REOPEN %s?"
+msgstr "确定重新打开 %s 吗?"
+
+msgid "Are you sure you want to change the user's organization?"
+msgstr "您是否确定要更改用户组织？"
+
+msgid "Are you sure you want to delete the child ticket(s)?"
+msgstr "确定要删除子工单？"
+
+msgid "Are you sure you want to flag the ticket as <b>answered</b>?"
+msgstr "您是否确定要旗标咨询为<b>已解答</b>？"
+
+msgid "Are you sure you want to flag the ticket as <b>unanswered</b>?"
+msgstr "您是否确定要旗标咨询为<b>未解答</b>？"
+
+msgid "Are you sure you want to flag the ticket as <font color=\"red\"><b>overdue</b></font>?"
+msgstr "您是否确定要旗标咨询为<font color=\"red\"><b>过期</b></font>？"
+
+msgid "Are you sure you want to leave? Any changes or info you've entered will be discarded!"
+msgstr "您是否确定要离开？您输入的所有更改或信息将丢失！"
+
+msgid "Are you sure you want to make %s <b>private</b> (internal)?"
+msgstr "您是否确定要更改 %s 为<b>私有</b>(内部)？"
+
+msgid "Are you sure you want to make %s <b>public</b>?"
+msgstr "您是否确定要更改 %s 为<b>公共</b>？"
+
+msgid "Are you sure you want to remove this attachment?"
+msgstr "您是否确定要删除此附件？"
+
+msgid "Are you sure you want to send a <b>Password Reset Link</b> to <em> %s </em>?"
+msgstr "您是否确定要发送<b>密码重置链接</b>至<em> %s </em>？"
+
+msgid "Are you sure you want to send an <b>Account Activation Link</b> to <em> %s </em>?"
+msgstr "您是否确定要发送<b>账户激活链接</b>至<em> %s </em>？"
+
+msgid "Article Content"
+msgstr "文章内容"
+
+msgid "Ascending"
+msgstr "升序"
+
+msgid "Assign"
+msgstr "分配"
+
+msgid "Assign Agent"
+msgstr "分配代理"
+
+msgid "Assign Tasks"
+msgstr "分配任务"
+
+msgid "Assign Team"
+msgstr "分配团队"
+
+msgid "Assign To"
+msgstr "分配至"
+
+msgid "Assign tickets from this organization to the <em>Account Manager</em>"
+msgstr "分配此组织中的咨询至<em>账户管理器</em>"
+
+msgid "Assign to Agent"
+msgstr "分配至代理"
+
+msgid "Assign to Team"
+msgstr "分配至团队"
+
+msgid "Assign/transfer comments"
+msgstr "分配/传送评论"
+
+msgid "Assigned"
+msgstr "已分配"
+
+msgid "Assigned Agent"
+msgstr "已分配的代理"
+
+msgid "Assigned Agent / Team"
+msgstr "已分配代理/团队"
+
+msgid "Assigned Tasks"
+msgstr "已分配任务"
+
+msgid "Assigned Teams"
+msgstr "已分配团队"
+
+msgid "Assigned To"
+msgstr "分配至"
+
+msgid "Assigned/closing agent"
+msgstr "已分配/正在关闭的代理"
+
+msgid "Assigned/closing team"
+msgstr "已分配/正在关闭的团队"
+
+msgid "Assignee"
+msgstr "代理人"
+
+msgid "Assignee changed by <b>{somebody}</b> to <strong>{assignees}</strong> {timestamp}"
+msgstr "分配信息变更 <b>{somebody}</b> to <strong>{assignees}</strong> {timestamp}"
+
+msgid "Assignee selection required"
+msgstr "必须选择一个代理"
+
+msgid "Assignment Alert"
+msgstr "分配提醒"
+
+msgid "Attach Canned Response"
+msgstr "附上封装回复"
+
+msgid "Attached files"
+msgstr "附件列表"
+
+msgid "Attachment Count"
+msgstr "附件计数"
+
+msgid "Attachments"
+msgstr "附件"
+
+msgid "Attachments (%d)"
+msgstr "附件 (%d)"
+
+msgid "Attachments Storage and Settings"
+msgstr "附件存储和设置"
+
+msgid "Attachments for %s"
+msgstr "%s 的附件"
+
+msgid "Attempts"
+msgstr "尝试次数"
+
+msgid "August"
+msgstr "八月"
+
+msgid "Auth. token used for auto-login"
+msgstr "用于自动登录的授权令牌"
+
+msgid "Authentication"
+msgstr "身份验证"
+
+msgid "Authentication Backend"
+msgstr "身份验证后台"
+
+msgid "Authentication Error"
+msgstr "认证错误"
+
+msgid "Authentication Required"
+msgstr "需要身份验证"
+
+msgid "Authentication Settings"
+msgstr "身份验证设置"
+
+msgid "Authentication Sources"
+msgstr "身份验证来源"
+
+msgid "Authentication Token"
+msgstr "身份验证令牌"
+
+msgid "Authentication and Registration Templates &amp; Pages"
+msgstr "身份验证和注册页面模板"
+
+msgid "Authentication backend does not support password updates"
+msgstr "认证后台不支持更改密码"
+
+msgid "Author"
+msgstr "作者"
+
+msgid "Auto Add Members From"
+msgstr "自动添加来自以下的成员"
+
+msgid "Auto Cron"
+msgstr "自动计划任务"
+
+msgid "Auto Detect"
+msgstr "自动检测"
+
+msgid "Auto Refresh Rate"
+msgstr "自动刷新频率"
+
+msgid "Auto-Assignment"
+msgstr "自动分配"
+
+msgid "Auto-Response"
+msgstr "自动回复"
+
+msgid "Auto-Response Email"
+msgstr "自动回复电子邮件"
+
+msgid "Auto-assign To"
+msgstr "自动分配至"
+
+msgid "Automated Collaboration"
+msgstr "自动化合作"
+
+msgid "Automatically add collaborators from email fields"
+msgstr "自动添加电子邮件字段合作伙伴"
+
+msgid "Autoresponder"
+msgstr "自动回复人"
+
+msgid "Autoresponder Settings"
+msgstr "自动回复人设置"
+
+msgid "Autoresponse sent to user, if enabled, on new ticket."
+msgstr "启用此功能，即可将新咨询的自动回复发送至用户。"
+
+msgid "Avatar"
+msgstr "Avatar"
+
+msgid "Avatar Source"
+msgstr "头像来源"
+
+msgid "Back To Index"
+msgstr "返回索引"
+
+msgid "Back up the current database if you haven't done so already."
+msgstr "如果还没备份，请备份当前数据库。"
+
+msgid "Backend"
+msgstr "后台"
+
+msgid "Backtrace"
+msgstr "回溯"
+
+msgid "Bad data. Expected: %s"
+msgstr "坏数据。预期：%s"
+
+msgid "Bad prefix. Must have underscore (_) at the end. e.g 'ost_'"
+msgstr "坏前缀。必须在末尾写上下划线 (_)。例如，“ost_”"
+
+msgid "Bad username"
+msgstr "坏用户名"
+
+msgid "Ban Email <%s>"
+msgstr "拦截电子邮件 <%s>"
+
+msgid "Ban New Email"
+msgstr "拦截新电子邮件"
+
+msgid "Ban Status"
+msgstr "拦截状态"
+
+msgid "Banlist"
+msgstr "拦截列表"
+
+msgid "Banned Email Addresses"
+msgstr "列入黑名单的电子邮箱"
+
+msgid "Banned Emails"
+msgstr "已拦截的电子邮件"
+
+msgid "Base Variables"
+msgstr "基本变量"
+
+msgid "Basic Authentication"
+msgstr "基本认证"
+
+msgid "Basic Fields"
+msgstr "基本字段"
+
+msgid "Basic Information"
+msgstr "基本信息"
+
+msgid "Basic Installation Completed"
+msgstr "基本安装已完成"
+
+msgid "Basic Ticket Information"
+msgstr "基本咨询信息"
+
+msgid "BasicAuth"
+msgstr "基本验证"
+
+msgid "Be liberal, they're internal"
+msgstr "较宽松，属于内部"
+
+msgid "Be patient. The upgrade process will take a couple of seconds."
+msgstr "保持耐心。升级过程将持续一段时间。"
+
+msgid "Before"
+msgstr "以前"
+
+msgid "Before we begin, we'll check your server configuration to make sure you meet the minimum requirements to run the latest version of osTicket."
+msgstr "开始前，我们将检查您的服务器配置以确保是否符合运行最新版 osTicket 的最低要求。"
+
+msgid "Below is a summary of the database patches to be applied."
+msgstr "以下是要应用数据库补丁的摘要。"
+
+msgid "Below, you'll find some useful links regarding your installation."
+msgstr "请参见以下安装相关的有用链接。"
+
+msgid "Between"
+msgstr "之间"
+
+msgid "Bind Agent Session to IP"
+msgstr "绑定代理会话至 IP"
+
+msgid "Bring Forward"
+msgstr "向前推进"
+
+msgid "Bro, not sure how you got here!"
+msgstr "你好，未知错误！"
+
+msgid "Built"
+msgstr "构建"
+
+msgid "Built-In"
+msgstr "系统内建"
+
+msgid "Built-in Forms"
+msgstr "内置表单"
+
+msgid "CAPTCHA Text"
+msgstr "CAPTCHA 文本"
+
+msgid "CLI"
+msgstr "CLI"
+
+msgid "Can Create Tickets <em>(XML/JSON/EMAIL)</em>"
+msgstr "可创建咨询 <em>（XML/JSON/电子邮件）</em>"
+
+msgid "Can Execute Cron"
+msgstr "可执行自动任务"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Cancel Changes"
+msgstr "取消更改"
+
+msgid "Canned Attachments"
+msgstr "封装附件"
+
+msgid "Canned Auto-reply sent to user on new ticket, based on filter matches. Overwrites \"normal\" auto-response."
+msgstr "根据筛选匹配，新咨询封装自动回复发送至用户。覆盖“普通”自动回复。"
+
+msgid "Canned Response"
+msgstr "封装回复"
+
+msgid "Canned Responses"
+msgstr "封装回复"
+
+msgid "Canned response is in use by email filter(s)"
+msgstr "电子邮件筛选正在使用封装回复"
+
+msgid "Canned response settings"
+msgstr "封装回复设置"
+
+msgid "Cannot compile this regular expression"
+msgstr "无法编译此正规表达式"
+
+msgid "Categories"
+msgstr "类别"
+
+msgid "Category"
+msgstr "类别"
+
+msgid "Category Description"
+msgstr "类别描述"
+
+msgid "Category Information"
+msgstr "类别信息"
+
+msgid "Category Listing"
+msgstr "类别列表"
+
+msgid "Category Name"
+msgstr "类别名称"
+
+msgid "Category Type"
+msgstr "类别类型"
+
+msgid "Category already exists"
+msgstr "类别已存在"
+
+msgid "Category description is required"
+msgstr "需要类别描述"
+
+msgid "Category does not have FAQs"
+msgstr "类别不包括常见问题"
+
+msgid "Category is required"
+msgstr "需要类别"
+
+msgid "Category name is required"
+msgstr "需要类别名称"
+
+msgid "Change"
+msgstr "更改"
+
+msgid "Change Department"
+msgstr "改变部门"
+
+msgid "Change Owner"
+msgstr "更改所有人"
+
+msgid "Change Password"
+msgstr "修改密码"
+
+msgid "Change Primary Department"
+msgstr "变更首要部门"
+
+msgid "Change Status"
+msgstr "更改状态"
+
+msgid "Change Status &mdash; %1$d %2$s selected"
+msgstr "改变状态&mdash; 已选择 %1$d %2$s"
+
+msgid "Change Tasks Status"
+msgstr "变更任务状态"
+
+msgid "Change Tickets Ownership"
+msgstr "更改咨询所有权"
+
+msgid "Change Tickets Status"
+msgstr "变更工单状态"
+
+msgid "Change User"
+msgstr "更改用户"
+
+msgid "Change permission of ost-config.php to remove write access as shown below."
+msgstr "如下所示，更改 ost-config.php 权限以删除写入访问。"
+
+msgid "Change the primary department and primary role of the selected agents"
+msgstr "更改选中代理的主要部门与主要角色"
+
+msgid "Change user for ticket #%s"
+msgstr "更改咨询 #%s 的用户"
+
+msgid "Changing Email Address will invalidates set Credentials"
+msgstr "更改电子邮件地址将使设置的凭据无效"
+
+msgid "Check Ticket Status"
+msgstr "查看工单状态"
+
+msgid "Check applicable API services enabled for the key."
+msgstr "检查用于密钥的适用 API 服务是否启用。"
+
+msgid "Check one or more"
+msgstr "检查一个或多个"
+
+msgid "Checkbox"
+msgstr "复选框"
+
+msgid "Choices"
+msgstr "选择"
+
+msgid "Choose maximum size of a single file uploaded to this field"
+msgstr "选择上传至此字段的单个文件最大尺寸"
+
+msgid "Claim"
+msgstr "投诉"
+
+msgid "Claim on Response"
+msgstr "投诉回复"
+
+msgid "Cleaning up!..."
+msgstr "正在清理！……"
+
+msgid "Clear all filters and sort"
+msgstr "清除所有筛选和排序"
+
+msgid "Click on the category to browse FAQs or manage its existing FAQs."
+msgstr "点击类别以浏览常见问题或管理现有常见问题。"
+
+msgid "Click on the category to browse FAQs."
+msgstr "点击类别浏览常见问题。"
+
+msgid "Click on the file, select change permission, and then giving all permissions to the file."
+msgstr "点击文件，选择更改权限，然后给予文件所有权限。"
+
+msgid "Click on the file, select change permission, and then remove write access."
+msgstr "点击文件，选择更改权限，然后删除写入访问。"
+
+msgid "Click on the title to edit."
+msgstr "点击标题以编辑。"
+
+msgid "Click to create a new note"
+msgstr "点击以创建新通知"
+
+msgid "Clicking <strong>Save Changes</strong> will permanently delete data associated with the deleted forms"
+msgstr "点击<strong>保存更改</strong>将永久删除已删除表单相关数据。"
+
+msgid "Clicking <strong>Save Changes</strong> will unlink this Ticket"
+msgstr "点击 <strong>保存更改</strong> 解除这个工单关联"
+
+msgid "Client"
+msgstr "客户"
+
+msgid "Client Quick Access"
+msgstr "客户快速访问"
+
+msgid "Client interface is disabled and ONLY admins can access staff control panel."
+msgstr "客户接口已禁用，仅管理员可访问工作人员控制面板。"
+
+msgid "Clone an existing agent"
+msgstr "克隆一个已存在的代理"
+
+msgid "Clone an existing role"
+msgstr "克隆一个已存在的角色"
+
+msgid "Close"
+msgstr "关闭"
+
+msgid "Close Date"
+msgstr "关闭日期"
+
+msgid "Close Task #%s"
+msgstr "关闭任务 #%s"
+
+msgid "Closed"
+msgstr "已关闭"
+
+msgid "Closed By"
+msgstr "关闭人"
+
+msgid "Closed Date"
+msgstr "关闭日期"
+
+msgid "Closed Tickets"
+msgstr "关闭的咨询"
+
+msgid "Closed by <b>{somebody}</b> with status of {<TicketStatus>data.status} {timestamp}"
+msgstr "<b>{somebody}</b> 关闭了以下 {<TicketStatus>data.status} {timestamp}"
+
+msgid "Closed by <b>{somebody}</b> {timestamp}"
+msgstr "<b>{somebody}</b> {timestamp} 将此关闭"
+
+msgid "Collaborator"
+msgstr "合作伙伴"
+
+msgid "Collaborators"
+msgstr "合作伙伴"
+
+msgid "Collaborators (%d)"
+msgstr "合作伙伴 (%d)"
+
+msgid "Collaborators for {<Organization>data.org} organization added"
+msgstr "{<Organization>data.org} 此组织添加了合作伙伴"
+
+msgid "Collision Avoidance Duration"
+msgstr "防冲突持续时间"
+
+msgid "Combine Threads"
+msgstr "合并线程"
+
+msgid "Commercial Support Available"
+msgstr "可提供商业支持"
+
+msgid "Common Attachments"
+msgstr "共用附件"
+
+msgid "Communication"
+msgstr "联络"
+
+msgid "Company"
+msgstr "公司"
+
+msgid "Company Information"
+msgstr "公司信息"
+
+msgid "Company Profile"
+msgstr "公司个人设定"
+
+msgid "Complete the form below to add a new organization."
+msgstr "填写以下表单以添加新组织。"
+
+msgid "Complete the form below to create a user account for <b>%s</b>."
+msgstr "填写以下表单以创建<b>%s</b>用户账户。"
+
+msgid "Completed"
+msgstr "完成"
+
+msgid "Completed Tasks"
+msgstr "已完成的任务"
+
+msgid "Config"
+msgstr "配置"
+
+msgid "Config Signature"
+msgstr "配置签名"
+
+msgid "Config file permission"
+msgstr "配置文件权限"
+
+msgid "Config file rename required to continue!"
+msgstr "需要重命名文件以继续！"
+
+msgid "Configuration file does NOT exist. Follow steps below to add one."
+msgstr "配置文件不存在。遵循以下步骤以添加一个文件。"
+
+msgid "Configuration file is not writable"
+msgstr "配置文件不可写"
+
+msgid "Configuration file missing!"
+msgstr "配置文件丢失！"
+
+msgid "Configuration file rename required!"
+msgstr "需要重命名配置文件！"
+
+msgid "Configuration for deleted plugins CANNOT be recovered."
+msgstr "无法恢复删除的插件配置。"
+
+msgid "Configure Authentication"
+msgstr "配置认证方式"
+
+msgid "Configure Mailbox Authentication"
+msgstr "配置邮箱认证信息"
+
+msgid "Confirm New Password"
+msgstr "确认新密码"
+
+msgid "Confirm Password"
+msgstr "确认密码"
+
+msgid "Confirm your current password and enter a new password to continue"
+msgstr "确认当前密码并输入新密码以继续"
+
+msgid "Confirmation sent to user when a new message is appended to an existing ticket."
+msgstr "现有咨询有新消息时，发送确认消息至用户。"
+
+msgid "Conflicts with system email above"
+msgstr "与上述系统电子邮件冲突"
+
+msgid "Congratulations!"
+msgstr "恭喜！"
+
+msgid "Congratulations! osTicket upgrade has been completed successfully."
+msgstr "恭喜！osTicket 升级已成功完成。"
+
+msgid "Contact Us"
+msgstr "联系我们"
+
+msgid "Contact admin for such access"
+msgstr "联系管理员获取此类访问"
+
+msgid "Contains"
+msgstr "包含"
+
+msgid "Content"
+msgstr "内容"
+
+msgid "Continue"
+msgstr "继续"
+
+msgid "Copy Paste"
+msgstr "复制黏贴"
+
+msgid "Copyright"
+msgstr "版权所有​​​​​"
+
+msgid "Correct any errors below and try again"
+msgstr "修正以下错误后重试"
+
+msgid "Correct any errors below and try again."
+msgstr "更正以下错误并重试"
+
+msgid "Corresponding Role"
+msgstr "符合的角色"
+
+msgid "Could not find or read this file"
+msgstr "无法找到或读取此文件"
+
+msgid "Cowardly refusing to remove or lock out the only active administrator"
+msgstr "怯懦地拒绝删除或锁定唯一的有效管理员"
+
+msgid "Cpanel"
+msgstr "Cpanel"
+
+msgid "Create"
+msgstr "创建"
+
+msgid "Create Account"
+msgstr "创建账户"
+
+msgid "Create Date"
+msgstr "创建日期"
+
+msgid "Create Dept"
+msgstr "创建部门"
+
+msgid "Create New Organization"
+msgstr "创建新组织"
+
+msgid "Create New Ticket"
+msgstr "创建新咨询"
+
+msgid "Create New User"
+msgstr "创建新用户"
+
+msgid "Create Task"
+msgstr "创建任务"
+
+msgid "Create Team"
+msgstr "创建团队"
+
+msgid "Create Ticket"
+msgstr "创建问题"
+
+msgid "Create a Password"
+msgstr "创建一个密码"
+
+msgid "Create an account"
+msgstr "创建帐户"
+
+msgid "Created"
+msgstr "已创建"
+
+msgid "Created On"
+msgstr "创建时间"
+
+msgid "Created by <b>{somebody}</b> {timestamp}"
+msgstr "由 <b>{somebody}</b> 创建 {timestamp}"
+
+msgid "Credentials"
+msgstr "凭证"
+
+msgid "Cron Job"
+msgstr "自动计划任务工作"
+
+msgid "Cron job executed"
+msgstr "自动计划任务工作已执行"
+
+msgid "Current Password"
+msgstr "当前密码"
+
+msgid "Current Status"
+msgstr "当前状态"
+
+msgid "Current password is required"
+msgstr "需要当前密码"
+
+msgid "Current ticket status (%s) does not allow the end user to reply."
+msgstr "当前咨询状态 (%s) 不允许终端用户回复。"
+
+msgid "Currently locked by %s"
+msgstr "目前被%s锁定"
+
+msgid "Currently selected user"
+msgstr "当前选择的用户"
+
+msgid "Custom"
+msgstr "自定义"
+
+msgid "Custom (Regular Expression)"
+msgstr "自定义（正规表达式）"
+
+msgid "Custom Forms"
+msgstr "自定义表单"
+
+msgid "Custom Lists"
+msgstr "自定义列表"
+
+msgid "Custom lists are used to provide drop-down lists for custom forms."
+msgstr "使用自定义列表以提供自定义表单下拉列表。"
+
+msgid "Customer Support System"
+msgstr "客户支持系统"
+
+msgid "DEBUG"
+msgstr "调试"
+
+msgid "Daily"
+msgstr "每天"
+
+msgid "Dashboard"
+msgstr "面板"
+
+msgid "Data"
+msgstr "资料"
+
+msgid "Data Integrity"
+msgstr "数据完整性"
+
+msgid "Data is required in this field in order to close the related ticket"
+msgstr "若要关闭咨询，请确保字段数据的有效。"
+
+msgid "Database Information and Usage"
+msgstr "数据库信息和使用情况"
+
+msgid "Database Settings"
+msgstr "数据库设置"
+
+msgid "Database connection information"
+msgstr "数据库连接信息"
+
+msgid "Database doesn't exist"
+msgstr "数据库不存在"
+
+msgid "Database name required"
+msgstr "需要数据库名"
+
+msgid "Date"
+msgstr "日期"
+
+msgid "Date Added"
+msgstr "日期已添加"
+
+msgid "Date Closed"
+msgstr "关闭日期"
+
+msgid "Date Created"
+msgstr "创建日期"
+
+msgid "Date Entered"
+msgstr "输入的日期"
+
+msgid "Date Format"
+msgstr "日期格式"
+
+msgid "Date Installed"
+msgstr "安装日期"
+
+msgid "Date Time"
+msgstr "时间"
+
+msgid "Date and Time"
+msgstr "日期和时间"
+
+msgid "Date and Time Format"
+msgstr "日期和时间格式"
+
+msgid "Date and Time Options"
+msgstr "日期和时间选项"
+
+msgid "Date created"
+msgstr "创建日期"
+
+msgid "Date format is required"
+msgstr "需要日期格式"
+
+msgid "Datetime format is required"
+msgstr "需要日期时间格式"
+
+msgid "Day"
+msgstr "日"
+
+msgid "Day of the Month Entered"
+msgstr "输入的月份中的某天"
+
+msgid "Day of the Week"
+msgstr "一周中的某天"
+
+msgid "Day, Date and Time Format"
+msgstr "天数、日期和时间格式"
+
+msgid "Day, Datetime format is required"
+msgstr "需要天数、日期时间格式"
+
+msgid "Debug logs"
+msgstr "调试日志"
+
+msgid "December"
+msgstr "十二月"
+
+msgid "Default"
+msgstr "默认"
+
+msgid "Default Alert Email"
+msgstr "默认提醒电子邮件"
+
+msgid "Default Department"
+msgstr "默认部门"
+
+msgid "Default Department is required"
+msgstr "需要默认部门"
+
+msgid "Default Email"
+msgstr "默认电子邮件"
+
+msgid "Default From Name"
+msgstr "默认为姓名"
+
+msgid "Default Help Topic"
+msgstr "默认帮助主题"
+
+msgid "Default Locale"
+msgstr "默认语言"
+
+msgid "Default Log Level"
+msgstr "默认日志级别"
+
+msgid "Default MTA"
+msgstr "默认 MTA"
+
+msgid "Default Page Size"
+msgstr "默认页面大小"
+
+msgid "Default Paper Size"
+msgstr "默认页面大小"
+
+msgid "Default Priority"
+msgstr "默认优先级"
+
+msgid "Default SLA"
+msgstr "默认 SLA"
+
+msgid "Default Signature"
+msgstr "默认签名"
+
+msgid "Default Status"
+msgstr "默认状态"
+
+msgid "Default System Email"
+msgstr "默认系统电子邮件"
+
+msgid "Default Task Number Format"
+msgstr "默认任务编号格式"
+
+msgid "Default Task Number Sequence"
+msgstr "默认任务编号序列"
+
+msgid "Default Template Set"
+msgstr "默认模板设置"
+
+msgid "Default Thank-You Page"
+msgstr "默认感谢页"
+
+msgid "Default Ticket Number Format"
+msgstr "默认咨询编号格式"
+
+msgid "Default Ticket Number Sequence"
+msgstr "默认咨询编号序列"
+
+msgid "Default Time Zone"
+msgstr "默认时区"
+
+msgid "Default Timezone is required"
+msgstr "需要默认时区"
+
+msgid "Default email address"
+msgstr "默认邮件地址"
+
+msgid "Default email address e.g support@yourcompany.com - you can add more later!"
+msgstr "默认电子邮件地址，例如，support@yourcompany.com，稍后您可添加更多地址！"
+
+msgid "Default email address of ticket owner"
+msgstr "工单所有者的默认邮件地址"
+
+msgid "Default email is required"
+msgstr "需要默认电子邮件"
+
+msgid "Default email only applies to outgoing emails without SMTP setting."
+msgstr "默认电子邮件仅适用于无需 SMTP 设置的发送电子邮件。"
+
+msgid "Default help topic must be set to active"
+msgstr "默认帮助主题必须设为激活"
+
+msgid "Default selection for this field"
+msgstr "该字段的默认选项"
+
+msgid "Definition"
+msgstr "定义"
+
+msgid "Delete"
+msgstr "删除"
+
+msgid "Delete %1$s %2$s %3$s and any associated attachments and data."
+msgstr "删除 %1$s %2$s %3$s 和任意相关附件和数据。"
+
+msgid "Delete %s"
+msgstr "删除 %s"
+
+msgid "Delete Category"
+msgstr "删除类别"
+
+msgid "Delete Child Ticket"
+msgstr "删除子工单"
+
+msgid "Delete Draft"
+msgstr "删除草稿"
+
+msgid "Delete FAQ"
+msgstr "删除常见问题"
+
+msgid "Delete Organization"
+msgstr "删除组织"
+
+msgid "Delete Selected Entries"
+msgstr "删除选择的条目"
+
+msgid "Delete Tasks"
+msgstr "删除任务"
+
+msgid "Delete Ticket"
+msgstr "删除咨询"
+
+msgid "Delete Token"
+msgstr "删除令牌"
+
+msgid "Delete User"
+msgstr "删除用户"
+
+msgid "Delete emails"
+msgstr "删除电子邮件"
+
+msgid "Deleted"
+msgstr "已删除"
+
+msgid "Deleted data CANNOT be recovered, including any associated FAQs."
+msgstr "无法恢复删除的数据，包括所有相关常见问题。"
+
+msgid "Deleted data CANNOT be recovered, including any associated attachments."
+msgstr "无法恢复删除的数据，包括所有相关附件。"
+
+msgid "Deleted data CANNOT be recovered, including any associated rules."
+msgstr "无法恢复删除的数据，包括所有相关规则。"
+
+msgid "Deleted data CANNOT be recovered."
+msgstr "无法恢复删除的数据。"
+
+msgid "Deleted organization CANNOT be recovered"
+msgstr "无法恢复已删除组织"
+
+msgid "Deleted roles CANNOT be recovered."
+msgstr "已删除的角色不能恢复。"
+
+msgid "Deleted tasks CANNOT be recovered, including any associated attachments."
+msgstr "已删除的任务无法复原，包括任何相关附件。"
+
+msgid "Deleted tickets CANNOT be recovered, including any associated attachments."
+msgstr "已删除咨询无法恢复，包括任何相关附件。"
+
+msgid "Deleted users and tickets CANNOT be recovered"
+msgstr "无法恢复删除的用户和咨询"
+
+msgid "Department"
+msgstr "部门"
+
+msgid "Department Email"
+msgstr "部门电子邮件"
+
+msgid "Department Information"
+msgstr "部门信息"
+
+msgid "Department Manager"
+msgstr "部门经理"
+
+msgid "Department Members"
+msgstr "部门成员"
+
+msgid "Department Name (%s)"
+msgstr "部门名称(%s)"
+
+msgid "Department Signature"
+msgstr "部门签名"
+
+msgid "Department Signature (%s)"
+msgstr "部门签名 (%s)"
+
+msgid "Department already exists"
+msgstr "部门已存在"
+
+msgid "Department and extended access members"
+msgstr "部门和额外的成员"
+
+msgid "Department is required"
+msgstr "需要部门"
+
+msgid "Department members only"
+msgstr "仅限部门成员"
+
+msgid "Department selection is required"
+msgstr "需要部门选项"
+
+msgid "Department selection required"
+msgstr "需要部门选项"
+
+msgid "Department's Default"
+msgstr "部门默认"
+
+msgid "Departments"
+msgstr "部门"
+
+msgid "Departments with agents can not be deleted. Move the agents first."
+msgstr "无法删除有代理的部门。请先移动代理。"
+
+msgid "Descending"
+msgstr "降序"
+
+msgid "Description"
+msgstr "描述"
+
+msgid "Diagnostic"
+msgstr "诊断"
+
+msgid "Disable"
+msgstr "禁用"
+
+msgid "Disable autoresponse"
+msgstr "禁用自动回复"
+
+msgid "Disabled"
+msgstr "已禁用"
+
+msgid "Disabled — All users are guests"
+msgstr "已禁用 — 所有用户都是访客"
+
+msgid "Disabling knowledge base disables clients' interface."
+msgstr "禁用知识库以禁用客户界面。"
+
+msgid "Dispatcher compile error. Function not callable"
+msgstr "调度程序编译错误。函数不可调用"
+
+msgid "Display format"
+msgstr "显示格式"
+
+msgid "Do Not Email Reply"
+msgstr "请勿回复电子邮件"
+
+msgid "Do Nothing"
+msgstr "无操作"
+
+msgid "Does Not Contain"
+msgstr "不包含"
+
+msgid "Does Not Match Regex"
+msgstr "无法匹配正规表达式"
+
+msgid "Doing stuff!"
+msgstr "做事情！"
+
+msgid "Domain"
+msgstr "域名"
+
+msgid "Don't just make customers happy, make happy customers!"
+msgstr "与其迎合客户，不如了解客户所需，让客户全心满意！"
+
+msgid "Don't let technical problems impact your osTicket implementation. Get guidance and hands-on expertise to address unique challenges and make sure your osTicket runs smoothly, efficiently, and securely."
+msgstr "请勿让技术问题影响您的 osTicket 使用体验。获得指导和实践专业知识，以应对特殊挑战，并确保 osTicket 运行平稳、高效、安全。"
+
+msgid "Don't worry! We'll remind you to take away the write access post-install"
+msgstr "别担心！我们将提醒您消除安装后写访问"
+
+msgid "Done? Continue"
+msgstr "是否完成？继续"
+
+msgid "Download"
+msgstr "下载"
+
+msgid "Draft body not found in request"
+msgstr "请求里没有草稿主体"
+
+msgid "Drop Down"
+msgstr "下拉"
+
+msgid "Drop files here or %s choose them %s"
+msgstr "将文件放在此处或 %s 选择 %s"
+
+msgid "Due Date"
+msgstr "截止日期"
+
+msgid "Due date can NOT be set on a closed ticket"
+msgstr "无法设置已关闭咨询的截止日期"
+
+msgid "Due date must be in the future"
+msgstr "截止日期必须为未来时间"
+
+msgid "Due date overrides SLA's grace period."
+msgstr "截止日期覆盖 SLA 宽限期。"
+
+msgid "Dynamic Fields"
+msgstr "动态字段"
+
+msgid "ERROR"
+msgstr "错误"
+
+msgid "Earliest"
+msgstr "最早"
+
+msgid "Earliest date selectable"
+msgstr "可选最早日期"
+
+msgid "Edit"
+msgstr "编辑"
+
+msgid "Edit Category"
+msgstr "编辑类别"
+
+msgid "Edit FAQ"
+msgstr "编辑常见问题"
+
+msgid "Edit Thread"
+msgstr "编辑帖子"
+
+msgid "Edit Thread Entry"
+msgstr "编辑线程条目"
+
+msgid "Edit Ticket"
+msgstr "编辑工单"
+
+msgid "Editable"
+msgstr "可编辑的"
+
+msgid "Edited"
+msgstr "已编辑"
+
+msgid "Edited on %s by %s"
+msgstr "于 %s 由 %s 编辑"
+
+msgid "Editing Ticket #%s"
+msgstr "正在编辑咨询 #%s"
+
+msgid "Email %s added to banlist"
+msgstr "电子邮件 %s 已添加至拦截列表"
+
+msgid "Email (%s)"
+msgstr "电子邮件 (%s)"
+
+msgid "Email Access Link"
+msgstr "电子邮件访问链接"
+
+msgid "Email Address"
+msgstr "电子邮件地址"
+
+msgid "Email Address Name"
+msgstr "电邮地址名称"
+
+msgid "Email Address — e.g. me@mycompany.com"
+msgstr "电子邮件地址 — e.g. me@mycompany.com"
+
+msgid "Email Addresses"
+msgstr "电子邮件地址"
+
+msgid "Email Diagnostic"
+msgstr "电子邮件诊断"
+
+msgid "Email Domain"
+msgstr "主邮箱域名"
+
+msgid "Email Fetching"
+msgstr "电子邮件获取"
+
+msgid "Email Information and Settings"
+msgstr "电子邮件信息和设置"
+
+msgid "Email Mailbox"
+msgstr "电子邮件邮箱"
+
+msgid "Email Meta-Data"
+msgstr "电子邮件元数据"
+
+msgid "Email Mismatch"
+msgstr "邮件不匹配"
+
+msgid "Email Name"
+msgstr "电子邮件名称"
+
+msgid "Email Settings"
+msgstr "电子邮件设置"
+
+msgid "Email Settings and Options"
+msgstr "电子邮件设置和选项"
+
+msgid "Email Subject and Body"
+msgstr "电子邮件主题和正文"
+
+msgid "Email Template Set"
+msgstr "电子邮件模板集合"
+
+msgid "Email Template Sets"
+msgstr "电子邮件模板集合"
+
+msgid "Email Templates"
+msgstr "电子邮件模板"
+
+msgid "Email address added to ban list successfully"
+msgstr "电子邮件地址已成功添加至拦截列表"
+
+msgid "Email already exists"
+msgstr "电子邮件已存在"
+
+msgid "Email already in banlist"
+msgstr "电子邮件已列入拦截列表"
+
+msgid "Email already in the ban list"
+msgstr "电子邮件已列入拦截列表"
+
+msgid "Email already in use by another agent"
+msgstr "另一代理正在使用电子邮件"
+
+msgid "Email already registered. Would you like to %1$s sign in %2$s?"
+msgstr "电子邮件地址已经注册。您想要%1$s登录%2$s吗？"
+
+msgid "Email already setup as system email"
+msgstr "电子邮件已设为系统电子邮件"
+
+msgid "Email already used as admin email!"
+msgstr "电子邮件已用作管理员电子邮件！"
+
+msgid "Email attachments to the user"
+msgstr "发送电子邮件附件至用户"
+
+msgid "Email in use by an agent"
+msgstr "代理正在使用电子邮件"
+
+msgid "Email is assigned to another user"
+msgstr "电子邮件已分配至另一用户"
+
+msgid "Email is in banlist! Must be removed before any reply/response"
+msgstr "电子邮件处于拦截列表！进行回复前必须从列表中移除"
+
+msgid "Email is in banlist. Must be removed to reply."
+msgstr "电子邮件列入拦截列表。必须删除以回复。"
+
+msgid "Email is not in the banlist"
+msgstr "电子邮件不在拦截列表中"
+
+msgid "Email loop detected"
+msgstr "检测到电子邮件循环"
+
+msgid "Email name required"
+msgstr "需要电子邮件名称"
+
+msgid "Email or Username"
+msgstr "电子邮件或用户名"
+
+msgid "Email parse failed"
+msgstr "邮件解析失败"
+
+msgid "Email removed from banlist"
+msgstr "从拦截列表中删除电子邮件"
+
+msgid "Email templates must define both \"subject\" and \"body\" parts of the template"
+msgstr "电子邮件模板必须定义模板的“主题”和“正文”部分。"
+
+msgid "Emailed Tickets Priority"
+msgstr "咨询电子邮件发送优先级"
+
+msgid "Emails"
+msgstr "电子邮件"
+
+msgid "Emails Per Fetch"
+msgstr "每次获取电子邮件数"
+
+msgid "Enable"
+msgstr "启用"
+
+msgid "Enable Attachments"
+msgstr "启用附件"
+
+msgid "Enable CAPTCHA on new web tickets."
+msgstr "启用新网页咨询 CAPTCHA"
+
+msgid "Enable Canned Responses"
+msgstr "启用封装回复"
+
+msgid "Enable Knowledge Base"
+msgstr "启用知识库"
+
+msgid "Enable Rich Text"
+msgstr "启用富文本"
+
+msgid "Enable html in thread entries and email correspondence."
+msgstr "在线程和电子邮件中启用html"
+
+msgid "Enable strict Mime Type check"
+msgstr "执行严格文件头检查"
+
+msgid "Enable use of authentication tokens to auto-login users"
+msgstr "启用身份验证令牌以自动登录用户"
+
+msgid "Enabled"
+msgstr "已启用"
+
+msgid "Enables attachments, regardless of channel"
+msgstr "启用与渠道无关的咨询附件"
+
+msgid "EndUser email address is not valid! Consider updating it before responding"
+msgstr "最终用户的邮件地址不合法！建议回复前进行更新"
+
+msgid "Ends With"
+msgstr "结束于"
+
+msgid "Ends at"
+msgstr "结束于"
+
+msgid "Enter a new password"
+msgstr "输入新密码"
+
+msgid "Enter a number"
+msgstr "输入数字"
+
+msgid "Enter a phone number for the extension"
+msgstr "输入分机电话号码"
+
+msgid "Enter a valid IP address"
+msgstr "输入有效 IP 地址"
+
+msgid "Enter a valid date"
+msgstr "输入有效日期"
+
+msgid "Enter a valid email address"
+msgstr "输入有效电子邮件地址"
+
+msgid "Enter a valid email domain, like domain.com"
+msgstr "输入有效电子邮件域名，如 domain.com"
+
+msgid "Enter a valid phone extension"
+msgstr "输入有效电话分机号码"
+
+msgid "Enter a valid phone number"
+msgstr "输入有效电话号码"
+
+msgid "Enter lock time in minutes"
+msgstr "输入锁定时间（以分钟为计量单位）"
+
+msgid "Enter one name and abbreviation per line."
+msgstr "每行输入一个名称和缩写。"
+
+msgid "Enter one name and email address per line."
+msgstr "每行输入一个名称和电子邮件地址。"
+
+msgid "Enter text shown on the image"
+msgstr "输入图像中所示的文本"
+
+msgid "Enter the text shown on the image."
+msgstr "输入图像中显示的文本。"
+
+msgid "Enter valid numeric value"
+msgstr "输入有效数值"
+
+msgid "Enter your username or email address again in the form below and press the <strong>Login</strong> to access your account and reset your password."
+msgstr "在以下表单中再次输入您的用户名和电子邮件地址，并按下<strong>登录/strong>以访问您的账户和重置密码。"
+
+msgid "Enter your username or email address below"
+msgstr "在以下栏输入您的用户名或电子邮件地址"
+
+msgid "Enter your username or email address in the form below and press the <strong>Send Email</strong> button to have a password reset link sent to your email account on file."
+msgstr "在以下表单中再次输入您的用户名和电子邮件地址，并按下<strong>发送电子邮件</strong>按钮以生成密码重置链接，发送至存档的电子邮件账户。"
+
+msgid "Entered date span is invalid. Selection ignored."
+msgstr "输入的日期范围无效，选择忽略。"
+
+msgid "Equal"
+msgstr "等同"
+
+msgid "Error"
+msgstr "错误"
+
+msgid "Error Saving"
+msgstr "保存失败"
+
+msgid "Error accessing SQL file %s"
+msgstr "访问 SQL 文件 %s 时出错"
+
+msgid "Error installing osTicket."
+msgstr "osTicket安装过程出错。"
+
+msgid "Error occurred.  Aborting..."
+msgstr "出现错误，正在中止……"
+
+msgid "Error parsing SQL schema"
+msgstr "解析 SQL 模式时出错"
+
+msgid "Error saving credentials"
+msgstr "保存凭证失败"
+
+msgid "Error updating ticket status"
+msgstr "更新咨询状态时出错"
+
+msgid "Errors"
+msgstr "错误"
+
+msgid "Errors configuring your profile. See messages below"
+msgstr "配置个人设定错误。查看以下消息"
+
+msgid "Every minute"
+msgid_plural "Every %d minutes"
+msgstr[0] "每分钟\n每 %d 分钟"
+
+msgid "Excessive failed login attempts"
+msgstr "登录尝试失败次数过多"
+
+msgid "Excessive login attempts (%s)"
+msgstr "登录尝试次数过多 (%s)"
+
+msgid "Excessive login attempts (user)"
+msgstr "登录尝试次数过多（用户）"
+
+msgid "Excessive login attempts by a user."
+msgstr "用户登录尝试次数过多。"
+
+msgid "Excessive login attempts by an agent?"
+msgstr "代理尝试登录次数过多？"
+
+msgid "Execution Order"
+msgstr "执行顺序"
+
+msgid "Expandable Variables"
+msgstr "可扩展的变量"
+
+msgid "Expecting NULL or instance of %s. Got a %s instead"
+msgstr "返回值 %s，期望空值或 %s 的实例。"
+
+msgid "Expires"
+msgstr "过期"
+
+msgid "Export"
+msgstr "导出"
+
+msgid "Ext"
+msgstr "外部"
+
+msgid "Extended Access"
+msgstr "扩展权限"
+
+msgid "Extension"
+msgstr "分机"
+
+msgid "F. Last"
+msgstr "F 名称"
+
+msgid "FAQ"
+msgstr "常见问题"
+
+msgid "FAQ Categories"
+msgstr "常见问题类别"
+
+msgid "FAQ answer is required"
+msgstr "需要常见问题回答"
+
+msgid "FAQ article"
+msgstr "常见问题文章"
+
+msgid "FAQ category"
+msgstr "常见问题类别"
+
+msgid "FAQ category the question belongs to."
+msgstr "问题所属的常见问题类别。"
+
+msgid "FAQs"
+msgstr "常见问题"
+
+msgid "FTP"
+msgstr "FTP"
+
+msgid "Failed agent login attempt (%s)"
+msgstr "代理尝试登录已失败 (%s)"
+
+msgid "Failed login attempt (user)"
+msgstr "登录尝试失败（用户）"
+
+msgid "Featured"
+msgstr "精选"
+
+msgid "Featured (promote to front page)"
+msgstr "精选(提升至首页)"
+
+msgid "Featured Questions"
+msgstr "热门提问"
+
+msgid "February"
+msgstr "二月"
+
+msgid "Fetch Frequency"
+msgstr "获取频率"
+
+msgid "Fetch interval required"
+msgstr "需要获取间隔"
+
+msgid "Fetch on auto-cron"
+msgstr "获取自动计划任务"
+
+msgid "Fetched Emails"
+msgstr "已获取电子邮件"
+
+msgid "Fewest digits allowed in a valid phone number"
+msgstr "有效电话号码允许的最少数字"
+
+msgid "Field Configuration"
+msgstr "字段配置"
+
+msgid "Field Setup"
+msgstr "字段设置"
+
+msgid "Field has validation errors"
+msgstr "字段出现验证错误"
+
+msgid "Field variable name is not unique"
+msgstr "字段变量名称不是唯一的"
+
+msgid "Fields"
+msgstr "字段"
+
+msgid "Fields marked editable allow agents and endusers to update the content of this field after the form entry has been created."
+msgstr "标记字段为可编辑将允许代理和最络用户在字段创建后仍可更新此字段内容。"
+
+msgid "Fifth"
+msgstr "第五"
+
+msgid "File Import Error"
+msgstr "导入文件出错"
+
+msgid "File Upload"
+msgstr "文件上传"
+
+msgid "File Upload Error"
+msgstr "文件上传错误"
+
+msgid "File is too large"
+msgstr "文件过大"
+
+msgid "File size is too large"
+msgstr "文件尺寸过大"
+
+msgid "File type is not allowed"
+msgstr "不允许的文件类型"
+
+msgid "Filter"
+msgstr "筛选"
+
+msgid "Filter Actions"
+msgstr "筛选动作"
+
+msgid "Filter Name"
+msgstr "筛选名称"
+
+msgid "Filter Rules"
+msgstr "筛选规则"
+
+msgid "Filter Status"
+msgstr "筛选状态"
+
+msgid "Filters are executed based on execution order. Filter can target specific ticket source."
+msgstr "根据执行顺序执行筛选。筛选可针对特定咨询源。"
+
+msgid "First"
+msgstr "名称"
+
+msgid "First L."
+msgstr "L 姓氏"
+
+msgid "First Last"
+msgstr "姓氏 名称"
+
+msgid "First M. Last"
+msgstr "M 姓氏 名称"
+
+msgid "First Name"
+msgstr "名字"
+
+msgid "First name is required"
+msgstr "需要名字"
+
+msgid "First name required"
+msgstr "需要名字"
+
+msgid "Flagged as overdue by the system {timestamp}"
+msgstr "被系统标记为过期 {timestamp}"
+
+msgid "For Agents"
+msgstr "适用于代理"
+
+msgid "For EndUsers"
+msgstr "适用于终端用户"
+
+msgid "For EndUsers Only"
+msgstr "仅适用于终端用户"
+
+msgid "For complete and upto date guide see %1$s osTicket wiki %2$s"
+msgstr "要获取完整和最新的指南，参见 %1$s osTicket 维基百科 %2$s"
+
+msgid "For details - please view %s or check your email."
+msgstr "若需详细信息，请查看 %s 或检查您的电子邮件。"
+
+msgid "Forever"
+msgstr "永久"
+
+msgid "Forgot My Password"
+msgstr "忘记我的密码"
+
+msgid "Forgot your login info? Contact Admin."
+msgstr "忘记您的登录信息？联系管理员。"
+
+msgid "Form Fields"
+msgstr "表单字段"
+
+msgid "Format"
+msgstr "格式"
+
+msgid "Forms"
+msgstr "表单"
+
+msgid "Forms are used to allow for collection of custom data"
+msgstr "表单被用于允许收集自定义数据"
+
+msgid "Fourth"
+msgstr "第四"
+
+msgid "Free text shown in the form, such as a disclaimer"
+msgstr "表单中显示的自由文本，如免责声明"
+
+msgid "Frequently Asked Questions"
+msgstr "常见的问题"
+
+msgid "Friday"
+msgstr "周五"
+
+msgid "From"
+msgstr "发自"
+
+msgid "From Email"
+msgstr "从电子邮件中"
+
+msgid "From name to use when replying to a thread"
+msgstr "当回贴时使用姓名"
+
+msgid "Full 24-hour day"
+msgstr "整24小时"
+
+msgid "Full Name"
+msgstr "全名"
+
+msgid "General Settings"
+msgstr "一般设置"
+
+msgid "Get Professional Help"
+msgstr "获取专业帮助"
+
+msgid "Getting ready!"
+msgstr "准备！"
+
+msgid "Global default task settings and options."
+msgstr "全局默认任务选项和设置"
+
+msgid "Global setting - can be disabled at department or email level."
+msgstr "全局设置 — 可禁用部门或电子邮件等级。"
+
+msgid "Go!"
+msgstr "开始！"
+
+msgid "Good luck."
+msgstr "祝您好运。"
+
+msgid "Grace Period"
+msgstr "宽限期"
+
+msgid "Grace Period (hrs)"
+msgstr "宽限期（小时）"
+
+msgid "Grace period required"
+msgstr "需要宽限期"
+
+msgid "Guest"
+msgstr "访客"
+
+msgid "Guest Ticket Access"
+msgstr "访客咨询访问"
+
+msgid "Guest User"
+msgstr "访客用户"
+
+msgid "HTML"
+msgstr "HTML"
+
+msgid "Have an account with us?"
+msgstr "您有账户吗？"
+
+msgid "Header Spoofing"
+msgstr "标题欺骗"
+
+msgid "Height"
+msgstr "高度"
+
+msgid "Help Text"
+msgstr "帮助文本"
+
+msgid "Help Topic"
+msgstr "帮助主题"
+
+msgid "Help Topic Information"
+msgstr "帮助主题信息"
+
+msgid "Help Topics"
+msgstr "帮助主题"
+
+msgid "Help text shown with the field"
+msgstr "与字段一起显示的帮助文本"
+
+msgid "Help topic"
+msgstr "帮助主题"
+
+msgid "Help topic full path"
+msgstr "帮助主题的完整路径"
+
+msgid "Help topic name is required"
+msgstr "需要帮助主题名称"
+
+msgid "Help topic selection is required"
+msgstr "需要帮助主题选项"
+
+msgid "Helpdesk Name"
+msgstr "帮助中心名称"
+
+msgid "Helpdesk Name/Title"
+msgstr "帮助中心名称/标题"
+
+msgid "Helpdesk Status"
+msgstr "帮助中心状态"
+
+msgid "Helpdesk URL"
+msgstr "帮助中心URL地址"
+
+msgid "Helpdesk URL is required"
+msgstr "需要帮助中心 URL"
+
+msgid "Helpdesk software - powered by osTicket"
+msgstr "帮助中心软件-由 osTicket 提供支持"
+
+msgid "Helpdesk title is required"
+msgstr "需要帮助中心标题"
+
+msgid "Here you can manage the question and answer for the article. Multiple languages are available if enabled in the admin panel."
+msgstr "这里您可以管理文章的提问和解答。如果在管理板块已启用，也可管理多语种。"
+
+msgid "Hidden"
+msgstr "隐藏"
+
+msgid "Hide agent's name on responses."
+msgstr "隐藏代理回复名称。"
+
+msgid "Highly recommended for non western european language content"
+msgstr "强烈推荐用于非西欧语言内容"
+
+msgid "Highly recommended for plugins and language packs"
+msgstr "强烈推荐用于插件和语言包"
+
+msgid "Host Info"
+msgstr "主机信息"
+
+msgid "Host name required"
+msgstr "需要主机名称"
+
+msgid "Host, Port & Protocol Required"
+msgstr "请配置主机端口和协议"
+
+msgid "Hostname"
+msgstr "主机名"
+
+msgid "Hours"
+msgstr "小时"
+
+msgid "Human Verification"
+msgstr "真人验证"
+
+msgid "I'd like to receive the following notifications"
+msgstr "我想要接收以下通知"
+
+msgid "I'm an agent"
+msgstr "我是代理"
+
+msgid "IP"
+msgstr "IP"
+
+msgid "IP Address"
+msgstr "IP 地址"
+
+msgid "IP address of remote user, for web submissions"
+msgstr "给网络订阅的远程用户的IP地址"
+
+msgid "If sample config file is missing - please make sure you uploaded all files in 'upload' folder or refer to the %1$s Installation Guide %2$s"
+msgstr "如果示例配置文件丢失，请确保上传“上传”文件夹中的所有文件或参见%1$s安装指南%2$s。"
+
+msgid "If this is your first time contacting us or you've lost the ticket number, please %s open a new ticket %s"
+msgstr "如果这是您首次联系我们或您已丢失咨询编号，请 %s 打开新咨询 %s。"
+
+msgid "If you are looking for a greater level of support, we provide <u>professional installation services</u> and commercial support with guaranteed response times, and access to the core development team. We can also help customize osTicket or even add new features to the system to meet your unique needs."
+msgstr "如果您需要寻求更高层次的支持，我们可在承诺响应时间段内提供<u>专业安装服务</u>和商业支持，访问核心开发团队。我们还可以帮助自定义您的 osTicket 系统，甚至开发新功能以满足您的独特需求。"
+
+msgid "If you believe this is in error, please try replacing the config file with a unchanged template copy and try again or get technical help."
+msgstr "如果您确信出错，请尝试使用未更改的模板副本替换配置文件并重试或获取技术支持。"
+
+msgid "If you experience any problems, you can always restore your files/database backup."
+msgstr "如果出现任何问题，您可始终恢复文件/数据库备份。"
+
+msgid "Image is too square. Upload a wider image"
+msgstr "图像过于方正。上传更宽的图像"
+
+msgid "Immutable"
+msgstr "不可更改"
+
+msgid "Import"
+msgstr "导入"
+
+msgid "Import Items"
+msgstr "导入项目"
+
+msgid "Import Remote User"
+msgstr "导入远程用户"
+
+msgid "Import Users"
+msgstr "导入用户"
+
+msgid "Import a CSV File"
+msgstr "导入 CSV 文件"
+
+msgid "Improves overall performance"
+msgstr "提高整体性能"
+
+msgid "Improves performance creating and processing JSON"
+msgstr "提升创建和处理 JSON 性能"
+
+msgid "In"
+msgstr "在"
+
+msgid "In order to upgrade to this version of osTicket, a database migration is required. This upgrader will automatically apply the database patches shipped with osTicket since your last upgrade."
+msgstr "要升级至此 osTicket 版本，需要移植数据库。此升级程序将自动应用自上次升级后的 osTicket 数据库补丁。"
+
+msgid "In the database"
+msgstr "在数据库中"
+
+msgid "In-Use"
+msgstr "使用中"
+
+msgid "In-use template set cannot be disabled!"
+msgstr "无法禁用使用中的模板设置！"
+
+msgid "Incoming Emails"
+msgstr "接收电子邮件"
+
+msgid "Incoming message"
+msgstr "接收消息"
+
+msgid "Incomplete client information"
+msgstr "未完成客户信息"
+
+msgid "Incomplete selection"
+msgstr "未完成选项"
+
+msgid "Increment"
+msgstr "递增"
+
+msgid "Indicate ticket source"
+msgstr "说明咨询来源"
+
+msgid "Indicate what to do with fetched emails"
+msgstr "说明获取的电子邮件处理步骤"
+
+msgid "Info"
+msgstr "信息"
+
+msgid "Information"
+msgstr "信息"
+
+msgid "Initial response for the ticket"
+msgstr "咨询初始回复"
+
+msgid "Install"
+msgstr "安装"
+
+msgid "Install Now"
+msgstr "立即安装"
+
+msgid "Install a new plugin"
+msgstr "安装新插件"
+
+msgid "Installation Guide"
+msgstr "安装指南"
+
+msgid "Installed"
+msgstr "已安装"
+
+msgid "Installed Language Packs"
+msgstr "已安装语言包"
+
+msgid "Installed Plugins"
+msgstr "安装插件"
+
+msgid "Installing osTicket %s"
+msgstr "正在安装 osTicket %s"
+
+msgid "Instance"
+msgstr "实例"
+
+msgid "Instance Name and Status"
+msgstr "实例名称和状态"
+
+msgid "Instance description and notes"
+msgstr "实例描述和笔记"
+
+msgid "Instances (%d)"
+msgstr "实例(%d)"
+
+msgid "Instructions"
+msgstr "说明"
+
+msgid "Internal"
+msgstr "内部"
+
+msgid "Internal Activity Alert"
+msgstr "内部活动警报"
+
+msgid "Internal Note"
+msgstr "内部通知"
+
+msgid "Internal Note details"
+msgstr "内部注释详情"
+
+msgid "Internal Notes"
+msgstr "内部通知"
+
+msgid "Internal error occurred"
+msgstr "出现内部错误"
+
+msgid "Internal list for email banning. Do not remove"
+msgstr "内部使用的受屏蔽email列表。不要删除。"
+
+msgid "Internal note <em>(expandable)</em>"
+msgstr "内部通知<em>（可扩展）</em>"
+
+msgid "Internal note posted successfully"
+msgstr "内部通知已发布成功"
+
+msgid "Internal notes viewable by all admins."
+msgstr "所有管理员可查看的内部通知。"
+
+msgid "Internal, Optional"
+msgstr "内部，可选项"
+
+msgid "Internal, Required"
+msgstr "内部，必选项"
+
+msgid "Interpreted as %s"
+msgstr "解释为 %s"
+
+msgid "Invalid"
+msgstr "无效"
+
+msgid "Invalid CSRF Token"
+msgstr "无效 CSRF 令牌"
+
+msgid "Invalid CSRF token [%1$s] on %2$s"
+msgstr "%2$s 上的无效 CSRF 令牌 [%1$s]"
+
+msgid "Invalid Credentials"
+msgstr "无效凭证"
+
+msgid "Invalid action"
+msgstr "无效动作"
+
+msgid "Invalid character in variable name. Please use letters and numbers only."
+msgstr "变量名称中的无效字符。请仅使用字母和数字。"
+
+msgid "Invalid check function: Must be callable"
+msgstr "无效检查函数：必须调用"
+
+msgid "Invalid current password!"
+msgstr "无效当前密码！"
+
+msgid "Invalid database port number"
+msgstr "无效数据库端口号"
+
+msgid "Invalid date format - must be MM/DD/YY"
+msgstr "无效日期格式，必须为年/月/日。"
+
+msgid "Invalid due date"
+msgstr "无效截止日期"
+
+msgid "Invalid image file type"
+msgstr "无效图像文件类型"
+
+msgid "Invalid input"
+msgstr "无效输入"
+
+msgid "Invalid login"
+msgstr "无效登录"
+
+msgid "Invalid match selection"
+msgstr "无效匹配选项"
+
+msgid "Invalid match type selection"
+msgstr "无效匹配类型选项"
+
+msgid "Invalid object: %s: Expected class"
+msgstr "无效对象：%s：预期类"
+
+msgid "Invalid or missing information"
+msgstr "无效信息或丢失信息"
+
+msgid "Invalid protocol"
+msgstr "无效协议"
+
+msgid "Invalid reset token"
+msgstr "无效重置令牌"
+
+msgid "Invalid reset token. Logout and try again"
+msgstr "无效重置令牌。注销并重试"
+
+msgid "Invalid source given - %s"
+msgstr "无效来源 - %s"
+
+msgid "Invalid template set specified"
+msgstr "指定模板设置无效"
+
+msgid "Invalid ticket origin given"
+msgstr "无效咨询来源"
+
+msgid "Invalid time span"
+msgstr "时间区间无效"
+
+msgid "Invalid user-id"
+msgstr "无效用户 ID"
+
+msgid "Invalid user-id given"
+msgstr "提供的用户 ID 无效"
+
+msgid "It appears as though %s is being used as a forwarded or fetched email account and is also being used as a user / system account. Please correct the loop or seek technical assistance."
+msgstr "貌似%已被设置为系统收发邮箱同时被用来作为用户或管理员账号，请调整设置或获取技术帮助"
+
+msgid "It's important to keep your osTicket installation up to date. Get announcements, security updates and alerts delivered directly to you!"
+msgstr "保持 osTicket 最新安装尤为重要。将公告、安全更新和警报直接发送给您！"
+
+msgid "Item Properties"
+msgstr "项目属性"
+
+msgid "Items (%d)"
+msgstr "项目(%d)"
+
+msgid "January"
+msgstr "一月"
+
+msgid "John Doe"
+msgstr "John Doe"
+
+msgid "July"
+msgstr "七月"
+
+msgid "June"
+msgstr "六月"
+
+msgid "Keep me Updated"
+msgstr "让我保持更新"
+
+msgid "Keywords — Optional"
+msgstr "可选关键字"
+
+msgid "Knowledge Base Settings and Options"
+msgstr "知识库设置和选项"
+
+msgid "Knowledge Base Status"
+msgstr "知识库状态"
+
+msgid "Knowledgebase"
+msgstr "知识库"
+
+msgid "Knowledgebase Article Content"
+msgstr "知识库文章内容"
+
+msgid "Knowledgebase Settings"
+msgstr "知识库设置"
+
+msgid "Label"
+msgstr "标签"
+
+msgid "Label is required for custom form fields"
+msgstr "自定义表单字段需要标签"
+
+msgid "Landing Page"
+msgstr "登陆页"
+
+msgid "Language"
+msgstr "语言"
+
+msgid "Language-Specific Attachments"
+msgstr "特定语言附件"
+
+msgid "Last"
+msgstr "姓氏"
+
+msgid "Last Login"
+msgstr "最后登录"
+
+msgid "Last Message"
+msgstr "最后消息"
+
+msgid "Last Month"
+msgstr "上个月"
+
+msgid "Last Name"
+msgstr "姓氏"
+
+msgid "Last Respondent"
+msgstr "最后回复人"
+
+msgid "Last Response"
+msgstr "最后回复"
+
+msgid "Last Update"
+msgstr "最近更新"
+
+msgid "Last Updated"
+msgstr "最近更新"
+
+msgid "Last Updated %s"
+msgstr "最后更新 %s"
+
+msgid "Last Year"
+msgstr "去年"
+
+msgid "Last month"
+msgstr "上个月"
+
+msgid "Last name is required"
+msgstr "需要姓氏"
+
+msgid "Last name required"
+msgstr "需要姓氏"
+
+msgid "Last, First"
+msgstr "名称，姓氏"
+
+msgid "Latest"
+msgstr "最新"
+
+msgid "Latest date selectable"
+msgstr "可选最新日期"
+
+msgid "Launching a new customer support platform can be a daunting task. Let us get you started! We provide professional support services to help get osTicket up and running smoothly for your organization."
+msgstr "推出一个新客户支持平台可能是一项艰巨的任务。让我们为您提供入门帮助！我们可为您提供专业支持服务以协助您的组织获得 osTicket 并顺利运行。"
+
+msgid "Leading text shown before a value is selected"
+msgstr "选择数值前显示重要文本"
+
+msgid "Learn More!"
+msgstr "了解更多！"
+
+msgid "Legacy"
+msgstr "遗留"
+
+msgid "Legal"
+msgstr "合法"
+
+msgid "Letter"
+msgstr "字母"
+
+msgid "Limit ticket access to ONLY assigned tickets"
+msgstr "限制工单访问仅仅分配的工单"
+
+msgid "Link to view the ticket"
+msgstr "链接并查看工单"
+
+msgid "List Name"
+msgstr "列出名称"
+
+msgid "List of all recipient names"
+msgstr "所有收件人名单"
+
+msgid "List of email addresses"
+msgstr "电子邮件地址列表"
+
+msgid "List of file names"
+msgstr "文件名列表"
+
+msgid "List of names"
+msgstr "姓名列表"
+
+msgid "List of names and email addresses"
+msgstr "姓名和电子邮件列表"
+
+msgid "Listing Type"
+msgstr "列表类型"
+
+msgid "Lists"
+msgstr "列表"
+
+msgid "Loading"
+msgstr "载入"
+
+msgid "Loading ..."
+msgstr "正在加载……"
+
+msgid "Locale Defaults"
+msgstr "语言环境默认值"
+
+msgid "Locale Defaults, 24-hour Time"
+msgstr "默认语言，24小时制"
+
+msgid "Localization"
+msgstr "本地化"
+
+msgid "Lock"
+msgstr "锁定"
+
+msgid "Lock Semantics"
+msgstr "锁定语义"
+
+msgid "Lock denied!"
+msgstr "锁定被拒绝！"
+
+msgid "Lock on activity"
+msgstr "锁定和活动"
+
+msgid "Lock on view"
+msgstr "锁定和视图"
+
+msgid "Locked"
+msgstr "已锁定"
+
+msgid "Locked (Administrative)"
+msgstr "已锁定（管理）"
+
+msgid "Locked (Pending Activation)"
+msgstr "已锁定（等待激活）"
+
+msgid "Locked staff won't be able to login to Staff Control Panel."
+msgstr "已锁定工作人员无法登录工作人员控制面板。"
+
+msgid "Log Date"
+msgstr "日志日期"
+
+msgid "Log In"
+msgstr "登录"
+
+msgid "Log Level"
+msgstr "日志等级"
+
+msgid "Log Out"
+msgstr "注销"
+
+msgid "Log Title"
+msgstr "日志标题"
+
+msgid "Log Type"
+msgstr "日志类型"
+
+msgid "Login Backdrop"
+msgstr "登录背景"
+
+msgid "Login With"
+msgstr "登录"
+
+msgid "Login via email"
+msgstr "通过电子邮件登录"
+
+msgid "Logos"
+msgstr "徽标"
+
+msgid "Long Answer"
+msgstr "冗长的回答"
+
+msgid "Longest Thread"
+msgstr "持续时间最长的帖子"
+
+msgid "Looking for your other tickets?"
+msgstr "正在查找其他咨询？"
+
+msgid "Lookup a user"
+msgstr "查找用户"
+
+msgid "Lookup or create a user"
+msgstr "查询或创建用户"
+
+msgid "Mail Fetch Error"
+msgstr "邮件获取出错"
+
+msgid "Mail Fetch Failure Alert"
+msgstr "邮件获取失败提醒"
+
+msgid "Mail Fetcher"
+msgstr "邮件获取程序"
+
+msgid "Mail fetcher cron call [%s]"
+msgstr "邮件获取程序自动计划任务调用 [%s]"
+
+msgid "Mailbox"
+msgstr "邮箱"
+
+msgid "Mailbox Setting"
+msgstr "邮箱设定"
+
+msgid "Mailer Error"
+msgstr "邮件程序错误"
+
+msgid "Mailer Warning"
+msgstr "邮差警告"
+
+msgid "Maintain access to current primary department"
+msgstr "维护当前部门的访问权限"
+
+msgid "Make Internal"
+msgstr "更改为内部"
+
+msgid "Make Public"
+msgstr "更改为公共"
+
+msgid "Make the title short and clear."
+msgstr "确保标题简短清晰。"
+
+msgid "Making fields <em>visible</em> allows agents and endusers to view and create information in this field."
+msgstr "使字段 <em>可见</em> 将允许代理和最终用户查看并填写字段内容。"
+
+msgid "Malformed UTF-8 characters, possibly incorrectly encoded"
+msgstr "畸形的 UTF-8 字符，编码可能不正确"
+
+msgid "Manage"
+msgstr "管理"
+
+msgid "Manage Access"
+msgstr "管理访问"
+
+msgid "Manage Account"
+msgstr "管理账户"
+
+msgid "Manage Account Access"
+msgstr "管理账户访问"
+
+msgid "Manage Agent"
+msgstr "管理代理"
+
+msgid "Manage Agents"
+msgstr "管理代理"
+
+msgid "Manage Collaborators"
+msgstr "管理合作伙伴"
+
+msgid "Manage Content"
+msgstr "管理内容"
+
+msgid "Manage FAQ Access"
+msgstr "管理FAQ权限"
+
+msgid "Manage Forms"
+msgstr "管理表单"
+
+msgid "Manage Options"
+msgstr "管理选项"
+
+msgid "Manage Organization"
+msgstr "管理组织"
+
+msgid "Manage Sequences"
+msgstr "管理序列"
+
+msgid "Manage User"
+msgstr "管理用户"
+
+msgid "Manage Your Profile Information"
+msgstr "管理您的个人设定信息"
+
+msgid "Manager"
+msgstr "管理者"
+
+msgid "Manual upgrade required (ajax failed)"
+msgstr "需要手动升级（ajax 已失败）"
+
+msgid "Manually"
+msgstr "手动"
+
+msgid "Manually Sorted"
+msgstr "手动排序"
+
+msgid "March"
+msgstr "三月"
+
+msgid "Mark as Answered"
+msgstr "标记为已解答"
+
+msgid "Mark as Overdue"
+msgstr "标记为过期"
+
+msgid "Mark as Unanswered"
+msgstr "标记为未解答"
+
+msgid "Marked overdue!"
+msgstr "已标记为过期！"
+
+msgid "Match All"
+msgstr "匹配所有"
+
+msgid "Match Any"
+msgstr "匹配任意"
+
+msgid "Matches Regex"
+msgstr "匹配正规表达式"
+
+msgid "Max Length"
+msgstr "最大长度"
+
+msgid "Max allowed: %d"
+msgstr "最大容许：%d"
+
+msgid "Max open tickets (%1$d) reached for %2$s"
+msgstr "%2$s 已达最大未完成咨询 (%1$d) 条数"
+
+msgid "Maximum <b>Open</b> Tickets"
+msgstr "最大<b>未完成</b>咨询数"
+
+msgid "Maximum File Size"
+msgstr "最大文件尺寸"
+
+msgid "Maximum Files"
+msgstr "最大文件数"
+
+msgid "Maximum Open Tickets Limit (%s)"
+msgstr "最大未完成咨询条数限制 (%s)"
+
+msgid "Maximum Page size"
+msgstr "最大页面大小"
+
+msgid "Maximum emails required"
+msgstr "需要最大电子邮件数"
+
+msgid "Maximum failed login attempts reached"
+msgstr "已达最大失败登录尝试次数"
+
+msgid "Maximum open tickets (%1$d) reached for %2$s"
+msgstr "%2$s 已达最大未完成咨询 (%1$d) 条数"
+
+msgid "Maximum open tickets reached for %s."
+msgstr "%s 已达最大未完成咨询条数。"
+
+msgid "Maximum stack depth exceeded"
+msgstr "已超过最大堆栈深度"
+
+msgid "May"
+msgstr "五月"
+
+msgid "Me"
+msgstr "我"
+
+msgid "Members"
+msgstr "成员"
+
+msgid "Merge"
+msgstr "合并"
+
+msgid "Message"
+msgstr "内容"
+
+msgid "Message Posted Successfully"
+msgstr "消息已成功发布"
+
+msgid "Message body"
+msgstr "消息正文"
+
+msgid "Message content"
+msgstr "消息内容"
+
+msgid "Message content is required"
+msgstr "需要消息内容"
+
+msgid "Message from the EndUser"
+msgstr "来自最终用户的消息"
+
+msgid "Message recipient"
+msgstr "消息收件人"
+
+msgid "Message required"
+msgstr "需要消息"
+
+msgid "Message shown to user if the input does not match the validator"
+msgstr "输入无法匹配验证人时显示给用户的消息"
+
+msgid "Message shown to user if the item entered is not in the list"
+msgstr "如果输入的项目不在列表中，则向用户显示消息"
+
+msgid "Migrate to osTicket %s"
+msgstr "移植至 osTicket %s"
+
+msgid "Minimum length"
+msgstr "最短长度"
+
+msgid "Minimum requirements not met!"
+msgstr "不符合最低要求！"
+
+msgid "Minimum requirements not met! Refer to Release Notes for more information"
+msgstr "不符合最低要求！参见发布通知获取更多信息"
+
+msgid "Miscellaneous"
+msgstr "其他"
+
+msgid "Missing or invalid data"
+msgstr "数据丢失或无效"
+
+msgid "Mobile Number"
+msgstr "手机号码"
+
+msgid "Mon-Fri"
+msgstr "周一 ～ 周五"
+
+msgid "Monday"
+msgstr "周一"
+
+msgid "Month"
+msgstr "月份"
+
+msgid "Monthly"
+msgstr "每月"
+
+msgid "More"
+msgstr "更多"
+
+msgid "Most Recently Closed"
+msgstr "最近关闭的"
+
+msgid "Most Recently Created"
+msgstr "最近创建的"
+
+msgid "Most Recently Updated"
+msgstr "最近更新的"
+
+msgid "Most hosts use 'localhost' for local database hostname. Check with your host if localhost fails. Default port set in php.ini is assumed."
+msgstr "大多数主机使用“本地主机”作为本地数据库主机名。如果本地主机故障，检查您的主机。php.ini 中的默认端口设置是假定的。"
+
+msgid "Move Child Tasks to Parent"
+msgstr "移动子工单到主工单"
+
+msgid "Move to folder"
+msgstr "移动至文件夹"
+
+msgid "Mr. First M. Last Sr."
+msgstr "（名称）先生 M.（姓氏）先生"
+
+msgid "Mr. Last"
+msgstr "（名称）先生"
+
+msgid "Multiselect"
+msgstr "多选"
+
+msgid "Must be in the future"
+msgstr "必须是将来的时间"
+
+msgid "Must be numeric value"
+msgstr "必须是数值"
+
+msgid "Must check at least one permission for the role"
+msgstr "必须选择至少一个角色"
+
+msgid "My Account Profile"
+msgstr "我的账户个人设定"
+
+msgid "My Location"
+msgstr "我的位置"
+
+msgid "My Name"
+msgstr "我的姓名"
+
+msgid "My Profile"
+msgstr "我的个人设定"
+
+msgid "My Signature"
+msgstr "我的签名"
+
+msgid "My Tasks"
+msgstr "我的任务"
+
+msgid "MySQL Database"
+msgstr "MySQL 数据库"
+
+msgid "MySQL Hostname"
+msgstr "MySQL 主机名"
+
+msgid "MySQL Password"
+msgstr "MySQL 密码"
+
+msgid "MySQL Table Prefix"
+msgstr "MySQL表前缀"
+
+msgid "MySQL Username"
+msgstr "MySQL 用户名"
+
+msgid "MySQL Version"
+msgstr "MySQL 版本"
+
+msgid "MySQL password associated with above user."
+msgstr "以上用户的相关 MySQL 密码"
+
+msgid "MySQLi extension for PHP"
+msgstr "MySQLi 扩展用于 PHP"
+
+msgid "Mystery Man"
+msgstr "神秘人"
+
+msgid "NO FAQs found"
+msgstr "未找到常见问题"
+
+msgid "Name"
+msgstr "名称"
+
+msgid "Name Expansion"
+msgstr "扩展名"
+
+msgid "Name Formatting"
+msgstr "姓名格式"
+
+msgid "Name Required"
+msgstr "需要名称"
+
+msgid "Name already exists"
+msgstr "名称已存在"
+
+msgid "Name already in use"
+msgstr "名称正在使用中"
+
+msgid "Name already in-use"
+msgstr "名称已占用"
+
+msgid "Name and Email"
+msgstr "名称和电子邮件"
+
+msgid "Name is required"
+msgstr "需要名称"
+
+msgid "Name is too short. 3 chars minimum"
+msgstr "名称过短，最少 3 个字符"
+
+msgid "Name of the database osTicket will use."
+msgstr "osTicket 将使用的数据库名。"
+
+msgid "Name of ticket owner"
+msgstr "工单所有者的名字"
+
+msgid "Name required"
+msgstr "需要名称"
+
+msgid "Need Help?"
+msgstr "需要帮助？"
+
+msgid "Never Purge Logs"
+msgstr "从不清除日志"
+
+msgid "New Activity Alert"
+msgstr "新活动通知"
+
+msgid "New Activity Notice"
+msgstr "新活动通知"
+
+msgid "New Internal Activity Alert"
+msgstr "新的内部活动警报"
+
+msgid "New Internal Note"
+msgstr "新的内部提醒"
+
+msgid "New Message"
+msgstr "新消息"
+
+msgid "New Message Alert"
+msgstr "新消息通知"
+
+msgid "New Message Auto-response"
+msgstr "新消息自动回复"
+
+msgid "New Password"
+msgstr "新密码"
+
+msgid "New Response"
+msgstr "新回复"
+
+msgid "New Sequence"
+msgstr "新序列"
+
+msgid "New Task"
+msgstr "新任务"
+
+msgid "New Task Alert"
+msgstr "新任务通知"
+
+msgid "New Ticket"
+msgstr "新咨询"
+
+msgid "New Ticket Alert"
+msgstr "新咨询通知"
+
+msgid "New Ticket Auto-reply"
+msgstr "新咨询自动回复"
+
+msgid "New Ticket Auto-response"
+msgstr "新咨询自动回复"
+
+msgid "New Ticket Notice"
+msgstr "新咨询通知"
+
+msgid "New Ticket Settings"
+msgstr "新咨询设置"
+
+msgid "New Ticket by Agent"
+msgstr "代理新咨询"
+
+msgid "New entries cannot be created unless all <em>required</em> fields have valid data."
+msgstr "无法创建新的条目，除非所有<em>必填</em> 字段中的内容有效。"
+
+msgid "New internal note posted"
+msgstr "有新的内部通知"
+
+msgid "New password MUST be different from the current password!"
+msgstr "新密码必须与当前密码不同！"
+
+msgid "New password is required"
+msgstr "需要新密码"
+
+msgid "New response posted"
+msgstr "有新的回复"
+
+msgid "New ticket options"
+msgstr "新咨询选项"
+
+msgid "New tickets from the email address will be auto-rejected."
+msgstr "将自动拒收此电子邮件地址中的新咨询。"
+
+msgid "New tickets from the email address will be automatically rejected."
+msgstr "将自动拒收电子邮件地址中的新咨询。"
+
+msgid "News &amp; Announcements"
+msgstr "新闻、&amp;公告"
+
+msgid "No"
+msgstr "否"
+
+msgid "No API keys found"
+msgstr "未找到 API 密钥"
+
+msgid "No FAQ categories found!"
+msgstr "未找到常见问题类别！"
+
+msgid "No SLA plans found"
+msgstr "未找到 SLA 计划"
+
+msgid "No agents available for assignment"
+msgstr "没有代理可以分配"
+
+msgid "No agents found!"
+msgstr "未找到代理！"
+
+msgid "No banned emails found!"
+msgstr "未找到已拦截的电子邮件！"
+
+msgid "No banned emails matching the query found!"
+msgstr "未找到匹配查询的已拦截电子邮件！"
+
+msgid "No canned responses"
+msgstr "无封装回复"
+
+msgid "No custom lists defined yet &mdash; %s add one %s!"
+msgstr "还未定义自定义列表 &mdash; %s 添加一个%s！"
+
+msgid "No departments found!"
+msgstr "未找到部门！"
+
+msgid "No emails found!"
+msgstr "未找到电子邮件！"
+
+msgid "No entries have been posted to this thread."
+msgstr "此帖子未提交任务信息"
+
+msgid "No errors"
+msgstr "无错误"
+
+msgid "No extra forms defined yet &mdash; %s add one! %s"
+msgstr "还未定义额外表单&mdash; %s 添加一个！%s"
+
+msgid "No fields selected for searching"
+msgstr "未指定查询字段"
+
+msgid "No fields set up"
+msgstr "无字段设置"
+
+msgid "No filters found"
+msgstr "未找到筛选"
+
+msgid "No help topics found"
+msgstr "未找到帮助主题"
+
+msgid "No limit"
+msgstr "无限制"
+
+msgid "No logs found"
+msgstr "未找到日志"
+
+msgid "No one (disable Alerts and Notices)"
+msgstr "没有人（禁用提醒和通知）"
+
+msgid "No organizations found!"
+msgstr "未找到组织！"
+
+msgid "No pages found!"
+msgstr "未找到页面！"
+
+msgid "No plugins installed yet &mdash; %s add one %s!"
+msgstr "还未安装插件&mdash; %s 添加一个%s！"
+
+msgid "No premade responses found!"
+msgstr "未找到预先回复！"
+
+msgid "No restrictions"
+msgstr "无限制"
+
+msgid "No roles defined yet &mdash; %s add one %s!"
+msgstr "尚未设定角色&mdash; %s添加一个 %s！"
+
+msgid "No such agent"
+msgstr "没有这个的代理"
+
+msgid "No such task"
+msgstr "没有这个任务"
+
+msgid "No such thread"
+msgstr "找不到贴子"
+
+msgid "No such ticket"
+msgstr "无此类咨询"
+
+msgid "No teams available for assignment"
+msgstr "没有团队可分配"
+
+msgid "No teams found!"
+msgstr "未找到团队！"
+
+msgid "No templates found!"
+msgstr "未找到模板！"
+
+msgid "No thanks."
+msgstr "不，谢谢。"
+
+msgid "No users found!"
+msgstr "未找到用户！"
+
+msgid "No, Cancel"
+msgstr "不，取消"
+
+msgid "None"
+msgstr "无"
+
+msgid "None (Disable Logger)"
+msgstr "无（禁用日志记录器）"
+
+msgid "None: Use PHP mail function"
+msgstr "无：使用 PHP 邮件函数"
+
+msgid "Not Equal"
+msgstr "不等同"
+
+msgid "Not all selected items were updated"
+msgstr "不是所有被选中的项目被更新了"
+
+msgid "Not currently translated"
+msgstr "当前没有翻译"
+
+msgid "Not yet registered?"
+msgstr "还没有注册吗？"
+
+msgid "Note content is required"
+msgstr "需要通知内容"
+
+msgid "Note details"
+msgstr "通知详细信息"
+
+msgid "Note posted successfully"
+msgstr "备注发布成功"
+
+msgid "Note title - summary of the note (optional)"
+msgstr "通知标题，通知概要（可选项）"
+
+msgid "Notes"
+msgstr "通知"
+
+msgid "Notes (%d)"
+msgstr "通知 (%d)"
+
+msgid "Notes about the canned response."
+msgstr "封装回复相关通知"
+
+msgid "Nothing to do! System already upgraded to <b>%s</b> with no pending patches to apply."
+msgstr "无需执行任何操作！系统已升级至<b>%s</b>，且无需应用待定补丁。"
+
+msgid "Nothing to do! System already upgraded to the current version"
+msgstr "无需执行任何操作！系统已升级至当前版本"
+
+msgid "Notice sent to the user."
+msgstr "发送至用户的通知。"
+
+msgid "Notice sent to user, if enabled, on new ticket created by an agent on their behalf (e.g phone calls)."
+msgstr "启用此功能，代理将以其自身名义（例如，电话）在创建新咨询时发送通知至用户。"
+
+msgid "November"
+msgstr "十一月"
+
+msgid "Number"
+msgstr "编号"
+
+msgid "Numeric value required (in hours)"
+msgstr "需要数值（以小时为计量单位）"
+
+msgid "OK"
+msgstr "确定"
+
+msgid "October"
+msgstr "十月"
+
+msgid "Offline"
+msgstr "离线"
+
+msgid "Offline Page"
+msgstr "离线页"
+
+msgid "On the"
+msgstr "在"
+
+msgid "Once again, thank you for choosing osTicket as your new customer support platform! "
+msgstr "再次感谢您选择 osTicket 作为您的新客户支持平台！"
+
+msgid "Once again, thank you for choosing osTicket."
+msgstr "再次感谢您选择 osTicket。"
+
+msgid "One of my teams"
+msgstr "本团队成员之一"
+
+msgid "One or more Tickets selected is part of a merge. Merged Tickets cannot be %s."
+msgstr "所选的一个或多个工单是合并的一部分。合并工单不能为 %s。"
+
+msgid "One or more of the %s is in-use and CANNOT be disabled/deleted."
+msgstr "正在使用一个或多个 %s，无法禁用/删除。"
+
+msgid "One user"
+msgid_plural "%d users"
+msgstr[0] "一名用户\n%d 名用户"
+
+msgid "Online"
+msgstr "在线"
+
+msgid "Only open tickets can be assigned"
+msgstr "仅可分配未完成的咨询"
+
+msgid "Oops"
+msgstr "糟糕"
+
+msgid "Open"
+msgstr "打开"
+
+msgid "Open Tasks"
+msgstr "新建任务"
+
+msgid "Open Tickets"
+msgstr "未完成咨询"
+
+msgid "Open a New Task"
+msgstr "新建任务"
+
+msgid "Open a New Ticket"
+msgstr "新建工单"
+
+msgid "Open tickets: %d"
+msgstr "未完成咨询：%d"
+
+msgid "Opened"
+msgstr "已打开"
+
+msgid "Optional"
+msgstr "可选项"
+
+msgid "Optional internal note (recommended on assignment)"
+msgstr "内部通知（可选项），推荐用于分配"
+
+msgid "Optional reason for deleting %s"
+msgstr "删除 %s 的可选原因"
+
+msgid "Optional reason for status change (internal note)"
+msgstr "内部通知状态更改原因（可选项）"
+
+msgid "Optional reason for the assignment"
+msgstr "可选的认领原因"
+
+msgid "Optional reason for the claim"
+msgstr "可选的认领原因"
+
+msgid "Optional reason for the deletion"
+msgstr "可选的删除原因"
+
+msgid "Optional reason for the transfer"
+msgstr "移交原因 [可选]"
+
+msgid "Optional response to the above issue."
+msgstr "回复上述问题（可选项）。"
+
+msgid "Optional signature used on outgoing emails."
+msgstr "用于发送电子邮件的可选签名。"
+
+msgid "Optionally select a leader for the team"
+msgstr "为团队选择个负责人（可选）"
+
+msgid "Optionally, choose acceptable file types."
+msgstr "选择可接受文件类型（可选）。"
+
+msgid "Optionally, enter comma-separated list of additional file types, by extension. (e.g .doc, .pdf)."
+msgstr "输入其他文件类型扩展名以逗号分隔的列表（例如，.doc，.pdf）（可选）。"
+
+msgid "Optionally, this field can prevent closing a thread until it has valid data."
+msgstr "可选的，由于字段内容无效无法关闭帖子。"
+
+msgid "Options"
+msgstr "选项"
+
+msgid "Order"
+msgstr "顺序"
+
+msgid "Order required"
+msgstr "需要排序"
+
+msgid "Organization"
+msgstr "组织"
+
+msgid "Organization Account Manager"
+msgstr "组织账户管理者"
+
+msgid "Organization Data"
+msgstr "组织数据"
+
+msgid "Organization ID Required"
+msgstr "请输入组织ID"
+
+msgid "Organization ID must be specified for import"
+msgstr "必须指定组织 ID 以进行导入"
+
+msgid "Organization Lookup"
+msgstr "查找组织"
+
+msgid "Organization Members"
+msgstr "组织成员"
+
+msgid "Organization Not Found"
+msgstr "没有找到该组织"
+
+msgid "Organization for %s"
+msgstr "%s 组织"
+
+msgid "Organization with the same name already exists"
+msgstr "已存在相同名称的组织"
+
+msgid "Organizations"
+msgstr "组织"
+
+msgid "Original"
+msgstr "初始的"
+
+msgid "Original Message"
+msgstr "原始消息"
+
+msgid "Original Thread Entry"
+msgstr "初始线程条目"
+
+msgid "Oscar's A-Team"
+msgstr "奥斯卡A团队"
+
+msgid "Other"
+msgstr "其他"
+
+msgid "Other Languages"
+msgstr "其他语言"
+
+msgid "Other Resources"
+msgstr "其他资源"
+
+msgid "Other Variables"
+msgstr "其他变量"
+
+msgid "Outgoing"
+msgstr "发送"
+
+msgid "Outgoing Email"
+msgstr "发送电子邮件"
+
+msgid "Outgoing Email Settings"
+msgstr "发送电子邮件设置"
+
+msgid "Outgoing response"
+msgstr "发送回复"
+
+msgid "Overdue"
+msgstr "过期"
+
+msgid "Overdue Task Alert"
+msgstr "过期任务提醒"
+
+msgid "Overdue Tasks"
+msgstr "过期的任务"
+
+msgid "Overdue Ticket Alert"
+msgstr "过期咨询提醒"
+
+msgid "Overlimit Notice"
+msgstr "超限通知"
+
+msgid "PHP Extensions"
+msgstr "PHP 扩展"
+
+msgid "PHP Settings"
+msgstr "PHP 设置"
+
+msgid "PHP Version"
+msgstr "PHP 版本"
+
+msgid "PNG support is required for Image Captcha"
+msgstr "图像 Captcha 需要 PNG 支持"
+
+msgid "POP mail servers do not support folders"
+msgstr "POP邮件服务器不支持文件夹"
+
+msgid "PS"
+msgstr "PS"
+
+msgid "Padding Character"
+msgstr "填充字符"
+
+msgid "Page"
+msgstr "页面"
+
+msgid "Page Content"
+msgstr "页面内容"
+
+msgid "Page Not Found"
+msgstr "未找到页面"
+
+msgid "Page body is required"
+msgstr "需要页面正文"
+
+msgid "Page information"
+msgstr "页面信息"
+
+msgid "Page is in-use!"
+msgstr "页面正在使用中！"
+
+msgid "Pages"
+msgstr "页面"
+
+msgid "Paper Size"
+msgstr "纸张大小"
+
+msgid "Paper size used when printing tickets to PDF"
+msgstr "打印咨询至 PDF 时使用的页面大小"
+
+msgid "Parameter count does not match query"
+msgstr "参数计数不匹配查询"
+
+msgid "Parent"
+msgstr "主"
+
+msgid "Parent Topic"
+msgstr "父主题"
+
+msgid "Parent filter ID required"
+msgstr "需要父筛选 ID"
+
+msgid "Participants: Send new activity notice"
+msgstr "参与者：发送新活动通知"
+
+msgid "Password"
+msgstr "密码"
+
+msgid "Password Change"
+msgstr "密码更改"
+
+msgid "Password Reset Email"
+msgstr "密码重置电子邮件"
+
+msgid "Password Reset Required"
+msgstr "需要重置密码"
+
+msgid "Password change required to continue"
+msgstr "更改密码方可继续"
+
+msgid "Password is too long"
+msgstr "密码过长"
+
+msgid "Password must be at least 6 characters"
+msgstr "密码必须至少包含 6 个字符"
+
+msgid "Password required"
+msgstr "需要密码"
+
+msgid "Password reset is not enabled for your account. Contact your administrator"
+msgstr "您的帐户未启用密码重置。联系您的管理员。"
+
+msgid "Password resets are disabled"
+msgstr "密码重置已禁用"
+
+msgid "Password update failed:"
+msgstr "密码更新失败："
+
+msgid "Passwords do not match"
+msgstr "密码不匹配"
+
+msgid "Patch %s applied successfully"
+msgstr "补丁 %s 已成功应用"
+
+msgid "Permission Denied. You are not allowed to assign/claim tickets."
+msgstr "权限被拒绝。您未被允许分配/投诉咨询。"
+
+msgid "Permission Denied. You are not allowed to ban emails"
+msgstr "权限被拒绝。您未被允许拦截电子邮件"
+
+msgid "Permission Denied. You are not allowed to edit tickets"
+msgstr "权限被拒绝。您未被允许编辑咨询"
+
+msgid "Permission Denied. You are not allowed to flag tickets overdue"
+msgstr "权限被拒绝。您未被允许旗标咨询为过期"
+
+msgid "Permission Denied. You are not allowed to remove emails from banlist."
+msgstr "权限被拒绝。您未被允许删除拦截列表中的电子邮件。"
+
+msgid "Permission denied"
+msgstr "拒绝请求"
+
+msgid "Permissions"
+msgstr "权限"
+
+msgid "Personal name"
+msgstr "个人姓名"
+
+msgid "Phone"
+msgstr "电话"
+
+msgid "Phone Number"
+msgstr "手机号码"
+
+msgid "Phone number of ticket owner"
+msgstr "工单所有者手机号"
+
+msgid "Phone number | ext"
+msgstr "电话号码 | 分机"
+
+msgid "Placeholder"
+msgstr "占位符"
+
+msgid "Please Confirm"
+msgstr "请确认"
+
+msgid "Please Confirm Email Address Page"
+msgstr "请确认电子邮件地址页面"
+
+msgid "Please Wait!"
+msgstr "请稍候！"
+
+msgid "Please change permission of config file (%1$s) to remove write access. e.g <i>chmod 644 %2$s</i>"
+msgstr "请更改配置文件 (%1$s) 权限以删除写入权限。例如，<i>chmod 644 %2$s</i>"
+
+msgid "Please confirm to continue."
+msgstr "请确认以继续。"
+
+msgid "Please consider turning off register globals if possible"
+msgstr "如有可能，请关闭注册为全局变量。"
+
+msgid "Please don't cancel or close the browser. Any errors at this stage will be fatal."
+msgstr "请不要取消或关闭浏览器。此阶段的任何错误都是致命的。"
+
+msgid "Please enter your username or email"
+msgstr "请输入您的用户名或电子邮件"
+
+msgid "Please fill in the form below to open a new ticket."
+msgstr "请填写以下表单以打开新咨询。"
+
+msgid "Please fill out the information below to continue your osTicket installation. All fields are required."
+msgstr "请填写以下信息以继续 osTicket 安装。需要所有字段。"
+
+msgid "Please follow the instructions below to give read and write access to the web server user."
+msgstr "请遵循以下说明，给予网页服务器用户读取和写入权限。"
+
+msgid "Please make at least {0} selections. {1} checked so far."
+msgstr "请选择至少 {0} 选项。目前已有 {1} 项已勾选。 "
+
+msgid "Please manually check the Fetch Folder"
+msgstr "请核对收件箱名称在邮箱是否存在"
+
+msgid "Please note that non-base variables depend on the context of use. Visit osTicket Wiki for up to date documentation."
+msgstr "请注意，非基变量取决于使用内容。访问 osTicket 维基百科获取最新文档。"
+
+msgid "Please note that updates will be reflected system-wide."
+msgstr "请注意，将在全系统范围内反映更新。"
+
+msgid "Please note the error(s), if any, when %1$s seeking help %2$s."
+msgstr "%1$s 寻求 %2$s 帮助时，请注意错误（如有）。"
+
+msgid "Please provide your email address and a ticket number."
+msgstr "请提供您的电子邮件地址和咨询编号。"
+
+msgid "Please re-enter the text again"
+msgstr "请再次重新输入文本"
+
+msgid "Please refer to %s for more information about changes and/or new features."
+msgstr "请参见 %s 获取关于更改和/或新功能的更多信息。"
+
+msgid "Please refer to the %1$s Upgrade Guide %2$s for more information."
+msgstr "请参见%1$s升级指南%2$s获取更多信息。"
+
+msgid "Please remove {0} selection(s)."
+msgstr "请删除 {0} 选项。"
+
+msgid "Please rename config file include/%s to include/ost-config.php to avoid possible conflicts"
+msgstr "请重命名配置文件 include/%s 为  include/ost-config.php 以避免可能的冲突。"
+
+msgid "Please try again!"
+msgstr "请重试"
+
+msgid "Please wait... it will take a second!"
+msgstr "请稍候...它将需要一点时间 ！"
+
+msgid "Please wait... while we install your new support ticket system!"
+msgstr "请等待……正在安装您的新支持咨询系统！"
+
+msgid "Please wait... while we upgrade your osTicket installation!"
+msgstr "请等待……我们正在升级您的 osTicket 安装！"
+
+msgid "Plugin"
+msgstr "插件"
+
+msgid "Plugin Information"
+msgstr "插件信息"
+
+msgid "Plugin Instance"
+msgstr "插件实例"
+
+msgid "Plugin Instances"
+msgstr "插件实例集"
+
+msgid "Plugin Name"
+msgstr "插件名称"
+
+msgid "Plugin Requires"
+msgstr "需要插件"
+
+msgid "Plugin Settings"
+msgstr "插件设置"
+
+msgid "Plugin description and instructions"
+msgstr "插件描述和建议"
+
+msgid "Plugins"
+msgstr "插件"
+
+msgid "Plural Name"
+msgstr "复数名称"
+
+msgid "Port Number"
+msgstr "端口号"
+
+msgid "Port required"
+msgstr "需要端口"
+
+msgid "Post Internal Note"
+msgstr "发布内部通知"
+
+msgid "Post Note"
+msgstr "发布通知"
+
+msgid "Post Reply"
+msgstr "发布回复"
+
+msgid "Post Update"
+msgstr "最近更新"
+
+msgid "Post a Reply"
+msgstr "发布回复"
+
+msgid "Post-Install Setup"
+msgstr "安装后设置"
+
+msgid "Post-upgrade"
+msgstr "升级后"
+
+msgid "Poster"
+msgstr "公告"
+
+msgid "Powered by"
+msgstr "由提供"
+
+msgid "Preferences"
+msgstr "用户偏好设置"
+
+msgid "Preferred Language"
+msgstr "首选语言"
+
+msgid "Preferred Locale"
+msgstr "本地偏好"
+
+msgid "Prefix already in-use"
+msgstr "前缀已在使用中"
+
+msgid "Premade"
+msgstr "预制"
+
+msgid "Premade Replies"
+msgstr "预先回复"
+
+msgid "Prerequisites"
+msgstr "前提条件"
+
+msgid "Preview Task"
+msgstr "预览任务"
+
+msgid "Preview Ticket"
+msgstr "预览咨询"
+
+msgid "Primary Contacts"
+msgstr "主要联系人"
+
+msgid "Primary Department"
+msgstr "主要部门"
+
+msgid "Primary Language"
+msgstr "主要语言"
+
+msgid "Primary Role"
+msgstr "主要角色"
+
+msgid "Primary contacts see all tickets"
+msgstr "主要联系人可见所有票"
+
+msgid "Print"
+msgstr "打印"
+
+msgid "Print <b>Internal</b> Notes/Comments"
+msgstr "打印<b>内部</b>通知/评论"
+
+msgid "Print Notes"
+msgstr "打印通知"
+
+msgid "Priority"
+msgstr "优先级"
+
+msgid "Priority Level"
+msgstr "优先级等级"
+
+msgid "Private"
+msgstr "私有"
+
+msgid "Private — Only agents can register users"
+msgstr "私有 — 仅代理可注册用户"
+
+msgid "Private/Internal"
+msgstr "私有/内部"
+
+msgid "Profile"
+msgstr "个人设定"
+
+msgid "Profile preferences and settings"
+msgstr "个人偏好和设置"
+
+msgid "Profile update error."
+msgstr "配置信息更新出错！"
+
+msgid "Profile updated successfully"
+msgstr "个人设定已更新成功"
+
+msgid "Prompt"
+msgstr "提示"
+
+msgid "Properties"
+msgstr "属性"
+
+msgid "Protocol"
+msgstr "协议"
+
+msgid "Public"
+msgstr "公共"
+
+msgid "Public URL"
+msgstr "公共 URL"
+
+msgid "Public — Anyone can register"
+msgstr "公共 — 所有人均可注册"
+
+msgid "Published"
+msgstr "已发布"
+
+msgid "Purge Logs"
+msgstr "清除日志"
+
+msgid "Query argument is required"
+msgstr "需要查询参数"
+
+msgid "Query returned 0 results."
+msgstr "查询返回 0 个结果。"
+
+msgid "Query token not found"
+msgstr "未找到查询令牌"
+
+msgid "QuerySet is read-only"
+msgstr "查询集是只读属性"
+
+msgid "Question"
+msgstr "问题"
+
+msgid "Question already exists"
+msgstr "问题已存在"
+
+msgid "Question required"
+msgstr "需要问题"
+
+msgid "Random"
+msgstr "随机"
+
+msgid "Raw Email Headers"
+msgstr "原始邮件头"
+
+msgid "Re-enter your username or email"
+msgstr "重新输入您的用户名或电子邮件"
+
+msgid "Reason for editing the task (optional)"
+msgstr "编辑项目的原因（可选）"
+
+msgid "Reassign"
+msgstr "重新分配"
+
+msgid "Received From: %1$s <%2$s>"
+msgstr "收到来自: %1$s <%2$s>"
+
+msgid "Recipient"
+msgstr "收件人"
+
+msgid "Recipients"
+msgstr "收件人"
+
+msgid "Recommended"
+msgstr "推荐"
+
+msgid "Refer to %1$s Upgrade Guide %2$s for the latest tips"
+msgstr "参见%1$s升级指南%2$s获取最新提示"
+
+msgid "Refer to the %s Installation Guide %s on the wiki for more information."
+msgstr "参见维基百科的 %s 安装指南 %s获取更多信息。 "
+
+msgid "Refresh"
+msgstr "刷新"
+
+msgid "Refresh Token"
+msgstr "更新令牌"
+
+msgid "Refresh the current page to restore and continue your draft."
+msgstr "刷新当前页面以恢复并继续编辑您的草稿。"
+
+msgid "Regex compile error: (#%s)"
+msgstr "正规表达式编译错误：(#%s)"
+
+msgid "Register"
+msgstr "注册"
+
+msgid "Register: %s"
+msgstr "注册：%s"
+
+msgid "Registered"
+msgstr "已注册"
+
+msgid "Registration Method"
+msgstr "注册方式"
+
+msgid "Registration Required"
+msgstr "需要注册"
+
+msgid "Regular Expression"
+msgstr "正规表达式"
+
+msgid "Reject Ticket"
+msgstr "拒绝咨询"
+
+msgid "Related Resources"
+msgstr "相关资源"
+
+msgid "Related Tickets"
+msgstr "相关咨询"
+
+msgid "Relative Time"
+msgstr "相对时间"
+
+msgid "Release (unassign) Ticket"
+msgstr "释放（未分配）咨询"
+
+msgid "Release Notes"
+msgstr "发布通知"
+
+msgid "Relevance"
+msgstr "有关的"
+
+msgid "Reload"
+msgstr "重新加载"
+
+msgid "Remember to back up your osTicket database"
+msgstr "记住备份您的 osTicket 数据库"
+
+msgid "Remote Mailbox"
+msgstr "远程邮件夹"
+
+msgid "Remove"
+msgstr "删除"
+
+msgid "Remove Existing Data?"
+msgstr "是否删除现有数据？"
+
+msgid "Remove all data entered for <u> %s </u>?"
+msgstr "是否删除输入用于 <u> %s </u> 的所有数据？"
+
+msgid "Rename file <b>include/settings.php</b> to <b>include/ost-config.php</b> and click continue below."
+msgstr "重命名文件<b>include/settings.php</b>为<b>include/ost-config.php</b>并点击下方继续。"
+
+msgid "Rename the sample file <b>include/ost-sampleconfig.php</b> to <b>ost-config.php</b> and click continue below."
+msgstr "重命名示例文件 <b>include/ost-sampleconfig.php</b>  为 <b>ost-config.php</b> 并点击下方继续。"
+
+msgid "Renew"
+msgstr "更新"
+
+msgid "Reopen"
+msgstr "重新开启"
+
+msgid "Reopen Auto Assignment"
+msgstr "在安排人员时重开"
+
+msgid "Reopen Count"
+msgstr "重开咨询数"
+
+msgid "Reopen Date"
+msgstr "重开日期"
+
+msgid "Reopen Status"
+msgstr "重新打开状态"
+
+msgid "Reopen Task #%s"
+msgstr "重新开启任务 #%s"
+
+msgid "Reopened"
+msgstr "重新开启"
+
+msgid "Reopened by <b>{somebody}</b> {timestamp}"
+msgstr "被 <b>{somebody}</b> {timestamp} 重新打开"
+
+msgid "Repeats"
+msgstr "重复"
+
+msgid "Reply"
+msgstr "回复"
+
+msgid "Reply Separator Tag"
+msgstr "回复分隔符标记"
+
+msgid "Reply posted successfully"
+msgstr "回复已成功发布"
+
+msgid "Reply separator is required to strip quoted reply."
+msgstr "条状引用回复需要回复分隔符。"
+
+msgid "Reply-To Email"
+msgstr "回复电子邮件"
+
+msgid "Reply-To Name"
+msgstr "回复名称"
+
+msgid "Report timeframe"
+msgstr "报表时段"
+
+msgid "Request failed - retry again!"
+msgstr "请求已失败，请重试！"
+
+msgid "Require Client Login"
+msgstr "需要客户登陆"
+
+msgid "Require email verification on \"Check Ticket Status\" page"
+msgstr "需要“检查咨询状态”页的电子邮件验证"
+
+msgid "Require entry to close a thread"
+msgstr "需要有效的条目才可关闭帖子"
+
+msgid "Require password change at next login"
+msgstr "下次登陆时需要更改密码"
+
+msgid "Require password change on login"
+msgstr "登录时需要更改密码"
+
+msgid "Require registration and login to create tickets"
+msgstr "需要注册并登录创建咨询"
+
+msgid "Required"
+msgstr "必选项"
+
+msgid "Required for Agents"
+msgstr "代理必选项"
+
+msgid "Required for EndUsers"
+msgstr "终端用户必选项"
+
+msgid "Required for mail fetching"
+msgstr "需要用于获取电子邮件"
+
+msgid "Required to close a thread"
+msgstr "需要关闭一个帖子"
+
+msgid "Required to close ticket"
+msgstr "需要关闭一个咨询"
+
+msgid "Resend"
+msgstr "重新发送"
+
+msgid "Resend Entry"
+msgstr "重发"
+
+msgid "Resent"
+msgstr "重新发送"
+
+msgid "Reset"
+msgstr "重置​​​"
+
+msgid "Reset Access"
+msgstr "复位权限"
+
+msgid "Reset Agent Permissions"
+msgstr "重设代理人密码"
+
+msgid "Reset Changes"
+msgstr "重置更改"
+
+msgid "Reset Permissions"
+msgstr "复位权限"
+
+msgid "Reset Token Expiration"
+msgstr "重置令牌过期"
+
+msgid "Reset link used by the password reset feature"
+msgstr "供密码重置功能使用的重置链接"
+
+msgid "Resource Owner"
+msgstr "拥有者"
+
+msgid "Resource Owner Required"
+msgstr "需要拥有则者"
+
+msgid "Response"
+msgstr "回复"
+
+msgid "Response Time"
+msgstr "响应时间"
+
+msgid "Response content is required"
+msgstr "需要回复内容"
+
+msgid "Response required"
+msgstr "需要回复"
+
+msgid "Response text is required"
+msgstr "需要回复文本"
+
+msgid "Response/Reply Template"
+msgstr "回复模板"
+
+msgid "Restore your previous version from backup and try again or %1$s seek help %2$s."
+msgstr "从备份中还原以前的版本并重试或%1$s寻求帮助%2$s。"
+
+msgid "Restrict by File Type"
+msgstr "文件类型限制"
+
+msgid "Retype Password"
+msgstr "重新输入密码"
+
+msgid "Retype admin's password. Must match."
+msgstr "再次输入管理员密码。必须匹配。"
+
+msgid "Role"
+msgstr "角色"
+
+msgid "Role for primary department is required"
+msgstr "必须为主要部门指定角色"
+
+msgid "Role updated successfully"
+msgstr "角色已更新成功"
+
+msgid "Roles"
+msgstr "角色"
+
+msgid "Roles are used to define agents' permissions"
+msgstr "角色是用于设定代理的权限"
+
+msgid "Rules"
+msgstr "规则"
+
+msgid "Rules Matching Criteria"
+msgstr "规则匹配条件"
+
+msgid "Rules are applied based on the criteria."
+msgstr "根据条件应用规则。"
+
+msgid "SLA"
+msgstr "SLA"
+
+msgid "SLA Plan"
+msgstr "SLA 计划"
+
+msgid "SLA can be overridden on ticket transfer or help topic change"
+msgstr "可覆盖咨询传输或帮助主题更改相关 SLA "
+
+msgid "SMTP"
+msgstr "SMTP"
+
+msgid "SMTP Settings"
+msgstr "SMTP 设置"
+
+msgid "SQL errors"
+msgstr "SQL 错误"
+
+msgid "SYSTEM"
+msgstr "系统"
+
+msgid "SYSTEM (Auto Assignment)"
+msgstr "系统（自动分配）"
+
+msgid "SYSTEM (Canned Reply)"
+msgstr "系统（封装回复）"
+
+msgid "SYSTEM BAN LIST filter is <b>DISABLED</b>"
+msgstr "系统拦截列表筛选<b>已禁用</b>"
+
+msgid "Same as"
+msgstr "同于"
+
+msgid "Sat-Sun"
+msgstr "周六 ～ 周日"
+
+msgid "Saturday"
+msgstr "周六"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Save Changes"
+msgstr "保存更改"
+
+msgid "Save and Resend"
+msgstr "保存&重发"
+
+msgid "Saving"
+msgstr "保存中"
+
+msgid "Schema"
+msgstr "架构"
+
+msgid "Schema Signature"
+msgstr "架构签名"
+
+msgid "Search"
+msgstr "搜索"
+
+msgid "Search Results"
+msgstr "搜索结果"
+
+msgid "Search by email, phone or name"
+msgstr "按电子邮件、电话或名称搜索"
+
+msgid "Search existing organizations or add a new one."
+msgstr "搜索现有组织或添加新组织。"
+
+msgid "Search existing users or add a new user."
+msgstr "搜索现有用户或添加新用户。"
+
+msgid "Search existing users."
+msgstr "搜索已有用户"
+
+msgid "Search items"
+msgstr "搜索项目"
+
+msgid "Search our knowledge base"
+msgstr "搜索知识库"
+
+msgid "Second"
+msgstr "第二"
+
+msgid "Secondary Languages"
+msgstr "第二语言"
+
+msgid "Section Break"
+msgstr "分节符"
+
+msgid "Security Alerts"
+msgstr "安全提醒"
+
+msgid "See all tickets in search results, regardless of access"
+msgstr "在返回结果中查看所有咨询"
+
+msgid "Select"
+msgstr "选择"
+
+msgid "Select Action"
+msgstr "选择动作"
+
+msgid "Select Agent"
+msgstr "选择代理"
+
+msgid "Select Authentication"
+msgstr "选择认证方式"
+
+msgid "Select Contacts"
+msgstr "选择联系人"
+
+msgid "Select Day of the Week"
+msgstr "选定的一周中的某天"
+
+msgid "Select Default Department"
+msgstr "选择默认部门"
+
+msgid "Select Default Email Template Set"
+msgstr "选择默认电子邮件模板设置"
+
+msgid "Select Department"
+msgstr "选择部门"
+
+msgid "Select FAQ Category"
+msgstr "选择常见问题类别"
+
+msgid "Select FROM Email"
+msgstr "选择来源电子邮件"
+
+msgid "Select Help Topic"
+msgstr "选择帮助主题"
+
+msgid "Select Landing Page"
+msgstr "选择登陆页"
+
+msgid "Select Offline Page"
+msgstr "选择离线页"
+
+msgid "Select One"
+msgstr "选择一项"
+
+msgid "Select Organization"
+msgstr "选择组织"
+
+msgid "Select Page Type"
+msgstr "选择页面类型"
+
+msgid "Select Print Paper Size"
+msgstr "选择打印纸张大小"
+
+msgid "Select Role"
+msgstr "选择角色"
+
+msgid "Select Source"
+msgstr "选择来源"
+
+msgid "Select Storage Backend"
+msgstr "选定文件存储"
+
+msgid "Select Team"
+msgstr "选择团队"
+
+msgid "Select Thank-You Page"
+msgstr "选择感谢页"
+
+msgid "Select Type"
+msgstr "选择类型"
+
+msgid "Select User"
+msgstr "选择用户"
+
+msgid "Select a Channel"
+msgstr "选择渠道"
+
+msgid "Select a Default"
+msgstr "选择默认"
+
+msgid "Select a Help Topic"
+msgstr "选择一个帮助主题"
+
+msgid "Select a Language"
+msgstr "选择语言"
+
+msgid "Select a Team"
+msgstr "选取一个团队"
+
+msgid "Select a canned response"
+msgstr "选择封装回复"
+
+msgid "Select a department"
+msgstr "选择部门"
+
+msgid "Select a valid SLA"
+msgstr "选择有效 SLA"
+
+msgid "Select a valid role"
+msgstr "选择一个有效的角色"
+
+msgid "Select a value from the list"
+msgstr "选择列表中的值"
+
+msgid "Select an Action"
+msgstr "选取一个动作"
+
+msgid "Select an Agent"
+msgstr "选取一个代理"
+
+msgid "Select an Agent OR a Team"
+msgstr "选择代理或团队"
+
+msgid "Select an agent or team from the list"
+msgstr "选择列表中的代理或团队"
+
+msgid "Select from email address"
+msgstr "从电子邮件地址中选择"
+
+msgid "Select protocol"
+msgstr "选择协议"
+
+msgid "Select recipient(s)"
+msgstr "选择收件人"
+
+msgid "Selected date is earlier than permitted"
+msgstr "所选日期早于允许日期"
+
+msgid "Selected date is later than permitted"
+msgstr "所选日期晚于允许日期"
+
+msgid "Selection required"
+msgstr "需要选项"
+
+msgid "Send Activation Email"
+msgstr "发送激活电子邮件"
+
+msgid "Send Email"
+msgstr "发送电子邮件"
+
+msgid "Send Message"
+msgstr "发送消息"
+
+msgid "Send Password Reset Email"
+msgstr "发送密码重置电子邮件"
+
+msgid "Send a welcome email with login information"
+msgstr "发送带有登陆信息的欢迎邮件"
+
+msgid "Send account activation email to %s."
+msgstr "发送账户激活电子邮件至 %s。"
+
+msgid "Send an Email"
+msgstr "发送电子邮件"
+
+msgid "Send the agent a password reset email"
+msgstr "发送密码重置邮件给此代理"
+
+msgid "Separate Threads"
+msgstr "单独线程"
+
+msgid "September"
+msgstr "九月"
+
+msgid "Sequence"
+msgstr "序列"
+
+msgid "Server Information"
+msgstr "服务器信息"
+
+msgid "Server configuration error"
+msgstr "服务器配置错误"
+
+msgid "Service Level Agreement"
+msgstr "服务等级协议"
+
+msgid "Service Level Agreements"
+msgstr "服务等级协议"
+
+msgid "Service Time"
+msgstr "服务时间"
+
+msgid "Services"
+msgstr "服务"
+
+msgid "Session timed out due to inactivity"
+msgstr "由于闲置导致会话超时"
+
+msgid "Set"
+msgstr "设置"
+
+msgid "Set Agent Password"
+msgstr "设置代理人密码"
+
+msgid "Set Department"
+msgstr "设置部门"
+
+msgid "Set Help Topic"
+msgstr "设置帮助主题"
+
+msgid "Set Password"
+msgstr "设置密码"
+
+msgid "Set Priority"
+msgstr "设置优先级"
+
+msgid "Set SLA Plan"
+msgstr "设置SLA计划"
+
+msgid "Set Ticket Status"
+msgstr "设置工单状态"
+
+msgid "Setting default timezone is highly recommended"
+msgstr "强烈推荐时区默认设置"
+
+msgid "Settings"
+msgstr "设置"
+
+msgid "Short Answer"
+msgstr "简答"
+
+msgid "Short descriptive name."
+msgstr "简短的描述性名称。"
+
+msgid "Show Avatars"
+msgstr "显示头像"
+
+msgid "Show Avatars on thread view."
+msgstr "线程视图显示头像"
+
+msgid "Show Images"
+msgstr "显示图像"
+
+msgid "Show all tickets"
+msgstr "显示所有咨询"
+
+msgid "Show date/time relative to user's timezone"
+msgstr "显示用户时区相关日期/时间"
+
+msgid "Show time selection with date picker"
+msgstr "使用日期选择器显示时间选项"
+
+msgid "Showing"
+msgstr "正在显示"
+
+msgid "Sign In"
+msgstr "登录"
+
+msgid "Sign Out"
+msgstr "注销"
+
+msgid "Sign-In Page"
+msgstr "登录页面"
+
+msgid "Sign-in Login Banner"
+msgstr "登录标语"
+
+msgid "Signature"
+msgstr "签名"
+
+msgid "Signature is made available as a choice, on ticket reply."
+msgstr "咨询回复可选择使用签名。"
+
+msgid "Site Pages"
+msgstr "网站页"
+
+msgid "Size"
+msgstr "尺寸"
+
+msgid "Size and maximum uploads setting mainly apply to web tickets."
+msgstr "尺寸和最大上传设置主要适用于网页咨询。"
+
+msgid "Small"
+msgstr "小"
+
+msgid "Solution"
+msgstr "解决方案"
+
+msgid "Someone else could be working on the same ticket."
+msgstr "其他人可以在同一个工单上工作"
+
+msgid "Something went wrong"
+msgstr "出现错误"
+
+msgid "Sort"
+msgstr "整理"
+
+msgid "Sort Order"
+msgstr "排序顺序"
+
+msgid "Sort the forms on this ticket by click and dragging on them. Use the box below the forms list to add new forms to the ticket."
+msgstr "通过点击和拖动对此咨询上的表单排序。使用表单列表下的方框以添加新表单至咨询。"
+
+msgid "Sorting Mode"
+msgstr "分页模式"
+
+msgid "Source"
+msgstr "来源"
+
+msgid "Space Used"
+msgstr "使用的空间"
+
+msgid "Space for Attachments"
+msgstr "附件空间"
+
+msgid "Staff Control Panel"
+msgstr "工作人员控制面板"
+
+msgid "Stale Tasks"
+msgstr "过期项目"
+
+msgid "Start"
+msgstr "开始"
+
+msgid "Start Upgrade Now"
+msgstr "现在开始升级"
+
+msgid "Start writing your response here. Use canned responses from the drop-down above"
+msgstr "在此处开始回复。使用上述下拉列表中的封装回复"
+
+msgid "Start writing your update here."
+msgstr "在这里开始编写更新。"
+
+msgid "Starts With"
+msgstr "开始于"
+
+msgid "Starts at"
+msgstr "开始于"
+
+msgid "Starts on"
+msgstr "开始于"
+
+msgid "State"
+msgstr "状态"
+
+msgid "State name (e.g. open or closed)"
+msgstr "状态名称 (例如，打开 或 关闭)"
+
+msgid "Statistics"
+msgstr "统计"
+
+msgid "Statistics of tickets organized by department, help topic, and agent."
+msgstr "部门、帮助主题和代理组织咨询统计。"
+
+msgid "Stats"
+msgstr "统计"
+
+msgid "Status"
+msgstr "状态"
+
+msgid "Status Changed"
+msgstr "状态已更改"
+
+msgid "Status and Settings"
+msgstr "状态与设定"
+
+msgid "Status changed to %s"
+msgstr "状态变更为 %s"
+
+msgid "Status label"
+msgstr "状态标签"
+
+msgid "Status selection required"
+msgstr "必须选取状态"
+
+msgid "Stay up to date"
+msgstr "保持最新"
+
+msgid "Still busy... smile #"
+msgstr "正忙……（笑 ）#"
+
+msgid "Stock Templates"
+msgstr "库存模板"
+
+msgid "Store Attachments"
+msgstr "存储附件"
+
+msgid "Strict Matching"
+msgstr "严格匹配"
+
+msgid "Strict Mime Type Check"
+msgstr "严格文件头检查"
+
+msgid "Strip Quoted Reply"
+msgstr "条状引用回复"
+
+msgid "Subject"
+msgstr "主题"
+
+msgid "Subject required"
+msgstr "需要主题"
+
+msgid "Subject, if any"
+msgstr "主题或其他"
+
+msgid "Submit"
+msgstr "提交"
+
+msgid "Submitter of the thread item"
+msgstr "帖子的提交者"
+
+msgid "Submitter: Send receipt confirmation"
+msgstr "提交人：发送接收确认"
+
+msgid "Successfully Updated Credentials."
+msgstr "更新凭证成功"
+
+msgid "Successfully activated %s"
+msgstr "已成功激活 %s"
+
+msgid "Successfully added %s"
+msgstr "已成功添加 %s"
+
+msgid "Successfully added %s."
+msgstr "已成功添加 %s"
+
+msgid "Successfully changed status of %1$s to %2$s"
+msgstr "已成功更改 %1$s 至 %2$s 的状态"
+
+msgid "Successfully deleted %s."
+msgstr "已成功删除 %s。"
+
+msgid "Successfully disabled %s"
+msgstr "已成功禁用 %s"
+
+msgid "Successfully enabled %s"
+msgstr "已经成功启用 %s"
+
+msgid "Successfully imported %1$d %2$s"
+msgstr "已成功导入 %1$d %2$s"
+
+msgid "Successfully installed %s"
+msgstr "已成功安装 %s"
+
+msgid "Successfully made %s PRIVATE"
+msgstr "成功更改 %s 为私有"
+
+msgid "Successfully made %s PUBLIC"
+msgstr "已成功更改 %s 为公共"
+
+msgid "Successfully managed selected end users"
+msgstr "被选中的用户成功被管理了"
+
+msgid "Successfully managed selected organizations"
+msgstr "被选中的组织成功管理了"
+
+msgid "Successfully published %s"
+msgstr "已成功发布 %s"
+
+msgid "Successfully removed %s."
+msgstr "已成功移除 %s。"
+
+msgid "Successfully set sorting configuration"
+msgstr "成功设置分类配置"
+
+msgid "Successfully unpublished %s"
+msgstr "已成功取消发布 %s"
+
+msgid "Successfully updated %s"
+msgstr "已成功更新 %s"
+
+msgid "Successfully updated %s."
+msgstr "已成功更新 %s"
+
+msgid "Summary of the category."
+msgstr "类别摘要。"
+
+msgid "Sunday"
+msgstr "周日"
+
+msgid "Support Center"
+msgstr "支持中心"
+
+msgid "Support Center Home"
+msgstr "支持中心主页"
+
+msgid "Support Ticket System"
+msgstr "支持咨询系统"
+
+msgid "Support Ticket System Offline"
+msgstr "支持咨询系统离线"
+
+msgid "Support ticket request created"
+msgstr "已创建支持咨询请求"
+
+msgid "Supported Variables"
+msgstr "已支持的变量"
+
+msgid "Syntax error, malformed JSON"
+msgstr "语法错误，畸形的 JSON"
+
+msgid "System"
+msgstr "系统"
+
+msgid "System Alerts"
+msgstr "系统提醒"
+
+msgid "System Default"
+msgstr "系统默认"
+
+msgid "System Default Backdrop"
+msgstr "系统默认背景"
+
+msgid "System Default Logo"
+msgstr "系统默认徽标"
+
+msgid "System Emails"
+msgstr "系统电子邮件"
+
+msgid "System Errors"
+msgstr "系统错误"
+
+msgid "System Languages"
+msgstr "系统语言"
+
+msgid "System Logs"
+msgstr "系统日志"
+
+msgid "System Management Templates"
+msgstr "系统管理模板"
+
+msgid "System Offline"
+msgstr "系统离线"
+
+msgid "System Settings"
+msgstr "系统设置"
+
+msgid "System Settings and Preferences"
+msgstr "系统设置和偏好"
+
+msgid "System admin email is required"
+msgstr "需要系统管理员电子邮件"
+
+msgid "System ban list is empty."
+msgstr "系统拦截列表已清空。"
+
+msgid "System default department cannot be private"
+msgstr "系统默认部门无法设为私有"
+
+msgid "System is set to offline mode"
+msgstr "系统已设为离线模式"
+
+msgid "System upgrade is pending"
+msgstr "系统升级正在等待处理"
+
+msgid "System-wide default ticket settings and options."
+msgstr "全系统默认咨询设置和选项。"
+
+msgid "Table prefix required"
+msgstr "需要表前缀"
+
+msgid "Target"
+msgstr "目标"
+
+msgid "Target Channel"
+msgstr "目标渠道"
+
+msgid "Target required"
+msgstr "需要目标"
+
+msgid "Task"
+msgstr "任务"
+
+msgid "Task #%1$s deleted by %2$s"
+msgstr "任务 #%1$s 被 %2$s 删除"
+
+msgid "Task #%s"
+msgstr "项目 #%s"
+
+msgid "Task #%s deleted"
+msgstr "任务 #%s 已删除"
+
+msgid "Task #%s: %s"
+msgstr "任务#%s: %s"
+
+msgid "Task #%s: %s %s"
+msgstr "任务 #%s: %s %s"
+
+msgid "Task Assignment Alert"
+msgstr "任务分配提醒"
+
+msgid "Task Attachment Settings"
+msgstr "任务附件设置"
+
+msgid "Task Email Templates"
+msgstr "任务电子邮件模板"
+
+msgid "Task Information"
+msgstr "项目信息"
+
+msgid "Task Number"
+msgstr "任务编号"
+
+msgid "Task Queue"
+msgstr "任务队列"
+
+msgid "Task Settings and Options"
+msgstr "任务选项和设置"
+
+msgid "Task Summary"
+msgstr "任务统计"
+
+msgid "Task Thread"
+msgstr "任务帖子"
+
+msgid "Task Transfer Alert"
+msgstr "任务移交提醒"
+
+msgid "Task Visibility & Assignment"
+msgstr "任务可见性&分配"
+
+msgid "Task already in the department"
+msgstr "任务已在部门中"
+
+msgid "Task assigned to %s"
+msgstr "任务分配至 %s"
+
+msgid "Task doesn't have any collaborators."
+msgstr "项目没有任何合作者。"
+
+msgid "Task reopened"
+msgstr "重开的任务"
+
+msgid "Tasks"
+msgstr "任务"
+
+msgid "Team"
+msgstr "团队"
+
+msgid "Team Assigned"
+msgstr "团队已分配"
+
+msgid "Team Information"
+msgstr "团队信息"
+
+msgid "Team Lead"
+msgstr "团队主管"
+
+msgid "Team Members"
+msgstr "团队成员"
+
+msgid "Team Name"
+msgstr "团队名称"
+
+msgid "Team does not have members"
+msgstr "团队无任何成员"
+
+msgid "Team is disabled"
+msgstr "团队已禁用"
+
+msgid "Team name already exists"
+msgstr "团队名称已存在"
+
+msgid "Team name is required"
+msgstr "需要团队名称"
+
+msgid "Teams"
+msgstr "团队"
+
+msgid "Teams (%d)"
+msgstr "团队 (%d)"
+
+msgid "Template Fetch Error"
+msgstr "模板获取错误"
+
+msgid "Template Set"
+msgstr "模板集合"
+
+msgid "Template Set To Clone"
+msgstr "要复制的模板集合"
+
+msgid "Template information"
+msgstr "模板信息"
+
+msgid "Template name already exists"
+msgstr "模板名称已存在"
+
+msgid "Template used on ticket response/reply"
+msgstr "用于咨询回复的模板"
+
+msgid "Template used to notify collaborators on task activity."
+msgstr "用于通知任务活动合作伙伴的模板"
+
+msgid "Template used to notify collaborators on ticket activity (e.g CC on reply)"
+msgstr "用于通知咨询活动合作伙伴的模板（例如，回复抄送）"
+
+msgid "Templates"
+msgstr "模板"
+
+msgid "Temporary Password"
+msgstr "临时密码"
+
+msgid "Term too short!"
+msgstr "期限过短！"
+
+msgid "Test Outgoing Email"
+msgstr "测试发送邮件"
+
+msgid "Test email sent successfully to <%s>"
+msgstr "测试电子邮件已成功发送至 <%s>"
+
+msgid "Text"
+msgstr "文本"
+
+msgid "Text Input"
+msgstr "文字输入"
+
+msgid "Text shown in before any input from the user"
+msgstr "用户中输入任何内容前显示的文本"
+
+msgid "Text shown inline with the widget"
+msgstr "小部件内嵌显示文本"
+
+msgid "Thank You for Choosing osTicket!"
+msgstr "感谢您选 osTicket！"
+
+msgid "Thank you for being a loyal osTicket user!"
+msgstr "感谢您始终选择 osTicket！"
+
+msgid "Thank you for taking the time to upgrade your osTicket intallation!"
+msgstr "感谢您花时间升级 osTicket 安装！"
+
+msgid "Thank you!"
+msgstr "谢谢！"
+
+msgid "Thank-You Page"
+msgstr "感谢页"
+
+msgid "Thanks for registering for an account."
+msgstr "感谢您注册账户。"
+
+msgid "The \"file_uploads\" directive is disabled in php.ini"
+msgstr "在 php.ini 中禁用”file_uploads“指令"
+
+msgid "The %s task reports there is work to do"
+msgstr "%s 任务报告还需后续工作"
+
+msgid "The GD extension is required"
+msgstr "需要 GD 扩展"
+
+msgid "The MySQL user must have full rights to the database."
+msgstr "MySQL 用户必须拥有数据库的所有权限。"
+
+msgid "The URL of your helpdesk, its name, and the default system email address"
+msgstr "帮助中心 URL、名称以及默认系统电子邮件地址"
+
+msgid "The installer will guide you every step of the way in the installation process. You're minutes away from your awesome customer support system!"
+msgstr "安装程序将引导您按照安装过程的每一步进行安装。只需片刻，即可畅享超凡客户支持系统！"
+
+msgid "The issue summary must be a field that supports user input, such as short answer"
+msgstr "问题摘要必须为支持用户输入的字段，如简答"
+
+msgid "The lock you hold on this ticket will expire soon. Would you like to renew the lock?"
+msgstr "您持有的这张票的锁定即将到期。您想继续锁定吗？"
+
+msgid "The name of your support system e.g [Company Name] Support"
+msgstr "支持系统名称，例如，[公司名称] 支持中心"
+
+msgid "The order of thread entries"
+msgstr "帖子的顺序"
+
+msgid "The originator of this extension cannot be verified"
+msgstr "无法验证此扩展发起人"
+
+msgid "The search did not match any FAQs."
+msgstr "搜索并未匹配任何常见问题。"
+
+msgid "The upgrade wizard will guide you every step of the way in the upgrade process. While we try to ensure that the upgrade process is straightforward and painless, we can't guarantee it will be the case for every user."
+msgstr "升级向导将引导您按照升级过程的每一步进行升级。我们尽量确保升级过程简单易懂，但众口难调，无法保证每位用户都能享受如此体验。"
+
+msgid "The upgrade wizard will now attempt to upgrade your database and core settings!"
+msgstr "升级向导现将尝试升级您的数据库和核心设置！"
+
+msgid "The upgrader does NOT support upgrading from the current patch [%s]!"
+msgstr "升级程序无法支持当前补丁 [%s] 的更新！"
+
+msgid "The upgrader does NOT support upgrading from the current vesion!"
+msgstr "升级程序无法支持当前版本的升级！"
+
+msgid "Their Signature"
+msgstr "签名"
+
+msgid "There are no tasks matching your criteria."
+msgstr "没有匹配您查询条件的任务。"
+
+msgid "These attachments are always available, regardless of the language in which the article is rendered"
+msgstr "这些附件不论文章语言都会显示"
+
+msgid "These attachments are only available when article is rendered in one of the following languages."
+msgstr "附件只显示在以下语言的文章里。"
+
+msgid "These items are necessary in order to install and use osTicket."
+msgstr "要安装并使用 osTicket，这些事项极有必要。"
+
+msgid "These items are necessary in order to run the latest version of osTicket."
+msgstr "要安装并使用最新版 osTicket，这些事项极有必要。"
+
+msgid "Third"
+msgstr "第三"
+
+msgid "This Month"
+msgstr "本月"
+
+msgid "This Quarter"
+msgstr "本季度"
+
+msgid "This Week"
+msgstr "本周"
+
+msgid "This Year"
+msgstr "今年"
+
+msgid "This can be selected when replying to a thread"
+msgstr "当回复一条提问可选择"
+
+msgid "This category does not have any FAQs."
+msgstr "此类没有出现任何常见问题。"
+
+msgid "This content is translatable"
+msgstr "此内容可以翻译"
+
+msgid "This could be connection issues related to the mail server. Next delayed login attempt in aprox. %d minutes"
+msgstr "这是邮件服务器相关的连接问题。约 %d 分钟后进行下一个延迟的登录尝试"
+
+msgid "This department is for internal use"
+msgstr "该部门供内部使用"
+
+msgid "This field can be disabled which will remove it from the form for new entries, but will preserve the data on all current entries."
+msgstr "此字段可以禁用。此字段将在新的表单中被移除，但是所有输入框的内容会被保留。"
+
+msgid "This help desk is for use by authorized users only"
+msgstr "此帮助中心仅可供授权用户使用"
+
+msgid "This is a required field"
+msgstr "必填字段"
+
+msgid "This organization doesn't have any users yet"
+msgstr "此组织还未拥有用户"
+
+msgid "This osTicket version is no longer supported. Please consider upgrading"
+msgstr "此版本 osTicket 不再支持运维。请考虑升级"
+
+msgid "This task"
+msgstr "这个任务"
+
+msgid "This ticket"
+msgstr "这条工单"
+
+msgid "This type of file is not allowed"
+msgstr "不允许使用此文件类型"
+
+msgid "This will sign you in to view your ticket."
+msgstr "这将帮助您注册并查看咨询。"
+
+msgid "Thread (%d)"
+msgstr "线程 (%d)"
+
+msgid "Thread + Internal Notes"
+msgstr "线程和内部通知"
+
+msgid "Thread Count"
+msgstr "线程计数"
+
+msgid "Thread Entry"
+msgstr "线程条目"
+
+msgid "Thread Entry expansions"
+msgstr "线程入口扩展"
+
+msgid "Thread View Order"
+msgstr "帖子的视图排序"
+
+msgid "Thread doesn't have any collaborators."
+msgstr "帖子不包括任何合作伙伴。"
+
+msgid "Thursday"
+msgstr "周四"
+
+msgid "Ticket"
+msgstr "咨询"
+
+msgid "Ticket #"
+msgstr "咨询 #"
+
+msgid "Ticket #%1$s deleted by %2$s"
+msgstr "咨询 #%1$s 已由 %2$s 删除"
+
+msgid "Ticket #%1$s: %2$s"
+msgstr "工单号 %1$s: %2$s"
+
+msgid "Ticket #%s"
+msgstr "咨询 #%s"
+
+msgid "Ticket #%s deleted"
+msgstr "咨询 #%s 已被删除"
+
+msgid "Ticket #%s: %s"
+msgstr "咨询 #%s：%s"
+
+msgid "Ticket Activity"
+msgstr "工单活动"
+
+msgid "Ticket Agent Email Templates"
+msgstr "咨询代理电子邮件模板"
+
+msgid "Ticket Assigned to %s"
+msgstr "咨询已分配至 %s"
+
+msgid "Ticket Assignment"
+msgstr "咨询分配"
+
+msgid "Ticket Assignment Alert"
+msgstr "咨询分配提醒"
+
+msgid "Ticket Attachment Settings"
+msgstr "工单附件设置"
+
+msgid "Ticket Data"
+msgstr "咨询数据"
+
+msgid "Ticket End-User Email Templates"
+msgstr "咨询终端用户电子邮件模板"
+
+msgid "Ticket Filter"
+msgstr "咨询筛选"
+
+msgid "Ticket Filters"
+msgstr "咨询筛选"
+
+msgid "Ticket ID"
+msgstr "咨询 ID"
+
+msgid "Ticket Information"
+msgstr "咨询信息"
+
+msgid "Ticket Information and Options"
+msgstr "咨询信息和选项"
+
+msgid "Ticket Marked Overdue"
+msgstr "咨询标记为过期"
+
+msgid "Ticket Notice"
+msgstr "咨询通知"
+
+msgid "Ticket Number"
+msgstr "咨询编号"
+
+msgid "Ticket Number Format"
+msgstr "咨询编号格式"
+
+msgid "Ticket Overdue Alerts"
+msgstr "咨询过期提醒"
+
+msgid "Ticket Owner"
+msgstr "咨询所有人"
+
+msgid "Ticket Print Options"
+msgstr "咨询打印选项"
+
+msgid "Ticket Queue"
+msgstr "咨询队列"
+
+msgid "Ticket Settings and Options"
+msgstr "咨询设置和选项"
+
+msgid "Ticket Sharing"
+msgstr "分享工单"
+
+msgid "Ticket Source"
+msgstr "咨询来源"
+
+msgid "Ticket State"
+msgstr "咨询状态"
+
+msgid "Ticket Status"
+msgstr "咨询状态"
+
+msgid "Ticket Submitter"
+msgstr "咨询提交人"
+
+msgid "Ticket Summary"
+msgstr "咨询摘要"
+
+msgid "Ticket Thread"
+msgstr "咨询线程"
+
+msgid "Ticket Thread (%d)"
+msgstr "咨询线程 (%d)"
+
+msgid "Ticket Thread expansions"
+msgstr "扩展开工单"
+
+msgid "Ticket Transfer Alert"
+msgstr "咨询变更时通知"
+
+msgid "Ticket Updated"
+msgstr "咨询已更新"
+
+msgid "Ticket Variables"
+msgstr "咨询变量"
+
+msgid "Ticket already set to %s status"
+msgstr "咨询已设置为 %s 状态"
+
+msgid "Ticket claimed by %s"
+msgstr "%s 投诉咨询"
+
+msgid "Ticket created successfully"
+msgstr "咨询已创建成功"
+
+msgid "Ticket denied"
+msgstr "咨询被拒绝"
+
+msgid "Ticket denied - %s"
+msgstr "咨询被拒绝 - %s"
+
+msgid "Ticket doesn't have any collaborators."
+msgstr "咨询不包括任何合作伙伴。"
+
+msgid "Ticket flagged as overdue by %s"
+msgstr "%s 已旗标咨询为过期"
+
+msgid "Ticket is already assigned to %s"
+msgstr "咨询已分配至 %s"
+
+msgid "Ticket is assigned to %s"
+msgstr "资源已分配至 %s"
+
+msgid "Ticket is locked by %s"
+msgstr "咨询由 %s 锁定"
+
+msgid "Ticket is not assigned!"
+msgstr "咨询未分配！"
+
+msgid "Ticket is now assigned to you!"
+msgstr "咨询现已分配至您！"
+
+msgid "Ticket ownership changed to %s"
+msgstr "问题所有权更改为%s"
+
+msgid "Ticket rejected (%s) (unregistered client)"
+msgstr "咨询被拒绝 (%s)（未注册客户） "
+
+msgid "Ticket rejected (%s) by filter \"%s\""
+msgstr "筛选“%s”已拒绝咨询 (%s)"
+
+msgid "Ticket updated successfully"
+msgstr "咨询已更新成功"
+
+msgid "Ticket variables are only supported in thank-you pages."
+msgstr "工单变量只在谢谢页面支持"
+
+msgid "Ticket will be reopened on message post"
+msgstr "消息发布后，将重新打开咨询"
+
+msgid "Tickets"
+msgstr "咨询"
+
+msgid "Tickets (%d)"
+msgstr "咨询 (%d)"
+
+msgid "Tickets <b>(%d)</b>"
+msgstr "咨询 <b>(%d)</b>"
+
+msgid "Tickets are marked overdue on grace period violation."
+msgstr "超出宽限期时标记咨询为过期。"
+
+msgid "Tickets page refresh rate in minutes."
+msgstr "（咨询页面刷新率，以分钟为计量单位。）"
+
+msgid "Time"
+msgstr "时间"
+
+msgid "Time Format"
+msgstr "时间格式"
+
+msgid "Time Zone"
+msgstr "时区"
+
+msgid "Time format is required"
+msgstr "需要时间格式"
+
+msgid "Time is based on your time\n                        zone"
+msgstr "基于你时区的时间"
+
+msgid "Time is based on your time zone"
+msgstr "根据您的时区设置时间"
+
+msgid "Time of last update"
+msgstr "最后一次更新时间"
+
+msgid "Timeline Diagnostics"
+msgstr "时间轴诊断"
+
+msgid "Timeout"
+msgstr "超时"
+
+msgid "Timezone"
+msgstr "时区"
+
+msgid "Timezone Aware"
+msgstr "时区识别"
+
+msgid "Title"
+msgstr "标题"
+
+msgid "Title already exists"
+msgstr "标题已存在"
+
+msgid "Title is required"
+msgstr "需要标题"
+
+msgid "Title is too short. 3 chars minimum"
+msgstr "标题过短，最少 3 个字符"
+
+msgid "Title required"
+msgstr "需要标题"
+
+msgid "To"
+msgstr "至"
+
+msgid "To add a plugin into the system, download and place the plugin into the <code>include/plugins</code> folder. Once in the plugin is in the <code>plugins/</code> folder, it will be shown in the list below."
+msgstr "要在系统中添加插件，下载并将插件放入<code>包括/插件</code>文件夹。将插件放入<code>插件/</code>文件夹后，将显示在以下列表中。"
+
+msgid "To avoid possible conflicts, please take a minute to rename configuration file as shown below."
+msgstr "要避免冲突可能，如下所示，请花一分钟以重命名配置文件。"
+
+msgid "To best assist you, we request that you be specific and detailed"
+msgstr "要为您提供最优帮助，我们要求您指定并详细说明"
+
+msgid "To better serve you, we encourage our clients to register for an account and verify the email address we have on record."
+msgstr "为了提供更好的服务，我们鼓励客户注册账户，并验证记录的电子邮件地址。"
+
+msgid "To edit or add new pages go to %s Manage &gt; Site Pages %s"
+msgstr "要编辑或新增页面，前往%s管理&gt;网站页面%s"
+
+msgid "To import items with properties, use the Upload tab."
+msgstr "要导入具有属性的项目，请使用“上传”选项卡。"
+
+msgid "To import more other fields, use the Upload tab."
+msgstr "要导入更多其他字段，请使用上传选项卡。"
+
+msgid "Today"
+msgstr "今天"
+
+msgid "Toggle"
+msgstr "触发"
+
+msgid "Toggle Opacity"
+msgstr "切换不透明度"
+
+msgid "Token"
+msgstr "令牌"
+
+msgid "Token Deleted Successfully."
+msgstr "令牌删除成功"
+
+msgid "Token Information"
+msgstr "令牌信息"
+
+msgid "Tomorrow"
+msgstr "明天"
+
+msgid "Top-Level Department"
+msgstr "顶级部门"
+
+msgid "Top-Level Topic"
+msgstr "置顶主题"
+
+msgid "Topic"
+msgstr "主题"
+
+msgid "Topic already exists"
+msgstr "主题已存在"
+
+msgid "Topic is too short. Five characters minimum"
+msgstr "主题过短。最少包括 5 个字符"
+
+msgid "Topics"
+msgstr "主题"
+
+msgid "Transfer"
+msgstr "传输"
+
+msgid "Transfer Tasks"
+msgstr "移交任务"
+
+msgid "Transient"
+msgstr "瞬态"
+
+msgid "Translate"
+msgstr "翻译"
+
+msgid "Trying to remove end users from an unknown organization"
+msgstr "尝试删除未知组织的终端用户"
+
+msgid "Tuesday"
+msgstr "周二"
+
+msgid "Type"
+msgstr "类型"
+
+msgid "Type is required"
+msgstr "需要类型"
+
+msgid "Type must be of %s to clone this Schedule"
+msgstr " %s 才能复制该日程"
+
+msgid "Type of recent activity"
+msgstr "最近活动的类型"
+
+msgid "Typeahead"
+msgstr "预输入"
+
+msgid "Typeahead will work better for large lists"
+msgstr "预输入在大规模列表中作用更佳"
+
+msgid "URL not supported"
+msgstr "不支持 URL"
+
+msgid "Unable to %1$s %2$s"
+msgstr "无法%1$s %2$s"
+
+msgid "Unable to activate %s"
+msgstr "无法激活 %s"
+
+msgid "Unable to add %s."
+msgstr "无法添加 %s。"
+
+msgid "Unable to add %s. Correct error(s) below and try again."
+msgstr "无法添加 %s。修正以下错误并重试。"
+
+msgid "Unable to add email recipient"
+msgstr "无法添加收件人"
+
+msgid "Unable to add the email to banlist"
+msgstr "无法添加电子邮件至拦截列表"
+
+msgid "Unable to add user to organization."
+msgstr "无法添加用户至组织。"
+
+msgid "Unable to assign %s"
+msgstr "无法分配%s"
+
+msgid "Unable to assign task"
+msgstr "无法分配任务"
+
+msgid "Unable to assign ticket"
+msgstr "不能分配工作票"
+
+msgid "Unable to change status for %s"
+msgstr "无法更改 %s 状态"
+
+msgid "Unable to change status of %1$s"
+msgstr "无法变更%1$s的状态"
+
+msgid "Unable to change status of the task"
+msgstr "无法调整任务的状态"
+
+msgid "Unable to claim task"
+msgstr "无法认领任务"
+
+msgid "Unable to claim ticket"
+msgstr "无法认领工单"
+
+msgid "Unable to commit %s. Check validation errors"
+msgstr "无法提交 %s。检查验证错误"
+
+msgid "Unable to connect to MySQL server: %s"
+msgstr "无法连接至 MySQL 服务器：%s"
+
+msgid "Unable to create %s."
+msgstr "无法创建 %s。"
+
+msgid "Unable to create a ticket."
+msgstr "无法创建工单"
+
+msgid "Unable to create admin user (#6)"
+msgstr "无法创建管理员用户 (#6)"
+
+msgid "Unable to create config settings"
+msgstr "无法创建配置设置"
+
+msgid "Unable to create local account. See messages below"
+msgstr "无法创建当地账户。查看以下消息"
+
+msgid "Unable to create new ticket"
+msgstr "无法创建工单"
+
+msgid "Unable to create organization."
+msgstr "无法创建组织。"
+
+msgid "Unable to create the database."
+msgstr "无法创建数据库。"
+
+msgid "Unable to create the ticket."
+msgstr "无法创建工单。"
+
+msgid "Unable to delete %s."
+msgstr "无法删除 %s。"
+
+msgid "Unable to delete %s. They may be in use."
+msgstr "无法删除%s。可能正在使用。"
+
+msgid "Unable to delete task"
+msgstr "无法删除任务"
+
+msgid "Unable to disable %s"
+msgstr "无法禁用 %s"
+
+msgid "Unable to email via SMTP"
+msgstr "无法通过 SMTP 发送邮件"
+
+msgid "Unable to email via Sendmail"
+msgstr "无法通过Sendmail发送邮件"
+
+msgid "Unable to enable %s"
+msgstr "无法启用 %s"
+
+msgid "Unable to fetch \"%1$s\" template - id #%d"
+msgstr "无法获取 \"%1$s\" 模板—ID #%d"
+
+msgid "Unable to find user in directory"
+msgstr "无法在目录中查找用户"
+
+msgid "Unable to import (%s): %s"
+msgstr "无法导入 (%s): %s"
+
+msgid "Unable to import item: %s"
+msgstr "无法导入项目: %s"
+
+msgid "Unable to import user: %s"
+msgstr "无法导入用户：%s"
+
+msgid "Unable to lock the ticket."
+msgstr "无法锁住工单。"
+
+msgid "Unable to make %s PRIVATE"
+msgstr "无法更改 %s 为私有"
+
+msgid "Unable to make %s PUBLIC."
+msgstr "无法更改 %s 为公共。"
+
+msgid "Unable to make %s private. Possibly already private!"
+msgstr "无法更改 %s 为私有。可能其已标记为私有！"
+
+msgid "Unable to manage any of the selected end users"
+msgstr "被选中的用户不能够被管理"
+
+msgid "Unable to manage any of the selected organizations"
+msgstr "不能够管理选中的组织"
+
+msgid "Unable to open config file for writing. Permission denied! (#3)"
+msgstr "无法打开配置文件进行写入操作。权限被拒绝！(#3)"
+
+msgid "Unable to parse submitted csv: "
+msgstr "无法解析提交的 csv 文件: "
+
+msgid "Unable to parse submitted items"
+msgstr "无法解析提交的项目"
+
+msgid "Unable to post internal note - missing or invalid data."
+msgstr "无法发布内部通知，数据丢失或无效。"
+
+msgid "Unable to post the message."
+msgstr "无法发布信息"
+
+msgid "Unable to post the note - missing or invalid data."
+msgstr "无法发布内部通知，数据丢失或无效。"
+
+msgid "Unable to post the note."
+msgstr "无法发布注释"
+
+msgid "Unable to post the reply - missing or invalid data."
+msgstr "无法发布应答，数据丢失或无效。"
+
+msgid "Unable to post the reply."
+msgstr "无法发布回复"
+
+msgid "Unable to publish %s. Try editing it."
+msgstr "无法发布 %s。尝试编辑。"
+
+msgid "Unable to read config file. Permission denied! (#2)"
+msgstr "无法读取配置文件。权限被拒绝！(#2)"
+
+msgid "Unable to read email request"
+msgstr "无法解析邮件请求"
+
+msgid "Unable to read request body"
+msgstr "无法读取请求正文"
+
+msgid "Unable to register account. See messages below"
+msgstr "无法注册账户。查看以下消息"
+
+msgid "Unable to remove %s"
+msgstr "无法删除 %s"
+
+msgid "Unable to reset password"
+msgstr "无法重置密码"
+
+msgid "Unable to reset password. Contact your administrator"
+msgstr "无法重置密码。请联系您的管理员"
+
+msgid "Unable to retrieve password reset email template"
+msgstr "无法检索密码重置电子邮件模板"
+
+msgid "Unable to save draft."
+msgstr "无法保存草稿。"
+
+msgid "Unable to save file"
+msgstr "无法保存文件"
+
+msgid "Unable to select the database"
+msgstr "无法选择数据库"
+
+msgid "Unable to set sorting mode"
+msgstr "无法设置分类模式"
+
+msgid "Unable to transfer %s"
+msgstr "无法转移%s"
+
+msgid "Unable to transfer task"
+msgstr "无法转移任务"
+
+msgid "Unable to transfer ticket"
+msgstr "无法转移工单"
+
+msgid "Unable to unpublish %s. Try editing it."
+msgstr "无法取消发布 %s。尝试编辑。"
+
+msgid "Unable to update %s."
+msgstr "无法更新 %s。"
+
+msgid "Unable to update %s. Correct error(s) below and try again."
+msgstr "无法更新 %s。修正以下错误并重试。"
+
+msgid "Unable to update account."
+msgstr "不能更新账户"
+
+msgid "Unable to update settings."
+msgstr "无法更新设置"
+
+msgid "Unable to update user account information"
+msgstr "无法更新用户账户信息"
+
+msgid "Unable to upload backdrop image: %s"
+msgstr "无法上传背景图片:%s"
+
+msgid "Unable to upload logo image: %s"
+msgstr "无法上传徽标图像：%s"
+
+msgid "Unable to validate rules as entered"
+msgstr "输入时无法验证规则"
+
+msgid "Unable to write to config file. Permission denied! (#5)"
+msgstr "无法写入配置文件。权限被拒绝！(#5)"
+
+msgid "Unassigned"
+msgstr "未分配"
+
+msgid "Unban Email <%s>"
+msgstr "取消拦截电子邮件 <%s>"
+
+msgid "Unchanged"
+msgstr "未更改"
+
+msgid "Underflow or the modes mismatch"
+msgstr "下溢或模式不匹配"
+
+msgid "Unexpected Data"
+msgstr "未知数据"
+
+msgid "Unexpected control character found"
+msgstr "发现意外控制字符"
+
+msgid "Unexpected or invalid data received"
+msgstr "已接收意外或无效数据"
+
+msgid "Unformatted"
+msgstr "无格式"
+
+msgid "United States"
+msgstr "美国"
+
+msgid "Unknown"
+msgstr "未知"
+
+msgid "Unknown Authentication"
+msgstr "未知认证"
+
+msgid "Unknown Authentication Type"
+msgstr "未知认证类型"
+
+msgid "Unknown Credential Type"
+msgstr "未知凭证类型"
+
+msgid "Unknown Folder"
+msgstr "位置文件夹"
+
+msgid "Unknown JSON parsing error"
+msgstr "未知 JSON 解析错误"
+
+msgid "Unknown action"
+msgstr "未知动作"
+
+msgid "Unknown assignee"
+msgstr "未知的代理"
+
+msgid "Unknown department"
+msgstr "未知部门"
+
+msgid "Unknown error"
+msgstr "未知错误"
+
+msgid "Unknown object for \"%s\" tag"
+msgstr "“%s”标记的未知对象"
+
+msgid "Unknown or invalid"
+msgstr "未知或无效"
+
+msgid "Unknown or invalid FAQ category"
+msgstr "未知或无效常见问题类别"
+
+msgid "Unknown or invalid file"
+msgstr "未知或无效文件"
+
+msgid "Unknown or invalid flag"
+msgstr "未知或无效旗标"
+
+msgid "Unknown or invalid flag format"
+msgstr "未知或无效旗标格式"
+
+msgid "Unknown or invalid input"
+msgstr "未知或输入无效"
+
+msgid "Unknown or invalid state"
+msgstr "未知或无效状态"
+
+msgid "Unknown or invalid target"
+msgstr "未知或无效目标"
+
+msgid "Unknown or invalid ticket ID."
+msgstr "未知或无效咨询 ID。"
+
+msgid "Unknown organization selected"
+msgstr "未知组织已选择"
+
+msgid "Unknown status"
+msgstr "未知状态"
+
+msgid "Unknown system email"
+msgstr "未知系统电子邮件"
+
+msgid "Unknown user"
+msgstr "未知用户"
+
+msgid "Unknown user selected"
+msgstr "选择的未知用户"
+
+msgid "Unlock"
+msgstr "解锁"
+
+msgid "Unsupported data format"
+msgstr "不支持的数据格式"
+
+msgid "Until"
+msgstr "截止"
+
+msgid "Up to date"
+msgstr "至今"
+
+msgid "Update"
+msgstr "更新"
+
+msgid "Update %s"
+msgstr "更新 %s"
+
+msgid "Update API Key"
+msgstr "更新 API 密钥"
+
+msgid "Update Ban Rule"
+msgstr "更新拦截规则"
+
+msgid "Update Canned Response"
+msgstr "更新封装回复"
+
+msgid "Update Category"
+msgstr "更新类别"
+
+msgid "Update Department"
+msgstr "更新部门"
+
+msgid "Update Email Address"
+msgstr "更新电子邮件地址"
+
+msgid "Update FAQ"
+msgstr "更新常见问题"
+
+msgid "Update Filter"
+msgstr "更新筛选"
+
+msgid "Update Help Topic"
+msgstr "更新帮助主题"
+
+msgid "Update Instance"
+msgstr "更新实例"
+
+msgid "Update Organization"
+msgstr "更新组织"
+
+msgid "Update Page"
+msgstr "更新页"
+
+msgid "Update Role"
+msgstr "更新角色"
+
+msgid "Update SLA Plan"
+msgstr "更新 SLA 计划"
+
+msgid "Update Team"
+msgstr "更新团队"
+
+msgid "Update Template"
+msgstr "更新模板"
+
+msgid "Update Ticket #%s"
+msgstr "更新咨询 #%s"
+
+msgid "Update User"
+msgstr "更新用户"
+
+msgid "Update custom list"
+msgstr "更新自定义列表"
+
+msgid "Update form section"
+msgstr "更新表单部分"
+
+msgid "Update posted successfully"
+msgstr "更新帖子成功"
+
+msgid "Updated"
+msgstr "已更新"
+
+msgid "Updated %s"
+msgstr "已更新 %s"
+
+msgid "Updated Successfully"
+msgstr "更新成功"
+
+msgid "Updated by <b>{somebody}</b> {timestamp} — %s"
+msgstr "由 <b>{somebody}</b> {timestamp} 更新 — %s"
+
+msgid "Upgrade"
+msgstr "升级"
+
+msgid "Upgrade Aborted!"
+msgstr "升级已中止！"
+
+msgid "Upgrade Completed!"
+msgstr "升级已完成！"
+
+msgid "Upgrade Failed: Invalid or wrong hash [%s]"
+msgstr "升级失败：无效或错误 #  [%s]"
+
+msgid "Upgrade Now"
+msgstr "现在升级"
+
+msgid "Upgrade Tips"
+msgstr "升级提示"
+
+msgid "Upgrade aborted due to errors. Any errors at this stage are fatal."
+msgstr "出现错误，升级已中止。此阶段的任何错误都是致命的。"
+
+msgid "Upgrade osTicket to %s"
+msgstr "升级 osTicket 至 %s"
+
+msgid "Upgrade to %s"
+msgstr "升级至 %s"
+
+msgid "Upgraded to %s ... post-upgrade checks!"
+msgstr "升级至 %s……升级后检查！"
+
+msgid "Upgrader"
+msgstr "升级程序"
+
+msgid "Upgrader - %s (task pending)."
+msgstr "升级程序 - %s（待处理任务）。"
+
+msgid "Upgrader - %s applied"
+msgstr "升级程序 - %s 已应用"
+
+msgid "Upgrader - %s cleanup"
+msgstr "升级程序 - %s 已清除"
+
+msgid "Upgrader Error"
+msgstr "升级程序出错"
+
+msgid "Upload"
+msgstr "上传"
+
+msgid "Upload a new backdrop"
+msgstr "上传新的背景图片"
+
+msgid "Upload a new logo"
+msgstr "上传新徽标"
+
+msgid "Uploading ..."
+msgstr "正在上传……"
+
+msgid "Use Browser Preference"
+msgstr "使用浏览偏好"
+
+msgid "Use Default System Email (above)"
+msgstr "使用默认系统电子邮件（上述）"
+
+msgid "Use Language Preference"
+msgstr "语言偏好"
+
+msgid "Use Reply-To Email"
+msgstr "使用 Reply-To 电子邮件"
+
+msgid "Use a custom backdrop"
+msgstr "使用自定义背景"
+
+msgid "Use a custom logo"
+msgstr "使用自定义徽标"
+
+msgid "Use any available backend"
+msgstr "使用任意可用后台"
+
+msgid "Use the columns shown in the table below. To add more fields, visit the Admin Panel -&gt; Manage -&gt; Forms -&gt; %s page to edit the available fields.  Only fields with `variable` defined can be imported."
+msgstr "使用以下表格所示列。要添加更多字段，请访问管理员面板-&gt;管理-&gt;表单-&gt; %s页面以编辑可用字段。仅可导入包括已定义”变量“的字段。"
+
+msgid "Use the columns shown in the table below. To add more properties, use the Properties tab.  Only properties with `variable` defined can be imported."
+msgstr "使用下面表格中的列表。要添加更多属性，请使用 \"属性 \"选项卡。 只有定义了 `变量` 的属性才能导入。"
+
+msgid "Use the following form to test whether your <strong>Outgoing Email</strong> settings are properly established."
+msgstr "使用以下表单测试您的<strong>发送电子邮件</strong>设置是否已正确配置。"
+
+msgid "Use the forms below to create or update the information we have on file for your account"
+msgstr "使用下面的表格来创建或更新我们在为您的帐户文件上的资料"
+
+msgid "Use the forms below to update the information we have on file for your account"
+msgstr "使用以下表单更新您账户的存档文件信息"
+
+msgid "Used for HTML email processing"
+msgstr "用于 HTML 电子邮件处理"
+
+msgid "Used for email fetching"
+msgstr "用于电子邮件获取"
+
+msgid "Used for image manipulation and PDF printing"
+msgstr "用于图像处理和 PDF 打印"
+
+msgid "Used to detect file types for uploads"
+msgstr "用于检测上传的文件类型"
+
+msgid "User"
+msgstr "用户"
+
+msgid "User Account Login"
+msgstr "用户账户登录"
+
+msgid "User Data"
+msgstr "用户数据"
+
+msgid "User Directory"
+msgstr "用户目录"
+
+msgid "User Email"
+msgstr "用户邮箱"
+
+msgid "User Excessive Logins"
+msgstr "用户登录次数过多"
+
+msgid "User Information"
+msgstr "用户信息"
+
+msgid "User Information Fields"
+msgstr "用户信息字段"
+
+msgid "User Preferences"
+msgstr "用户偏好"
+
+msgid "User Session Timeout"
+msgstr "用户会话超时"
+
+msgid "User Settings and Options"
+msgstr "用户设置和选项"
+
+msgid "User already belongs to this organization!"
+msgstr "用户已属于此组织！"
+
+msgid "User already registered"
+msgstr "用户已注册"
+
+msgid "User cannot change password"
+msgstr "用户无法更改密码"
+
+msgid "User login"
+msgstr "用户登录"
+
+msgid "User logout"
+msgstr "用户注销"
+
+msgid "User posting the message"
+msgstr "用户发布消息中"
+
+msgid "Username"
+msgstr "用户名"
+
+msgid "Username Required"
+msgstr "请填用户名"
+
+msgid "Username already in use"
+msgstr "用户名已使用"
+
+msgid "Username contains invalid characters"
+msgstr "用户名包含无效字符"
+
+msgid "Username is required"
+msgstr "需要用户名"
+
+msgid "Username must have at least two (2) characters"
+msgstr "用户名必须包括至少 2 个字符"
+
+msgid "Username required"
+msgstr "需要用户名"
+
+msgid "Users"
+msgstr "用户"
+
+msgid "Users Settings"
+msgstr "用户设置"
+
+msgid "Users can always sign in with their email address"
+msgstr "用户可以通过他们的电子邮件地址登录"
+
+msgid "Users cannot upload more than this many files."
+msgstr "用户无法上传更多文件。"
+
+msgid "Using WS_FTP this would be right hand clicking on the file, selecting chmod, and then giving all permissions to the file."
+msgstr "使用 WS_FTP，即可右键点击文件，选择 chmod，然后给予文件所有权限。"
+
+msgid "Using WS_FTP this would be right hand clicking on the file, selecting chmod, and then remove write access"
+msgstr "使用 WS_FTP 是右键点击文件，选择 chmod，然后删除写入访问"
+
+msgid "Vacation Mode"
+msgstr "休假模式"
+
+msgid "Valid API key required"
+msgstr "需要有效 API 密钥"
+
+msgid "Valid CSRF Token Required"
+msgstr "需要有效 CSRF 令牌"
+
+msgid "Valid IP is required"
+msgstr "需要有效 IP"
+
+msgid "Valid Start Date required"
+msgstr "请输入有效起始日期"
+
+msgid "Valid email address and ticket number required"
+msgstr "需要有效电子邮件地址和咨询编号"
+
+msgid "Valid email address is required"
+msgstr "需要有效电子邮件地址"
+
+msgid "Valid email is required"
+msgstr "需要有效电子邮件"
+
+msgid "Valid email required"
+msgstr "需要有效电子邮件"
+
+msgid "Valid email required for the match type"
+msgstr "匹配类型需要有效电子邮件"
+
+msgid "Valid folder required"
+msgstr "需要有效文件夹"
+
+msgid "Valid password reset window required"
+msgstr "需要有效密码重置窗口"
+
+msgid "Valid phone number is required"
+msgstr "需要有效电话号码"
+
+msgid "Valid recipient email address required"
+msgstr "需要一个合法的收件人邮箱地址"
+
+msgid "Valid regular expression"
+msgstr "正则表达式有效"
+
+msgid "Valid username or email address is required"
+msgstr "需要有效用户名或电子邮件地址"
+
+msgid "Validation Error"
+msgstr "验证错误"
+
+msgid "Validator"
+msgstr "验证人"
+
+msgid "Value"
+msgstr "值"
+
+msgid "Value already in use"
+msgstr "值正在使用中"
+
+msgid "Value and Abbreviation"
+msgstr "值和缩写"
+
+msgid "Value does not match required pattern"
+msgstr "值无法匹配所需图案"
+
+msgid "Value required"
+msgstr "需要值"
+
+msgid "Variable"
+msgstr "变量"
+
+msgid "Variable name is required for required fields"
+msgstr "必选字段需要变量名称"
+
+msgid "Verified"
+msgstr "已验证"
+
+msgid "Verified by %s"
+msgstr "由 %s 验证"
+
+msgid "Verify Email Addresses"
+msgstr "确认电子邮件地址"
+
+msgid "Verify email address domain"
+msgstr "确认电子邮件域名"
+
+msgid "Version"
+msgstr "版本"
+
+msgid "View"
+msgstr "查看"
+
+msgid "View Task"
+msgstr "查看任务"
+
+msgid "View Ticket"
+msgstr "查看咨询"
+
+msgid "View Ticket Thread"
+msgstr "查看咨询线程"
+
+msgid "View ticket status"
+msgstr "查看咨询状态"
+
+msgid "Viewing"
+msgstr "正在查看"
+
+msgid "Visibility"
+msgstr "可见性"
+
+msgid "Visible"
+msgstr "可见的"
+
+msgid "WARN"
+msgstr "警告"
+
+msgid "Warnings"
+msgstr "警告"
+
+msgid "We are delighted you have chosen osTicket for your customer support ticketing system!"
+msgstr "我们很高兴您选择 osTicket 作为您的客户支持咨询系统！"
+
+msgid "We can help. Feel free to %1$s contact us %2$s for professional help."
+msgstr "我们可为您提供帮助，请随时%1$s联系我们%2$s获取专业帮助。"
+
+msgid "We have a problem - another installation with same table prefix exists!"
+msgstr "出现问题，其他安装出现相同的现有表前缀！"
+
+msgid "We have a problem ... wait a sec."
+msgstr "出现问题……请稍等。"
+
+msgid "We highly recommend that you follow the steps below."
+msgstr "我们强烈推荐您遵循以下步骤。"
+
+msgid "We provide %1$s professional upgrade services %2$s and commercial support."
+msgstr "我们提供%1$s专业升级服务%2$s和商业支持。"
+
+msgid "We provide <u>professional installation services</u> and commercial support with guaranteed response times, and access to the core development team."
+msgstr "我们提供<u>专业安装服务</u>和有保障响应时间的商业支持，并可访问核心开发团队。"
+
+msgid "We provide <u>professional installation services</u> and commercial support."
+msgstr "我们提供<u>专业安装服务</u>和商业支持。"
+
+msgid "We take user feedback seriously and we're dedicated to making changes based on your input."
+msgstr "我们很重视客户反馈，我们致力于根据您的反馈进行更新。"
+
+msgid "We're done!"
+msgstr "成功完成！"
+
+msgid "We've just sent you an email to the address you entered. Please follow the link in the email to confirm your account and gain access to your tickets."
+msgstr "我们刚向您输入的地址发送一封电子邮件。请遵循以下电子邮件中的链接，确认账户并获取访问咨询权限。"
+
+msgid "Web"
+msgstr "网页"
+
+msgid "Web Forms"
+msgstr "网页表单"
+
+msgid "Web Server Software"
+msgstr "网页服务器软件"
+
+msgid "Wednesday"
+msgstr "周三"
+
+msgid "Weekdays"
+msgstr "工作日"
+
+msgid "Weekends"
+msgstr "周末"
+
+msgid "Welcome to the Support Center"
+msgstr "欢迎来到支持中心"
+
+msgid "Welcome, %s."
+msgstr "欢迎，%s。"
+
+msgid "What to do?"
+msgstr "操作方式？"
+
+msgid "What's Next?"
+msgstr "下一步是什么？"
+
+msgid "Whoops. Perhaps you meant to send some CSV records"
+msgstr "哎呀，也许您想要发送一些 CSV 记录"
+
+msgid "Widget"
+msgstr "小部件"
+
+msgid "Widget not defined for this field"
+msgstr "此字段未定义小部件"
+
+msgid "Width"
+msgstr "宽度"
+
+msgid "Windows PowerShell"
+msgstr "Windows PowerShell"
+
+msgid "Would you also like to remove data currently entered for this field? <em> If you opt not to remove the data now, you will have the option to delete the the data when editing it.</em>"
+msgstr "您是否还想要删除当前输入的此字段数据？<em>如果现在选择不删除数据，编辑时还可选择删除数据。</em>"
+
+msgid "Write access required to continue"
+msgstr "需要写入访问以继续"
+
+msgid "XML API"
+msgstr "XML API"
+
+msgid "XML error: %1$s at line %2$d:%3$d"
+msgstr "XML 错误：%1$s 位于行 %2$d：%3$d"
+
+msgid "XML extension not supported"
+msgstr "不支持XML 扩展"
+
+msgid "Yearly"
+msgstr "每年"
+
+msgid "Yes"
+msgstr "是"
+
+msgid "Yes, Delete"
+msgstr "是，删除"
+
+msgid "Yes, Delete User"
+msgstr "是，删除用户"
+
+msgid "Yes, Do it!"
+msgstr "是的，继续执行！"
+
+msgid "Yesterday"
+msgstr "昨天"
+
+msgid "You are about to delete %s fields."
+msgstr "您要删除 %s 字段。"
+
+msgid "You are trying to upload too many files"
+msgstr "您正在试图上传过多文件"
+
+msgid "You can not disable/delete yourself - you could be the only admin!"
+msgstr "您无法禁用/删除自己，您是唯一的管理员！"
+
+msgid "You can now go to %s to enable the system and explore the new features. For complete and up-to-date release notes see the %s"
+msgstr "您现可前往 %s，启用系统并探索新功能。对于完整和最新发布说明，参见 %s。"
+
+msgid "You can now log in to %1$s Admin Panel %2$s with the username and password you created during the install process. After a successful log in, you can proceed with post-install setup."
+msgstr "您现可使用在安装过程中创建的用户名和密码登录至 %1$s 管理员面板 %2$s。登录成功后，即可继续安装后设置。 "
+
+msgid "You can use osTicket without these, but you may not be able to use all features."
+msgstr "你可在不具备这些条件时使用 osTicket，但可能无法使用所有功能。"
+
+msgid "You cannot delete a user with tickets!"
+msgstr "您无法删除用户及其咨询！"
+
+msgid "You cannot disable/delete a default department. Select a new default department and try again."
+msgstr "您可禁用/删除默认部门。选择新默认部门并重试。"
+
+msgid "You do not have permission %s"
+msgstr "您没有权限 %s。"
+
+msgid "You do not have permission to %s tasks"
+msgstr "你没有权限执行%s任务"
+
+msgid "You do not have permission to create users."
+msgstr "你没有权限创建用户。"
+
+msgid "You do not have permission to delete a user with tickets!"
+msgstr "您没有删除用户及其咨询的权限！"
+
+msgid "You don't have a signature"
+msgstr "您没有签名"
+
+msgid "You have made changes that you need to save."
+msgstr "您已进行更改，请保存。"
+
+msgid "You must select action to perform"
+msgstr "您必须选择执行动作"
+
+msgid "You must select at least %s to process."
+msgstr "您必须选择至少 %s 以继续。"
+
+msgid "You must select at least %s."
+msgstr "您必须选择至少 %s。"
+
+msgid "You must select at least one %s."
+msgstr "你应至少选择一个"
+
+msgid "You must select template"
+msgstr "您必须选择模板"
+
+msgid "You must set at least one rule."
+msgstr "您必须设置至少一条规则。"
+
+msgid "You need to select at least one item"
+msgstr "你至少需要选择一个项目"
+
+msgid "You no longer have access to #%s."
+msgstr "你没有权限访问#%s."
+
+msgid "You sure?"
+msgstr "您是否确定？"
+
+msgid "You've confirmed your email address and successfully activated your account.  You may proceed to check on previously opened tickets or open a new ticket."
+msgstr "您已确认电子邮件地址并成功激活账户。您可继续坚持之前的未完成咨询或打开新咨询。"
+
+msgid "You've reached maximum failed login attempts allowed."
+msgstr "您已经达到容许的最大失败登录尝试次数。"
+
+msgid "You've reached the maximum open tickets allowed."
+msgstr "您已达到容许的最大未完成咨询条数。"
+
+msgid "Your Staff Control Panel"
+msgstr "您的工作人员控制面板"
+
+msgid "Your browser is not supported"
+msgstr "不支持您的浏览器"
+
+msgid "Your friendly support center"
+msgstr "您友好的支持中心"
+
+msgid "Your lock is expiring soon."
+msgstr "您的锁定即将到期。"
+
+msgid "Your osTicket URL"
+msgstr "您的 osTicket URL"
+
+msgid "Your osTicket installation has been completed successfully. Your next step is to fully configure your new support ticket system for use, but before you get to it please take a minute to cleanup."
+msgstr "您的 osTicket 安装已成功完成。让我们花点时间进行清理，接下来要全面配置您的新支持咨询系统以供后续使用。"
+
+msgid "Your primary administrator account - you can add more users later."
+msgstr "您的主管理员账户，以后可添加更多用户。"
+
+msgid "Your query did not match any records"
+msgstr "您的查询并未匹配任何记录"
+
+msgid "a SLA plan"
+msgstr "SLA 计划"
+
+msgid "a plugin"
+msgstr "插件"
+
+msgid "a template set"
+msgstr "模板集合"
+
+msgid "a year ago"
+msgstr "一年前"
+
+msgid "about a minute ago"
+msgstr "大约一分钟之前"
+
+msgid "about a month ago"
+msgstr "大约一个月前"
+
+msgid "about an hour ago"
+msgstr "大约一小时前"
+
+msgid "added <strong>%1$s</strong>"
+msgstr "添加 <strong>%1$s</strong>"
+
+msgid "added <strong>%1$s</strong> and removed <strong>%2$s</strong>"
+msgstr "添加 <strong>%1$s</strong> 并移除 <strong>%2$s</strong>"
+
+msgid "advanced"
+msgstr "高级"
+
+msgid "after"
+msgstr "之后"
+
+msgid "agent"
+msgid_plural "agents"
+msgstr[0] "代理"
+
+msgid "an API key"
+msgstr "一个 API 密钥"
+
+msgid "assign"
+msgstr "内容|请求内容"
+
+msgid "assigned"
+msgstr "已分配"
+
+msgid "auto assign on reopen"
+msgstr "在安排时重开"
+
+msgid "auto claim"
+msgstr "自动认领"
+
+msgid "ban list"
+msgstr "拦截列表"
+
+msgid "ban rule"
+msgstr "拦截规则"
+
+msgid "before"
+msgstr "之前"
+
+msgid "between"
+msgstr "之间"
+
+msgid "canned response"
+msgstr "封装回复"
+
+msgid "case-insensitive comparison"
+msgstr "大小写区分比较"
+
+msgid "changed from <strong>%1$s</strong> to <strong>%2$s</strong>"
+msgstr "将 <strong>%1$s</strong> 变更至 <strong>%2$s</strong>"
+
+msgid "changed to <strong>%1$s</strong>"
+msgstr "修改成 <strong>%1$s</strong>"
+
+msgid "checked"
+msgstr "已通过"
+
+msgid "claimed"
+msgstr "已认领"
+
+msgid "clear"
+msgstr "清除"
+
+msgid "contains"
+msgstr "包含"
+
+msgid "created"
+msgstr "created"
+
+msgid "cron.php only supports local cron calls - use http -> api/tasks/cron"
+msgstr "cron.php 仅支持本地自动执行计划呼叫，使用 http -> api/tasks/cron"
+
+msgid "current"
+msgstr "当前"
+
+msgid "custom form"
+msgstr "自定义表单"
+
+msgid "custom list"
+msgid_plural "custom lists"
+msgstr[0] "自定义列表"
+
+msgid "custom list items"
+msgstr "自定义列表项"
+
+msgid "day"
+msgid_plural "days"
+msgstr[0] "天"
+
+msgid "delete"
+msgstr "删除"
+
+msgid "deleted sucessfully"
+msgstr "已成功删除"
+
+msgid "department"
+msgid_plural "departments"
+msgstr[0] "部门"
+
+msgid "does not have a value"
+msgstr "没有价值"
+
+msgid "does not include"
+msgstr "不包括"
+
+msgid "e.g."
+msgstr "例如"
+
+msgid "e.g. 051243"
+msgstr "例如，051243"
+
+msgid "e.g. John Doe, john.doe@osticket.com"
+msgstr "例如， John Doe、john.doe@osticket.com"
+
+msgid "e.g. My Location, MY"
+msgstr "例如：My Location, MY"
+
+msgid "e.g. john.doe@osticket.com"
+msgstr "例如，john.doe@osticket.com"
+
+msgid "e.g. me@mycompany.com"
+msgstr "例如：me@mycompany.com"
+
+msgid "email"
+msgid_plural "emails"
+msgstr[0] "电子邮件"
+
+msgid "email message to send."
+msgstr "要发送的电子邮件消息。"
+
+msgid "enable here"
+msgstr "在此启用"
+
+msgid "end user"
+msgid_plural "end users"
+msgstr[0] "终端用户"
+
+msgid "end user account"
+msgstr "终端用户账户"
+
+msgid "external ID"
+msgstr "外部 ID"
+
+msgid "failed login attempt(s) allowed before a lock-out is enforced"
+msgstr "强制锁定前容许的最大登录尝试次数"
+
+msgid "fields available where this form is used"
+msgstr "表单使用处可用字段"
+
+msgid "filter"
+msgid_plural "filters"
+msgstr[0] "筛选"
+
+msgid "form"
+msgid_plural "forms"
+msgstr[0] "表单"
+
+msgid "has a value"
+msgstr "有价值"
+
+msgid "help topic"
+msgid_plural "help topics"
+msgstr[0] "帮助话题"
+
+msgid "hour"
+msgid_plural "hours"
+msgstr[0] "小时"
+
+msgid "if public"
+msgstr "是否公开"
+
+msgid "if set"
+msgstr "如果设置"
+
+msgid "in %d days"
+msgstr "%d 天以内"
+
+msgid "in %d hours"
+msgstr "%d 小时以内"
+
+msgid "in %d minutes"
+msgstr "%d 分钟"
+
+msgid "in %d months"
+msgstr "%d 个月之内"
+
+msgid "in %d seconds"
+msgstr "在 %d 秒内"
+
+msgid "in %d years"
+msgstr "%d 年以内"
+
+msgid "in a year"
+msgstr "一年以内"
+
+msgid "in about a minute"
+msgstr "大约一分钟内"
+
+msgid "in about a month"
+msgstr "大约一个月内"
+
+msgid "in about an hour"
+msgstr "大约一小时内"
+
+msgid "in hours"
+msgstr "以小时为计量单位"
+
+msgid "in the last n days"
+msgstr "过去的 n 天内"
+
+msgid "in the next n days"
+msgstr "将来的 n 天内"
+
+msgid "includes"
+msgstr "包括"
+
+msgid "instances"
+msgstr "实例"
+
+msgid "internal ID"
+msgstr "内部 ID"
+
+msgid "is"
+msgstr "是"
+
+msgid "is not"
+msgstr "不是"
+
+msgid "john.doe@osticket.com"
+msgstr "john.doe@osticket.com"
+
+msgid "just now"
+msgstr "现在"
+
+msgid "list item"
+msgid_plural "list items"
+msgstr[0] "列出项目"
+
+msgid "log entry"
+msgstr "日志条目"
+
+msgid "login failed"
+msgstr "登录失败"
+
+msgid "matches"
+msgstr "一致"
+
+msgid "maximum of 128 characters allowed"
+msgstr "最多允许128字符"
+
+msgid "message template"
+msgstr "消息模板"
+
+msgid "minute"
+msgid_plural "minutes"
+msgstr[0] "分钟"
+
+msgid "minutes"
+msgstr "分钟"
+
+msgid "minutes locked out"
+msgstr "分钟后锁定"
+
+msgid "missing!"
+msgstr "丢失！"
+
+msgid "module loaded"
+msgstr "模块已加载"
+
+msgid "never"
+msgstr "从不"
+
+msgid "next"
+msgstr "下一个"
+
+msgid "not on"
+msgstr "不在"
+
+msgid "not recommended"
+msgstr "不建议"
+
+msgid "now"
+msgstr "现在"
+
+msgid "on"
+msgstr "在"
+
+msgid "on %s"
+msgstr "在%s"
+
+msgid "one API key"
+msgstr "一个 API 密钥"
+
+msgid "one SLA plan"
+msgstr "一项 SLA 计划"
+
+msgid "one agent"
+msgstr "一名代理"
+
+msgid "one canned response"
+msgstr "一次封装回复"
+
+msgid "one category"
+msgstr "一个类别"
+
+msgid "one custom form"
+msgstr "一个自定义表单"
+
+msgid "one custom list"
+msgstr "一个自定义列表"
+
+msgid "one department"
+msgstr "一个部门"
+
+msgid "one email"
+msgstr "一封电子邮件"
+
+msgid "one end user"
+msgstr "一名终端用户"
+
+msgid "one help topic"
+msgstr "一个帮助主题"
+
+msgid "one log entry"
+msgstr "一条日志条目"
+
+msgid "one organization"
+msgstr "一个组织"
+
+msgid "one plugin"
+msgstr "一个插件"
+
+msgid "one role"
+msgstr "一个角色"
+
+msgid "one site page"
+msgstr "一页网站页面"
+
+msgid "one task"
+msgstr "一个任务"
+
+msgid "one team"
+msgstr "一个团队"
+
+msgid "one template set"
+msgstr "一个模板集合"
+
+msgid "one ticket"
+msgstr "一次咨询"
+
+msgid "one ticket filter"
+msgstr "一次咨询筛选"
+
+msgid "or %s register for an account %s for the best experience on our help desk."
+msgstr "或账户 %s 的 %s 注册程序，畅享帮助中心完美体验。"
+
+msgid "or %s register for an account %s to access all your tickets."
+msgstr "或 %s 注册账户 %s 以访问所有咨询。"
+
+msgid "organizations"
+msgstr "组织"
+
+msgid "osTicket %s"
+msgstr "osTicket %s"
+
+msgid "osTicket :: Admin Control Panel"
+msgstr "osTicket：管理员控制面板"
+
+msgid "osTicket :: Staff Control Panel"
+msgstr "osTicket：工作人员控制面板"
+
+msgid "osTicket Alerts"
+msgstr "osTicket 提示"
+
+msgid "osTicket Basic Installation"
+msgstr "osTicket 基本安装"
+
+msgid "osTicket Forums"
+msgstr "osTicket 论坛"
+
+msgid "osTicket Installer"
+msgstr "osTicket 安装程序"
+
+msgid "osTicket Team."
+msgstr "osTicket 团队。"
+
+msgid "osTicket Upgrader"
+msgstr "osTicket 升级程序"
+
+msgid "osTicket Version"
+msgstr "osTicket 版本"
+
+msgid "osTicket installation has been completed successfully."
+msgstr "osTicket 安装已经成功完成。"
+
+msgid "osTicket installer requires ability to write to the configuration file %s"
+msgstr "osTicket 安装程序需要写入配置文件 %s"
+
+msgid "osTicket installer requires ability to write to the configuration file, <b>include/ost-config.php</b>. A template copy is located in the include directory (<b>include/ost-sampleconfig.php</b>)."
+msgstr "osTicket 安装程序需要写入配置文件 <b>include/ost-config.php</b>。在 include 目录下存有模板副本 (<b>include/ost-sampleconfig.php</b>)。"
+
+msgid "osTicket is already installed?"
+msgstr "osTicket 已安装成功？"
+
+msgid "osTicket is having trouble fetching emails from the following mail account"
+msgstr "osTicket 从以下邮件账户中获取电子邮件时出现问题"
+
+msgid "osTicket requires MySQL %s or later!"
+msgstr "osTicket 需要 MySQL %s 或更高版本！"
+
+msgid "osTicket requires table prefix in order to avoid possible table conflicts in a shared database."
+msgstr "要避免与共享数据库中的其他数据表可能发生的冲突，osTicket 规定数据表都要有前缀。"
+
+msgid "osTicket's base url (FQDN)"
+msgstr "osTicket 基本 URL (FQDN)"
+
+msgid "per end user"
+msgstr "每终端用户"
+
+msgid "per page."
+msgstr "每页。"
+
+msgid "period"
+msgstr "时长"
+
+msgid "pipe.php only supports local piping - use http -> api/tickets.email"
+msgstr "pipe.php 仅支持本地轮询，使用 http -> api/tickets.email"
+
+msgid "plugin"
+msgid_plural "plugins"
+msgstr[0] "插件"
+
+msgid "premade response"
+msgid_plural "premade responses"
+msgstr[0] "预先回复"
+
+msgid "process"
+msgstr "处理"
+
+msgid "properties definable for each item"
+msgstr "每个项目的可定义属性"
+
+msgid "recommended for all installations"
+msgstr "推荐用于所有安装"
+
+msgid "recommended for improved localization"
+msgstr "建议用于改善本地化"
+
+msgid "recommended for plugins and language packs"
+msgstr "推荐用于插件和语言包"
+
+msgid "referred"
+msgstr "referred"
+
+msgid "removed <strong>%1$s</strong>"
+msgstr "移除 <strong>%1$s</strong>"
+
+msgid "reopen"
+msgstr "重开"
+
+msgid "reopened"
+msgstr "reopened"
+
+msgid "role"
+msgid_plural "roles"
+msgstr[0] "角色"
+
+msgid "see name expansion"
+msgstr "查看扩展名"
+
+msgid "selected API key"
+msgid_plural "selected API keys"
+msgstr[0] "选择的 API 密钥"
+
+msgid "selected SLA plan"
+msgid_plural "selected SLA plans"
+msgstr[0] "选择的 SLA 计划"
+
+msgid "selected agent"
+msgid_plural "selected agents"
+msgstr[0] "选择的代理"
+
+msgid "selected ban rule"
+msgid_plural "selected ban rules"
+msgstr[0] "选择的拦截规则"
+
+msgid "selected canned response"
+msgid_plural "selected canned responses"
+msgstr[0] "选择的封装回复"
+
+msgid "selected category"
+msgid_plural "selected categories"
+msgstr[0] "选择的类别"
+
+msgid "selected custom form"
+msgid_plural "selected custom forms"
+msgstr[0] "选择的自定义表单"
+
+msgid "selected custom list"
+msgid_plural "selected custom lists"
+msgstr[0] "选择的自定义列表"
+
+msgid "selected department"
+msgid_plural "selected departments"
+msgstr[0] "选择的部门"
+
+msgid "selected email"
+msgid_plural "selected emails"
+msgstr[0] "选择的电子邮件"
+
+msgid "selected end user"
+msgid_plural "selected end users"
+msgstr[0] "选择的终端用户"
+
+msgid "selected filter"
+msgid_plural "selected filters"
+msgstr[0] "选择的筛选"
+
+msgid "selected help topic"
+msgid_plural "selected help topics"
+msgstr[0] "选择的帮助主题"
+
+msgid "selected image"
+msgid_plural "selected images"
+msgstr[0] "选定图片"
+
+msgid "selected log entry"
+msgid_plural "selected log entries"
+msgstr[0] "选择的日志条目"
+
+msgid "selected plugin"
+msgid_plural "selected plugins"
+msgstr[0] "选择的插件"
+
+msgid "selected role"
+msgid_plural "selected roles"
+msgstr[0] "选择角色"
+
+msgid "selected site page"
+msgid_plural "selected site pages"
+msgstr[0] "选择的网站页"
+
+msgid "selected task"
+msgid_plural "selected tasks"
+msgstr[0] "已选取的任务"
+
+msgid "selected team"
+msgid_plural "selected teams"
+msgstr[0] "选择的团队"
+
+msgid "selected template set"
+msgid_plural "selected template sets"
+msgstr[0] "选择的模板集合"
+
+msgid "selected ticket"
+msgid_plural "selected tickets"
+msgstr[0] "所选的咨询"
+
+msgid "selected ticket filter"
+msgid_plural "selected ticket filters"
+msgstr[0] "选择的咨询筛选"
+
+msgid "selected user"
+msgid_plural "selected users"
+msgstr[0] "选择的用户"
+
+msgid "set to <strong>%2$s</strong>"
+msgstr "修改成<strong>%2$s</strong>"
+
+msgid "show %s records"
+msgstr "显示 %s 条记录"
+
+msgid "sign in here"
+msgstr "在这里登陆"
+
+msgid "site page"
+msgid_plural "site pages"
+msgstr[0] "网站页"
+
+msgid "status"
+msgstr "状态"
+
+msgid "system default"
+msgstr "系统默认"
+
+msgid "task"
+msgid_plural "tasks"
+msgstr[0] "任务"
+
+msgid "team"
+msgid_plural "teams"
+msgstr[0] "团队"
+
+msgid "template"
+msgid_plural "templates"
+msgstr[0] "模板"
+
+msgid "template set"
+msgstr "模板集合"
+
+msgid "the agent"
+msgstr "此代理"
+
+msgid "the team"
+msgstr "此团队"
+
+msgid "this API key"
+msgstr "此 API 密钥"
+
+msgid "this FAQ article"
+msgstr "此常见问题文章"
+
+msgid "this SLA plan"
+msgstr "此 SLA 计划"
+
+msgid "this agent"
+msgstr "此代理"
+
+msgid "this ban rule"
+msgstr "此拦截规则"
+
+msgid "this canned response"
+msgstr "此封装回复"
+
+msgid "this category"
+msgstr "此类别"
+
+msgid "this custom form"
+msgstr "此自定义表单"
+
+msgid "this custom list"
+msgstr "此自定义列表"
+
+msgid "this department"
+msgstr "此部门"
+
+msgid "this email"
+msgstr "此电子邮件"
+
+msgid "this end user"
+msgstr "此终端用户"
+
+msgid "this help topic"
+msgstr "此帮助主题"
+
+msgid "this message template"
+msgstr "此消息模板"
+
+msgid "this role"
+msgstr "此角色"
+
+msgid "this site page"
+msgstr "此网站页面"
+
+msgid "this task"
+msgstr "这个任务"
+
+msgid "this team"
+msgstr "此团队"
+
+msgid "this template"
+msgstr "此模板"
+
+msgid "this template set"
+msgstr "此模板设置"
+
+msgid "this ticket"
+msgstr "此咨询"
+
+msgid "this ticket filter"
+msgstr "此咨询筛选"
+
+msgid "ticket"
+msgid_plural "tickets"
+msgstr[0] "工单"
+
+msgid "ticket filter"
+msgstr "咨询筛选"
+
+msgid "to a Team"
+msgstr "给客服组"
+
+msgid "to an Agent"
+msgstr "给客服"
+
+msgid "to archive/delete tickets"
+msgstr "以归档/删除咨询"
+
+msgid "to create tickets"
+msgstr "以创建咨询"
+
+msgid "to delete tickets"
+msgstr "删除咨询申请"
+
+msgid "to mass manage tickets"
+msgstr "以大量管理咨询"
+
+msgid "to reopen tickets"
+msgstr "以重新打开咨询"
+
+msgid "to resolve/close tickets"
+msgstr "以解决/关闭咨询"
+
+msgid "transfer"
+msgstr "转移"
+
+msgid "transferred"
+msgstr "已转移"
+
+msgid "unassigned"
+msgstr "未分配"
+
+msgid "unchecked"
+msgstr "未通过"
+
+msgid "unknown error"
+msgstr "未知错误"
+
+msgid "unset <strong>%1$s</strong>"
+msgstr "取消设置 <strong>%1$s</strong>"
+
+msgid "users"
+msgstr "用户"
+
+msgid "vacation"
+msgstr "假期"
+
+msgid "via %s"
+msgstr "通过 %s"
+
+msgid "yesterday"
+msgstr "昨天"
+
+msgid "you"
+msgstr "您"
+
+msgctxt "action-button"
+msgid "Open"
+msgstr "打开"
+
+msgctxt "queue-name"
+msgid "Open"
+msgstr "打开"
+
+msgctxt "ticket state action"
+msgid "Archive"
+msgstr "归档"
+
+msgctxt "ticket state action"
+msgid "Close"
+msgstr "关闭"
+
+msgctxt "ticket state action"
+msgid "Delete"
+msgstr "删除"
+
+msgctxt "ticket state action"
+msgid "Open"
+msgstr "打开"
+
+msgctxt "ticket state name"
+msgid "Archived"
+msgstr "已归档"
+
+msgctxt "ticket state name"
+msgid "Closed"
+msgstr "已关闭"
+
+msgctxt "ticket state name"
+msgid "Deleted"
+msgstr "已删除"
+
+msgctxt "ticket state name"
+msgid "Open"
+msgstr "打开"

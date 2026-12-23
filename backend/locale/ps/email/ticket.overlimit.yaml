@@ -1,0 +1,19 @@
+#Email template: ticket.overlimit.yaml
+#Sent to users when they have exceeded the maximum open ticket limit. The
+#limit is configurable in the Admin Panel, and is defined by the number of
+#tickets open by a particular email address.
+---
+notes: |
+  دا کارونکي ته لیږل کیږي کله چې کارونکي د خلاصې غوښتنې اجازه ورکړل شوي حد ته رسیدلي وي. دا حد د اډمین کنټرول پینل کې د تنظیم کولو وړ دی ، او د ځانګړي بریښنالیک پتې لخوا خلاص شوي غوښتنو شمیر لخوا تعریف شوی.
+subject: |
+  د خلاص شوی ټکټونو حد ته رسیدلی
+body: |
+  <h3><strong>ګرانه %{ticket.name.first},</strong></h3>
+  تاسو د خلاص ټکټونو حد شمیر ته رسیدلي یاست. وړتیا ولري
+  د بل ټکټ خلاصولو لپاره، ستاسو د پاتې ټکټونو څخه یو باید بند شي. 
+  په ساده ډول خلاص ټکټ ته نظرونه تازه کړئ یا اضافه کړئ <a
+  href="%{url}/tickets.php?e=%{ticket.email}">زموږ د مرستې میز ته ننوتل</a>.
+  <br>
+  <br>
+  مننه،<br/>
+  د ملاتړ ټکټ سیسټم 

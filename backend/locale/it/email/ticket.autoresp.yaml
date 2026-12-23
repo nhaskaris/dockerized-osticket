@@ -1,0 +1,22 @@
+#Email template: ticket.autoresp.yaml
+#Sent to a user when a new ticket is created
+---
+notes: |
+  Inviato a un utente quando viene creato un nuovo ticket
+subject: |
+  Ticket di supporto aperto [#%{ticket.number}]
+body: |
+  <h3><strong>Buongiorno %{recipient.name.first},</strong></h3>
+  <p>
+  La richiesta di supporto n°%{ticket.number} è stata creata e assegnata.
+  Un incaricato ti risponderà appena possibile.Puoi <a href="%{recipient.ticket_link}">consultare online l'avanzamento del ticket</a>.
+  </p>
+  <br>
+  <div style="color: rgb(127, 127, 127)">
+  Il team di %{company.name},<br>
+  %{signature}
+  </div>
+  <hr>
+  <div style="color: rgb(127, 127, 127); font-size: small; "><em>Per fornire ulteriori commenti o dettagli su questo problema basta rispondere a questa email oppure
+  <a href="%{recipient.ticket_link}"><span style="color: rgb(84, 141, 212);" >accedere al tuo account</span></a>
+  per visualizzare l'archivio completo delle tue richieste di supporto.</em></div>

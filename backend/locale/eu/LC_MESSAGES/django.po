@@ -1,0 +1,252 @@
+msgid ""
+msgstr "Language: eu\nContent-Type: text/plain; charset=UTF-8\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Archived"
+msgstr "Artxibatuta"
+
+msgid "Avatar"
+msgstr "Irudia"
+
+msgid "Change Password"
+msgstr "Pasahitza aldatu"
+
+msgid "Change Primary Department"
+msgstr "Lehenetsitako departamentua aldatu"
+
+msgid "Change Status &mdash; %1$d %2$s selected"
+msgstr "Egoera aldatu &mdash; %1$d %2$s aukeratuta"
+
+msgid "Check Ticket Status"
+msgstr "Ikusi Tiketaren Egoera"
+
+msgid "Closed"
+msgstr "Itxia"
+
+msgid "Company Information"
+msgstr "Erakundearen Informazioa"
+
+msgid "Confirm Password"
+msgstr "Pasahitza errepikatu"
+
+msgid "Congratulations!"
+msgstr "Zorionak!"
+
+msgid "Congratulations! osTicket upgrade has been completed successfully."
+msgstr "Zorionak! osTicket-en bertsio berritua ondo burutu da"
+
+msgid "Date Closed"
+msgstr "Itxiera data"
+
+msgid "Date Created"
+msgstr "Sortutako data"
+
+msgid "Default SLA"
+msgstr "Lehenetsitako SLA"
+
+msgid "Default System Email"
+msgstr "Sistemaren e-posta lehenetsia"
+
+msgid "Deleted"
+msgstr "Ezabatua"
+
+msgid "Email Address"
+msgstr "Helbide Elektronikoa"
+
+msgid "First Name"
+msgstr "Izena"
+
+msgid "Helpdesk Name"
+msgstr "Helpdesk-aren izena"
+
+msgid "Hidden"
+msgstr "Ezkutua"
+
+msgid "Incomplete client information"
+msgstr "Bezero informazio osatugabea"
+
+msgid "Internal list for email banning. Do not remove"
+msgstr "Email baneaketarako lita. Ez borratu."
+
+msgid "Knowledgebase"
+msgstr "Jakintza Bankua"
+
+msgid "Last Name"
+msgstr "Abizena"
+
+msgid "MySQL Database"
+msgstr "MySQL-ko datubasea"
+
+msgid "MySQL Hostname"
+msgstr "MySQL-ko Hostname-a"
+
+msgid "MySQL Password"
+msgstr "MySQL-ko pasahitza"
+
+msgid "MySQL Table Prefix"
+msgstr "MySQL-ko tablen hasiera"
+
+msgid "MySQL Username"
+msgstr "MySQL-ko erabiltzailea"
+
+msgid "Name"
+msgstr "Izena"
+
+msgid "New Message Alert"
+msgstr "Mezu Berrien Alerta"
+
+msgid "New Ticket Alert"
+msgstr "Ticket Berria Alerta"
+
+msgid "New password is required"
+msgstr "Pasahitz berria beharrrezkoa da"
+
+msgid "No agents available for assignment"
+msgstr "Ez dago agenterik esleitzeko"
+
+msgid "No such task"
+msgstr "Ez dago zereginik"
+
+msgid "Offline"
+msgstr "Offline"
+
+msgid "Open a New Ticket"
+msgstr "Ticket Berri bat ireki"
+
+msgid "Opened"
+msgstr "Irekia"
+
+msgid "Password"
+msgstr "Pasahitza"
+
+msgid "Passwords do not match"
+msgstr "Pasahitzak ez datoz bat"
+
+msgid "Permission denied"
+msgstr "Ez duzu baimenik"
+
+msgid "Reopened"
+msgstr "Berrirekia"
+
+msgid "Reset Agent Permissions"
+msgstr "Agente-aren pasahitza aldatu"
+
+msgid "Response Time"
+msgstr "Erantzun denbora"
+
+msgid "Select a Team"
+msgstr "Talde bat aukeratu"
+
+msgid "Select an Agent"
+msgstr "Agente bat aukeratu"
+
+msgid "Service Time"
+msgstr "Zerbitzu denbora"
+
+msgid "Set"
+msgstr "Ezarri"
+
+msgid "Set Agent Password"
+msgstr "Agente-aren pasahitza ezarri"
+
+msgid "State"
+msgstr "Egoera"
+
+msgid "Statistics"
+msgstr "Estatistikak"
+
+msgid "Support Center Home"
+msgstr "Laguntza Gunearen Hasiera"
+
+msgid "Task"
+msgstr "Zeregina"
+
+msgid "This ticket"
+msgstr "Ticket hau"
+
+msgid "Ticket #%1$s: %2$s"
+msgstr "#%1$s Ticket-a: %2$s"
+
+msgid "Ticket Activity"
+msgstr "Ticket aktibitatea"
+
+msgid "Username"
+msgstr "Erabiltzailea"
+
+msgid "Web"
+msgstr "Webgunea"
+
+msgid "You do not have permission %s"
+msgstr "Ez daukazu baimenik %s"
+
+msgid "assign"
+msgstr "eleitu"
+
+msgid "assigned"
+msgstr "esleituta"
+
+msgid "claimed"
+msgstr "eskatua"
+
+msgid "created"
+msgstr "created"
+
+msgid "delete"
+msgstr "ezabatu"
+
+msgid "linked"
+msgstr "linked"
+
+msgid "merged"
+msgstr "merged"
+
+msgid "one task"
+msgstr "zeregin bat"
+
+msgid "referred"
+msgstr "referred"
+
+msgid "reopen"
+msgstr "berrireki"
+
+msgid "reopened"
+msgstr "reopened"
+
+msgid "selected task"
+msgid_plural "selected tasks"
+msgstr[0] "aukeratutako zeregina"
+msgstr[1] "aukeratutako zereginak"
+
+msgid "this task"
+msgstr "lan hau"
+
+msgid "ticket"
+msgid_plural "tickets"
+msgstr[0] "ticket"
+msgstr[1] "ticket-ak"
+
+msgid "to a Team"
+msgstr "talde bati"
+
+msgid "to an Agent"
+msgstr "agente bati"
+
+msgid "to delete tickets"
+msgstr "ticket-ak ezabatzeko"
+
+msgid "transfer"
+msgstr "berbideratu"
+
+msgid "transferred"
+msgstr "berbideratua"
+
+msgctxt "ticket state name"
+msgid "Archived"
+msgstr "Artxibatuta"
+
+msgctxt "ticket state name"
+msgid "Closed"
+msgstr "Itxia"
+
+msgctxt "ticket state name"
+msgid "Deleted"
+msgstr "Ezabatua"

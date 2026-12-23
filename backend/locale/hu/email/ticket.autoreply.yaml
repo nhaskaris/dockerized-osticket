@@ -1,0 +1,26 @@
+#Email template: ticket.autoreply.yaml
+#Sent to a user when an automatic canned response is posted to a ticket
+#when it is created
+---
+notes: |
+  Felhasználónak küldve, mikor a létrehozott hibajegyre egy automatikus, előre létrehozott válasz kerül csatolásra.
+
+  Rendelkezésre álló változók: %{ticket.*}, %{response}
+subject: |
+  Re: [#%{ticket.number}] %{ticket.subject}
+body: |
+  <h3><strong>Tisztelt %{recipient.name.first}!</strong></h3>
+  Kérését rögzítettük és a <a
+  href="%{recipient.ticket_link}">#%{ticket.number}</a> számú jegyhez rendeltük a következő automatikus válasszal
+  <br>
+  Téma: <strong>%{ticket.topic.name}</strong>
+  <br>
+  Tárgy: <strong>%{ticket.subject}</strong>
+  <br>
+  %{response}
+  <br>
+  Üdvözlettel:
+  <div style="color: rgb(127, 127, 127);">%{company.name} ,<br>
+  %{signature}</div>
+  <hr>
+  <div style="color: rgb(127, 127, 127); font-size: small;"><em>Reméljük, hogy kérdéseire sikerült választ adnunk.  További megjegyzés vagy információ esetén, kérjük, jelen emailre válaszoljon vagy <a href="%{recipient.ticket_link}"><span style="color: rgb(84, 141, 212);" >jelentkezzen be </span></a> a rendszerbe.</em></div>

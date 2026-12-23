@@ -1,0 +1,26 @@
+#Email template: task.transfer.alert.yaml
+#Sent to agents when a task is transfered to their department.
+---
+notes: |
+  Sent to agents when a task is transfered to a department to which
+  they are a member.
+subject: |
+  Task #%{task.number} transfer - %{task.dept.name}
+body: |
+  <h3>Sveiki %{recipient.name},</h3>
+  <strong>%{staff.name.short}</strong> pārvietojis uzdevumu <a href="%{task.staff_link}">#%{task.number}</a> uz %{task.dept.name} nodaļu.
+  <br>
+  <br>
+  <blockquote>
+      %{comments}
+  </blockquote>
+  <hr>
+  <div>Lai uzdevumu apskatītu vai uz to atbildētu, lūdzu <a
+  href="%{task.staff_link}">pieslēdzies</a> pieteikumu sistēmai.
+  </div>
+  <em style="font-size: small; ">Jūsu draudzīgā klientu atbalsta
+  Sistēma</em>
+  <br>
+  <a href="https://osticket.com/"><img width="126" height="19"
+      alt="Powered By osTicket" style="width: 126px;"
+      src="cid:b56944cb4722cc5cda9d1e23a3ea7fbc"/></a>

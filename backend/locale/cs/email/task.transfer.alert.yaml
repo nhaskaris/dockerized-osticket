@@ -1,0 +1,27 @@
+#Email template: task.transfer.alert.yaml
+#Sent to agents when a task is transfered to their department.
+---
+notes: |
+  Zasláno pracovníkům v momentě, kdy je nějaký úkol předán oddělení, jehož jsou
+  členem.
+subject: |
+  Úkol č. %{task.number} předán na oddělení %{task.dept.name}
+body: |
+  <h3>Dobrý den %{recipient.name},</h3>
+  Úkol <a href="%{task.staff_link}">#%{task.number}</a> byl 
+  převeden do oddělení %{task.dept.name}
+  <strong>%{staff.name.short}</strong>
+  <br>
+  <br>
+  <blockquote>
+       %{comments}
+  </blockquote>
+  <hr>
+  <div>Chcete-li zobrazit úkol nebo na něj odpovědět, <a
+  href="%{task.staff_link}">přihlaste se</a> do systému podpory.
+  </div>
+  <em style="font-size: small; ">Vaše zákaznická podpora</em>
+  <br>
+  <a href="https://osticket.com/"><img width="126" height="19"
+       alt="Powered by osTicket" style="width: 126px;"
+       src="cid:b56944cb4722cc5cda9d1e23a3ea7fbc"/></a>

@@ -1,0 +1,49 @@
+#Email template: note.alert.yaml
+#Sent to staff members when a new internal note is appended to a ticket.
+#Internal notes can only be added by staff members.
+---
+notes: |
+  Brīdinājums, kas tiek nosūtīts aģentiem, kad notiek iekšēja darbība, piemēram,
+  biļetei tiek pievienota iekšēja piezīme vai aģents pievieno atbildi pieteikumam.
+subject: |
+  New Internal Activity Alert
+body: |
+  <h3><strong>Sveiki %{recipient.name},</strong></h3>
+  Aģents ir reģistrējis darbību pieteikumā <a
+  href="%{ticket.staff_link}">#%{ticket.number}</a>
+  <br>
+  <br>
+  <table>
+  <tbody>
+  <tr>
+      <td>
+          <strong>No</strong>:
+      </td>
+      <td>
+          %{note.poster}
+      </td>
+  </tr>
+  <tr>
+      <td>
+          <strong>Virsraksts</strong>:
+      </td>
+      <td>
+          %{note.title}
+      </td>
+  </tr>
+  </tbody>
+  </table>
+  <br>
+  %{note.message}
+  <br>
+  <br>
+  <hr>
+  Lai apskatītu/atbildētu uz pieteikumu, lūdzu <a
+  href="%{ticket.staff_link}">pieslēdzies</a> pieteikumu sistēmai
+  <br>
+  <br>
+  <em style="font-size: small; ">Jūsu draudzīgā klientu atbalsta
+  Sistēma</em>
+  <br>
+  <img src="cid:b56944cb4722cc5cda9d1e23a3ea7fbc"
+  alt="Powered by osTicket" width="126" height="19" style="width: 126px;">

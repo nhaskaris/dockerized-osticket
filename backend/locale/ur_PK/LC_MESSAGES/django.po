@@ -1,0 +1,89 @@
+msgid ""
+msgstr "Language: ur_PK\nContent-Type: text/plain; charset=UTF-8\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Alerts and Notices"
+msgstr "انتباہات اور نوٹس"
+
+msgid "Company Information"
+msgstr "کمپنی کی معلومات"
+
+msgid "Confirm Password"
+msgstr "پاس ورڈ کی توثیق کریں"
+
+msgid "Default Alert Email"
+msgstr "پہلے سے طے شدہ ای میل کا انتباہ"
+
+msgid "Default SLA"
+msgstr "پہلے سے طے شدہ سروس کے درجہ کا معاہدہ"
+
+msgid "Default System Email"
+msgstr "پہلے سے طے شدہ سسٹم ای میل"
+
+msgid "Email Address"
+msgstr "ای میل ایڈریس"
+
+msgid "First Name"
+msgstr "پہلا نام"
+
+msgid "Helpdesk Name"
+msgstr "ہیلپ ڈیسک کا نام"
+
+msgid "Internal list for email banning. Do not remove"
+msgstr "اندرونی فہرست برائے ای میل پابندی۔ بلکل نہ مٹائیں"
+
+msgid "Last Name"
+msgstr "آخری نام"
+
+msgid "MySQL Database"
+msgstr "MySQL ڈیٹا بیس"
+
+msgid "MySQL Hostname"
+msgstr "MySQL Hostname"
+
+msgid "MySQL Password"
+msgstr "MySQL پاس ورڈ"
+
+msgid "MySQL Table Prefix"
+msgstr "MySQL ٹیبل اختصار"
+
+msgid "MySQL Username"
+msgstr "MySQL صارف نام"
+
+msgid "Name"
+msgstr "نام"
+
+msgid "New Message Alert"
+msgstr "نئے پیغام کا انتباہ"
+
+msgid "New Ticket"
+msgstr "نیا ٹکٹ"
+
+msgid "New Ticket Alert"
+msgstr "نئے ٹکٹ کا انتباہ"
+
+msgid "Offline"
+msgstr "آف لاۃن"
+
+msgid "Overdue Ticket Alert"
+msgstr "زائد المیعاد ٹکٹ کا انتباہ"
+
+msgid "Overlimit Notice"
+msgstr "حد سے تجاوز کا نوٹس"
+
+msgid "Password"
+msgstr "پاس ورڈ"
+
+msgid "System Alerts"
+msgstr "نظام انتباہات"
+
+msgid "Ticket Assignment Alert"
+msgstr "ٹکٹ کی تفویض کا انتباہ"
+
+msgid "Ticket Transfer Alert"
+msgstr "ٹکٹ کی منتقلی کا انتباہ"
+
+msgid "Username"
+msgstr "صارف کا نام"
+
+msgid "Web"
+msgstr "جال"

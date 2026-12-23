@@ -1,0 +1,46 @@
+#Email template: ticket.alert.yaml
+#Sent to a staff member when a new ticket is created in the system. This
+#applies to tickets created via email, the web portal, or the api.
+---
+notes: |
+  Zasláno zaměstnancům v momentě, kdy je v systému vytvořen nový požadavek.
+  Toto platí pro požadavky vytvořené pomocí e-mailu, webu nebo API.
+subject: |
+  Upozornění na nový požadavek
+body: |
+  <h2>Dobrý den %{recipient.name},</h2>
+  Byl vytvořen nový tiket #%{ticket.number}
+  <br>
+  <br>
+  <table>
+  <tbody>
+  <tr>
+       <td>
+           <strong>Od</strong>:
+       </td>
+       <td>
+           %{ticket.name} &lt;%{ticket.email}&gt;
+       </td>
+  </tr>
+  <tr>
+       <td>
+           <strong>Oddělení</strong>:
+       </td>
+       <td>
+           %{ticket.dept.name}
+       </td>
+  </tr>
+  </tbody>
+  </table>
+  <br>
+  %{message}
+  <br>
+  <br>
+  <hr>
+  <div>Chcete-li zobrazit tiket nebo na něj odpovědět, <a
+  href="%{ticket.staff_link}">přihlaste se</a> do systému podpory</div>
+  <em style="font-size: small">Vaše zákaznická podpora</em>
+  <br>
+  <a href="https://osticket.com/"><img width="126" height="19"
+       style="width: 126px; " alt="Powered by osTicket"
+       src="cid:b56944cb4722cc5cda9d1e23a3ea7fbc"/></a>

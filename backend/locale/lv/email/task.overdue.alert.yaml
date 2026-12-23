@@ -1,0 +1,30 @@
+#Email template: task.overdue.alert.yaml
+#Sent to agents when a tasks transitions to overdue in the system.
+#Overdue tasks occur based on set due-date.
+---
+notes: |
+  Sent to agents when a task transitions to overdue in the system.
+  Overdue tasks occur based on the set due-date.
+subject: |
+  Stale Task Alert
+body: |
+  <h3><strong>Sveiki %{recipient.name}</strong>,</h3>
+  Uzdevums, <a href="%{task.staff_link}">#%{task.number}</a> ir ar nopietni kavētu izpildes laiku.
+  <br>
+  <br>
+  Mums visiem smagi jāstrādā, lai garantētu, ka visi uzdevumi tiek izpildīti
+  risināti savlaicīgi.
+  <br>
+  <br>
+  Parakstīts,<br>
+  %{task.dept.manager.name}
+  <hr>
+  <div>Lai apskatītu vai atbildētu uz uzdevumu, lūdzu <a
+  href="%{task.staff_link}"><span style="color: rgb(84, 141, 212);"
+  >pieslēdzies</span></a> pieteikumu sistēmai. Jūs saņemat šo
+  paziņojums, jo uzdevums ir uzticēts tieši jums vai komandai, vai
+  nodaļai, kuras dalībnieks jūs esat.</div>
+  <em style="font-size: small">Tava draudzīgā <span style="font-size: smaller"
+  >(diemžēl ar limitētu pacietību)</span> Klientu atbalsta sistēma</em><br>
+  <img src="cid:b56944cb4722cc5cda9d1e23a3ea7fbc" height="19"
+      alt="Powered by osTicket" width="126" style="width: 126px;">

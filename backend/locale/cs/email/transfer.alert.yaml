@@ -1,0 +1,28 @@
+#Email template: transfer.alert.yaml
+#Sent to staff members when a ticket is assigned to them. Tickets can be
+#assigned automatically by the system or manually by another staff member.
+#Use %{assigner} to distinguish who made the assignment.
+---
+notes: |
+  Odesílá se agentům, pokud jim byl ticket přidělen. Ticket může být přiřazen automaticky systémem, nebo ručně jiným agentem.
+subject: |
+  Požadavek č. %{ticket.number} byl předán na oddělení %{ticket.dept.name}
+body: |
+  <h3>Dobrý den %{recipient.name},</h3>
+  Tiket <a href="%{ticket.staff_link}">#%{ticket.number}</a> byl 
+  převeden na oddělení %{ticket.dept.name}
+  <strong>%{staff.name.short}</strong>
+  <br>
+  <br>
+  <blockquote>
+       %{comments}
+  </blockquote>
+  <hr>
+  <div>Chcete-li zobrazit tiket nebo na něj odpovědět, <a
+  href="%{ticket.staff_link}">přihlaste se</a> do systému podpory.
+  </div>
+  <em style="font-size: small; ">Vaše zákaznická podpora</em>
+  <br>
+  <a href="https://osticket.com/"><img width="126" height="19"
+       alt="Powered by osTicket" style="width: 126px;"
+       src="cid:b56944cb4722cc5cda9d1e23a3ea7fbc"/></a>

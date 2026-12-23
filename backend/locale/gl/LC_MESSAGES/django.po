@@ -1,0 +1,134 @@
+msgid ""
+msgstr "Language: gl\nContent-Type: text/plain; charset=UTF-8\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Archived"
+msgstr "Arquivado"
+
+msgid "Assigned"
+msgstr "Asignado"
+
+msgid "Auto Refresh Rate"
+msgstr "Frecuencia de actualización automática"
+
+msgid "Banned Email Addresses"
+msgstr "Enderezos de correo electrónico prohibidos"
+
+msgid "Closed"
+msgstr "Pechado"
+
+msgid "Confirm New Password"
+msgstr "Confirme o Novo Contrasinal"
+
+msgid "Current Password"
+msgstr "Contrasinal Actual"
+
+msgid "Default Paper Size"
+msgstr "Tamaño de Papel Predeterminado"
+
+msgid "Default Signature"
+msgstr "Sinatura predeterminada"
+
+msgid "Deleted"
+msgstr "Borrado"
+
+msgid "Email Templates"
+msgstr "Plantillas de correo"
+
+msgid "Emails Per Fetch"
+msgstr "Correos por búsqueda"
+
+msgid "Fetch Frequency"
+msgstr "Frecuencia de busqueda"
+
+msgid "Fetched Emails"
+msgstr "Emails obtidos"
+
+msgid "From"
+msgstr "Dende"
+
+msgid "Helpdesk Name"
+msgstr "Nome do Sistema de Soporte"
+
+msgid "IP Address"
+msgstr "Dirección IP"
+
+msgid "Language"
+msgstr "Idioma"
+
+msgid "Log Date"
+msgstr "Data de Rexistro"
+
+msgid "Log Title"
+msgstr "Título de rexistro"
+
+msgid "Log Type"
+msgstr "Tipo de Rexistro"
+
+msgid "Message"
+msgstr "Mensaxe"
+
+msgid "New Password"
+msgstr "Novo Contrasinal"
+
+msgid "Opened"
+msgstr "Aberto"
+
+msgid "Overdue"
+msgstr "Retrasado"
+
+msgid "Reopened"
+msgstr "Reaberto"
+
+msgid "Report timeframe"
+msgstr "Informar sobre períodos de tempo"
+
+msgid "Response Time"
+msgstr "Tempo de resposta"
+
+msgid "SMTP Settings"
+msgstr "Configuración de SMTP"
+
+msgid "Service Time"
+msgstr "Tempo de servizo"
+
+msgid "Signature"
+msgstr "Sinatura"
+
+msgid "Statistics"
+msgstr "Estatísticas"
+
+msgid "Status"
+msgstr "Estado"
+
+msgid "Subject"
+msgstr "Asunto"
+
+msgid "System Logs"
+msgstr "Rexistros de eventos do sistema"
+
+msgid "Test Outgoing Email"
+msgstr "Proba de envío de correo"
+
+msgid "Ticket Activity"
+msgstr "Actividade dos tickets"
+
+msgid "Time Zone"
+msgstr "Zona Horaria"
+
+msgid "To"
+msgstr "Para"
+
+msgid "Type"
+msgstr "Tipo"
+
+msgctxt "ticket state name"
+msgid "Archived"
+msgstr "Arquivado"
+
+msgctxt "ticket state name"
+msgid "Closed"
+msgstr "Pechado"
+
+msgctxt "ticket state name"
+msgid "Deleted"
+msgstr "Borrado"

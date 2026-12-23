@@ -1,0 +1,7589 @@
+msgid ""
+msgstr "Language: ms\nContent-Type: text/plain; charset=UTF-8\nPlural-Forms: nplurals=1; plural=0;\n"
+
+msgid "\"1\" is recommended if AJAX is not working"
+msgstr "\"1\" adalah disyorkan jika AJAX tidak berfungsi"
+
+msgid "%1$d - %2$d of %3$d"
+msgstr "%1$d - %2$d daripada %3$d"
+
+msgid "%1$d consecutive errors. Maximum of %2$d allowed"
+msgstr "%1$d kesalahan berturut-turut. Maksimum %2$d dibenarkan"
+
+msgid "%1$d of %2$d %3$s %4$s"
+msgstr "%1$d of %2$d %3$s %4$s"
+
+msgid "%1$d of %2$d %3$s activated"
+msgstr "%1$d daripada %2$d %3$s diaktifkan"
+
+msgid "%1$d of %2$d %3$s deleted"
+msgstr "%1$d daripada %2$d %3$s dipadam"
+
+msgid "%1$d of %2$d %3$s disabled"
+msgstr "%1$d daripada %2$d %3$s dilumpuhkan"
+
+msgid "%1$d of %2$d %3$s enabled"
+msgstr "%1$d daripada%2$d%3$s yang aktif"
+
+msgid "%1$d of %2$d %3$s made PRIVATE"
+msgstr "%1$d daripada%2$d%3$sdibuat PERIBADI"
+
+msgid "%1$d of %2$d %3$s made PUBLIC"
+msgstr "%1$d daripada%2$d%3$s dibuat AWAM"
+
+msgid "%1$d of %2$d %3$s removed"
+msgstr "%1$ddaripada%2$d%3$s dikeluarkan"
+
+msgid "%1$d of %2$d %3$s status changed to %4$s"
+msgstr "%1$d daripada %2$d %3$s status berubah ke %4$s"
+
+msgid "%1$d of %2$d %3$s updated"
+msgstr "%1$d daripada %2$d %3$s dikemaskini"
+
+msgid "%1$d of %2$d selected tickets"
+msgstr "%1$ddaripada%2$d tiket dipilih"
+
+msgid "%1$s (%2$s) logged in [%3$s]"
+msgstr "%1$s (%2$s) dilog masuk [%3$s]"
+
+msgid "%1$s Contact us %2$s today for <u>expedited</u> help."
+msgstr "%1$s Hubungi Kami%2$s hari ini untuk <u> dipercepatkan </u> bantuan."
+
+msgid "%1$s Ticket #%2$s"
+msgstr "%1$s Tiket #%2$s"
+
+msgid "%1$s after %2$s"
+msgstr "s $ %1 selepas %2$s"
+
+msgid "%1$s before %2$s"
+msgstr "s $ %1 sebelum %2$s"
+
+msgid "%1$s between %2$s and %3$s"
+msgstr "%1$s diantara %2$s dan %3$s"
+
+msgid "%1$s has %2$d open tasks and cannot be closed"
+msgstr "%1$s mempunyai $ %2 d Buka tugas dan tidak boleh ditutup"
+
+msgid "%1$s in the last %2$s"
+msgstr "s $ %1 pada %2$s yang lepas"
+
+msgid "%1$s in the next %2$s"
+msgstr "s $ %1 pada %2$s yang seterusnya"
+
+msgid "%1$s is missing data on %2$s one or more required fields %3$s and cannot be closed"
+msgstr "%1$s kehilangan data pada s $ %2 salah satu atau lebih bidang s $ %3 diperlukan dan tidak boleh ditutup"
+
+msgid "%1$s transferred from %2$s to %3$s"
+msgstr "s $ %1 yang dipindahkan daripada %2$s kepada %3$s"
+
+msgid "%1$s: Invalid data: %2$s"
+msgstr "%1$s: Data tidak sah: %2$s"
+
+msgid "%d Closed Ticket"
+msgid_plural "%d Closed Tickets"
+msgstr[0] "%d Tiket Ditutup"
+
+msgid "%d FAQs matched your search criteria."
+msgstr "%d Soalan Lazim yang sepadan dengan kriteria carian anda."
+
+msgid "%d Open Ticket"
+msgid_plural "%d Open Tickets"
+msgstr[0] "%d Tiket Terbuka"
+
+msgid "%d days ago"
+msgstr "%d hari yang lalu"
+
+msgid "%d hours ago"
+msgstr "%d jam yang lalu"
+
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] "%d minit"
+
+msgid "%d minutes ago"
+msgstr "%d minit yang lepas"
+
+msgid "%d months ago"
+msgstr "%d bulan yang lalu"
+
+msgid "%d overdue tasks!"
+msgstr "%d tugas tertunggak!"
+
+msgid "%d seconds ago"
+msgstr "%d beberapa saat yang lalu"
+
+msgid "%d years ago"
+msgstr "%d tahun yang lalu"
+
+msgid "%s #%s deleted successfully"
+msgstr "%s #%s telah berjaya dipadamkan"
+
+msgid "%s &mdash; Organization"
+msgstr "%s &mdash; Organisasi"
+
+msgid "%s (%d hours - %s)"
+msgstr "%s (%d jam - %s)"
+
+msgid "%s - Relax!"
+msgstr "%s - Berehat!"
+
+msgid "%s - access link sent to your email!"
+msgstr "%s - pautan akses dihantar ke e-mel anda!"
+
+msgid "%s Note"
+msgstr "%s Nota"
+
+msgid "%s Tickets"
+msgstr "%s Tiket"
+
+msgid "%s added as a collaborator"
+msgstr "%s ditambah sebagai rakan usaha sama"
+
+msgid "%s already assigned to %s"
+msgstr "%s telah ditugaskan ke %s"
+
+msgid "%s already in the department"
+msgstr "%s sudah di Jabatan"
+
+msgid "%s assigned to %s"
+msgstr "%s ditugaskan kepada %s"
+
+msgid "%s assigned to this organization will be orphaned."
+msgstr "%s ditugaskan kepada organisasi ini yang akan menjadi yatim."
+
+msgid "%s by {somebody} {timestamp}"
+msgstr "%s {orang} {Cap masa}"
+
+msgid "%s cannot be closed"
+msgstr "%s tidak boleh ditutup"
+
+msgid "%s contains \"%s\""
+msgstr "mengandungi"
+
+msgid "%s does not have a value"
+msgstr "%s tidak mempunyai satu nilai"
+
+msgid "%s does not have any tasks"
+msgstr "%s tidak mempunyai tugas-tugas mana-mana"
+
+msgid "%s does not have any tickets"
+msgstr "%s tidak mempunyai sebarang tiket"
+
+msgid "%s does not include %s"
+msgstr "%s tidak termasuk %s"
+
+msgid "%s has a value"
+msgstr "%s mempunyai suatu nilai"
+
+msgid "%s in (%s)"
+msgstr "2 dalam 1"
+
+msgid "%s includes %s"
+msgstr "%s mengandungi %s"
+
+msgid "%s is %s"
+msgstr "%s adalah %s"
+
+msgid "%s is a required field"
+msgstr "%s adalah medan yang diperlukan"
+
+msgid "%s is already a collaborator"
+msgstr "%ssudah menjadi rakan usaha sama"
+
+msgid "%s is available"
+msgstr "%s tidak disediakan"
+
+msgid "%s is currently assigned to <b>%s</b>"
+msgstr "%s diperuntukkan kepada <b>%s</ b>"
+
+msgid "%s is not %s"
+msgstr "%s dipindahkan ke %s jabatan"
+
+msgid "%s is required"
+msgstr "%s diperlukan"
+
+msgid "%s logged in [%s], via %s"
+msgstr "%s dilog masuk [%s], melalui %s"
+
+msgid "%s logged out [%s]"
+msgstr "%s dilog keluar [%s]"
+
+msgid "%s matches pattern %s"
+msgstr "%s padanan corak %s"
+
+msgid "%s not in (%s)"
+msgstr "%s dipindahkan ke %s jabatan"
+
+msgid "%s or greater"
+msgstr "%s atau lebih"
+
+msgid "%s or later"
+msgstr "%s atau kemudian"
+
+msgid "%s status changed to %s"
+msgstr "%s status berubah ke %s"
+
+msgid "%s successfully"
+msgstr "%s berjaya"
+
+msgid "%s transferred to %s department"
+msgstr "%s dipindahkan ke %s jabatan"
+
+msgid "%s: %s: Field not defined"
+msgstr "%s:%s: bidang tidak ditakrifkan"
+
+msgid "%s: Call to non-existing function"
+msgstr "%s: Panggilan untuk bukan yang sedia ada fungsi"
+
+msgid "%s: Call to undefined function"
+msgstr "%s: Panggilan ke fungsi tidak ditakrif"
+
+msgid "%s: Error parsing SQL schema! Get help from developers (#4)"
+msgstr "%s: Ralat menghuraikan skema SQL! Dapatkan bantuan daripada pemaju (#4)"
+
+msgid "%s: Field must have `variable` set to be imported"
+msgstr "%s: Bidang mesti mempunyai `pembolehubah` ditetapkan yang akan diimport"
+
+msgid "%s: Invalid or unknown"
+msgstr "%s: Tidak sah atau tidak diketahui"
+
+msgid "%s: Model does not define meta.pk"
+msgstr "%s: odel tidak menentukan meta.pk"
+
+msgid "%s: Model does not define meta.table"
+msgstr "%s: Model tidak menentukan meta.table"
+
+msgid "%s: Not a valid email address"
+msgstr "%s: Alamat emel tidak sah"
+
+msgid "%s: Poorly encoded base64 data"
+msgstr "%s: data base64 kurang dikodkan"
+
+msgid "%s: Reply posted successfully"
+msgstr "%s: Balasan berjaya disiarkan"
+
+msgid "%s: Reverse does not specify any constraints"
+msgstr "%s: Songsang tidak menyatakan apa-apa kekangan"
+
+msgid "%s: Unable to map header to the object field"
+msgstr "%s: Tidak dapat memetakan header untuk bidang objek"
+
+msgid "%s: Unable to process cleanup file"
+msgstr "%s: Tidak dapat memproses fail pembersihan"
+
+msgid "%s: Unable to retrieve template"
+msgstr "%s: Gagal membuka templat"
+
+msgid "%s: Unexpected data received in API request"
+msgstr "%s: Data yang tidak dijangka diterima dalam permintaan API"
+
+msgid "%s: Unknown or invalid"
+msgstr "%s: Tidak diketahui atau tidak sah"
+
+msgid "%s: Unknown or invalid %s"
+msgstr "%s: Tidak diketahui atau tidak sah %s"
+
+msgid "%s: Unknown or invalid ID."
+msgstr "%s: ID tidak diketahui atau tidak sah."
+
+msgid "%s: Unknown or invalid number."
+msgstr "%s: tidak diketahui atau tidak sah nombor."
+
+msgid "%s: Unknown or invalid schema signature (%s .. %s)"
+msgstr "%s: Skema tandatangan tidak diketahui atau tidak sah (%s .. %s)"
+
+msgid "%s: Unknown template style %s"
+msgstr "%s: Gaya templet tidak diketahui %s"
+
+msgid "(0 to disable)"
+msgstr "(0 untuk dilumpuhkan)"
+
+msgid "(Default)"
+msgstr "(Lalai)"
+
+msgid "(Enter a key). Value selected from the list initially"
+msgstr "(Masukkan kunci). Nilai dipilih dari senarai mulanya"
+
+msgid "(Latest)"
+msgstr "(Terkini)"
+
+msgid "(Override global setting)"
+msgstr "(tetapan global langkau)"
+
+msgid "(chars)"
+msgstr "(aksara)"
+
+msgid "(disabled)"
+msgstr "(dilumpuhkan)"
+
+msgid "(enabled by default)"
+msgstr "(Dibolehkan secara lalai)"
+
+msgid "(faster performance)"
+msgstr "(Prestasi yang lebih cepat)"
+
+msgid "(for HTML email processing)"
+msgstr "(Untuk pemprosesan e-mel HTML)"
+
+msgid "(for XML API)"
+msgstr "(untuk XML API)"
+
+msgid "(in-use and default template sets cannot be disabled)"
+msgstr "(Digunakan dan set templat lalai tidak boleh dimatikan)"
+
+msgid "(in-use)"
+msgstr "(sedang digunakan)"
+
+msgid "(internal)"
+msgstr "(dalaman)"
+
+msgid "(on front-page sidebar)"
+msgstr "(atas front-page sidebar)"
+
+msgid "(optional)"
+msgstr "(pilihan)"
+
+msgid "(publish)"
+msgstr "(menerbitkan)"
+
+msgid "(retired)"
+msgstr "(Bersara)"
+
+msgid "(root)"
+msgstr "(akar)"
+
+msgid "(rows)"
+msgstr "(baris)"
+
+msgid "(truncated)"
+msgstr "(Dipendekkan)"
+
+msgid "(type not set)"
+msgstr "(jenis tidak ditetapkan)"
+
+msgid "-- As Entered --"
+msgstr "--Seperti yang dimasukkan --"
+
+msgid "<b>%s</b> posted %s"
+msgstr "<b>%s</b> dihantar %s"
+
+msgid "<b>Hi %s</b> - You must <a>change your password to continue</a>!"
+msgstr "<b>Hi %s</b> - anda perlu <a>menukar kata laluan anda untuk meneruskan</a>!"
+
+msgid "<b>Welcome back %s</b>! You are listed as 'on vacation' Please let your manager know that you are back."
+msgstr "<b> Selamat kembali %s</b>! Anda disenaraikan sebagai 'bercuti' Sila beritahu pengurus anda bahawa anda sudah kembali."
+
+msgid "<b>{somebody}</b> added <strong>%s</strong> as collaborators {timestamp}"
+msgstr "<b>{seseorang}</b> menambah <strong>%s</strong> sebagai usahasama {Cap masa}"
+
+msgid "<b>{somebody}</b> assigned this to <strong>{<Staff>data.staff}</strong> {timestamp}"
+msgstr "<b>{seseorang}</b> ditugaskan untuk <strong>{<Staff>data.staff}</Staff> </strong> {Cap masa}"
+
+msgid "<b>{somebody}</b> assigned this to <strong>{<Team>data.team}</strong> {timestamp}"
+msgstr "<b>{seseorang}</b> ditugaskan untuk <strong>{<Team>data.team}</Team> </strong> {Cap masa}"
+
+msgid "<b>{somebody}</b> changed ownership to {<User>data.owner} {timestamp}"
+msgstr "<b>{seseorang}</b> ditukar hak milik kepada {<User>data.owner} {Cap masa}</User>"
+
+msgid "<b>{somebody}</b> changed the status to <strong>{<TicketStatus>data.status}</strong> {timestamp}"
+msgstr "<b>{seseorang}</b> ditukar status <strong>{<TicketStatus>data.status}</TicketStatus> </strong> {Cap masa}"
+
+msgid "<b>{somebody}</b> claimed this {timestamp}"
+msgstr "<b>{seseorang}</b> mendakwa ini {Cap masa}"
+
+msgid "<b>{somebody}</b> removed <strong>%s</strong> from the collaborators {timestamp}"
+msgstr "<b>{seseorang}</b> mengalih keluar <strong>%s</strong> daripada usahasama {Cap masa}"
+
+msgid "<b>{somebody}</b> resent <strong><a href=\"#thread-entry-{data.entry}\">a previous response</a></strong> {timestamp}"
+msgstr "<b>{seseorang}</b> membenci <strong><a href=\"#thread-entry-{data.entry}\">sambutan terdahulu</a></strong> {Cap masa}"
+
+msgid "<b>{somebody}</b> transferred this to <strong>{dept}</strong> {timestamp}"
+msgstr "<b>{seseorang}</b> dipindahkan ini kepada <strong>{dept}</strong> {Cap masa}"
+
+msgid "<strong>%1$s</strong> changed from <strong>%2$s</strong> to <strong>%3$s</strong>"
+msgstr "<strong>%1$s</strong> ditukar daripada <strong>%2$s</strong> kepada <strong>%3$s</strong>"
+
+msgid "<strong>%1$s</strong> set to <strong>%2$s</strong>"
+msgstr "<strong>%1$s</strong> bakal <strong>%2$s</strong>"
+
+msgid "<strong>Disable</strong> new ticket auto-response"
+msgstr "<strong> Lumpuhkan </strong>auto-respon tiket baru"
+
+msgid "<strong>Disable</strong> overdue alerts notices."
+msgstr "<strong>Lumpuhkan </strong> peringatan notis tertunggak."
+
+msgid "<strong>Stop</strong> processing further on match!"
+msgstr "<strong> berhenti </strong> Pemprosesan lanjut mengenai perlawanan!"
+
+msgid "<strong>Use</strong> the Reply-To email header"
+msgstr "<strong>Use</strong> Balas - Ke Kepala emel"
+
+msgid "A collaborator"
+msgstr "Rakan usaha sama"
+
+msgid "A confirmation email has been sent"
+msgstr "E-mel pengesahan telah dihantar"
+
+msgid "A one-time notice sent, if enabled, when user has reached the maximum allowed open tickets."
+msgstr "Notis sekali dihantar, jika diaktifkan, apabila pengguna telah mencapai maksimum yang dibenarkan tiket terbuka."
+
+msgid "A page currently in-use CANNOT be disabled!"
+msgstr "Halaman kini dalam penggunaan TIDAK BOLEH dimatikan!"
+
+msgid "A primary system language is required"
+msgstr "Bahasa sistem utama diperlukan"
+
+msgid "API"
+msgstr "API"
+
+msgid "API Calls"
+msgstr "Panggilan API"
+
+msgid "API Error"
+msgstr "Ralat API"
+
+msgid "API Key"
+msgstr "Kunci API"
+
+msgid "API Key is auto-generated. Delete and re-add to change the key."
+msgstr "Kunci API ialah auto-dijana. Padam dan menambahkan semula untuk menukar kunci."
+
+msgid "API Keys"
+msgstr "Kunci API"
+
+msgid "API key not authorized"
+msgstr "Kunci API tidak dibenarkan"
+
+msgid "API key not found/active or source IP not authorized"
+msgstr "Kunci API tidak dijumpai/aktif atau sumber IP tidak dibenarkan"
+
+msgid "Abbrev"
+msgstr "Singkatan"
+
+msgid "Abbreviation"
+msgstr "Singkatan"
+
+msgid "Ability to access the user directory"
+msgstr "Keupayaan untuk mengakses Direktori pengguna"
+
+msgid "Ability to add new users"
+msgstr "Kemampuan untuk menambah pengguna baru"
+
+msgid "Ability to add/remove emails from banlist via ticket interface"
+msgstr "Keupayaan untuk menambah / membuang e-mel dari banlist melalui antara muka tiket"
+
+msgid "Ability to add/update/disable/delete canned responses"
+msgstr "Keupayaan untuk menambah / mengemaskini / melumpuhkan / memadam jawapan canned responses"
+
+msgid "Ability to add/update/disable/delete knowledgebase categories and FAQs"
+msgstr "Keupayaan untuk menambah memadam kategori / maklumat / melumpuhkan / pengetahuan asas dan Soalan Lazim"
+
+msgid "Ability to assign tasks to agents or teams"
+msgstr "Keupayaan untuk memberikan tugas kepada agen-agen atau pasukan"
+
+msgid "Ability to assign tickets to agents or teams"
+msgstr "Keupayaan untuk menguntukkan Tiket kepada agen-agen atau pasukan"
+
+msgid "Ability to close tasks"
+msgstr "Keupayaan untuk menutup tugas"
+
+msgid "Ability to close tickets"
+msgstr "Keupayaan untuk menutup Tiket"
+
+msgid "Ability to create new organizations"
+msgstr "Kemampuan untuk membuat organisasi baru"
+
+msgid "Ability to create tasks"
+msgstr "Keupayaan untuk mencipta tugas"
+
+msgid "Ability to delete organizations"
+msgstr "Keupayaan untuk memadam organisasi"
+
+msgid "Ability to delete tasks"
+msgstr "Keupayaan untuk menghapuskan tugas"
+
+msgid "Ability to delete tickets"
+msgstr "Keupayaan untuk menghapuskan Tiket"
+
+msgid "Ability to delete users"
+msgstr "Keupayaan untuk menghapuskan pengguna"
+
+msgid "Ability to edit tasks"
+msgstr "Keupayaan untuk edit tugasan"
+
+msgid "Ability to edit thread items of other agents"
+msgstr "Keupayaan untuk mengedit item benang ejen lain"
+
+msgid "Ability to edit tickets"
+msgstr "Keupayaan untuk mengedit Tiket"
+
+msgid "Ability to manage active user accounts"
+msgstr "Keupayaan untuk mengurus akaun pengguna aktif"
+
+msgid "Ability to manage organizations"
+msgstr "Keupayaan untuk menguruskan organisasi"
+
+msgid "Ability to manage user information"
+msgstr "Keupayaan untuk menguruskan maklumat pengguna"
+
+msgid "Ability to open tickets on behalf of users"
+msgstr "Keupayaan untuk membuka Tiket bagi pihak pengguna"
+
+msgid "Ability to post a ticket reply"
+msgstr "Keupayaan untuk pos balasan Tiket"
+
+msgid "Ability to post task update"
+msgstr "Keupayaan untuk menghantar kemas kini tugas"
+
+msgid "Ability to transfer tasks between departments"
+msgstr "Keupayaan untuk memindahkan tugas antara Jabatan"
+
+msgid "Ability to transfer tickets between departments"
+msgstr "Keupayaan untuk memindahkan Tiket antara Jabatan"
+
+msgid "Ability to view stats of other agents in allowed departments"
+msgstr "Keupayaan untuk melihat statistik ejen lain dalam jabatan yang dibenarkan"
+
+msgid "About this osTicket Installation"
+msgstr "Mengenai pemasangan osTicket ini"
+
+msgid "Accept All Emails"
+msgstr "Terima Semua Emel"
+
+msgid "Accept Email Collaborators"
+msgstr "Terima kolaborator Email"
+
+msgid "Accept email from unknown Users"
+msgstr "Terima e-mel daripada pengguna yang tidak diketahui"
+
+msgid "Access"
+msgstr "Akses"
+
+msgid "Access Credentials"
+msgstr "Bukti kelayakan akses"
+
+msgid "Access Denied"
+msgstr "Akses dinafikan"
+
+msgid "Access Denied. Contact Admin"
+msgstr "Akses dinafikan. Hubungi Admin"
+
+msgid "Access Denied. Contact your help desk administrator to have an account registered for you"
+msgstr "Akses Dinafikan. Hubungi pentadbir meja bantuan anda untuk mempunyai akaun yang berdaftar untuk anda"
+
+msgid "Access Denied. Possibly invalid ticket ID"
+msgstr "Akses dinafikan. ID tiket mungkin tidak sah"
+
+msgid "Access denied"
+msgstr "Akses dinafikan"
+
+msgid "Access denied. Contact admin if you believe this is in error"
+msgstr "Akses ditolak. Hubungi admin jika anda percaya ini adalah kesilapan"
+
+msgid "Access link"
+msgstr "Pautan capaian"
+
+msgid "Account"
+msgstr "Akaun"
+
+msgid "Account Access"
+msgstr "Akses akaun"
+
+msgid "Account Confirmation Email"
+msgstr "E-mel pengesahan akaun"
+
+msgid "Account Confirmed Page"
+msgstr "Halaman pengesahan akaun"
+
+msgid "Account Flags"
+msgstr "Bendera Akaun"
+
+msgid "Account Manager"
+msgstr "Akaun Pengurus"
+
+msgid "Account Registration"
+msgstr "Pendaftaran Akaun"
+
+msgid "Account Type"
+msgstr "Jenis akaun"
+
+msgid "Account activation email sent to %s"
+msgstr "E-mel pengaktifan akaun dihantar ke %s"
+
+msgid "Account confirmation required"
+msgstr "Pengesahan akaun diperlukan"
+
+msgid "Account is administratively locked"
+msgstr "Akaun pentadbiran dikunci"
+
+msgid "Account is already confirmed"
+msgstr "Akaun sudah disahkan"
+
+msgid "Account password reset email sent to %s"
+msgstr "E-mel penetapan semula kata laluan akaun dihantar ke %s"
+
+msgid "Acquiring Lock"
+msgstr "Mendapatkan kunci"
+
+msgid "Action Denied. Ticket is locked by someone else!"
+msgstr "Tindakan ditolak. Tiket dikunci oleh orang lain!"
+
+msgid "Action Denied. You are not allowed to assign/reassign tickets."
+msgstr "Tindakan Dinafikan. Anda tidak dibenarkan untuk menetapkan/menetapkan semula tiket."
+
+msgid "Action denied. Contact admin for access"
+msgstr "Tindakan ditolak. Hubungi admin untuk akses"
+
+msgid "Actions"
+msgstr "Tindakan"
+
+msgid "Actions are executed in the order declared below"
+msgstr "Tindakan yang dijalankan dalam susunan yang diisytiharkan di bawah"
+
+msgid "Active"
+msgstr "Aktif"
+
+msgid "Active (Registered)"
+msgstr "Aktif (Berdaftar)"
+
+msgid "Activity Description"
+msgstr "Keterangan aktiviti"
+
+msgid "Activity Title"
+msgstr "Tajuk aktiviti"
+
+msgid "Add"
+msgstr "Tambah"
+
+msgid "Add \"Full Access\" permission for the \"Everyone\" user"
+msgstr "Tambah \"Akses Penuh\" kebenaran bagi \"Semua orang\" pengguna"
+
+msgid "Add Arrow"
+msgstr "Tambah anak panah"
+
+msgid "Add Collaborator"
+msgstr "Tambah Rakan Usaha Sama"
+
+msgid "Add Custom Form"
+msgstr "Menambah borang Kastam"
+
+msgid "Add Ellipse"
+msgstr "Tambah bujur"
+
+msgid "Add FAQ"
+msgstr "Tambah FAQ"
+
+msgid "Add Filter"
+msgstr "Tambah Penapis"
+
+msgid "Add Form"
+msgstr "Tambah Borang"
+
+msgid "Add Key"
+msgstr "Tambah Kunci"
+
+msgid "Add List"
+msgstr "Tambah Senarai"
+
+msgid "Add New"
+msgstr "Tambah Baru"
+
+msgid "Add New API Key"
+msgstr "Tambah Kunci API Baru"
+
+msgid "Add New Agent"
+msgstr "Tambah Ejen Baru"
+
+msgid "Add New Canned Response"
+msgstr "Tambah Respon Terkumpul Baru"
+
+msgid "Add New Category"
+msgstr "Tambah Kategori Baru"
+
+msgid "Add New Custom Form"
+msgstr "Tambah borang biasa baru"
+
+msgid "Add New Custom List"
+msgstr "Tambahn senarai kebiasaan baru"
+
+msgid "Add New Department"
+msgstr "Tambah Jabatan Baru"
+
+msgid "Add New Email"
+msgstr "Tambah E-mel Baru"
+
+msgid "Add New Email Address"
+msgstr "Tambah alamat e-mel baru"
+
+msgid "Add New Email Address to Ban List"
+msgstr "Tambah Alamat E-mel Baru ke Senarai Larangan"
+
+msgid "Add New FAQ"
+msgstr "Tambah Soalan Lazim Baru"
+
+msgid "Add New Filter"
+msgstr "Tambah Penapis Baru"
+
+msgid "Add New Help Topic"
+msgstr "Tambah Topik Bantuan Baru"
+
+msgid "Add New Item"
+msgstr "Tambah item baru..."
+
+msgid "Add New List Item"
+msgstr "Tambah Item senarai baru"
+
+msgid "Add New Organization"
+msgstr "Tambah organisasi baru"
+
+msgid "Add New Page"
+msgstr "Tambah Halaman Baru"
+
+msgid "Add New Plugin"
+msgstr "Tambah plug masuk baru"
+
+msgid "Add New Response"
+msgstr "Tambah Tindak Balas Baru"
+
+msgid "Add New Role"
+msgstr "Tambah Peranan Baru"
+
+msgid "Add New SLA Plan"
+msgstr "Tambah Pelan Baru SLA"
+
+msgid "Add New Sequence"
+msgstr "Tambah Urutan Baru"
+
+msgid "Add New Task"
+msgstr "Tambah tugas baru"
+
+msgid "Add New Team"
+msgstr "Tambah Pasukan Baru"
+
+msgid "Add New Template"
+msgstr "Tambah Templat Baru"
+
+msgid "Add New Template Set"
+msgstr "Tambah Set Templat Baru"
+
+msgid "Add New User"
+msgstr "Tambah Pengguna Baru"
+
+msgid "Add Organization"
+msgstr "Tambah Organisasi"
+
+msgid "Add Other Field"
+msgstr "Tambah bidang lain"
+
+msgid "Add Page"
+msgstr "Tambah halaman"
+
+msgid "Add Plan"
+msgstr "Tambah Pelan"
+
+msgid "Add Response"
+msgstr "Tambah Tindak balas"
+
+msgid "Add Role"
+msgstr "Tambah peranan"
+
+msgid "Add Rule"
+msgstr "Tambahkan Peraturan"
+
+msgid "Add Template"
+msgstr "Tambah Templat"
+
+msgid "Add Text"
+msgstr "Tambah teks"
+
+msgid "Add Topic"
+msgstr "Tambah Topik"
+
+msgid "Add User"
+msgstr "Tambah Pengguna"
+
+msgid "Add a Language"
+msgstr "Tambah bahasa yang"
+
+msgid "Add a collaborator"
+msgstr "Tambah rakan usaha sama"
+
+msgid "Add a custom form"
+msgstr "Tambah satu bentuk tersuai"
+
+msgid "Add a form"
+msgstr "Tambah borang"
+
+msgid "Add a separate field for the extension"
+msgstr "Tambah bidang yang berasingan untuk sambungan"
+
+msgid "Add new custom form section"
+msgstr "Tambah seksyen borang biasa baru"
+
+msgid "Add to Organization"
+msgstr "Tambah kepada Organisasi"
+
+msgid "Add to all tickets from this organization"
+msgstr "Tambahkan ke semua tiket dari organisasi ini"
+
+msgid "Additional File Type Filters"
+msgstr "Penapis Jenis Fail tambahan"
+
+msgid "Addressee (To and Cc)"
+msgstr "Penerima (Kepada dan Cc)"
+
+msgid "Admin"
+msgstr "Admin"
+
+msgid "Admin Dashboard"
+msgstr "Papan Pemuka Admin"
+
+msgid "Admin Email"
+msgstr "E-mel Admin"
+
+msgid "Admin Notes"
+msgstr "Nota Admin"
+
+msgid "Admin Panel"
+msgstr "Panel Admin"
+
+msgid "Admin User"
+msgstr "Pengguna admin"
+
+msgid "Admin's Email Address"
+msgstr "Alamat E-mel Admin"
+
+msgid "Admin's first name"
+msgstr "Nama pertama Admin"
+
+msgid "Admin's last name"
+msgstr "Nama terakhir Admin"
+
+msgid "Admin's login name. Must be at least three (3) characters."
+msgstr "Nama log masuk Admin. Mesti sekurang-kurangnya tiga (3) aksara."
+
+msgid "Admin's personal email address. Must be different from system's default email."
+msgstr "Alamat e-mel peribadi admin. Mesti berbeza daripada e-mel lalai system."
+
+msgid "Administratively Locked"
+msgstr "Pentadbiran Dikunci"
+
+msgid "Administrator"
+msgstr "Pentadbir"
+
+msgid "Advanced"
+msgstr "Maju"
+
+msgid "Advanced Search"
+msgstr "Carian Terperinci"
+
+msgid "Advanced Ticket Search"
+msgstr "Carian tiket maju"
+
+msgid "After %d month"
+msgid_plural "After %d months"
+msgstr[0] "Selepas %d bulan"
+
+msgid "Agent"
+msgstr "Ejen"
+
+msgid "Agent Assigned"
+msgstr "Ejen Ditugaskan"
+
+msgid "Agent Dashboard"
+msgstr "Papan Pemuka Ejen"
+
+msgid "Agent Directory"
+msgstr "Direktori Ejen"
+
+msgid "Agent Excessive Logins"
+msgstr "Log masuk berlebihan ejen"
+
+msgid "Agent Identity Masking"
+msgstr "Pelekat identiti ejen"
+
+msgid "Agent Login"
+msgstr "Ejen Log masuk"
+
+msgid "Agent Maximum File Size"
+msgstr "Saiz Fail Maksimum Ejen"
+
+msgid "Agent Panel"
+msgstr "Panel Ejen"
+
+msgid "Agent Password Reset"
+msgstr "Menetapkan semula kata laluan ejen"
+
+msgid "Agent Session Timeout"
+msgstr "Sesi masa tamat ejen"
+
+msgid "Agent Settings and Options"
+msgstr "Tetapan ejen dan opsyen"
+
+msgid "Agent Welcome Email"
+msgstr "E-mel selamat datang ejen"
+
+msgid "Agent assigning the ticket"
+msgstr "Ejen memberikan tiket tersebut"
+
+msgid "Agent has access to the admin panel"
+msgstr "Agen mempunyai akses kepada admin panel"
+
+msgid "Agent is unavailable for assignment"
+msgstr "Agent tidak tersedia untuk tugasan"
+
+msgid "Agent logout"
+msgstr "Ejen log keluar"
+
+msgid "Agent name"
+msgstr "Nama ejen"
+
+msgid "Agent performing the assignment"
+msgstr "Agen yang menjalankan tugasan"
+
+msgid "Agent posting the note or response"
+msgstr "Agen posting Nota atau tindak balas"
+
+msgid "Agent will have access to tickets assigned to a team they belong to regardless of the ticket's department. Alerts can be enabled for each associated team."
+msgstr "Agen akan mempunyai akses untuk Tiket diberikan kepada pasukan yang mereka miliki tidak kira Tiket di Jabatan. Amaran boleh diaktifkan untuk setiap pasukan bersekutu."
+
+msgid "Agent's ticket view link"
+msgstr "Pautan lihat tiket bagi ejen"
+
+msgid "Agents"
+msgstr "Ejen"
+
+msgid "Agents (%d)"
+msgstr "Ejen (%d)"
+
+msgid "Agents Settings"
+msgstr "Tetapan ejen"
+
+msgid "Alert"
+msgstr "Peringatan"
+
+msgid "Alert sent out to Agents when internal activity such as an internal note or an agent reply is appended to a ticket."
+msgstr "Amaran dihantar kepada Ejen apabila aktiviti dalaman seperti nota dalaman atau balasan ejen dilampirkan kepada tiket."
+
+msgid "Alert sent to agents on stale or overdue task."
+msgstr "Amaran dihantar kepada ejen tugas Guankan atau tertunggak."
+
+msgid "Alert sent to agents on stale or overdue tickets."
+msgstr "Alert dihantar kepada ejen pada tiket basi atau tertangguh."
+
+msgid "Alert sent to agents on task assignment."
+msgstr "Amaran dihantar kepada ejen-ejen pada tugasan tugasan."
+
+msgid "Alert sent to agents on task transfer."
+msgstr "Amaran dihantar kepada ejen semasa pindahmilik tugas."
+
+msgid "Alert sent to agents on ticket assignment."
+msgstr "Amaran dihantar kepada ejen pada tugasan tiket."
+
+msgid "Alert sent to agents on ticket transfer."
+msgstr "Amaran dihantar kepada ejen pada pemindahan tiket."
+
+msgid "Alert sent to agents, if enabled, on new task."
+msgstr "Amaran dihantar kepada ejen, jika dibolehkan, tugasan baru."
+
+msgid "Alert sent to agents, if enabled, on new ticket."
+msgstr "Amaran dihantar kepada ejen, jika diaktifkan, pada tiket baru."
+
+msgid "Alert sent to agents, if enabled, when user replies to an existing ticket."
+msgstr "Amaran dihantar kepada ejen, jika diaktifkan, apabila pengguna membalas kepada tiket yang sedia ada."
+
+msgid "Alert sent to selected agents, if enabled, on new activity."
+msgstr "Amaran dihantar kepada ejen-ejen terpilih, jika dibolehkan, aktiviti baru."
+
+msgid "Alerts"
+msgstr "Amaran"
+
+msgid "Alerts &amp; Notices"
+msgstr "Amaran &amp; notis"
+
+msgid "Alerts and Notices"
+msgstr "Peringatan dan Notis"
+
+msgid "All"
+msgstr "Semua"
+
+msgid "All Categories"
+msgstr "Semua Kategori"
+
+msgid "All Departments"
+msgstr "Semua Jabatan"
+
+msgid "All Help Topics"
+msgstr "Semua Topik Bantuan"
+
+msgid "All Tasks (%s)"
+msgstr "Semua tugas (%s)"
+
+msgid "All Teams"
+msgstr "Semua Pasukan"
+
+msgid "All Tickets"
+msgstr "Semua Tiket"
+
+msgid "All Topics"
+msgstr "Semua Topik"
+
+msgid "All logs"
+msgstr "Semua log"
+
+msgid "All members see all tickets"
+msgstr "Semua ahli melihat semua Tiket"
+
+msgid "Allow Future Dates"
+msgstr "Benarkan Tarikh Masa Depan"
+
+msgid "Allow HTML input in this box"
+msgstr "Benarkan input HTML di dalam kotak ini"
+
+msgid "Allow Password Resets"
+msgstr "Benarkan Penetapan Semula Kata Laluan"
+
+msgid "Allow Reopen"
+msgstr "Benarkan Buka Semula"
+
+msgid "Allow entries into the future"
+msgstr "Membolehkan penyertaan ke masa depan"
+
+msgid "Allow multiple selections"
+msgstr "Benarkan pelbagai pilihan"
+
+msgid "Allow tickets on this status to be reopened by end users"
+msgstr "Benarkan tiket di status ini dibuka semula oleh pengguna akhir"
+
+msgid "Alphabetical"
+msgstr "Abjad"
+
+msgid "Alphabetical (Reversed)"
+msgstr "Abjad (Diterbalikkan)"
+
+msgid "Alphabetically"
+msgstr "Mengikut Abjad"
+
+msgid "Already in use system email"
+msgstr "Sudah dalam penggunaan e-mel sistem"
+
+msgid "Already in-use as system email"
+msgstr "Sudah dalam penggunaan e-mel sistem"
+
+msgid "An access link will be emailed to you."
+msgstr "Pautan akses akan dihantar ke e-mel anda."
+
+msgid "Annotate"
+msgstr "Catatkan"
+
+msgid "Answer"
+msgstr "Jawapan"
+
+msgid "Answered"
+msgstr "Dijawab"
+
+msgid "Any"
+msgstr "Sebarang"
+
+msgid "Append"
+msgstr "Tambah"
+
+msgid "Applications"
+msgstr "Aplikasi"
+
+msgid "Applied cleanup script %s"
+msgstr "Memohon pembersihan skrip %s"
+
+msgid "Apply"
+msgstr "Pohon"
+
+msgid "Applying updates to database stream: %s"
+msgstr "Memohon kemaskini kepada aliran pangkalan data:%s"
+
+msgid "Archive"
+msgstr "Arkib"
+
+msgid "Archived"
+msgstr "Arkib"
+
+msgid "Are you sure want to <b>disable</b> %s?"
+msgstr "Adakah anda pasti hendak <b>menyahdayakan</b> %s?"
+
+msgid "Are you sure want to <b>enable</b> %s?"
+msgstr "Adakah anda pasti ingin <b>mendayakan</b> %s?"
+
+msgid "Are you sure want to flag the selected tasks as <font color=\"red\"><b>overdue</b></font>?"
+msgstr "Adakah anda pasti ingin menandakan tugas-tugas yang dipilih sebagai <font color=\"red\"><b>tunggakan</b></font>?"
+
+msgid "Are you sure you want to <b>REMOVE</b> %1$s from <strong>%2$s</strong>?"
+msgstr "Adakah anda pasti anda mahu <b>MEMBUANG</b> %1$s dari <strong>%2$s</strong>?"
+
+msgid "Are you sure you want to <b>ban</b> %s?"
+msgstr "Adakah anda pasti anda ingin <b>mengharamkan</b> %s?"
+
+msgid "Are you sure you want to <b>change</b> ticket owner to %s?"
+msgstr "Adakah anda pasti anda ingin <b>menukar</b>pemilik tiket kepada %s?"
+
+msgid "Are you sure you want to <b>disable</b> %s?"
+msgstr "Adakah anda pasti anda mahu <b>melumpuhkan</b> %s?"
+
+msgid "Are you sure you want to <b>disable</b> (lock) %s?"
+msgstr "Adakah anda pasti anda mahu <b> melumpuhkan </b> (kunci) %s?"
+
+msgid "Are you sure you want to <b>enable</b> %s?"
+msgstr "Adakah anda pasti anda mahu <b>membolehkan</b> %s?"
+
+msgid "Are you sure you want to <b>enable</b> (unlock) %s?"
+msgstr "Adakah anda pasti anda mahu <b> membolehkan </b> (buka kunci) %s?"
+
+msgid "Are you sure you want to <b>remove</b> %s from ban list?"
+msgstr "Adakah anda pasti anda mahu <b> mengeluarkan </b>%ss daripada senarai larangan?"
+
+msgid "Are you sure you want to <b>unassign</b> ticket from <b>%s</b>?"
+msgstr "Adakah anda pasti anda mahu<b>membatalkan peruntukan </b> tiket dari <b>%s</b>?"
+
+msgid "Are you sure you want to CLAIM %s?"
+msgstr "Adakah anda pasti anda mahu TUNTUTAN %s?"
+
+msgid "Are you sure you want to DELETE %s?"
+msgstr "Adakah anda pasti anda ingin PADAM %s?"
+
+msgid "Are you sure you want to change the user's organization?"
+msgstr "Adakah anda pasti anda mahu menukar organisasi pengguna?"
+
+msgid "Are you sure you want to flag the ticket as <b>answered</b>?"
+msgstr "Adakah anda pasti anda mahu tandakan tiket sebagai <b>dijawab</b>?"
+
+msgid "Are you sure you want to flag the ticket as <b>unanswered</b>?"
+msgstr "Adakah anda pasti anda mahu tandakan tiket sebagai <b>tidak dijawab</b>?"
+
+msgid "Are you sure you want to flag the ticket as <font color=\"red\"><b>overdue</b></font>?"
+msgstr "Adakah anda pasti anda mahu untuk bendera tugas-tugas yang dipilih sebagai <font color=\"red\"><b>tertunggak</b></font>?"
+
+msgid "Are you sure you want to leave? Any changes or info you've entered will be discarded!"
+msgstr "Adakah anda pasti anda mahu meninggalkan? Sebarang perubahan atau maklumat yang telah anda masukkan akan dibuang!"
+
+msgid "Are you sure you want to make %s <b>private</b> (internal)?"
+msgstr "Adakah anda pasti anda ingin untuk buat %s <b>peribadi</b> (dalaman)?"
+
+msgid "Are you sure you want to make %s <b>public</b>?"
+msgstr "Adakah anda pasti anda ingin%s<b> awam </b>?"
+
+msgid "Are you sure you want to remove this attachment?"
+msgstr "Adakah anda pasti anda mahu mengeluarkan lampiran ini?"
+
+msgid "Are you sure you want to send a <b>Password Reset Link</b> to <em> %s </em>?"
+msgstr "Adakah anda pasti anda ingin menghantar <b>Pautan Tetapan Semula Kata Laluan</b> ke <em> %s </em>?"
+
+msgid "Are you sure you want to send an <b>Account Activation Link</b> to <em> %s </em>?"
+msgstr "Adakah anda pasti anda mahu menghantar <b> pautan Pengaktifan Akaun </b> ke <em>%s</em>?"
+
+msgid "Article Content"
+msgstr "Kandungan artikel"
+
+msgid "Ascending"
+msgstr "Menaik"
+
+msgid "Assign"
+msgstr "Menetapkan"
+
+msgid "Assign Agent"
+msgstr "Tugaskan Agen"
+
+msgid "Assign Tasks"
+msgstr "Menetapkan tugas-tugas"
+
+msgid "Assign Team"
+msgstr "Tugaskan Pasukan"
+
+msgid "Assign To"
+msgstr "Tugaskan kepada"
+
+msgid "Assign tickets from this organization to the <em>Account Manager</em>"
+msgstr "Berikan tiket dari organisasi ini kepada <em> Pengurus Akaun </em>"
+
+msgid "Assign to Agent"
+msgstr "Peruntukkan kepada ejen"
+
+msgid "Assign to Team"
+msgstr "Peruntukan kepada pasukan"
+
+msgid "Assign/transfer comments"
+msgstr "Menetapkan/memindah komen-komen"
+
+msgid "Assigned"
+msgstr "Ditugaskan"
+
+msgid "Assigned Agent"
+msgstr "Agen yang ditugaskan"
+
+msgid "Assigned Agent / Team"
+msgstr "Ejen/pasukan ditugaskan"
+
+msgid "Assigned Tasks"
+msgstr "Tugasan yang diuntukkan"
+
+msgid "Assigned Teams"
+msgstr "Pasukan Ditugaskan"
+
+msgid "Assigned To"
+msgstr "Diberikan kepada"
+
+msgid "Assigned/closing agent"
+msgstr "Ditugaskan / menutup ejen"
+
+msgid "Assigned/closing team"
+msgstr "Ditugaskan / menutup kumpulan"
+
+msgid "Assignee"
+msgstr "Pemegang serah hak"
+
+msgid "Assignee changed by <b>{somebody}</b> to <strong>{assignees}</strong> {timestamp}"
+msgstr "Jabatan Pemegang Harta yang ditukar oleh <b>{seseorang}</b> kepada <strong>{serah hak}</strong> {Cap masa}"
+
+msgid "Assignee selection required"
+msgstr "Pemilihan penerima hak diperlukan"
+
+msgid "Assignment Alert"
+msgstr "Amaran tugasan"
+
+msgid "Attach Canned Response"
+msgstr "Lampirkan canned respon"
+
+msgid "Attached files"
+msgstr "Fail yang dilampirkan"
+
+msgid "Attachment Count"
+msgstr "Kiraan Lampiran"
+
+msgid "Attachments"
+msgstr "Lampiran"
+
+msgid "Attachments (%d)"
+msgstr "Lampiran (%d)"
+
+msgid "Attachments Storage and Settings"
+msgstr "Menyimpan lampiran dan seting"
+
+msgid "Attachments for %s"
+msgstr "Lampiran-lampiran untuk %s"
+
+msgid "Attempts"
+msgstr "Percubaan"
+
+msgid "Auth. token used for auto-login"
+msgstr "Token pengesahan digunakan untuk log masuk automatik"
+
+msgid "Authentication"
+msgstr "Pengesahan"
+
+msgid "Authentication Backend"
+msgstr "Pengesahan latar belakang"
+
+msgid "Authentication Required"
+msgstr "Pengesahan Diperlukan"
+
+msgid "Authentication Settings"
+msgstr "Tetapan Semasa"
+
+msgid "Authentication Sources"
+msgstr "Pengesahan Sumber"
+
+msgid "Authentication Token"
+msgstr "Token pengesahan"
+
+msgid "Authentication and Registration Templates &amp; Pages"
+msgstr "Pengesahan dan pendaftaran template &amp; turun halaman"
+
+msgid "Authentication backend does not support password updates"
+msgstr "Pengesahan bahagian belakang tidak menyokong kemas kini kata laluan"
+
+msgid "Author"
+msgstr "Pengarang"
+
+msgid "Auto Add Members From"
+msgstr "Auto Tambah Ahli Dari"
+
+msgid "Auto Cron"
+msgstr "Auto Kron"
+
+msgid "Auto Detect"
+msgstr "& Autokesan"
+
+msgid "Auto Refresh Rate"
+msgstr "Auto kadar memuat semula"
+
+msgid "Auto-Assignment"
+msgstr "Auto-Tugasan"
+
+msgid "Auto-Response"
+msgstr "Auto-respon"
+
+msgid "Auto-Response Email"
+msgstr "E-mel Auto-Respon"
+
+msgid "Auto-assign To"
+msgstr "Auto-menyerahhakkan Untuk"
+
+msgid "Automated Collaboration"
+msgstr "Automatik Kerjasama"
+
+msgid "Automatically add collaborators from email fields"
+msgstr "Secara automatik menambah rakan usaha sama dari bidang e-mel"
+
+msgid "Autoresponder"
+msgstr "Autorespon"
+
+msgid "Autoresponder Settings"
+msgstr "Tetapan autorespon"
+
+msgid "Autoresponse sent to user, if enabled, on new ticket."
+msgstr "Autorespon dihantar kepada pengguna, jika diaktifkan, pada tiket baru."
+
+msgid "Avatar"
+msgstr "Avatar"
+
+msgid "Avatar Source"
+msgstr "Sumber avatar"
+
+msgid "Back To Index"
+msgstr "Kembali ke indeks"
+
+msgid "Back up the current database if you haven't done so already."
+msgstr "Buat sandaran pangkalan data semasa jika anda belum berbuat demikian."
+
+msgid "Backend"
+msgstr "Bahagian Belakang"
+
+msgid "Backtrace"
+msgstr "Jejak-rekod"
+
+msgid "Bad data. Expected: %s"
+msgstr "Data yang tidak baik. Dijangka:%s"
+
+msgid "Bad prefix. Must have underscore (_) at the end. e.g 'ost_'"
+msgstr "Awalan buruk. Mesti mempunyai garis bawah (_) pada akhir. contohnya 'ost_'"
+
+msgid "Bad username"
+msgstr "Nama pengguna buruk"
+
+msgid "Ban Email <%s>"
+msgstr "E-mel Larangan <%s>"
+
+msgid "Ban New Email"
+msgstr "Larangan E-mel Baru"
+
+msgid "Ban Status"
+msgstr "Status Larangan"
+
+msgid "Banlist"
+msgstr "Senarai larangan"
+
+msgid "Banned Email Addresses"
+msgstr "Alamat e-mel larangan"
+
+msgid "Banned Emails"
+msgstr "E-mel yang Diharamkan"
+
+msgid "Base Variables"
+msgstr "Pembolehubah asas"
+
+msgid "Basic Fields"
+msgstr "Bidang asas"
+
+msgid "Basic Information"
+msgstr "Maklumat Asas"
+
+msgid "Basic Installation Completed"
+msgstr "Pemasangan asas siap"
+
+msgid "Basic Ticket Information"
+msgstr "Maklumat asas Tiket"
+
+msgid "Be liberal, they're internal"
+msgstr "Liberal, mereka sudah dalaman"
+
+msgid "Be patient. The upgrade process will take a couple of seconds."
+msgstr "Sila bersabar. Proses naik taraf akan mengambil masa beberapa saat."
+
+msgid "Before we begin, we'll check your server configuration to make sure you meet the minimum requirements to run the latest version of osTicket."
+msgstr "Sebelum kami mula, kami akan semak konfigurasi pelayan anda untuk pastikan anda memenuhi syarat-syarat minimum untuk menjalankan versi terbaru osTicket."
+
+msgid "Below is a summary of the database patches to be applied."
+msgstr "Di bawah adalah ringkasan tampalan pangkalan data yang akan digunakan."
+
+msgid "Below, you'll find some useful links regarding your installation."
+msgstr "Di bawah, anda akan menemui beberapa pautan berguna mengenai pemasangan anda."
+
+msgid "Between"
+msgstr "Antara"
+
+msgid "Bind Agent Session to IP"
+msgstr "Mengikat Sesi Ejen kepada IP"
+
+msgid "Bring Forward"
+msgstr "Membawa ke hadapan"
+
+msgid "Bro, not sure how you got here!"
+msgstr "Bro, tidak pasti bagaimana anda sampai di sini!"
+
+msgid "Built"
+msgstr "Dibina"
+
+msgid "Built-In"
+msgstr "Terbina dalam"
+
+msgid "Built-in Forms"
+msgstr "Terbina dalam Borang"
+
+msgid "CAPTCHA Text"
+msgstr "Teks CAPTCHA"
+
+msgid "CLI"
+msgstr "CLI"
+
+msgid "Can Create Tickets <em>(XML/JSON/EMAIL)</em>"
+msgstr "Boleh Cipta Tiket <em>(XML/JSON/E-MEL)</em>"
+
+msgid "Can Execute Cron"
+msgstr "Boleh Melaksanakan Kron"
+
+msgid "Cancel"
+msgstr "Membatalkan"
+
+msgid "Cancel Changes"
+msgstr "Batal Perubahan"
+
+msgid "Canned Attachments"
+msgstr "Lampiran Terkumpul"
+
+msgid "Canned Auto-reply sent to user on new ticket, based on filter matches. Overwrites \"normal\" auto-response."
+msgstr "Auto-balasan Terkumpul dihantar kepada pengguna pada tiket baru, berdasarkan pada padanan penapis. Tulis semula \"normal\" auto-respon."
+
+msgid "Canned Response"
+msgstr "Respon Terkumpul"
+
+msgid "Canned Responses"
+msgstr "Respon Terkumpul"
+
+msgid "Canned response is in use by email filter(s)"
+msgstr "Respon terkumpul sedang digunakan penapis e-mel"
+
+msgid "Canned response settings"
+msgstr "Tetapan respon terkumpul"
+
+msgid "Cannot compile this regular expression"
+msgstr "Tidak dapat menyusun ungkapan biasa ini"
+
+msgid "Categories"
+msgstr "Kategori"
+
+msgid "Category"
+msgstr "Kategori"
+
+msgid "Category Description"
+msgstr "Penerangan Kategori"
+
+msgid "Category Information"
+msgstr "Kategori maklumat"
+
+msgid "Category Listing"
+msgstr "Senarai Kategori"
+
+msgid "Category Name"
+msgstr "Nama Kategori"
+
+msgid "Category Type"
+msgstr "Jenis Kategori"
+
+msgid "Category already exists"
+msgstr "Kategori sudah wujud"
+
+msgid "Category description is required"
+msgstr "Penerangan kategori diperlukan"
+
+msgid "Category does not have FAQs"
+msgstr "Kategori tidak mempunyai Soalan Lazim"
+
+msgid "Category is required"
+msgstr "Kategori diperlukan"
+
+msgid "Category name is required"
+msgstr "Nama kategori diperlukan"
+
+msgid "Change"
+msgstr "Ubah"
+
+msgid "Change Department"
+msgstr "Tukar Jabatan"
+
+msgid "Change Owner"
+msgstr "Ubah Pemilik"
+
+msgid "Change Password"
+msgstr "Ubah Kata Kunci"
+
+msgid "Change Primary Department"
+msgstr "Tukar Jabatan Utama"
+
+msgid "Change Status"
+msgstr "Ubah Status"
+
+msgid "Change Status &mdash; %1$d %2$s selected"
+msgstr "Tukar status &mdash; %1$d %2$s dipilih"
+
+msgid "Change Tasks Status"
+msgstr "Perubahan tugas Status"
+
+msgid "Change Tickets Ownership"
+msgstr "Tukar Pemilikan Tiket"
+
+msgid "Change Tickets Status"
+msgstr "Tukar Tiket Status"
+
+msgid "Change User"
+msgstr "Ubah Pengguna"
+
+msgid "Change permission of ost-config.php to remove write access as shown below."
+msgstr "Tukar kebenaran ost-config.php untuk keluarkan akses tulis seperti yang ditunjukkan di bawah."
+
+msgid "Change the primary department and primary role of the selected agents"
+msgstr "Tukar Jabatan utama dan peranan utama kepada ejen yang dipilih"
+
+msgid "Change user for ticket #%s"
+msgstr "Tukar pengguna untuk tiket #%s"
+
+msgid "Check Ticket Status"
+msgstr "Semak Status Tiket"
+
+msgid "Check applicable API services enabled for the key."
+msgstr "Semak perkhidmatan yang membolehkan API berkenaan untuk kunci."
+
+msgid "Check one or more"
+msgstr "Tandakan satu atau lebih"
+
+msgid "Checkbox"
+msgstr "Kotak semak"
+
+msgid "Choices"
+msgstr "Pilihan"
+
+msgid "Choose maximum size of a single file uploaded to this field"
+msgstr "Pilih saiz maksimum satu fail yang dimuat naik ke medan ini"
+
+msgid "Claim"
+msgstr "Tuntut"
+
+msgid "Claim on Response"
+msgstr "Tuntut pada Respon"
+
+msgid "Cleaning up!..."
+msgstr "Membersihkan!..."
+
+msgid "Clear all filters and sort"
+msgstr "Kosongkan Semua penapis dan susun"
+
+msgid "Click on the category to browse FAQs or manage its existing FAQs."
+msgstr "Klik pada kategori untuk menyemak imbas Soalan Lazim atau menguruskan Soalan Lazim yang sedia ada."
+
+msgid "Click on the category to browse FAQs."
+msgstr "Klik pada kategori untuk menyemak imbas Soalan Lazim."
+
+msgid "Click on the file, select change permission, and then giving all permissions to the file."
+msgstr "Klik pada fail, pilih kebenaran perubahan, dan kemudian memberi semua keizinan untuk fail."
+
+msgid "Click on the file, select change permission, and then remove write access."
+msgstr "Klik pada fail, pilih kebenaran perubahan, dan kemudian keluarkan akses tulis."
+
+msgid "Click on the title to edit."
+msgstr "Klik pada tajuk untuk edit."
+
+msgid "Click to create a new note"
+msgstr "Klik untuk tambah nota baru"
+
+msgid "Clicking <strong>Save Changes</strong> will permanently delete data associated with the deleted forms"
+msgstr "Klik <<strong> Simpan Perubahan </strong> akan memadamkan data yang berkaitan dengan borang yang dipadam"
+
+msgid "Client"
+msgstr "Pelanggan"
+
+msgid "Client Quick Access"
+msgstr "Akses Pantas Pelanggan"
+
+msgid "Client interface is disabled and ONLY admins can access staff control panel."
+msgstr "Antara muka pelanggan dilumpuhkan dan admin SAHAJA boleh mengakses panel kawalan kakitangan."
+
+msgid "Clone an existing agent"
+msgstr "Klon ejen sedia ada"
+
+msgid "Clone an existing role"
+msgstr "Mengklon peranan yang sedia ada"
+
+msgid "Close"
+msgstr "Tutup"
+
+msgid "Close Date"
+msgstr "Tarikh Tutup"
+
+msgid "Close Task #%s"
+msgstr "Tutup tugas #%s"
+
+msgid "Closed"
+msgstr "Ditutup"
+
+msgid "Closed By"
+msgstr "Ditutup oleh"
+
+msgid "Closed Date"
+msgstr "Tarikh ditutup"
+
+msgid "Closed Tickets"
+msgstr "Tiket ditutup"
+
+msgid "Closed by <b>{somebody}</b> with status of {<TicketStatus>data.status} {timestamp}"
+msgstr "Ditutup oleh <b>{seseorang}</b> dengan status {<TicketStatus>data.status} {Cap masa}</TicketStatus>"
+
+msgid "Closed by <b>{somebody}</b> {timestamp}"
+msgstr "Ditutup oleh <b>{seseorang}</b> {Cap masa}"
+
+msgid "Collaborator"
+msgstr "Tambah rakan usaha sama"
+
+msgid "Collaborators"
+msgstr "Rakan usaha sama"
+
+msgid "Collaborators (%d)"
+msgstr "Rakan Usaha Sama (%d)"
+
+msgid "Collaborators for {<Organization>data.org} organization added"
+msgstr "Usahasama untuk {<Organization>data.org} organisasi ditambah</Organization>"
+
+msgid "Collision Avoidance Duration"
+msgstr "Tempoh mengelakkan perlanggaran"
+
+msgid "Commercial Support Available"
+msgstr "Sokongan komersial Tersedia"
+
+msgid "Common Attachments"
+msgstr "Lampiran bersama"
+
+msgid "Communication"
+msgstr "Komunikasi"
+
+msgid "Company"
+msgstr "Syarikat"
+
+msgid "Company Information"
+msgstr "Maklumat syarikat"
+
+msgid "Company Profile"
+msgstr "Profil Syarikat"
+
+msgid "Complete the form below to add a new organization."
+msgstr "Lengkapkan borang di bawah untuk tambah organisasi baru."
+
+msgid "Complete the form below to create a user account for <b>%s</b>."
+msgstr "Lengkapkan borang di bawah untuk membuat akaun pengguna untuk <b>%s</b>."
+
+msgid "Completed"
+msgstr "Selesai"
+
+msgid "Completed Tasks"
+msgstr "Siap"
+
+msgid "Config"
+msgstr "Konfig"
+
+msgid "Config file permission"
+msgstr "Kebenaran fail konfig"
+
+msgid "Config file rename required to continue!"
+msgstr "Konfig penamaan semula fail diperlukan untuk meneruskan!"
+
+msgid "Configuration file does NOT exist. Follow steps below to add one."
+msgstr "Fail konfigurasi TIDAK wujud. Ikuti langkah-langkah dibawah untuk menambah satu."
+
+msgid "Configuration file is not writable"
+msgstr "Fail konfigurasi tidak boleh ditulis"
+
+msgid "Configuration file missing!"
+msgstr "Fail konfigurasi hilang!"
+
+msgid "Configuration file rename required!"
+msgstr "Penamaan semula fail konfigurasi diperlukan!"
+
+msgid "Configuration for deleted plugins CANNOT be recovered."
+msgstr "Konfigurasi untuk plug masuk dipadam TIDAK BOLEH diperolehi semula."
+
+msgid "Confirm New Password"
+msgstr "Sahkan Kata Laluan Baru"
+
+msgid "Confirm Password"
+msgstr "Sahkan kata laluan"
+
+msgid "Confirm your current password and enter a new password to continue"
+msgstr "Sahkan kata laluan semasa anda dan masukkan kata laluan baru untuk meneruskan"
+
+msgid "Confirmation sent to user when a new message is appended to an existing ticket."
+msgstr "Pengesahan dihantar kepada pengguna apabila mesej baru dilampirkan pada tiket yang sedia ada."
+
+msgid "Conflicts with system email above"
+msgstr "Konflik dengan e-mel sistem diatas"
+
+msgid "Congratulations!"
+msgstr "Tahniah!"
+
+msgid "Congratulations! osTicket upgrade has been completed successfully."
+msgstr "Tahniah! naik taraf osTicket telah selesai dengan jayanya."
+
+msgid "Contact Us"
+msgstr "Hubungi kami"
+
+msgid "Contact admin for such access"
+msgstr "Hubungi admin untuk akses sedemikian"
+
+msgid "Contains"
+msgstr "Mengandungi"
+
+msgid "Content"
+msgstr "Kandungan"
+
+msgid "Continue"
+msgstr "Teruskan"
+
+msgid "Copy Paste"
+msgstr "Salin Tampal"
+
+msgid "Copyright"
+msgstr "Hak cipta"
+
+msgid "Correct any errors below and try again"
+msgstr "Tidak dapat mencipta tiket."
+
+msgid "Correct any errors below and try again."
+msgstr "Tidak dapat mencipta tiket."
+
+msgid "Corresponding Role"
+msgstr "Peranan yang sama"
+
+msgid "Could not find or read this file"
+msgstr "Tidak dapat mencari atau membaca fail ini"
+
+msgid "Cowardly refusing to remove or lock out the only active administrator"
+msgstr "Menolaknya dengan pengecut untuk membuang atau mengunci satu-satunya pentadbir aktif"
+
+msgid "Cpanel"
+msgstr "Cpanel"
+
+msgid "Create"
+msgstr "Cipta"
+
+msgid "Create Account"
+msgstr "Cipta Akaun"
+
+msgid "Create Date"
+msgstr "Cipta Tarikh"
+
+msgid "Create Dept"
+msgstr "Mewujudkan jabatan"
+
+msgid "Create New Organization"
+msgstr "Cipta Organisasi Baru"
+
+msgid "Create New Ticket"
+msgstr "Cipta Tiket Baru"
+
+msgid "Create New User"
+msgstr "Cipta Pengguna Baru"
+
+msgid "Create Task"
+msgstr "Mencipta tugas"
+
+msgid "Create Team"
+msgstr "Buat Pasukan"
+
+msgid "Create Ticket"
+msgstr "Cipta Tiket"
+
+msgid "Create a Password"
+msgstr "Cipta Kata laluan"
+
+msgid "Create an account"
+msgstr "Buat akaun"
+
+msgid "Created"
+msgstr "Dicipta"
+
+msgid "Created On"
+msgstr "Dicipta pada"
+
+msgid "Created by <b>{somebody}</b> {timestamp}"
+msgstr "Dicipta oleh <b>{seseorang}</b> {Cap masa}"
+
+msgid "Cron Job"
+msgstr "Kerja Kron"
+
+msgid "Cron job executed"
+msgstr "Kerja kron dilaksanakan"
+
+msgid "Current Password"
+msgstr "Kata laluan semasa"
+
+msgid "Current Status"
+msgstr "Status Semasa"
+
+msgid "Current password is required"
+msgstr "Kata laluan semasa diperlukan"
+
+msgid "Current ticket status (%s) does not allow the end user to reply."
+msgstr "Status tiket semasa (%s) tidak membenarkan pengguna akhir untuk membalas."
+
+msgid "Currently locked by %s"
+msgstr "Sedang dikunci oleh %s"
+
+msgid "Currently selected user"
+msgstr "Pengguna yang kini dipilih"
+
+msgid "Custom"
+msgstr "Kebiasaan"
+
+msgid "Custom (Regular Expression)"
+msgstr "Kebiasaan (Ekspresi biasa)"
+
+msgid "Custom Forms"
+msgstr "Borang biasa"
+
+msgid "Custom Lists"
+msgstr "Senarai kebiasaan"
+
+msgid "Custom lists are used to provide drop-down lists for custom forms."
+msgstr "Senarai tersuai digunakan untuk memberikan senarai jatuh-bawah untuk borang tersuai."
+
+msgid "Customer Support System"
+msgstr "Sistem Sokongan Pelanggan"
+
+msgid "DEBUG"
+msgstr "DEBUG"
+
+msgid "Dashboard"
+msgstr "Papan Pemuka"
+
+msgid "Data Integrity"
+msgstr "Integriti data"
+
+msgid "Data is required in this field in order to close the related ticket"
+msgstr "Data yang diperlukan dalam bidang ini untuk tutup Tiket berkaitan"
+
+msgid "Database Information and Usage"
+msgstr "Maklumat dan Penggunaan pangkalan data"
+
+msgid "Database Settings"
+msgstr "Tetapan pangkalan data"
+
+msgid "Database connection information"
+msgstr "Maklumat penyambungan pangkalan data"
+
+msgid "Database doesn't exist"
+msgstr "Pangkalan data tidak wujud"
+
+msgid "Database name required"
+msgstr "Nama pangkalan data diperlukan"
+
+msgid "Date"
+msgstr "Tarikh"
+
+msgid "Date Added"
+msgstr "Tarikh Ditambah"
+
+msgid "Date Closed"
+msgstr "Tarikh ditutup"
+
+msgid "Date Created"
+msgstr "Tarikh Dicipta"
+
+msgid "Date Format"
+msgstr "Format Tarikh"
+
+msgid "Date Installed"
+msgstr "Tarikh Dipasang"
+
+msgid "Date and Time"
+msgstr "Tarikh dan Masa"
+
+msgid "Date and Time Format"
+msgstr "Format Tarikh dan Masa"
+
+msgid "Date and Time Options"
+msgstr "Pilihan Tarikh dan Masa"
+
+msgid "Date created"
+msgstr "Tarikh dicipta"
+
+msgid "Date format is required"
+msgstr "Format tarikh diperlukan"
+
+msgid "Datetime format is required"
+msgstr "Format tarikhmasa diperlukan"
+
+msgid "Day, Date and Time Format"
+msgstr "Format Hari, Tarikh dan Masa"
+
+msgid "Day, Datetime format is required"
+msgstr "Format Hari, Tarikhmasa diperlukan"
+
+msgid "Debug logs"
+msgstr "Log nyahpepijat"
+
+msgid "Default"
+msgstr "Lalai"
+
+msgid "Default Alert Email"
+msgstr "E-mel amaran lalai"
+
+msgid "Default Department"
+msgstr "Jabatan lalai"
+
+msgid "Default Department is required"
+msgstr "Jabatan lalai diperlukan"
+
+msgid "Default Email"
+msgstr "E-mel lalai"
+
+msgid "Default From Name"
+msgstr "Lalai dari nama"
+
+msgid "Default Help Topic"
+msgstr "Topik Lalai Bantuan"
+
+msgid "Default Locale"
+msgstr "Locale lalai"
+
+msgid "Default Log Level"
+msgstr "Tahap log lalai"
+
+msgid "Default MTA"
+msgstr "MTA lalai"
+
+msgid "Default Page Size"
+msgstr "Saiz halaman lalai"
+
+msgid "Default Paper Size"
+msgstr "Saiz kertas lalai"
+
+msgid "Default Priority"
+msgstr "Keutamaan lalai"
+
+msgid "Default SLA"
+msgstr "SLA lalai"
+
+msgid "Default Signature"
+msgstr "Tandatangan lalai"
+
+msgid "Default Status"
+msgstr "Status Lalai"
+
+msgid "Default System Email"
+msgstr "Emel Sistem Asal"
+
+msgid "Default Task Number Format"
+msgstr "Format nombor tugas lalai"
+
+msgid "Default Task Number Sequence"
+msgstr "Lalai tugas nombor seturut"
+
+msgid "Default Template Set"
+msgstr "Set templat lalai"
+
+msgid "Default Thank-You Page"
+msgstr "Halaman Terima-Kasih lalai"
+
+msgid "Default Ticket Number Format"
+msgstr "Format Lalai Nombor Tiket"
+
+msgid "Default Ticket Number Sequence"
+msgstr "Urutan Lalai Nombor Tiket"
+
+msgid "Default Time Zone"
+msgstr "Zon Masa Lalai"
+
+msgid "Default Timezone is required"
+msgstr "Zon masa lalai diperlukan"
+
+msgid "Default email address"
+msgstr "Alamat e-mel lalai"
+
+msgid "Default email address e.g support@yourcompany.com - you can add more later!"
+msgstr "Alamat e-mel lalai cth. support@yourcompany.com - anda boleh tambah lebih kemudian!"
+
+msgid "Default email address of ticket owner"
+msgstr "Alamat e-mel lalai pemilik Tiket"
+
+msgid "Default email is required"
+msgstr "E-mel lalai diperlukan"
+
+msgid "Default email only applies to outgoing emails without SMTP setting."
+msgstr "E-mel lalai hanya terpakai untuk e-mel keluar tanpa tetapan SMTP."
+
+msgid "Default help topic must be set to active"
+msgstr "Bantuan Lalai topik mesti ditetapkan kepada aktif"
+
+msgid "Default selection for this field"
+msgstr "Pemilihan lalai untuk bidang ini"
+
+msgid "Definition"
+msgstr "Definisi"
+
+msgid "Delete"
+msgstr "Padam"
+
+msgid "Delete %1$s %2$s %3$s and any associated attachments and data."
+msgstr "Padam%1$s%2$s%3$s dan mana-mana lampiran yang berkaitan dan data."
+
+msgid "Delete %s"
+msgstr "Padam %s"
+
+msgid "Delete Category"
+msgstr "Padam Kategori"
+
+msgid "Delete Draft"
+msgstr "Padam Draf"
+
+msgid "Delete FAQ"
+msgstr "Padam FAQ"
+
+msgid "Delete Organization"
+msgstr "Padam Organisasi"
+
+msgid "Delete Selected Entries"
+msgstr "Padam Kemasukan yang Dipilih"
+
+msgid "Delete Tasks"
+msgstr "Hapuskan Spam"
+
+msgid "Delete Ticket"
+msgstr "Padam Tiket"
+
+msgid "Delete User"
+msgstr "Padam Pengguna"
+
+msgid "Delete emails"
+msgstr "Padam e-mel"
+
+msgid "Deleted"
+msgstr "Dihapuskan"
+
+msgid "Deleted data CANNOT be recovered, including any associated FAQs."
+msgstr "Data yang dipadam tidak boleh diperolehi semula, termasuk apa-apa Soalan Lazim berkaitan."
+
+msgid "Deleted data CANNOT be recovered, including any associated attachments."
+msgstr "Data yang dipadam tidak boleh diperolehi semula, termasuk sebarang lampiran yang berkaitan."
+
+msgid "Deleted data CANNOT be recovered, including any associated rules."
+msgstr "Data yang dipadam TIDAK BOLEH diperolehi semula, termasuk mana-mana peraturan yang berkaitan."
+
+msgid "Deleted data CANNOT be recovered."
+msgstr "Data yang dipadam TIDAK BOLEH diperolehi semula."
+
+msgid "Deleted organization CANNOT be recovered"
+msgstr "Organisasi dipadan TIDAK BOLEH diperolehi semula"
+
+msgid "Deleted roles CANNOT be recovered."
+msgstr "Peranan yang dihapuskan tidak dapat dipulihkan."
+
+msgid "Deleted tasks CANNOT be recovered, including any associated attachments."
+msgstr "Tugasan yang telah dipadam tidak dapat dipulihkan, termasuk sebarang lampiran yang berkaitan."
+
+msgid "Deleted tickets CANNOT be recovered, including any associated attachments."
+msgstr "Tiket dipadam tidak dapat dipulihkan, termasuk sebarang lampiran yang berkaitan."
+
+msgid "Deleted users and tickets CANNOT be recovered"
+msgstr "Pengguna dan tiket yang dipadam TIDAK BOLEH diperolehi semula"
+
+msgid "Department"
+msgstr "Jabatan"
+
+msgid "Department Email"
+msgstr "E-mel Jabatan"
+
+msgid "Department Information"
+msgstr "Maklumat Jabatan"
+
+msgid "Department Manager"
+msgstr "Pengurus jabatan"
+
+msgid "Department Members"
+msgstr "Ahli-ahli Jabatan"
+
+msgid "Department Name (%s)"
+msgstr "Nama Jabatan (%s)"
+
+msgid "Department Signature"
+msgstr "Tandatangan Jabatan"
+
+msgid "Department Signature (%s)"
+msgstr "Tandatangan Jabatan (%s)"
+
+msgid "Department already exists"
+msgstr "Jabatan telah wujud"
+
+msgid "Department and extended access members"
+msgstr "Jabatan dan ahli-ahli akses dilanjutkan"
+
+msgid "Department is required"
+msgstr "Jabatan diperlukan"
+
+msgid "Department members only"
+msgstr "Ahli-ahli jabatan sahaja"
+
+msgid "Department selection is required"
+msgstr "Pemilihan Jabatan yang diperlukan"
+
+msgid "Department selection required"
+msgstr "Pemilihan Jabatan yang diperlukan"
+
+msgid "Department's Default"
+msgstr "Lalai Jabatan"
+
+msgid "Departments"
+msgstr "Jabatan"
+
+msgid "Departments with agents can not be deleted. Move the agents first."
+msgstr "Jabatan dengan ejen-ejen tidak boleh dihapuskan. Gerakkan ejen dahulu."
+
+msgid "Descending"
+msgstr "Menurun"
+
+msgid "Description"
+msgstr "Penerangan"
+
+msgid "Diagnostic"
+msgstr "Diagnostik"
+
+msgid "Disable"
+msgstr "Melumpuhkan"
+
+msgid "Disable autoresponse"
+msgstr "Matikan Tindak Balas auto"
+
+msgid "Disabled"
+msgstr "Dilumpuhkan"
+
+msgid "Disabled — All users are guests"
+msgstr "Dilumpuhkan — Semua pengguna adalah tetamu"
+
+msgid "Disabling knowledge base disables clients' interface."
+msgstr "Melumpuhkan asas pengetahuan melumpuhkan antara muka pelanggan."
+
+msgid "Dispatcher compile error. Function not callable"
+msgstr "Ralat menyusun penghantar. Fungsi tidak boleh dipanggil"
+
+msgid "Display format"
+msgstr "Format paparan"
+
+msgid "Do Not Email Reply"
+msgstr "Jangan E-mel Balasan"
+
+msgid "Does Not Contain"
+msgstr "Tidak mengandungi"
+
+msgid "Does Not Match Regex"
+msgstr "Tidak Sepadan Regex"
+
+msgid "Doing stuff!"
+msgstr "Melakukan perkara!"
+
+msgid "Domain"
+msgstr "Domain"
+
+msgid "Don't just make customers happy, make happy customers!"
+msgstr "Jangan hanya membuat pelanggan gembira, Buat pelanggan gembira!"
+
+msgid "Don't let technical problems impact your osTicket implementation. Get guidance and hands-on expertise to address unique challenges and make sure your osTicket runs smoothly, efficiently, and securely."
+msgstr "Jangan biarkan masalah teknikal memberi kesan kepada pelaksanaan osTicket anda. Dapatkan panduan dan campur tangan kepakaran untuk mengalamatkan cabaran yang unik dan memastikan osTicket anda berjalan lancar, cekap dan selamat."
+
+msgid "Don't worry! We'll remind you to take away the write access post-install"
+msgstr "Jangan bimbang! Kami akan mengingatkan anda untuk mengambil akses tulis pasca memasang"
+
+msgid "Done? Continue"
+msgstr "Selesai? Sambung"
+
+msgid "Download"
+msgstr "Muat turun"
+
+msgid "Draft body not found in request"
+msgstr "Draf badan tidak dijumpai di dalam permintaan"
+
+msgid "Drop Down"
+msgstr "Jatuh Bawah"
+
+msgid "Drop files here or %s choose them %s"
+msgstr "Lepaskan fail di sini atau%s memilih mereka%s"
+
+msgid "Due Date"
+msgstr "Tarikh Akhir"
+
+msgid "Due date can NOT be set on a closed ticket"
+msgstr "Tarikh tamat tidak dapat disetkan atas Tiket tertutup"
+
+msgid "Due date must be in the future"
+msgstr "Tarikh tamat mestilah pada masa akan datang"
+
+msgid "Due date overrides SLA's grace period."
+msgstr "Tarikh akhir mengatasi tempoh penangguhan SLA."
+
+msgid "Dynamic Fields"
+msgstr "Bidang dinamik"
+
+msgid "ERROR"
+msgstr "RALAT"
+
+msgid "Earliest"
+msgstr "Paling awal"
+
+msgid "Earliest date selectable"
+msgstr "Tarikh paling awal boleh dipilih"
+
+msgid "Edit"
+msgstr "Edit"
+
+msgid "Edit Category"
+msgstr "Edit Kategori"
+
+msgid "Edit FAQ"
+msgstr "Edit FAQ"
+
+msgid "Edit Thread"
+msgstr "Edit benang"
+
+msgid "Edit Thread Entry"
+msgstr "Edit masuk benang"
+
+msgid "Edit Ticket"
+msgstr "Edit Tiket"
+
+msgid "Editable"
+msgstr "Boleh Edit"
+
+msgid "Edited"
+msgstr "Menyunting"
+
+msgid "Edited on %s by %s"
+msgstr "Disunting pada %s mengikut %s"
+
+msgid "Editing Ticket #%s"
+msgstr "Mengedit Tiket #%s"
+
+msgid "Email %s added to banlist"
+msgstr "E-mel%s ditambah kepada senarai larangan"
+
+msgid "Email (%s)"
+msgstr "E-mel (%s)"
+
+msgid "Email Access Link"
+msgstr "Pautan akses e-mel"
+
+msgid "Email Address"
+msgstr "Alamat Email"
+
+msgid "Email Address Name"
+msgstr "Alamat e-mel"
+
+msgid "Email Address — e.g. me@mycompany.com"
+msgstr "Alamat e-mel — misalnya me@mycompany.com"
+
+msgid "Email Addresses"
+msgstr "Alamat E-mel"
+
+msgid "Email Diagnostic"
+msgstr "Diagnostik e-mel"
+
+msgid "Email Domain"
+msgstr "Domain e-mel"
+
+msgid "Email Fetching"
+msgstr "Semasa Mengambil E-mel"
+
+msgid "Email Information and Settings"
+msgstr "Maklumat dan Tetapan E-mel"
+
+msgid "Email Mailbox"
+msgstr "Petisurat emel"
+
+msgid "Email Meta-Data"
+msgstr "E-mel Meta-Data"
+
+msgid "Email Name"
+msgstr "Nama E-mel"
+
+msgid "Email Settings"
+msgstr "Tetapan E-mel"
+
+msgid "Email Settings and Options"
+msgstr "Tetapan E-mel dan Pilihan"
+
+msgid "Email Subject and Body"
+msgstr "Subjek dan Badan E-mel"
+
+msgid "Email Template Set"
+msgstr "Set Templat E-mel"
+
+msgid "Email Template Sets"
+msgstr "Set Templat E-mel"
+
+msgid "Email Templates"
+msgstr "Template E-mel"
+
+msgid "Email address added to ban list successfully"
+msgstr "Alamat e-mel ditambah ke senarai larangan berjaya"
+
+msgid "Email already exists"
+msgstr "E-mel telah wujud"
+
+msgid "Email already in banlist"
+msgstr "E-mel sudah di dalam senarai larangan"
+
+msgid "Email already in the ban list"
+msgstr "E-mel sudah di dalam senarai larangan"
+
+msgid "Email already in use by another agent"
+msgstr "E-mel sudah digunakan oleh ejen lain"
+
+msgid "Email already registered. Would you like to %1$s sign in %2$s?"
+msgstr "E-mel yang sudah berdaftar. Anda mahu ke %1$s akan masuk %2$s?"
+
+msgid "Email already setup as system email"
+msgstr "E-mel sudah disediakan sebagai e-mel sistem"
+
+msgid "Email already used as admin email!"
+msgstr "E-mel telah digunakan sebagai e-mel admin!"
+
+msgid "Email attachments to the user"
+msgstr "Lampiran e-mel kepada pengguna"
+
+msgid "Email in use by an agent"
+msgstr "E-mel digunakan oleh ejen"
+
+msgid "Email is assigned to another user"
+msgstr "E-mel diberikan kepada pengguna lain"
+
+msgid "Email is in banlist! Must be removed before any reply/response"
+msgstr "E-mel dalam senarai larangan! Mesti dikeluarkan sebelum apa-apa jawapan / maklum balas"
+
+msgid "Email is in banlist. Must be removed to reply."
+msgstr "E-mel dalam senarai larangan. Mesti dikeluarkan untuk menjawab."
+
+msgid "Email is not in the banlist"
+msgstr "E-mel tidak dalam senarai larangan"
+
+msgid "Email loop detected"
+msgstr "E-mel gelung dikesan"
+
+msgid "Email name required"
+msgstr "Nama e-mel diperlukan"
+
+msgid "Email or Username"
+msgstr "Emel atau Nama Pengguna"
+
+msgid "Email removed from banlist"
+msgstr "E-mel dikeluarkan dari senarai larangan"
+
+msgid "Email templates must define both \"subject\" and \"body\" parts of the template"
+msgstr "Templat e-mel mesti mentakrifkan kedua-dua bahagian \"subjek\" dan \"badan\" templat"
+
+msgid "Emailed Tickets Priority"
+msgstr "Keutamaan Tiket yang Diemel"
+
+msgid "Emails"
+msgstr "E-mel"
+
+msgid "Emails Per Fetch"
+msgstr "E-mel Setiap Pengambilan"
+
+msgid "Enable"
+msgstr "Membolehkan"
+
+msgid "Enable Attachments"
+msgstr "Membolehkan lampiran"
+
+msgid "Enable CAPTCHA on new web tickets."
+msgstr "Membolehkan CAPTCHA pada web tiket baru."
+
+msgid "Enable Canned Responses"
+msgstr "Dayakan Respon Terkumpul"
+
+msgid "Enable Knowledge Base"
+msgstr "Membolehkan pengetahuan asas"
+
+msgid "Enable Rich Text"
+msgstr "Membolehkan teks kaya"
+
+msgid "Enable html in thread entries and email correspondence."
+msgstr "Membolehkan penggunaan html dalam masukan benang dan surat-menyurat e-mel."
+
+msgid "Enable use of authentication tokens to auto-login users"
+msgstr "Membolehkan penggunaan Token pengesahan kepada auto-login pengguna"
+
+msgid "Enabled"
+msgstr "Membolehkan"
+
+msgid "Enables attachments, regardless of channel"
+msgstr "Membolehkan lampiran, tanpa mengira saluran"
+
+msgid "EndUser email address is not valid! Consider updating it before responding"
+msgstr "Alamat e-mel PenggunaAkhir tidak sah! Pertimbangkan untuk mengemaskini ia sebelum bertindak"
+
+msgid "Ends With"
+msgstr "Tamat Dengan"
+
+msgid "Enter a new password"
+msgstr "Masukkan kata laluan baru:"
+
+msgid "Enter a number"
+msgstr "Masukkan nombor"
+
+msgid "Enter a phone number for the extension"
+msgstr "Masukkan nombor telefon untuk sambungan"
+
+msgid "Enter a valid IP address"
+msgstr "Masukkan alamat IP yang sah"
+
+msgid "Enter a valid date"
+msgstr "Masukkan tarikh yang sah"
+
+msgid "Enter a valid email address"
+msgstr "Masukkan alamat e-mel yang sah"
+
+msgid "Enter a valid email domain, like domain.com"
+msgstr "Masukkan domain e-mel yang sah, seperti domain.com"
+
+msgid "Enter a valid phone extension"
+msgstr "Masukkan sambungan telefon yang sah"
+
+msgid "Enter a valid phone number"
+msgstr "Masukkan nombor telefon yang sah"
+
+msgid "Enter lock time in minutes"
+msgstr "Masukkan masa kunci dalam minit"
+
+msgid "Enter one name and abbreviation per line."
+msgstr "Masukkan satu nama dan singkatan per baris."
+
+msgid "Enter one name and email address per line."
+msgstr "Masukkan satu nama dan alamat e-mel bagi setiap baris."
+
+msgid "Enter text shown on the image"
+msgstr "Masukkan teks yang ditunjukkan pada imej"
+
+msgid "Enter the text shown on the image."
+msgstr "Masukkan teks yang ditunjukkan dalam imej."
+
+msgid "Enter valid numeric value"
+msgstr "Masukkan nilai angka yang sah"
+
+msgid "Enter your username or email address again in the form below and press the <strong>Login</strong> to access your account and reset your password."
+msgstr "Masukkan nama pengguna atau alamat e-mel anda sekali lagi pada borang di bawah dan tekan <strong>Log masuk</strong> untuk mengakses akaun anda dan menetapkan semula kata laluan anda."
+
+msgid "Enter your username or email address below"
+msgstr "Masukkan nama pengguna atau alamat e-mel anda di bawah"
+
+msgid "Enter your username or email address in the form below and press the <strong>Send Email</strong> button to have a password reset link sent to your email account on file."
+msgstr "Masukkan nama pengguna atau alamat e-mel anda dalam borang di bawah dan tekan <strong>Hantar E-mel</strong> butang untuk mempunyai pautan tetapan semula kata laluan yang dihantar ke akaun e-mel anda dalam fail."
+
+msgid "Entered date span is invalid. Selection ignored."
+msgstr "Span tarikh yang dimasukkan tidak sah. Pilihan diabaikan."
+
+msgid "Equal"
+msgstr "Sama"
+
+msgid "Error"
+msgstr "Ralat"
+
+msgid "Error accessing SQL file %s"
+msgstr "Ralat mengakses fail SQL %s"
+
+msgid "Error installing osTicket."
+msgstr "Ralat memasang osTicket."
+
+msgid "Error occurred.  Aborting..."
+msgstr "Ralat berlaku. Membatalkan..."
+
+msgid "Error parsing SQL schema"
+msgstr "Ralat menghuraikan skema SQL"
+
+msgid "Error updating ticket status"
+msgstr "Ralat mengemaskini status tiket"
+
+msgid "Errors"
+msgstr "Ralat"
+
+msgid "Errors configuring your profile. See messages below"
+msgstr "Ralat konfigurasi profil anda. Lihat mesej di bawah"
+
+msgid "Every minute"
+msgid_plural "Every %d minutes"
+msgstr[0] "Setiap %d minit"
+
+msgid "Excessive failed login attempts"
+msgstr "Berlebihan percubaan log masuk gagal"
+
+msgid "Excessive login attempts (%s)"
+msgstr "Percubaan log masuk berlebihan (%s)"
+
+msgid "Excessive login attempts (user)"
+msgstr "Cubaan log masuk berlebihan (pengguna)"
+
+msgid "Excessive login attempts by a user."
+msgstr "Cubaan log masuk berlebihan oleh pengguna."
+
+msgid "Excessive login attempts by an agent?"
+msgstr "Percubaan log masuk berlebihan oleh ejen?"
+
+msgid "Execution Order"
+msgstr "Pelaksanaan pesanan"
+
+msgid "Expandable Variables"
+msgstr "Pembolehubah diperkembangkan"
+
+msgid "Expecting NULL or instance of %s. Got a %s instead"
+msgstr "Menjangkakan NULL atau kehendak %s. Mempunyai %s sebaliknya"
+
+msgid "Export"
+msgstr "Eksport"
+
+msgid "Ext"
+msgstr "Ext"
+
+msgid "Extended Access"
+msgstr "Capaian lanjutan"
+
+msgid "Extension"
+msgstr "Sambungan"
+
+msgid "F. Last"
+msgstr "P. Terakhir"
+
+msgid "FAQ"
+msgstr "FAQ"
+
+msgid "FAQ Categories"
+msgstr "Kategori FAQ"
+
+msgid "FAQ answer is required"
+msgstr "Jawapan FAQ diperlukan"
+
+msgid "FAQ article"
+msgstr "Artikel Soalan Lazim"
+
+msgid "FAQ category"
+msgstr "Kategori Soalan Lazim"
+
+msgid "FAQ category the question belongs to."
+msgstr "Kategori soalan lazim soalan milik."
+
+msgid "FAQs"
+msgstr "FAQs"
+
+msgid "FTP"
+msgstr "FTP"
+
+msgid "Failed agent login attempt (%s)"
+msgstr "Percubaan gagal log masuk Ejen (%s)"
+
+msgid "Failed login attempt (user)"
+msgstr "Percubaan log masuk gagal (pengguna)"
+
+msgid "Featured"
+msgstr "Yang diketengahkan"
+
+msgid "Featured (promote to front page)"
+msgstr "Agar (galakkan ke muka depan)"
+
+msgid "Featured Questions"
+msgstr "Soalan-soalan yang diketengahkan"
+
+msgid "Fetch Frequency"
+msgstr "Ambil Kekerapan"
+
+msgid "Fetch interval required"
+msgstr "Mengambil Selang masa yang diperlukan"
+
+msgid "Fetch on auto-cron"
+msgstr "Mengambil pada auto-kron"
+
+msgid "Fetched Emails"
+msgstr "E-mel diambil"
+
+msgid "Fewest digits allowed in a valid phone number"
+msgstr "Digit paling sedikit dibenarkan di dalam nombor telefon yang sah"
+
+msgid "Field Configuration"
+msgstr "Konfigurasi bidang"
+
+msgid "Field Setup"
+msgstr "Persediaan bidang"
+
+msgid "Field has validation errors"
+msgstr "Bidang mempunyai kesilapan pengesahan"
+
+msgid "Field variable name is not unique"
+msgstr "Nama pembolehubah bidang tidak unik"
+
+msgid "Fields"
+msgstr "Bidang"
+
+msgid "Fields marked editable allow agents and endusers to update the content of this field after the form entry has been created."
+msgstr "Kolum yang ditandakan diedit membenarkan ejen-ejen dan endusers untuk mengemas kini kandungan bidang ini selepas kemasukan borang telah dicipta."
+
+msgid "File Import Error"
+msgstr "Ralat Import Fail"
+
+msgid "File Upload"
+msgstr "Fail Dimuatnaik"
+
+msgid "File Upload Error"
+msgstr "Ralat Muat Naik Fail"
+
+msgid "File is too large"
+msgstr "Fail terlalu besar"
+
+msgid "File size is too large"
+msgstr "Saiz fail terlalu besar"
+
+msgid "File type is not allowed"
+msgstr "Jenis fail tidak dibenarkan"
+
+msgid "Filter"
+msgstr "Penapis"
+
+msgid "Filter Actions"
+msgstr "Tindakan Penapis"
+
+msgid "Filter Name"
+msgstr "Nama Penapis"
+
+msgid "Filter Rules"
+msgstr "Peraturan Penapis"
+
+msgid "Filter Status"
+msgstr "Status Penapis"
+
+msgid "Filters are executed based on execution order. Filter can target specific ticket source."
+msgstr "Penapis dilaksanakan berdasarkan perintah pelaksanaan. Penapis boleh menyasarkan sumber tiket tertentu."
+
+msgid "First"
+msgstr "Pertama"
+
+msgid "First L."
+msgstr "Pertama T."
+
+msgid "First Last"
+msgstr "Pertama Terakhir"
+
+msgid "First M. Last"
+msgstr "Pertama M. Terakhir"
+
+msgid "First Name"
+msgstr "Nama"
+
+msgid "First name is required"
+msgstr "Nama pertama diperlukan"
+
+msgid "First name required"
+msgstr "Nama pertama diperlukan"
+
+msgid "Flagged as overdue by the system {timestamp}"
+msgstr "Ditandakan sebagai tunggakan oleh sistem {Cap masa}"
+
+msgid "For Agents"
+msgstr "Agen-agen"
+
+msgid "For EndUsers"
+msgstr "Bagi EndUsers"
+
+msgid "For EndUsers Only"
+msgstr "Untuk PenggunaAkhir Sahaja"
+
+msgid "For complete and upto date guide see %1$s osTicket wiki %2$s"
+msgstr "Untuk panduan lengkap dan terkini lihat %1$s wiki osTicket %2$s"
+
+msgid "For details - please view %s or check your email."
+msgstr "Untuk maklumat lanjut - sila lihat %s atau periksa e-mel anda."
+
+msgid "Forgot My Password"
+msgstr "Lupa Kata Laluan Saya"
+
+msgid "Forgot your login info? Contact Admin."
+msgstr "Lupa info log masuk anda? Hubungi Admin."
+
+msgid "Form Fields"
+msgstr "Borang bidang"
+
+msgid "Format"
+msgstr "Format"
+
+msgid "Forms"
+msgstr "Borang"
+
+msgid "Forms are used to allow for collection of custom data"
+msgstr "Borang digunakan untuk membolehkan pengumpulan data biasa"
+
+msgid "Free text shown in the form, such as a disclaimer"
+msgstr "Teks Percuma yang ditunjukkan dalam bentuk, seperti penafian"
+
+msgid "Frequently Asked Questions"
+msgstr "Soalan Lazim"
+
+msgid "From"
+msgstr "Daripada"
+
+msgid "From Email"
+msgstr "Dari E-mel"
+
+msgid "From name to use when replying to a thread"
+msgstr "Dari nama untuk digunakan apabila membalas benang yang"
+
+msgid "Full Name"
+msgstr "Nama Penuh"
+
+msgid "General Settings"
+msgstr "Tetapan Umum"
+
+msgid "Get Professional Help"
+msgstr "Dapatkan Bantuan Profesional"
+
+msgid "Getting ready!"
+msgstr "Bersiap sedia!"
+
+msgid "Global default task settings and options."
+msgstr "Tetapan lalai global tugas dan pilihan."
+
+msgid "Global setting - can be disabled at department or email level."
+msgstr "Tetapan Global - boleh dilumpuhkan pada jabatan atau tahap e-mel."
+
+msgid "Go!"
+msgstr "Pergi!"
+
+msgid "Good luck."
+msgstr "Semoga berjaya."
+
+msgid "Grace Period"
+msgstr "Tempoh penangguhan"
+
+msgid "Grace Period (hrs)"
+msgstr "Tempoh Penangguhan (jam)"
+
+msgid "Grace period required"
+msgstr "Tempoh tangguh diperlukan"
+
+msgid "Guest"
+msgstr "Tetamu"
+
+msgid "Guest Ticket Access"
+msgstr "Akses Tiket Tetamu"
+
+msgid "Guest User"
+msgstr "Pengguna tetamu"
+
+msgid "HTML"
+msgstr "HTML"
+
+msgid "Have an account with us?"
+msgstr "Mempunyai akaun dengan kami?"
+
+msgid "Header Spoofing"
+msgstr "Penipuan Pengepala"
+
+msgid "Height"
+msgstr "Tinggi"
+
+msgid "Help Text"
+msgstr "Teks Bantuan"
+
+msgid "Help Topic"
+msgstr "Topik bantuan"
+
+msgid "Help Topic Information"
+msgstr "Bantu Maklumat Topik"
+
+msgid "Help Topics"
+msgstr "Topik Bantuan"
+
+msgid "Help text shown with the field"
+msgstr "Teks bantuan ditunjukkan dengan bidang"
+
+msgid "Help topic"
+msgstr "Topik bantuan"
+
+msgid "Help topic full path"
+msgstr "Laluan penuh topik Bantuan"
+
+msgid "Help topic name is required"
+msgstr "Nama topik bantuan diperlukan"
+
+msgid "Help topic selection is required"
+msgstr "Pemilihan topik bantuan diperlukan"
+
+msgid "Helpdesk Name"
+msgstr "Nama Meja Bantuan"
+
+msgid "Helpdesk Name/Title"
+msgstr "Nama/Tajuk Meja Bantuan"
+
+msgid "Helpdesk Status"
+msgstr "Status Meja Bantuan"
+
+msgid "Helpdesk URL"
+msgstr "URL Mejabantuan"
+
+msgid "Helpdesk URL is required"
+msgstr "URL mejabantuan diperlukan"
+
+msgid "Helpdesk software - powered by osTicket"
+msgstr "Perisian Mejabantuan - dikuasakan oleh osTicket"
+
+msgid "Helpdesk title is required"
+msgstr "Tajuk mejabantuan diperlukan"
+
+msgid "Here you can manage the question and answer for the article. Multiple languages are available if enabled in the admin panel."
+msgstr "Di sini anda boleh menguruskan soalan dan jawapan untuk article. Berbilang bahasa disediakan jika didayakan dalam admin panel."
+
+msgid "Hidden"
+msgstr "Tersembunyi"
+
+msgid "Hide agent's name on responses."
+msgstr "Menyembunyikan nama ejen pada jawapan."
+
+msgid "Highly recommended for non western european language content"
+msgstr "Amat disyorkan untuk kandungan bahasa eropah bukan barat"
+
+msgid "Highly recommended for plugins and language packs"
+msgstr "Amat disyorkan untuk plugin dan pek bahasa"
+
+msgid "Host name required"
+msgstr "Nama hos diperlukan"
+
+msgid "Hostname"
+msgstr "Nama hos"
+
+msgid "Human Verification"
+msgstr "Pengesahan Manusia"
+
+msgid "I'd like to receive the following notifications"
+msgstr "Saya ingin menerima pemberitahuan berikut"
+
+msgid "I'm an agent"
+msgstr "Saya ejen"
+
+msgid "IP"
+msgstr "IP"
+
+msgid "IP Address"
+msgstr "Alamat IP"
+
+msgid "IP address of remote user, for web submissions"
+msgstr "Alamat IP pengguna jauh, bagi permohonan web"
+
+msgid "If sample config file is missing - please make sure you uploaded all files in 'upload' folder or refer to the %1$s Installation Guide %2$s"
+msgstr "Jika sampel fail konfig tiada - sila pastikan anda memuat naik semua fail dalam folder 'memuat naik' atau rujuk kepada %1$s Panduan Pemasangan %2$s"
+
+msgid "If this is your first time contacting us or you've lost the ticket number, please %s open a new ticket %s"
+msgstr "Jika ini adalah kali pertama anda menghubungi kami atau anda telah kehilangan nombor tiket, sila %s buka tiket baru %s"
+
+msgid "If you are looking for a greater level of support, we provide <u>professional installation services</u> and commercial support with guaranteed response times, and access to the core development team. We can also help customize osTicket or even add new features to the system to meet your unique needs."
+msgstr "Jika anda sedang mencari untuk tahap sokongan yang lebih besar, kami menyediakan <u>perkhidmatan pemasangan profesional</u> dan sokongan komersial dengan masa tindak balas terjamin, dan akses kepada pasukan pembangunan teras. Kami juga boleh membantu menyesuaikan osTicket atau menambah ciri-ciri baru ke dalam sistem untuk memenuhi keperluan unik anda."
+
+msgid "If you believe this is in error, please try replacing the config file with a unchanged template copy and try again or get technical help."
+msgstr "Jika anda percaya ini adalah satu kesilapan, sila cuba menggantikan fail konfig dengan salinan templat yang tidak diubah dan cuba lagi atau dapatkan bantuan teknikal."
+
+msgid "If you experience any problems, you can always restore your files/database backup."
+msgstr "Jika anda mengalami sebarang masalah, anda sentiasa boleh memulihkan sandaran fail/pangkalan data."
+
+msgid "Image is too square. Upload a wider image"
+msgstr "Imej terlalu persegi. Muat naik imej yang lebih luas"
+
+msgid "Immutable"
+msgstr "Tidak berubah"
+
+msgid "Import"
+msgstr "Import"
+
+msgid "Import Items"
+msgstr "Item import"
+
+msgid "Import Remote User"
+msgstr "Import pengguna jauh"
+
+msgid "Import Users"
+msgstr "Import pengguna"
+
+msgid "Import a CSV File"
+msgstr "Mengimport fail CSV"
+
+msgid "Improves overall performance"
+msgstr "Meningkatkan prestasi keseluruhan"
+
+msgid "Improves performance creating and processing JSON"
+msgstr "Meningkatkan prestasi penciptaan dan pemprosesan JSON"
+
+msgid "In order to upgrade to this version of osTicket, a database migration is required. This upgrader will automatically apply the database patches shipped with osTicket since your last upgrade."
+msgstr "Dalam usaha untuk menaik taraf kepada versi osTicket ini, perpindahan pangkalan data diperlukan. Penaik taraf ini secara automatik akan menggunakan tampalan pangkalan data dihantar dengan osTicket sejak naik taraf terakhir anda."
+
+msgid "In the database"
+msgstr "Di dalam pangkalan data"
+
+msgid "In-Use"
+msgstr "Sedang Digunakan"
+
+msgid "In-use template set cannot be disabled!"
+msgstr "Set templat dalam penggunaan tidak boleh dilumpuhkan!"
+
+msgid "Incoming Emails"
+msgstr "E-mel yang diterima"
+
+msgid "Incoming message"
+msgstr "Mesej diterima"
+
+msgid "Incomplete client information"
+msgstr "Maklumat pelanggan yang tidak lengkap"
+
+msgid "Incomplete selection"
+msgstr "Pemilihan yang tidak lengkap"
+
+msgid "Increment"
+msgstr "Kenaikan"
+
+msgid "Indicate ticket source"
+msgstr "Nyatakan sumber Tiket"
+
+msgid "Indicate what to do with fetched emails"
+msgstr "Nyatakan apa yang perlu dilakukan dengan e-mel yang telah diambil"
+
+msgid "Information"
+msgstr "Maklumat"
+
+msgid "Initial response for the ticket"
+msgstr "Maklum balas awal untuk tiket"
+
+msgid "Install"
+msgstr "Pasang"
+
+msgid "Install Now"
+msgstr "Pasang sekarang"
+
+msgid "Install a new plugin"
+msgstr "Pasangkan pemasangan baru"
+
+msgid "Installation Guide"
+msgstr "Panduan Pemasangan"
+
+msgid "Installed Language Packs"
+msgstr "Pek Bahasa yang dipasang"
+
+msgid "Installing osTicket %s"
+msgstr "Memasang osTicket %s"
+
+msgid "Instructions"
+msgstr "Arahan"
+
+msgid "Internal"
+msgstr "Dalaman"
+
+msgid "Internal Activity Alert"
+msgstr "Amaran Aktiviti Dalaman"
+
+msgid "Internal Note"
+msgstr "Nota Dalaman"
+
+msgid "Internal Note details"
+msgstr "Butir-butir Nota dalaman"
+
+msgid "Internal Notes"
+msgstr "Nota-nota dalaman"
+
+msgid "Internal error occurred"
+msgstr "Ralat dalaman berlaku"
+
+msgid "Internal list for email banning. Do not remove"
+msgstr "Senarai dalaman untuk sekatan email. Jangan dikeluarkan"
+
+msgid "Internal note <em>(expandable)</em>"
+msgstr "Nota dalaman <em>(boleh diperkembangkan)</em>"
+
+msgid "Internal note posted successfully"
+msgstr "Catatan nota dalaman berjaya"
+
+msgid "Internal notes viewable by all admins."
+msgstr "Nota dalaman bole dilihat oleh semua admin."
+
+msgid "Internal, Optional"
+msgstr "Dalaman, Pilihan"
+
+msgid "Internal, Required"
+msgstr "Dalaman, Diperlukan"
+
+msgid "Interpreted as %s"
+msgstr "Ditafsirkan sebagai %s"
+
+msgid "Invalid"
+msgstr "Tidak sah"
+
+msgid "Invalid CSRF Token"
+msgstr "CSRF Token tidak sah"
+
+msgid "Invalid CSRF token [%1$s] on %2$s"
+msgstr "CSRF Token tidak sah [%1$s] pada%2$s"
+
+msgid "Invalid action"
+msgstr "Tindakan tidak sah"
+
+msgid "Invalid character in variable name. Please use letters and numbers only."
+msgstr "Aksara tidak sah dalam nama pembolehubah. Sila gunakan huruf dan nombor sahaja."
+
+msgid "Invalid check function: Must be callable"
+msgstr "Fungsi cek tidak sah: Mesti boleh panggil"
+
+msgid "Invalid current password!"
+msgstr "Kata laluan semasa tidak sah!"
+
+msgid "Invalid database port number"
+msgstr "Nombor port pangkalan data tidak sah"
+
+msgid "Invalid date format - must be MM/DD/YY"
+msgstr "Tarikh yang tidak sah format - mesti MM/DD/YY"
+
+msgid "Invalid due date"
+msgstr "Tarikh tamat tidak sah"
+
+msgid "Invalid image file type"
+msgstr "Imej jenis fail tidak sah"
+
+msgid "Invalid input"
+msgstr "Input tidak sah"
+
+msgid "Invalid login"
+msgstr "Log masuk tidak sah"
+
+msgid "Invalid match selection"
+msgstr "Pemilihan perlawanan tidak sah"
+
+msgid "Invalid match type selection"
+msgstr "Pemilihan jenis perlawanan tidak sah"
+
+msgid "Invalid object: %s: Expected class"
+msgstr "Objek tidak sah: %s: Kelas yang dijangka"
+
+msgid "Invalid or missing information"
+msgstr "Maklumat yang tidak sah atau hilang"
+
+msgid "Invalid reset token"
+msgstr "Token menetap semula tidak sah"
+
+msgid "Invalid reset token. Logout and try again"
+msgstr "Token menetap semula tidak sah. Log keluar dan cuba lagi"
+
+msgid "Invalid source given - %s"
+msgstr "Sumber tidak sah diberikan - %s"
+
+msgid "Invalid template set specified"
+msgstr "Set template yang ditentukan tidak sah"
+
+msgid "Invalid ticket origin given"
+msgstr "Asal tiket tidak sah diberikan"
+
+msgid "Invalid user-id"
+msgstr "Id-pengguna tidak sah"
+
+msgid "Invalid user-id given"
+msgstr "Pengguna tidak sah - id diberikan"
+
+msgid "It's important to keep your osTicket installation up to date. Get announcements, security updates and alerts delivered directly to you!"
+msgstr "Ia adalah penting untuk memastikan pemasangan anda terkini. Dapatkan pengumuman, kemaskini keselamatan dan amaran dihantar terus kepada anda!"
+
+msgid "Item Properties"
+msgstr "Item hartanah"
+
+msgid "Items (%d)"
+msgstr "Item (%d)"
+
+msgid "John Doe"
+msgstr "John Doe"
+
+msgid "Keep me Updated"
+msgstr "Kekalkan saya Dikemaskini"
+
+msgid "Keywords — Optional"
+msgstr "Kata kunci - Pilihan"
+
+msgid "Knowledge Base Settings and Options"
+msgstr "Tetapan pengetahuan asas dan Pilihan"
+
+msgid "Knowledge Base Status"
+msgstr "Status asas pengetahuan"
+
+msgid "Knowledgebase"
+msgstr "Pengetahuan Asas"
+
+msgid "Knowledgebase Article Content"
+msgstr "Kandungan artikel balas"
+
+msgid "Knowledgebase Settings"
+msgstr "Tetapan Pangkalan"
+
+msgid "Label"
+msgstr "Label"
+
+msgid "Label is required for custom form fields"
+msgstr "Label diperlukan untuk bidang borang tersuai"
+
+msgid "Landing Page"
+msgstr "Halaman Utama"
+
+msgid "Language"
+msgstr "Bahasa"
+
+msgid "Language-Specific Attachments"
+msgstr "Lampiran bahasa tertentu"
+
+msgid "Last"
+msgstr "Terakhir"
+
+msgid "Last Login"
+msgstr "Log masuk kali terakhir"
+
+msgid "Last Message"
+msgstr "Mesej Terakhir"
+
+msgid "Last Name"
+msgstr "Nama Keluarga"
+
+msgid "Last Respondent"
+msgstr "Responden terakhir"
+
+msgid "Last Response"
+msgstr "Respon Terakhir"
+
+msgid "Last Updated"
+msgstr "Terakhir Dikemaskini"
+
+msgid "Last Updated %s"
+msgstr "Kemaskini Terakhir %s"
+
+msgid "Last month"
+msgstr "Bulan lepas"
+
+msgid "Last name is required"
+msgstr "Nama terakhir diperlukan"
+
+msgid "Last name required"
+msgstr "Nama terakhir diperlukan"
+
+msgid "Last, First"
+msgstr "Pertama, Terakhir"
+
+msgid "Latest"
+msgstr "Terkini"
+
+msgid "Latest date selectable"
+msgstr "Tarikh terakhir dipilih"
+
+msgid "Launching a new customer support platform can be a daunting task. Let us get you started! We provide professional support services to help get osTicket up and running smoothly for your organization."
+msgstr "Melancarkan platform sokongan pelanggan baru boleh menjadi satu tugas yang mencabarkan. Mari kita mulakan! Kami menyediakan perkhidmatan sokongan profesional untuk membantu mendapatkan osTiket dan berjalan lancar untuk organisasi anda."
+
+msgid "Leading text shown before a value is selected"
+msgstr "Teks utama ditunjukkan sebelum nilai dipilih"
+
+msgid "Learn More!"
+msgstr "Mengetahui Lebih Lanjut!"
+
+msgid "Legal"
+msgstr "Sah"
+
+msgid "Letter"
+msgstr "Surat"
+
+msgid "Limit ticket access to ONLY assigned tickets"
+msgstr "Had Tiket terus sahaja diberikan Tiket"
+
+msgid "Link to view the ticket"
+msgstr "Link untuk melihat ticket"
+
+msgid "List Name"
+msgstr "Senarai Nama"
+
+msgid "List of all recipient names"
+msgstr "Senarai semua nama penerima"
+
+msgid "List of email addresses"
+msgstr "Senarai alamat e-mel"
+
+msgid "List of file names"
+msgstr "Senarai nama dokumen"
+
+msgid "List of names"
+msgstr "Senarai nama-nama"
+
+msgid "List of names and email addresses"
+msgstr "Senarai nama dan alamat e-mel"
+
+msgid "Listing Type"
+msgstr "Jenis penyenaraian"
+
+msgid "Lists"
+msgstr "Senarai"
+
+msgid "Loading"
+msgstr "Memuatkan"
+
+msgid "Loading ..."
+msgstr "Memuatkan ..."
+
+msgid "Locale Defaults"
+msgstr "Locale lalai"
+
+msgid "Locale Defaults, 24-hour Time"
+msgstr "Locale lalai, masa 24 jam"
+
+msgid "Localization"
+msgstr "Menyetempatkan"
+
+msgid "Lock"
+msgstr "Kunci"
+
+msgid "Lock Semantics"
+msgstr "Kunci semantik"
+
+msgid "Lock denied!"
+msgstr "Kunci dinafikan!"
+
+msgid "Lock on activity"
+msgstr "Kunci aktiviti"
+
+msgid "Lock on view"
+msgstr "Kunci pada paparan"
+
+msgid "Locked"
+msgstr "Dikunci"
+
+msgid "Locked (Administrative)"
+msgstr "Dikunci (Pentadbiran)"
+
+msgid "Locked (Pending Activation)"
+msgstr "Dikunci (Menunggu Pengaktifan)"
+
+msgid "Locked staff won't be able to login to Staff Control Panel."
+msgstr "Kakitangan dikunci tidak akan dapat log masuk ke Panel Kawalan Kakitangan."
+
+msgid "Log Date"
+msgstr "Tarikh Log"
+
+msgid "Log In"
+msgstr "Log masuk"
+
+msgid "Log Level"
+msgstr "Tahap Log"
+
+msgid "Log Out"
+msgstr "Log Keluar"
+
+msgid "Log Title"
+msgstr "Tajuk Log"
+
+msgid "Log Type"
+msgstr "Jenis Log"
+
+msgid "Login Backdrop"
+msgstr "Latar belakang log masuk"
+
+msgid "Login With"
+msgstr "Log Masuk Dengan"
+
+msgid "Login via email"
+msgstr "Log masuk melalui e-mel"
+
+msgid "Logos"
+msgstr "Logo"
+
+msgid "Long Answer"
+msgstr "Jawapan Panjang"
+
+msgid "Longest Thread"
+msgstr "Thread terpanjang"
+
+msgid "Looking for your other tickets?"
+msgstr "Mencari tiket anda yang lain?"
+
+msgid "Lookup a user"
+msgstr "Mencari pengguna"
+
+msgid "Lookup or create a user"
+msgstr "Cari atau cipta pengguna"
+
+msgid "Mail Fetch Error"
+msgstr "Ralat mengambil mel"
+
+msgid "Mail Fetch Failure Alert"
+msgstr "Peringatan kegagalan mengambil mel"
+
+msgid "Mail Fetcher"
+msgstr "Pengambil Mel"
+
+msgid "Mail fetcher cron call [%s]"
+msgstr "Panggilan kron pengambil mel [%s]"
+
+msgid "Mailbox"
+msgstr "Petimel"
+
+msgid "Mailer Error"
+msgstr "Kesilapan Pengemel"
+
+msgid "Maintain access to current primary department"
+msgstr "Mengekalkan akses kepada Jabatan utama semasa"
+
+msgid "Make Internal"
+msgstr "Membuat Dalaman"
+
+msgid "Make Public"
+msgstr "Membuat Awam"
+
+msgid "Make the title short and clear."
+msgstr "Buat tajuk ringkas dan jelas."
+
+msgid "Making fields <em>visible</em> allows agents and endusers to view and create information in this field."
+msgstr "Menjadikan bidang <em>kelihatan</em> membenarkan ejen-ejen dan endusers untuk melihat dan mewujudkan maklumat dalam bidang ini."
+
+msgid "Malformed UTF-8 characters, possibly incorrectly encoded"
+msgstr "Cacat aksara UTF-8, mungkin tidak betul dikodkan"
+
+msgid "Manage"
+msgstr "Urus"
+
+msgid "Manage Access"
+msgstr "Urus Akses"
+
+msgid "Manage Account"
+msgstr "Urus Akaun"
+
+msgid "Manage Account Access"
+msgstr "Mengurus Akses Akaun"
+
+msgid "Manage Agent"
+msgstr "Menguruskan ejen"
+
+msgid "Manage Agents"
+msgstr "Urus ejen"
+
+msgid "Manage Collaborators"
+msgstr "Mengurus Rakan Usaha Sama"
+
+msgid "Manage Content"
+msgstr "Urus Kandungan"
+
+msgid "Manage FAQ Access"
+msgstr "Mengurus FAQ Access"
+
+msgid "Manage Forms"
+msgstr "Uruskan Borang"
+
+msgid "Manage Options"
+msgstr "Urus Pilihan"
+
+msgid "Manage Organization"
+msgstr "Urus Organisasi"
+
+msgid "Manage Sequences"
+msgstr "Urus Urutan"
+
+msgid "Manage User"
+msgstr "Urus Pengguna"
+
+msgid "Manage Your Profile Information"
+msgstr "Urus Maklumat Profil Anda"
+
+msgid "Manager"
+msgstr "Pengurus"
+
+msgid "Manual upgrade required (ajax failed)"
+msgstr "Naik taraf secara manual diperlukan (ajax gagal)"
+
+msgid "Manually"
+msgstr "Secara manual"
+
+msgid "Manually Sorted"
+msgstr "Disusun secara manual"
+
+msgid "Mark as Answered"
+msgstr "Tanda sebagai Dijawab"
+
+msgid "Mark as Overdue"
+msgstr "Tanda sebagai Tertunggak"
+
+msgid "Mark as Unanswered"
+msgstr "Tanda sebagai Tidak Dijawab"
+
+msgid "Marked overdue!"
+msgstr "Ditanda tertunggak!"
+
+msgid "Match All"
+msgstr "Menyamai semua"
+
+msgid "Match Any"
+msgstr "Menyamai mana-mana"
+
+msgid "Matches Regex"
+msgstr "Padanan Regex"
+
+msgid "Max Length"
+msgstr "Panjang Maksimum"
+
+msgid "Max allowed: %d"
+msgstr "Max dibenarkan:%d"
+
+msgid "Max open tickets (%1$d) reached for %2$s"
+msgstr "Tiket terbuka maksimum (%1$d) mencapai untuk%2$s"
+
+msgid "Maximum <b>Open</b> Tickets"
+msgstr "Maksimum <b> Buka </b> Tiket"
+
+msgid "Maximum File Size"
+msgstr "Saiz Maksimum Fail"
+
+msgid "Maximum Files"
+msgstr "Fail Maksimum"
+
+msgid "Maximum Open Tickets Limit (%s)"
+msgstr "Had Tiket Terbuka Maksimum (%s)"
+
+msgid "Maximum Page size"
+msgstr "Saiz maksimum Halaman"
+
+msgid "Maximum emails required"
+msgstr "E-mel maksimum diperlukan"
+
+msgid "Maximum failed login attempts reached"
+msgstr "Maksimum percubaan gagal log masuk dicapai"
+
+msgid "Maximum open tickets (%1$d) reached for %2$s"
+msgstr "Tiket terbuka maksimum (%1$d) mencapai untu%2$s"
+
+msgid "Maximum open tickets reached for %s."
+msgstr "Tiket terbuka maksimum dihubungi untuk%s."
+
+msgid "Maximum stack depth exceeded"
+msgstr "Kedalaman timbunan maksimum melebihi"
+
+msgid "Me"
+msgstr "Saya"
+
+msgid "Members"
+msgstr "Ahli-ahli"
+
+msgid "Message"
+msgstr "Mesej"
+
+msgid "Message Posted Successfully"
+msgstr "Mesej Berjaya Dihantar"
+
+msgid "Message body"
+msgstr "Badan Mesej"
+
+msgid "Message content"
+msgstr "Kandungan mesej"
+
+msgid "Message content is required"
+msgstr "Kandungan mesej diperlukan"
+
+msgid "Message from the EndUser"
+msgstr "Kiriman dari pengguna akhir"
+
+msgid "Message recipient"
+msgstr "Penerima mesej"
+
+msgid "Message required"
+msgstr "Mesej diperlukan"
+
+msgid "Message shown to user if the input does not match the validator"
+msgstr "Mesej ditunjukkan kepada pengguna jika input tidak sepadan pengesah"
+
+msgid "Message shown to user if the item entered is not in the list"
+msgstr "Mesej ditunjukkan kepada pengguna jika item yang dimasukkan tidak dalam senarai"
+
+msgid "Migrate to osTicket %s"
+msgstr "Berhijrah ke osTicket%s"
+
+msgid "Minimum length"
+msgstr "Panjang minimum"
+
+msgid "Minimum requirements not met!"
+msgstr "Keperluan minimum tidak dipenuhi!"
+
+msgid "Minimum requirements not met! Refer to Release Notes for more information"
+msgstr "Keperluan minimum tidak dipenuhi! Rujuk Lepaskan Nota untuk maklumat lanjut"
+
+msgid "Miscellaneous"
+msgstr "Pelbagai"
+
+msgid "Missing or invalid data"
+msgstr "Data hilang atau tidak sah"
+
+msgid "Mobile Number"
+msgstr "Nombor Telefon"
+
+msgid "More"
+msgstr "Lebih"
+
+msgid "Most Recently Closed"
+msgstr "Baru-baru ini ditutup"
+
+msgid "Most Recently Created"
+msgstr "Baru-baru ini dicipta"
+
+msgid "Most Recently Updated"
+msgstr "Baru-baru ini dikemaskini"
+
+msgid "Most hosts use 'localhost' for local database hostname. Check with your host if localhost fails. Default port set in php.ini is assumed."
+msgstr "Kebanyakan hos menggunakan 'hostempatan' untuk nama hos pangkalan data tempatan. Semak dengan hos anda jika hostempatan gagal. Port lalai ditetapkan dalam php.ini diandaikan."
+
+msgid "Move to folder"
+msgstr "Pindah ke fail"
+
+msgid "Mr. First M. Last Sr."
+msgstr "En. Pertama M. Terakhir Sr."
+
+msgid "Mr. Last"
+msgstr "En. Terakhir"
+
+msgid "Multiselect"
+msgstr "Multi pilih"
+
+msgid "Must be numeric value"
+msgstr "Mesti nilai bernombor"
+
+msgid "Must check at least one permission for the role"
+msgstr "Mesti mendaftar sekurang-kurangnya satu kebenaran untuk peranan"
+
+msgid "My Account Profile"
+msgstr "Profil Akaun Saya"
+
+msgid "My Location"
+msgstr "Lokasi saya"
+
+msgid "My Name"
+msgstr "Nama saya"
+
+msgid "My Profile"
+msgstr "Profil Saya"
+
+msgid "My Signature"
+msgstr "Tandatangan Saya"
+
+msgid "My Tasks"
+msgstr "Tugas saya"
+
+msgid "MySQL Database"
+msgstr "Pangkalan data MySQL"
+
+msgid "MySQL Hostname"
+msgstr "Namahos MySQL"
+
+msgid "MySQL Password"
+msgstr "Kata laluan MySQL"
+
+msgid "MySQL Table Prefix"
+msgstr "Jadual awalan MySQL"
+
+msgid "MySQL Username"
+msgstr "Nama pengguna MySQL"
+
+msgid "MySQL Version"
+msgstr "Versi MySQL"
+
+msgid "MySQL password associated with above user."
+msgstr "Kata laluan MySQL berkaitan dengan pengguna di atas."
+
+msgid "MySQLi extension for PHP"
+msgstr "Sambungan MySQLi untuk PHP"
+
+msgid "Mystery Man"
+msgstr "Lelaki misteri"
+
+msgid "NO FAQs found"
+msgstr "TIADA Soalan Lazim ditemui"
+
+msgid "Name"
+msgstr "Nama"
+
+msgid "Name Expansion"
+msgstr "Pengembangan nama"
+
+msgid "Name Formatting"
+msgstr "Format nama"
+
+msgid "Name already exists"
+msgstr "Nama sudah wujud"
+
+msgid "Name already in use"
+msgstr "Nama sedang digunakan"
+
+msgid "Name and Email"
+msgstr "Nama dan E-mel"
+
+msgid "Name is required"
+msgstr "Nama diperlukan"
+
+msgid "Name is too short. 3 chars minimum"
+msgstr "Nama terlalu pendek. Minimum 3 aksara"
+
+msgid "Name of the database osTicket will use."
+msgstr "Nama pangkalan data osTicket akan guna."
+
+msgid "Name of ticket owner"
+msgstr "Nama pemilik Tiket"
+
+msgid "Name required"
+msgstr "Nama diperlukan"
+
+msgid "Need Help?"
+msgstr "Perlukan Bantuan?"
+
+msgid "Never Purge Logs"
+msgstr "Jangan Sesekali Membersihkan Catatan"
+
+msgid "New Activity Alert"
+msgstr "Berjaga-jaga aktiviti yang baru"
+
+msgid "New Activity Notice"
+msgstr "Notis Aktiviti Baru"
+
+msgid "New Internal Activity Alert"
+msgstr "Amaran Aktiviti Dalaman baru"
+
+msgid "New Internal Note"
+msgstr "Nota Dalaman Baru"
+
+msgid "New Message"
+msgstr "Mesej Baru"
+
+msgid "New Message Alert"
+msgstr "Isyarat mesej baru"
+
+msgid "New Message Auto-response"
+msgstr "Auto-respon mesej baru"
+
+msgid "New Password"
+msgstr "Kata laluan baru"
+
+msgid "New Response"
+msgstr "Tindak Balas Baru"
+
+msgid "New Sequence"
+msgstr "Urutan Baru"
+
+msgid "New Task"
+msgstr "Tambah tugas baru"
+
+msgid "New Task Alert"
+msgstr "Pemberitahuan Tugasan"
+
+msgid "New Ticket"
+msgstr "Tiket baru"
+
+msgid "New Ticket Alert"
+msgstr "Isyarat tiket baru"
+
+msgid "New Ticket Auto-reply"
+msgstr "Auto-balasan Tiket Baru"
+
+msgid "New Ticket Auto-response"
+msgstr "Auto-Respon Tiket Baru"
+
+msgid "New Ticket Notice"
+msgstr "Notis Tiket Baru"
+
+msgid "New Ticket Settings"
+msgstr "Tetapan Tiket Baru"
+
+msgid "New Ticket by Agent"
+msgstr "Tiket Baru oleh Ejen"
+
+msgid "New entries cannot be created unless all <em>required</em> fields have valid data."
+msgstr "Entri baru tidak dapat dicipta melainkan semua medan yang <em>diperlukan</em> mempunyai data yang sah."
+
+msgid "New internal note posted"
+msgstr "Nota dalaman baru yang dihantar"
+
+msgid "New password MUST be different from the current password!"
+msgstr "Kata laluan baru MESTI berbeza daripada kata laluan semasa!"
+
+msgid "New password is required"
+msgstr "Kata laluan baru yang diperlukan"
+
+msgid "New response posted"
+msgstr "Maklum balas baru yang dihantar"
+
+msgid "New ticket options"
+msgstr "Pilihan tiket baru"
+
+msgid "New tickets from the email address will be auto-rejected."
+msgstr "Tiket baru daripada alamat e-mel akan secara automatik ditolak."
+
+msgid "New tickets from the email address will be automatically rejected."
+msgstr "Tiket baru daripada alamat e-mel akan secara automatik ditolak."
+
+msgid "News &amp; Announcements"
+msgstr "Berita &amp; Pengumuman"
+
+msgid "No"
+msgstr "Tidak"
+
+msgid "No API keys found"
+msgstr "Tiada kunci API ditemui"
+
+msgid "No FAQ categories found!"
+msgstr "Tiada kategori Soalan Lazim ditemui!"
+
+msgid "No SLA plans found"
+msgstr "Tiada Pelan SLA dijumpai"
+
+msgid "No agents available for assignment"
+msgstr "Tiada ejen didapati dengan tugasan"
+
+msgid "No agents found!"
+msgstr "Tiada ejen ditemui!"
+
+msgid "No banned emails found!"
+msgstr "Tiada e-mel terlarang ditemui!"
+
+msgid "No banned emails matching the query found!"
+msgstr "Tiada e-mel yang dilarang sepadan dengan kriteria ditemui!"
+
+msgid "No canned responses"
+msgstr "Tiada respon terkumpul"
+
+msgid "No custom lists defined yet &mdash; %s add one %s!"
+msgstr "Tiada senarai biasa ditakrifkan lagi &mdash;%s menambah satu%s!"
+
+msgid "No departments found!"
+msgstr "Tiada jabatan ditemui!"
+
+msgid "No emails found!"
+msgstr "Tiada e-mel dijumpai!"
+
+msgid "No entries have been posted to this thread."
+msgstr "Entri telah diposkan ke thread ini."
+
+msgid "No errors"
+msgstr "Tiada ralat"
+
+msgid "No extra forms defined yet &mdash; %s add one! %s"
+msgstr "Tiada borang tambahan ditakrifkan lagi &mdash;%s menambah satu! %s"
+
+msgid "No fields selected for searching"
+msgstr "Tiada bidang-bidang terpilih untuk mencari"
+
+msgid "No fields set up"
+msgstr "Tiada bidang ditubuhkan"
+
+msgid "No filters found"
+msgstr "Tiada penapis ditemui"
+
+msgid "No help topics found"
+msgstr "Tiada topik bantuan ditemui"
+
+msgid "No limit"
+msgstr "Tiada had"
+
+msgid "No logs found"
+msgstr "Tiada log dijumpai"
+
+msgid "No one (disable Alerts and Notices)"
+msgstr "Tiada sesiapa (melumpuhkan Peringatan dan Notis)"
+
+msgid "No organizations found!"
+msgstr "Tiada organisasi ditemui!"
+
+msgid "No pages found!"
+msgstr "Tiada halaman dijumpai!"
+
+msgid "No plugins installed yet &mdash; %s add one %s!"
+msgstr "Tiada plug masuk dipasang lagi &mdash;%s tambah satu %s!"
+
+msgid "No premade responses found!"
+msgstr "Tiada respon pra-dibuat ditemui!"
+
+msgid "No restrictions"
+msgstr "Tiada sekatan"
+
+msgid "No roles defined yet &mdash; %s add one %s!"
+msgstr "Tiada peranan ditakrifkan lagi &mdash; %s tambah satu %s!"
+
+msgid "No such agent"
+msgstr "Tiada ejen itu"
+
+msgid "No such task"
+msgstr "Tiada tugas seperti"
+
+msgid "No such thread"
+msgstr "Tiada urutan seperti itu"
+
+msgid "No such ticket"
+msgstr "Tiada tiket sedemikian"
+
+msgid "No teams available for assignment"
+msgstr "Tiada pasukan yang ada untuk tugasan"
+
+msgid "No teams found!"
+msgstr "Tiada pasukan dijumpai!"
+
+msgid "No templates found!"
+msgstr "Tiada templat dijumpa!"
+
+msgid "No thanks."
+msgstr "Tidak terima kasih."
+
+msgid "No users found!"
+msgstr "Tiada pengguna dijumpai!"
+
+msgid "No, Cancel"
+msgstr "Tidak, Batal"
+
+msgid "None"
+msgstr "Tiada"
+
+msgid "None (Disable Logger)"
+msgstr "Tiada (Melumpuhkan Pengelog)"
+
+msgid "None: Use PHP mail function"
+msgstr "Tiada: Gunakan fungsi mel PHP"
+
+msgid "Not Equal"
+msgstr "Tidak Sama"
+
+msgid "Not all selected items were updated"
+msgstr "Tidak semua item yang dipilih telah dikemaskini"
+
+msgid "Not currently translated"
+msgstr "Tidak buat masa ini diterjemahkan"
+
+msgid "Not yet registered?"
+msgstr "Belum lagi didaftarkan?"
+
+msgid "Note content is required"
+msgstr "Kandungan nota diperlukan"
+
+msgid "Note details"
+msgstr "Butiran nota"
+
+msgid "Note posted successfully"
+msgstr "Nota berjaya dipaparkan"
+
+msgid "Note title - summary of the note (optional)"
+msgstr "Tajuk nota - ringkasan nota (pilihan)"
+
+msgid "Notes"
+msgstr "Nota"
+
+msgid "Notes (%d)"
+msgstr "Nota (%d)"
+
+msgid "Notes about the canned response."
+msgstr "Nota tentang respon terkumpul."
+
+msgid "Nothing to do! System already upgraded to <b>%s</b> with no pending patches to apply."
+msgstr "Tiada apa-apa yang perlu dilakukan! Sistem telah dinaik taraf kepada<b>%s</b> dengan tiada tampalan yang belum selesai untuk memohon."
+
+msgid "Nothing to do! System already upgraded to the current version"
+msgstr "Tiada apa-apa yang perlu dilakukan! Sistem telah dinaik taraf kepada versi semasa"
+
+msgid "Notice sent to the user."
+msgstr "Notis dihantar kepada pengguna."
+
+msgid "Notice sent to user, if enabled, on new ticket created by an agent on their behalf (e.g phone calls)."
+msgstr "Notis dihantar kepada pengguna, jika diaktifkan, pada tiket baru yang diwujudkan oleh ejen bagi pihak mereka (contohnya panggilan telefon)."
+
+msgid "Number"
+msgstr "Nombor"
+
+msgid "Numeric value required (in hours)"
+msgstr "Nilai angka diperlukan (dalam jam)"
+
+msgid "OK"
+msgstr "Ok"
+
+msgid "Offline"
+msgstr "Talian tutup"
+
+msgid "Offline Page"
+msgstr "Halaman talian tutup"
+
+msgid "Once again, thank you for choosing osTicket as your new customer support platform! "
+msgstr "Sekali lagi, terima kasih kerana memilih osTicket sebagai platform sokongan pelanggan baru anda! "
+
+msgid "Once again, thank you for choosing osTicket."
+msgstr "Sekali lagi, terima kasih kerana memilih osTicket."
+
+msgid "One of my teams"
+msgstr "Salah satu pasukan saya"
+
+msgid "One or more of the %s is in-use and CANNOT be disabled/deleted."
+msgstr "Satu atau lebih daripada%sdalam penggunaan dan TIDAK BOLEH dimatikan / dipadam."
+
+msgid "One user"
+msgid_plural "%d users"
+msgstr[0] "%d pengguna"
+
+msgid "Online"
+msgstr "Dalam talian"
+
+msgid "Only open tickets can be assigned"
+msgstr "Hanya tiket terbuka boleh diberikan"
+
+msgid "Open"
+msgstr "Buka"
+
+msgid "Open Tasks"
+msgstr "Tugas-tugas yang terbuka"
+
+msgid "Open Tickets"
+msgstr "Buka Tiket"
+
+msgid "Open a New Task"
+msgstr "Membuka suatu tugas baru"
+
+msgid "Open a New Ticket"
+msgstr "Membuka Tiket baru"
+
+msgid "Open tickets: %d"
+msgstr "Tiket Terbuka:%d"
+
+msgid "Opened"
+msgstr "Dibuka"
+
+msgid "Optional"
+msgstr "Pilihan"
+
+msgid "Optional internal note (recommended on assignment)"
+msgstr "Pilihan catatan dalaman (disyorkan pada tugasan)"
+
+msgid "Optional reason for deleting %s"
+msgstr "Sebab pilihan untuk memadam%s"
+
+msgid "Optional reason for status change (internal note)"
+msgstr "Sebab pilihan untuk perubahan status (nota dalaman)"
+
+msgid "Optional reason for the assignment"
+msgstr "Sebab tugasan"
+
+msgid "Optional reason for the claim"
+msgstr "Pilihan sebab untuk tuntutan"
+
+msgid "Optional reason for the deletion"
+msgstr "Pilihan sebab penghapusan"
+
+msgid "Optional reason for the transfer"
+msgstr "Pilihan sebab untuk memindahkan"
+
+msgid "Optional response to the above issue."
+msgstr "Tindak balas pilihan kepada isu di atas."
+
+msgid "Optional signature used on outgoing emails."
+msgstr "Tandatangan pilihan digunakan pada e-mel keluar."
+
+msgid "Optionally select a leader for the team"
+msgstr "Pilih pilihan pemimpin pasukan"
+
+msgid "Optionally, choose acceptable file types."
+msgstr "Secara pilihan, pilih jenis fail yang boleh diterima."
+
+msgid "Optionally, enter comma-separated list of additional file types, by extension. (e.g .doc, .pdf)."
+msgstr "Secara pilihan, masukkan senarai dipisah-koma jenis fail tambahan, oleh sambungan. (Cth .doc, .pdf)."
+
+msgid "Optionally, this field can prevent closing a thread until it has valid data."
+msgstr "Secara pilihan, bidang ini boleh menghalang menutup sebuah thread sehingga ia mempunyai data yang sah."
+
+msgid "Options"
+msgstr "Pilihan"
+
+msgid "Order"
+msgstr "Perintah"
+
+msgid "Order required"
+msgstr "Urutan diperlukan"
+
+msgid "Organization"
+msgstr "Organisasi"
+
+msgid "Organization Account Manager"
+msgstr "Pengurus Akaun organisasi"
+
+msgid "Organization Data"
+msgstr "Data Organisasi"
+
+msgid "Organization ID must be specified for import"
+msgstr "ID organisasi mesti dinyatakan untuk import"
+
+msgid "Organization Lookup"
+msgstr "Organisasi Mencari"
+
+msgid "Organization Members"
+msgstr "Ahli-ahli organisasi"
+
+msgid "Organization for %s"
+msgstr "Organisasi untuk %s"
+
+msgid "Organization with the same name already exists"
+msgstr "Organisasi dengan nama yang sama sudah wujud"
+
+msgid "Organizations"
+msgstr "Organisasi"
+
+msgid "Original"
+msgstr "Asal"
+
+msgid "Original Message"
+msgstr "Mesej Asal"
+
+msgid "Original Thread Entry"
+msgstr "Asal benang kemasukan"
+
+msgid "Oscar's A-Team"
+msgstr "Oscar's A-Team"
+
+msgid "Other"
+msgstr "Lain"
+
+msgid "Other Languages"
+msgstr "Bahasa-bahasa lain"
+
+msgid "Other Resources"
+msgstr "Sumber lain"
+
+msgid "Other Variables"
+msgstr "Pembolehubah lain"
+
+msgid "Outgoing Email"
+msgstr "E-mel Keluar"
+
+msgid "Outgoing Email Settings"
+msgstr "Tetapan E-mel Keluar"
+
+msgid "Outgoing response"
+msgstr "Respon keluar"
+
+msgid "Overdue"
+msgstr "Tertunggak"
+
+msgid "Overdue Task Alert"
+msgstr "Lampau tempoh tugas amaran"
+
+msgid "Overdue Tasks"
+msgstr "_Tugas terlewat:"
+
+msgid "Overdue Ticket Alert"
+msgstr "Amaran tiket tertunggak"
+
+msgid "Overlimit Notice"
+msgstr "Notis lebih had"
+
+msgid "PHP Extensions"
+msgstr "Lanjutan PHP"
+
+msgid "PHP Settings"
+msgstr "Tetapan PHP"
+
+msgid "PHP Version"
+msgstr "Versi PHP"
+
+msgid "PNG support is required for Image Captcha"
+msgstr "Sokongan PNG diperlukan untuk Imej Captcha"
+
+msgid "POP mail servers do not support folders"
+msgstr "Server mel POP tidak menyokong fail"
+
+msgid "PS"
+msgstr "PS"
+
+msgid "Padding Character"
+msgstr "Lapisan aksara"
+
+msgid "Page"
+msgstr "Halaman"
+
+msgid "Page Content"
+msgstr "Papar Kandungan Laman"
+
+msgid "Page Not Found"
+msgstr "Halaman Tidak Dijumpai"
+
+msgid "Page body is required"
+msgstr "Badan halaman diperlukan"
+
+msgid "Page information"
+msgstr "Maklumat halaman"
+
+msgid "Page is in-use!"
+msgstr "Page adalah dalam penggunaan!"
+
+msgid "Pages"
+msgstr "Halaman"
+
+msgid "Paper Size"
+msgstr "Saiz Kertas"
+
+msgid "Paper size used when printing tickets to PDF"
+msgstr "Saiz kertas digunakan apabila mencetak tiket ke PDF"
+
+msgid "Parameter count does not match query"
+msgstr "Kiraan Parameter tidak sepadan dengan Pertanyaan"
+
+msgid "Parent"
+msgstr "Orientasi"
+
+msgid "Parent Topic"
+msgstr "Topik utama"
+
+msgid "Parent filter ID required"
+msgstr "ID penapis induk diperlukan"
+
+msgid "Participants: Send new activity notice"
+msgstr "Peserta: Hantar notis aktiviti baru"
+
+msgid "Password"
+msgstr "Kata laluan"
+
+msgid "Password Change"
+msgstr "Perubahan Kata Laluan"
+
+msgid "Password Reset Email"
+msgstr "E-mel Tetap Semula Kata Laluan dihantar ke"
+
+msgid "Password Reset Required"
+msgstr "Set Semula Kata Laluan Diperlukan"
+
+msgid "Password change required to continue"
+msgstr "Tukar kata laluan diperlukan untuk meneruskan"
+
+msgid "Password must be at least 6 characters"
+msgstr "Kata laluan mesti mengandungi sekurang-kurangnya 6 aksara"
+
+msgid "Password required"
+msgstr "Kata laluan diperlukan"
+
+msgid "Password reset is not enabled for your account. Contact your administrator"
+msgstr "Set semula kata laluan tidak dibolehkan untuk akaun anda. Hubungi pentadbir anda"
+
+msgid "Password resets are disabled"
+msgstr "Penetapan semula kata laluan dilumpuhkan"
+
+msgid "Password update failed:"
+msgstr "Maklumat kata laluan gagal:"
+
+msgid "Passwords do not match"
+msgstr "Kata laluan tidak sepadan"
+
+msgid "Patch %s applied successfully"
+msgstr "Tampalan %sdigunakan dengan jayanya"
+
+msgid "Permission Denied. You are not allowed to assign/claim tickets."
+msgstr "Kebenaran Dinafikan. Anda tidak dibenarkan untuk menugaskan / menuntut tiket."
+
+msgid "Permission Denied. You are not allowed to ban emails"
+msgstr "Kebenaran dinafikan. Anda tidak dibenarkan untuk mengharamkan e-mel"
+
+msgid "Permission Denied. You are not allowed to edit tickets"
+msgstr "Kebenaran Dinafikan. Anda tidak dibenarkan untuk mengedit tiket"
+
+msgid "Permission Denied. You are not allowed to flag tickets overdue"
+msgstr "Kebenaran Dinafikan. Anda tidak dibenarkan untuk bendera tiket tertunggak"
+
+msgid "Permission Denied. You are not allowed to remove emails from banlist."
+msgstr "Kebenaran Dinafikan. Anda tidak dibenarkan untuk mengeluarkan e-mel dari senarai larangan."
+
+msgid "Permission denied"
+msgstr "Tiada kebenaran"
+
+msgid "Permissions"
+msgstr "&Keizinan"
+
+msgid "Personal name"
+msgstr "Nama peribadi"
+
+msgid "Phone"
+msgstr "Telefon"
+
+msgid "Phone Number"
+msgstr "Nombor Telefon"
+
+msgid "Phone number of ticket owner"
+msgstr "Nombor telefon pemilik Tiket"
+
+msgid "Phone number | ext"
+msgstr "Nombor Telefon | ext"
+
+msgid "Placeholder"
+msgstr "Pemegang tempat"
+
+msgid "Please Confirm"
+msgstr "Sila sahkan"
+
+msgid "Please Confirm Email Address Page"
+msgstr "Sila Sahkan Alamat E-mel Halaman"
+
+msgid "Please Wait!"
+msgstr "Sila Tunggu!"
+
+msgid "Please change permission of config file (%1$s) to remove write access. e.g <i>chmod 644 %2$s</i>"
+msgstr "Sila tukar kebenaran fail config (%1$s) untuk menghapuskan akses tulis. e.g <i>chmod 644%2$s</i>"
+
+msgid "Please confirm to continue."
+msgstr "Sila sahkan untuk teruskan."
+
+msgid "Please consider turning off register globals if possible"
+msgstr "Sila pertimbangkan mematikan global daftar jika boleh"
+
+msgid "Please don't cancel or close the browser. Any errors at this stage will be fatal."
+msgstr "Sila tidak membatalkan atau menutup pelayar. Sebarang kesilapan pada peringkat ini akan menjadi teruk."
+
+msgid "Please enter your username or email"
+msgstr "Sila masukkan nama pengguna atau e-mel anda"
+
+msgid "Please fill in the form below to open a new ticket."
+msgstr "Sila isi borang di bawah untuk membuka tiket baru."
+
+msgid "Please fill out the information below to continue your osTicket installation. All fields are required."
+msgstr "Sila isi maklumat di bawah untuk meneruskan pemasangan osTicket anda. Semua bidang diperlukan."
+
+msgid "Please follow the instructions below to give read and write access to the web server user."
+msgstr "Sila ikut arahan di bawah untuk memberikan membaca dan menulis akses kepada pengguna web server."
+
+msgid "Please make at least {0} selections. {1} checked so far."
+msgstr "Sila buat sekurang-kurangnya {0} pilihan. {1} disemak setakat ini."
+
+msgid "Please note that non-base variables depend on the context of use. Visit osTicket Wiki for up to date documentation."
+msgstr "Sila ambil perhatian bahawa pembolehubah bukan asas bergantung kepada konteks penggunaan. Lawati osTiket Wiki untuk sebarng dokumentasi."
+
+msgid "Please note that updates will be reflected system-wide."
+msgstr "Sila ambil perhatian bahawa kemas kini akan mencerminkan seluruh sistem."
+
+msgid "Please note the error(s), if any, when %1$s seeking help %2$s."
+msgstr "Sila ambil perhatian ralat (s), jika ada, apabila%1$smencari bantuan %2$s."
+
+msgid "Please provide your email address and a ticket number."
+msgstr "Sila berikan alamat e-mel dan nombor tiket anda."
+
+msgid "Please re-enter the text again"
+msgstr "Sila masukkan lagi semula teks"
+
+msgid "Please refer to %s for more information about changes and/or new features."
+msgstr "Sila rujuk kepada %s untuk maklumat lebih lanjut mengenai perubahan dan/atau ciri-ciri baru."
+
+msgid "Please refer to the %1$s Upgrade Guide %2$s for more information."
+msgstr "Sila rujuk kepada%1$s Panduan naik taraf%2$suntuk maklumat lanjut."
+
+msgid "Please remove {0} selection(s)."
+msgstr "Sila buang {0} pilihan (s)."
+
+msgid "Please rename config file include/%s to include/ost-config.php to avoid possible conflicts"
+msgstr "Sila namakan semula fail konfig include/%s kepada include/ost-config.php untuk mengelakkan konflik yang mungkin berlaku"
+
+msgid "Please wait... it will take a second!"
+msgstr "Sila tunggu... ia akan mengambil beberapa saat!"
+
+msgid "Please wait... while we install your new support ticket system!"
+msgstr "Sila tunggu... sementara kami memasang sistem tiket sokongan baru anda!"
+
+msgid "Please wait... while we upgrade your osTicket installation!"
+msgstr "Sila tunggu... sementara kami menaik taraf pemasangan osTicket anda!"
+
+msgid "Plugin Name"
+msgstr "Nama plug masuk"
+
+msgid "Plugins"
+msgstr "Plug masuk"
+
+msgid "Plural Name"
+msgstr "Nama majmuk"
+
+msgid "Port Number"
+msgstr "Nombor Port"
+
+msgid "Port required"
+msgstr "Port diperlukan"
+
+msgid "Post Internal Note"
+msgstr "Hantar Nota Dalaman"
+
+msgid "Post Note"
+msgstr "Siarkan nota"
+
+msgid "Post Reply"
+msgstr "Hantar Balasan"
+
+msgid "Post Update"
+msgstr "Kirim"
+
+msgid "Post a Reply"
+msgstr "Hantar Balasan"
+
+msgid "Post-Install Setup"
+msgstr "Persediaan Pascapemasangan"
+
+msgid "Post-upgrade"
+msgstr "Pascanaiktaraf"
+
+msgid "Poster"
+msgstr "Poster"
+
+msgid "Powered by"
+msgstr "dijana oleh"
+
+msgid "Preferences"
+msgstr "Keutamaan"
+
+msgid "Preferred Language"
+msgstr "Bahasa Pilihan"
+
+msgid "Preferred Locale"
+msgstr "Pilihan tempatan"
+
+msgid "Prefix already in-use"
+msgstr "Awalan sudah dalam penggunaan"
+
+msgid "Premade"
+msgstr "Dibuat semula"
+
+msgid "Premade Replies"
+msgstr "Balasan Pra-Dibuat"
+
+msgid "Prerequisites"
+msgstr "Prasyarat"
+
+msgid "Preview Task"
+msgstr "Tugas pratonton"
+
+msgid "Preview Ticket"
+msgstr "Pratonton Tiket"
+
+msgid "Primary Contacts"
+msgstr "Kenalan Utama"
+
+msgid "Primary Department"
+msgstr "Jabatan Utama"
+
+msgid "Primary Language"
+msgstr "Bahasa utama"
+
+msgid "Primary Role"
+msgstr "Peranan utama"
+
+msgid "Primary contacts see all tickets"
+msgstr "Kenalan yang utama melihat semua Tiket"
+
+msgid "Print"
+msgstr "Cetak"
+
+msgid "Print <b>Internal</b> Notes/Comments"
+msgstr "Cetak <b>Dalaman</b> Nota/Komen"
+
+msgid "Print Notes"
+msgstr "Cetak Nota"
+
+msgid "Priority"
+msgstr "Keutamaan"
+
+msgid "Priority Level"
+msgstr "Tahap Keutamaan"
+
+msgid "Private"
+msgstr "Peribadi"
+
+msgid "Private — Only agents can register users"
+msgstr "Swasta - Hanya agen boleh mendaftar pengguna"
+
+msgid "Private/Internal"
+msgstr "Peribadi/Dalaman"
+
+msgid "Profile"
+msgstr "Profil"
+
+msgid "Profile preferences and settings"
+msgstr "Pilihan Profail dan seting"
+
+msgid "Profile update error."
+msgstr "Ralat Kemaskini Profillibpurple/request.h"
+
+msgid "Profile updated successfully"
+msgstr "Profil berjaya dikemaskini"
+
+msgid "Prompt"
+msgstr "Tepat"
+
+msgid "Properties"
+msgstr "Hartanah"
+
+msgid "Public"
+msgstr "Awam"
+
+msgid "Public URL"
+msgstr "URL Awam"
+
+msgid "Public — Anyone can register"
+msgstr "Awam - Sesiapa sahaja boleh mendaftar"
+
+msgid "Published"
+msgstr "Diterbitkan"
+
+msgid "Purge Logs"
+msgstr "Pembersihan log"
+
+msgid "Query argument is required"
+msgstr "Hujah Pertanyaan diperlukan"
+
+msgid "Query returned 0 results."
+msgstr "Pertanyaan mengembalikan 0 keputusan."
+
+msgid "Query token not found"
+msgstr "Pertanyaan tanda tidak dijumpai"
+
+msgid "QuerySet is read-only"
+msgstr "Pertanyaan Set adalah baca sahaja"
+
+msgid "Question"
+msgstr "Soalan"
+
+msgid "Question already exists"
+msgstr "Soalan telah wujud"
+
+msgid "Question required"
+msgstr "Soalan diperlukan"
+
+msgid "Random"
+msgstr "Rawak"
+
+msgid "Raw Email Headers"
+msgstr "Pengepala emel"
+
+msgid "Re-enter your username or email"
+msgstr "Masukkan semula nama pengguna atau emel anda"
+
+msgid "Reason for editing the task (optional)"
+msgstr "Sebab untuk mengedit tugas (pilihan)"
+
+msgid "Reassign"
+msgstr "Menyerahhakkan semula"
+
+msgid "Received From: %1$s <%2$s>"
+msgstr "Diterima daripada: s $ %1 <%2$s>"
+
+msgid "Recipient"
+msgstr "Penerima"
+
+msgid "Recipients"
+msgstr "Penerima"
+
+msgid "Recommended"
+msgstr "Disyorkan"
+
+msgid "Refer to %1$s Upgrade Guide %2$s for the latest tips"
+msgstr "Rujuk kepada %1$s Panduak Naik Taraf %2$s untuk petua terkini"
+
+msgid "Refer to the %s Installation Guide %s on the wiki for more information."
+msgstr "Rujuk kepada %s Panduan Pemasangan %s dalam wiki ini untuk maklumat lanjut."
+
+msgid "Refresh"
+msgstr "Menyegarkan"
+
+msgid "Refresh the current page to restore and continue your draft."
+msgstr "Me-refresh halaman semasa untuk memulihkan dan terus Draf anda."
+
+msgid "Regex compile error: (#%s)"
+msgstr "Ralat menyusun regex: (#%s)"
+
+msgid "Register"
+msgstr "Daftar"
+
+msgid "Register: %s"
+msgstr "Daftar: %s"
+
+msgid "Registered"
+msgstr "Berdaftar"
+
+msgid "Registration Method"
+msgstr "Kaedah Pendaftaran"
+
+msgid "Registration Required"
+msgstr "Pendaftaran Diperlukan"
+
+msgid "Regular Expression"
+msgstr "Ungkapan Biasa"
+
+msgid "Reject Ticket"
+msgstr "Tolak Tiket"
+
+msgid "Related Resources"
+msgstr "Sumber berkaitan"
+
+msgid "Related Tickets"
+msgstr "Tiket Berkaitan"
+
+msgid "Relative Time"
+msgstr "Masa relatif"
+
+msgid "Release (unassign) Ticket"
+msgstr "Keluarkan (tidak ditetapkan) Tiket"
+
+msgid "Release Notes"
+msgstr "Nota keluaran"
+
+msgid "Relevance"
+msgstr "Relevan"
+
+msgid "Reload"
+msgstr "Muat Semula"
+
+msgid "Remember to back up your osTicket database"
+msgstr "Ingat untuk membuat sandaran pangkalan data osTicket anda"
+
+msgid "Remove"
+msgstr "Mengeluarkan"
+
+msgid "Remove Existing Data?"
+msgstr "Keluarkan Data Sedia Ada?"
+
+msgid "Remove all data entered for <u> %s </u>?"
+msgstr "Buang semua data yang dimasukkan untuk <u> %s </u>?"
+
+msgid "Rename file <b>include/settings.php</b> to <b>include/ost-config.php</b> and click continue below."
+msgstr "Namakan semula fail<b>include/settings.php</b> kepada <b>include/ost-config.php</b> dan klik teruskan di bawah."
+
+msgid "Rename the sample file <b>include/ost-sampleconfig.php</b> to <b>ost-config.php</b> and click continue below."
+msgstr "Namakan semula fail sampel <b>include/ost-sampleconfig.php</b> kepada <b>ost-config.php</b> dan klik teruskan di bawah."
+
+msgid "Renew"
+msgstr "memperbaharui"
+
+msgid "Reopen"
+msgstr "Buka semula"
+
+msgid "Reopen Status"
+msgstr "Buka Semula Status"
+
+msgid "Reopen Task #%s"
+msgstr "Buka semula tugas #%s"
+
+msgid "Reopened"
+msgstr "Dibuka semula"
+
+msgid "Reopened by <b>{somebody}</b> {timestamp}"
+msgstr "Dibuka semula oleh <b>{seseorang}</b> {Cap masa}"
+
+msgid "Reply"
+msgstr "Balas"
+
+msgid "Reply Separator Tag"
+msgstr "Balas pemisah tag"
+
+msgid "Reply posted successfully"
+msgstr "Jawapan dikirim berjaya"
+
+msgid "Reply separator is required to strip quoted reply."
+msgstr "Pemisah balasan diperlukan untuk jalur balasan dipetik."
+
+msgid "Reply-To Email"
+msgstr "Jawapan-kepada e-mel"
+
+msgid "Reply-To Name"
+msgstr "Balas-Untuk Nama"
+
+msgid "Report timeframe"
+msgstr "Laporan tempoh masa"
+
+msgid "Request failed - retry again!"
+msgstr "Permintaan gagal - cuba lagi!"
+
+msgid "Require Client Login"
+msgstr "Memerlukan Login Pelanggan"
+
+msgid "Require email verification on \"Check Ticket Status\" page"
+msgstr "Memerlukan pengesahan e-mel pada halaman \"Semak Status Tiket\""
+
+msgid "Require entry to close a thread"
+msgstr "Memerlukan penyertaan untuk menutup sebuah thread"
+
+msgid "Require password change at next login"
+msgstr "Menukar kata laluan pada log masuk seterusnya memerlukan"
+
+msgid "Require password change on login"
+msgstr "Memerlukan perubahan kata laluan pada log masuk"
+
+msgid "Require registration and login to create tickets"
+msgstr "Perlukan pendaftaran dan log masuk untuk mencipta tiket"
+
+msgid "Required"
+msgstr "Diperlukan"
+
+msgid "Required for Agents"
+msgstr "Diperlukan untuk Ejen"
+
+msgid "Required for EndUsers"
+msgstr "Diperlukan untuk PenggunaAkhir"
+
+msgid "Required for mail fetching"
+msgstr "Diperlukan semasa mengambil mel"
+
+msgid "Required to close a thread"
+msgstr "Diperlukan untuk menutup sebuah thread"
+
+msgid "Required to close ticket"
+msgstr "Diperlukan untuk menutup Tiket"
+
+msgid "Resend"
+msgstr "Hantar semula"
+
+msgid "Resend Entry"
+msgstr "Menghantar penyertaan"
+
+msgid "Resent"
+msgstr "Membenci"
+
+msgid "Reset"
+msgstr "Menetapkan semula"
+
+msgid "Reset Access"
+msgstr "Set semula akses"
+
+msgid "Reset Agent Permissions"
+msgstr "Reset Agent Kebenaran"
+
+msgid "Reset Changes"
+msgstr "Menetapkan Semula Perubahan"
+
+msgid "Reset Permissions"
+msgstr "Set semula keizinan"
+
+msgid "Reset Token Expiration"
+msgstr "Tetapkan semula Token Tamat Tempoh"
+
+msgid "Reset link used by the password reset feature"
+msgstr "Menetapkan semula pautan yang digunakan oleh ciri set semula kata laluan"
+
+msgid "Response"
+msgstr "Balasan"
+
+msgid "Response Time"
+msgstr "Masa Tindak Balas"
+
+msgid "Response content is required"
+msgstr "Kandungan tindak balas diperlukan"
+
+msgid "Response required"
+msgstr "Balasan diperlukan"
+
+msgid "Response text is required"
+msgstr "Teks jawapan diperlukan"
+
+msgid "Response/Reply Template"
+msgstr "Templat Respon/Balasan"
+
+msgid "Restore your previous version from backup and try again or %1$s seek help %2$s."
+msgstr "Simpan semula versi sebelumnya dari sandaran dan cuba lagi atau%1$smendapatkan bantuan%2$s."
+
+msgid "Restrict by File Type"
+msgstr "Hadkan mengikut jenis fail"
+
+msgid "Retype Password"
+msgstr "Taip semula kata laluan"
+
+msgid "Retype admin's password. Must match."
+msgstr "Taip semula kata laluan admin. Mesti sepadan."
+
+msgid "Role"
+msgstr "Peranan"
+
+msgid "Role for primary department is required"
+msgstr "Peranan untuk jabatan utama diperlukan"
+
+msgid "Role updated successfully"
+msgstr "Peranan yang berjaya dikemas kini"
+
+msgid "Roles"
+msgstr "Peranan"
+
+msgid "Roles are used to define agents' permissions"
+msgstr "Peranan digunakan untuk menentukan kebenaran ejen"
+
+msgid "Rules"
+msgstr "Peraturan"
+
+msgid "Rules Matching Criteria"
+msgstr "Peraturan pemadanan kriteria"
+
+msgid "Rules are applied based on the criteria."
+msgstr "Peraturan digunakan berdasarkan kriteria."
+
+msgid "SLA"
+msgstr "SLA"
+
+msgid "SLA Plan"
+msgstr "Rancangan SLA"
+
+msgid "SLA can be overridden on ticket transfer or help topic change"
+msgstr "SLA boleh diatasi pada pemindahan tiket atau bantuan perubahan topik"
+
+msgid "SMTP"
+msgstr "SMTP"
+
+msgid "SMTP Settings"
+msgstr "Tetapan SMTP"
+
+msgid "SQL errors"
+msgstr "Ralat SQL"
+
+msgid "SYSTEM"
+msgstr "SISTEM"
+
+msgid "SYSTEM (Auto Assignment)"
+msgstr "SISTEM (Auto Tugasan)"
+
+msgid "SYSTEM (Canned Reply)"
+msgstr "SISTEM (Balasan Terkumpul)"
+
+msgid "SYSTEM BAN LIST filter is <b>DISABLED</b>"
+msgstr "Penapis SENARAI LARANGAN SISTEM <b>DILUMPUHKAN</b>"
+
+msgid "Save"
+msgstr "Simpan"
+
+msgid "Save Changes"
+msgstr "Simpan Perubahan"
+
+msgid "Save and Resend"
+msgstr "Simpan dan hantar"
+
+msgid "Saving"
+msgstr "Menyimpan"
+
+msgid "Schema"
+msgstr "Skema"
+
+msgid "Schema Signature"
+msgstr "Tandatangan Skema"
+
+msgid "Search"
+msgstr "Carian"
+
+msgid "Search Results"
+msgstr "Keputusan Carian"
+
+msgid "Search by email, phone or name"
+msgstr "Cari melalui e-mel, telefon atau nama"
+
+msgid "Search existing organizations or add a new one."
+msgstr "Cari organisasi yang sedia ada atau tambah yang baru."
+
+msgid "Search existing users or add a new user."
+msgstr "Cari pengguna sedia ada atau tambah pengguna baru."
+
+msgid "Search existing users."
+msgstr "Cari pengguna sedia ada."
+
+msgid "Search items"
+msgstr "Cari item"
+
+msgid "Search our knowledge base"
+msgstr "label for a button used to navigate to the next page"
+
+msgid "Secondary Languages"
+msgstr "Bahasa kedua"
+
+msgid "Section Break"
+msgstr "Seksyen rehat"
+
+msgid "Security Alerts"
+msgstr "Amaran keselamatan"
+
+msgid "See all tickets in search results, regardless of access"
+msgstr "Lihat semua tiket dalam hasil carian, tanpa mengira akses"
+
+msgid "Select"
+msgstr "Pilih"
+
+msgid "Select Action"
+msgstr "Pilih Tindakan"
+
+msgid "Select Agent"
+msgstr "Pilih ejen"
+
+msgid "Select Contacts"
+msgstr "Pilih Kenalan"
+
+msgid "Select Default Department"
+msgstr "Pilih Jabatan Lalai"
+
+msgid "Select Default Email Template Set"
+msgstr "Pilih Set Templat Email lalai"
+
+msgid "Select Department"
+msgstr "Pilih Jabatan"
+
+msgid "Select FAQ Category"
+msgstr "Pilih Kategori FAQ"
+
+msgid "Select FROM Email"
+msgstr "Pilih DARI E-mel"
+
+msgid "Select Help Topic"
+msgstr "Pilih Topik Bantuan"
+
+msgid "Select Landing Page"
+msgstr "Pilih Halaman Utama"
+
+msgid "Select Offline Page"
+msgstr "Pilih Halaman Luar Talian"
+
+msgid "Select One"
+msgstr "Pilih Satu"
+
+msgid "Select Organization"
+msgstr "Pilih organisasi"
+
+msgid "Select Page Type"
+msgstr "Pilih Jenis Halaman"
+
+msgid "Select Print Paper Size"
+msgstr "Pilih Saiz Cetakan Kertas"
+
+msgid "Select Role"
+msgstr "Pilih peranan"
+
+msgid "Select Source"
+msgstr "Pilih Sumber"
+
+msgid "Select Storage Backend"
+msgstr "Pilih Backend Menyimpan"
+
+msgid "Select Team"
+msgstr "Pilih pasukan"
+
+msgid "Select Thank-You Page"
+msgstr "Pilih Halaman Terima-kasih"
+
+msgid "Select User"
+msgstr "Pilih pengguna"
+
+msgid "Select a Channel"
+msgstr "Pilih Saluran"
+
+msgid "Select a Default"
+msgstr "Pilih Lalai"
+
+msgid "Select a Help Topic"
+msgstr "Pilih Topik Bantuan"
+
+msgid "Select a Language"
+msgstr "Pilih bahasa"
+
+msgid "Select a Team"
+msgstr "Pilih pasukan"
+
+msgid "Select a canned response"
+msgstr "Pilih respon terkumpul"
+
+msgid "Select a department"
+msgstr "Pilih Jabatan"
+
+msgid "Select a valid SLA"
+msgstr "Pilih SLA yang sah"
+
+msgid "Select a valid role"
+msgstr "Pilih peranan yang sah"
+
+msgid "Select a value from the list"
+msgstr "Pilih nilai dari senarai"
+
+msgid "Select an Action"
+msgstr "Pilih satu tindakan"
+
+msgid "Select an Agent"
+msgstr "Pilih Agen"
+
+msgid "Select an Agent OR a Team"
+msgstr "Pilih Ejen ATAU Pasukan"
+
+msgid "Select an agent or team from the list"
+msgstr "Pilih ejen atau pasukan dari senarai"
+
+msgid "Select from email address"
+msgstr "Pilih dari alamat e-mel"
+
+msgid "Select protocol"
+msgstr "Pilih protokol"
+
+msgid "Select recipient(s)"
+msgstr "Pilih penerima(s)"
+
+msgid "Selected date is earlier than permitted"
+msgstr "Tarikh yang dipilih adalah lebih awal daripada yang dibenarkan"
+
+msgid "Selected date is later than permitted"
+msgstr "Tarikh yang dipilih kemudiannya daripada yang dibenarkan"
+
+msgid "Selection required"
+msgstr "Pemilihan diperlukan"
+
+msgid "Send Activation Email"
+msgstr "Hantar Pengaktifan Email"
+
+msgid "Send Email"
+msgstr "Hantar E-mel"
+
+msgid "Send Message"
+msgstr "Hantar Mesej"
+
+msgid "Send Password Reset Email"
+msgstr "Hantar E-mel Tetapan Semula Kata Laluan"
+
+msgid "Send a welcome email with login information"
+msgstr "Menghantar e-mel yang dialu-alukan dengan maklumat login"
+
+msgid "Send account activation email to %s."
+msgstr "Hantar e-mel pengaktifan akaun kepada %s."
+
+msgid "Send an Email"
+msgstr "Hantar E-mel"
+
+msgid "Send the agent a password reset email"
+msgstr "Menghantar ejen kata laluan set semula e-mel"
+
+msgid "Sequence"
+msgstr "Urutan"
+
+msgid "Server Information"
+msgstr "Maklumat server"
+
+msgid "Server configuration error"
+msgstr "Ralat konfigurasi pelayan"
+
+msgid "Service Level Agreement"
+msgstr "Perjanjian Tahap Perkhidmatan"
+
+msgid "Service Level Agreements"
+msgstr "Perjanjian Tahap Perkhidmatan"
+
+msgid "Service Time"
+msgstr "Masa perkhidmatan"
+
+msgid "Services"
+msgstr "Servis"
+
+msgid "Session timed out due to inactivity"
+msgstr "Sesi tamat masa kerana tidak aktif"
+
+msgid "Set"
+msgstr "Set"
+
+msgid "Set Agent Password"
+msgstr "Set Kata kunci Agen"
+
+msgid "Set Department"
+msgstr "Set Jabatan"
+
+msgid "Set Help Topic"
+msgstr "Menetapkan Topik Pertolongan"
+
+msgid "Set Password"
+msgstr "Setkan & Kata Laluan..."
+
+msgid "Set Priority"
+msgstr "Pilih Keutamaan"
+
+msgid "Set SLA Plan"
+msgstr "Set SLA Plan"
+
+msgid "Set Ticket Status"
+msgstr "Menetapkan Status Ticket"
+
+msgid "Setting default timezone is highly recommended"
+msgstr "Tetapkan zon masa lalai amat disyorkan"
+
+msgid "Settings"
+msgstr "Tetapan"
+
+msgid "Short Answer"
+msgstr "Jawapan Pendek"
+
+msgid "Short descriptive name."
+msgstr "Nama deskriptif pendek."
+
+msgid "Show Avatars"
+msgstr "Tunjukkan Avatar"
+
+msgid "Show Avatars on thread view."
+msgstr "Menunjukkan avatar pada paparan benang."
+
+msgid "Show Images"
+msgstr "Tunjukkan imej"
+
+msgid "Show all tickets"
+msgstr "Tunjukkan semua tiket"
+
+msgid "Show date/time relative to user's timezone"
+msgstr "Tunjukkan tarikh / masa yang berkaitan dengan zon waktu pengguna"
+
+msgid "Show time selection with date picker"
+msgstr "Papar pilihan masa dengan pemilih tarikh"
+
+msgid "Showing"
+msgstr "Menunjukkan"
+
+msgid "Sign In"
+msgstr "Log masuk"
+
+msgid "Sign Out"
+msgstr "Log Keluar"
+
+msgid "Sign-In Page"
+msgstr "Halaman Daftar Masuk"
+
+msgid "Sign-in Login Banner"
+msgstr "Banner masuk Login"
+
+msgid "Signature"
+msgstr "Tandatangan"
+
+msgid "Signature is made available as a choice, on ticket reply."
+msgstr "Tandatangan yang tersedia sebagai pilihan, pada balasan tiket."
+
+msgid "Site Pages"
+msgstr "Tapak halaman"
+
+msgid "Size"
+msgstr "Saiz"
+
+msgid "Size and maximum uploads setting mainly apply to web tickets."
+msgstr "Saiz dan maksimum muat naik tetapan terutamanya digunakan untuk tiket web."
+
+msgid "Small"
+msgstr "Kecil"
+
+msgid "Solution"
+msgstr "Penyelesaian"
+
+msgid "Someone else could be working on the same ticket."
+msgstr "Orang lain boleh bekerja atas Tiket yang sama."
+
+msgid "Something went wrong"
+msgstr "Sesuatu tidak kena"
+
+msgid "Sort"
+msgstr "Isih"
+
+msgid "Sort Order"
+msgstr "Aturan susunan"
+
+msgid "Sort the forms on this ticket by click and dragging on them. Use the box below the forms list to add new forms to the ticket."
+msgstr "Susun bentuk-bentuk pada tiket ini dengan klik dan mengheret kepada mereka. Gunakan kotak di bawah senarai bentuk untuk menambah bentuk baru untuk tiket."
+
+msgid "Sorting Mode"
+msgstr "Mod Menyusun"
+
+msgid "Source"
+msgstr "Sumber"
+
+msgid "Space Used"
+msgstr "Ruang Yang Digunakan"
+
+msgid "Space for Attachments"
+msgstr "Ruang untuk Lampiran"
+
+msgid "Staff Control Panel"
+msgstr "Panel Kawalan Kakitangan"
+
+msgid "Stale Tasks"
+msgstr "Guankan tugas"
+
+msgid "Start Upgrade Now"
+msgstr "Mula Naik Taraf Sekarang"
+
+msgid "Start writing your response here. Use canned responses from the drop-down above"
+msgstr "Mula menulis respon anda di sini. Gunakan respon terkumpul daripada jatuh-bawah di atas"
+
+msgid "Start writing your update here."
+msgstr "Mula menulis dikemaskinikan di sini."
+
+msgid "Starts With"
+msgstr "Bermula Dengan"
+
+msgid "State"
+msgstr "Negeri"
+
+msgid "State name (e.g. open or closed)"
+msgstr "Nama Negeri (contoh: terbuka atau tertutup)"
+
+msgid "Statistics"
+msgstr "Statistik"
+
+msgid "Statistics of tickets organized by department, help topic, and agent."
+msgstr "Statistik tiket anjuran jabatan, topik bantuan, dan ejen."
+
+msgid "Stats"
+msgstr "Stats"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Status Changed"
+msgstr "Status Berubah"
+
+msgid "Status and Settings"
+msgstr "Status dan seting"
+
+msgid "Status changed to %s"
+msgstr "Status ditukar ke %s"
+
+msgid "Status label"
+msgstr "Label kedudukan"
+
+msgid "Status selection required"
+msgstr "Pemilihan status diperlukan"
+
+msgid "Stay up to date"
+msgstr "Kekal terkini"
+
+msgid "Still busy... smile #"
+msgstr "Masih sibuk... senyum #"
+
+msgid "Stock Templates"
+msgstr "Templat saham"
+
+msgid "Store Attachments"
+msgstr "Lampiran Stor"
+
+msgid "Strip Quoted Reply"
+msgstr "Balasan Petikan Jalur"
+
+msgid "Subject"
+msgstr "Subjek"
+
+msgid "Subject required"
+msgstr "Subjek diperlukan"
+
+msgid "Subject, if any"
+msgstr "Subjek, jika ada"
+
+msgid "Submit"
+msgstr "Hantar"
+
+msgid "Submitter of the thread item"
+msgstr "Penghantar barang benang"
+
+msgid "Submitter: Send receipt confirmation"
+msgstr "Penghantar: Hantar pengesahan penerimaan"
+
+msgid "Successfully activated %s"
+msgstr "Berjaya diaktifkan %s"
+
+msgid "Successfully added %s"
+msgstr "Berjaya ditambah %s"
+
+msgid "Successfully added %s."
+msgstr "Berjaya menambah %s."
+
+msgid "Successfully changed status of %1$s to %2$s"
+msgstr "Berjaya menukar status %1$s s ke%2$s"
+
+msgid "Successfully deleted %s."
+msgstr "Berjaya dipadamkan %s."
+
+msgid "Successfully disabled %s"
+msgstr "Berjaya dilumpuhkan %s"
+
+msgid "Successfully enabled %s"
+msgstr "Berjaya mengaktifkan%s"
+
+msgid "Successfully imported %1$d %2$s"
+msgstr "Berjaya diimport%1$d%2$s"
+
+msgid "Successfully installed %s"
+msgstr "Berjaya dipasang %s"
+
+msgid "Successfully made %s PRIVATE"
+msgstr "Berjaya membuat%s PERIBADI"
+
+msgid "Successfully made %s PUBLIC"
+msgstr "Berjaya membuat%s AWAM"
+
+msgid "Successfully managed selected end users"
+msgstr "Berjaya menguruskan pengguna akhir yang dipilih"
+
+msgid "Successfully managed selected organizations"
+msgstr "Berjaya menguruskan organisasi terpilih"
+
+msgid "Successfully published %s"
+msgstr "Berjaya diterbitkan%s"
+
+msgid "Successfully removed %s."
+msgstr "Berjaya dibuang %s"
+
+msgid "Successfully set sorting configuration"
+msgstr "Berjaya menetapkan menyusun konfigurasi"
+
+msgid "Successfully unpublished %s"
+msgstr "Berjaya tidak diterbitkan%s"
+
+msgid "Successfully updated %s"
+msgstr "Berjaya dikemaskini %s"
+
+msgid "Successfully updated %s."
+msgstr "Berjaya mengemas kini %s."
+
+msgid "Summary of the category."
+msgstr "Ringkasan kategori."
+
+msgid "Support Center"
+msgstr "Pusat Sokongan"
+
+msgid "Support Center Home"
+msgstr "Rumah pusat sokongan"
+
+msgid "Support Ticket System"
+msgstr "Sistem tiket sokongan"
+
+msgid "Support Ticket System Offline"
+msgstr "Sokongan Tiket Sistem tutup talian"
+
+msgid "Support ticket request created"
+msgstr "Permintaan tiket sokongan dicipta"
+
+msgid "Supported Variables"
+msgstr "Pembolehubah yang disokong"
+
+msgid "Syntax error, malformed JSON"
+msgstr "Ralat sintaks, JSON cacat"
+
+msgid "System"
+msgstr "Sistem"
+
+msgid "System Alerts"
+msgstr "Amaran sistem"
+
+msgid "System Default"
+msgstr "Sistem Lalai"
+
+msgid "System Default Backdrop"
+msgstr "Latar belakang lalai sistem"
+
+msgid "System Default Logo"
+msgstr "Logo Sistem Lalai"
+
+msgid "System Emails"
+msgstr "E-mel Sistem"
+
+msgid "System Errors"
+msgstr "Kesilapan sistem"
+
+msgid "System Languages"
+msgstr "Sistem Bahasa"
+
+msgid "System Logs"
+msgstr "Log sistem"
+
+msgid "System Management Templates"
+msgstr "Templat sistem pengurusan"
+
+msgid "System Offline"
+msgstr "Sistem Offline"
+
+msgid "System Settings"
+msgstr "Tetapan Sistem"
+
+msgid "System Settings and Preferences"
+msgstr "Tetapan dan Pilihan Sistem"
+
+msgid "System admin email is required"
+msgstr "E-mel admin sistem diperlukan"
+
+msgid "System ban list is empty."
+msgstr "Senarai sistem larangan kosong."
+
+msgid "System default department cannot be private"
+msgstr "Jabatan lalai sistem tidak boleh bersifat peribadi"
+
+msgid "System is set to offline mode"
+msgstr "Sistem ditetapkan ke mod luar talian"
+
+msgid "System upgrade is pending"
+msgstr "Sistem naik taraf sedang dinantikan"
+
+msgid "System-wide default ticket settings and options."
+msgstr "Seluruh sistem lalai tetapan dan pilihan tiket."
+
+msgid "Table prefix required"
+msgstr "Awalan jadual diperlukan"
+
+msgid "Target"
+msgstr "Sasaran"
+
+msgid "Target Channel"
+msgstr "Saluran sasaran"
+
+msgid "Target required"
+msgstr "Target diperlukan"
+
+msgid "Task"
+msgstr "Tugas"
+
+msgid "Task #%1$s deleted by %2$s"
+msgstr "S $ #%1 tugas dihapuskan oleh %2$s"
+
+msgid "Task #%s"
+msgstr "Tugasan #%s"
+
+msgid "Task #%s deleted"
+msgstr "Tugasan #%s dihapuskan"
+
+msgid "Task #%s: %s"
+msgstr "Tugas #%s: %s"
+
+msgid "Task Assignment Alert"
+msgstr "Amaran tugasan tugasan"
+
+msgid "Task Attachment Settings"
+msgstr "Tetapan lampiran tugasan"
+
+msgid "Task Email Templates"
+msgstr "Template e-mel tugasan"
+
+msgid "Task Information"
+msgstr "Maklumat Tugas"
+
+msgid "Task Number"
+msgstr "Nombor Tugas"
+
+msgid "Task Queue"
+msgstr "Giliran Task"
+
+msgid "Task Settings and Options"
+msgstr "Tetapan tugas dan opsyen"
+
+msgid "Task Summary"
+msgstr "Ringkasan tugas"
+
+msgid "Task Thread"
+msgstr "Tugas benang"
+
+msgid "Task Transfer Alert"
+msgstr "Berjaga-jaga pemindahan tugas"
+
+msgid "Task Visibility & Assignment"
+msgstr "Tugas keterlihatan & tugasan"
+
+msgid "Task already in the department"
+msgstr "Tugas sudah di Jabatan"
+
+msgid "Task assigned to %s"
+msgstr "Tugas yang diperuntukkan kepada %s"
+
+msgid "Task doesn't have any collaborators."
+msgstr "Tugas tidak mempunyai apa-apa usahasama."
+
+msgid "Tasks"
+msgstr "Tugas"
+
+msgid "Team"
+msgstr "Pasukan"
+
+msgid "Team Assigned"
+msgstr "Pasukan ditugaskan"
+
+msgid "Team Information"
+msgstr "Maklumat Pasukan"
+
+msgid "Team Lead"
+msgstr "Memimpin pasukan"
+
+msgid "Team Members"
+msgstr "Anggota Kumpulan"
+
+msgid "Team Name"
+msgstr "Nama Pasukan"
+
+msgid "Team does not have members"
+msgstr "Pasukan tidak mempunyai ahli"
+
+msgid "Team is disabled"
+msgstr "Pasukan dimatikan"
+
+msgid "Team name already exists"
+msgstr "Nama pasukan sudah wujud"
+
+msgid "Team name is required"
+msgstr "Nama pasukan diperlukan"
+
+msgid "Teams"
+msgstr "Pasukan"
+
+msgid "Teams (%d)"
+msgstr "Pasukan (%d)"
+
+msgid "Template Fetch Error"
+msgstr "Ralat mengambil templat"
+
+msgid "Template Set"
+msgstr "Set templat"
+
+msgid "Template Set To Clone"
+msgstr "Set Templat Kepada Klon"
+
+msgid "Template information"
+msgstr "Maklumat templat"
+
+msgid "Template name already exists"
+msgstr "Nama templat sudah wujud"
+
+msgid "Template used on ticket response/reply"
+msgstr "Templat digunakan pada respon/balasan tiket"
+
+msgid "Template used to notify collaborators on task activity."
+msgstr "Template yang digunakan untuk memberitahu rakan usaha sama pada aktiviti tugas."
+
+msgid "Template used to notify collaborators on ticket activity (e.g CC on reply)"
+msgstr "Templat yang digunakan untuk memberitahu rakan usaha sama pada aktiviti tiket (contohnya CC pada balasan)"
+
+msgid "Templates"
+msgstr "Templat"
+
+msgid "Temporary Password"
+msgstr "Kata laluan sementara"
+
+msgid "Term too short!"
+msgstr "Istilah terlalu pendek!"
+
+msgid "Test Outgoing Email"
+msgstr "Uji e-mel keluar"
+
+msgid "Test email sent successfully to <%s>"
+msgstr "E-mel ujian berjaya dihantar ke <%s>"
+
+msgid "Text"
+msgstr "Teks"
+
+msgid "Text Input"
+msgstr "Input teks"
+
+msgid "Text shown in before any input from the user"
+msgstr "Teks yang dipaparkan sebelum sebarang input daripada pengguna"
+
+msgid "Text shown inline with the widget"
+msgstr "Teks yang dipaparkan selaras dengan widget"
+
+msgid "Thank You for Choosing osTicket!"
+msgstr "Terima kasih kerana memilih osTicket!"
+
+msgid "Thank you for being a loyal osTicket user!"
+msgstr "Terima kasih kerana menjadi pengguna osTicket yang setia!"
+
+msgid "Thank you for taking the time to upgrade your osTicket intallation!"
+msgstr "Terima kasih kerana meluangkan masa untuk menaik taraf pemasangan osTicket anda!"
+
+msgid "Thank you!"
+msgstr "Terima kasih!"
+
+msgid "Thank-You Page"
+msgstr "Halaman Terima-Kasih"
+
+msgid "Thanks for registering for an account."
+msgstr "Terima kasih kerana mendaftar untuk akaun."
+
+msgid "The \"file_uploads\" directive is disabled in php.ini"
+msgstr "\"Fail_muatnaik\" Arahan dilumpuhkan dalam php.ini"
+
+msgid "The %s task reports there is work to do"
+msgstr "%s tugas melaporkan ada kerja yang perlu dilakukan"
+
+msgid "The GD extension is required"
+msgstr "Lanjutan GD diperlukan"
+
+msgid "The MySQL user must have full rights to the database."
+msgstr "Pengguna MySQL mesti mempunyai hak penuh kepada pangkalan data."
+
+msgid "The URL of your helpdesk, its name, and the default system email address"
+msgstr "URL mejabantuan anda, namanya, dan alamat e-mel lalai sistem"
+
+msgid "The installer will guide you every step of the way in the installation process. You're minutes away from your awesome customer support system!"
+msgstr "Pemasang akan membimbing anda setiap langkah perjalanan dalam proses pemasangan. Anda adalah seminit jauh dari sistem sokongan pelanggan dahsyat anda!"
+
+msgid "The issue summary must be a field that supports user input, such as short answer"
+msgstr "Ringkasan isu perlu menjadi bidang yang menyokong input pengguna, seperti jawapan pendek"
+
+msgid "The lock you hold on this ticket will expire soon. Would you like to renew the lock?"
+msgstr "Kunci anda memegang atas Tiket ini akan luput tidak lama lagi. Adakah anda ingin untuk memperbaharui kunci?"
+
+msgid "The name of your support system e.g [Company Name] Support"
+msgstr "Nama sistem sokongan anda cth. Sokongan [Nama Syarikat]"
+
+msgid "The order of thread entries"
+msgstr "Perintah masukan benang"
+
+msgid "The originator of this extension cannot be verified"
+msgstr "Pemula perluasan ini tidak boleh disahkan"
+
+msgid "The search did not match any FAQs."
+msgstr "Carian tidak sepadan dengan mana-mana Soalan Lazim."
+
+msgid "The upgrade wizard will guide you every step of the way in the upgrade process. While we try to ensure that the upgrade process is straightforward and painless, we can't guarantee it will be the case for every user."
+msgstr "Wizard naik taraf akan membimbing anda setiap langkah dalam proses naik taraf. Masa kami cuba untuk memastikan bahawa proses naik taraf adalah mudah dan tidak menyakitkan, kami tidak boleh menjamin ia akan terjadi pada setiap pengguna."
+
+msgid "The upgrade wizard will now attempt to upgrade your database and core settings!"
+msgstr "Wizard naik taraf kini akan cuba untuk taraf tetapan pangkalan data dan teras anda!"
+
+msgid "The upgrader does NOT support upgrading from the current patch [%s]!"
+msgstr "Penaik taraf tidak menyokong naik taraf daripada tampalan semasa [%s]!"
+
+msgid "The upgrader does NOT support upgrading from the current vesion!"
+msgstr "Penaik taraf tidak menyokong naik taraf dari versi semasa!"
+
+msgid "Their Signature"
+msgstr "Tandatangan mereka"
+
+msgid "There are no tasks matching your criteria."
+msgstr "Terdapat tiada tugas yang padan dengan kriteria anda."
+
+msgid "These attachments are always available, regardless of the language in which the article is rendered"
+msgstr "Lampiran-lampiran ini senantiasa bersedia, tanpa mengira bahasa di mana artikel itu dilaksanakan"
+
+msgid "These attachments are only available when article is rendered in one of the following languages."
+msgstr "Lampiran ini disediakan hanya apabila artikel yang diberikan di salah satu daripada bahasa-bahasa berikut."
+
+msgid "These items are necessary in order to install and use osTicket."
+msgstr "Item ini perlu untuk memasang dan menggunakan osTicket."
+
+msgid "These items are necessary in order to run the latest version of osTicket."
+msgstr "Item ini diperlukan untuk menjalankan versi terbaru osTicket."
+
+msgid "This can be selected when replying to a thread"
+msgstr "Ini boleh dipilih semasa menjawab thread yang"
+
+msgid "This category does not have any FAQs."
+msgstr "Kategori ini tidak mempunyai apa-apa Soalan Lazim."
+
+msgid "This content is translatable"
+msgstr "Kandungan ini tidak dinyatakan"
+
+msgid "This could be connection issues related to the mail server. Next delayed login attempt in aprox. %d minutes"
+msgstr "Ini boleh menjadi isu-isu sambungan yang berkaitan dengan server mel. Seterusnya tangguhkan cubaan login di Aprox. %d minit"
+
+msgid "This department is for internal use"
+msgstr "Jabatan ini adalah untuk kegunaan dalam sahaja"
+
+msgid "This field can be disabled which will remove it from the form for new entries, but will preserve the data on all current entries."
+msgstr "Bidang ini boleh dilumpuhkan yang akan mengeluarkannya daripada borang untuk entri baru, tetapi akan memelihara data pada semua semasa penyertaan."
+
+msgid "This help desk is for use by authorized users only"
+msgstr "Meja Bantuan ini adalah untuk digunakan oleh pengguna-pengguna yang berdaftar sahaja"
+
+msgid "This is a required field"
+msgstr "Ini adalah ruangan yang wajib diisi"
+
+msgid "This organization doesn't have any users yet"
+msgstr "Organisasi ini tidak mempunyai pengguna lagi"
+
+msgid "This osTicket version is no longer supported. Please consider upgrading"
+msgstr "Versi osTicket ini tidak lagi disokong. Sila mempertimbangkan untuk menaik taraf"
+
+msgid "This task"
+msgstr "Tugas ini"
+
+msgid "This ticket"
+msgstr "Tiket ini"
+
+msgid "This type of file is not allowed"
+msgstr "Jenis fail ini tidak dibenarkan"
+
+msgid "This will sign you in to view your ticket."
+msgstr "Ini akan membolehkan anda log masuk untuk melihat tiket anda."
+
+msgid "Thread (%d)"
+msgstr "Jalur (%d)"
+
+msgid "Thread + Internal Notes"
+msgstr "Rantaian + Nota Dalaman"
+
+msgid "Thread Count"
+msgstr "Kiraan Rantaian"
+
+msgid "Thread Entry"
+msgstr "Kemasukan Jaluran"
+
+msgid "Thread Entry expansions"
+msgstr "Pengembangan Kemasukan jalur"
+
+msgid "Thread View Order"
+msgstr "Perintah View thread"
+
+msgid "Thread doesn't have any collaborators."
+msgstr "Benang tidak mempunyai apa-apa usahasama."
+
+msgid "Ticket"
+msgstr "Tiket"
+
+msgid "Ticket #"
+msgstr "Tiket #"
+
+msgid "Ticket #%1$s deleted by %2$s"
+msgstr "S $ #%1 Tiket dihapuskan oleh %2$s"
+
+msgid "Ticket #%1$s: %2$s"
+msgstr "Tiket #%1$s: %2$s"
+
+msgid "Ticket #%s"
+msgstr "Tiket #%s"
+
+msgid "Ticket #%s deleted"
+msgstr "Tiket #%s dipadam"
+
+msgid "Ticket #%s: %s"
+msgstr "Tiket #%s: %s"
+
+msgid "Ticket Activity"
+msgstr "Tiket aktiviti"
+
+msgid "Ticket Agent Email Templates"
+msgstr "Template e-mel ejen Tiket"
+
+msgid "Ticket Assigned to %s"
+msgstr "Tiket ditugaskan kepada %s"
+
+msgid "Ticket Assignment"
+msgstr "Tugasan Tiket"
+
+msgid "Ticket Assignment Alert"
+msgstr "Amaran tugasan tiket"
+
+msgid "Ticket Attachment Settings"
+msgstr "Tetapan lampiran Tiket"
+
+msgid "Ticket Data"
+msgstr "Data tiket"
+
+msgid "Ticket End-User Email Templates"
+msgstr "Tiket pengguna e-mel template"
+
+msgid "Ticket Filter"
+msgstr "Penapis Tiket"
+
+msgid "Ticket Filters"
+msgstr "Penapis Tiket"
+
+msgid "Ticket ID"
+msgstr "ID tiket"
+
+msgid "Ticket Information"
+msgstr "Maklumat Tiket"
+
+msgid "Ticket Information and Options"
+msgstr "Maklumat tiket dan Pilihan"
+
+msgid "Ticket Marked Overdue"
+msgstr "Tiket Ditanda Tertunggak"
+
+msgid "Ticket Notice"
+msgstr "Notis tiket"
+
+msgid "Ticket Number"
+msgstr "Nombor Tiket"
+
+msgid "Ticket Number Format"
+msgstr "Format Nombor Tiket"
+
+msgid "Ticket Overdue Alerts"
+msgstr "Peringatan tiket tertunggak"
+
+msgid "Ticket Owner"
+msgstr "Pemilik Tiket"
+
+msgid "Ticket Print Options"
+msgstr "Pilihan Cetak Tiket"
+
+msgid "Ticket Queue"
+msgstr "Barisan Tiket"
+
+msgid "Ticket Settings and Options"
+msgstr "Tetapan dan Pilihan tiket"
+
+msgid "Ticket Sharing"
+msgstr "Tiket perkongsian"
+
+msgid "Ticket Source"
+msgstr "Sumber Tiket"
+
+msgid "Ticket State"
+msgstr "Status Tiket"
+
+msgid "Ticket Status"
+msgstr "Status Tiket"
+
+msgid "Ticket Submitter"
+msgstr "Tiket penghantar"
+
+msgid "Ticket Summary"
+msgstr "Ringkasan Tiket"
+
+msgid "Ticket Thread"
+msgstr "Jalur tiket"
+
+msgid "Ticket Thread (%d)"
+msgstr "Rantaian Tiket (%d)"
+
+msgid "Ticket Thread expansions"
+msgstr "Pengembangan jalur tiket"
+
+msgid "Ticket Transfer Alert"
+msgstr "Amaran pemindahan tiket"
+
+msgid "Ticket Updated"
+msgstr "Tiket dikemaskini"
+
+msgid "Ticket Variables"
+msgstr "Pembolehubah tiket"
+
+msgid "Ticket already set to %s status"
+msgstr "Tiket sudah ditetapkan kepada %s status"
+
+msgid "Ticket claimed by %s"
+msgstr "Tiket dituntut oleh %s"
+
+msgid "Ticket created successfully"
+msgstr "Tiket berjaya dibuat"
+
+msgid "Ticket denied"
+msgstr "Tiket menafikan"
+
+msgid "Ticket denied - %s"
+msgstr "Tiket dinafikan - %s"
+
+msgid "Ticket doesn't have any collaborators."
+msgstr "Tiket tidak mempunyai mana-mana rakan usaha sama."
+
+msgid "Ticket flagged as overdue by %s"
+msgstr "Tiket ditandakan sebagai tertunggak oleh %s"
+
+msgid "Ticket is already assigned to %s"
+msgstr "Tiket telah ditugaskan ke %s"
+
+msgid "Ticket is assigned to %s"
+msgstr "Tiket diberikan kepada %s"
+
+msgid "Ticket is locked by %s"
+msgstr "Tiket dikunci oleh %s"
+
+msgid "Ticket is not assigned!"
+msgstr "Tiket tidak ditugaskan!"
+
+msgid "Ticket is now assigned to you!"
+msgstr "Tiket kini ditugaskan kepada anda!"
+
+msgid "Ticket ownership changed to %s"
+msgstr "Pemilikan tiket ditukar kepada%s"
+
+msgid "Ticket rejected (%s) (unregistered client)"
+msgstr "Tiket ditolak (%s) (pelanggan tidak berdaftar)"
+
+msgid "Ticket rejected (%s) by filter \"%s\""
+msgstr "Tiket ditolak (%s) oleh penapis \"%s\""
+
+msgid "Ticket updated successfully"
+msgstr "Tiket berjaya dikemaskini"
+
+msgid "Ticket variables are only supported in thank-you pages."
+msgstr "Pembolehubah Tiket hanya disokong dalam muka surat terima kasih."
+
+msgid "Ticket will be reopened on message post"
+msgstr "Tiket akan dibuka semula pada siaran mesej"
+
+msgid "Tickets"
+msgstr "Tiket"
+
+msgid "Tickets (%d)"
+msgstr "Tiket (%d)"
+
+msgid "Tickets <b>(%d)</b>"
+msgstr "Tiket <b>(%d)</b>"
+
+msgid "Tickets are marked overdue on grace period violation."
+msgstr "Tiket ditanda tertunggak pada tempoh pelanggaran."
+
+msgid "Tickets page refresh rate in minutes."
+msgstr "Laman Tiket kadar segar semula dalam minit."
+
+msgid "Time"
+msgstr "Masa"
+
+msgid "Time Format"
+msgstr "Format Masa"
+
+msgid "Time Zone"
+msgstr "Zon masa"
+
+msgid "Time format is required"
+msgstr "Format masa diperlukan"
+
+msgid "Time is based on your time zone"
+msgstr "Masa adalah berdasarkan kepada zon masa anda"
+
+msgid "Time of last update"
+msgstr "Masa kemas kini"
+
+msgid "Timeout"
+msgstr "Masa tamat"
+
+msgid "Timezone"
+msgstr "Zon masa"
+
+msgid "Timezone Aware"
+msgstr "Menyedari zon masa"
+
+msgid "Title"
+msgstr "Tajuk"
+
+msgid "Title already exists"
+msgstr "Tajuk sudah wujud"
+
+msgid "Title is required"
+msgstr "Tajuk diperlukan"
+
+msgid "Title is too short. 3 chars minimum"
+msgstr "Tajuk terlalu pendek. minimum 3 aksara"
+
+msgid "Title required"
+msgstr "Tajuk diperlukan"
+
+msgid "To"
+msgstr "Kepada"
+
+msgid "To add a plugin into the system, download and place the plugin into the <code>include/plugins</code> folder. Once in the plugin is in the <code>plugins/</code> folder, it will be shown in the list below."
+msgstr "Untuk menambahkan plug masuk ke dalam sistem, memuat turun dan letakkan plug masuk ke <code> termasuk / plug masuk</code> fail. Sekali dalam plug masuk berada di <code> plug masuk / </code> fail, ia akan ditunjukkan dalam senarai di bawah."
+
+msgid "To avoid possible conflicts, please take a minute to rename configuration file as shown below."
+msgstr "Untuk mengelakkan kemungkinan konflik, sila luangkan sedikit masa untuk menamakan semula fail konfigurasi seperti yang ditunjukkan di bawah."
+
+msgid "To best assist you, we request that you be specific and detailed"
+msgstr "Untuk membantu anda dengan terbaik, kami meminta anda menjadi lebih spesifik dan terperinci"
+
+msgid "To better serve you, we encourage our clients to register for an account and verify the email address we have on record."
+msgstr "Untuk lebih baik kepada anda, kami menggalakkan pelanggan kami untuk mendaftar akaun dan mengesahkan alamat e-mel yang kita ada di rekod."
+
+msgid "To edit or add new pages go to %s Manage &gt; Site Pages %s"
+msgstr "Untuk mengedit atau menambah laman baru pergi ke%s Mengurus &gt; Laman halaman%s"
+
+msgid "To import items with properties, use the Upload tab."
+msgstr "Untuk mengimport barang-barang dengan harta, gunakan Upload tab."
+
+msgid "To import more other fields, use the Upload tab."
+msgstr "Untuk mengimport lagi bidang lain, gunakan tab muat naik."
+
+msgid "Toggle"
+msgstr "Togol"
+
+msgid "Toggle Opacity"
+msgstr "Opacity Togel"
+
+msgid "Top-Level Department"
+msgstr "Bahagian atas jabatan"
+
+msgid "Top-Level Topic"
+msgstr "Topik Tahap-Tinggi"
+
+msgid "Topic"
+msgstr "Topik"
+
+msgid "Topic already exists"
+msgstr "Topik sudah wujud"
+
+msgid "Topic is too short. Five characters minimum"
+msgstr "Topik terlalu pendek. Minimum 5 aksara"
+
+msgid "Topics"
+msgstr "Topik"
+
+msgid "Transfer"
+msgstr "Pindah"
+
+msgid "Transfer Tasks"
+msgstr "Pemindahan tugas-tugas"
+
+msgid "Transient"
+msgstr "Fana"
+
+msgid "Translate"
+msgstr "Terjemah"
+
+msgid "Trying to remove end users from an unknown organization"
+msgstr "Cuba untuk membuang pengguna akhir daripada organisasi yang tidak diketahui"
+
+msgid "Type"
+msgstr "Jenis"
+
+msgid "Type is required"
+msgstr "Jenis diperlukan"
+
+msgid "Type of recent activity"
+msgstr "Jenis aktiviti terkini"
+
+msgid "Typeahead"
+msgstr "Typeahead"
+
+msgid "Typeahead will work better for large lists"
+msgstr "Typeahead akan bekerja lebih baik untuk senarai yang besar"
+
+msgid "URL not supported"
+msgstr "URL tidak disokong"
+
+msgid "Unable to %1$s %2$s"
+msgstr "Tidak dapat %1$s %2$s"
+
+msgid "Unable to activate %s"
+msgstr "Tidap dapat mengaktifkan %s"
+
+msgid "Unable to add %s."
+msgstr "Tidak dapat untuk tambah %s."
+
+msgid "Unable to add %s. Correct error(s) below and try again."
+msgstr "Tidak dapat menambah %s. Betulkan ralat di bawah dan cuba lagi."
+
+msgid "Unable to add the email to banlist"
+msgstr "Tidak dapat menambah e-mel untuk senarai larangan"
+
+msgid "Unable to add user to organization."
+msgstr "Tidak dapat untuk menambah pengguna kepada organisasi."
+
+msgid "Unable to assign %s"
+msgstr "Tidak dapat menetapkan %s"
+
+msgid "Unable to assign task"
+msgstr "Tidak dapat menyerahkan tugas"
+
+msgid "Unable to assign ticket"
+msgstr "Tidak berjaya memberikan tiket"
+
+msgid "Unable to change status for %s"
+msgstr "Tidak dapat menukar status untuk %s"
+
+msgid "Unable to change status of %1$s"
+msgstr "Tidak dapat menukar status daripada %1$s"
+
+msgid "Unable to change status of the task"
+msgstr "Tidak berjaya menukar status tugas"
+
+msgid "Unable to claim task"
+msgstr "Tidak dapat menuntut tugas"
+
+msgid "Unable to claim ticket"
+msgstr "Tidak berjaya menuntut tiket"
+
+msgid "Unable to commit %s. Check validation errors"
+msgstr "Tidak dapat melakukan%s. Semak ralat pengesahan"
+
+msgid "Unable to connect to MySQL server: %s"
+msgstr "Tidak dapat menyambung ke server MySQL:%s"
+
+msgid "Unable to create %s."
+msgstr "Tidak dapat mencipta %s."
+
+msgid "Unable to create a ticket."
+msgstr "Tidak dapat mencipta tiket."
+
+msgid "Unable to create admin user (#6)"
+msgstr "Tidak dapat mencipta pengguna admin (# 6)"
+
+msgid "Unable to create config settings"
+msgstr "Tidak dapat mencipta tetapan config"
+
+msgid "Unable to create local account. See messages below"
+msgstr "Tidak dapat mencipta akaun tempatan. Lihat mesej di bawah"
+
+msgid "Unable to create organization."
+msgstr "Tidak dapat untuk mencipta organisasi."
+
+msgid "Unable to create the database."
+msgstr "Tidak dapat mencipta pangkalan data."
+
+msgid "Unable to create the ticket."
+msgstr "Tidak dapat mencipta tiket."
+
+msgid "Unable to delete %s."
+msgstr "Tidak dapat memadam %s."
+
+msgid "Unable to delete %s. They may be in use."
+msgstr "Tidak dapat menghapuskan %s. Mereka mungkin sedang digunakan."
+
+msgid "Unable to delete task"
+msgstr "Tidak dapat memadam tugas"
+
+msgid "Unable to disable %s"
+msgstr "Tidak dapat melumpuhkan %s"
+
+msgid "Unable to email via SMTP"
+msgstr "Tidak dapat e-mel melalui SMTP"
+
+msgid "Unable to enable %s"
+msgstr "Tidak dapat mengaktifkan %s"
+
+msgid "Unable to fetch \"%1$s\" template - id #%d"
+msgstr "Tidak dapat mengambil \"%1$s\" templat - id #%d"
+
+msgid "Unable to find user in directory"
+msgstr "Tidak dapat mencari pengguna di dalam direktori"
+
+msgid "Unable to import (%s): %s"
+msgstr "Tidak dapat mengimport (%s): %s"
+
+msgid "Unable to import item: %s"
+msgstr "Tidak dapat mengimport barangan: %s"
+
+msgid "Unable to import user: %s"
+msgstr "Tidak dapat mengimport pengguna: %s"
+
+msgid "Unable to lock the ticket."
+msgstr "Tidak dapat mengunci Tiket."
+
+msgid "Unable to make %s PRIVATE"
+msgstr "Tidak dapat membuat%sPERIBADI"
+
+msgid "Unable to make %s PUBLIC."
+msgstr "Tidak dapat membuat%s AWAM."
+
+msgid "Unable to make %s private. Possibly already private!"
+msgstr "Tidak dapat membuat%s peribadi. Mungkin sudah peribadi!"
+
+msgid "Unable to manage any of the selected end users"
+msgstr "Tidak dapat menguruskan mana-mana pengguna akhir yang dipilih"
+
+msgid "Unable to manage any of the selected organizations"
+msgstr "Tidak dapat menguruskan mana-mana organisasi yang dipilih"
+
+msgid "Unable to open config file for writing. Permission denied! (#3)"
+msgstr "Tidak dapat membuka fail konfig untuk menulis. kebenaran dinafikan! (# 3)"
+
+msgid "Unable to parse submitted csv: "
+msgstr "Tidak dapat menghuraikan csv yang dikemukakan: "
+
+msgid "Unable to parse submitted items"
+msgstr "Tidak dapat menghuraikan perkara yang dikemukakan"
+
+msgid "Unable to post internal note - missing or invalid data."
+msgstr "Tidak dapat untuk hantar komen dalaman - data hilang atau tidak sah."
+
+msgid "Unable to post the message."
+msgstr "Tidak dapat menghantar pesanan."
+
+msgid "Unable to post the note - missing or invalid data."
+msgstr "Tidak berjaya memaparkan nota - hilang atau data tidak sah."
+
+msgid "Unable to post the note."
+msgstr "Tidak dapat menghantar nota."
+
+msgid "Unable to post the reply - missing or invalid data."
+msgstr "Tidak berjaya memaparkan nota - hilang atau data tidak sah."
+
+msgid "Unable to post the reply."
+msgstr "Tidak dapat menghantar balasan."
+
+msgid "Unable to publish %s. Try editing it."
+msgstr "Tidak Dapat diterbitkan%s. Cuba menyuntingnya."
+
+msgid "Unable to read config file. Permission denied! (#2)"
+msgstr "Tidak dapat membaca fail konfig. Tiada kebenaran! (# 2)"
+
+msgid "Unable to read request body"
+msgstr "Tidak dapat membaca permintaan badan"
+
+msgid "Unable to register account. See messages below"
+msgstr "Tidak dapat mendaftar akaun. Lihat mesej di bawah"
+
+msgid "Unable to remove %s"
+msgstr "Tidak dapat keluarkan %s"
+
+msgid "Unable to reset password"
+msgstr "Tidak moleh menetapkan semula kata laluan"
+
+msgid "Unable to reset password. Contact your administrator"
+msgstr "Tidak boleh menetapkan semula kata laluan. Hubungi pentadbir anda"
+
+msgid "Unable to retrieve password reset email template"
+msgstr "Tidak dapat menetapkan semula kata laluan templat e-mel"
+
+msgid "Unable to save draft."
+msgstr "Tidak dapat menyimpan Draf."
+
+msgid "Unable to save file"
+msgstr "Tidak dapat menyimpan fail"
+
+msgid "Unable to select the database"
+msgstr "Tidak boleh memilih pangkalan data"
+
+msgid "Unable to set sorting mode"
+msgstr "Tidak dapat menetapkan mod menyusun"
+
+msgid "Unable to transfer %s"
+msgstr "Tidak dapat memindahkan %s"
+
+msgid "Unable to transfer task"
+msgstr "Tidak boleh memindahkan tugas"
+
+msgid "Unable to transfer ticket"
+msgstr "Tidak berjaya memindahkan tiket"
+
+msgid "Unable to unpublish %s. Try editing it."
+msgstr "Tidak dapat membatalkan terbitan %s. Cuba menyuntingnya."
+
+msgid "Unable to update %s."
+msgstr "Tidak dapat untuk kemaskini %s."
+
+msgid "Unable to update %s. Correct error(s) below and try again."
+msgstr "Tidak dapat mengemas kini%s. Betulkan ralat (s) di bawah dan cuba lagi."
+
+msgid "Unable to update account."
+msgstr "Tidak berjaya mengemaskini akaun."
+
+msgid "Unable to update settings."
+msgstr "Tidak dapat mengemaskini seting."
+
+msgid "Unable to update user account information"
+msgstr "Tidak dapat mengemas kini maklumat akaun pengguna"
+
+msgid "Unable to upload backdrop image: %s"
+msgstr "Tidak dapat memuat naik latar belakang imej: %s"
+
+msgid "Unable to upload logo image: %s"
+msgstr "Tidak dapat memuat naik logo imej: %s"
+
+msgid "Unable to validate rules as entered"
+msgstr "Tidak dapat mengesahkan peraturan seperti yang dimasukkan"
+
+msgid "Unable to write to config file. Permission denied! (#5)"
+msgstr "Tidak dapat menulis ke fail config. kebenaran dinafikan! (# 5)"
+
+msgid "Unassigned"
+msgstr "Tiada tugas"
+
+msgid "Unban Email <%s>"
+msgstr "E-mel Bukan Larangan <%s>"
+
+msgid "Unchanged"
+msgstr "Tidak berubah"
+
+msgid "Underflow or the modes mismatch"
+msgstr "Aliran bawah atau mod tidak sepadan"
+
+msgid "Unexpected control character found"
+msgstr "Watak kawalan yang tidak dijangka didapati"
+
+msgid "Unexpected or invalid data received"
+msgstr "Data yang tidak dijangka atau tidak sah diterima"
+
+msgid "Unformatted"
+msgstr "Belum diformat"
+
+msgid "United States"
+msgstr "Amerika Syarikat"
+
+msgid "Unknown"
+msgstr "Tidak diketahui"
+
+msgid "Unknown JSON parsing error"
+msgstr "Tidak diketahui JSON Ralat penghuraian"
+
+msgid "Unknown action"
+msgstr "Tindakan tidak diketahui"
+
+msgid "Unknown assignee"
+msgstr "Penerima tidak dikenali"
+
+msgid "Unknown department"
+msgstr "Jabatan tidak diketahui"
+
+msgid "Unknown error"
+msgstr "Ralat tidak diketahui"
+
+msgid "Unknown object for \"%s\" tag"
+msgstr "Objek tidak diketahui untuk tag \"%s\""
+
+msgid "Unknown or invalid"
+msgstr "Tidak diketahui atau tidak sah"
+
+msgid "Unknown or invalid FAQ category"
+msgstr "Kategori Soalan Lazim tidak diketahui atau tidak sah"
+
+msgid "Unknown or invalid file"
+msgstr "Fail yang tidak diketahui atau tidak sah"
+
+msgid "Unknown or invalid flag"
+msgstr "Bendera tidak diketahui atau tidak sah"
+
+msgid "Unknown or invalid flag format"
+msgstr "Format bendera tidak diketahui atau tidak sah"
+
+msgid "Unknown or invalid input"
+msgstr "Input yang tidak diketahui atau tidak sah"
+
+msgid "Unknown or invalid state"
+msgstr "Keadaan yang tidak diketahui atau tidak sah"
+
+msgid "Unknown or invalid target"
+msgstr "Target tidak diketahui atau tidak sah"
+
+msgid "Unknown or invalid ticket ID."
+msgstr "ID tiket tidak diketahui atau tidak sah."
+
+msgid "Unknown organization selected"
+msgstr "Organisasi tidak diketahui dipilih"
+
+msgid "Unknown status"
+msgstr "Status yang tidak diketahui"
+
+msgid "Unknown system email"
+msgstr "E-mel sistem tidak diketahui"
+
+msgid "Unknown user"
+msgstr "Pengguna tidak diketahui"
+
+msgid "Unknown user selected"
+msgstr "Pengguna tidak diketahui dipilih"
+
+msgid "Unlock"
+msgstr "Buka kunci"
+
+msgid "Unsupported data format"
+msgstr "Format data tidak disokong"
+
+msgid "Up to date"
+msgstr "Kemas kini"
+
+msgid "Update"
+msgstr "Kemaskini"
+
+msgid "Update %s"
+msgstr "Kemas kini %s"
+
+msgid "Update API Key"
+msgstr "Kemaskini Kunci API"
+
+msgid "Update Ban Rule"
+msgstr "Kemaskini Peraturan Larangan"
+
+msgid "Update Canned Response"
+msgstr "Kemaskini Respon Terkumpul"
+
+msgid "Update Category"
+msgstr "Kemaskini Kategori"
+
+msgid "Update Department"
+msgstr "Kemaskini Jabatan"
+
+msgid "Update Email Address"
+msgstr "Kemas kini alamat e-mel"
+
+msgid "Update FAQ"
+msgstr "Kemaskini FAQ"
+
+msgid "Update Filter"
+msgstr "Kemaskini Penapis"
+
+msgid "Update Help Topic"
+msgstr "Kemaskini Topik Bantuan"
+
+msgid "Update Organization"
+msgstr "Kemaskini Organisasi"
+
+msgid "Update Page"
+msgstr "Kemaskini Halaman"
+
+msgid "Update Role"
+msgstr "Peranan kemas kini"
+
+msgid "Update SLA Plan"
+msgstr "Kemaskini Pelan SLA"
+
+msgid "Update Team"
+msgstr "Kemaskini Pasukan"
+
+msgid "Update Template"
+msgstr "Kemaskini Templat"
+
+msgid "Update Ticket #%s"
+msgstr "Kemaskini Tiket #%s"
+
+msgid "Update User"
+msgstr "Kemaskini Pengguna"
+
+msgid "Update custom list"
+msgstr "Kemas kini senarai biasa"
+
+msgid "Update form section"
+msgstr "Kemaskini seksyen borang"
+
+msgid "Update posted successfully"
+msgstr "Kemaskini berjaya dipaparkan"
+
+msgid "Updated"
+msgstr "Dikemaskini"
+
+msgid "Updated %s"
+msgstr "Dikemaskini %s"
+
+msgid "Updated by <b>{somebody}</b> {timestamp} — %s"
+msgstr "Dikemaskini oleh <b>{seseorang}</b> {Cap masa}-%s"
+
+msgid "Upgrade"
+msgstr "Naiktaraf"
+
+msgid "Upgrade Aborted!"
+msgstr "Naik taraf Dibatalkan!"
+
+msgid "Upgrade Completed!"
+msgstr "Naik taraf Siap!"
+
+msgid "Upgrade Failed: Invalid or wrong hash [%s]"
+msgstr "Naik taraf gagal: Hash tidak sah atau salah [%s]"
+
+msgid "Upgrade Now"
+msgstr "Naik Taraf Sekarang"
+
+msgid "Upgrade Tips"
+msgstr "Naik taraf Petua"
+
+msgid "Upgrade aborted due to errors. Any errors at this stage are fatal."
+msgstr "Naik taraf dibatalkan kerana kesilapan. Sebarang kesilapan pada peringkat ini adalah maut."
+
+msgid "Upgrade osTicket to %s"
+msgstr "Naik taraf osTicket ke %s"
+
+msgid "Upgrade to %s"
+msgstr "Naik taraf ke %s"
+
+msgid "Upgraded to %s ... post-upgrade checks!"
+msgstr "Dinaik taraf kepada %s ... cek pasca naik taraf!"
+
+msgid "Upgrader"
+msgstr "Penaik taraf"
+
+msgid "Upgrader - %s (task pending)."
+msgstr "Penaik taraf -%s(tugas yang belum selesai)."
+
+msgid "Upgrader - %s applied"
+msgstr "Penaik taraf -%sdigunakan"
+
+msgid "Upgrader - %s cleanup"
+msgstr "Penaik taraf -%s pembersihan"
+
+msgid "Upgrader Error"
+msgstr "Ralat Penaik Taraf"
+
+msgid "Upload"
+msgstr "Memuat naik"
+
+msgid "Upload a new backdrop"
+msgstr "Muat naik dalam keadaan baru"
+
+msgid "Upload a new logo"
+msgstr "Memuat naik logo baru"
+
+msgid "Uploading ..."
+msgstr "Memuat naik ..."
+
+msgid "Use Browser Preference"
+msgstr "Gunakan pelayar yang diutamakan"
+
+msgid "Use Default System Email (above)"
+msgstr "Sistem Penggunaan Lalai E-mel (di atas)"
+
+msgid "Use Language Preference"
+msgstr "Keutamaan penggunaan Bahasa"
+
+msgid "Use Reply-To Email"
+msgstr "Guna balas - ke E-mel"
+
+msgid "Use a custom backdrop"
+msgstr "Menggunakan latar belakangnya adat"
+
+msgid "Use a custom logo"
+msgstr "Gunakan logo biasa"
+
+msgid "Use any available backend"
+msgstr "Gunakan mana-mana latar belakang tersedia"
+
+msgid "Use the columns shown in the table below. To add more fields, visit the Admin Panel -&gt; Manage -&gt; Forms -&gt; %s page to edit the available fields.  Only fields with `variable` defined can be imported."
+msgstr "Gunakan ruangan yang ditunjukkan dalam jadual di bawah. Untuk menambah lebih banyak bidang, melawat Panel Admin - &gt; Mengurus - &gt; Borang - &gt;%s halaman untuk mengedit bidang yang tersedia. Hanya bidang dengan `berubah-ubah` ditakrifkan boleh diimport."
+
+msgid "Use the columns shown in the table below. To add more properties, use the Properties tab.  Only properties with `variable` defined can be imported."
+msgstr "Gunakan lajur yang ditunjukkan dalam Jadual di bawah. Untuk menambah lebih banyak hartanah, Gunakan tab hartanah.  Hanya sifat dengan 'pemboleh ubah' ditakrifkan boleh diimport."
+
+msgid "Use the following form to test whether your <strong>Outgoing Email</strong> settings are properly established."
+msgstr "Gunakan borang di bawah untuk menguji sama ada <strong> E-mel keluar </strong> tetapan anda ditubuhkan dengan betul."
+
+msgid "Use the forms below to create or update the information we have on file for your account"
+msgstr "Gunakan borang di bawah untuk membuat atau mengemaskini maklumat yang kami ada dalam fail untuk akaun anda"
+
+msgid "Use the forms below to update the information we have on file for your account"
+msgstr "Gunakan borang di bawah untuk mengemas kini maklumat yang kami ada di fail untuk akaun anda"
+
+msgid "Used for HTML email processing"
+msgstr "Digunakan untuk pemprosesan e-mel HTML"
+
+msgid "Used for email fetching"
+msgstr "Digunakan untuk semasa mengambil e-mel"
+
+msgid "Used for image manipulation and PDF printing"
+msgstr "Digunakan untuk manipulasi imej dan percetakan PDF"
+
+msgid "Used to detect file types for uploads"
+msgstr "Digunakan untuk mengesan jenis fail untuk muat naik"
+
+msgid "User"
+msgstr "Pengguna"
+
+msgid "User Account Login"
+msgstr "Log masuk Akaun Pengguna"
+
+msgid "User Data"
+msgstr "Data pengguna"
+
+msgid "User Directory"
+msgstr "Direktori Pengguna"
+
+msgid "User Excessive Logins"
+msgstr "Log masuk berlebihan ejen"
+
+msgid "User Information"
+msgstr "Maklumat Pengguna"
+
+msgid "User Information Fields"
+msgstr "Bidang maklumat pengguna"
+
+msgid "User Preferences"
+msgstr "Pilihan Utama Pengguna"
+
+msgid "User Session Timeout"
+msgstr "Sesi masa tamat pengguna"
+
+msgid "User Settings and Options"
+msgstr "Tetapan pengguna dan pilihan"
+
+msgid "User already belongs to this organization!"
+msgstr "Pengguna sudah tergolong dalam organisasi ini!"
+
+msgid "User already registered"
+msgstr "Pengguna telah mendaftar"
+
+msgid "User cannot change password"
+msgstr "Pengguna tidak boleh mengubah kata laluan"
+
+msgid "User login"
+msgstr "Pengguna log masuk"
+
+msgid "User logout"
+msgstr "Pengguna log keluar"
+
+msgid "User posting the message"
+msgstr "Pengguna menghantar mesej"
+
+msgid "Username"
+msgstr "Nama pengguna"
+
+msgid "Username already in use"
+msgstr "Nama pengguna sedang digunakan"
+
+msgid "Username contains invalid characters"
+msgstr "Nama pengguna mengandungi aksara tidak sah"
+
+msgid "Username is required"
+msgstr "Nama pengguna diperlukan"
+
+msgid "Username must have at least two (2) characters"
+msgstr "Nama pengguna mesti sekurang-kurangnya dua (2) aksara"
+
+msgid "Username required"
+msgstr "Nama pengguna diperlukan"
+
+msgid "Users"
+msgstr "Pengguna"
+
+msgid "Users Settings"
+msgstr "Tetapan Servis"
+
+msgid "Users can always sign in with their email address"
+msgstr "Pengguna sentiasa boleh log masuk dengan alamat e-mel mereka"
+
+msgid "Users cannot upload more than this many files."
+msgstr "Pengguna tidak boleh muat naik lebih daripada banyak fail ini."
+
+msgid "Using WS_FTP this would be right hand clicking on the file, selecting chmod, and then giving all permissions to the file."
+msgstr "Menggunakan WS_FTP ini akan menjadi klik tangan kanan pada fail, memilih chmod, dan kemudian memberikan semua kebenaran kepada fail tersebut."
+
+msgid "Using WS_FTP this would be right hand clicking on the file, selecting chmod, and then remove write access"
+msgstr "Menggunakan WS_FTP ini akan menjadi klik tangan kanan pada fail, memilih chmod, dan kemudian keluarkan akses tulis"
+
+msgid "Vacation Mode"
+msgstr "Mod percutian"
+
+msgid "Valid API key required"
+msgstr "Kunci API yang sah diperlukan"
+
+msgid "Valid CSRF Token Required"
+msgstr "Token CSRF yang sah yang dikehendaki"
+
+msgid "Valid IP is required"
+msgstr "IP yang sah diperlukan"
+
+msgid "Valid email address and ticket number required"
+msgstr "Alamat e-mel dan nombor tiket yang sah diperlukan"
+
+msgid "Valid email address is required"
+msgstr "Alamat e-mel sah diperlukan"
+
+msgid "Valid email is required"
+msgstr "E-mel yang sah diperlukan"
+
+msgid "Valid email required"
+msgstr "E-mel yang sah diperlukan"
+
+msgid "Valid email required for the match type"
+msgstr "E-mel yang sah diperlukan untuk jenis perlawanan tersebut"
+
+msgid "Valid folder required"
+msgstr "Fail sah diperlukan"
+
+msgid "Valid password reset window required"
+msgstr "Tetingkap tetapan semula kata laluan yang sah diperlukan"
+
+msgid "Valid phone number is required"
+msgstr "Nombor telefon yang sah diperlukan"
+
+msgid "Valid recipient email address required"
+msgstr "Alamat e-mel penerima yang sah diperlukan"
+
+msgid "Valid regular expression"
+msgstr "Ungkapan biasa sah"
+
+msgid "Valid username or email address is required"
+msgstr "Kata nama penguna atau emel yang sah adalah diperlukan"
+
+msgid "Validation Error"
+msgstr "Ralat Pengesahan"
+
+msgid "Validator"
+msgstr "Pengesah"
+
+msgid "Value"
+msgstr "Nilai"
+
+msgid "Value already in use"
+msgstr "Nilai telah diiktiraf"
+
+msgid "Value and Abbreviation"
+msgstr "Nilai dan singkatan"
+
+msgid "Value does not match required pattern"
+msgstr "Nilai tidak sepadan corak yang diperlukan"
+
+msgid "Value required"
+msgstr "Nilai diperlukan"
+
+msgid "Variable"
+msgstr "Pembolehubah"
+
+msgid "Variable name is required for required fields"
+msgstr "Nama pembolehubah diperlukan untuk bidang yang diperlukan"
+
+msgid "Verified"
+msgstr "Disahkan"
+
+msgid "Verified by %s"
+msgstr "Disahkan oleh %s"
+
+msgid "Verify Email Addresses"
+msgstr "Sahkan alamat e-mel"
+
+msgid "Verify email address domain"
+msgstr "Sahkan alamat domain e-mel"
+
+msgid "Version"
+msgstr "Versi"
+
+msgid "View"
+msgstr "Lihat"
+
+msgid "View Task"
+msgstr "Lihat tugas"
+
+msgid "View Ticket"
+msgstr "Lihat Tiket"
+
+msgid "View Ticket Thread"
+msgstr "Lihat Rantaian Tiket"
+
+msgid "View ticket status"
+msgstr "Lihat status tiket"
+
+msgid "Viewing"
+msgstr "Melihat"
+
+msgid "Visibility"
+msgstr "Kebolehlihatan"
+
+msgid "Visible"
+msgstr "/_Fail"
+
+msgid "WARN"
+msgstr "AMARAN"
+
+msgid "Warnings"
+msgstr "Amaran"
+
+msgid "We are delighted you have chosen osTicket for your customer support ticketing system!"
+msgstr "Kami gembira anda telah memilih osTicket untuk sistem tiket sokongan pelanggan anda!"
+
+msgid "We can help. Feel free to %1$s contact us %2$s for professional help."
+msgstr "Kami boleh membantu, merasa bebas untuk %1$s hubungi kami %2$s untuk bantuan profesional."
+
+msgid "We have a problem - another installation with same table prefix exists!"
+msgstr "Kami mempunyai masalah - pemasangan yang lain dengan awalan jadual yang sama wujud!"
+
+msgid "We have a problem ... wait a sec."
+msgstr "Kita ada masalah ... tunggu sekejap."
+
+msgid "We highly recommend that you follow the steps below."
+msgstr "Kami amat mengesyorkan anda mengikuti langkah-langkah di bawah."
+
+msgid "We provide %1$s professional upgrade services %2$s and commercial support."
+msgstr "Kami menyediakan %1$s perkhidmatan menaik taraf profesional%2$sdan sokongan komersial."
+
+msgid "We provide <u>professional installation services</u> and commercial support with guaranteed response times, and access to the core development team."
+msgstr "Kami menyediakan <u>perkhidmatan pemasangan profesional</u> dan sokongan komersial dengan masa tindak balas terjamin, dan akses kepada pasukan pembangunan teras."
+
+msgid "We provide <u>professional installation services</u> and commercial support."
+msgstr "Kami menyediakan <u> perkhidmatan pemasangan profesional </u> dan sokongan komersial."
+
+msgid "We take user feedback seriously and we're dedicated to making changes based on your input."
+msgstr "Kami mengambil maklum balas pengguna dengan serius dan kami berdedikasi untuk membuat perubahan berdasarkan input anda."
+
+msgid "We're done!"
+msgstr "Kami telah siap!"
+
+msgid "We've just sent you an email to the address you entered. Please follow the link in the email to confirm your account and gain access to your tickets."
+msgstr "Kami baru sahaja menghantar e-mel ke alamat yang anda masukkan. Sila ikuti pautan dalam e-mel tersebut untuk mengesahkan akaun anda dan mendapat akses kepada tiket anda."
+
+msgid "Web"
+msgstr "Web"
+
+msgid "Web Forms"
+msgstr "Borang web"
+
+msgid "Web Server Software"
+msgstr "Perisian web server"
+
+msgid "Welcome to the Support Center"
+msgstr "Selamat datang ke Pusat Sokongan"
+
+msgid "Welcome, %s."
+msgstr "Selamat Datang, %s."
+
+msgid "What to do?"
+msgstr "Apa perlu dibuat?"
+
+msgid "What's Next?"
+msgstr "Apa yang seterusnya?"
+
+msgid "Whoops. Perhaps you meant to send some CSV records"
+msgstr "Alamak. Mungkin anda bertujuan untuk menghantar beberapa rekod CSV"
+
+msgid "Widget"
+msgstr "Widget"
+
+msgid "Widget not defined for this field"
+msgstr "Widget tidak ditakrifkan untuk bidang ini"
+
+msgid "Width"
+msgstr "Lebar"
+
+msgid "Windows PowerShell"
+msgstr "Windows PowerShell"
+
+msgid "Would you also like to remove data currently entered for this field? <em> If you opt not to remove the data now, you will have the option to delete the the data when editing it.</em>"
+msgstr "Adakah anda juga ingin membuang data yang pada masa ini dimasukkan untuk bidang ini? <em> Jika anda memilih untuk tidak mengeluarkan data sekarang, anda akan mempunyai pilihan untuk memadam data apabila menyuntingnya. </em>"
+
+msgid "Write access required to continue"
+msgstr "Menulis akses diperlukan untuk meneruskan"
+
+msgid "XML API"
+msgstr "XML API"
+
+msgid "XML error: %1$s at line %2$d:%3$d"
+msgstr "Ralat XML: %1$s di garisan %2$d:%3$d"
+
+msgid "XML extension not supported"
+msgstr "Lanjutan XML tidak disokong"
+
+msgid "Yes"
+msgstr "Ya"
+
+msgid "Yes, Delete"
+msgstr "Iya, Padam"
+
+msgid "Yes, Delete User"
+msgstr "Iya, Padam Pengguna"
+
+msgid "Yes, Do it!"
+msgstr "Ya, Lakukannya!"
+
+msgid "You are about to delete %s fields."
+msgstr "Anda sudah hendak menghapuskan %sbidang."
+
+msgid "You are trying to upload too many files"
+msgstr "Anda sedang cuba untuk memuat naik terlalu banyak fail"
+
+msgid "You can not disable/delete yourself - you could be the only admin!"
+msgstr "Anda tidak boleh melumpuhkan/memadam diri sendiri - anda boleh menjadi satu-satunya admin!"
+
+msgid "You can now go to %s to enable the system and explore the new features. For complete and up-to-date release notes see the %s"
+msgstr "Anda kini boleh pergi ke %s untuk membolehkan sistem dan meneroka ciri-ciri baru. Untuk nota keluaran lengkap dan terkini lihat %s"
+
+msgid "You can now log in to %1$s Admin Panel %2$s with the username and password you created during the install process. After a successful log in, you can proceed with post-install setup."
+msgstr "Sekarang anda boleh log masuk ke %1$s Panel Admin %2$s dengan nama pengguna dan kata laluan yang anda buat semasa proses pemasangan. Selepas berjaya log masuk, anda boleh meneruskan dengan persediaan selepas memasang."
+
+msgid "You can use osTicket without these, but you may not be able to use all features."
+msgstr "Anda boleh menggunakan osTicket tanpa ini, tetapi anda mungkin tidak dapat menggunakan semua ciri-ciri."
+
+msgid "You cannot delete a user with tickets!"
+msgstr "Anda tidak boleh padam pengguna dengan tiket!"
+
+msgid "You cannot disable/delete a default department. Select a new default department and try again."
+msgstr "Anda tidak boleh melumpuhkan / memadam sebuah jabatan lalai. Pilih sebuah jabatan lalai baru dan cuba lagi."
+
+msgid "You do not have permission %s"
+msgstr "Awak tidak mempunyai kebenaran %s"
+
+msgid "You do not have permission to %s tasks"
+msgstr "Anda tidak mempunyai kebenaran untuk %s tugas-tugas"
+
+msgid "You do not have permission to create users."
+msgstr "Anda tidak mempunyai keizinan untuk mencipta pengguna."
+
+msgid "You do not have permission to delete a user with tickets!"
+msgstr "Anda tidak mempunyai kebenaran untuk memadam pengguna dengan tiket!"
+
+msgid "You don't have a signature"
+msgstr "Anda tidak mempunyai tandatangan"
+
+msgid "You have made changes that you need to save."
+msgstr "Anda telah membuat perubahan yang anda perlu simpan."
+
+msgid "You must select action to perform"
+msgstr "Anda mesti memilih tindakan untuk melaksanakan"
+
+msgid "You must select at least %s to process."
+msgstr "Anda mesti pilih sekurang-kurangnya %s untuk proses."
+
+msgid "You must select at least %s."
+msgstr "Anda mesti memilih sekurang-kurangnya %s."
+
+msgid "You must select template"
+msgstr "Anda mesti pilih templat"
+
+msgid "You must set at least one rule."
+msgstr "Anda mesti menetapkan sekurang-kurangnya satu peraturan."
+
+msgid "You no longer have access to #%s."
+msgstr "Anda tidak lagi mempunyai akses kepada #%s."
+
+msgid "You sure?"
+msgstr "Anda pasti?"
+
+msgid "You've confirmed your email address and successfully activated your account.  You may proceed to check on previously opened tickets or open a new ticket."
+msgstr "Anda telah mengesahkan alamat e-mel anda dan berjaya mengaktifkan akaun anda. Anda boleh terus mendaftar pada tiket yang dibuka sebelum ini atau membuka tiket baru."
+
+msgid "You've reached maximum failed login attempts allowed."
+msgstr "Anda telah mencapai maksimum percubaan gagal log masuk yang dibenarkan."
+
+msgid "You've reached the maximum open tickets allowed."
+msgstr "Anda telah mencapai tiket terbuka maksimum yang dibenarkan."
+
+msgid "Your Staff Control Panel"
+msgstr "Panel Kawalan Kakitangan anda"
+
+msgid "Your browser is not supported"
+msgstr "Pelayar anda tidak disokong"
+
+msgid "Your friendly support center"
+msgstr "Pusat sokongan mesra anda"
+
+msgid "Your lock is expiring soon."
+msgstr "Kunci anda akan tamat tidak lama lagi."
+
+msgid "Your osTicket URL"
+msgstr "URL osTicket anda"
+
+msgid "Your osTicket installation has been completed successfully. Your next step is to fully configure your new support ticket system for use, but before you get to it please take a minute to cleanup."
+msgstr "Pemasangan osTicket anda telah selesai dengan jayanya. Langkah seterus anda adalah untuk mengkonfigurasi sepenuhnya sistem tiket sokongan baru anda untuk digunakan, tetapi sebelum anda mendapatkannya sila ambil satu minit untuk pembersihan."
+
+msgid "Your primary administrator account - you can add more users later."
+msgstr "Akaun pentadbir utama anda - anda boleh menambah lebih ramai pengguna kemudian."
+
+msgid "Your query did not match any records"
+msgstr "Pertanyaan anda tidak sepadan dengan mana-mana rekod"
+
+msgid "a SLA plan"
+msgstr "rancangan SLA"
+
+msgid "a plugin"
+msgstr "plugin"
+
+msgid "a template set"
+msgstr "set template"
+
+msgid "a year ago"
+msgstr "setahun yang lalu"
+
+msgid "about a minute ago"
+msgstr "kira-kira 1 minit yang lalu"
+
+msgid "about a month ago"
+msgstr "kira-kira sebulan lalu"
+
+msgid "about an hour ago"
+msgstr "lebih kurang sejam yang lalu"
+
+msgid "added <strong>%1$s</strong>"
+msgstr "ditambah <strong>%1$s</strong>"
+
+msgid "added <strong>%1$s</strong> and removed <strong>%2$s</strong>"
+msgstr "ditambah <strong>%1$s</strong> dan dibuang <strong>%2$s</strong>"
+
+msgid "advanced"
+msgstr "lanjutan"
+
+msgid "after"
+msgstr "selepas"
+
+msgid "agent"
+msgid_plural "agents"
+msgstr[0] "ejen"
+
+msgid "an API key"
+msgstr "kunci API"
+
+msgid "assign"
+msgstr "memberi"
+
+msgid "assigned"
+msgstr "ditugaskan"
+
+msgid "auto claim"
+msgstr "tuntutan auto"
+
+msgid "ban list"
+msgstr "senarai larangan"
+
+msgid "ban rule"
+msgstr "peraturan larangan"
+
+msgid "before"
+msgstr "sebelum"
+
+msgid "between"
+msgstr "antara"
+
+msgid "canned response"
+msgstr "respon terkumpul"
+
+msgid "case-insensitive comparison"
+msgstr "perbandingan kes sensitif"
+
+msgid "changed from <strong>%1$s</strong> to <strong>%2$s</strong>"
+msgstr "berubah daripada <strong>%1$s</strong> kepada <strong>%2$s</strong>"
+
+msgid "changed to <strong>%1$s</strong>"
+msgstr "ditukar ke <strong>%1$s</strong>"
+
+msgid "checked"
+msgstr "dipilih"
+
+msgid "claimed"
+msgstr "mendakwa"
+
+msgid "clear"
+msgstr "jelas"
+
+msgid "contains"
+msgstr "mengandungi"
+
+msgid "cron.php only supports local cron calls - use http -> api/tasks/cron"
+msgstr "cron.php hanya menyokong panggilan krono tempatan - Gunakan http -> api/tugas/kron"
+
+msgid "current"
+msgstr "semasa"
+
+msgid "custom form"
+msgstr "borang biasa"
+
+msgid "custom list"
+msgid_plural "custom lists"
+msgstr[0] "senarai kebiasaan"
+
+msgid "custom list items"
+msgstr "item senarai tersuai"
+
+msgid "delete"
+msgstr "padam"
+
+msgid "deleted sucessfully"
+msgstr "pemadaman berjaya"
+
+msgid "department"
+msgid_plural "departments"
+msgstr[0] "jabatan"
+
+msgid "does not have a value"
+msgstr "tidak mempunyai nilai"
+
+msgid "does not include"
+msgstr "tidak termasuk"
+
+msgid "e.g."
+msgstr "cth."
+
+msgid "e.g. 051243"
+msgstr "cth. 051243"
+
+msgid "e.g. John Doe, john.doe@osticket.com"
+msgstr "cth. John Doe, john.doe@osticket.com"
+
+msgid "e.g. My Location, MY"
+msgstr "Contohnya saya lokasi, MY"
+
+msgid "e.g. john.doe@osticket.com"
+msgstr "cth. john.doe@osticket.com"
+
+msgid "e.g. me@mycompany.com"
+msgstr "cth: me@mycompany.com"
+
+msgid "email"
+msgid_plural "emails"
+msgstr[0] "e-mel"
+
+msgid "email message to send."
+msgstr "e-mel mesej untuk hantar."
+
+msgid "enable here"
+msgstr "membolehkan sini"
+
+msgid "end user"
+msgid_plural "end users"
+msgstr[0] "pengguna akhir"
+
+msgid "end user account"
+msgstr "akaun pengguna akhir"
+
+msgid "external ID"
+msgstr "ID luaran"
+
+msgid "failed login attempt(s) allowed before a lock-out is enforced"
+msgstr "gagal percubaan(s) log masuk dibenarkan sebelum kunci keluar dikuatkuasakan"
+
+msgid "fields available where this form is used"
+msgstr "bidang yang tersediayang mana borang ini digunakan"
+
+msgid "filter"
+msgid_plural "filters"
+msgstr[0] "penapis"
+
+msgid "form"
+msgid_plural "forms"
+msgstr[0] "borang"
+
+msgid "has a value"
+msgstr "mempunyai nilai"
+
+msgid "help topic"
+msgid_plural "help topics"
+msgstr[0] "topik-topik bantuan"
+
+msgid "if public"
+msgstr "Jika awam"
+
+msgid "if set"
+msgstr "jika ditetapkan"
+
+msgid "in %d days"
+msgstr "dalam %d hari"
+
+msgid "in %d hours"
+msgstr "dalam %d jam"
+
+msgid "in %d minutes"
+msgstr "dalam %d minit"
+
+msgid "in %d months"
+msgstr "dalam %d bulan"
+
+msgid "in %d seconds"
+msgstr "dalam %d saat"
+
+msgid "in %d years"
+msgstr "dalam %d tahun"
+
+msgid "in a year"
+msgstr "dalam satu tahun"
+
+msgid "in about a minute"
+msgstr "dalam kira-kira satu minit"
+
+msgid "in about a month"
+msgstr "dalam masa sebulan"
+
+msgid "in about an hour"
+msgstr "kira-kira satu jam"
+
+msgid "in hours"
+msgstr "dalam jam"
+
+msgid "in the last n days"
+msgstr "dalam hari n yang lepas"
+
+msgid "in the next n days"
+msgstr "dalam tempoh hari n"
+
+msgid "includes"
+msgstr "termasuk"
+
+msgid "internal ID"
+msgstr "ID dalaman"
+
+msgid "is"
+msgstr "adalah"
+
+msgid "is not"
+msgstr "tidak"
+
+msgid "john.doe@osticket.com"
+msgstr "john.doe@osticket.com"
+
+msgid "just now"
+msgstr "sebentar tadi"
+
+msgid "list item"
+msgid_plural "list items"
+msgstr[0] "senarai item"
+
+msgid "log entry"
+msgstr "log kemasukan"
+
+msgid "matches"
+msgstr "berpadanan"
+
+msgid "message template"
+msgstr "template mesej"
+
+msgid "minutes"
+msgstr "minit"
+
+msgid "minutes locked out"
+msgstr "minit dikunci"
+
+msgid "missing!"
+msgstr "hilang!"
+
+msgid "module loaded"
+msgstr "modul dimuatkan"
+
+msgid "never"
+msgstr "Tidak sekali"
+
+msgid "next"
+msgstr "seterusnya"
+
+msgid "not on"
+msgstr "bukan"
+
+msgid "now"
+msgstr "sekarang"
+
+msgid "on"
+msgstr "pada"
+
+msgid "one API key"
+msgstr "satu kunci API"
+
+msgid "one SLA plan"
+msgstr "satu rancangan SLA"
+
+msgid "one agent"
+msgstr "satu ejen"
+
+msgid "one canned response"
+msgstr "satu respon terkumpul"
+
+msgid "one category"
+msgstr "satu kategori"
+
+msgid "one custom form"
+msgstr "satu borang biasa"
+
+msgid "one custom list"
+msgstr "satu senarai biasa"
+
+msgid "one department"
+msgstr "satu jabatan"
+
+msgid "one email"
+msgstr "satu e-mel"
+
+msgid "one end user"
+msgstr "satu pengguna akhir"
+
+msgid "one help topic"
+msgstr "satu topik bantuan"
+
+msgid "one log entry"
+msgstr "kemasukan satu log"
+
+msgid "one organization"
+msgstr "satu organisasi"
+
+msgid "one plugin"
+msgstr "satu pemasangan"
+
+msgid "one role"
+msgstr "peranan yang"
+
+msgid "one site page"
+msgstr "halaman satu tapak"
+
+msgid "one task"
+msgstr "satu tugas"
+
+msgid "one team"
+msgstr "satu pasukan"
+
+msgid "one template set"
+msgstr "satu set template"
+
+msgid "one ticket"
+msgstr "satu tiket"
+
+msgid "one ticket filter"
+msgstr "satu penapis tiket"
+
+msgid "or %s register for an account %s for the best experience on our help desk."
+msgstr "atau %s mendaftar untuk akaun %s untuk pengalaman yang terbaik pada meja bantuan kami."
+
+msgid "or %s register for an account %s to access all your tickets."
+msgstr "atau %s daftar untuk akaun %s untuk mengakses semua tiket anda."
+
+msgid "organizations"
+msgstr "organisasi-organisasi"
+
+msgid "osTicket %s"
+msgstr "osTicket %s"
+
+msgid "osTicket :: Admin Control Panel"
+msgstr "osTiket :: Panel Kawalan Admin"
+
+msgid "osTicket :: Staff Control Panel"
+msgstr "osTiket :: Panel Kawalan Kakitangan"
+
+msgid "osTicket Alerts"
+msgstr "amaran osTicket"
+
+msgid "osTicket Basic Installation"
+msgstr "pemasangan asas osTiket"
+
+msgid "osTicket Forums"
+msgstr "forum osTiket"
+
+msgid "osTicket Installer"
+msgstr "Pemasang osTicket"
+
+msgid "osTicket Team."
+msgstr "Pasukan osTicket."
+
+msgid "osTicket Upgrader"
+msgstr "penaik taraf osTiket"
+
+msgid "osTicket Version"
+msgstr "versi osTicket"
+
+msgid "osTicket installation has been completed successfully."
+msgstr "pemasangan osTicket telah selesai dengan jayanya."
+
+msgid "osTicket installer requires ability to write to the configuration file %s"
+msgstr "pemasang osTicket memerlukan keupayaan untuk menulis ke fail konfigurasi %s"
+
+msgid "osTicket installer requires ability to write to the configuration file, <b>include/ost-config.php</b>. A template copy is located in the include directory (<b>include/ost-sampleconfig.php</b>)."
+msgstr "pemasang osTicket memerlukan kebolehan untuk menulis kepada fail konfigurasi, <b>include/ost-config.php</b>. Salinan templat terletak dalam direktori include (<b>include/ost-sampleconfig.php</b>)."
+
+msgid "osTicket is already installed?"
+msgstr "osTicket telah dipasang?"
+
+msgid "osTicket is having trouble fetching emails from the following mail account"
+msgstr "osTiket menghadapi masalah semasa mengambil e-mel dari akaun mel berikut"
+
+msgid "osTicket requires MySQL %s or later!"
+msgstr "osTicket memerlukan MySQL %s atau kemudian!"
+
+msgid "osTicket requires table prefix in order to avoid possible table conflicts in a shared database."
+msgstr "osTicket memerlukan Awalan jadual untuk mengelakkan kemungkinan konflik jadual dalam pangkalan data yang dikongsi bersama."
+
+msgid "osTicket's base url (FQDN)"
+msgstr "asas url osTicket (FQDN)"
+
+msgid "per end user"
+msgstr "setiap pengguna akhir"
+
+msgid "per page."
+msgstr "setiap halaman."
+
+msgid "period"
+msgstr "tempoh"
+
+msgid "pipe.php only supports local piping - use http -> api/tickets.email"
+msgstr "pipe.php hanya menyokong paip tempatan - gunakan http -> api/tiket.emel"
+
+msgid "plugin"
+msgid_plural "plugins"
+msgstr[0] "plug masuk"
+
+msgid "premade response"
+msgid_plural "premade responses"
+msgstr[0] "respon pra-dibuat"
+
+msgid "process"
+msgstr "proses"
+
+msgid "properties definable for each item"
+msgstr "hartanah ditakrif untuk setiap item"
+
+msgid "recommended for all installations"
+msgstr "disyorkan untuk semua pemasangan"
+
+msgid "recommended for improved localization"
+msgstr "dicadangkan untuk penempatan yang lebih baik"
+
+msgid "recommended for plugins and language packs"
+msgstr "disyorkan untuk pemasangan dan pek bahasa"
+
+msgid "removed <strong>%1$s</strong>"
+msgstr "dibuang <strong>%1$s</strong>"
+
+msgid "reopen"
+msgstr "membuka semula"
+
+msgid "role"
+msgid_plural "roles"
+msgstr[0] "peranan-peranan"
+
+msgid "see name expansion"
+msgstr "lihat pengembangan nama"
+
+msgid "selected API key"
+msgid_plural "selected API keys"
+msgstr[0] "kunci API yang dipilih"
+
+msgid "selected SLA plan"
+msgid_plural "selected SLA plans"
+msgstr[0] "pelan SLA yang dipilih"
+
+msgid "selected agent"
+msgid_plural "selected agents"
+msgstr[0] "ejen yang dipilih"
+
+msgid "selected ban rule"
+msgid_plural "selected ban rules"
+msgstr[0] "peraturan larangan yang dipilih"
+
+msgid "selected canned response"
+msgid_plural "selected canned responses"
+msgstr[0] "respon terkumpul yang dipilih"
+
+msgid "selected category"
+msgid_plural "selected categories"
+msgstr[0] "kategori yang dipilih"
+
+msgid "selected custom form"
+msgid_plural "selected custom forms"
+msgstr[0] "borang biasa dipilih"
+
+msgid "selected custom list"
+msgid_plural "selected custom lists"
+msgstr[0] "senarai biasa dipilih"
+
+msgid "selected department"
+msgid_plural "selected departments"
+msgstr[0] "jabatan yang dipilih"
+
+msgid "selected email"
+msgid_plural "selected emails"
+msgstr[0] "e-mel yang dipilih"
+
+msgid "selected end user"
+msgid_plural "selected end users"
+msgstr[0] "pengguna akhir yang dipilih"
+
+msgid "selected filter"
+msgid_plural "selected filters"
+msgstr[0] "penapis yang dipilih"
+
+msgid "selected help topic"
+msgid_plural "selected help topics"
+msgstr[0] "topik-topik bantuan yang dipilih"
+
+msgid "selected image"
+msgid_plural "selected images"
+msgstr[0] "imej yang dipilih"
+
+msgid "selected log entry"
+msgid_plural "selected log entries"
+msgstr[0] "kemasukan log yang dipilih"
+
+msgid "selected plugin"
+msgid_plural "selected plugins"
+msgstr[0] "plug masuk dipilih"
+
+msgid "selected role"
+msgid_plural "selected roles"
+msgstr[0] "peranan yang dipilih"
+
+msgid "selected site page"
+msgid_plural "selected site pages"
+msgstr[0] "halaman tapak yang dipilih"
+
+msgid "selected task"
+msgid_plural "selected tasks"
+msgstr[0] "tugasan yang dipilih"
+
+msgid "selected team"
+msgid_plural "selected teams"
+msgstr[0] "pasukan yang dipilih"
+
+msgid "selected template set"
+msgid_plural "selected template sets"
+msgstr[0] "set templat yang dipilih"
+
+msgid "selected ticket"
+msgid_plural "selected tickets"
+msgstr[0] "tiket dipilih"
+
+msgid "selected ticket filter"
+msgid_plural "selected ticket filters"
+msgstr[0] "penapis tiket yang dipilih"
+
+msgid "selected user"
+msgid_plural "selected users"
+msgstr[0] "pengguna yang dipilih"
+
+msgid "set to <strong>%2$s</strong>"
+msgstr "ditetapkan untuk <strong>%2$s</strong>"
+
+msgid "show %s records"
+msgstr "tunjuk %s rekod"
+
+msgid "sign in here"
+msgstr "log masuk sini"
+
+msgid "site page"
+msgid_plural "site pages"
+msgstr[0] "halaman tapak"
+
+msgid "status"
+msgstr "status"
+
+msgid "system default"
+msgstr "sistem lalai"
+
+msgid "task"
+msgid_plural "tasks"
+msgstr[0] "tugasan"
+
+msgid "team"
+msgid_plural "teams"
+msgstr[0] "pasukan"
+
+msgid "template"
+msgid_plural "templates"
+msgstr[0] "templat"
+
+msgid "template set"
+msgstr "set template"
+
+msgid "the agent"
+msgstr "kepada Agen"
+
+msgid "the team"
+msgstr "kepada pasukan"
+
+msgid "this API key"
+msgstr "kunci API ini"
+
+msgid "this FAQ article"
+msgstr "artikel FAQ ini"
+
+msgid "this SLA plan"
+msgstr "pelan SLA ini"
+
+msgid "this agent"
+msgstr "ejen ini"
+
+msgid "this ban rule"
+msgstr "peraturan larangan ini"
+
+msgid "this canned response"
+msgstr "respon terkumpul ini"
+
+msgid "this category"
+msgstr "kategori ini"
+
+msgid "this custom form"
+msgstr "borang biasa ini"
+
+msgid "this custom list"
+msgstr "senarai biasa ini"
+
+msgid "this department"
+msgstr "jabatan ini"
+
+msgid "this email"
+msgstr "e-mel ini"
+
+msgid "this end user"
+msgstr "pengguna akhir ini"
+
+msgid "this help topic"
+msgstr "topik bantuan ini"
+
+msgid "this message template"
+msgstr "mesej template ini"
+
+msgid "this role"
+msgstr "Tambah Peranan Baru"
+
+msgid "this site page"
+msgstr "halaman tapak ini"
+
+msgid "this task"
+msgstr "tugas ini"
+
+msgid "this team"
+msgstr "pasukan ini"
+
+msgid "this template"
+msgstr "template ini"
+
+msgid "this template set"
+msgstr "set templat ini"
+
+msgid "this ticket"
+msgstr "tiket ini"
+
+msgid "this ticket filter"
+msgstr "penapis tiket ini"
+
+msgid "ticket"
+msgid_plural "tickets"
+msgstr[0] "tiket"
+
+msgid "ticket filter"
+msgstr "penapis tiket"
+
+msgid "to a Team"
+msgstr "kepada pasukan"
+
+msgid "to an Agent"
+msgstr "kepada Agen"
+
+msgid "to archive/delete tickets"
+msgstr "untuk arkib/padam tiket"
+
+msgid "to create tickets"
+msgstr "untuk buat tiket"
+
+msgid "to delete tickets"
+msgstr "untuk memadam tiket-tiket"
+
+msgid "to mass manage tickets"
+msgstr "untuk massa menguruskan tiket"
+
+msgid "to reopen tickets"
+msgstr "untuk membuka semula tiket"
+
+msgid "to resolve/close tickets"
+msgstr "untuk menyelesaikan/tutup tiket"
+
+msgid "transfer"
+msgstr "memindah"
+
+msgid "transferred"
+msgstr "dipindahkan"
+
+msgid "unassigned"
+msgstr "ditugaskan"
+
+msgid "unchecked"
+msgstr "Tidak Ditanda"
+
+msgid "unset <strong>%1$s</strong>"
+msgstr "Surat <strong>%1$s</strong>"
+
+msgid "users"
+msgstr "pengguna"
+
+msgid "vacation"
+msgstr "cuti"
+
+msgid "via %s"
+msgstr "melalui %s"
+
+msgid "yesterday"
+msgstr "semalam"
+
+msgid "you"
+msgstr "awak"
+
+msgctxt "action-button"
+msgid "Open"
+msgstr "Buka"
+
+msgctxt "queue-name"
+msgid "Open"
+msgstr "Buka"
+
+msgctxt "ticket state action"
+msgid "Archive"
+msgstr "Arkib"
+
+msgctxt "ticket state action"
+msgid "Close"
+msgstr "Tutup"
+
+msgctxt "ticket state action"
+msgid "Delete"
+msgstr "Padam"
+
+msgctxt "ticket state action"
+msgid "Open"
+msgstr "Buka"
+
+msgctxt "ticket state name"
+msgid "Archived"
+msgstr "Arkib"
+
+msgctxt "ticket state name"
+msgid "Closed"
+msgstr "Ditutup"
+
+msgctxt "ticket state name"
+msgid "Deleted"
+msgstr "Dihapuskan"
+
+msgctxt "ticket state name"
+msgid "Open"
+msgstr "Buka"

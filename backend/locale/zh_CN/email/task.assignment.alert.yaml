@@ -1,0 +1,26 @@
+#Email template: task.assignment.alert.yaml
+#Sent to agents when a task is assigned to them or the team to which
+#they belong.
+#Use %{assigner} to distinguish who made the assignment.
+---
+notes: |
+  Sent to agents when a task is assigned to them or the team to which
+  they belong. Use %{assigner} to distinguish who made the assignment.
+subject: |
+  安排给您的任务
+body: |
+  <strong>嗨%{assignee.name.first}，</strong></h3>
+  任务<a href="%{task.staff_link}">#%{task.number}</a>已由%{assigner.name.short}
+  分配给你
+  <br>
+  <br>
+  %{comments}
+  <br>
+  <br>
+  <hr>
+  <div>要查看/回复这个任务，请<a
+  href="%{task.staff_link}"><span style="color: rgb(84, 141, 212);"
+  >登录</span></a>支持系统</div>
+  <em style="font-size: small; ">您的友好客户支持系统</em>
+  <br><img src="cid:b56944cb4722cc5cda9d1e23a3ea7fbc"
+  alt="由osTicket提供技术支持" width="126" height="19" style="width: 126px;">

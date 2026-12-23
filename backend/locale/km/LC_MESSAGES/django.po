@@ -1,0 +1,7427 @@
+msgid ""
+msgstr "Language: km\nContent-Type: text/plain; charset=UTF-8\nPlural-Forms: nplurals=1; plural=0;\n"
+
+msgid "\"1\" is recommended if AJAX is not working"
+msgstr "\"1\"  ត្រូវបានផ្ដល់អនុសាសន៍ប្រសិនបើមាន ​​AJAX មិនធ្វើការ"
+
+msgid "%1$d - %2$d of %3$d"
+msgstr "% 1 $ d -% 2 $ d នៃ% 3 $ d"
+
+msgid "%1$d consecutive errors. Maximum of %2$d allowed"
+msgstr "% 1 $ d កំហុសជាប់គ្នា។ អតិបរមានៃ% 2 $ d ដែលបានអនុញ្ញាត"
+
+msgid "%1$d of %2$d %3$s %4$s"
+msgstr "% 1 $ d នៃ% 2 $ d% 3 $ s% 4 $ s"
+
+msgid "%1$d of %2$d %3$s activated"
+msgstr "% 1 $ d នៃ% 2 $ d% 3 $ s ដែលបានធ្វើឱ្យសកម្ម"
+
+msgid "%1$d of %2$d %3$s deleted"
+msgstr "% 1 $ d នៃ% 2 $ d% 3 $ s ដែលបានលុប"
+
+msgid "%1$d of %2$d %3$s disabled"
+msgstr "% 1 $ d នៃ% 2 $ d% 3 $ s ដែលបានបិទ"
+
+msgid "%1$d of %2$d %3$s enabled"
+msgstr "% 1 $ d នៃ% 2 $ d% 3 $ s ដែលបានអនុញ្ញាត"
+
+msgid "%1$d of %2$d %3$s made PRIVATE"
+msgstr "% 1 $ d នៃ% 2 $ d% 3 $ s ដែលបានធ្វើឱ្យឯកជន"
+
+msgid "%1$d of %2$d %3$s made PUBLIC"
+msgstr "% 1 $ d នៃ% 2 $ d% 3 $ s ដែលបានផ្សព្វផ្សាយជាសាធារណៈ"
+
+msgid "%1$d of %2$d %3$s removed"
+msgstr "% 1 $ d នៃ% 2 $ d% 3 $ s ដែលបានយកចេញ"
+
+msgid "%1$d of %2$d %3$s status changed to %4$s"
+msgstr "% 1 $ d នៃ% 2 $% d ស្ថានភាព 3 $ s បានផ្លាស់ប្តូរទៅ% 4 $ s"
+
+msgid "%1$d of %2$d %3$s updated"
+msgstr "% 1 $ d នៃ% 2 $ d% 3 $ s ដែលបានធ្វើបច្ចុប្បន្នភាព"
+
+msgid "%1$d of %2$d selected tickets"
+msgstr "% 1 $ d នៃ% 2 $ d សំបុត្រដែលបានជ្រើសរើស"
+
+msgid "%1$s (%2$s) logged in [%3$s]"
+msgstr "% 1 $ s (% 2 $ s) បានចូលទេ [% 3 $ s]"
+
+msgid "%1$s Contact us %2$s today for <u>expedited</u> help."
+msgstr "% 1 $ s ទំនាក់ទំនង% 2 $ s <u>ថ្ងៃនេះសម្រាប់ជំនួយឆាប់រហ័ស។</u>"
+
+msgid "%1$s Ticket #%2$s"
+msgstr "Error Translated"
+
+msgid "%1$s after %2$s"
+msgstr "% 1 $ s បន្ទាប់ពី% 2 $ s"
+
+msgid "%1$s before %2$s"
+msgstr "% 1 $ s មុនពេល% 2 $ s"
+
+msgid "%1$s between %2$s and %3$s"
+msgstr "% 1 $ s ចន្លោះ% 2 $ s និង% 3 $ s"
+
+msgid "%1$s has %2$d open tasks and cannot be closed"
+msgstr "% 1 $ s% 2 $ d ការបើកចំហរនិងមិនភារកិច្ចដែលអាចត្រូវបានបិទ"
+
+msgid "%1$s in the last %2$s"
+msgstr "% 1 $ s នៅក្នុង% ចុងក្រោយ 2 $ s"
+
+msgid "%1$s in the next %2$s"
+msgstr "% 1 $ s ក្នុង% 2 $ s ដែលក្រោយ"
+
+msgid "%1$s is missing data on %2$s one or more required fields %3$s and cannot be closed"
+msgstr "% 1 $ s ដែលត្រូវបានបាត់ទិន្នន័យនៅលើ% 2 $ s វាលដែលត្រូវការមួយឬច្រើនជាង% 3 $ s និងមិនអាចត្រូវបានបិទ"
+
+msgid "%1$s transferred from %2$s to %3$s"
+msgstr "% 1 $ s ដែលបានផ្ទេរពី% 2 $ s ទៅ% 3 $ s"
+
+msgid "%1$s: Invalid data: %2$s"
+msgstr "% 1 $ s: ទិន្នន័យមិនត្រឹមត្រូវ:% 2 $ s"
+
+msgid "%d Closed Ticket"
+msgid_plural "%d Closed Tickets"
+msgstr[0] "% d សំបុត្រដែលបានបិទ"
+
+msgid "%d FAQs matched your search criteria."
+msgstr "% d ត្រូវបានផ្គូផ្គងលក្ខណៈវិនិច្ឆ័យស្វែងរកសំនួររបស់អ្នក។"
+
+msgid "%d Open Ticket"
+msgid_plural "%d Open Tickets"
+msgstr[0] "% d បើកសំបុត្រ"
+
+msgid "%d days ago"
+msgstr "d ថ្ងៃ% មុន"
+
+msgid "%d hours ago"
+msgstr "d ម៉ោង% មុន"
+
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] "% d នាទី"
+
+msgid "%d minutes ago"
+msgstr "d នាទី% មុន"
+
+msgid "%d months ago"
+msgstr "ឃខែ% មុន"
+
+msgid "%d overdue tasks!"
+msgstr "% d ភារកិច្ចហួសកាលកំណត់!"
+
+msgid "%d seconds ago"
+msgstr "d វិនាទី% មុន"
+
+msgid "%d years ago"
+msgstr "d ឆ្នាំ% មុន"
+
+msgid "%s #%s deleted successfully"
+msgstr "Error Translated"
+
+msgid "%s &mdash; Organization"
+msgstr "% s បាន"
+
+msgid "%s (%d hours - %s)"
+msgstr "% s (% d ម៉ោង -% s)"
+
+msgid "%s - Relax!"
+msgstr "% s បាន - សម្រាក!"
+
+msgid "%s - access link sent to your email!"
+msgstr "%s - access link បានផ្ញើទៅអ៊ីមែលរបស់អ្នក!"
+
+msgid "%s Note"
+msgstr "% s បានចំណាំ"
+
+msgid "%s Tickets"
+msgstr "% s បានសំបុត្រចូលទស្សនា"
+
+msgid "%s added as a collaborator"
+msgstr "% s បានបន្ថែមទៀតថាជាអ្នកសហការ"
+
+msgid "%s already assigned to %s"
+msgstr "% s បានកំណត់រួចទៅ% s"
+
+msgid "%s already in the department"
+msgstr "% s បានរួចហើយនៅក្នុងនាយកដ្ឋាន"
+
+msgid "%s assigned to %s"
+msgstr "% s បានផ្ដល់តម្លៃទៅ% s"
+
+msgid "%s assigned to this organization will be orphaned."
+msgstr "% s បានផ្ដល់ទៅឱ្យអង្គការនេះនឹងត្រូវបានកំព្រា។"
+
+msgid "%s by {somebody} {timestamp}"
+msgstr "% s} {{នរណាម្នាក់ត្រាពេលវេលា}"
+
+msgid "%s cannot be closed"
+msgstr "% s មិនអាចត្រូវបានបិទ"
+
+msgid "%s contains \"%s\""
+msgstr "% s បានមាន \"%s\""
+
+msgid "%s does not have a value"
+msgstr "% s មិនមានតម្លៃ"
+
+msgid "%s does not have any tasks"
+msgstr "% s មិនមានការងារណាមួយឡើយ"
+
+msgid "%s does not have any tickets"
+msgstr "% s មិនមានសំបុត្រណាមួយឡើយ"
+
+msgid "%s does not include %s"
+msgstr "% s មិនមានរួមបញ្ចូល% s បាន"
+
+msgid "%s has a value"
+msgstr "% s បានមានតម្លៃ"
+
+msgid "%s in (%s)"
+msgstr "% s នៅក្នុង (% s)"
+
+msgid "%s includes %s"
+msgstr "% s បានរួមបញ្ចូល% s បាន"
+
+msgid "%s is %s"
+msgstr "% s% s បាន"
+
+msgid "%s is a required field"
+msgstr "% s គឺជាវាលដែលត្រូវការ"
+
+msgid "%s is already a collaborator"
+msgstr "% s ជាសហការីមួយរួចទៅហើយ"
+
+msgid "%s is available"
+msgstr "% s"
+
+msgid "%s is currently assigned to <b>%s</b>"
+msgstr "ក្នុង% s <b>បច្ចុប្បន្នត្រូវបានផ្ដល់ទៅ% s</b>"
+
+msgid "%s is not %s"
+msgstr "% s មិន% s បាន"
+
+msgid "%s is required"
+msgstr "% s ត្រូវបានទាមទារ"
+
+msgid "%s logged in [%s], via %s"
+msgstr "% s បានចូលទេ [% s], តាមរយៈ% s បាន"
+
+msgid "%s logged out [%s]"
+msgstr "% s បានចេញ [% s]"
+
+msgid "%s matches pattern %s"
+msgstr "% s បានផ្គូផ្គងលំនាំ% s បាន"
+
+msgid "%s not in (%s)"
+msgstr "% s មិននៅ (% s)"
+
+msgid "%s or greater"
+msgstr "% s បានឬខ្ពស់ជាងនេះ"
+
+msgid "%s or later"
+msgstr "% s បានឬនៅពេលក្រោយ"
+
+msgid "%s status changed to %s"
+msgstr "% s ដែលបានផ្លាស់ប្តូរស្ថានភាពទៅកាន់% s"
+
+msgid "%s successfully"
+msgstr "% s ដោយជោគជ័យ"
+
+msgid "%s transferred to %s department"
+msgstr "% s បានបញ្ជូនទៅកាន់មន្ទីរ% s បាន"
+
+msgid "%s: %s: Field not defined"
+msgstr "% s:% s: វាលមិនត្រូវបានកំណត់"
+
+msgid "%s: Call to non-existing function"
+msgstr "% s: ការហៅទៅនឹងការមិនមានមុខងារដែលមានស្រាប់"
+
+msgid "%s: Call to undefined function"
+msgstr "% s: ការហៅមុខងារមិនបានកំណត់"
+
+msgid "%s: Error parsing SQL schema! Get help from developers (#4)"
+msgstr "Error Translated"
+
+msgid "%s: Field must have `variable` set to be imported"
+msgstr "% s បាន: វាលត្រូវមាន `variable` កំណត់នឹងត្រូវបាននាំចូល"
+
+msgid "%s: Invalid or unknown"
+msgstr "% s: មិនស្គាល់ឬមិនត្រឹមត្រូវ"
+
+msgid "%s: Model does not define meta.pk"
+msgstr "% s: គំរូមិនកំណត់ meta.pk"
+
+msgid "%s: Model does not define meta.table"
+msgstr "% s: គំរូមិនកំណត់ meta.table"
+
+msgid "%s: Not a valid email address"
+msgstr "% s: មិនមានអាសយដ្ឋានអ៊ីមែលដែលមានសុពលភាព"
+
+msgid "%s: Poorly encoded base64 data"
+msgstr "% s បាន: ទិន្នន័យអ៊ីនកូដ base64 លំបាក"
+
+msgid "%s: Reply posted successfully"
+msgstr "% s: ឆ្លើយតបបង្ហោះដោយជោគជ័យ"
+
+msgid "%s: Reverse does not specify any constraints"
+msgstr "% s: បញ្ច្រាសមិនបញ្ជាក់ឧបសគ្គណាមួយ"
+
+msgid "%s: Unable to map header to the object field"
+msgstr "% s: មិនអាចផ្គូផ្គងបឋមកថាទៅវាលវត្ថុ"
+
+msgid "%s: Unable to process cleanup file"
+msgstr "% s: មិនអាចដំណើរការឯកសារសម្អាត"
+
+msgid "%s: Unable to retrieve template"
+msgstr "% s: មិនអាចទៅយកពុម្ព"
+
+msgid "%s: Unexpected data received in API request"
+msgstr "% s បាន: ទិន្នន័យដែលមិនបានរំពឹងទទួលបានក្នុងសំណើរបស់ API"
+
+msgid "%s: Unknown or invalid"
+msgstr "% s: មិនស្គាល់ឬមិនត្រឹមត្រូវ"
+
+msgid "%s: Unknown or invalid %s"
+msgstr "% s: មិនស្គាល់ឬមិនត្រឹមត្រូវ% s បាន"
+
+msgid "%s: Unknown or invalid ID."
+msgstr "% s: មិនស្គាល់ឬមិនត្រឹមត្រូវលេខសម្គាល់។"
+
+msgid "%s: Unknown or invalid number."
+msgstr "% s: មិនស្គាល់ឬមិនត្រឹមត្រូវចំនួន។"
+
+msgid "%s: Unknown or invalid schema signature (%s .. %s)"
+msgstr "% s: មិនស្គាល់ឬមិនត្រឹមត្រូវហត្ថលេខាគ្រោងការណ៍ (% s .. % s) បាន"
+
+msgid "%s: Unknown template style %s"
+msgstr "% s: មិនស្គាល់រចនាប័ទ្មពុម្ព% s បាន"
+
+msgid "(0 to disable)"
+msgstr "(0 ដើម្បីបិទ)"
+
+msgid "(Default)"
+msgstr "(លំនាំដើម)"
+
+msgid "(Enter a key). Value selected from the list initially"
+msgstr "(បញ្ចូលពាក្យគន្លឹះមួយ) ។ តម្លៃដែលបានជ្រើសពីបញ្ជីដំបូង"
+
+msgid "(Latest)"
+msgstr "(ក្រោយ)"
+
+msgid "(Override global setting)"
+msgstr "(បដិសេធការកំណត់ជាសកល)"
+
+msgid "(chars)"
+msgstr "(តួអក្សរ)"
+
+msgid "(disabled)"
+msgstr "(បិទ)"
+
+msgid "(enabled by default)"
+msgstr "(បើកដោយលំនាំដើម)"
+
+msgid "(faster performance)"
+msgstr "(ការសម្តែងលឿនជាងមុន)"
+
+msgid "(for HTML email processing)"
+msgstr "(សម្រាប់ដំណើរការអ៊ីម៉ែលរបស់ HTML)"
+
+msgid "(for XML API)"
+msgstr "(សម្រាប់ការ API XML)"
+
+msgid "(in-use and default template sets cannot be disabled)"
+msgstr "(នៅក្នុងការប្រើប្រាស់និងការពុម្ពលំនាំសំណុំមិនអាចត្រូវបានបិទ)"
+
+msgid "(in-use)"
+msgstr "(កំពុង​ប្រើ)"
+
+msgid "(internal)"
+msgstr "(ខាងក្នុង)"
+
+msgid "(on front-page sidebar)"
+msgstr "(នៅលើរបារចំហៀងទំព័រមុខ)"
+
+msgid "(optional)"
+msgstr "(ស្រេចចិត្ត)"
+
+msgid "(publish)"
+msgstr "(បោះពុម្ពផ្សាយ)"
+
+msgid "(retired)"
+msgstr "(ចូលនិវត្តន៍)"
+
+msgid "(root)"
+msgstr "(ជា root)"
+
+msgid "(rows)"
+msgstr "(ជួរដេក)"
+
+msgid "(truncated)"
+msgstr "(បានកាត់ឱ្យខ្លី)"
+
+msgid "(type not set)"
+msgstr "(ប្រភេទមិនបានកំណត់)"
+
+msgid "-- As Entered --"
+msgstr "- ដូចដែលបានបញ្ចូល -"
+
+msgid "<b>%s</b> posted %s"
+msgstr "<b>% s បានបង្ហោះ%</b> s បាន"
+
+msgid "<b>Hi %s</b> - You must <a>change your password to continue</a>!"
+msgstr "<b>សួស្តី% s បាន</b> - អ្នកត្រូវតែ <a>ផ្លាស់ប្តូរពាក្យសម្ងាត់របស់អ្នកដើម្បីបន្ត</a> !"
+
+msgid "<b>Welcome back %s</b>! You are listed as 'on vacation' Please let your manager know that you are back."
+msgstr "<b>សូមស្វាគមន៍ការត្រឡប់មកវិញ% s!</b> អ្នកត្រូវបានចុះបញ្ជីថា  នៅលើវិស្សមកាល សូមអនុញ្ញាតឱ្យអ្នកគ្រប់គ្រងរបស់អ្នកដឹងថាអ្នកមានត្រឡប់មកវិញ។"
+
+msgid "<b>{somebody}</b> added <strong>%s</strong> as collaborators {timestamp}"
+msgstr "<b>{នរណាម្នាក់}</b> <strong>បានបន្ថែម% s</strong> ជាអ្នកសហការ {ត្រាពេលវេលា}"
+
+msgid "<b>{somebody}</b> assigned this to <strong>{<Staff>data.staff}</strong> {timestamp}"
+msgstr "<b>{នរណាម្នាក់}</b> ដែលបានផ្ដល់នេះដើម្បី <strong>{</strong> <Staff> <strong>data.staff}</strong> {ត្រាពេលវេលា}"
+
+msgid "<b>{somebody}</b> assigned this to <strong>{<Team>data.team}</strong> {timestamp}"
+msgstr "<b>{នរណាម្នាក់}</b> ដែលបានផ្ដល់នេះដើម្បី <strong>{</strong> <Team> <strong>data.team}</strong> {ត្រាពេលវេលា}"
+
+msgid "<b>{somebody}</b> changed ownership to {<User>data.owner} {timestamp}"
+msgstr "<b>{} បានផ្លាស់ប្តូរភាពជាម្ចាស់នរណាម្នាក់ទៅ</b> { <User> data.owner} {ត្រាពេលវេលា}"
+
+msgid "<b>{somebody}</b> changed the status to <strong>{<TicketStatus>data.status}</strong> {timestamp}"
+msgstr "<b>{} បានផ្លាស់ប្តូរស្ថានភាពនរណាម្នាក់ទៅ</b> <strong>{</strong> <TicketStatus> <strong>data.status}</strong> {ត្រាពេលវេលា}"
+
+msgid "<b>{somebody}</b> claimed this {timestamp}"
+msgstr "<b>{នរណាម្នាក់បានអះអាងថានេះ {}}</b> ត្រាពេលវេលា"
+
+msgid "<b>{somebody}</b> removed <strong>%s</strong> from the collaborators {timestamp}"
+msgstr "<b>{នរណាម្នាក់}</b> <strong>បានយកចេញ% s</strong> ពីការសហការគ្នា {ត្រាពេលវេលា}"
+
+msgid "<b>{somebody}</b> resent <strong><a href=\"#thread-entry-{data.entry}\">a previous response</a></strong> {timestamp}"
+msgstr "Error Translated"
+
+msgid "<b>{somebody}</b> transferred this to <strong>{dept}</strong> {timestamp}"
+msgstr "<b>{នរណាម្នាក់}</b> <strong>{ផ្ទេរនេះដើម្បីត្រាពេលវេលានាយកដ្ឋាន}</strong> {}"
+
+msgid "<strong>%1$s</strong> changed from <strong>%2$s</strong> to <strong>%3$s</strong>"
+msgstr "<strong>% 1 $ s <strong>ដែលបានផ្លាស់ប្តូរពី%</strong></strong> <strong>2 $ <strong>s%</strong></strong> <strong>3 $ s</strong>"
+
+msgid "<strong>%1$s</strong> set to <strong>%2$s</strong>"
+msgstr "<strong>% 1 $ s</strong> <strong>ត្រូវបានកំណត់ទៅ% 2 $ s</strong>"
+
+msgid "<strong>Disable</strong> new ticket auto-response"
+msgstr "<strong>បិទសំបុត្រថ្មីការឆ្លើយតបស្វ័យប្រវត្តិ</strong>"
+
+msgid "<strong>Disable</strong> overdue alerts notices."
+msgstr "<strong>បិទការជូនដំណឹងការជូនដំណឹងហួសកាលកំណត់។</strong>"
+
+msgid "<strong>Stop</strong> processing further on match!"
+msgstr "<strong>បញ្ឈប់ដំណើរការបន្ថែមទៀតទៅលើការប្រកួត!</strong>"
+
+msgid "<strong>Use</strong> the Reply-To email header"
+msgstr "<strong>ប្រើការឆ្លើយតបក្បាលអ៊ីមែល</strong>"
+
+msgid "A collaborator"
+msgstr "សហការបាន"
+
+msgid "A confirmation email has been sent"
+msgstr "អ៊ីម៉ែលបញ្ជាក់ត្រូវបានផ្ញើ"
+
+msgid "A one-time notice sent, if enabled, when user has reached the maximum allowed open tickets."
+msgstr "ការជូនដំណឹងជាពេលវេលាមួយផ្ញើប្រសិនបើបានបើកនៅពេលដែលអ្នកប្រើបានឈានដល់អតិបរមាដែលបានអនុញ្ញាតសំបុត្របើកចំហ។"
+
+msgid "A page currently in-use CANNOT be disabled!"
+msgstr "ទំព័របច្ចុប្បន្ននេះនៅក្នុងការប្រើប្រាស់មិនអាចត្រូវបានបិទ!"
+
+msgid "A primary system language is required"
+msgstr "ភាសាប្រព័ន្ធបឋមគឺត្រូវបានទាមទារ"
+
+msgid "API"
+msgstr "ការ API"
+
+msgid "API Calls"
+msgstr "ហៅទូរស័ព្ទ API"
+
+msgid "API Error"
+msgstr "កំហុសក្នុងការ API"
+
+msgid "API Key"
+msgstr "កូនសោ API"
+
+msgid "API Key is auto-generated. Delete and re-add to change the key."
+msgstr "API ថាគន្លឹះសំខាន់គឺបង្កើតស្វ័យប្រវត្តិ។ លុបនិងបន្ថែមឡើងវិញដើម្បីផ្លាស់ប្តូរគន្លឹះ។"
+
+msgid "API Keys"
+msgstr "គ្រាប់ចុច API របស់"
+
+msgid "API key not authorized"
+msgstr "កូនសោ API មិនត្រូវបានអនុញ្ញាត"
+
+msgid "API key not found/active or source IP not authorized"
+msgstr "រកមិនឃើញកូនសោ API / សកម្មឬប្រភព IP ដែលមិនត្រូវបានអនុញ្ញាត"
+
+msgid "Abbrev"
+msgstr "Abbrev"
+
+msgid "Abbreviation"
+msgstr "អក្សរសង្ខេប"
+
+msgid "Ability to access the user directory"
+msgstr "សមត្ថភាពក្នុងការចូលដំណើរការថតអ្នកប្រើ"
+
+msgid "Ability to add new users"
+msgstr "សមត្ថភាពក្នុងការបន្ថែមអ្នកប្រើថ្មី"
+
+msgid "Ability to add/remove emails from banlist via ticket interface"
+msgstr "សមត្ថភាពក្នុងការបន្ថែម / យកអ៊ីមែលពី banlist តាមរយៈចំណុចប្រទាក់សំបុត្រ"
+
+msgid "Ability to add/update/disable/delete canned responses"
+msgstr "សមត្ថភាពក្នុងការបន្ថែម / ធ្វើឱ្យទាន់សម័យ / បិទ / លុបការឆ្លើយតបលុបចោល"
+
+msgid "Ability to add/update/disable/delete knowledgebase categories and FAQs"
+msgstr "សមត្ថភាពក្នុងការបន្ថែម / ធ្វើឱ្យទាន់សម័យ / បិទ / លុបប្រភេទមូលដ្ឋានចំណេះដឹងនិងសំនួរ"
+
+msgid "Ability to assign tasks to agents or teams"
+msgstr "សមត្ថភាពក្នុងការផ្ដល់ភារកិច្ចទៅភ្នាក់ងារឬក្រុម"
+
+msgid "Ability to assign tickets to agents or teams"
+msgstr "សមត្ថភាពក្នុងការផ្ដល់សំបុត្រចូលទស្សនាដល់ភ្នាក់ងារឬក្រុម"
+
+msgid "Ability to close tasks"
+msgstr "សមត្ថភាពក្នុងការបិទភារកិច្ច"
+
+msgid "Ability to close tickets"
+msgstr "សមត្ថភាពក្នុងការបិទការលក់សំបុត្រ"
+
+msgid "Ability to create new organizations"
+msgstr "សមត្ថភាពក្នុងការបង្កើតអង្គការថ្មី"
+
+msgid "Ability to create tasks"
+msgstr "សមត្ថភាពក្នុងការបង្កើតភារកិច្ច"
+
+msgid "Ability to delete organizations"
+msgstr "សមត្ថភាពក្នុងការលុបអង្គការ"
+
+msgid "Ability to delete tasks"
+msgstr "សមត្ថភាពក្នុងការលុបភារកិច្ច"
+
+msgid "Ability to delete tickets"
+msgstr "សមត្ថភាពក្នុងការលុបសំបុត្រ"
+
+msgid "Ability to delete users"
+msgstr "សមត្ថភាពក្នុងការលុបអ្នកប្រើ"
+
+msgid "Ability to edit tasks"
+msgstr "សមត្ថភាពក្នុងការកែសម្រួលភារកិច្ច"
+
+msgid "Ability to edit thread items of other agents"
+msgstr "សមត្ថភាពក្នុងការកែសម្រួលខ្សែស្រឡាយនៃភ្នាក់ងារធាតុផ្សេងទៀត"
+
+msgid "Ability to edit tickets"
+msgstr "សមត្ថភាពក្នុងការកែសម្រួលសំបុត្រ"
+
+msgid "Ability to manage active user accounts"
+msgstr "សមត្ថភាពក្នុងការគ្រប់គ្រងគណនីអ្នកប្រើសកម្ម"
+
+msgid "Ability to manage organizations"
+msgstr "សមត្ថភាពក្នុងការគ្រប់គ្រងអង្គការ"
+
+msgid "Ability to manage user information"
+msgstr "សមត្ថភាពក្នុងការគ្រប់គ្រងពរបស់អ្នកប្រើ"
+
+msgid "Ability to open tickets on behalf of users"
+msgstr "សមត្ថភាពក្នុងការបើកសំបុត្រជំនួសឱ្យអ្នកប្រើ"
+
+msgid "Ability to post a ticket reply"
+msgstr "សមត្ថភាពក្នុងការប្រកាសការឆ្លើយតបសំបុត្រមួយ"
+
+msgid "Ability to post task update"
+msgstr "សមត្ថភាពក្នុងការធ្វើឱ្យទាន់សម័យភារកិច្ចប្រកាស"
+
+msgid "Ability to transfer tasks between departments"
+msgstr "សមត្ថភាពក្នុងការផ្ទេរភារកិច្ចរវាងនាយកដ្ឋាន"
+
+msgid "Ability to transfer tickets between departments"
+msgstr "សមត្ថភាពក្នុងការផ្ទេរសំបុត្ររវាងនាយកដ្ឋាន"
+
+msgid "Ability to view stats of other agents in allowed departments"
+msgstr "សមត្ថភាពក្នុងការមើលស្ថិតិនៃភ្នាក់ងារផ្សេងទៀតនៅក្នុងមន្ទីរបានអនុញ្ញាត"
+
+msgid "About this osTicket Installation"
+msgstr "អំពីការដំឡើង osTicket នេះ"
+
+msgid "Accept email from unknown Users"
+msgstr "ព្រមទទួលអ៊ីម៉ែលពីអ្នកប្រើដែលមិនស្គាល់"
+
+msgid "Access"
+msgstr "ការចូលដំណើរការ"
+
+msgid "Access Credentials"
+msgstr "សិទ្ធិប្រើប្រាស់"
+
+msgid "Access Denied"
+msgstr "ការចូលដំណើរការត្រូវបានបដិសេធ"
+
+msgid "Access Denied. Contact Admin"
+msgstr "ការចូលដំណើរការត្រូវបានបដិសេធ។ ទាក់ទងអ្នកគ្រប់គ្រង"
+
+msgid "Access Denied. Contact your help desk administrator to have an account registered for you"
+msgstr "ការចូលដំណើរការត្រូវបានបដិសេធ។ សូមទាក់ទងអ្នកគ្រប់គ្រងក្នុង helpdesk របស់អ្នកដើម្បីមានគណនីមួយដែលបានចុះឈ្មោះសម្រាប់អ្នក"
+
+msgid "Access Denied. Possibly invalid ticket ID"
+msgstr "ការចូលដំណើរការត្រូវបានបដិសេធ។ លេខសម្គាល់សំបុត្រមិនត្រឹមត្រូវ"
+
+msgid "Access denied"
+msgstr "ការចូលដំណើរការត្រូវបានបដិសេធ"
+
+msgid "Access denied. Contact admin if you believe this is in error"
+msgstr "ការចូលដំណើរការត្រូវបានបដិសេធ។ សូមទាក់ទងអ្នកគ្រប់គ្រងប្រសិនបើអ្នកជឿថានេះជាកំហុស"
+
+msgid "Access link"
+msgstr "តំណភ្ជាប់ការចូលដំណើរការ"
+
+msgid "Account"
+msgstr "គណនី"
+
+msgid "Account Access"
+msgstr "ការចូលដំណើរការគណនី"
+
+msgid "Account Confirmation Email"
+msgstr "បញ្ជាក់គណនីអ៊ីម៉ែល"
+
+msgid "Account Confirmed Page"
+msgstr "គណនីទំព័របញ្ជាក់"
+
+msgid "Account Flags"
+msgstr "ទង់គណនី"
+
+msgid "Account Manager"
+msgstr "អ្នកគ្រប់គ្រង​គណនី"
+
+msgid "Account Registration"
+msgstr "ការចុះឈ្មោះគណនី"
+
+msgid "Account activation email sent to %s"
+msgstr "អ៊ីម៉ែលសកម្មភាពគណនីដែលបានផ្ញើទៅកាន់% s"
+
+msgid "Account confirmation required"
+msgstr "ការបញ្ជាក់គណនីដែលបានទាមទារ"
+
+msgid "Account is administratively locked"
+msgstr "គណនីត្រូវបានចាក់សោរដ្ឋបាល"
+
+msgid "Account is already confirmed"
+msgstr "គណនីត្រូវបានបញ្ជាក់រួចទៅហើយ"
+
+msgid "Account password reset email sent to %s"
+msgstr "គណនីអ៊ីមែលប្ដូរពាក្យសម្ងាត់ត្រូវបានផ្ញើទៅកាន់% s"
+
+msgid "Acquiring Lock"
+msgstr "ចាក់សោការទទួល"
+
+msgid "Action Denied. Ticket is locked by someone else!"
+msgstr "សកម្មភាពបដិសេធ។ សំបុត្រត្រូវបានចាក់សោដោយនរណាម្នាក់ផ្សេងទៀត!"
+
+msgid "Action Denied. You are not allowed to assign/reassign tickets."
+msgstr "សកម្មភាពបដិសេធ។ អ្នកមិនត្រូវបានអនុញ្ញាតឱ្យផ្ដល់ / ផ្ដល់សំបុត្រ។"
+
+msgid "Action denied. Contact admin for access"
+msgstr "សកម្មភាពបដិសេធ។ គ្រប់គ្រងទំនាក់ទំនងសម្រាប់ការចូលដំណើរការ"
+
+msgid "Actions"
+msgstr "សកម្មភាព"
+
+msgid "Actions are executed in the order declared below"
+msgstr "សកម្មភាពនេះត្រូវបានប្រតិបត្តិក្នុងលំដាប់ដែលបានប្រកាសដូចខាងក្រោម"
+
+msgid "Active"
+msgstr "ដែលសកម្ម"
+
+msgid "Active (Registered)"
+msgstr "សកម្ម (ដែលបានចុះឈ្មោះ)"
+
+msgid "Activity Description"
+msgstr "សកម្មភាពសង្ខេប"
+
+msgid "Activity Title"
+msgstr "ចំណងជើងសកម្មភាព"
+
+msgid "Add"
+msgstr "បន្ថែម"
+
+msgid "Add \"Full Access\" permission for the \"Everyone\" user"
+msgstr "បន្ថែមសិទ្ធិ \"Full Access\" សម្រាប់ \"Everyone\" អ្នកប្រើ"
+
+msgid "Add Arrow"
+msgstr "បន្ថែមព្រួញ"
+
+msgid "Add Collaborator"
+msgstr "បន្ថែមសហការី"
+
+msgid "Add Custom Form"
+msgstr "បន្ថែមសំណុំបែបបទផ្ទាល់ខ្លួន"
+
+msgid "Add Ellipse"
+msgstr "បន្ថែមពងក្រពើ"
+
+msgid "Add FAQ"
+msgstr "បន្ថែមសំណួរគេសួរញឹកញាប់"
+
+msgid "Add Filter"
+msgstr "បន្ថែមតម្រង"
+
+msgid "Add Form"
+msgstr "បន្ថែមសំណុំបែបបទ"
+
+msgid "Add Key"
+msgstr "បន្ថែមកូនសោ"
+
+msgid "Add List"
+msgstr "បន្ថែមបញ្ជី"
+
+msgid "Add New"
+msgstr "បន្ថែមថ្មី"
+
+msgid "Add New API Key"
+msgstr "គន្លឹះបន្ថែមថ្មី API របស់"
+
+msgid "Add New Agent"
+msgstr "បន្ថែមភ្នាក់ងារថ្មី"
+
+msgid "Add New Canned Response"
+msgstr "បន្ថែមឆ្លើយតបលុបចោលធនាគារថ្មី"
+
+msgid "Add New Category"
+msgstr "បន្ថែមប្រភេទថ្មី"
+
+msgid "Add New Custom Form"
+msgstr "បន្ថែមសំណុំបែបបទអតិថិជនថ្មី"
+
+msgid "Add New Custom List"
+msgstr "បន្ថែមបញ្ជីអតិថិជនថ្មី"
+
+msgid "Add New Department"
+msgstr "បន្ថែមនាយកដ្ឋានថ្មី"
+
+msgid "Add New Email"
+msgstr "បន្ថែមថ្មីអ៊ីម៉ែល"
+
+msgid "Add New Email Address"
+msgstr "បន្ថែមអាស័យដ្ឋានអ៊ីមែលថ្មី"
+
+msgid "Add New Email Address to Ban List"
+msgstr "បន្ថែមអាស័យដ្ឋានអ៊ីមែលថ្មីដើម្បីហាមឃាត់បញ្ជី"
+
+msgid "Add New FAQ"
+msgstr "បន្ថែមថ្មីសំណួរគេសួរញឹកញាប់"
+
+msgid "Add New Filter"
+msgstr "បន្ថែមតម្រងថ្មី"
+
+msgid "Add New Help Topic"
+msgstr "បន្ថែមជំនួយថ្មីប្រធានបទ"
+
+msgid "Add New Item"
+msgstr "បន្ថែមធាតុថ្មី"
+
+msgid "Add New List Item"
+msgstr "បន្ថែមធាតុបញ្ជីថ្មី"
+
+msgid "Add New Organization"
+msgstr "បន្ថែមអង្គការថ្មី"
+
+msgid "Add New Page"
+msgstr "បន្ថែមទំព័រថ្មី"
+
+msgid "Add New Plugin"
+msgstr "បន្ថែមកម្មវិធីជំនួយថ្មី"
+
+msgid "Add New Response"
+msgstr "បន្ថែមឆ្លើយតបថ្មី"
+
+msgid "Add New Role"
+msgstr "បន្ថែមសិទ្ធថ្មី"
+
+msgid "Add New SLA Plan"
+msgstr "បន្ថែមផែនការសេវាកម្មថ្មី"
+
+msgid "Add New Sequence"
+msgstr "បន្ថែមលំដាប់ថ្មី"
+
+msgid "Add New Task"
+msgstr "បន្ថែមភារកិច្ចថ្មី"
+
+msgid "Add New Team"
+msgstr "បន្ថែមក្រុមថ្មី"
+
+msgid "Add New Template"
+msgstr "បន្ថែមពុម្ពថ្មី"
+
+msgid "Add New Template Set"
+msgstr "បន្ថែមពុម្ពថ្មីកំណត់"
+
+msgid "Add New User"
+msgstr "បន្ថែមអ្នកប្រើថ្មី"
+
+msgid "Add Organization"
+msgstr "បន្ថែមអង្គការ"
+
+msgid "Add Other Field"
+msgstr "បន្ថែមវាលផ្សេងទៀត"
+
+msgid "Add Page"
+msgstr "បន្ថែមទំព័រ"
+
+msgid "Add Plan"
+msgstr "បន្ថែមផែនការ"
+
+msgid "Add Response"
+msgstr "បន្ថែមឆ្លើយតប"
+
+msgid "Add Role"
+msgstr "បន្ថែមតួនាទី"
+
+msgid "Add Rule"
+msgstr "បន្ថែមវិធាន"
+
+msgid "Add Template"
+msgstr "បន្ថែមទំព័រគំរូ"
+
+msgid "Add Text"
+msgstr "បន្ថែមអត្ថបទ"
+
+msgid "Add Topic"
+msgstr "បន្ថែមប្រធានបទ"
+
+msgid "Add User"
+msgstr "បន្ថែមអ្នកប្រើ"
+
+msgid "Add a Language"
+msgstr "បន្ថែមភាសាមួយ"
+
+msgid "Add a collaborator"
+msgstr "បន្ថែមសហការី"
+
+msgid "Add a custom form"
+msgstr "បន្ថែមសំណុំបែបបទផ្ទាល់ខ្លួន"
+
+msgid "Add a form"
+msgstr "បន្ថែមសំណុំបែបបទមួយ"
+
+msgid "Add a separate field for the extension"
+msgstr "បន្ថែមវាលដាច់ដោយឡែកមួយសម្រាប់ផ្នែកបន្ថែម"
+
+msgid "Add new custom form section"
+msgstr "បន្ថែមផ្នែកទម្រង់បែបបទផ្ទាល់ខ្លួនថ្មី"
+
+msgid "Add to Organization"
+msgstr "បន្ថែមទៅអង្គការ"
+
+msgid "Add to all tickets from this organization"
+msgstr "បន្ថែមទៅសំបុត្រទាំងអស់ពីអង្គការនេះ"
+
+msgid "Additional File Type Filters"
+msgstr "តម្រងប្រភេទឯកសារបន្ថែម"
+
+msgid "Addressee (To and Cc)"
+msgstr "សំបុត្រ (ដើម្បីនិង CC)"
+
+msgid "Admin"
+msgstr "admin"
+
+msgid "Admin Dashboard"
+msgstr "ផ្ទាំងគ្រប់គ្រង admin"
+
+msgid "Admin Email"
+msgstr "admin អ៊ីម៉ែល"
+
+msgid "Admin Notes"
+msgstr "កំណត់ត្រា admin"
+
+msgid "Admin Panel"
+msgstr "បន្ទះគ្រប់គ្រង"
+
+msgid "Admin User"
+msgstr "អ្នកគ្រប់គ្រង"
+
+msgid "Admin's Email Address"
+msgstr "អាសយដ្ឋានអ៊ីមែលរបស់អ្នកគ្រប់គ្រង"
+
+msgid "Admin's first name"
+msgstr "ឈ្មោះដំបូងរបស់អ្នកគ្រប់គ្រង"
+
+msgid "Admin's last name"
+msgstr "ឈ្មោះចុងក្រោយរបស់អ្នកគ្រប់គ្រង"
+
+msgid "Admin's login name. Must be at least three (3) characters."
+msgstr "ឈ្មោះចូលរបស់អ្នកគ្រប់គ្រងរបស់ខ្លួន។ ត្រូវតែមានយ៉ាងហោចណាស់បី (3) តួអក្សរ។"
+
+msgid "Admin's personal email address. Must be different from system's default email."
+msgstr "អាសយដ្ឋានអ៊ីម៉ែលផ្ទាល់ខ្លួនរបស់អ្នកគ្រប់គ្រងរបស់ខ្លួន។ ត្រូវតែខុសគ្នាពីអ៊ីមែលលំនាំដើមរបស់ប្រព័ន្ធ។"
+
+msgid "Administratively Locked"
+msgstr "ចាក់សោផ្នែករដ្ឋបាល"
+
+msgid "Administrator"
+msgstr "អ្នកគ្រប់គ្រង"
+
+msgid "Advanced Ticket Search"
+msgstr "សំបុត្រស្វែងរកកម្រិតខ្ពស់"
+
+msgid "After %d month"
+msgid_plural "After %d months"
+msgstr[0] "បន្ទាប់ពីខែ% d"
+
+msgid "Agent"
+msgstr "ភ្នាក់ងារ"
+
+msgid "Agent Assigned"
+msgstr "ភ្នាក់ងារផ្ដល់"
+
+msgid "Agent Dashboard"
+msgstr "ភ្នាក់ងារផ្ទាំងគ្រប់គ្រង"
+
+msgid "Agent Directory"
+msgstr "ថតភ្នាក់ងារ"
+
+msgid "Agent Excessive Logins"
+msgstr "ចូលហួសហេតុភ្នាក់ងារ"
+
+msgid "Agent Identity Masking"
+msgstr "ភ្នាក់ងារអត្តសញ្ញាណរបាំង"
+
+msgid "Agent Login"
+msgstr "ភ្នាក់ងារចូល"
+
+msgid "Agent Maximum File Size"
+msgstr "ភ្នាក់ងារទំហំឯកសារអតិបរមា"
+
+msgid "Agent Panel"
+msgstr "បន្ទះភ្នាក់ងារ"
+
+msgid "Agent Password Reset"
+msgstr "ភ្នាក់ងារកំណត់ឡើងវិញពាក្យសម្ងាត់"
+
+msgid "Agent Session Timeout"
+msgstr "អស់ពេលសម័យភ្នាក់ងារ"
+
+msgid "Agent Settings and Options"
+msgstr "ភ្នាក់ងារនិងជម្រើសការកំណត់"
+
+msgid "Agent Welcome Email"
+msgstr "ភ្នាក់ងារសូមស្វាគមន៍អ៊ីមែល"
+
+msgid "Agent assigning the ticket"
+msgstr "ភ្នាក់ងារផ្ដល់សំបុត្រ"
+
+msgid "Agent has access to the admin panel"
+msgstr "ភ្នាក់ងារមានសិទ្ធិចូលដំណើរការទៅកាន់បន្ទះគ្រប់គ្រង"
+
+msgid "Agent is unavailable for assignment"
+msgstr "ភ្នាក់ងារកិច្ចការគឺមិនអាចប្រើបានសម្រាប់"
+
+msgid "Agent logout"
+msgstr "ចេញភ្នាក់ងារ"
+
+msgid "Agent name"
+msgstr "ឈ្មោះភ្នាក់ងារ"
+
+msgid "Agent performing the assignment"
+msgstr "ភ្នាក់ងារសម្តែងកិច្ចការនោះ"
+
+msgid "Agent posting the note or response"
+msgstr "ភ្នាក់ងារប្រកាសចំណាំឬការឆ្លើយតប"
+
+msgid "Agent will have access to tickets assigned to a team they belong to regardless of the ticket's department. Alerts can be enabled for each associated team."
+msgstr "ភ្នាក់ងារនឹងមានសិទ្ធិចូលដំណើរការសំបុត្រដែលបានផ្ដល់ទៅក្រុមមួយដែលពួកគេជាកម្មសិទ្ធិរបស់សំបុត្រដោយមិនគិតពីនាយកដ្ឋានរបស់។ ការជូនដំណឹងអាចត្រូវបានបើកសម្រាប់ក្រុមដែលត្រូវបានផ្សារភ្ជាប់គ្នា។"
+
+msgid "Agent's ticket view link"
+msgstr "ភ្នាក់ងារតំណទិដ្ឋភាពសំបុត្រ"
+
+msgid "Agents"
+msgstr "ភ្នាក់ងារ"
+
+msgid "Agents (%d)"
+msgstr "ភ្នាក់ងារ (% d)"
+
+msgid "Agents Settings"
+msgstr "ការកំណត់ភ្នាក់ងារ"
+
+msgid "Alert"
+msgstr "ជូនដំណឹង"
+
+msgid "Alert sent out to Agents when internal activity such as an internal note or an agent reply is appended to a ticket."
+msgstr "ការជូនដំណឹងត្រូវបានផ្ញើចេញទៅភ្នាក់ងារពេលសកម្មភាពអន្តរជាតិដូចជាការចំណាំផ្ទៃក្នុងឬការឆ្លើយតបភ្នាក់ងារត្រូវបានបន្ថែមទៅសំបុត្រមួយ។"
+
+msgid "Alert sent to agents on stale or overdue task."
+msgstr "ការជូនដំណឹងដែលបានផ្ញើទៅភ្នាក់ងារនៅលើភារកិច្ច stale ឬហួសកាលកំណត់។"
+
+msgid "Alert sent to agents on stale or overdue tickets."
+msgstr "ការជូនដំណឹងដែលបានផ្ញើទៅភ្នាក់ងារលក់សំបុត្រ stale ឬនៅលើហួសកាលកំណត់។"
+
+msgid "Alert sent to agents on task assignment."
+msgstr "ការជូនដំណឹងដែលបានផ្ញើទៅភ្នាក់ងារតាមការចាត់តាំងភារកិច្ច។"
+
+msgid "Alert sent to agents on task transfer."
+msgstr "ការជូនដំណឹងដែលបានផ្ញើទៅភ្នាក់ងារផ្ទេរភារកិច្ចលើ។"
+
+msgid "Alert sent to agents on ticket assignment."
+msgstr "ការជូនដំណឹងដែលបានផ្ញើទៅភ្នាក់ងារតាមការចាត់តាំងសំបុត្រ។"
+
+msgid "Alert sent to agents on ticket transfer."
+msgstr "ការជូនដំណឹងដែលបានផ្ញើទៅភ្នាក់ងារនៅលើការផ្ទេរសំបុត្រ។"
+
+msgid "Alert sent to agents, if enabled, on new task."
+msgstr "ការជូនដំណឹងដែលបានផ្ញើទៅភ្នាក់ងារប្រសិនបើបានអនុញ្ញាតនៅលើភារកិច្ចថ្មី។"
+
+msgid "Alert sent to agents, if enabled, on new ticket."
+msgstr "ការជូនដំណឹងដែលបានផ្ញើទៅភ្នាក់ងារប្រសិនបើបានបើកនៅលើសំបុត្រថ្មី។"
+
+msgid "Alert sent to agents, if enabled, when user replies to an existing ticket."
+msgstr "ការជូនដំណឹងដែលបានផ្ញើទៅភ្នាក់ងារប្រសិនបើបានបើកនៅពេលដែលអ្នកប្រើឆ្លើយតបទៅនឹងសំបុត្រដែលមានស្រាប់។"
+
+msgid "Alert sent to selected agents, if enabled, on new activity."
+msgstr "ការជូនដំណឹងដែលបានផ្ញើទៅឱ្យភ្នាក់ងារជ្រើសរើសបានប្រសិនបើបានអនុញ្ញាតការលើសកម្មភាពថ្មី។"
+
+msgid "Alerts"
+msgstr "ការជូនដំណឹង"
+
+msgid "Alerts &amp; Notices"
+msgstr "ការជូនដំណឹង"
+
+msgid "All"
+msgstr "ទាំងអស់"
+
+msgid "All Categories"
+msgstr "ប្រភេទទាំងអស់"
+
+msgid "All Departments"
+msgstr "មន្ទីរទាំងអស់"
+
+msgid "All Help Topics"
+msgstr "ប្រធានបទជំនួយទាំងអស់"
+
+msgid "All Tasks (%s)"
+msgstr "ភារកិច្ចទាំងអស់ (% s)"
+
+msgid "All Teams"
+msgstr "ក្រុមទាំងអស់"
+
+msgid "All Tickets"
+msgstr "សំបុត្រទាំងអស់"
+
+msgid "All Topics"
+msgstr "ប្រធានបទទាំងអស់"
+
+msgid "All logs"
+msgstr "កំណត់ហេតុទាំងអស់"
+
+msgid "All members see all tickets"
+msgstr "សមាជិកទាំងអស់បានមើលឃើញការលក់សំបុត្រទាំងអស់"
+
+msgid "Allow Future Dates"
+msgstr "អនុញ្ញាតឱ្យបរិច្ឆេទនាពេលអនាគត"
+
+msgid "Allow HTML input in this box"
+msgstr "អនុញ្ញាតឱ្យបញ្ចូល HTML ក្នុងប្រអប់នេះ"
+
+msgid "Allow Reopen"
+msgstr "អនុញ្ញាតឱ្យបើក"
+
+msgid "Allow entries into the future"
+msgstr "អនុញ្ញាតឱ្យមានធាតុចូលទៅក្នុងពេលអនាគត"
+
+msgid "Allow multiple selections"
+msgstr "អនុញ្ញាតការជ្រើសរើសច្រើន"
+
+msgid "Allow tickets on this status to be reopened by end users"
+msgstr "អនុញ្ញាតឱ្យសំបុត្រចូលទស្សនានៅលើស្ថានភាពនេះត្រូវបានបើកទ្វារឡើងវិញដោយអ្នកប្រើចុងបញ្ចប់"
+
+msgid "Alphabetical"
+msgstr "លំដាប់អក្សរក្រម"
+
+msgid "Alphabetical (Reversed)"
+msgstr "លំដាប់អក្សរក្រម (ត្រឡប់)"
+
+msgid "Alphabetically"
+msgstr "តាមលំដាប់អក្សរក្រម"
+
+msgid "Already in use system email"
+msgstr "រួចហើយនៅក្នុងការប្រើអ៊ីម៉ែលរបស់ប្រព័ន្ធ"
+
+msgid "Already in-use as system email"
+msgstr "រួចហើយនៅក្នុងការប្រើប្រាស់ជាអ៊ីម៉ែលរបស់ប្រព័ន្ធ"
+
+msgid "An access link will be emailed to you."
+msgstr "តំណភ្ជាប់ការចូលដំណើរការមួយនឹងត្រូវបានផ្ញើតាមអ៊ីមែលទៅកាន់អ្នក។"
+
+msgid "Annotate"
+msgstr "annotate"
+
+msgid "Answer"
+msgstr "ចម្លើយ"
+
+msgid "Answered"
+msgstr "ឆ្លើយថា:"
+
+msgid "Any"
+msgstr "ណាមួយឡើយ"
+
+msgid "Append"
+msgstr "បន្ថែមខាងចុង"
+
+msgid "Applications"
+msgstr "ការកម្មវិធី"
+
+msgid "Applied cleanup script %s"
+msgstr "ស្គ្រីប% s ដែលបានអនុវត្តសម្អាត"
+
+msgid "Apply"
+msgstr "អនុវត្ត"
+
+msgid "Applying updates to database stream: %s"
+msgstr "ការដាក់ពាក្យសុំធ្វើឱ្យទាន់សម័យទៅចរន្តមូលដ្ឋានទិន្នន័យ% s"
+
+msgid "Archive"
+msgstr "ទុកជាឯកសារ Archived"
+
+msgid "Archived"
+msgstr "ទុកជាឯកសារ Archived"
+
+msgid "Are you sure want to <b>disable</b> %s?"
+msgstr "<b>តើអ្នកប្រាកដជាចង់បិទ%</b> s ឬ?"
+
+msgid "Are you sure want to <b>enable</b> %s?"
+msgstr "<b>តើអ្នកប្រាកដជាចង់បើក%</b> s បានទេ?"
+
+msgid "Are you sure want to flag the selected tasks as <font color=\"red\"><b>overdue</b></font>?"
+msgstr "<font color=\"red\"><b>តើអ្នកប្រាកដជាចង់ទង់ជាតិភារកិច្ចដែលបានជ្រើសជាហួសពេលកំណត់?</b></font>"
+
+msgid "Are you sure you want to <b>REMOVE</b> %1$s from <strong>%2$s</strong>?"
+msgstr "<b>តើអ្នកពិតជាចង់យក%</b> 1 $ s <strong>ពី% 2 $ s?</strong>"
+
+msgid "Are you sure you want to <b>ban</b> %s?"
+msgstr "<b>តើអ្នកប្រាកដជាចង់ហាម%</b> s ឬ?"
+
+msgid "Are you sure you want to <b>change</b> ticket owner to %s?"
+msgstr "<b>តើអ្នកពិតជាចង់ផ្លាស់ប្តូរម្ចាស់សំបុត្រទៅកាន់%</b> s?"
+
+msgid "Are you sure you want to <b>disable</b> %s?"
+msgstr "<b>តើអ្នកប្រាកដជាចង់បិទ%</b> s ឬ?"
+
+msgid "Are you sure you want to <b>disable</b> (lock) %s?"
+msgstr "<b>តើអ្នកប្រាកដជាចង់បិទ</b> (ចាក់សោ)% s ឬ?"
+
+msgid "Are you sure you want to <b>enable</b> %s?"
+msgstr "<b>តើអ្នកប្រាកដថាអ្នកចង់បើក%</b> s ឬ?"
+
+msgid "Are you sure you want to <b>enable</b> (unlock) %s?"
+msgstr "<b>តើអ្នកពិតជាចង់អនុញ្ញាត</b> (ដោះសោ)% s ឬ?"
+
+msgid "Are you sure you want to <b>remove</b> %s from ban list?"
+msgstr "<b>តើអ្នកពិតជាចង់យក%</b> s <b>ចេញពីបញ្ជីហាមឃាត់?</b>"
+
+msgid "Are you sure you want to <b>unassign</b> ticket from <b>%s</b>?"
+msgstr "<b><b>តើអ្នកពិតជាចង់មិនទាន់បែងចែកសំបុត្រពី%</b> s?</b>"
+
+msgid "Are you sure you want to CLAIM %s?"
+msgstr "តើអ្នកពិតជាចង់បណ្តឹងទាមទារ% s ឬ?"
+
+msgid "Are you sure you want to DELETE %s?"
+msgstr "តើអ្នកប្រាកដជាចង់លុប% s ឬ?"
+
+msgid "Are you sure you want to change the user's organization?"
+msgstr "តើអ្នកប្រាកដជាចង់ផ្លាស់ប្តូររបស់អង្គការអ្នកប្រើ?"
+
+msgid "Are you sure you want to flag the ticket as <b>answered</b>?"
+msgstr "<b>តើអ្នកពិតជាចង់ទង់ជាតិនេះជាព្រះបន្ទូលតបថា:</b> សំបុត្រ?"
+
+msgid "Are you sure you want to flag the ticket as <b>unanswered</b>?"
+msgstr "<b>តើអ្នកពិតជាចង់ទង់ជាតិសំបុត្រជាការដែលមិនបានឆ្លើយ?</b>"
+
+msgid "Are you sure you want to flag the ticket as <font color=\"red\"><b>overdue</b></font>?"
+msgstr "<font color=\"red\"><b>តើអ្នកពិតជាចង់ទង់ជាតិសំបុត្រនេះហួសពេលកំណត់ដូចជា?</b></font>"
+
+msgid "Are you sure you want to leave? Any changes or info you've entered will be discarded!"
+msgstr "តើអ្នកពិតជាចង់ទុកឬ? ការផ្លាស់ប្តូរណាមួយឬ info ដែលអ្នកបានបញ្ចូលនឹងត្រូវបានបោះបង់!"
+
+msgid "Are you sure you want to make %s <b>private</b> (internal)?"
+msgstr "តើអ្នកពិតជាចង់ធ្វើឱ្យ% s <b>បានទេឯកជន</b> (ខាងក្នុង)?"
+
+msgid "Are you sure you want to make %s <b>public</b>?"
+msgstr "តើអ្នកពិតជាចង់ធ្វើឱ្យ% s <b>បានជាសាធារណៈ?</b>"
+
+msgid "Are you sure you want to remove this attachment?"
+msgstr "តើអ្នកពិតជាចង់យកឯកសារភ្ជាប់នេះ?"
+
+msgid "Are you sure you want to send a <b>Password Reset Link</b> to <em> %s </em>?"
+msgstr "<em><b>តើអ្នកពិតជាចង់ផ្ញើពាក្យសម្ងាត់មួយកំណត់ឡើងវិញតំណភ្ជាប់ទៅកាន់%</b> s?</em>"
+
+msgid "Are you sure you want to send an <b>Account Activation Link</b> to <em> %s </em>?"
+msgstr "<em><b>តើអ្នកពិតជាចង់ផ្ញើសកម្មគណនីតំណភ្ជាប់ទៅកាន់%</b> s?</em>"
+
+msgid "Article Content"
+msgstr "មាតិកាអត្ថបទ"
+
+msgid "Ascending"
+msgstr "លំដាប់ឡើង"
+
+msgid "Assign"
+msgstr "ចាត់តាំង"
+
+msgid "Assign Agent"
+msgstr "ចាត់តាំងភ្នា​​ក់ងារ"
+
+msgid "Assign Tasks"
+msgstr "អ្នកគ្រប់គ្រង"
+
+msgid "Assign Team"
+msgstr "ចាត់តាំងក្រុម"
+
+msgid "Assign To"
+msgstr "ផ្ដល់ទៅឱ្យ"
+
+msgid "Assign tickets from this organization to the <em>Account Manager</em>"
+msgstr "<em>សំបុត្រពីអង្គការចាត់តាំងនេះទៅកម្មវិធីគ្រប់គ្រងគណនី</em>"
+
+msgid "Assign to Agent"
+msgstr "ផ្ដល់ទៅឱ្យភ្នាក់ងារ"
+
+msgid "Assign to Team"
+msgstr "ផ្ដល់ទៅឱ្យក្រុម"
+
+msgid "Assign/transfer comments"
+msgstr "ចាត់តាំង / ផ្ទេរយោបល់"
+
+msgid "Assigned"
+msgstr "ចាត់តាំង"
+
+msgid "Assigned Agent"
+msgstr "ភ្នាក់ងារដែលបានផ្ដល់"
+
+msgid "Assigned Agent / Team"
+msgstr "ភ្នាក់ងារដែលបានផ្ដល់ / ក្រុម"
+
+msgid "Assigned Tasks"
+msgstr "ភារកិច្ចដែលបានផ្ដល់"
+
+msgid "Assigned Teams"
+msgstr "ក្រុមដែលបានផ្ដល់"
+
+msgid "Assigned/closing agent"
+msgstr "ដែលបានផ្ដល់ / ភ្នាក់ងារបិទ"
+
+msgid "Assigned/closing team"
+msgstr "ដែលបានផ្ដល់ / ក្រុមបិទ"
+
+msgid "Assignee"
+msgstr "បេសកកម្មតែងតាំង"
+
+msgid "Assignee changed by <b>{somebody}</b> to <strong>{assignees}</strong> {timestamp}"
+msgstr "Assignee ផ្លាស់ប្តូរដោយ <b>{}</b> ដើម្បី <strong><b>{នរណាម្នាក់}</b> {ត្រាពេលវេលាបេសកកម្មតែងតាំង}</strong>"
+
+msgid "Assignee selection required"
+msgstr "ជ្រើសបេសកកម្មតែងតាំងបានទាមទារ"
+
+msgid "Attach Canned Response"
+msgstr "ភ្ជាប់ការលុបចោលធនាគារឆ្លើយតប"
+
+msgid "Attached files"
+msgstr "ឯកសារភ្ជាប់"
+
+msgid "Attachment Count"
+msgstr "រាប់ឯកសារភ្ជាប់"
+
+msgid "Attachments"
+msgstr "ឯកសារភ្ជាប់"
+
+msgid "Attachments (%d)"
+msgstr "ឯកសារភ្ជាប់ (%d)"
+
+msgid "Attachments Storage and Settings"
+msgstr "ឯកសារភ្ជាប់ដែលបានផ្ទុកនិងការកំណត់"
+
+msgid "Attachments for %s"
+msgstr "ឯកសារភ្ជាប់សម្រាប់% s"
+
+msgid "Attempts"
+msgstr "ការប៉ុនប៉ង"
+
+msgid "Auth. token used for auto-login"
+msgstr "ផ្ទៀងផ្ទាត់ភាពត្រឹមត្រូវ។ និមិត្តសញ្ញាដែលបានប្រើសម្រាប់ការចូលដោយស្វ័យប្រវត្តិ"
+
+msgid "Authentication"
+msgstr "ការផ្ទៀងផ្ទាត់ភាពត្រឹមត្រូវ"
+
+msgid "Authentication Backend"
+msgstr "កម្មវិធីខាងក្រោយការផ្ទៀងផ្ទាត់ភាពត្រឹមត្រូវ"
+
+msgid "Authentication Required"
+msgstr "ការផ្ទៀងផ្ទាត់ភាពត្រឹមត្រូវគឺត្រូវបានទាមទារ"
+
+msgid "Authentication Settings"
+msgstr "ការកំណត់ការផ្ទៀងផ្ទាត់ភាពត្រឹមត្រូវ"
+
+msgid "Authentication Sources"
+msgstr "ប្រភពការផ្ទៀងផ្ទាត់ភាពត្រឹមត្រូវ"
+
+msgid "Authentication Token"
+msgstr "ការផ្ទៀងផ្ទាត់ភាពត្រឹមត្រូវ Token"
+
+msgid "Authentication and Registration Templates &amp; Pages"
+msgstr "ការផ្ទៀងផ្ទាត់ភាពត្រឹមត្រូវនិងចុះបញ្ជីពុម្ព"
+
+msgid "Authentication backend does not support password updates"
+msgstr "កម្មវិធីខាងក្រោយមិនគាំទ្រការផ្ទៀងផ្ទាត់ភាពត្រឹមត្រូវពាក្យសម្ងាត់ធ្វើឱ្យទាន់សម័យ"
+
+msgid "Author"
+msgstr "អ្នកនិពន្ធ"
+
+msgid "Auto Add Members From"
+msgstr "បន្ថែមដោយស្វ័យប្រវត្តិសមាជិកមកពី"
+
+msgid "Auto Cron"
+msgstr "Cron ដោយស្វ័យប្រវត្តិ"
+
+msgid "Auto Detect"
+msgstr "រក​ឃើញ​ដោយ​ស្វ័យ​ប្រវត្តិ"
+
+msgid "Auto Refresh Rate"
+msgstr "អត្រាដំណើរការឡើងវិញស្វ័យប្រវត្តិ"
+
+msgid "Auto-Assignment"
+msgstr "កិច្ចការដោយស្វ័យប្រវត្តិ"
+
+msgid "Auto-Response"
+msgstr "ឆ្លើយតបដោយស្វ័យប្រវត្តិ"
+
+msgid "Auto-Response Email"
+msgstr "ដោយស្វ័យប្រវត្តិឆ្លើយតបអ៊ីម៉ែល"
+
+msgid "Auto-assign To"
+msgstr "ដោយស្វ័យប្រវត្តិផ្ដល់ទៅឱ្យ"
+
+msgid "Automated Collaboration"
+msgstr "សហការដោយស្វ័យប្រវត្តិ"
+
+msgid "Automatically add collaborators from email fields"
+msgstr "បន្ថែមអ្នកសហការដោយស្វ័យប្រវត្តិពីវាលអ៊ីម៉ែល"
+
+msgid "Autoresponder"
+msgstr "autoresponder"
+
+msgid "Autoresponse sent to user, if enabled, on new ticket."
+msgstr "Autoresponse ដែលបានផ្ញើទៅអ្នកប្រើប្រសិនបើបានបើកនៅលើសំបុត្រថ្មី។"
+
+msgid "Avatar"
+msgstr "Avatar"
+
+msgid "Avatar Source"
+msgstr "រូបតំនាងប្រភព"
+
+msgid "Back To Index"
+msgstr "ត្រលប់ទៅសន្ទស្សន៍"
+
+msgid "Back up the current database if you haven't done so already."
+msgstr "បម្រុងទុកមូលដ្ឋានទិន្នន័យបច្ចុប្បន្នប្រសិនបើអ្នកមិនបានធ្វើដូច្នេះរួចទៅហើយ។"
+
+msgid "Backend"
+msgstr "កម្មវិធីខាងក្រោយ"
+
+msgid "Backtrace"
+msgstr "ដាន &amp; ‧;"
+
+msgid "Bad data. Expected: %s"
+msgstr "ទិន្នន័យអាក្រក់។ គេរំពឹងទុកថា:% s"
+
+msgid "Bad prefix. Must have underscore (_) at the end. e.g 'ost_'"
+msgstr "បុព្វបទអាក្រក់។ ត្រូវមានសញ្ញា (_) នៅចុងបញ្ចប់។ ost_ ឧ"
+
+msgid "Bad username"
+msgstr "ឈ្មោះអ្នកប្រើអាក្រក់"
+
+msgid "Ban Email <%s>"
+msgstr "ហាមឃាត់អ៊ីមែល &lt;% s បាន&gt;"
+
+msgid "Ban New Email"
+msgstr "ហាមឃាត់អ៊ីមែលថ្មី"
+
+msgid "Ban Status"
+msgstr "ស្ថានភាពលោកបានគីមូ"
+
+msgid "Banlist"
+msgstr "Banlist"
+
+msgid "Banned Email Addresses"
+msgstr "អាសយដ្ឋានអ៊ីម៉ែលដែលបានហាមឃាត់។"
+
+msgid "Banned Emails"
+msgstr "អ៊ីម៉ែលបានហាមឃាត់"
+
+msgid "Base Variables"
+msgstr "អថេរមូលដ្ឋាន"
+
+msgid "Basic Fields"
+msgstr "វាលមូលដ្ឋាន"
+
+msgid "Basic Information"
+msgstr "ពមូលដ្ឋាន"
+
+msgid "Basic Installation Completed"
+msgstr "ការដំឡើងមូលដ្ឋានបានបញ្ចប់"
+
+msgid "Basic Ticket Information"
+msgstr "ពសំបុត្រមូលដ្ឋាន"
+
+msgid "Be liberal, they're internal"
+msgstr "ចូរមានសេរី, ពួកគេមានផ្ទៃក្នុង"
+
+msgid "Be patient. The upgrade process will take a couple of seconds."
+msgstr "មានការអត់ធ្មត់។ ដំណើរការធ្វើឱ្យប្រសើរឡើងនេះនឹងនាំពីរបីវិនាទី។"
+
+msgid "Before we begin, we'll check your server configuration to make sure you meet the minimum requirements to run the latest version of osTicket."
+msgstr "មុនពេលដែលយើងចាប់ផ្តើមយើងនឹងពិនិត្យមើលការកំណត់រចនាសម្ព័ន្ធម៉ាស៊ីនបម្រើរបស់អ្នកដើម្បីធ្វើឱ្យប្រាកដថាអ្នកបានបំពេញតាមតម្រូវការអប្បបរមាដើម្បីរត់កំណែចុងក្រោយបំផុតនៃ osTicket ។"
+
+msgid "Below is a summary of the database patches to be applied."
+msgstr "ខាងក្រោមនេះគឺជាសេចក្ដីសង្ខេបនៃបំណះមូលដ្ឋានទិន្នន័យមួយដែលនឹងត្រូវបានអនុវត្ត។"
+
+msgid "Below, you'll find some useful links regarding your installation."
+msgstr "ខាងក្រោមនេះ, អ្នកនឹងរកឃើញតំណភ្ជាប់ដែលមានប្រយោជន៍មួយចំនួនទាក់ទងនឹងការដំឡើងរបស់អ្នក។"
+
+msgid "Between"
+msgstr "រវាង"
+
+msgid "Bind Agent Session to IP"
+msgstr "ចងភ្នា​​ក់ងារសម័យទៅកាន់ IP"
+
+msgid "Bring Forward"
+msgstr "នាំមកមុខ"
+
+msgid "Bro, not sure how you got here!"
+msgstr "លោកប្រាណ, មិនប្រាកដថាតើអ្នកបានទទួលនៅទីនេះ!"
+
+msgid "Built"
+msgstr "បានសាងសង់ឡើង"
+
+msgid "Built-In"
+msgstr "ប្រាសាទនេះកសាងនៅក្នុង"
+
+msgid "Built-in Forms"
+msgstr "ប្រាសាទនេះកសាងនៅក្នុងសំណុំបែបបទ"
+
+msgid "CAPTCHA Text"
+msgstr "អត្ថបទ CAPTCHA"
+
+msgid "CLI"
+msgstr "CLI"
+
+msgid "Can Create Tickets <em>(XML/JSON/EMAIL)</em>"
+msgstr "អាចបង្កើតសំបុត្រចូលទស្សនា <em>(XML មាន / JSON / អ៊ីម៉ែល)</em>"
+
+msgid "Can Execute Cron"
+msgstr "អាចប្រតិបត្តិ Cron"
+
+msgid "Cancel"
+msgstr "បោះបង់"
+
+msgid "Cancel Changes"
+msgstr "បោះបង់ការផ្លាស់ប្តូរ"
+
+msgid "Canned Attachments"
+msgstr "ឯកសារភ្ជាប់ដែលបានកំណត់ជាមុន"
+
+msgid "Canned Auto-reply sent to user on new ticket, based on filter matches. Overwrites \"normal\" auto-response."
+msgstr "លុបចោលការឆ្លើយតបដោយស្វ័យប្រវត្តិទៅអ្នកប្រើលើបានបញ្ជូនសំបុត្រថ្មីដោយផ្អែកលើការប្រកួតតម្រង។ សរសេរជាន់ពីលើ \"normal\" ការឆ្លើយតបស្វ័យប្រវត្តិ។"
+
+msgid "Canned Response"
+msgstr "Canned Response"
+
+msgid "Canned response is in use by email filter(s)"
+msgstr "ការឆ្លើយតបលុបចោលគឺមាននៅក្នុងការប្រើប្រាស់ដោយតម្រងអ៊ីម៉ែល (s បាន)"
+
+msgid "Canned response settings"
+msgstr "ការកំណត់ការឆ្លើយតបលុបចោល"
+
+msgid "Cannot compile this regular expression"
+msgstr "មិនអាចចងក្រងកន្សោមធម្មតានេះ"
+
+msgid "Categories"
+msgstr "ប្រភេទ"
+
+msgid "Category"
+msgstr "ប្រភេទ"
+
+msgid "Category Description"
+msgstr "សង្ខេបប្រភេទ"
+
+msgid "Category Information"
+msgstr "ពចំណាត់ថ្នាក់"
+
+msgid "Category Listing"
+msgstr "បញ្ជីប្រភេទ"
+
+msgid "Category Name"
+msgstr "ប្រភេទឈ្មោះ"
+
+msgid "Category Type"
+msgstr "ប្រភេទ"
+
+msgid "Category already exists"
+msgstr "ប្រភេទរួចហើយ"
+
+msgid "Category description is required"
+msgstr "ការរៀបរាប់ប្រភេទគឺត្រូវបានទាមទារ"
+
+msgid "Category does not have FAQs"
+msgstr "ប្រភេទមិនមានសំនួរ"
+
+msgid "Category is required"
+msgstr "ប្រភេទត្រូវបានទាមទារ"
+
+msgid "Category name is required"
+msgstr "ឈ្មោះប្រភេទគឺត្រូវបានទាមទារ"
+
+msgid "Change"
+msgstr "ការផ្លាស់ប្តូរ"
+
+msgid "Change Department"
+msgstr "នាយកដ្ឋានប្រែប្រួល"
+
+msgid "Change Owner"
+msgstr "ការផ្លាស់ប្តូរម្ចាស់"
+
+msgid "Change Password"
+msgstr "ផ្លាស់ប្តូរពាក្យសម្ងាត់"
+
+msgid "Change Primary Department"
+msgstr "នាយកដ្ឋានបឋមសិក្សាការផ្លាស់ប្តូរ"
+
+msgid "Change Status"
+msgstr "ការផ្លាស់ប្តូរស្ថានភាព"
+
+msgid "Change Status &mdash; %1$d %2$s selected"
+msgstr "ការផ្លាស់ប្តូរស្ថានភាព"
+
+msgid "Change Tasks Status"
+msgstr "ស្ថានភាពការផ្លាស់ប្តូរភារកិច្ច"
+
+msgid "Change Tickets Ownership"
+msgstr "ការផ្លាស់ប្តូរភាពជាម្ចាស់សំបុត្រ"
+
+msgid "Change Tickets Status"
+msgstr "ស្ថានភាពការផ្លាស់ប្តូរសំបុត្រ"
+
+msgid "Change User"
+msgstr "ផ្លាស់ប្តូរអ្នកប្រើ"
+
+msgid "Change permission of ost-config.php to remove write access as shown below."
+msgstr "ផ្លាស់ប្តូរការអនុញ្ញាតពីអាល់ប៊ុមចំរៀងនេះដើម្បីយកចេញ-config.php សរសេរដូចដែលបានបង្ហាញការចូលដំណើរការដូចខាងក្រោម។"
+
+msgid "Change the primary department and primary role of the selected agents"
+msgstr "ផ្លាស់ប្តូរបឋមនិងតួនាទីនាយកដ្ឋានបឋមនៃភ្នាក់ងារដែលបានជ្រើស"
+
+msgid "Change user for ticket #%s"
+msgstr "Error Translated"
+
+msgid "Check Ticket Status"
+msgstr "សូមពិនិត្យមើលស្ថានភាពករណី ticket"
+
+msgid "Check applicable API services enabled for the key."
+msgstr "សូមពិនិត្យមើលការផ្តល់សេវាការ API អនុវត្តបានអនុញ្ញាតសម្រាប់គន្លឹះ។"
+
+msgid "Check one or more"
+msgstr "សូមពិនិត្យមើលមួយឬច្រើន"
+
+msgid "Checkbox"
+msgstr "ប្រអប់ធីក"
+
+msgid "Choices"
+msgstr "ជម្រើស"
+
+msgid "Choose maximum size of a single file uploaded to this field"
+msgstr "ជ្រើសទំហំអតិបរមានៃឯកសារតែមួយបានផ្ទុកឡើងទៅវាលនេះ"
+
+msgid "Claim"
+msgstr "ពាក្យបណ្តឹង"
+
+msgid "Claim on Response"
+msgstr "ពាក្យបណ្តឹងស្តីពីការឆ្លើយតប"
+
+msgid "Cleaning up!..."
+msgstr "ករសម្អតឡើង! ..."
+
+msgid "Clear all filters and sort"
+msgstr "ជម្រះតម្រងទាំងអស់និងប្រភេទ"
+
+msgid "Click on the category to browse FAQs or manage its existing FAQs."
+msgstr "ចុចលើប្រភេទដើម្បីរកមើលសំនួរឬគ្រប់គ្រងសំនួរដែលមានស្រាប់របស់ខ្លួន។"
+
+msgid "Click on the category to browse FAQs."
+msgstr "ចុចលើប្រភេទដើម្បីរកមើលសំនួរ។"
+
+msgid "Click on the file, select change permission, and then giving all permissions to the file."
+msgstr "សូមចុចលើឯកសារជ្រើសការអនុញ្ញាតការផ្លាស់ប្តូរ, ហើយបន្ទាប់មកការផ្តល់សិទ្ធិទាំងអស់ទៅឯកសារ។"
+
+msgid "Click on the file, select change permission, and then remove write access."
+msgstr "សូមចុចលើឯកសារជ្រើសការអនុញ្ញាតការផ្លាស់ប្តូរ, ហើយបន្ទាប់មកយកសិទ្ធិសរសេរ។"
+
+msgid "Click on the title to edit."
+msgstr "សូមចុចលើចំណងជើងដើម្បីកែសម្រួល។"
+
+msgid "Click to create a new note"
+msgstr "ចុចដើម្បីបង្កើតចំណាំថ្មី"
+
+msgid "Clicking <strong>Save Changes</strong> will permanently delete data associated with the deleted forms"
+msgstr "<strong>ចុចរក្សាទុកការផ្លាស់ប្ដូរនឹងលុបទិន្នន័យដែលមានទំនាក់ទំនងជាមួយទម្រង់ដែលបានលុប</strong>"
+
+msgid "Client"
+msgstr "ម៉ាស៊ីនភ្ញៀវ"
+
+msgid "Client Quick Access"
+msgstr "ម៉ាស៊ីនភ្ញៀវចូលដំណើរការរហ័ស"
+
+msgid "Client interface is disabled and ONLY admins can access staff control panel."
+msgstr "ចំណុចប្រទាក់ម៉ាស៊ីនភ្ញៀវនិងអ្នកគ្រប់គ្រងត្រូវបានបិទតែអាចចូលដំណើរការបន្ទះត្រួតពិនិត្យបុគ្គលិក។"
+
+msgid "Clone an existing agent"
+msgstr "ក្លូនភ្នាក់ងារដែលមានស្រាប់"
+
+msgid "Clone an existing role"
+msgstr "ក្លូនតួនាទីដែលមានស្រាប់"
+
+msgid "Close"
+msgstr "បិទ"
+
+msgid "Close Date"
+msgstr "ថ្ងៃផុតកំណត់"
+
+msgid "Close Task #%s"
+msgstr "Error Translated"
+
+msgid "Closed"
+msgstr "បិទរួចរាល់"
+
+msgid "Closed By"
+msgstr "បិទដោយ"
+
+msgid "Closed Date"
+msgstr "កាលបរិច្ឆេទដែលបានបិទ"
+
+msgid "Closed Tickets"
+msgstr "សំបុត្រដែលបានបិទ"
+
+msgid "Closed by <b>{somebody}</b> with status of {<TicketStatus>data.status} {timestamp}"
+msgstr "បិទដោយ <b>{នរណាម្នាក់}</b> ដែលមានស្ថានភាពនៃ { <TicketStatus> data.status} {ត្រាពេលវេលា}"
+
+msgid "Closed by <b>{somebody}</b> {timestamp}"
+msgstr "បិទដោយ <b>{} {ត្រាពេលវេលារបស់នរណាម្នាក់}</b>"
+
+msgid "Collaborator"
+msgstr "សហការី"
+
+msgid "Collaborators"
+msgstr "អ្នកសហការ"
+
+msgid "Collaborators (%d)"
+msgstr "អ្នកសហការ (% d)"
+
+msgid "Collaborators for {<Organization>data.org} organization added"
+msgstr "អ្នកសហការសម្រាប់ { <Organization> data.org} អង្គការបន្ថែមទៀតថា"
+
+msgid "Collision Avoidance Duration"
+msgstr "រយៈពេលការប៉ះទង្គិចគ្នាជៀសវាង"
+
+msgid "Commercial Support Available"
+msgstr "គាំទ្រពាណិជ្ជកម្មដែលអាចរកបាន"
+
+msgid "Common Attachments"
+msgstr "ឯកសារភ្ជាប់ទូទៅ"
+
+msgid "Communication"
+msgstr "ការ​ទំនាក់ទំនង"
+
+msgid "Company"
+msgstr "ក្រុមហ៊ុន"
+
+msgid "Company Information"
+msgstr "អំពីក្រុមហ៊ុន"
+
+msgid "Company Profile"
+msgstr "ប្រវត្តិ​ក្រុមហ៊ុន"
+
+msgid "Complete the form below to add a new organization."
+msgstr "បំពេញសំណុំបែបបទខាងក្រោមដើម្បីបន្ថែមអង្គការថ្មី។"
+
+msgid "Complete the form below to create a user account for <b>%s</b>."
+msgstr "<b>បំពេញសំណុំបែបបទខាងក្រោមដើម្បីបង្កើតគណនីអ្នកប្រើសម្រាប់% s</b> ។"
+
+msgid "Completed"
+msgstr "បានបញ្ចប់"
+
+msgid "Completed Tasks"
+msgstr "ភារកិច្ចបានបញ្ចប់"
+
+msgid "Config"
+msgstr "កំណត់រចនាសម្ព័ន្ធ"
+
+msgid "Config file permission"
+msgstr "ការអនុញ្ញាតឯកសារកំណត់រចនាសម្ព័ន្ធ"
+
+msgid "Config file rename required to continue!"
+msgstr "ប្ដូរឈ្មោះឯកសារកំណត់រចនាសម្ព័ន្ធដែលបានទាមទារដើម្បីបន្ត!"
+
+msgid "Configuration file does NOT exist. Follow steps below to add one."
+msgstr "ឯកសារកំណត់រចនាសម្ព័ន្ធមិនមានទេ។ សូមអនុវត្តតាមជំហានដូចខាងក្រោមដើម្បីបន្ថែមមួយ។"
+
+msgid "Configuration file is not writable"
+msgstr "ឯកសារកំណត់រចនាសម្ព័ន្ធគឺមិនអាចសរសេរបាន"
+
+msgid "Configuration file missing!"
+msgstr "ឯកសារកំណត់រចនាសម្ព័ន្ធបានបាត់ខ្លួន!"
+
+msgid "Configuration file rename required!"
+msgstr "ប្ដូរឈ្មោះឯកសារកំណត់រចនាសម្ព័ន្ធបានទាមទារ!"
+
+msgid "Configuration for deleted plugins CANNOT be recovered."
+msgstr "ការកំណត់រចនាសម្ព័ន្ធសម្រាប់កម្មវិធីជំនួយដែលបានលុបមិនអាចត្រូវបានរកឃើញ។"
+
+msgid "Confirm New Password"
+msgstr "បញ្ជាក់លេខសំងាត់ថ្មី"
+
+msgid "Confirm Password"
+msgstr "បញ្ជាក់លេខសំងាត់"
+
+msgid "Confirm your current password and enter a new password to continue"
+msgstr "អះអាងពាក្យសម្ងាត់បច្ចុប្បន្នរបស់អ្នកហើយបញ្ចូលពាក្យសម្ងាត់ថ្មីដើម្បីបន្ត"
+
+msgid "Confirmation sent to user when a new message is appended to an existing ticket."
+msgstr "ការបញ្ជាក់ដែលបានផ្ញើទៅអ្នកប្រើពេលសារថ្មីត្រូវបានបន្ថែមទៅសំបុត្រដែលមានស្រាប់។"
+
+msgid "Conflicts with system email above"
+msgstr "ការប៉ះទង្គិចជាមួយអ៊ីមែលប្រព័ន្ធខាងលើ"
+
+msgid "Congratulations!"
+msgstr "សូមអបអរសាទរ!"
+
+msgid "Congratulations! osTicket upgrade has been completed successfully."
+msgstr "សូមអបអរសាទរ! ការធ្វើឱ្យប្រសើរ osTicket ត្រូវបានបញ្ចប់ដោយជោគជ័យ។"
+
+msgid "Contact Us"
+msgstr "ទាក់ទង​មក​ពួក​យើង"
+
+msgid "Contact admin for such access"
+msgstr "គ្រប់គ្រងទំនាក់ទំនងសម្រាប់ការចូលដំណើរការដូច"
+
+msgid "Contains"
+msgstr "មាន"
+
+msgid "Content"
+msgstr "មាតិកា"
+
+msgid "Continue"
+msgstr "បន្ត"
+
+msgid "Copy Paste"
+msgstr "ចម្លងបិទភ្ជាប់"
+
+msgid "Copyright"
+msgstr "រក្សាសិទ្ធិ"
+
+msgid "Correct any errors below and try again"
+msgstr "កែកំហុសណាមួយនៅខាងក្រោមហើយព្យាយាមម្ដងទៀត"
+
+msgid "Correct any errors below and try again."
+msgstr "កែកំហុសនៅខាងក្រោម ហើយសូមព្យាយាមម្ដងទៀត។"
+
+msgid "Corresponding Role"
+msgstr "តួនាទីដែលត្រូវគ្នា"
+
+msgid "Could not find or read this file"
+msgstr "មិនអាចរកឃើញឬអានឯកសារនេះ"
+
+msgid "Cowardly refusing to remove or lock out the only active administrator"
+msgstr "បដិសេធកំសាកដើម្បីយកចេញឬក្នុងការចាក់សោចេញគ្រប់គ្រងសកម្មតែប៉ុណ្ណោះ"
+
+msgid "Cpanel"
+msgstr "cPanel"
+
+msgid "Create"
+msgstr "បង្កើត"
+
+msgid "Create Account"
+msgstr "បង្កើតគណនី"
+
+msgid "Create Date"
+msgstr "កាលបរិច្ឆេទបង្កើត"
+
+msgid "Create Dept"
+msgstr "បង្កើតនាយកដ្ឋាន"
+
+msgid "Create New Organization"
+msgstr "បង្កើតអង្គការថ្មី"
+
+msgid "Create New Ticket"
+msgstr "បង្កើតសំបុត្រថ្មី"
+
+msgid "Create New User"
+msgstr "បង្កើតអ្នកប្រើថ្មី"
+
+msgid "Create Task"
+msgstr "បង្កើតក្រុមការងារ"
+
+msgid "Create Team"
+msgstr "បង្កើតក្រុមការងារ"
+
+msgid "Create Ticket"
+msgstr "បង្កើតសំបុត្រ"
+
+msgid "Create a Password"
+msgstr "បង្កើត​លេខសំងាត់"
+
+msgid "Create an account"
+msgstr "បង្កើត​គណនី"
+
+msgid "Created"
+msgstr "បានបង្កើត"
+
+msgid "Created On"
+msgstr "បានបង្កើតនៅលើ"
+
+msgid "Created by <b>{somebody}</b> {timestamp}"
+msgstr "<b>បង្កើតឡើងដោយនរណាម្នាក់} {{}</b> ត្រាពេលវេលា"
+
+msgid "Cron Job"
+msgstr "cron ការងារ"
+
+msgid "Cron job executed"
+msgstr "ការងារ cron ប្រហារជីវិត"
+
+msgid "Current Password"
+msgstr "លេខសំងាត់បច្ចុប្បន្ន"
+
+msgid "Current Status"
+msgstr "ស្ថានភាព​បច្ចុប្បន្ន"
+
+msgid "Current password is required"
+msgstr "ពាក្យសម្ងាត់បច្ចុប្បន្នគឺត្រូវបានទាមទារ"
+
+msgid "Current ticket status (%s) does not allow the end user to reply."
+msgstr "ស្ថានភាពសំបុត្របច្ចុប្បន្ន (% s) មិនអនុញ្ញាតឱ្យអ្នកប្រើចុងឆ្លើយតប។"
+
+msgid "Currently locked by %s"
+msgstr "បច្ចុប្បន្នកំពុងជាប់សោដោយ% s"
+
+msgid "Currently selected user"
+msgstr "អ្នកប្រើដែលបានជ្រើសបច្ចុប្បន្ន"
+
+msgid "Custom"
+msgstr "ផ្ទាល់ខ្លួន"
+
+msgid "Custom (Regular Expression)"
+msgstr "ផ្ទាល់ខ្លួន (កន្សោមធម្មតា)"
+
+msgid "Custom Forms"
+msgstr "ទម្រង់ផ្ទាល់ខ្លួន"
+
+msgid "Custom Lists"
+msgstr "បញ្ជីផ្ទាល់ខ្លួន"
+
+msgid "Custom lists are used to provide drop-down lists for custom forms."
+msgstr "បញ្ជីផ្ទាល់ត្រូវបានប្រើដើម្បីផ្ដល់នូវបញ្ជីទម្លាក់ចុះសម្រាប់សំណុំបែបបទផ្ទាល់ខ្លួន។"
+
+msgid "Customer Support System"
+msgstr "ប្រព័ន្ធផ្តល់ជំនួយដល់អតិថិជន"
+
+msgid "DEBUG"
+msgstr "DEBUG"
+
+msgid "Daily"
+msgstr "រាល់ថ្ងៃ"
+
+msgid "Dashboard"
+msgstr "ផ្ទាំងគ្រប់គ្រង"
+
+msgid "Data Integrity"
+msgstr "ភាពត្រឹមត្រូវរបស់ទិន្នន័យ"
+
+msgid "Data is required in this field in order to close the related ticket"
+msgstr "ទិន្នន័យគឺត្រូវបានទាមទារនៅក្នុងវាលនេះក្នុងគោលបំណងដើម្បីបិទសំបុត្រដែលពាក់ព័ន្ធ"
+
+msgid "Database Information and Usage"
+msgstr "មូលដ្ឋានទិន្នន័យព័តមាននិងការប្រើប្រាស់"
+
+msgid "Database Settings"
+msgstr "ការកំណត់មូលដ្ឋានទិន្នន័យ"
+
+msgid "Database connection information"
+msgstr "ពតភ្ជាប់មូលដ្ឋានទិន្នន័យ"
+
+msgid "Database doesn't exist"
+msgstr "មិនមានមូលដ្ឋានទិន្នន័យ"
+
+msgid "Database name required"
+msgstr "ឈ្មោះមូលដ្ឋានទិន្នន័យដែលបានទាមទារ"
+
+msgid "Date Added"
+msgstr "កាលបរិច្ឆេទបន្ថែម"
+
+msgid "Date Closed"
+msgstr "កាលបរិច្ឆេទបិទ"
+
+msgid "Date Created"
+msgstr "កាលបរិច្ឆេទបង្កើត"
+
+msgid "Date Format"
+msgstr "ទ្រង់ទ្រាយកាលបរិច្ឆេទ"
+
+msgid "Date Installed"
+msgstr "កាលបរិច្ឆេទដែលបានដំឡើង"
+
+msgid "Date and Time"
+msgstr "កាលបរិច្ឆេទ​និង​ពេលវេលា"
+
+msgid "Date and Time Format"
+msgstr "កាលបរិច្ឆេទនិងពេលវេលាទ្រង់ទ្រាយ"
+
+msgid "Date and Time Options"
+msgstr "ជម្រើសកាលបរិច្ឆេទនិងពេលវេលា"
+
+msgid "Date created"
+msgstr "កាលបរិច្ឆេទបង្កើត"
+
+msgid "Date format is required"
+msgstr "ទ្រង់ទ្រាយកាលបរិច្ឆេទគឺត្រូវបានទាមទារ"
+
+msgid "Datetime format is required"
+msgstr "ទ្រង់ទ្រាយ DATETIME គឺត្រូវបានទាមទារ"
+
+msgid "Day, Date and Time Format"
+msgstr "ថ្ងៃ, កាលបរិច្ឆេទនិងទ្រង់ទ្រាយពេលវេលា"
+
+msgid "Day, Datetime format is required"
+msgstr "ទិវាទ្រង់ទ្រាយ DATETIME គឺត្រូវបានទាមទារ"
+
+msgid "Debug logs"
+msgstr "កំណត់ហេតុកំហុស"
+
+msgid "Default"
+msgstr "លំនាំដើម"
+
+msgid "Default Department is required"
+msgstr "នាយកដ្ឋានលំនាំដើមគឺត្រូវបានទាមទារ"
+
+msgid "Default Email"
+msgstr "លំនាំដើមអ៊ីមែល"
+
+msgid "Default From Name"
+msgstr "លំនាំដើមពីឈ្មោះ"
+
+msgid "Default Help Topic"
+msgstr "លំនាំដើមប្រធានបទជំនួយ"
+
+msgid "Default Locale"
+msgstr "មូលដ្ឋានលំនាំដើម"
+
+msgid "Default Paper Size"
+msgstr "ទំហំទំព័រលំនាំដើម"
+
+msgid "Default SLA"
+msgstr "Default SLA"
+
+msgid "Default Signature"
+msgstr "ហត្ថលេខាលំនាំដើម"
+
+msgid "Default Status"
+msgstr "ស្ថានភាពលំនាំដើម"
+
+msgid "Default System Email"
+msgstr "លំនាំដើមអ៊ីម៉ែលរបស់ប្រព័ន្ធ"
+
+msgid "Default Task Number Format"
+msgstr "ទ្រង់ទ្រាយលេខការងារលំនាំដើម"
+
+msgid "Default Task Number Sequence"
+msgstr "លំនាំដើមលំដាប់លេខភារកិច្ច"
+
+msgid "Default Template Set"
+msgstr "កំណត់លំនាំដើមទំព័រគំរូ"
+
+msgid "Default Ticket Number Format"
+msgstr "ទ្រង់ទ្រាយលេខសំបុត្រលំនាំដើម"
+
+msgid "Default Ticket Number Sequence"
+msgstr "លំនាំដើមសំបុត្រលេខលំដាប់"
+
+msgid "Default Time Zone"
+msgstr "តំបន់ពេលវេលាលំនាំដើម"
+
+msgid "Default Timezone is required"
+msgstr "តំបន់ពេលវេលាលំនាំដើមគឺត្រូវបានទាមទារ"
+
+msgid "Default email address"
+msgstr "អាសយដ្ឋានអ៊ីមែលលំនាំដើម"
+
+msgid "Default email address e.g support@yourcompany.com - you can add more later!"
+msgstr "អាសយដ្ឋានអ៊ីមែលលំនាំដើមឧ support@yourcompany.com - អ្នកអាចបន្ថែមច្រើនទៀតនៅពេលក្រោយ!"
+
+msgid "Default email address of ticket owner"
+msgstr "អាសយដ្ឋានអ៊ីមែលលំនាំដើមរបស់ម្ចាស់សំបុត្រ"
+
+msgid "Default email is required"
+msgstr "អ៊ីមែលលំនាំដើមគឺត្រូវបានទាមទារ"
+
+msgid "Default email only applies to outgoing emails without SMTP setting."
+msgstr "អ៊ីមែលលំនាំដើមអនុវត្តតែចំពោះការកំណត់អ៊ីមែលចេញដោយគ្មានរបស់ SMTP ។"
+
+msgid "Default help topic must be set to active"
+msgstr "ប្រធានបទជំនួយលំនាំដើមត្រូវកំណត់ទៅសកម្ម"
+
+msgid "Default selection for this field"
+msgstr "ជម្រើសលំនាំដើមសម្រាប់វាលនេះ"
+
+msgid "Definition"
+msgstr "និយមន័យ"
+
+msgid "Delete"
+msgstr "លុប"
+
+msgid "Delete %1$s %2$s %3$s and any associated attachments and data."
+msgstr "លុប% 1 $ s% 2 $ s% 3 $ s និងឯកសារភ្ជាប់ទិន្នន័យសមាគមណាមួយឡើយហើយ។"
+
+msgid "Delete %s"
+msgstr "លុប% s"
+
+msgid "Delete Category"
+msgstr "លុបប្រភេទ"
+
+msgid "Delete Draft"
+msgstr "លុបសេចក្តីព្រាង"
+
+msgid "Delete FAQ"
+msgstr "លុបសំណួរគេសួរញឹកញាប់"
+
+msgid "Delete Organization"
+msgstr "លុបអង្គការ"
+
+msgid "Delete Selected Entries"
+msgstr "លុបធាតុដែលបានជ្រើស"
+
+msgid "Delete Tasks"
+msgstr "លុបភារកិច្ច"
+
+msgid "Delete Ticket"
+msgstr "លុបសំបុត្រ"
+
+msgid "Delete User"
+msgstr "លុបអ្នកប្រើ"
+
+msgid "Delete emails"
+msgstr "លុបអ៊ីម៉ែល"
+
+msgid "Deleted"
+msgstr "លុប"
+
+msgid "Deleted data CANNOT be recovered, including any associated FAQs."
+msgstr "ទិន្នន័យដែលបានលុបមិនអាចត្រូវបានរកឃើញក្នុងនោះរួមមានសំនួរដែលបានភ្ជាប់ណាមួយ។"
+
+msgid "Deleted data CANNOT be recovered, including any associated attachments."
+msgstr "ទិន្នន័យដែលបានលុបមិនអាចត្រូវបានរកឃើញដោយរួមបញ្ចូលទាំងឯកសារភ្ជាប់ដែលជាប់ទាក់ទងណាមួយ។"
+
+msgid "Deleted data CANNOT be recovered, including any associated rules."
+msgstr "ទិន្នន័យដែលបានលុបមិនអាចត្រូវបានរកឃើញនោះរួមទាំងច្បាប់ដែលបានភ្ជាប់ណាមួយឡើយ។"
+
+msgid "Deleted data CANNOT be recovered."
+msgstr "ទិន្នន័យដែលបានលុបមិនអាចត្រូវបានរកឃើញ។"
+
+msgid "Deleted organization CANNOT be recovered"
+msgstr "អង្គការបានលុបមិនអាចត្រូវបានរកឃើញ"
+
+msgid "Deleted roles CANNOT be recovered."
+msgstr "តួនាទីលុបមិនអាចត្រូវបានរកឃើញ។"
+
+msgid "Deleted tasks CANNOT be recovered, including any associated attachments."
+msgstr "ភារកិច្ចដែលបានលុបមិនអាចត្រូវបានរកឃើញដោយរួមបញ្ចូលទាំងឯកសារភ្ជាប់ដែលជាប់ទាក់ទងណាមួយ។"
+
+msgid "Deleted tickets CANNOT be recovered, including any associated attachments."
+msgstr "សំបុត្រដែលបានលុបមិនអាចត្រូវបានរកឃើញដោយរួមបញ្ចូលទាំងឯកសារភ្ជាប់ដែលជាប់ទាក់ទងណាមួយ។"
+
+msgid "Deleted users and tickets CANNOT be recovered"
+msgstr "អ្នកប្រើដែលបានលុបនិងសំបុត្រមិនអាចត្រូវបានរកឃើញ"
+
+msgid "Department"
+msgstr "មន្ទីរ"
+
+msgid "Department Email"
+msgstr "នាយកដ្ឋានអ៊ីម៉ែល"
+
+msgid "Department Information"
+msgstr "នាយកដ្ឋានព"
+
+msgid "Department Members"
+msgstr "សមាជិកនាយកដ្ឋាន"
+
+msgid "Department Name (%s)"
+msgstr "នាយកដ្ឋានឈ្មោះ (% s)"
+
+msgid "Department Signature (%s)"
+msgstr "ហត្ថលេខានាយកដ្ឋាន (% s)"
+
+msgid "Department already exists"
+msgstr "នាយកដ្ឋានរួចហើយ"
+
+msgid "Department and extended access members"
+msgstr "នាយកដ្ឋាននិងសមាជិកចូលប្រើបន្ថែម"
+
+msgid "Department is required"
+msgstr "នាយកដ្ឋានត្រូវបានទាមទារ"
+
+msgid "Department members only"
+msgstr "សមាជិកនាយកដ្ឋានតែប៉ុណ្ណោះ"
+
+msgid "Department selection is required"
+msgstr "ជ្រើសនាយកដ្ឋានត្រូវបានទាមទារ"
+
+msgid "Department selection required"
+msgstr "ជ្រើសនាយកដ្ឋានបានទាមទារ"
+
+msgid "Department's Default"
+msgstr "លំនាំដើមរបស់នាយកដ្ឋាន"
+
+msgid "Departments"
+msgstr "មន្ទីរ"
+
+msgid "Departments with agents can not be deleted. Move the agents first."
+msgstr "មន្ទីរជាមួយភ្នាក់ងារមិនអាចត្រូវបានលុប។ ផ្លាស់ទីភ្នាក់ងារដំបូង។"
+
+msgid "Descending"
+msgstr "ចុះ"
+
+msgid "Description"
+msgstr "សង្ខេប"
+
+msgid "Diagnostic"
+msgstr "រោគវិនិច្ឆ័យ"
+
+msgid "Disable"
+msgstr "បិទ"
+
+msgid "Disable autoresponse"
+msgstr "បិទ autoresponse"
+
+msgid "Disabled"
+msgstr "ជនពិការ"
+
+msgid "Disabled — All users are guests"
+msgstr "ជនពិការ - អ្នកប្រើប្រាស់ទាំងអស់គឺជាភ្ញៀវ"
+
+msgid "Disabling knowledge base disables clients' interface."
+msgstr "ការបិទមូលដ្ឋានចំណេះដឹងបិទចំណុចប្រទាក់របស់អតិថិជន។"
+
+msgid "Dispatcher compile error. Function not callable"
+msgstr "កំហុសក្នុងការចងក្រងការបញ្ជូន។ អនុគមន៍មិន callable"
+
+msgid "Display format"
+msgstr "ទ្រង់ទ្រាយបង្ហាញ"
+
+msgid "Do Not Email Reply"
+msgstr "អ៊ីម៉ែលឆ្លើយតប Do Not"
+
+msgid "Does Not Contain"
+msgstr "មិនមាន"
+
+msgid "Does Not Match Regex"
+msgstr "មិនផ្គូផ្គង regex"
+
+msgid "Doing stuff!"
+msgstr "ធ្វើវត្​​ថុ!"
+
+msgid "Domain"
+msgstr "ដែន"
+
+msgid "Don't just make customers happy, make happy customers!"
+msgstr "មិនគ្រាន់តែធ្វើឱ្យអតិថិជនសប្បាយចិត្ត, ធ្វើឱ្យអតិថិជនសប្បាយរីករាយ!"
+
+msgid "Don't let technical problems impact your osTicket implementation. Get guidance and hands-on expertise to address unique challenges and make sure your osTicket runs smoothly, efficiently, and securely."
+msgstr "មិនអនុញ្ញាតឱ្យប៉ះពាល់ដល់ការអនុវត្តបញ្ហាបច្ចេកទេសរបស់អ្នក osTicket ។ ទទួលបានជំនាញការណែនាំនិងដៃនៅលើការដោះស្រាយបញ្ហាប្រឈមតែមួយគត់និងធ្វើឱ្យប្រាកដថា osTicket អ្នករត់យ៉ាងរលូន, មានប្រសិទ្ធិភាពនិងសុវត្ថិភាព។"
+
+msgid "Don't worry! We'll remind you to take away the write access post-install"
+msgstr "កុំបារម្ភ! យើងនឹងរំលឹកអ្នកដើម្បីយកទៅឆ្ងាយសិទ្ធិចូលដំណើរការដំឡើងក្រោយ"
+
+msgid "Done? Continue"
+msgstr "ធ្វើអ្វី? បន្ត"
+
+msgid "Download"
+msgstr "ទាញយក"
+
+msgid "Draft body not found in request"
+msgstr "រកមិនឃើញសេចក្តីព្រាងរាងកាយក្នុងសំណើ"
+
+msgid "Drop Down"
+msgstr "ទម្លាក់​ចុះ"
+
+msgid "Drop files here or %s choose them %s"
+msgstr "ទម្លាក់ឯកសារនៅទីនេះឬជ្រើសរើសពួកគេ% s បាន% s ដែល"
+
+msgid "Due Date"
+msgstr "កាលបរិច្ឆេទ​កំណត់"
+
+msgid "Due date can NOT be set on a closed ticket"
+msgstr "កាលបរិច្ឆេទកំណត់មិនអាចត្រូវបានកំណត់នៅលើសំបុត្របិទជិត"
+
+msgid "Due date must be in the future"
+msgstr "កាលបរិច្ឆេទផុតកំណត់ត្រូវតែមាននៅពេលអនាគត"
+
+msgid "Due date overrides SLA's grace period."
+msgstr "កាលបរិច្ឆេទកំណត់បដិសេធរយៈពេលព្រះគុណ SLA របស់។"
+
+msgid "Dynamic Fields"
+msgstr "វាលថាមវន្ត"
+
+msgid "ERROR"
+msgstr "កំហុស"
+
+msgid "Earliest"
+msgstr "ដំបូងបំផុត"
+
+msgid "Earliest date selectable"
+msgstr "ជ្រើសកាលបរិច្ឆេទដំបូង"
+
+msgid "Edit"
+msgstr "កែសម្រួល"
+
+msgid "Edit Category"
+msgstr "កែសម្រួលប្រភេទ"
+
+msgid "Edit FAQ"
+msgstr "កែសម្រួលសំណួរគេសួរញឹកញាប់"
+
+msgid "Edit Thread"
+msgstr "កែសម្រួលខ្សែស្រឡាយ"
+
+msgid "Edit Thread Entry"
+msgstr "ធាតុកែសម្រួលខ្សែស្រឡាយ"
+
+msgid "Edit Ticket"
+msgstr "កែសម្រួលសំបុត្រ"
+
+msgid "Editable"
+msgstr "អាចកែសម្រួលបាន"
+
+msgid "Edited"
+msgstr "បានកែសម្រួល"
+
+msgid "Edited on %s by %s"
+msgstr "បានកែសម្រួលលើ% s​​ ដោយ% s"
+
+msgid "Editing Ticket #%s"
+msgstr "Error Translated"
+
+msgid "Email %s added to banlist"
+msgstr "អ៊ីម៉ែល% s បានបន្ថែមទៅ banlist"
+
+msgid "Email (%s)"
+msgstr "អ៊ីម៉ែល (% s)"
+
+msgid "Email Access Link"
+msgstr "អ៊ីម៉ែលការចូលដំណើរតំណ"
+
+msgid "Email Address"
+msgstr "Email អ៊ីម៉ែល"
+
+msgid "Email Address Name"
+msgstr "ឈ្មោះអាសយដ្ឋានអ៊ីម៉ែល"
+
+msgid "Email Address — e.g. me@mycompany.com"
+msgstr "អាសយដ្ឋានអ៊ីម៉ែល - ឧ me@mycompany.com"
+
+msgid "Email Addresses"
+msgstr "អាសយដ្ឋានអ៊ីម៉ែល"
+
+msgid "Email Diagnostic"
+msgstr "អ៊ីម៉ែលដែលរោគវិនិច្ឆ័យ"
+
+msgid "Email Domain"
+msgstr "ដែនអ៊ីម៉ែល"
+
+msgid "Email Information and Settings"
+msgstr "ពអ៊ីមែលនិងការកំណត់"
+
+msgid "Email Mailbox"
+msgstr "ប្រអប់សំបុត្រអ៊ីម៉ែល"
+
+msgid "Email Meta-Data"
+msgstr "អ៊ីម៉ែលទិន្នន័យមេតា Comment"
+
+msgid "Email Name"
+msgstr "ឈ្មោះអ៊ីម៉ែល"
+
+msgid "Email Settings"
+msgstr "កំណត់អ៊ីម៉ែល"
+
+msgid "Email Settings and Options"
+msgstr "កំណត់អ៊ីម៉ែលនិងជម្រើស"
+
+msgid "Email Subject and Body"
+msgstr "ប្រធានបទអ៊ីមែលនិងតួ"
+
+msgid "Email Template Set"
+msgstr "កំណត់អ៊ីម៉ែលទំព័រគំរូ"
+
+msgid "Email Template Sets"
+msgstr "កំណត់អ៊ីម៉ែលទំព័រគំរូ"
+
+msgid "Email Templates"
+msgstr "ទំព័រគំរូអ៊ីម៉ែល"
+
+msgid "Email address added to ban list successfully"
+msgstr "អាសយដ្ឋានអ៊ីម៉ែលបន្ថែមទៀតថាការហាមប្រាមការទទួលបានជោគជ័យក្នុងបញ្ជី"
+
+msgid "Email already exists"
+msgstr "អ៊ីម៉ែលដែលមានរួចហើយ"
+
+msgid "Email already in banlist"
+msgstr "អ៊ីម៉ែលរួចហើយនៅក្នុង banlist"
+
+msgid "Email already in the ban list"
+msgstr "អ៊ីម៉ែលដែលនៅក្នុងបញ្ជីហាមឃាត់នេះរួចទៅហើយ"
+
+msgid "Email already in use by another agent"
+msgstr "អ៊ីម៉ែលដែលប្រើរួចហើយដោយភ្នាក់ងារផ្សេងទៀត"
+
+msgid "Email already registered. Would you like to %1$s sign in %2$s?"
+msgstr "អ៊ីមែលនេះត្រូវបានចុះឈ្មោះរួចហើយ។ តើអ្នកចង់ %1$s ចូល sign in %2$s?"
+
+msgid "Email already setup as system email"
+msgstr "អ៊ីម៉ែលដែលបានដំឡើងរួចហើយថាជាអ៊ីម៉ែលរបស់ប្រព័ន្ធ"
+
+msgid "Email already used as admin email!"
+msgstr "អ៊ីម៉ែលដែលបានប្រើរួចទៅហើយថាជាអ៊ីមែលអ្នកគ្រប់គ្រង!"
+
+msgid "Email attachments to the user"
+msgstr "ឯកសារភ្ជាប់អ៊ីមែលទៅអ្នកប្រើ"
+
+msgid "Email in use by an agent"
+msgstr "អ៊ីម៉ែលដែលប្រើដោយភ្នាក់ងារ"
+
+msgid "Email is assigned to another user"
+msgstr "អ៊ីម៉ែលត្រូវបានផ្ដល់ទៅឱ្យអ្នកប្រើផ្សេងទៀត"
+
+msgid "Email is in banlist! Must be removed before any reply/response"
+msgstr "អ៊ីម៉ែលគឺនៅ banlist! ត្រូវតែត្រូវបានយកចេញមុនពេលណាឆ្លើយតប / ការឆ្លើយតប"
+
+msgid "Email is in banlist. Must be removed to reply."
+msgstr "អ៊ីម៉ែលគឺនៅ banlist ។ ត្រូវតែត្រូវបានយកចេញដើម្បីឆ្លើយ។"
+
+msgid "Email is not in the banlist"
+msgstr "អ៊ីម៉ែលគឺមិននៅក្នុង banlist នេះ"
+
+msgid "Email loop detected"
+msgstr "រង្វិលជុំអ៊ីម៉ែលដែលបានរកឃើញ"
+
+msgid "Email name required"
+msgstr "ឈ្មោះអ៊ីម៉ែលដែលបានទាមទារ"
+
+msgid "Email or Username"
+msgstr "អ៊ីម៉ែលឬឈ្មោះអ្នកប្រើ"
+
+msgid "Email removed from banlist"
+msgstr "អ៊ីម៉ែលដែលបានយកចេញពី banlist"
+
+msgid "Email templates must define both \"subject\" and \"body\" parts of the template"
+msgstr "ពុម្ពអ៊ីម៉ែលដែលត្រូវតែកំណត់ទាំងពីរ \"subject\" and \"body\" រាងកាយ  របស់ពុម្ព"
+
+msgid "Emails"
+msgstr "អ៊ីម៉ែល"
+
+msgid "Emails Per Fetch"
+msgstr "Emails Per Fetch"
+
+msgid "Enable"
+msgstr "អនុញ្ញាត"
+
+msgid "Enable Attachments"
+msgstr "អនុញ្ញាតឯកសារភ្ជាប់"
+
+msgid "Enable CAPTCHA on new web tickets."
+msgstr "បើកការ CAPTCHA លើការលក់សំបុត្របណ្ដាញថ្មី។"
+
+msgid "Enable Canned Responses"
+msgstr "បើកការឆ្លើយតបលុបចោលធនាគារ"
+
+msgid "Enable Knowledge Base"
+msgstr "អនុញ្ញាតឱ្យមានមូលដ្ឋានចំណេះដឹង"
+
+msgid "Enable Rich Text"
+msgstr "អនុញ្ញាតអត្ថបទសម្បូរបែប"
+
+msgid "Enable html in thread entries and email correspondence."
+msgstr "អនុញ្ញាត HTML ក្នុងធាតុខ្សែស្រឡាយនិងសំបុត្រឆ្លងឆ្លើយអ៊ីមែល។"
+
+msgid "Enable use of authentication tokens to auto-login users"
+msgstr "បើកការប្រើនិមិត្តសញ្ញាផ្ទៀងផ្ទាត់ទៅអ្នកប្រើដោយស្វ័យប្រវត្តិកត់ត្រាចូល"
+
+msgid "Enabled"
+msgstr "បានបើក"
+
+msgid "Enables attachments, regardless of channel"
+msgstr "អនុញ្ញាតការភ្ជាប់ឯកសារដោយមិនគិតពីឆានែល"
+
+msgid "EndUser email address is not valid! Consider updating it before responding"
+msgstr "អាសយដ្ឋានអ៊ីម៉ែល EndUser មិនត្រឹមត្រូវ! ពិចារណាធ្វើបច្ចុប្បន្នភាពមុនពេលឆ្លើយតប"
+
+msgid "Ends With"
+msgstr "បញ្ចប់ដោយ"
+
+msgid "Enter a new password"
+msgstr "បញ្ចូលពាក្យសម្ងាត់ថ្មី"
+
+msgid "Enter a number"
+msgstr "បញ្ចូលលេខ"
+
+msgid "Enter a phone number for the extension"
+msgstr "បញ្ចូលលេខទូរស័ព្ទសម្រាប់ផ្នែកបន្ថែម"
+
+msgid "Enter a valid IP address"
+msgstr "បញ្ចូលអាសយដ្ឋាន IP ត្រឹមត្រូវ"
+
+msgid "Enter a valid date"
+msgstr "បញ្ចូលកាលបរិច្ឆេទត្រឹមត្រូវ"
+
+msgid "Enter a valid email address"
+msgstr "បញ្ចូលអាសយដ្ឋានអ៊ីមែលដែលត្រឹមត្រូវ"
+
+msgid "Enter a valid email domain, like domain.com"
+msgstr "បញ្ចូលដែនអ៊ីមែលដែលត្រឹមត្រូវដូច domain.com"
+
+msgid "Enter a valid phone extension"
+msgstr "បញ្ចូលកន្ទុយទូរស័ព្ទដែលមានសុពលភាព"
+
+msgid "Enter a valid phone number"
+msgstr "បញ្ចូលលេខទូរស័ព្ទដែលមានសុពលភាព"
+
+msgid "Enter lock time in minutes"
+msgstr "បញ្ចូលពេលវេលាចាក់សោក្នុងនាទី"
+
+msgid "Enter one name and abbreviation per line."
+msgstr "បញ្ចូលឈ្មោះមួយនិងអក្សរកាត់ក្នុងមួយបន្ទាត់។"
+
+msgid "Enter one name and email address per line."
+msgstr "បញ្ចូលឈ្មោះនិងអាសយដ្ឋានអ៊ីមែលមួយក្នុងមួយបន្ទាត់។"
+
+msgid "Enter text shown on the image"
+msgstr "បញ្ចូលអត្ថបទដែលបានបង្ហាញនៅលើរូបភាព"
+
+msgid "Enter the text shown on the image."
+msgstr "បញ្ចូលអត្ថបទដែលបានបង្ហាញនៅលើរូបភាព។"
+
+msgid "Enter valid numeric value"
+msgstr "បញ្ចូលតម្លៃជាលេខដែលមានសុពលភាព"
+
+msgid "Enter your username or email address again in the form below and press the <strong>Login</strong> to access your account and reset your password."
+msgstr "<strong>បញ្ចូលឈ្មោះអ្នកប្រើឬអាសយដ្ឋានអ៊ីមែលរបស់អ្នកជាថ្មីម្តងទៀតនៅក្នុងសំណុំបែបបទខាងក្រោមហើយចុចចូលដើម្បីចូលដំណើរការគណនីរបស់អ្នកហើយប្ដូរពាក្យសម្ងាត់របស់អ្នក។</strong>"
+
+msgid "Enter your username or email address below"
+msgstr "បញ្ចូលឈ្មោះអ្នកប្រើឬអាសយដ្ឋានអ៊ីម៉ែលរបស់អ្នកខាងក្រោម"
+
+msgid "Enter your username or email address in the form below and press the <strong>Send Email</strong> button to have a password reset link sent to your email account on file."
+msgstr "<strong>បញ្ចូលឈ្មោះអ្នកប្រើឬអាសយដ្ឋានអ៊ីមែលរបស់អ្នកនៅក្នុងសំណុំបែបបទខាងក្រោមហើយចុចប៊ូតុងផ្ញើអ៊ីម៉ែលដើម្បីមានតំណកំណត់ពាក្យសម្ងាត់ឡើងវិញដែលបានផ្ញើទៅគណនីអ៊ីមែលរបស់អ្នកនៅលើឯកសារ។</strong>"
+
+msgid "Entered date span is invalid. Selection ignored."
+msgstr "រយៈពេលកាលបរិច្ឆេទដែលបានបញ្ចូលមិនត្រឹមត្រូវ។ ការជ្រើសរើសមិនអើពើ។"
+
+msgid "Equal"
+msgstr "ស្មើ"
+
+msgid "Error"
+msgstr "កំហុសក្នុងការ"
+
+msgid "Error accessing SQL file %s"
+msgstr "កំហុសក្នុងការចូលដំណើរការ SQL មួយឯកសារ% s"
+
+msgid "Error installing osTicket."
+msgstr "កំហុសក្នុងការដំឡើង osTicket ។"
+
+msgid "Error occurred.  Aborting..."
+msgstr "កំហុស​បាន​កើត​ឡើង។ បោះបង់ ..."
+
+msgid "Error parsing SQL schema"
+msgstr "កំហុសក្នុងការញែកគ្រោងការណ៍ SQL មួយ"
+
+msgid "Error updating ticket status"
+msgstr "កំហុសក្នុងការធ្វើបច្ចុប្បន្នភាពស្ថានភាពសំបុត្រ"
+
+msgid "Errors"
+msgstr "កំហុស"
+
+msgid "Errors configuring your profile. See messages below"
+msgstr "កំហុសការកំណត់រចនាសម្ព័ន្ធទំព័រប្រវត្តិរូបរបស់អ្នក Errors configuring your profile។ សូមមើលសារដូចខាងក្រោម"
+
+msgid "Every minute"
+msgid_plural "Every %d minutes"
+msgstr[0] "គ្រប់នាទី"
+
+msgid "Excessive failed login attempts"
+msgstr "បរាជ័យក្នុងការព្យាយាមចូលច្រើនហួសប្រមាណ"
+
+msgid "Excessive login attempts (%s)"
+msgstr "ព្យាយាមចូលច្រើនហួសប្រមាណ (% s)"
+
+msgid "Excessive login attempts (user)"
+msgstr "ព្យាយាមចូលច្រើនហួសប្រមាណ (អ្នកប្រើ)"
+
+msgid "Excessive login attempts by a user."
+msgstr "ព្យាយាមចូលច្រើនពេកដោយអ្នកប្រើ។"
+
+msgid "Excessive login attempts by an agent?"
+msgstr "ព្យាយាមចូលច្រើនហួសប្រមាណដោយភ្នាក់ងារមួយ?"
+
+msgid "Execution Order"
+msgstr "បញ្ជាប្រតិបត្តិ"
+
+msgid "Expandable Variables"
+msgstr "អថេរពង្រីក"
+
+msgid "Expecting NULL or instance of %s. Got a %s instead"
+msgstr "រំពឹងថានឹងមាន NULL ឬឧទាហរណ៍នៃ% s ។ បានទទួល% s ជំនួសវិញ"
+
+msgid "Ext"
+msgstr "ext"
+
+msgid "Extended Access"
+msgstr "ចូលប្រើបន្ថែម"
+
+msgid "Extension"
+msgstr "ផ្នែកបន្ថែម"
+
+msgid "F. Last"
+msgstr "អេហ្វមុន"
+
+msgid "FAQ"
+msgstr "សំណួរគេសួរញឹកញាប់"
+
+msgid "FAQ Categories"
+msgstr "សំណួរគេសួរញឹកញាប់ប្រភេទ"
+
+msgid "FAQ answer is required"
+msgstr "សំណួរគេសួរញឹកញាប់ចម្លើយគឺត្រូវបានទាមទារ"
+
+msgid "FAQ article"
+msgstr "អត្ថបទសំណួរគេសួរញឹកញាប់"
+
+msgid "FAQ category"
+msgstr "ប្រភេទសំណួរគេសួរញឹកញាប់"
+
+msgid "FAQ category the question belongs to."
+msgstr "ប្រភេទសំណួរគេសួរញឹកញាប់សំណួរជាកម្មសិទ្ធិ។"
+
+msgid "FAQs"
+msgstr "សំនួរញឹកញាប់"
+
+msgid "FTP"
+msgstr "FTP របស់"
+
+msgid "Failed agent login attempt (%s)"
+msgstr "ប៉ុនប៉ងបានបរាជ័យក្នុងការចូលភ្​​នាក់ងារ (% s)"
+
+msgid "Failed login attempt (user)"
+msgstr "ការប៉ុនប៉ងចូលបានបរាជ័យ (អ្នកប្រើ)"
+
+msgid "Featured"
+msgstr "លក្ខណៈពិសេស"
+
+msgid "Featured (promote to front page)"
+msgstr "លក្ខណៈពិសេស (លើកកម្ពស់ទៅទំព័រមុខ)"
+
+msgid "Featured Questions"
+msgstr "សំណួរដែលមានលក្ខណៈពិសេស"
+
+msgid "Fetch Frequency"
+msgstr "Fetch Frequency"
+
+msgid "Fetch interval required"
+msgstr "ទៅយកបានទាមទារចន្លោះពេល"
+
+msgid "Fetch on auto-cron"
+msgstr "ទៅយកនៅលើ cron ដោយស្វ័យប្រវត្តិ"
+
+msgid "Fetched Emails"
+msgstr "Fetched Emails"
+
+msgid "Fewest digits allowed in a valid phone number"
+msgstr "តួលេខដែលតិចជាងគេបានអនុញ្ញាតនៅក្នុងលេខទូរស័ព្ទត្រឹមត្រូវ"
+
+msgid "Field Configuration"
+msgstr "ការកំណត់រចនាសម្ព័ន្ធវាល"
+
+msgid "Field Setup"
+msgstr "ការដំឡើងវាល"
+
+msgid "Field has validation errors"
+msgstr "វាលមានកំហុសសុពលភាព"
+
+msgid "Field variable name is not unique"
+msgstr "វាលឈ្មោះអថេរគឺមិនមានតែមួយ"
+
+msgid "Fields"
+msgstr "វាល"
+
+msgid "Fields marked editable allow agents and endusers to update the content of this field after the form entry has been created."
+msgstr "វាលសម្គាល់អាចកែបានអនុញ្ញាតឱ្យភ្នាក់ងារនិង endusers ដើម្បីធ្វើបច្ចុប្បន្នភាពមាតិការបស់វាលនេះបន្ទាប់ពីធាតុសំណុំបែបបទនេះត្រូវបានបង្កើតឡើង។"
+
+msgid "File Import Error"
+msgstr "កំហុសឯកសារនាំចូល"
+
+msgid "File Upload"
+msgstr "ផ្ទុកឡើងឯកសារ"
+
+msgid "File Upload Error"
+msgstr "កំហុសក្នុងការផ្ទុកឯកសារ"
+
+msgid "File is too large"
+msgstr "ឯកសារធំពេក"
+
+msgid "File size is too large"
+msgstr "ទំហំឯកសារធំពេក"
+
+msgid "File type is not allowed"
+msgstr "ប្រភេទឯកសារមិនត្រូវបានអនុញ្ញាត"
+
+msgid "Filter"
+msgstr "តម្រង"
+
+msgid "Filter Actions"
+msgstr "សកម្មភាពតម្រង"
+
+msgid "Filter Name"
+msgstr "ឈ្មោះតម្រង"
+
+msgid "Filter Rules"
+msgstr "ច្បាប់តម្រង"
+
+msgid "Filter Status"
+msgstr "ស្ថានភាពតម្រង"
+
+msgid "Filters are executed based on execution order. Filter can target specific ticket source."
+msgstr "តម្រងត្រូវបានប្រតិបត្តិដោយផ្អែកលើការបញ្ជាប្រតិបត្តិ។ តម្រងអាចកំណត់គោលដៅប្រភពសំបុត្រជាក់លាក់។"
+
+msgid "First"
+msgstr "ជាលើកដំបូង"
+
+msgid "First L."
+msgstr "អិលដំបូង"
+
+msgid "First Last"
+msgstr "មុនដំបូង"
+
+msgid "First M. Last"
+msgstr "ដំបូងអិមមុន"
+
+msgid "First Name"
+msgstr "ឈ្មោះដំបូង"
+
+msgid "First name is required"
+msgstr "ឈ្មោះជាលើកដំបូងត្រូវបានទាមទារ"
+
+msgid "First name required"
+msgstr "ឈ្មោះជាលើកដំបូងដែលបានទាមទារ"
+
+msgid "Flagged as overdue by the system {timestamp}"
+msgstr "ដាក់​​ទង់ជាការហួសពេលកំណត់ដោយប្រព័ន្ធ {ត្រាពេលវេលា}"
+
+msgid "For Agents"
+msgstr "សំរាប់ភ្នាក់ងារ"
+
+msgid "For EndUsers"
+msgstr "សម្រាប់ EndUsers"
+
+msgid "For EndUsers Only"
+msgstr "សម្រាប់ EndUsers តែ"
+
+msgid "For complete and upto date guide see %1$s osTicket wiki %2$s"
+msgstr "សម្រាប់ការបំពេញរីករាយជាមួយនឹងមគ្គុទេសក៍កាលបរិច្ឆេទនិងឃើញ% 1 $ s វិគី osTicket% 2 $ s"
+
+msgid "For details - please view %s or check your email."
+msgstr "សម្រាប់សេចក្តីលម្អិតអំពី - សូមមើល% s ឬពិនិត្យមើលអ៊ីមែលរបស់អ្នក។"
+
+msgid "Forgot My Password"
+msgstr "ភ្លេចពាក្យសម្ងាត់របស់ខ្ញុំ"
+
+msgid "Forgot your login info? Contact Admin."
+msgstr "ភ្លេចចូលរបស់អ្នក info? ទាក់ទងអ្នកគ្រប់គ្រង។"
+
+msgid "Form Fields"
+msgstr "វាលសំណុំបែបបទ"
+
+msgid "Format"
+msgstr "ទ្រង់ទ្រាយ"
+
+msgid "Forms"
+msgstr "ទម្រង់"
+
+msgid "Forms are used to allow for collection of custom data"
+msgstr "ទម្រង់ត្រូវបានប្រើដើម្បីអនុញ្ញាតសម្រាប់ការប្រមូលទិន្នន័យផ្ទាល់ខ្លួន"
+
+msgid "Free text shown in the form, such as a disclaimer"
+msgstr "អត្ថបទដោយឥតគិតថ្លៃដែលបានបង្ហាញក្នុងសំណុំបែបបទដូចជាសេចក្តីអះអាងមួយ"
+
+msgid "Frequently Asked Questions"
+msgstr "សំណួរ​ដែលគេ​ច្រើន​សួរ"
+
+msgid "From"
+msgstr "ពី"
+
+msgid "From Email"
+msgstr "ពីអ៊ីម៉ែល"
+
+msgid "From name to use when replying to a thread"
+msgstr "ពីឈ្មោះដើម្បីប្រើនៅពេលឆ្លើយតបទៅនឹងខ្សែស្រឡាយមួយ"
+
+msgid "Full Name"
+msgstr "ឈ្មោះ​ពេញ"
+
+msgid "General Settings"
+msgstr "ការកំណត់​ទូទៅ"
+
+msgid "Get Professional Help"
+msgstr "ទទួលបានវិជ្ជាជីវៈជំនួយ"
+
+msgid "Getting ready!"
+msgstr "រួចរាល់​ហើយ!"
+
+msgid "Global default task settings and options."
+msgstr "លំនាំដើមភារកិច្ចនិងការកំណត់សកលជម្រើស។"
+
+msgid "Global setting - can be disabled at department or email level."
+msgstr "ការកំណត់សកល - អាចត្រូវបានបិទនៅនាយកដ្ឋានឬកម្រិតអ៊ីមែល។"
+
+msgid "Go!"
+msgstr "ទៅ!"
+
+msgid "Good luck."
+msgstr "សំណាងល្អ។"
+
+msgid "Grace Period (hrs)"
+msgstr "រយៈពេលព្រះគុណ (ម៉ោង)"
+
+msgid "Grace period required"
+msgstr "រយៈពេលព្រះគុណដែលបានទាមទារ"
+
+msgid "Guest"
+msgstr "អ្នកទស្សនា"
+
+msgid "Guest Ticket Access"
+msgstr "ចូលដំណើរការជាភ្ញៀវសំបុត្រ"
+
+msgid "Guest User"
+msgstr "អ្នកប្រើជាភ្ញៀវ"
+
+msgid "HTML"
+msgstr "របស់ HTML"
+
+msgid "Have an account with us?"
+msgstr "មានគណនីជាមួយយើងបានទេ?"
+
+msgid "Header Spoofing"
+msgstr "បឋមកថាក្លែងក្លាយ"
+
+msgid "Height"
+msgstr "កម្ពស់"
+
+msgid "Help Text"
+msgstr "អត្ថបទជំនួយ"
+
+msgid "Help Topic"
+msgstr "ប្រធានបទជំនួយ"
+
+msgid "Help Topics"
+msgstr "ប្រធានបទជំនួយ"
+
+msgid "Help text shown with the field"
+msgstr "អត្ថបទជំនួយបានបង្ហាញជាមួយនឹងវាល"
+
+msgid "Help topic"
+msgstr "ប្រធានបទជំនួយ"
+
+msgid "Help topic full path"
+msgstr "ជំនួយផ្លូវពេញប្រធានបទ"
+
+msgid "Help topic name is required"
+msgstr "ឈ្មោះប្រធានបទដែលត្រូវបានទាមទារជំនួយ"
+
+msgid "Help topic selection is required"
+msgstr "ការជ្រើសរើសប្រធានបទជំនួយគឺត្រូវបានទាមទារ"
+
+msgid "Helpdesk Name"
+msgstr "ឈ្មោះ helpdesk"
+
+msgid "Helpdesk URL is required"
+msgstr "helpdesk URL ដែលត្រូវបានទាមទារ"
+
+msgid "Helpdesk software - powered by osTicket"
+msgstr "ផ្នែកទន់ helpdesk - បំពាក់ដោយ osTicket"
+
+msgid "Helpdesk title is required"
+msgstr "ពានរង្វាន់ helpdesk គឺត្រូវបានទាមទារ"
+
+msgid "Here you can manage the question and answer for the article. Multiple languages are available if enabled in the admin panel."
+msgstr "នៅទីនេះអ្នកអាចគ្រប់គ្រងសំណួរនិងឆ្លើយសម្រាប់អត្ថបទនេះ។ ច្រើនភាសាដែលអាចប្រើបានទេប្រសិនបើបានអនុញ្ញាតនៅក្នុងបន្ទះគ្រប់គ្រងនេះ។"
+
+msgid "Hidden"
+msgstr "លាក់"
+
+msgid "Hide agent's name on responses."
+msgstr "លាក់ឈ្មោះភ្នាក់ងារលើការឆ្លើយតប។"
+
+msgid "Highly recommended for non western european language content"
+msgstr "បានផ្ដល់អនុសាសន៍សម្រាប់មាតិកាដែលមិនមែនជាភាសាអឺរ៉ុបខាងលិច"
+
+msgid "Highly recommended for plugins and language packs"
+msgstr "បានផ្ដល់អនុសាសន៍សម្រាប់កម្មវិធីជំនួយនិងកញ្ចប់ភាសា"
+
+msgid "Host name required"
+msgstr "ឈ្មោះម៉ាស៊ីនដែលបានទាមទារ"
+
+msgid "Hostname"
+msgstr "ឈ្មោះម៉ាស៊ីន"
+
+msgid "I'd like to receive the following notifications"
+msgstr "ខ្ញុំចង់ទទួលបានការជូនដំណឹងដូចខាងក្រោមនេះ"
+
+msgid "I'm an agent"
+msgstr "ខ្ញុំពិតជាភ្នាក់ងារ"
+
+msgid "IP"
+msgstr "IP ដែល"
+
+msgid "IP Address"
+msgstr "IP Address"
+
+msgid "IP address of remote user, for web submissions"
+msgstr "អាសយដ្ឋាន IP របស់អ្នកប្រើពីចម្ងាយសម្រាប់ដាក់ស្នើពីបណ្ដាញ"
+
+msgid "If sample config file is missing - please make sure you uploaded all files in 'upload' folder or refer to the %1$s Installation Guide %2$s"
+msgstr "ប្រសិនបើមានឯកសារកំណត់រចនាសម្ព័ន្ធជាគំរូត្រូវបានបាត់ - សូមប្រាកដថាអ្នកបានផ្ទុកឡើងឯកសារទាំងអស់ក្នុងថតឯកសារ &#39;ផ្ទុកឡើង&#39; ឬយោងទៅ% 1 $ s បានការដំឡើងមគ្គុទ្ទេ% 2 $ s"
+
+msgid "If this is your first time contacting us or you've lost the ticket number, please %s open a new ticket %s"
+msgstr "ប្រសិនបើនេះជាលើកដំបូងរបស់អ្នកទាក់ទងយើងឬអ្នកបានបាត់បង់ចំនួនសំបុត្រនេះសូម% s បានបើកសំបុត្រថ្មីក្នុង% s"
+
+msgid "If you are looking for a greater level of support, we provide <u>professional installation services</u> and commercial support with guaranteed response times, and access to the core development team. We can also help customize osTicket or even add new features to the system to meet your unique needs."
+msgstr "<u>ប្រសិនបើអ្នកកំពុងស្វែងរកកម្រិតខ្ពស់នៃការគាំទ្រនេះយើងផ្តល់នូវសេវាកម្មដែលមានជំនាញវិជ្ជាជីវៈការដំឡើងនិងការគាំទ្រពាណិជ្ជកម្មជាមួយការឆ្លើយតបដងបានធានានិងការចូលទៅកាន់ការអភិវឌ្ឍក្រុមស្នូល។</u> យើងអាចជួយប្ដូរតាមបំណង osTicket ឬសូម្បីតែការបន្ថែមលក្ខណៈពិសេសថ្មីមួយទៅប្រព័ន្ធនេះដើម្បីបំព​​េញតាមតម្រូវការតែមួយគត់របស់អ្នក។"
+
+msgid "If you believe this is in error, please try replacing the config file with a unchanged template copy and try again or get technical help."
+msgstr "ប្រសិនបើអ្នកជឿថានេះជាកំហុសសូមព្យាយាមជំនួសឯកសារកំណត់រចនាសម្ព័ន្ធជាមួយនឹងការផ្លាស់ប្តូរច្បាប់ចម្លងពុម្ពមួយនិងព្យាយាមម្ដងទៀតឬការទទួលបានជំនួយបច្ចេកទេស។"
+
+msgid "If you experience any problems, you can always restore your files/database backup."
+msgstr "ប្រសិនបើអ្នកជួបប្រទះបញ្ហាណាមួយ, អ្នកតែងតែអាចស្ដារការបម្រុងទុកឯកសារ / មូលដ្ឋានទិន្នន័យរបស់អ្នក។"
+
+msgid "Image is too square. Upload a wider image"
+msgstr "រូបភាពគឺជាការ៉េផងដែរ។ ផ្ទុកឡើងរូបភាពធំជាងមុន"
+
+msgid "Immutable"
+msgstr "មិនប្រែប្រួល"
+
+msgid "Import"
+msgstr "នាំចូល"
+
+msgid "Import Items"
+msgstr "នាំចូលធាតុ"
+
+msgid "Import Remote User"
+msgstr "ការនាំចូលរបស់អ្នកប្រើពីចម្ងាយ"
+
+msgid "Import Users"
+msgstr "ការនាំចូលអ្នកប្រើ"
+
+msgid "Import a CSV File"
+msgstr "នាំចូលឯកសារ CSV"
+
+msgid "Improves overall performance"
+msgstr "ធ្វើអោយប្រសើរឡើងនូវការអនុវត្តជារួម"
+
+msgid "Improves performance creating and processing JSON"
+msgstr "ធ្វើអោយប្រសើរឡើងនូវការសម្តែងនិងដំណើរការបង្កើត JSON"
+
+msgid "In order to upgrade to this version of osTicket, a database migration is required. This upgrader will automatically apply the database patches shipped with osTicket since your last upgrade."
+msgstr "ក្នុងគោលបំណងដើម្បីធ្វើឱ្យប្រសើរឡើងទៅកំណែនៃ osTicket នេះប្ដូរមូលដ្ឋានទិន្នន័យមួយដែលត្រូវបានទាមទារ។ ធ្វើឱ្យប្រសើរឡើងនេះនឹងអនុវត្តបំណះមូលដ្ឋានទិន្នន័យដែលបានភ្ជាប់មកជាមួយការធ្វើឱ្យប្រសើរឡើងចាប់តាំងពីឆ្នាំចុងក្រោយនេះ osTicket របស់អ្នកដោយស្វ័យប្រវត្តិ។"
+
+msgid "In the database"
+msgstr "នៅក្នុងមូលដ្ឋានទិន្នន័យ"
+
+msgid "In-Use"
+msgstr "កំពុង​ប្រើ"
+
+msgid "In-use template set cannot be disabled!"
+msgstr "នៅក្នុងការប្រើសំណុំពុម្ពមិនអាចត្រូវបានបិទ!"
+
+msgid "Incoming Emails"
+msgstr "អ៊ីម៉ែលចូល"
+
+msgid "Incoming message"
+msgstr "សារចូល"
+
+msgid "Incomplete client information"
+msgstr "ដំណឹងលម្អិតរបស់ភ្ញៀវមិនពេញលេញ"
+
+msgid "Incomplete selection"
+msgstr "ការជ្រើសរើសមិនពេញលេញ"
+
+msgid "Increment"
+msgstr "ចំនួនបន្ថែម"
+
+msgid "Indicate ticket source"
+msgstr "បង្ហាញថាប្រភពសំបុត្រ"
+
+msgid "Indicate what to do with fetched emails"
+msgstr "ចង្អុលបង្ហាញពីអ្វីដែលត្រូវធ្វើជាមួយអ៊ីម៉ែលដែលបានទៅយក"
+
+msgid "Information"
+msgstr "ព"
+
+msgid "Initial response for the ticket"
+msgstr "ការឆ្លើយតបដំបូងសម្រាប់សំបុត្រ"
+
+msgid "Install"
+msgstr "ដំឡើង"
+
+msgid "Install Now"
+msgstr "ដំឡើងឥឡូវ"
+
+msgid "Install a new plugin"
+msgstr "ដំឡើងកម្មវិធីជំនួយថ្មី"
+
+msgid "Installation Guide"
+msgstr "មគ្គុទ្ទេសការដំឡើង"
+
+msgid "Installed Language Packs"
+msgstr "កញ្ចប់ភាសាដែលបានដំឡើង"
+
+msgid "Installing osTicket %s"
+msgstr "ដំឡើង osTicket% s បាន"
+
+msgid "Instructions"
+msgstr "សេចក្តីណែនាំ"
+
+msgid "Internal"
+msgstr "ផ្ទៃក្នុង"
+
+msgid "Internal Activity Alert"
+msgstr "សកម្មភាពជូនដំណឹងផ្ទៃក្នុង"
+
+msgid "Internal Note"
+msgstr "ចំណាំផ្ទៃក្នុង"
+
+msgid "Internal Note details"
+msgstr "សេចក្ដីលម្អិតចំណាំអន្តរជាតិ"
+
+msgid "Internal error occurred"
+msgstr "កំហុសខាងក្នុង"
+
+msgid "Internal list for email banning. Do not remove"
+msgstr "បញ្ជីផ្ទៃក្នុងសម្រាប់អ៊ីម៉ែលហាមឃាត់។ កុំយកចេញ"
+
+msgid "Internal note <em>(expandable)</em>"
+msgstr "ចំណាំផ្ទៃក្នុង <em>(បានពង្រីក)</em>"
+
+msgid "Internal note posted successfully"
+msgstr "ចំណាំផ្ទៃក្នុងបង្ហោះដោយជោគជ័យ"
+
+msgid "Internal notes viewable by all admins."
+msgstr "កំណត់ត្រាអាចមើលបានដោយអ្នកគ្រប់គ្រងផ្ទៃក្នុងទាំងអស់។"
+
+msgid "Internal, Optional"
+msgstr "ផ្ទៃក្នុងជម្រើស"
+
+msgid "Internal, Required"
+msgstr "ផ្ទៃក្នុងដែលត្រូវការ"
+
+msgid "Interpreted as %s"
+msgstr "បានបកប្រែជា% s"
+
+msgid "Invalid"
+msgstr "មិនត្រឹមត្រូវ"
+
+msgid "Invalid CSRF Token"
+msgstr "CSRF Token ចំនួនមិនត្រឹមត្រូវ"
+
+msgid "Invalid CSRF token [%1$s] on %2$s"
+msgstr "សញ្ញាសម្ងាត់ CSRF មិនត្រឹមត្រូវ [% 1 $ s] នៅលើ% 2 $ s"
+
+msgid "Invalid action"
+msgstr "សកម្មភាពមិនត្រឹមត្រូវ"
+
+msgid "Invalid character in variable name. Please use letters and numbers only."
+msgstr "តួអក្សរមិនត្រឹមត្រូវនៅក្នុងឈ្មោះអថេរ។ សូមប្រើអក្សរនិងលេខប៉ុណ្ណោះ។"
+
+msgid "Invalid check function: Must be callable"
+msgstr "មុខងារពិនិត្យមិនត្រឹមត្រូវ: ត្រូវ callable"
+
+msgid "Invalid current password!"
+msgstr "ពាក្យសម្ងាត់បច្ចុប្បន្នមិនត្រឹមត្រូវ!"
+
+msgid "Invalid database port number"
+msgstr "មូលដ្ឋានទិន្នន័យមិនត្រឹមត្រូវលេខច្រក"
+
+msgid "Invalid date format - must be MM/DD/YY"
+msgstr "ទ្រង់ទ្រាយកាលបរិច្ឆេទមិនត្រឹមត្រូវ - ត្រូវតែ MM / DD / YY"
+
+msgid "Invalid due date"
+msgstr "កាលបរិច្ឆេទកំណត់មិនត្រឹមត្រូវ"
+
+msgid "Invalid image file type"
+msgstr "ប្រភេទឯកសាររូបភាពមិនត្រឹមត្រូវ"
+
+msgid "Invalid input"
+msgstr "ការ​បញ្ចូល​មិន​ត្រឹមត្រូវ"
+
+msgid "Invalid login"
+msgstr "ចូលមិនត្រឹមត្រូវ"
+
+msgid "Invalid match selection"
+msgstr "ការជ្រើសរើសការប្រកួតមិនត្រឹមត្រូវ"
+
+msgid "Invalid match type selection"
+msgstr "ការជ្រើសរើសប្រភេទការប្រកួតមិនត្រឹមត្រូវ"
+
+msgid "Invalid object: %s: Expected class"
+msgstr "វត្ថុមិនត្រឹមត្រូវ:% s: ថ្នាក់រំពឹងទុក"
+
+msgid "Invalid or missing information"
+msgstr "ពមិនត្រឹមត្រូវឬបាត់"
+
+msgid "Invalid reset token"
+msgstr "សញ្ញាសម្ងាត់កំណត់ឡើងវិញមិនត្រឹមត្រូវ"
+
+msgid "Invalid reset token. Logout and try again"
+msgstr "សញ្ញាសម្ងាត់កំណត់ឡើងវិញមិនត្រឹមត្រូវ។ ចុះឈ្មោះចេញនិងព្យាយាមម្តងទៀត"
+
+msgid "Invalid source given - %s"
+msgstr "ប្រភពមិនត្រឹមត្រូវដែលបានផ្តល់ឱ្យ -% s បាន"
+
+msgid "Invalid template set specified"
+msgstr "សំណុំពុម្ពបានបញ្ជាក់មិនត្រឹមត្រូវ"
+
+msgid "Invalid ticket origin given"
+msgstr "ប្រភពដើមសំបុត្រមិនត្រឹមត្រូវដែលបានផ្តល់ឱ្យ"
+
+msgid "Invalid user-id"
+msgstr "លេខសម្គាល់អ្នកប្រើមិនត្រឹមត្រូវ"
+
+msgid "Invalid user-id given"
+msgstr "លេខសម្គាល់អ្នកប្រើមិនត្រឹមត្រូវដែលបានផ្តល់ឱ្យ"
+
+msgid "It's important to keep your osTicket installation up to date. Get announcements, security updates and alerts delivered directly to you!"
+msgstr "វាជាការសំខាន់ដើម្បីរក្សាការដំឡើង osTicket របស់អ្នករហូតដល់កាលបរិច្ឆេទ។ ទទួលបានការប្រកាសភាពទាន់សម័យសន្តិសុខនិងការជូនដំណឹងបញ្ជូនដោយផ្ទាល់ទៅអ្នក!"
+
+msgid "Item Properties"
+msgstr "លក្ខណៈសម្បត្តិធាតុ"
+
+msgid "Items (%d)"
+msgstr "ធាតុ (% d)"
+
+msgid "John Doe"
+msgstr "John Doe"
+
+msgid "Keep me Updated"
+msgstr "រក្សាខ្ញុំបានធ្វើបច្ចុប្បន្នភាព"
+
+msgid "Keywords — Optional"
+msgstr "ពាក្យគន្លឹះ - ស្រេចចិត្ត"
+
+msgid "Knowledge Base Settings and Options"
+msgstr "ការកំណត់ជម្រើសនិងមូលដ្ឋានចំណេះដឹង"
+
+msgid "Knowledgebase"
+msgstr "មូលដ្ឋានចំណេះដឹង"
+
+msgid "Knowledgebase Article Content"
+msgstr "មាតិកាអត្ថបទមូលដ្ឋានចំណេះដឹង"
+
+msgid "Knowledgebase Settings"
+msgstr "ការកំណត់មូលដ្ឋានចំណេះដឹង"
+
+msgid "Label"
+msgstr "ស្លាក"
+
+msgid "Label is required for custom form fields"
+msgstr "ស្លាកគឺត្រូវបានទាមទារសម្រាប់វាលសំណុំបែបបទផ្ទាល់ខ្លួន"
+
+msgid "Language"
+msgstr "ភាសា"
+
+msgid "Language-Specific Attachments"
+msgstr "ឯកសារភ្ជាប់ភាសាជាក់លាក់"
+
+msgid "Last"
+msgstr "ចុងក្រោយនេះ"
+
+msgid "Last Login"
+msgstr "ចូលលើកមុន"
+
+msgid "Last Message"
+msgstr "សារចុងក្រោយ"
+
+msgid "Last Name"
+msgstr "នាមត្រកូល"
+
+msgid "Last Respondent"
+msgstr "ឆ្លើយតបចុងក្រោយនេះ"
+
+msgid "Last Response"
+msgstr "ឆ្លើយតបចុងក្រោយនេះ"
+
+msgid "Last Updated"
+msgstr "បន្ទាន់សម័យចុងក្រោយ"
+
+msgid "Last Updated %s"
+msgstr "បន្ទាន់សម័យចុងក្រោយ% s បាន"
+
+msgid "Last month"
+msgstr "ខែមុន"
+
+msgid "Last name is required"
+msgstr "ឈ្មោះចុងក្រោយគឺត្រូវបានទាមទារ"
+
+msgid "Last name required"
+msgstr "ឈ្មោះចុងក្រោយដែលបានទាមទារ"
+
+msgid "Last, First"
+msgstr "ចុងក្រោយនេះជាលើកដំបូង"
+
+msgid "Latest"
+msgstr "មានចុងក្រោយ"
+
+msgid "Latest date selectable"
+msgstr "ជ្រើសកាលបរិច្ឆេទចុងក្រោយបំផុត"
+
+msgid "Launching a new customer support platform can be a daunting task. Let us get you started! We provide professional support services to help get osTicket up and running smoothly for your organization."
+msgstr "ការបើកដំណើរការវេទិកាការគាំទ្ររបស់អតិថិជនថ្មីមួយអាចជាភារកិច្ចខ្លាច។ សូមឱ្យយើងទទួលបានអ្នកចាប់ផ្តើម! យើងផ្តល់ជូននូវសេវាគាំទ្រដែលមានជំនាញវិជ្ជាជីវៈដើម្បីជួយឱ្យទទួលបាន osTicket ឡើងនិងកំពុងរត់យ៉ាងរលូនសម្រាប់អង្គការរបស់អ្នក។"
+
+msgid "Leading text shown before a value is selected"
+msgstr "អត្ថបទដែលឈានមុខគេបង្ហាញមុនពេលដែលតម្លៃត្រូវបានជ្រើស"
+
+msgid "Learn More!"
+msgstr "ស្វែង​យល់​បន្ថែម!"
+
+msgid "Legal"
+msgstr "ផ្នែកច្បាប់"
+
+msgid "Letter"
+msgstr "លិខិត"
+
+msgid "Limit ticket access to ONLY assigned tickets"
+msgstr "ការចូលដំណើរការសំបុត្រសំបុត្រដែលបានផ្ដល់ទៅដែនកំណត់សម្រាប់តែអ្នក"
+
+msgid "Link to view the ticket"
+msgstr "តំណដើម្បីមើលសំបុត្រនេះ"
+
+msgid "List Name"
+msgstr "ឈ្មោះបញ្ជី"
+
+msgid "List of all recipient names"
+msgstr "បញ្ជីឈ្មោះអ្នកទទួលទាំងអស់"
+
+msgid "List of email addresses"
+msgstr "បញ្ជីនៃអាសយដ្ឋានអ៊ីម៉ែល"
+
+msgid "List of file names"
+msgstr "បញ្ជីឈ្មោះឯកសារ"
+
+msgid "List of names"
+msgstr "បញ្ជីឈ្មោះ"
+
+msgid "List of names and email addresses"
+msgstr "បញ្ជីឈ្មោះនិងអាសយដ្ឋានអ៊ីម៉ែល"
+
+msgid "Listing Type"
+msgstr "បញ្ជីប្រភេទ"
+
+msgid "Lists"
+msgstr "បញ្ជី"
+
+msgid "Loading"
+msgstr "កំពុងផ្ទុក"
+
+msgid "Loading ..."
+msgstr "កំពុងផ្ទុក ..."
+
+msgid "Locale Defaults"
+msgstr "លំនាំដើមមូលដ្ឋាន"
+
+msgid "Locale Defaults, 24-hour Time"
+msgstr "លំនាំដើមមូលដ្ឋាន, ម៉ោង 24 ម៉ោង"
+
+msgid "Localization"
+msgstr "មូលដ្ឋានីយកម្ម"
+
+msgid "Lock"
+msgstr "ក្នុងការចាក់សោ"
+
+msgid "Lock Semantics"
+msgstr "semantic ការចាក់សោ"
+
+msgid "Lock denied!"
+msgstr "ចាក់សោរបានបដិសេធ!"
+
+msgid "Lock on activity"
+msgstr "ក្នុងការចាក់សោលើសកម្មភាព"
+
+msgid "Lock on view"
+msgstr "ចាក់សោរនៅលើទិដ្ឋភាព"
+
+msgid "Locked"
+msgstr "ជាប់សោ"
+
+msgid "Locked (Administrative)"
+msgstr "ចាក់សោ (រដ្ឋបាល)"
+
+msgid "Locked (Pending Activation)"
+msgstr "បានចាក់សោ (រង់ចាំការធ្វើឱ្យសកម្ម)"
+
+msgid "Locked staff won't be able to login to Staff Control Panel."
+msgstr "បុគ្គលិកត្រូវបានចាក់សោនឹងមិនអាចចូលទៅកាន់ផ្ទាំងការត្រួតពិនិត្យបុគ្គលិក។"
+
+msgid "Log Date"
+msgstr "កាលបរិច្ឆេទកំណត់ហេតុ"
+
+msgid "Log In"
+msgstr "ចូល"
+
+msgid "Log Level"
+msgstr "កម្រិតកំណត់ហេតុ"
+
+msgid "Log Out"
+msgstr "ចាកចេញ"
+
+msgid "Log Title"
+msgstr "ចំណងជើងកំណត់ហេតុ"
+
+msgid "Log Type"
+msgstr "ប្រភេទកំណត់ហេតុ"
+
+msgid "Login Backdrop"
+msgstr "ផ្ទាំងចូល"
+
+msgid "Login With"
+msgstr "ចូល​ជា​មួយ​នឹង"
+
+msgid "Login via email"
+msgstr "ចូលតាមរយៈអ៊ីម៉ែល"
+
+msgid "Long Answer"
+msgstr "ចម្លើយឡុង"
+
+msgid "Longest Thread"
+msgstr "ខ្សែស្រឡាយវែងបំផុត"
+
+msgid "Looking for your other tickets?"
+msgstr "កំពុងរកមើលសម្រាប់ការលក់សំបុត្រផ្សេងទៀតរបស់អ្នក?"
+
+msgid "Lookup a user"
+msgstr "រកមើលអ្នកប្រើមួយ"
+
+msgid "Lookup or create a user"
+msgstr "រកមើលឬបង្កើតអ្នកប្រើមួយ"
+
+msgid "Mail Fetch Error"
+msgstr "សំបុត្រកំហុសក្នុងការទៅយក"
+
+msgid "Mail Fetch Failure Alert"
+msgstr "សំបុត្រទៅយកព្រមានការបរាជ័យ"
+
+msgid "Mail Fetcher"
+msgstr "ទាញយកសារ"
+
+msgid "Mail fetcher cron call [%s]"
+msgstr "ទាញយកសំបុត្រការហៅ cron [% s]"
+
+msgid "Mailbox"
+msgstr "ប្រអប់សំបុត្រ"
+
+msgid "Mailer Error"
+msgstr "កំហុសក្នុងការផ្ញើសំបុត្រ"
+
+msgid "Maintain access to current primary department"
+msgstr "រក្សាបាននូវការចូលដំណើរការទៅនាយកដ្ឋានបឋមសិក្សានាពេលបច្ចុប្បន្ន"
+
+msgid "Make Internal"
+msgstr "ធ្វើឱ្យផ្ទៃក្នុង"
+
+msgid "Make Public"
+msgstr "ធ្វើឱ្យសាធារណៈ"
+
+msgid "Make the title short and clear."
+msgstr "ធ្វើឱ្យចំណងជើងខ្លីនិងច្បាស់លាស់។"
+
+msgid "Making fields <em>visible</em> allows agents and endusers to view and create information in this field."
+msgstr "<em>ធ្វើឱ្យវាលដែលមើលឃើញដែលអនុញ្ញាតឱ្យភ្នាក់ងារនិង</em> endusers ដើម្បីមើលនិងបង្កើតពនៅក្នុងវាលនេះ។"
+
+msgid "Malformed UTF-8 characters, possibly incorrectly encoded"
+msgstr "UTF-8 ដែលមិនត្រឹមត្រូវតួអក្សរដែលអាចធ្វើទៅបានដែលបានអ៊ិនកូដមិនត្រឹមត្រូវ"
+
+msgid "Manage"
+msgstr "គ្រប់គ្រង"
+
+msgid "Manage Access"
+msgstr "គ្រប់គ្រងការចូលដំណើរការ"
+
+msgid "Manage Account"
+msgstr "គ្រប់គ្រងគណនី"
+
+msgid "Manage Account Access"
+msgstr "គ្រប់គ្រងការចូលដំណើរការគណនី"
+
+msgid "Manage Agent"
+msgstr "គ្រប់គ្រងភ្នា​​ក់ងារ"
+
+msgid "Manage Agents"
+msgstr "គ្រប់គ្រងភ្នាក់ងារ"
+
+msgid "Manage Collaborators"
+msgstr "គ្រប់គ្រងសហការី"
+
+msgid "Manage Content"
+msgstr "គ្រប់គ្រងមាតិកា"
+
+msgid "Manage FAQ Access"
+msgstr "គ្រប់គ្រងសំណួរគេសួរញឹកញាប់ចូលដំណើរការ"
+
+msgid "Manage Forms"
+msgstr "គ្រប់គ្រងទម្រង់"
+
+msgid "Manage Options"
+msgstr "គ្រប់គ្រងជម្រើស"
+
+msgid "Manage Organization"
+msgstr "គ្រប់គ្រងអង្គការ"
+
+msgid "Manage Sequences"
+msgstr "គ្រប់គ្រងលំដាប់"
+
+msgid "Manage User"
+msgstr "គ្រប់គ្រងអ្នកប្រើ"
+
+msgid "Manage Your Profile Information"
+msgstr "គ្រប់គ្រងទម្រង់របស់អ្នកព"
+
+msgid "Manager"
+msgstr "កម្មវិធីគ្រប់គ្រង"
+
+msgid "Manual upgrade required (ajax failed)"
+msgstr "ធ្វើឱ្យប្រសើរឡើងដោយដៃបានទាមទារ (Ajax បានបរាជ័យ)"
+
+msgid "Manually"
+msgstr "ដោយដៃ"
+
+msgid "Manually Sorted"
+msgstr "ដោយដៃបានតម្រៀប"
+
+msgid "Mark as Answered"
+msgstr "សម្គាល់ជាបានឆ្លើយ"
+
+msgid "Mark as Overdue"
+msgstr "សម្គាល់ជាហួសពេលកំណត់"
+
+msgid "Mark as Unanswered"
+msgstr "សម្គាល់ជាគ្មានចម្លើយ"
+
+msgid "Marked overdue!"
+msgstr "បានសម្គាល់ហួសកាលកំណត់!"
+
+msgid "Match All"
+msgstr "ការប្រកួតទាំងអស់"
+
+msgid "Match Any"
+msgstr "ផ្គូផ្គង"
+
+msgid "Matches Regex"
+msgstr "ផ្គូផ្គង regex"
+
+msgid "Max Length"
+msgstr "ប្រវែងអតិបរមា"
+
+msgid "Max allowed: %d"
+msgstr "អតិបរមាដែលបានអនុញ្ញាត:% d"
+
+msgid "Max open tickets (%1$d) reached for %2$s"
+msgstr "សំបុត្របើកចំហអតិបរមា (% 1 $ d) ការឈានដល់សម្រាប់% 2 $ s"
+
+msgid "Maximum <b>Open</b> Tickets"
+msgstr "<b>បើកសំបុត្រអតិបរមា</b>"
+
+msgid "Maximum File Size"
+msgstr "ទំហំឯកសារអតិបរមា"
+
+msgid "Maximum Files"
+msgstr "ឯកសារអតិបរមា"
+
+msgid "Maximum Open Tickets Limit (%s)"
+msgstr "សំបុត្របើកចំហដែនកំណត់អតិបរមា (% s)"
+
+msgid "Maximum Page size"
+msgstr "ទំហំទំព័រអតិបរមា"
+
+msgid "Maximum emails required"
+msgstr "អ៊ីម៉ែលអតិបរមាដែលបានទាមទារ"
+
+msgid "Maximum failed login attempts reached"
+msgstr "បរាជ័យក្នុងការព្យាយាមចូលអតិបរមាដែលបានឈានដល់"
+
+msgid "Maximum open tickets (%1$d) reached for %2$s"
+msgstr "សំបុត្របើកចំហអតិបរមា (% 1 $ d) ការឈានដល់សម្រាប់% 2 $ s"
+
+msgid "Maximum open tickets reached for %s."
+msgstr "សំបុត្របើកចំហអតិបរមាឈានដល់សម្រាប់% s ។"
+
+msgid "Maximum stack depth exceeded"
+msgstr "លើសពីជម្រៅជង់អតិបរមា"
+
+msgid "Me"
+msgstr "អោយខ្ញុំ"
+
+msgid "Members"
+msgstr "សមាជិក"
+
+msgid "Message"
+msgstr "សារ"
+
+msgid "Message Posted Successfully"
+msgstr "សាររបស់អ្នក ត្រូវបាន ផ្ញើដោយជោគជ័យ។"
+
+msgid "Message body"
+msgstr "តួសារ"
+
+msgid "Message content"
+msgstr "មាតិការបស់សារ"
+
+msgid "Message content is required"
+msgstr "មាតិការបស់សារគឺត្រូវបានទាមទារ"
+
+msgid "Message from the EndUser"
+msgstr "សារពី EndUser នេះ"
+
+msgid "Message recipient"
+msgstr "អ្នកទទួលសារ"
+
+msgid "Message required"
+msgstr "ពាក្យមួយចំនួនត្រូវបានគេតម្រូវឱ្យមាន"
+
+msgid "Message shown to user if the input does not match the validator"
+msgstr "សារបង្ហាញទៅអ្នកប្រើប្រសិនបើមានការបញ្ចូលមិនផ្គូផ្គងត្រឹមត្រូវ"
+
+msgid "Message shown to user if the item entered is not in the list"
+msgstr "សារបង្ហាញទៅអ្នកប្រើប្រសិនបើធាតុបញ្ចូលគឺមិននៅក្នុងបញ្ជី"
+
+msgid "Migrate to osTicket %s"
+msgstr "ចំណាកស្រុកទៅ osTicket% s បាន"
+
+msgid "Minimum length"
+msgstr "ប្រវែងអប្បបរមា"
+
+msgid "Minimum requirements not met!"
+msgstr "តម្រូវការអប្បបរមាមិនបានជួបគ្នា!"
+
+msgid "Minimum requirements not met! Refer to Release Notes for more information"
+msgstr "តម្រូវការអប្បបរមាមិនបានជួបគ្នា! សូមមើលចំណាំសម្រាប់ទៅដោះលែងបន្ថែម"
+
+msgid "Miscellaneous"
+msgstr "ច្រើន"
+
+msgid "Missing or invalid data"
+msgstr "ទិន្នន័យដែលបាត់ឬមិនត្រឹមត្រូវ"
+
+msgid "Mobile Number"
+msgstr "លេខ​ទូរ​សព្ទ​ចល័ត"
+
+msgid "More"
+msgstr "ច្រើនទៀត"
+
+msgid "Most Recently Closed"
+msgstr "បិទថ្មីបំផុត"
+
+msgid "Most Recently Created"
+msgstr "បង្កើតថ្មីបំផុត"
+
+msgid "Most Recently Updated"
+msgstr "បានបន្ទាន់សម័យចុងក្រោយបំផុត"
+
+msgid "Most hosts use 'localhost' for local database hostname. Check with your host if localhost fails. Default port set in php.ini is assumed."
+msgstr "ម្ចាស់ផ្ទះភាគច្រើនបានប្រើ &#39;ម៉ាស៊ីនមូលដ្ឋាន&#39; សម្រាប់ឈ្មោះម៉ាស៊ីនមូលដ្ឋានទិន្នន័យក្នុងស្រុក។ សូមពិនិត្យមើលការជាមួយម៉ាស៊ីនរបស់អ្នកប្រសិនបើម៉ាស៊ីនបរាជ័យ។ ច្រកលំនាំដើមដែលបានកំណត់ក្នុង php.ini ត្រូវសន្មត់។"
+
+msgid "Move to folder"
+msgstr "ផ្លាស់ទីទៅថត"
+
+msgid "Mr. First M. Last Sr."
+msgstr "លោកជាលើកដំបូងអិមមុនជាន់ខ្ពស់"
+
+msgid "Mr. Last"
+msgstr "លោកមុន"
+
+msgid "Multiselect"
+msgstr "ពហុជម្រើស"
+
+msgid "Must be numeric value"
+msgstr "ត្រូវតែជាតម្លៃជាលេខ"
+
+msgid "Must check at least one permission for the role"
+msgstr "ត្រូវតែពិនិត្យមើលការអនុញ្ញាតយ៉ាងហោចណាស់មួយសម្រាប់តួនាទី"
+
+msgid "My Account Profile"
+msgstr "ទម្រង់គណនីរបស់ខ្ញុំ"
+
+msgid "My Location"
+msgstr "ទីកន្លែងខ្ញុំ"
+
+msgid "My Name"
+msgstr "ឈ្មោះ​របស់ខ្ញុំ"
+
+msgid "My Profile"
+msgstr "ប្រវត្តិរូបខ្ញុំ"
+
+msgid "My Signature"
+msgstr "ហត្ថលេខារបស់ខ្ញុំ"
+
+msgid "My Tasks"
+msgstr "ភារកិច្ចរបស់ខ្ញុំ"
+
+msgid "MySQL Database"
+msgstr "MySQL Database"
+
+msgid "MySQL Hostname"
+msgstr "MySQL Hostname"
+
+msgid "MySQL Password"
+msgstr "MySQL ពាក្យសម្ងាត់"
+
+msgid "MySQL Table Prefix"
+msgstr "បុព្វបទតារាង MySQL ។"
+
+msgid "MySQL Username"
+msgstr "MySQL Username"
+
+msgid "MySQL Version"
+msgstr "កម្មវិធី MySQL កំណែ"
+
+msgid "MySQL password associated with above user."
+msgstr "ពាក្យសម្ងាត់ដែលបានផ្សារភ្ជាប់ជាមួយនឹងអ្នកប្រើ MySQL ខាងលើ។"
+
+msgid "MySQLi extension for PHP"
+msgstr "ផ្នែកបន្ថែម MySQLi សម្រាប់កម្មវិធី PHP"
+
+msgid "Mystery Man"
+msgstr "បុរសម្នាក់អាថ៍កំបាំង"
+
+msgid "NO FAQs found"
+msgstr "គ្មានរកឃើញសំនួរ"
+
+msgid "Name"
+msgstr "ឈ្មោះ"
+
+msgid "Name Expansion"
+msgstr "ការពង្រីកឈ្មោះ"
+
+msgid "Name Formatting"
+msgstr "ឈ្មោះការធ្វើទ្រង់ទ្រាយ"
+
+msgid "Name already exists"
+msgstr "ឈ្មោះរួចហើយ"
+
+msgid "Name already in use"
+msgstr "ឈ្មោះរួចហើយក្នុងការប្រើប្រាស់"
+
+msgid "Name and Email"
+msgstr "ឈ្មោះនិងអ៊ីម៉ែល"
+
+msgid "Name is required"
+msgstr "ឈ្មោះត្រូវបានទាមទារ"
+
+msgid "Name is too short. 3 chars minimum"
+msgstr "ឈ្មោះខ្លីពេក។ តួអក្សរអប្បបរមាចំនួន 3"
+
+msgid "Name of the database osTicket will use."
+msgstr "ឈ្មោះរបស់ osTicket មូលដ្ឋានទិន្នន័យនឹងប្រើ។"
+
+msgid "Name of ticket owner"
+msgstr "ឈ្មោះរបស់ម្ចាស់សំបុត្រ"
+
+msgid "Name required"
+msgstr "ឈ្មោះដែលបានទាមទារ"
+
+msgid "Need Help?"
+msgstr "ត្រូវការ​ជំនួយ?"
+
+msgid "Never Purge Logs"
+msgstr "កុំកំណត់ហេតុលុបបំបាត់"
+
+msgid "New Activity Alert"
+msgstr "ការជូនដំណឹងសកម្មថ្មី"
+
+msgid "New Activity Notice"
+msgstr "សេចក្តីជូនដំណឹងសកម្មភាពថ្មី"
+
+msgid "New Internal Activity Alert"
+msgstr "សកម្មភាពជូនដំណឹងអន្តរជាតិថ្មី"
+
+msgid "New Internal Note"
+msgstr "ចំណាំថ្មីផ្ទៃក្នុង"
+
+msgid "New Message"
+msgstr "សារថ្មី"
+
+msgid "New Message Alert"
+msgstr "ដំណឹងថ្មី"
+
+msgid "New Message Auto-response"
+msgstr "សារថ្មីការឆ្លើយតបដោយស្វ័យប្រវត្តិ"
+
+msgid "New Password"
+msgstr "លេខសំងាត់ថ្មី"
+
+msgid "New Response"
+msgstr "ឆ្លើយតបថ្មី"
+
+msgid "New Sequence"
+msgstr "លំដាប់ថ្មី"
+
+msgid "New Task"
+msgstr "ភារកិច្ចថ្មី"
+
+msgid "New Task Alert"
+msgstr "ព្រមានភារកិច្ចថ្មី"
+
+msgid "New Ticket"
+msgstr "សំបុត្រថ្មី"
+
+msgid "New Ticket Alert"
+msgstr "ការជូនដំណឹងសំបុត្រថ្មី"
+
+msgid "New Ticket Auto-reply"
+msgstr "សំបុត្រឆ្លើយតបដោយស្វ័យប្រវត្តិថ្មី"
+
+msgid "New Ticket Auto-response"
+msgstr "សំបុត្រការឆ្លើយតបដោយស្វ័យប្រវត្តិថ្មី"
+
+msgid "New Ticket Notice"
+msgstr "សេចក្តីជូនដំណឹងសំបុត្រថ្មី"
+
+msgid "New Ticket Settings"
+msgstr "ការកំណត់សំបុត្រថ្មី"
+
+msgid "New Ticket by Agent"
+msgstr "ភ្នាក់ងារលក់សំបុត្រថ្មីដោយ"
+
+msgid "New entries cannot be created unless all <em>required</em> fields have valid data."
+msgstr "<em>ធាតុថ្មីមិនអាចត្រូវបានបង្កើតទេលុះត្រាតែវាលដែលបានទាមទារទាំងអស់មានទិន្នន័យត្រឹមត្រូវ។</em>"
+
+msgid "New internal note posted"
+msgstr "ចំណាំអន្តរជាតិថ្មីដែលបានបង្ហោះ"
+
+msgid "New password MUST be different from the current password!"
+msgstr "ពាក្យសម្ងាត់ថ្មីត្រូវតែខុសពីពាក្យសម្ងាត់បច្ចុប្បន្ន!"
+
+msgid "New password is required"
+msgstr "ពាក្យសម្ងាត់ថ្មីគឺត្រូវបានទាមទារ"
+
+msgid "New response posted"
+msgstr "ការឆ្លើយតបថ្មីបង្ហោះ"
+
+msgid "New ticket options"
+msgstr "ជម្រើសសំបុត្រថ្មី"
+
+msgid "New tickets from the email address will be auto-rejected."
+msgstr "សំបុត្រថ្មីពីអាសយដ្ឋានអ៊ីមែលនេះនឹងត្រូវបានច្រានចោលដោយស្វ័យប្រវត្តិ។"
+
+msgid "New tickets from the email address will be automatically rejected."
+msgstr "សំបុត្រថ្មីពីអាសយដ្ឋានអ៊ីម៉ែលនឹងត្រូវបានបដិសេធដោយស្វ័យប្រវត្តិ។"
+
+msgid "News &amp; Announcements"
+msgstr "ព័ត៍មាន"
+
+msgid "No"
+msgstr "គ្មាន"
+
+msgid "No API keys found"
+msgstr "API ដែលបានរកឃើញគ្មានគ្រាប់ចុច"
+
+msgid "No FAQ categories found!"
+msgstr "គ្មានប្រភេទសំណួរគេសួរញឹកញាប់បានរកឃើញ!"
+
+msgid "No SLA plans found"
+msgstr "មិនមានផែនការសេវាកម្មបានរកឃើញ"
+
+msgid "No agents available for assignment"
+msgstr "គ្មានអាចរកបានសម្រាប់កិច្ចការភ្នាក់ងារ"
+
+msgid "No agents found!"
+msgstr "គ្មានភ្នាក់ងារបានរកឃើញ!"
+
+msgid "No banned emails found!"
+msgstr "គ្មានអ៊ីម៉ែលបានហាមឃាត់បានរកឃើញ!"
+
+msgid "No banned emails matching the query found!"
+msgstr "គ្មានអ៊ីម៉ែលបានហាមឃាត់គ្នានឹងសំណើសុំនេះបានរកឃើញ!"
+
+msgid "No canned responses"
+msgstr "គ្មានការឆ្លើយតបលុបចោល"
+
+msgid "No custom lists defined yet &mdash; %s add one %s!"
+msgstr "គ្មានបញ្ជីផ្ទាល់ដែលបានកំណត់នៅឡើយទេ"
+
+msgid "No departments found!"
+msgstr "គ្មាននាយកដ្ឋានបានរកឃើញ!"
+
+msgid "No emails found!"
+msgstr "គ្មានអ៊ីម៉ែលបានរកឃើញ!"
+
+msgid "No entries have been posted to this thread."
+msgstr "គ្មានធាតុត្រូវបានគេបង្ហោះទៅក្នុងខ្សែស្រឡាយនេះ។"
+
+msgid "No errors"
+msgstr "គ្មានកំហុស"
+
+msgid "No extra forms defined yet &mdash; %s add one! %s"
+msgstr "គ្មានទម្រង់បន្ថែមដែលបានកំណត់នៅឡើយទេ"
+
+msgid "No fields selected for searching"
+msgstr "វាលគ្មានបានជ្រើសសម្រាប់ស្វែងរក"
+
+msgid "No fields set up"
+msgstr "គ្មានវាលបង្កើតឡើង"
+
+msgid "No filters found"
+msgstr "គ្មានតម្រងដែលបានរកឃើញ"
+
+msgid "No help topics found"
+msgstr "គ្មានជំនួយប្រធានបទរកឃើញ"
+
+msgid "No limit"
+msgstr "គ្មាន​ដែន​កំណត់"
+
+msgid "No logs found"
+msgstr "គ្មានការកំណត់ហេតុបានរកឃើញ"
+
+msgid "No one (disable Alerts and Notices)"
+msgstr "គ្មាននរណាម្នាក់ (បិទការជូនដំណឹងនិងសេចក្តីជូនដំណឹង)"
+
+msgid "No organizations found!"
+msgstr "គ្មានអង្គការបានរកឃើញ!"
+
+msgid "No pages found!"
+msgstr "គ្មានទំព័របានរកឃើញ!"
+
+msgid "No plugins installed yet &mdash; %s add one %s!"
+msgstr "គ្មានកម្មវិធីជំនួយត្រូវបានដំឡើងនៅឡើយទេ"
+
+msgid "No premade responses found!"
+msgstr "គ្មានការឆ្លើយតប premade បានរកឃើញ!"
+
+msgid "No restrictions"
+msgstr "គ្មានការរឹតបន្តឹង"
+
+msgid "No roles defined yet &mdash; %s add one %s!"
+msgstr "តួនាទីដែលបានកំណត់នៅឡើយទេគ្មាន"
+
+msgid "No such agent"
+msgstr "គ្មានភ្នាក់ងារបែបនេះ"
+
+msgid "No such task"
+msgstr "មិនមានភារកិច្ចដូច"
+
+msgid "No such thread"
+msgstr "គ្មានខ្សែស្រឡាយដូច"
+
+msgid "No such ticket"
+msgstr "គ្មានសំបុត្របែបនេះ"
+
+msgid "No teams available for assignment"
+msgstr "គ្មានក្រុមអាចរកបានសម្រាប់កិច្ចការ"
+
+msgid "No teams found!"
+msgstr "គ្មានក្រុមបានរកឃើញ!"
+
+msgid "No templates found!"
+msgstr "គ្មានពុម្ពបានរកឃើញ!"
+
+msgid "No thanks."
+msgstr "អត់អី​ទេ​អរគុណ​ហើយ។"
+
+msgid "No users found!"
+msgstr "គ្មានអ្នកប្រើបានរកឃើញ!"
+
+msgid "No, Cancel"
+msgstr "គ្មាន, បោះបង់"
+
+msgid "None"
+msgstr "គ្មាន"
+
+msgid "None (Disable Logger)"
+msgstr "គ្មាន (បិទអ្នកកាប់ឈើ)"
+
+msgid "None: Use PHP mail function"
+msgstr "គ្មាន: មុខងារសំបុត្រប្រើកម្មវិធី PHP"
+
+msgid "Not Equal"
+msgstr "មិនស្មើ"
+
+msgid "Not all selected items were updated"
+msgstr "ធាតុទាំងអស់ដែលបានជ្រើសមិនត្រូវបានធ្វើឱ្យទាន់សម័យ"
+
+msgid "Not currently translated"
+msgstr "មិនបានបកប្រែបច្ចុប្បន្ន"
+
+msgid "Not yet registered?"
+msgstr "មិនបានចុះឈ្មោះនៅឡើយទេ?"
+
+msgid "Note content is required"
+msgstr "មាតិកាចំណាំគឺត្រូវបានទាមទារ"
+
+msgid "Note details"
+msgstr "សេចក្ដីលម្អិតចំណាំ"
+
+msgid "Note posted successfully"
+msgstr "ចំណាំបង្ហោះដោយជោគជ័យ"
+
+msgid "Note title - summary of the note (optional)"
+msgstr "ចំណងជើងចំណាំ - សេចក្ដីសង្ខេបនៃចំណាំ (ស្រេចចិត្ត)"
+
+msgid "Notes"
+msgstr "ភក្ដិកំណត់ត្រាកំណត់"
+
+msgid "Notes (%d)"
+msgstr "ភក្ដិកំណត់ត្រាកំណត់ (% d)"
+
+msgid "Notes about the canned response."
+msgstr "ចំណាំអំពីការឆ្លើយតបលុបចោល។"
+
+msgid "Nothing to do! System already upgraded to <b>%s</b> with no pending patches to apply."
+msgstr "គ្មានអ្វី​ធ្វើ! <b>ប្រព័ន្ធធ្វើឱ្យប្រសើររួចទៅហើយទៅ% s</b> ដោយគ្មានបំណះដែលមិនទាន់សម្រេចដើម្បីអនុវត្ត។"
+
+msgid "Nothing to do! System already upgraded to the current version"
+msgstr "គ្មានអ្វី​ធ្វើ! ប្រព័ន្ធធ្វើឱ្យប្រសើររួចទៅហើយកំណែបច្ចុប្បន្ន"
+
+msgid "Notice sent to the user."
+msgstr "សេចក្តីជូនដំណឹងផ្ញើទៅឱ្យអ្នកប្រើ។"
+
+msgid "Notice sent to user, if enabled, on new ticket created by an agent on their behalf (e.g phone calls)."
+msgstr "សេចក្តីជូនដំណឹងត្រូវបានផ្ញើទៅអ្នកប្រើប្រសិនបើបានអនុញ្ញាតនៅលើសំបុត្រថ្មីដែលបានបង្កើតដោយភ្នាក់ងារក្នុងនាមរបស់ខ្លួន (ឧហៅទូរស័ព្ទ) មួយ។"
+
+msgid "Number"
+msgstr "លេខ"
+
+msgid "Numeric value required (in hours)"
+msgstr "តម្លៃលេខទាមទារ (គិតជាម៉ោង)"
+
+msgid "OK"
+msgstr "យល់ព្រម"
+
+msgid "Offline"
+msgstr "ក្រៅបណ្តាញ"
+
+msgid "Once again, thank you for choosing osTicket as your new customer support platform! "
+msgstr "ជាថ្មីម្តងទៀតសូមអរគុណអ្នកសម្រាប់ការជ្រើសរើស osTicket ជាវេទិកាការគាំទ្ររបស់អតិថិជនថ្មីរបស់អ្នក!"
+
+msgid "Once again, thank you for choosing osTicket."
+msgstr "ជាថ្មីម្តងទៀតសូមអរគុណអ្នកសម្រាប់ការជ្រើសរើស osTicket ។"
+
+msgid "One of my teams"
+msgstr "ក្រុមមួយរបស់ខ្ញុំ"
+
+msgid "One or more of the %s is in-use and CANNOT be disabled/deleted."
+msgstr "មួយឬច្រើនរបស់% s គឺស្ថិតនៅក្នុងការប្រើប្រាស់និងមិនអាចត្រូវបានបិទ / លុប។"
+
+msgid "One user"
+msgid_plural "%d users"
+msgstr[0] "អ្នកប្រើម្នាក់"
+
+msgid "Online"
+msgstr "លើបណ្តាញ"
+
+msgid "Only open tickets can be assigned"
+msgstr "មានតែការលក់សំបុត្របើកចំហអាចត្រូវបានផ្ដល់"
+
+msgid "Open"
+msgstr "បើក"
+
+msgid "Open Tasks"
+msgstr "បើកភារកិច្ច"
+
+msgid "Open Tickets"
+msgstr "បើក ករណី Ticket"
+
+msgid "Open a New Task"
+msgstr "បើកភារកិច្ចថ្មី"
+
+msgid "Open a New Ticket"
+msgstr "បើកជាករណីថ្មី"
+
+msgid "Open tickets: %d"
+msgstr "បើកសំបុត្រ:% d"
+
+msgid "Opened"
+msgstr "បើករួច"
+
+msgid "Optional"
+msgstr "ស្រេចចិត្ត"
+
+msgid "Optional internal note (recommended on assignment)"
+msgstr "ចំណាំផ្ទៃជម្រើស (បានផ្ដល់អនុសាសន៍នៅលើការចាត់តាំង)"
+
+msgid "Optional reason for deleting %s"
+msgstr "ហេតុផលស្រេចសម្រាប់ការលុប% s បាន"
+
+msgid "Optional reason for status change (internal note)"
+msgstr "មូលហេតុជាជម្រើសដើម្បីផ្លាស់ប្តូរស្ថានភាព (ចំណាំខាងក្នុង)"
+
+msgid "Optional reason for the assignment"
+msgstr "ហេតុផលស្រេចចិត្តសម្រាប់កិច្ចការ"
+
+msgid "Optional reason for the claim"
+msgstr "ហេតុផលស្រេចចិត្តសម្រាប់ពាក្យបណ្តឹង"
+
+msgid "Optional reason for the deletion"
+msgstr "មូលហេតុដែលជម្រើសសម្រាប់ការលុប"
+
+msgid "Optional reason for the transfer"
+msgstr "មូលហេតុដែលជម្រើសសម្រាប់ការផ្ទេរនេះ"
+
+msgid "Optional response to the above issue."
+msgstr "ជាការឆ្លើយតបទៅនឹងបញ្ហាជាជម្រើសខាងលើ។"
+
+msgid "Optional signature used on outgoing emails."
+msgstr "ការចុះហត្ថលេខាបានប្រើនៅលើអ៊ីម៉ែលស្រេចចិត្តដែលផ្ញើចេញ។"
+
+msgid "Optionally select a leader for the team"
+msgstr "ជាជម្រើសជ្រើសរើសមេដឹកនាំមួយសម្រាប់ក្រុមនេះ"
+
+msgid "Optionally, choose acceptable file types."
+msgstr "ជាជម្រើសជ្រើសប្រភេទឯកសារទទួលយកបាន។"
+
+msgid "Optionally, enter comma-separated list of additional file types, by extension. (e.g .doc, .pdf)."
+msgstr "អ្នកអាចបញ្ចូលបញ្ជីបំបែកដោយសញ្ញាក្បៀសនៃប្រភេទឯកសារដែលបានបន្ថែមដោយផ្នែកបន្ថែម។ (ឧ .doc, .pdf) ។"
+
+msgid "Optionally, this field can prevent closing a thread until it has valid data."
+msgstr "ជម្រើសវាលនេះអាចទប់ស្កាត់ការបិទខ្សែស្រឡាយមួយរហូតដល់វាមានទិន្នន័យត្រឹមត្រូវ។"
+
+msgid "Options"
+msgstr "ជម្រើស"
+
+msgid "Order"
+msgstr "លំដាប់"
+
+msgid "Order required"
+msgstr "ទាមទារឱ្យមានការបញ្ជាទិញ"
+
+msgid "Organization"
+msgstr "អង្គការ"
+
+msgid "Organization Account Manager"
+msgstr "អង្គការកម្មវិធីគ្រប់គ្រងគណនី"
+
+msgid "Organization Data"
+msgstr "ទិន្នន័យរបស់អង្គការ"
+
+msgid "Organization ID must be specified for import"
+msgstr "លេខសម្គាល់ស្ថាប័នត្រូវតែបញ្ជាក់សម្រាប់ការនាំចូល"
+
+msgid "Organization Lookup"
+msgstr "រកមើលអង្គការ"
+
+msgid "Organization Members"
+msgstr "អង្គការសមាជិក"
+
+msgid "Organization for %s"
+msgstr "អង្គការសម្រាប់% s"
+
+msgid "Organization with the same name already exists"
+msgstr "អង្គការមានឈ្មោះដូចគ្នារួចហើយ"
+
+msgid "Organizations"
+msgstr "អង្គការ"
+
+msgid "Original"
+msgstr "ដើម"
+
+msgid "Original Message"
+msgstr "សារដើម"
+
+msgid "Original Thread Entry"
+msgstr "ចូលខ្សែស្រឡាយដើម"
+
+msgid "Oscar's A-Team"
+msgstr "អូស្ការរបស់-ក្រុម"
+
+msgid "Other"
+msgstr "ផ្សេងទៀត"
+
+msgid "Other Languages"
+msgstr "ភាសា​ដ៏​ទៃ​ទៀត"
+
+msgid "Other Resources"
+msgstr "ធនធានផ្សេងទៀត"
+
+msgid "Other Variables"
+msgstr "អថេរផ្សេងទៀត"
+
+msgid "Outgoing Email"
+msgstr "ចេញអ៊ីម៉ែល"
+
+msgid "Outgoing Email Settings"
+msgstr "ការកំណត់អ៊ីមែលចេញ"
+
+msgid "Outgoing response"
+msgstr "ការឆ្លើយតបចេញ"
+
+msgid "Overdue"
+msgstr "ហួស​កាល​កំណត់"
+
+msgid "Overdue Task Alert"
+msgstr "ក្រុមការងារព្រមានហួសកាលកំណត់"
+
+msgid "Overdue Tasks"
+msgstr "ភារកិច្ចហួសកាលកំណត់"
+
+msgid "PHP Extensions"
+msgstr "ផ្នែកបន្ថែមរបស់ PHP"
+
+msgid "PHP Settings"
+msgstr "ការកំណត់របស់ PHP"
+
+msgid "PHP Version"
+msgstr "PHP ជំនាន់"
+
+msgid "PNG support is required for Image Captcha"
+msgstr "ការគាំទ្រជា PNG ត្រូវបានទាមទារសម្រាប់ Captcha រូបភាព"
+
+msgid "POP mail servers do not support folders"
+msgstr "ម៉ាស៊ីនបម្រើសំបុត្រ POP មិនគាំទ្រការថត"
+
+msgid "PS"
+msgstr "PS"
+
+msgid "Padding Character"
+msgstr "តួអក្សរចន្លោះ"
+
+msgid "Page"
+msgstr "ទំព័រ"
+
+msgid "Page Content"
+msgstr "មាតិកាទំព័រ"
+
+msgid "Page Not Found"
+msgstr "រកមិនឃើញទំព័រ"
+
+msgid "Page body is required"
+msgstr "រាងកាយទំព័រគឺត្រូវបានទាមទារ"
+
+msgid "Page information"
+msgstr "ពទំព័រ"
+
+msgid "Page is in-use!"
+msgstr "ទំព័រកំពុងស្ថិតនៅក្នុងការប្រើប្រាស់!"
+
+msgid "Pages"
+msgstr "ទំព័រ"
+
+msgid "Paper Size"
+msgstr "ទំហំក្រដាស"
+
+msgid "Paper size used when printing tickets to PDF"
+msgstr "ទំហំក្រដាសដែលបានប្រើនៅពេលបោះពុម្ពសំបុត្រទៅជា PDF"
+
+msgid "Parameter count does not match query"
+msgstr "ការរាប់ប៉ារ៉ាម៉ែត្រមិនត្រូវគ្នានឹងសំណួរ"
+
+msgid "Parent"
+msgstr "មាតាបិតា"
+
+msgid "Parent filter ID required"
+msgstr "មាតាបិតាដែលបានទាមទារតម្រងលេខសម្គាល់"
+
+msgid "Participants: Send new activity notice"
+msgstr "អ្នកចូលរួម: ផ្ញើការជូនដំណឹងសកម្មភាពថ្មី"
+
+msgid "Password"
+msgstr "ពាក្យសម្ងាត់"
+
+msgid "Password Change"
+msgstr "ផ្លាស់ប្តូរពាក្យសម្ងាត់របស់"
+
+msgid "Password Reset Email"
+msgstr "កំណត់ឡើងវិញពាក្យសម្ងាត់អ៊ីមែល"
+
+msgid "Password Reset Required"
+msgstr "កំណត់ឡើងវិញទាមទារពាក្យសម្ងាត់"
+
+msgid "Password change required to continue"
+msgstr "ផ្លាស់ប្តូរពាក្យសម្ងាត់ដែលត្រូវបានទាមទារដើម្បីបន្ត"
+
+msgid "Password must be at least 6 characters"
+msgstr "ពាក្យសម្ងាត់ត្រូវតែមានយ៉ាងហោចណាស់ 6 តួអក្សរ"
+
+msgid "Password required"
+msgstr "ពាក្យសម្ងាត់ដែលបានទាមទារ"
+
+msgid "Password reset is not enabled for your account. Contact your administrator"
+msgstr "កំណត់ពាក្យសម្ងាត់ឡើងមិនត្រូវបានអនុញ្ញាតសម្រាប់គណនីរបស់អ្នក។ សូមទាក់ទងអ្នកគ្រប់គ្រងរបស់អ្នក"
+
+msgid "Password resets are disabled"
+msgstr "កំណត់ឡើងវិញនូវពាក្យសម្ងាត់ដែលត្រូវបានបិទ"
+
+msgid "Password update failed:"
+msgstr "ធ្វើឱ្យទាន់សម័យដោយពាក្យសម្ងាត់បរាជ័យ:"
+
+msgid "Passwords do not match"
+msgstr "ពាក្យសម្ងាត់មិនត្រូវគ្នា"
+
+msgid "Patch %s applied successfully"
+msgstr "បំណះ% s បានអនុវត្តដោយជោគជ័យ"
+
+msgid "Permission Denied. You are not allowed to assign/claim tickets."
+msgstr "សិទ្ធិត្រូវបានបដិសេធ។ អ្នកមិនត្រូវបានអនុញ្ញាតឱ្យផ្ដល់ / សំបុត្រពាក្យបណ្តឹង។"
+
+msgid "Permission Denied. You are not allowed to ban emails"
+msgstr "សិទ្ធិត្រូវបានបដិសេធ។ អ្នកមិនត្រូវបានអនុញ្ញាតឱ្យហាមឃាត់អ៊ីម៉ែល"
+
+msgid "Permission Denied. You are not allowed to edit tickets"
+msgstr "សិទ្ធិត្រូវបានបដិសេធ។ អ្នកមិនត្រូវបានអនុញ្ញាតឱ្យកែសម្រួលសំបុត្រ"
+
+msgid "Permission Denied. You are not allowed to flag tickets overdue"
+msgstr "សិទ្ធិត្រូវបានបដិសេធ។ អ្នកមិនត្រូវបានអនុញ្ញាតឱ្យលក់សំបុត្រទង់ជាតិហួសកាលកំណត់"
+
+msgid "Permission Denied. You are not allowed to remove emails from banlist."
+msgstr "សិទ្ធិត្រូវបានបដិសេធ។ អ្នកមិនត្រូវបានអនុញ្ញាតឱ្យយកអ៊ីមែលពី banlist ។"
+
+msgid "Permission denied"
+msgstr "សិទ្ធិត្រូវបានបដិសេធ"
+
+msgid "Permissions"
+msgstr "សិទ្ធិ"
+
+msgid "Personal name"
+msgstr "ឈ្មោះផ្ទាល់ខ្លួន"
+
+msgid "Phone"
+msgstr "ទូរស័ព្ទ"
+
+msgid "Phone Number"
+msgstr "លេខទូរសព្ទ"
+
+msgid "Phone number of ticket owner"
+msgstr "លេខទូរស័ព្ទរបស់ម្ចាស់សំបុត្រ"
+
+msgid "Phone number | ext"
+msgstr "លេខទូរស័ព្ទ | ext"
+
+msgid "Placeholder"
+msgstr "កន្លែងដាក់"
+
+msgid "Please Confirm"
+msgstr "សូម​យល់ព្រម"
+
+msgid "Please Confirm Email Address Page"
+msgstr "សូមបញ្ជាក់អាសយដ្ឋានអ៊ីមែលទំព័រ"
+
+msgid "Please Wait!"
+msgstr "សូម​រង់ចាំ!"
+
+msgid "Please change permission of config file (%1$s) to remove write access. e.g <i>chmod 644 %2$s</i>"
+msgstr "សូមផ្លាស់ប្តូរសិទ្ធិរបស់ឯកសារការកំណត់រចនាសម្ព័ន្ធ (% 1 $ s បាន) ដើម្បីយកសិទ្ធិសរសេរ។ ឧ <i>chmod 644% 2 $ s</i>"
+
+msgid "Please confirm to continue."
+msgstr "សូមបញ្ជាក់ថាដើម្បីបន្ត។"
+
+msgid "Please consider turning off register globals if possible"
+msgstr "សូមពិចារណាបិទ Globals ដែលចុះបញ្ជីបើអាចធ្វើបាន"
+
+msgid "Please don't cancel or close the browser. Any errors at this stage will be fatal."
+msgstr "សូមកុំបោះបង់ឬបិទកម្មវិធីរុករក។ កំហុសណាមួយនៅក្នុងដំណាក់កាលនេះនឹងមានគ្រោះថ្នាក់ដល់ជីវិត។"
+
+msgid "Please enter your username or email"
+msgstr "សូមបញ្ចូលឈ្មោះអ្នកប្រើឬអ៊ីម៉ែលរបស់អ្នក"
+
+msgid "Please fill in the form below to open a new ticket."
+msgstr "សូមបំពេញសំណុំបែបបទខាងក្រោមដើម្បីបើកសំបុត្រថ្មី។"
+
+msgid "Please fill out the information below to continue your osTicket installation. All fields are required."
+msgstr "សូមបំពេញពខាងក្រោមដើម្បីបន្តការដំឡើង osTicket របស់អ្នក។ វាលទាំងអស់ត្រូវបានទាមទារ។"
+
+msgid "Please follow the instructions below to give read and write access to the web server user."
+msgstr "សូមធ្វើតាមការណែនាំដូចខាងក្រោមដើម្បីផ្តល់ឱ្យអាននិងសរសេរចូលដំណើរការទៅកាន់អ្នកប្រើម៉ាស៊ីនបម្រើបណ្ដាញ។"
+
+msgid "Please make at least {0} selections. {1} checked so far."
+msgstr "សូមធ្វើឱ្យបានយ៉ាងហោចណាស់ {0} ជ្រើសរើស។ {1} បានពិនិត្យរហូតមក។"
+
+msgid "Please note that non-base variables depend on the context of use. Visit osTicket Wiki for up to date documentation."
+msgstr "សូមចំណាំថាមិនមែនជាមូលដ្ឋានអថេរអាស្រ័យទៅលើបរិបទនៃការប្រើប្រាស់។ សូមចូលទស្សនា osTicket វីគីរហូតដល់ទៅឯកសារកាលបរិច្ឆេទ។"
+
+msgid "Please note that updates will be reflected system-wide."
+msgstr "សូមចំណាំថាភាពទាន់សម័យនឹងត្រូវបានឆ្លុះបញ្ចាំងប្រព័ន្ធទូលាយ។"
+
+msgid "Please note the error(s), if any, when %1$s seeking help %2$s."
+msgstr "សូមចំណាំកំហុស (s) ប្រសិនបើមាន, នៅពេល%% 1 $ s ស្វែងរកជំនួយ 2 $ s ។"
+
+msgid "Please provide your email address and a ticket number."
+msgstr "សូមផ្ដល់នូវអាសយដ្ឋានអ៊ីម៉ែលនិងលេខសំបុត្ររបស់អ្នក។"
+
+msgid "Please re-enter the text again"
+msgstr "សូមបញ្ចូលអត្ថបទថ្មីម្តងទៀត"
+
+msgid "Please refer to %s for more information about changes and/or new features."
+msgstr "សូមយោងទៅ% s សម្រាប់បន្ថែមទៀតអំពីការផ្លាស់ប្តូរនិង / ឬលក្ខណៈពិសេសថ្មី។"
+
+msgid "Please refer to the %1$s Upgrade Guide %2$s for more information."
+msgstr "សូមយោងទៅ% 1 $ s បានធ្វើឱ្យប្រសើរឡើង% 2 $ មគ្គុទ្ទេសសម្រាប់បន្ថែម។"
+
+msgid "Please remove {0} selection(s)."
+msgstr "សូមយក {0} ជ្រើសរើស (s បាន) ។"
+
+msgid "Please rename config file include/%s to include/ost-config.php to avoid possible conflicts"
+msgstr "សូមប្តូរឈ្មោះឯកសារកំណត់រចនាសម្ព័ន្ធរួមមាន /% s បានដើម្បីរួមបញ្ចូល / អាល់ប៊ុមចំរៀងដើម្បីជៀសវាង-config.php ជម្លោះអាចធ្វើបាន"
+
+msgid "Please wait... it will take a second!"
+msgstr "សូមរង់ចាំ ... វានឹងចំណាយពេលមួយវិនាទី!"
+
+msgid "Please wait... while we install your new support ticket system!"
+msgstr "សូមរង់ចាំ ... ខណៈពេលដែលយើងដំឡើងប្រព័ន្ធសំបុត្រការគាំទ្រថ្​​មីរបស់អ្នក!"
+
+msgid "Please wait... while we upgrade your osTicket installation!"
+msgstr "សូមរង់ចាំ ... ខណៈពេលដែលយើងធ្វើឱ្យប្រសើរឡើងការដំឡើង osTicket របស់អ្នក!"
+
+msgid "Plugin Name"
+msgstr "Name កម្មវិធីជំនួយ"
+
+msgid "Plugins"
+msgstr "កម្មវិធីជំនួយ"
+
+msgid "Plural Name"
+msgstr "ឈ្មោះពហុវចនៈ"
+
+msgid "Port Number"
+msgstr "លេខច្រក"
+
+msgid "Port required"
+msgstr "កំពង់ផែដែលបានទាមទារ"
+
+msgid "Post Internal Note"
+msgstr "ចំណាំភ្នំពេញប៉ុស្តិ៍ផ្ទៃក្នុង"
+
+msgid "Post Note"
+msgstr "ភ្នំពេញប៉ុស្តិ៍ចំណាំ"
+
+msgid "Post Reply"
+msgstr "ក្រោយ​ឆ្លើយតប"
+
+msgid "Post Update"
+msgstr "ភ្នំពេញប៉ុស្តិ៍បានធ្វើឱ្យទាន់សម័យ"
+
+msgid "Post a Reply"
+msgstr "ប្រកាសឱ្យឆ្លើយតបមួយ"
+
+msgid "Post-Install Setup"
+msgstr "ក្រោយការដំឡើងការដំឡើង"
+
+msgid "Post-upgrade"
+msgstr "ក្រោយការធ្វើឱ្យប្រសើរឡើង"
+
+msgid "Poster"
+msgstr "ផ្ទាំងរូបភាព"
+
+msgid "Powered by"
+msgstr "ឧបត្ថម្ភដោយ"
+
+msgid "Preferences"
+msgstr "ចំណង់ចំណូលចិត្ត"
+
+msgid "Preferred Language"
+msgstr "ភាសាដែលពេញចិត្ត"
+
+msgid "Preferred Locale"
+msgstr "ចំណង់ចំណូលចិត្តការធ្វើមូលដ្ឋានីយកម្ម"
+
+msgid "Prefix already in-use"
+msgstr "បុព្វបទរួចហើយនៅក្នុងការប្រើប្រាស់"
+
+msgid "Premade"
+msgstr "Premade"
+
+msgid "Premade Replies"
+msgstr "ឆ្លើយតប Premade"
+
+msgid "Prerequisites"
+msgstr "លក្ខណៈ"
+
+msgid "Preview Task"
+msgstr "ការមើលជាមុននៃការងារ"
+
+msgid "Preview Ticket"
+msgstr "សំបុត្រមើលជាមុន"
+
+msgid "Primary Contacts"
+msgstr "ទំនាក់ទំនងបឋមសិក្សា"
+
+msgid "Primary Language"
+msgstr "ភាសាចម្បង"
+
+msgid "Primary Role"
+msgstr "តួនាទីបឋមសិក្សា"
+
+msgid "Primary contacts see all tickets"
+msgstr "ទំនាក់ទំនងបឋមសិក្សាឃើញសំបុត្រទាំងអស់"
+
+msgid "Print"
+msgstr "បោះពុម្ព"
+
+msgid "Print <b>Internal</b> Notes/Comments"
+msgstr "<b>បោះពុម្ពកំណត់ត្រាផ្ទៃក្នុង</b> / យោបល់"
+
+msgid "Print Notes"
+msgstr "បោះពុម្ពភក្ដិកំណត់ត្រាកំណត់"
+
+msgid "Priority"
+msgstr "អាទិភាព"
+
+msgid "Priority Level"
+msgstr "កម្រិតអាទិភាព"
+
+msgid "Private"
+msgstr "ឯកជន"
+
+msgid "Private — Only agents can register users"
+msgstr "ឯកជន - មានតែអ្នកប្រើប្រាស់ជាភ្នាក់ងារអាចចុះឈ្មោះ"
+
+msgid "Private/Internal"
+msgstr "ឯកជន / ផ្ទៃក្នុង"
+
+msgid "Profile"
+msgstr "ទម្រង់"
+
+msgid "Profile preferences and settings"
+msgstr "ចំណង់ចំណូលចិត្តនិងការកំណត់ទម្រង់"
+
+msgid "Profile update error."
+msgstr "កំហុសក្នុងការធ្វើឱ្យទាន់សម័យទម្រង់។"
+
+msgid "Profile updated successfully"
+msgstr "ទម្រង់បន្ទាន់សម័យដោយជោគជ័យ"
+
+msgid "Prompt"
+msgstr "ប្រអប់បញ្ចូល"
+
+msgid "Properties"
+msgstr "លក្ខណៈសម្បត្តិ"
+
+msgid "Public"
+msgstr "សាធារណៈ"
+
+msgid "Public URL"
+msgstr "URL សាធារណៈ"
+
+msgid "Public — Anyone can register"
+msgstr "សាធារណៈ - នរណាម្នាក់អាចចុះឈ្មោះ"
+
+msgid "Published"
+msgstr "បោះពុម្ភ"
+
+msgid "Query argument is required"
+msgstr "អាគុយម៉ង់សំណួរគឺត្រូវបានទាមទារ"
+
+msgid "Query returned 0 results."
+msgstr "សំណួរបានវិលត្រឡប់ 0 លទ្ធផល។"
+
+msgid "Query token not found"
+msgstr "រកមិនឃើញនិមិត្តសញ្ញា query"
+
+msgid "QuerySet is read-only"
+msgstr "QuerySet បានតែអាន"
+
+msgid "Question"
+msgstr "សំនួរ"
+
+msgid "Question already exists"
+msgstr "សំនួររួចហើយ"
+
+msgid "Question required"
+msgstr "សំនួរដែលបានទាមទារ"
+
+msgid "Random"
+msgstr "ចៃដន្យ"
+
+msgid "Raw Email Headers"
+msgstr "បឋមកថាអ៊ីមែលឆៅ"
+
+msgid "Re-enter your username or email"
+msgstr "បញ្ចូលឈ្មោះអ្នកប្រើឬអ៊ីម៉ែលរបស់អ្នកម្តងទៀត"
+
+msgid "Reason for editing the task (optional)"
+msgstr "ហេតុផលសម្រាប់ការកែសម្រួលភារកិច្ច (ស្រេចចិត្ត)"
+
+msgid "Reassign"
+msgstr "ផ្ដល់ឡើងវិញ"
+
+msgid "Received From: %1$s <%2$s>"
+msgstr "ទទួលបានពី:% 1 $ s &lt;% 2 $ s&gt;"
+
+msgid "Recipient"
+msgstr "អ្នកទទួល"
+
+msgid "Recipients"
+msgstr "អ្នកទទួល"
+
+msgid "Recommended"
+msgstr "បានផ្ដល់អនុសាសន៍"
+
+msgid "Refer to %1$s Upgrade Guide %2$s for the latest tips"
+msgstr "យោងទៅ% 1 $ s បានធ្វើឱ្យប្រសើរឡើង% 2 $ មគ្គុទ្ទេសសម្រាប់គន្លឹះចុងក្រោយបំផុត"
+
+msgid "Refer to the %s Installation Guide %s on the wiki for more information."
+msgstr "យោងទៅ% s% s ដែលដំឡើងនៅលើមគ្គុទ្ទេសសម្រាប់វិគីបន្ថែម។"
+
+msgid "Refresh"
+msgstr "ធ្វើឱ្យស្រស់"
+
+msgid "Refresh the current page to restore and continue your draft."
+msgstr "ធ្វើឱ្យស្រស់ទំព័របច្ចុប្បន្នដើម្បីស្តារនិងបន្តសេចក្តីព្រាងរបស់អ្នក។"
+
+msgid "Regex compile error: (#%s)"
+msgstr "Error Translated"
+
+msgid "Register"
+msgstr "ចុះឈ្មោះ"
+
+msgid "Register: %s"
+msgstr "ចុះឈ្មោះ:% s"
+
+msgid "Registered"
+msgstr "ដែលបានចុះឈ្មោះ"
+
+msgid "Registration Method"
+msgstr "វិធីសាស្រ្តការចុះឈ្មោះ"
+
+msgid "Registration Required"
+msgstr "ត្រូវការការចុះឈ្មោះ"
+
+msgid "Regular Expression"
+msgstr "កន្សោមធម្មតា"
+
+msgid "Reject Ticket"
+msgstr "ច្រានចោលករណី"
+
+msgid "Related Resources"
+msgstr "ធនធានដែលទាក់ទងនឹង"
+
+msgid "Related Tickets"
+msgstr "សំបុត្រដែលទាក់ទង"
+
+msgid "Relative Time"
+msgstr "ពេលវេលាដែលទាក់ទង"
+
+msgid "Release (unassign) Ticket"
+msgstr "ការចេញផ្សាយសំបុត្រ (មិនប្រគល់)"
+
+msgid "Release Notes"
+msgstr "កំណត់ចំណាំការចេញផ្សាយ"
+
+msgid "Relevance"
+msgstr "ពាក់ព័ន្ធ"
+
+msgid "Reload"
+msgstr "ផ្ទុកឡើងវិញ"
+
+msgid "Remember to back up your osTicket database"
+msgstr "ចូរចងចាំថាដើម្បីគាំទ្រដល់មូលដ្ឋានទិន្នន័យ osTicket របស់អ្នក"
+
+msgid "Remove"
+msgstr "យក"
+
+msgid "Remove Existing Data?"
+msgstr "យកទិន្នន័យដែលមានស្រាប់?"
+
+msgid "Remove all data entered for <u> %s </u>?"
+msgstr "<u>យកទិន្នន័យដែលបានបញ្ចូលសម្រាប់% s?</u>"
+
+msgid "Rename file <b>include/settings.php</b> to <b>include/ost-config.php</b> and click continue below."
+msgstr "<b>ប្តូរឈ្មោះឯកសារដែលរួមមាន / settings.php</b> <b>ដើម្បីរួមបញ្ចូល /-config.php និងភាពយន្តចុចបន្តដូចខាងក្រោម។</b>"
+
+msgid "Rename the sample file <b>include/ost-sampleconfig.php</b> to <b>ost-config.php</b> and click continue below."
+msgstr "<b>ប្តូរឈ្មោះឯកសារគំរូរួមមាន /-sampleconfig.php <b>ដើម្បីភាពយន្ត-config.php</b></b> <b>និងភាពយន្តចុចបន្តដូចខាងក្រោម។</b>"
+
+msgid "Renew"
+msgstr "បន្តជាថ្មី"
+
+msgid "Reopen"
+msgstr "បើកជាថ្មី"
+
+msgid "Reopen Status"
+msgstr "បើកជាថ្មីស្ថានភាព"
+
+msgid "Reopen Task #%s"
+msgstr "Error Translated"
+
+msgid "Reopened"
+msgstr "បើកឡើងវិញរួចរាល់"
+
+msgid "Reopened by <b>{somebody}</b> {timestamp}"
+msgstr "បើកទ្វារឡើងវិញដោយ <b>{} {ត្រាពេលវេលារបស់នរណាម្នាក់}</b>"
+
+msgid "Reply"
+msgstr "ឆ្លើយតប"
+
+msgid "Reply posted successfully"
+msgstr "ឆ្លើយតបបង្ហោះដោយជោគជ័យ"
+
+msgid "Reply separator is required to strip quoted reply."
+msgstr "សញ្ញាបំបែកឆ្លើយតបគឺត្រូវបានទាមទារដើម្បីដកហូតឆ្លើយតបដកស្រង់សម្តី។"
+
+msgid "Reply-To Email"
+msgstr "ឆ្លើយតបអ៊ីម៉ែល"
+
+msgid "Reply-To Name"
+msgstr "ឆ្លើយតបទៅនឹងឈ្មោះ"
+
+msgid "Report timeframe"
+msgstr "របាយការណ៍ពេលវេលា"
+
+msgid "Request failed - retry again!"
+msgstr "សំណើបានបរាជ័យ - ព្យាយាមម្តងទៀត!"
+
+msgid "Require Client Login"
+msgstr "តម្រូវឱ្យមានការម៉ាស៊ីនភ្ញៀវចូល"
+
+msgid "Require email verification on \"Check Ticket Status\" page"
+msgstr "តម្រូវឱ្យមានការផ្ទៀងផ្ទាត់អ៊ីម៉ែលនៅលើទំព័រ \"Check Ticket Status\""
+
+msgid "Require entry to close a thread"
+msgstr "តម្រូវឱ្យមានធាតុដើម្បីបិទខ្សែស្រឡាយមួយ"
+
+msgid "Require password change at next login"
+msgstr "តម្រូវឱ្យមានការផ្លាស់ប្តូរពាក្យសម្ងាត់នៅពេលឡុកចូលម្តងទៀត"
+
+msgid "Require password change on login"
+msgstr "តម្រូវឱ្យមានការផ្លាស់ប្តូរពាក្យសម្ងាត់នៅលើការចូល"
+
+msgid "Require registration and login to create tickets"
+msgstr "តម្រូវឱ្យមានការចុះបញ្ជីនិងចូលដើម្បីបង្កើតសំបុត្រ"
+
+msgid "Required"
+msgstr "ត្រូវការ"
+
+msgid "Required for Agents"
+msgstr "បានទាមទារសម្រាប់ការភ្នាក់ងារ"
+
+msgid "Required for EndUsers"
+msgstr "បានទាមទារសម្រាប់ EndUsers"
+
+msgid "Required for mail fetching"
+msgstr "បានទាមទារសម្រាប់ការទៅប្រមូលយកសំបុត្រ"
+
+msgid "Required to close a thread"
+msgstr "ត្រូវការដើម្បីបិទខ្សែស្រឡាយមួយ"
+
+msgid "Required to close ticket"
+msgstr "ត្រូវការដើម្បីបិទការលក់សំបុត្រ"
+
+msgid "Resend"
+msgstr "ផ្ញើម្ដងទៀត"
+
+msgid "Resend Entry"
+msgstr "ធាតុផ្ញើម្ដងទៀត"
+
+msgid "Resent"
+msgstr "អាក់អន់ចិត្ត"
+
+msgid "Reset"
+msgstr "កំណត់ឡើងវិញ"
+
+msgid "Reset Access"
+msgstr "ការចូលដំណើរការកំណត់ឡើងវិញ"
+
+msgid "Reset Agent Permissions"
+msgstr "កំណត់ភ្នាក់ងារសិទ្ធិ"
+
+msgid "Reset Changes"
+msgstr "កំណត់ឡើងវិញការផ្លាស់ប្តូរ"
+
+msgid "Reset Permissions"
+msgstr "សិទ្ធិកំណត់ឡើងវិញ"
+
+msgid "Reset Token Expiration"
+msgstr "កំណត់ឡើងវិញផុតកំណត់ Token"
+
+msgid "Reset link used by the password reset feature"
+msgstr "កំណត់ឡើងវិញតំណប្រើដោយលក្ខណៈពិសេសកំណត់ពាក្យសម្ងាត់ឡើងវិញ"
+
+msgid "Response"
+msgstr "ការឆ្លើយតប"
+
+msgid "Response Time"
+msgstr "ពេលពេលឆ្លើយតប"
+
+msgid "Response content is required"
+msgstr "មាតិកាការឆ្លើយតបគឺត្រូវបានទាមទារ"
+
+msgid "Response required"
+msgstr "ជាការឆ្លើយតបបានតម្រូវ"
+
+msgid "Response text is required"
+msgstr "អត្ថបទជាការឆ្លើយតបគឺត្រូវបានទាមទារ"
+
+msgid "Response/Reply Template"
+msgstr "ជាការឆ្លើយតប / ឆ្លើយតបទំព័រគំរូ"
+
+msgid "Restore your previous version from backup and try again or %1$s seek help %2$s."
+msgstr "ស្ដារកំណែមុនរបស់អ្នកពីការបម្រុងទុកនិងព្យាយាមម្ដងទៀតឬ% 1 $ s បានស្វែងរកជំនួយ% 2 $ s ទេ។"
+
+msgid "Restrict by File Type"
+msgstr "ដាក់​​កម្រិតដោយប្រភេទឯកសារ"
+
+msgid "Retype Password"
+msgstr "វាយ​លេខសម្ងាត់​ម្តង​ទៀត"
+
+msgid "Retype admin's password. Must match."
+msgstr "វាយពាក្យសម្ងាត់អ្នកគ្រប់គ្រងរបស់ខ្លួន។ ត្រូវតែផ្គូផ្គង។"
+
+msgid "Role"
+msgstr "តួនាទី"
+
+msgid "Role for primary department is required"
+msgstr "តួនាទីសម្រាប់នាយកដ្ឋានបឋមសិក្សាគឺត្រូវបានទាមទារ"
+
+msgid "Role updated successfully"
+msgstr "តួនាទីបន្ទាន់សម័យដោយជោគជ័យ"
+
+msgid "Roles"
+msgstr "តួនាទី"
+
+msgid "Roles are used to define agents' permissions"
+msgstr "តួនាទីត្រូវបានប្រើដើម្បីកំណត់សិទ្ធិភ្នាក់ងារ "
+
+msgid "Rules"
+msgstr "ក្បួន"
+
+msgid "Rules Matching Criteria"
+msgstr "ក្បួនផ្គូផ្គងលក្ខណៈវិនិច្ឆ័យ"
+
+msgid "Rules are applied based on the criteria."
+msgstr "ក្បួនត្រូវបានអនុវត្តដោយផ្អែកលើលក្ខណៈវិនិច្ឆ័យនេះ។"
+
+msgid "SLA Plan"
+msgstr "ផែនការសេវាកម្ម"
+
+msgid "SLA can be overridden on ticket transfer or help topic change"
+msgstr "សេវាកម្មអាចត្រូវបានបដិសេធលើការផ្ទេរសំបុត្រឬផ្លាស់ប្តូរប្រធានបទជំនួយ"
+
+msgid "SMTP"
+msgstr "របស់ SMTP"
+
+msgid "SMTP Settings"
+msgstr "ការកំណត់របស់ SMTP"
+
+msgid "SQL errors"
+msgstr "កំហុស SQL មួយ"
+
+msgid "SYSTEM"
+msgstr "ប្រព័ន្ធ"
+
+msgid "SYSTEM (Auto Assignment)"
+msgstr "ប្រព័ន្ធ (កិច្ចការដោយស្វ័យប្រវត្តិ)"
+
+msgid "SYSTEM (Canned Reply)"
+msgstr "ប្រព័ន្ធ (ឆ្លើយតបលុបចោល)"
+
+msgid "SYSTEM BAN LIST filter is <b>DISABLED</b>"
+msgstr "<b>តម្រងប្រព័ន្ធហាមប្រាមការបិទតារាង</b>"
+
+msgid "Save"
+msgstr "រក្សាទុក"
+
+msgid "Save Changes"
+msgstr "រក្សាទុកការផ្លាស់ប្តូរ"
+
+msgid "Save and Resend"
+msgstr "រក្សាទុកនិងផ្ញើម្ដងទៀត"
+
+msgid "Saving"
+msgstr "កំពុងរក្សាទុក"
+
+msgid "Schema"
+msgstr "គ្រោងការណ៍"
+
+msgid "Schema Signature"
+msgstr "ហត្ថលេខាគ្រោងការណ៍"
+
+msgid "Search"
+msgstr "ស្វែងរក"
+
+msgid "Search Results"
+msgstr "លទ្ធផលស្វែងរក"
+
+msgid "Search by email, phone or name"
+msgstr "ស្វែងរកតាមអ៊ីម៉ែលទូរស័ព្ទឬឈ្មោះ"
+
+msgid "Search existing organizations or add a new one."
+msgstr "ស្វែងរកអង្គការដែលមានស្រាប់ឬបន្ថែមថ្មីមួយ។"
+
+msgid "Search existing users or add a new user."
+msgstr "អ្នកប្រើប្រាស់ដែលមានស្រាប់ឬស្វែងរកបន្ថែមអ្នកប្រើថ្មី។"
+
+msgid "Search existing users."
+msgstr "ស្វែងរកអ្នកប្រើដែលមានស្រាប់។"
+
+msgid "Search items"
+msgstr "ធាតុស្វែងរក"
+
+msgid "Search our knowledge base"
+msgstr "ស្វែងរកមូលដ្ឋានចំណេះដឹងរបស់យើង"
+
+msgid "Secondary Languages"
+msgstr "ភាសាអនុវិទ្យាល័យ"
+
+msgid "Section Break"
+msgstr "បំបែកផ្នែក"
+
+msgid "Security Alerts"
+msgstr "ការជូនដំណឹងសន្តិសុខ"
+
+msgid "See all tickets in search results, regardless of access"
+msgstr "សូមមើលការលក់សំបុត្រទាំងអស់នៅក្នុងលទ្ធផលស្វែងរកដោយមិនគិតពីការចូលដំណើរការ"
+
+msgid "Select"
+msgstr "ជ្រើស"
+
+msgid "Select Action"
+msgstr "ជ្រើសរើសសកម្មភាព"
+
+msgid "Select Agent"
+msgstr "ជ្រើសភ្នាក់ងារ"
+
+msgid "Select Contacts"
+msgstr "ជ្រើសទំនាក់ទំនង"
+
+msgid "Select Default Department"
+msgstr "ជ្រើសនាយកដ្ឋានលំនាំដើម"
+
+msgid "Select Default Email Template Set"
+msgstr "ជ្រើសកំណត់ទំព័រគំរូអ៊ីមែលលំនាំដើម"
+
+msgid "Select Department"
+msgstr "ជ្រើសនាយកដ្ឋាន"
+
+msgid "Select FAQ Category"
+msgstr "ជ្រើសប្រភេទសំណួរគេសួរញឹកញាប់"
+
+msgid "Select FROM Email"
+msgstr "ជ្រើសពីអ៊ីម៉ែល"
+
+msgid "Select Help Topic"
+msgstr "ជ្រើសជំនួយប្រធានបទ"
+
+msgid "Select Landing Page"
+msgstr "ជ្រើសទំព័រចុះចត"
+
+msgid "Select Offline Page"
+msgstr "ជ្រើសទំព័រក្រៅបណ្តាញ"
+
+msgid "Select One"
+msgstr "ជ្រើសរើស​មួយ"
+
+msgid "Select Organization"
+msgstr "ជ្រើសអង្គការ"
+
+msgid "Select Page Type"
+msgstr "ជ្រើសប្រភេទទំព័រ"
+
+msgid "Select Print Paper Size"
+msgstr "ជ្រើសបោះពុម្ពទំហំក្រដាស"
+
+msgid "Select Role"
+msgstr "ជ្រើសតួនាទី"
+
+msgid "Select Source"
+msgstr "ជ្រើសប្រភព"
+
+msgid "Select Storage Backend"
+msgstr "ជ្រើសកម្មវិធីខាងក្រោយការផ្ទុក"
+
+msgid "Select Team"
+msgstr "ជ្រើសក្រុម"
+
+msgid "Select Thank-You Page"
+msgstr "ជ្រើសទំព័រអរគុណ"
+
+msgid "Select User"
+msgstr "ជ្រើសអ្នកប្រើ"
+
+msgid "Select a Channel"
+msgstr "ជ្រើសឆានែលមួយ"
+
+msgid "Select a Default"
+msgstr "ជ្រើសលំនាំដើម"
+
+msgid "Select a Help Topic"
+msgstr "ជ្រើសជំនួយប្រធានបទ"
+
+msgid "Select a Language"
+msgstr "ជ្រើសភាសា"
+
+msgid "Select a Team"
+msgstr "ជ្រើសក្រុមមួយ"
+
+msgid "Select a canned response"
+msgstr "ជ្រើសការឆ្លើយតបបានលុបចោល"
+
+msgid "Select a department"
+msgstr "ជ្រើសផ្នែកណាមួយ"
+
+msgid "Select a valid SLA"
+msgstr "ជ្រើសសេវាកម្មដែលមានសុពលភាព"
+
+msgid "Select a valid role"
+msgstr "ជ្រើសតួនាទីដែលមានសុពលភាព"
+
+msgid "Select a value from the list"
+msgstr "ជ្រើសតម្លៃពីបញ្ជី"
+
+msgid "Select an Action"
+msgstr "ជ្រើសសកម្មភាព"
+
+msgid "Select an Agent"
+msgstr "ជ្រើសភ្នាក់ងារមួយ"
+
+msgid "Select an Agent OR a Team"
+msgstr "ជ្រើសភ្នាក់ងារមួយឬក្រុមមួយ"
+
+msgid "Select an agent or team from the list"
+msgstr "ជ្រើសភ្នាក់ងារមួយឬក្រុមពីបញ្ជី"
+
+msgid "Select from email address"
+msgstr "ជ្រើសពីអាសយដ្ឋានអ៊ីម៉ែល"
+
+msgid "Select protocol"
+msgstr "ជ្រើសពិធីការ"
+
+msgid "Select recipient(s)"
+msgstr "ជ្រើសអ្នកទទួល (s បាន)"
+
+msgid "Selected date is earlier than permitted"
+msgstr "កាលបរិច្ឆេតដែលបានជ្រើសត្រូវបានអនុញ្ញាតជាងមុន"
+
+msgid "Selected date is later than permitted"
+msgstr "កាលបរិច្ឆេទដែលបានជ្រើសត្រូវបាននៅពេលក្រោយជាងអនុញ្ញាត"
+
+msgid "Selection required"
+msgstr "ការជ្រើសរើសដែលបានទាមទារ"
+
+msgid "Send Activation Email"
+msgstr "ផ្ញើអ៊ីម៉ែលការធ្វើឱ្យសកម្ម"
+
+msgid "Send Email"
+msgstr "ផ្ញើរអ៊ីម៉ែល"
+
+msgid "Send Message"
+msgstr "ផ្ញើ​សារ"
+
+msgid "Send Password Reset Email"
+msgstr "ផ្ញើអ៊ីម៉ែលកំណត់ឡើងវិញពាក្យសម្ងាត់"
+
+msgid "Send a welcome email with login information"
+msgstr "ផ្ញើអ៊ីម៉ែលបានស្វាគមន៍ជាមួយនឹងការចូលព័ត៍មាន"
+
+msgid "Send account activation email to %s."
+msgstr "ការធ្វើឱ្យសកម្មគណនីអ៊ីម៉ែលផ្ញើទៅកាន់% s ។"
+
+msgid "Send an Email"
+msgstr "ផ្ញើរអ៊ីម៉ែលមួយ"
+
+msgid "Send the agent a password reset email"
+msgstr "ផ្ញើភ្នាក់ងារនេះអ៊ីមែលប្ដូរពាក្យសម្ងាត់"
+
+msgid "Sequence"
+msgstr "លំដាប់"
+
+msgid "Server Information"
+msgstr "ពម៉ាស៊ីនបម្រើ"
+
+msgid "Server configuration error"
+msgstr "មានកំហុសការកំណត់រចនាសម្ព័ន្ធម៉ាស៊ីនបម្រើ"
+
+msgid "Service Level Agreement"
+msgstr "កិច្ចព្រមព្រៀងកម្រិតសេវា"
+
+msgid "Service Level Agreements"
+msgstr "កិច្ចព្រមព្រៀងកម្រិតសេវា"
+
+msgid "Service Time"
+msgstr "ពេលវេលាសេវាកម្ម"
+
+msgid "Services"
+msgstr "សេវាកម្ម"
+
+msgid "Session timed out due to inactivity"
+msgstr "សម័យដែលបានអស់ពេលដោយសារតែការអសកម្ម"
+
+msgid "Set"
+msgstr "កំណត់"
+
+msgid "Set Agent Password"
+msgstr "កំណត់ពាក្យសម្ងាត់ភ្នាក់ងារ"
+
+msgid "Set Department"
+msgstr "កំណត់នាយកដ្ឋាន"
+
+msgid "Set Help Topic"
+msgstr "កំណត់ប្រធានបទជំនួយ"
+
+msgid "Set Password"
+msgstr "កំណត់ពាក្យសម្ងាត់"
+
+msgid "Set Priority"
+msgstr "កំណត់អាទិភាព"
+
+msgid "Set SLA Plan"
+msgstr "កំណត់ផែនការសេវាកម្ម"
+
+msgid "Set Ticket Status"
+msgstr "កំណត់ស្ថានភាពសំបុត្រ"
+
+msgid "Setting default timezone is highly recommended"
+msgstr "តំបន់ពេលវេលាលំនាំដើមការកំណត់ត្រូវបានផ្ដល់អនុសាសន៍"
+
+msgid "Settings"
+msgstr "ការកំណត់"
+
+msgid "Short Answer"
+msgstr "ចម្លើយ​ខ្លី"
+
+msgid "Short descriptive name."
+msgstr "ឈ្មោះដែលបានរៀបរាប់ខ្លី។"
+
+msgid "Show Avatars"
+msgstr "បង្ហាញអវតារ"
+
+msgid "Show Avatars on thread view."
+msgstr "បង្ហាញអវតារនៅលើទិដ្ឋភាពខ្សែស្រឡាយ។"
+
+msgid "Show Images"
+msgstr "បង្ហាញរូបភាព"
+
+msgid "Show all tickets"
+msgstr "បង្ហាញសំបុត្រទាំងអស់"
+
+msgid "Show date/time relative to user's timezone"
+msgstr "បង្ហាញកាលបរិច្ឆេទ / ពេលវេលាដែលទាក់ទងទៅនឹងតំបន់ពេលវេលារបស់អ្នកប្រើ"
+
+msgid "Show time selection with date picker"
+msgstr "បង្ហាញការជ្រើសរើសពេលវេលាជាមួយនឹងកម្មវិធីជ្រើសកាលបរិច្ឆេទ"
+
+msgid "Showing"
+msgstr "ការបង្ហាញ"
+
+msgid "Sign In"
+msgstr "ចូល"
+
+msgid "Sign Out"
+msgstr "ចាកចេញ"
+
+msgid "Sign-In Page"
+msgstr "ចូលទំព័រ"
+
+msgid "Sign-in Login Banner"
+msgstr "ការចុះឈ្មោះចូលចូលបដា"
+
+msgid "Signature"
+msgstr "ហត្ថលេខា"
+
+msgid "Signature is made available as a choice, on ticket reply."
+msgstr "ហត្ថលេខាត្រូវបានធ្វើឱ្យអាចប្រើបានជាជម្រើសមួយលើការឆ្លើយតបសំបុត្រ។"
+
+msgid "Site Pages"
+msgstr "ទំព័រគេហទំព័រ"
+
+msgid "Size"
+msgstr "ទំហំ"
+
+msgid "Size and maximum uploads setting mainly apply to web tickets."
+msgstr "ទំហំអតិបរមាឯកសារផ្ទុកឡើងកំណត់និងអនុវត្តជាសំខាន់ទៅនឹងសំបុត្របណ្ដាញ។"
+
+msgid "Small"
+msgstr "តូច"
+
+msgid "Solution"
+msgstr "ជាដំណោះស្រាយ"
+
+msgid "Someone else could be working on the same ticket."
+msgstr "នរណាម្នាក់ផ្សេងទៀតអាចត្រូវបានធ្វើការលើការលក់សំបុត្រដូចគ្នានេះ។"
+
+msgid "Something went wrong"
+msgstr "មាន​អ្វីមួយ​មិន​ប្រក្រតី"
+
+msgid "Sort"
+msgstr "តម្រៀប"
+
+msgid "Sort Order"
+msgstr "លំដាប់តម្រៀប"
+
+msgid "Sort the forms on this ticket by click and dragging on them. Use the box below the forms list to add new forms to the ticket."
+msgstr "តម្រៀបទម្រង់លើការលក់សំបុត្រនេះដោយចុចហើយអូសលើពួកគេ។ ប្រើប្រអប់ខាងក្រោមបញ្ជីទម្រង់ដើម្បីបន្ថែមទម្រង់ថ្មីទៅសំបុត្រ។"
+
+msgid "Sorting Mode"
+msgstr "របៀបតម្រៀប"
+
+msgid "Source"
+msgstr "ប្រភព"
+
+msgid "Space Used"
+msgstr "ទំហំដែលបានប្រើ"
+
+msgid "Space for Attachments"
+msgstr "កន្លែងសម្រាប់ឯកសារភ្ជាប់"
+
+msgid "Staff Control Panel"
+msgstr "ផ្ទាំងការត្រួតពិនិត្យរបស់បុគ្គលិក"
+
+msgid "Stale Tasks"
+msgstr "ភារកិច្ច stale"
+
+msgid "Start Upgrade Now"
+msgstr "ចាប់ផ្តើមធ្វើឱ្យប្រសើរឡើងឥឡូវនេះ"
+
+msgid "Start writing your response here. Use canned responses from the drop-down above"
+msgstr "ចាប់ផ្តើមសរសេរការឆ្លើយតបរបស់អ្នកនៅទីនេះ។ ប្រើការឆ្លើយតបលុបចោលពីទម្លាក់ចុះនៅខាងលើ"
+
+msgid "Start writing your update here."
+msgstr "ចាប់ផ្តើមសរសេរធ្វើឱ្យទាន់សម័យរបស់អ្នកនៅទីនេះ។"
+
+msgid "Starts With"
+msgstr "ចាប់ផ្តើមជាមួយ"
+
+msgid "State"
+msgstr "សភាព state"
+
+msgid "State name (e.g. open or closed)"
+msgstr "ឈ្មោះរដ្ឋ (ឧបើកឬបិទ)"
+
+msgid "Statistics"
+msgstr "ស្ថិតិ"
+
+msgid "Statistics of tickets organized by department, help topic, and agent."
+msgstr "ស្ថិតិនៃការលក់សំបុត្រដែលបានរៀបចំឡើងដោយនាយកដ្ឋានប្រធានបទជំនួយនិងភ្នា​​ក់ងារ។"
+
+msgid "Stats"
+msgstr "ស្ថិតិ"
+
+msgid "Status"
+msgstr "ស្ថានភាព"
+
+msgid "Status Changed"
+msgstr "ស្ថានភាពបានផ្លាស់ប្តូរ"
+
+msgid "Status and Settings"
+msgstr "ស្ថានភាពនិងការកំណត់"
+
+msgid "Status changed to %s"
+msgstr "ស្ថានភាពបានផ្លាស់ប្តូរទៅ% s"
+
+msgid "Status label"
+msgstr "ស្លាកស្ថានភាព"
+
+msgid "Status selection required"
+msgstr "ជ្រើសស្ថានភាពដែលបានទាមទារ"
+
+msgid "Stay up to date"
+msgstr "ស្នាក់នៅរហូតដល់កាលបរិច្ឆេទ"
+
+msgid "Still busy... smile #"
+msgstr "Error Translated"
+
+msgid "Stock Templates"
+msgstr "ពុម្ពភាគហ៊ុន"
+
+msgid "Store Attachments"
+msgstr "ឯកសារភ្ជាប់ហាងលក់"
+
+msgid "Subject"
+msgstr "ប្រធានបទ"
+
+msgid "Subject required"
+msgstr "ប្រធានបទដែលបានទាមទារ"
+
+msgid "Subject, if any"
+msgstr "ប្រធានបទ, ប្រសិនបើមាន"
+
+msgid "Submit"
+msgstr "ដាក់​​ស្នើ"
+
+msgid "Submitter of the thread item"
+msgstr "បញ្ជូននៃធាតុខ្សែស្រឡាយ"
+
+msgid "Submitter: Send receipt confirmation"
+msgstr "បញ្ជូន: ផ្ញើការបញ្ជាក់បង្កាន់ដៃ"
+
+msgid "Successfully activated %s"
+msgstr "ធ្វើឱ្យសកម្មដោយជោគជ័យក្នុង% s"
+
+msgid "Successfully added %s"
+msgstr "បានបន្ថែមដោយជោគជ័យក្នុង% s"
+
+msgid "Successfully added %s."
+msgstr "បានបន្ថែម% s បានដោយជោគជ័យ។"
+
+msgid "Successfully changed status of %1$s to %2$s"
+msgstr "ផ្លាស់ប្តូរដោយជោគជ័យស្ថានភាពនៃ% 1 $ s% 2 $ s"
+
+msgid "Successfully deleted %s."
+msgstr "លុប% s បានដោយជោគជ័យ។"
+
+msgid "Successfully disabled %s"
+msgstr "បិទដោយជោគជ័យក្នុង% s"
+
+msgid "Successfully enabled %s"
+msgstr "បានបើកដោយជោគជ័យក្នុង% s"
+
+msgid "Successfully imported %1$d %2$s"
+msgstr "នាំចូលដោយជោគជ័យ% 1 $ d% 2 $ s"
+
+msgid "Successfully installed %s"
+msgstr "ដំឡើងដោយជោគជ័យក្នុង% s"
+
+msgid "Successfully made %s PRIVATE"
+msgstr "បានបង្កើតដោយជោគជ័យក្នុង% s ឯកជន"
+
+msgid "Successfully made %s PUBLIC"
+msgstr "បានបង្កើតដោយជោគជ័យក្នុង% s សាធារណៈ"
+
+msgid "Successfully managed selected end users"
+msgstr "គ្រប់គ្រងអ្នកប្រើប្រាស់ចុងដែលបានជ្រើសរើសដោយជោគជ័យ"
+
+msgid "Successfully managed selected organizations"
+msgstr "គ្រប់គ្រងអង្គការដែលបានជ្រើសរើសដោយជោគជ័យ"
+
+msgid "Successfully published %s"
+msgstr "% s ដែលបានចេញផ្សាយដោយជោគជ័យ"
+
+msgid "Successfully removed %s."
+msgstr "យកចេញ% s បានដោយជោគជ័យ។"
+
+msgid "Successfully set sorting configuration"
+msgstr "កំណត់ការតម្រៀបកំណត់រចនាសម្ព័ន្ធដោយជោគជ័យ"
+
+msgid "Successfully unpublished %s"
+msgstr "មិនបានផ្សព្វផ្សាយដោយជោគជ័យក្នុង% s"
+
+msgid "Successfully updated %s"
+msgstr "ធ្វើឱ្យទាន់សម័យដោយជោគជ័យក្នុង% s"
+
+msgid "Successfully updated %s."
+msgstr "ធ្វើឱ្យទាន់សម័យ% s បានដោយជោគជ័យ។"
+
+msgid "Summary of the category."
+msgstr "សេចក្តីសង្ខេបនៃប្រភេទ។"
+
+msgid "Support Center"
+msgstr "មជ្ឈមណ្ឌលគាំទ្រ"
+
+msgid "Support Center Home"
+msgstr "មជ្ឈមណ្ឌលផ្តល់ការគាំទ្រទំព័រដើម"
+
+msgid "Support Ticket System"
+msgstr "ប្រព័ន្ធគាំទ្រសំបុត្រ"
+
+msgid "Support Ticket System Offline"
+msgstr "ការគាំទ្រសំបុត្រប្រព័ន្ធក្រៅបណ្តាញ"
+
+msgid "Support ticket request created"
+msgstr "ការស្នើរសុំសំបុត្រការគាំទ្របង្កើតឡើង"
+
+msgid "Supported Variables"
+msgstr "អថេរដែលបានគាំទ្រ"
+
+msgid "Syntax error, malformed JSON"
+msgstr "កំហុសវាក្យសម្ព័ន្ធ JSON មិនប្រក្រតី"
+
+msgid "System"
+msgstr "ប្រព័ន្ធ"
+
+msgid "System Default"
+msgstr "លំនាំដើមរបស់ប្រព័ន្ធ"
+
+msgid "System Default Backdrop"
+msgstr "ផ្ទាំងប្រព័ន្ធលំនាំដើម"
+
+msgid "System Default Logo"
+msgstr "រូបសញ្ញាប្រព័ន្ធលំនាំដើម"
+
+msgid "System Emails"
+msgstr "ប្រព័ន្ធអ៊ីម៉ែល"
+
+msgid "System Errors"
+msgstr "កំហុសប្រព័ន្ធ"
+
+msgid "System Languages"
+msgstr "ភាសាប្រព័ន្ធ"
+
+msgid "System Logs"
+msgstr "កំណត់ហេតុប្រព័ន្ធ"
+
+msgid "System Management Templates"
+msgstr "ប្រព័ន្ធគ្រប់គ្រងពុម្ព"
+
+msgid "System Offline"
+msgstr "ប្រព័ន្ធក្រៅបណ្តាញ"
+
+msgid "System Settings"
+msgstr "ការកំណត់ប្រព័ន្ធ"
+
+msgid "System Settings and Preferences"
+msgstr "និងចំណង់ចំណូលចិត្តការកំណត់ប្រព័ន្ធ"
+
+msgid "System admin email is required"
+msgstr "អ៊ីមែលអ្នកគ្រប់គ្រងប្រព័ន្ធគឺត្រូវបានទាមទារ"
+
+msgid "System ban list is empty."
+msgstr "បញ្ជីហាមឃាត់ការប្រព័ន្ធគឺទទេ។"
+
+msgid "System default department cannot be private"
+msgstr "នាយកដ្ឋានលំនាំដើមរបស់ប្រព័ន្ធមិនអាចជាឯកជន"
+
+msgid "System is set to offline mode"
+msgstr "ប្រព័ន្ធត្រូវបានកំណត់ទៅជារបៀបក្រៅបណ្ដាញ"
+
+msgid "System upgrade is pending"
+msgstr "ការរង់ចាំការធ្វើឱ្យប្រសើរឡើងប្រព័ន្ធគឺ"
+
+msgid "System-wide default ticket settings and options."
+msgstr "ប្រព័ន្ធទូលាយការកំណត់លំនាំដើមនិងជម្រើសសំបុត្រ។"
+
+msgid "Table prefix required"
+msgstr "បុព្វបទតារាងដែលបានទាមទារ"
+
+msgid "Target"
+msgstr "គោលដៅ"
+
+msgid "Target Channel"
+msgstr "ឆានែលគោលដៅ"
+
+msgid "Target required"
+msgstr "គោលដៅដែលបានទាមទារ"
+
+msgid "Task"
+msgstr "ភារកិច្ច"
+
+msgid "Task #%1$s deleted by %2$s"
+msgstr "Error Translated"
+
+msgid "Task #%s"
+msgstr "Error Translated"
+
+msgid "Task #%s deleted"
+msgstr "Error Translated"
+
+msgid "Task #%s: %s"
+msgstr "Error Translated"
+
+msgid "Task Assignment Alert"
+msgstr "ព្រមានកិច្ចការភារកិច្ច"
+
+msgid "Task Attachment Settings"
+msgstr "ការកំណត់ភារកិច្ចឯកសារភ្ជាប់"
+
+msgid "Task Email Templates"
+msgstr "ភារកិច្ចពុម្ពអ៊ីម៉ែល"
+
+msgid "Task Information"
+msgstr "ពភារកិច្ច"
+
+msgid "Task Number"
+msgstr "លេខភារកិច្ច"
+
+msgid "Task Queue"
+msgstr "ភារកិច្ចជួរ"
+
+msgid "Task Settings and Options"
+msgstr "ការកំណត់ភារកិច្ចនិងជម្រើស"
+
+msgid "Task Summary"
+msgstr "សង្ខេបភារកិច្ច"
+
+msgid "Task Thread"
+msgstr "ខ្សែស្រឡាយភារកិច្ច"
+
+msgid "Task Transfer Alert"
+msgstr "ផ្ទេរភារកិច្ចសញ្ញាព្រមាន"
+
+msgid "Task Visibility & Assignment"
+msgstr "ទិស្សមានភាពភារកិច្ច"
+
+msgid "Task already in the department"
+msgstr "ភារកិច្ចរួចហើយនៅក្នុងនាយកដ្ឋាន"
+
+msgid "Task assigned to %s"
+msgstr "ភារកិច្ចដែលបានផ្ដល់ទៅ% s"
+
+msgid "Task doesn't have any collaborators."
+msgstr "ភារកិច្ចមិនមានអ្នកសហការណាមួយឡើយ។"
+
+msgid "Tasks"
+msgstr "ភារកិច្ច"
+
+msgid "Team"
+msgstr "ក្រុមការងារ"
+
+msgid "Team Assigned"
+msgstr "ក្រុមការងារបានកំណត់"
+
+msgid "Team Information"
+msgstr "ពក្រុមការងារ"
+
+msgid "Team Name"
+msgstr "ឈ្មោះ​ក្រុម"
+
+msgid "Team does not have members"
+msgstr "ក្រុមមិនមានសមាជិក"
+
+msgid "Team is disabled"
+msgstr "ក្រុមការងារត្រូវបានបិទ"
+
+msgid "Team name already exists"
+msgstr "ឈ្មោះក្រុមរួចហើយ"
+
+msgid "Team name is required"
+msgstr "ឈ្មោះរបស់ក្រុមគឺត្រូវបានទាមទារ"
+
+msgid "Teams (%d)"
+msgstr "ក្រុម (% d)"
+
+msgid "Template Fetch Error"
+msgstr "ទំព័រគំរូទៅយកកំហុសក្នុងការ"
+
+msgid "Template Set To Clone"
+msgstr "ទំព័រគំរូកំណត់ដើម្បីក្លូន"
+
+msgid "Template information"
+msgstr "ពពុម្ព"
+
+msgid "Template name already exists"
+msgstr "ឈ្មោះពុម្ពរួចហើយ"
+
+msgid "Template used on ticket response/reply"
+msgstr "ទំព័រគំរូប្រើនៅលើការឆ្លើយតបសំបុត្រ / ការឆ្លើយតប"
+
+msgid "Template used to notify collaborators on task activity."
+msgstr "ទំព័រគំរូដែលត្រូវបានប្រើដើម្បីជូនដំណឹងដល់អ្នកសហការលើសកម្មភាពភារកិច្ច។"
+
+msgid "Template used to notify collaborators on ticket activity (e.g CC on reply)"
+msgstr "ទំព័រគំរូដែលត្រូវបានប្រើដើម្បីជូនដំណឹងដល់អ្នកសហការលើសកម្មភាពសំបុត្រ (ឧចម្លងជូននៅលើការឆ្លើយតប)"
+
+msgid "Templates"
+msgstr "ពុម្ព"
+
+msgid "Temporary Password"
+msgstr "ពាក្យសម្ងាត់បណ្តោះអាសន្ន"
+
+msgid "Term too short!"
+msgstr "រយៈពេលខ្លីផងដែរ!"
+
+msgid "Test Outgoing Email"
+msgstr "ការធ្វើតេស្តអ៊ីម៉ែលចេញ"
+
+msgid "Test email sent successfully to <%s>"
+msgstr "អ៊ីម៉ែលការធ្វើតេស្តដែលបានផ្ញើដោយជោគជ័យទៅ &lt;% s បានទេ&gt;"
+
+msgid "Text"
+msgstr "អត្ថបទ"
+
+msgid "Text Input"
+msgstr "បញ្ចូលអត្ថបទ"
+
+msgid "Text shown in before any input from the user"
+msgstr "អត្ថបទដែលបានបង្ហាញនៅក្នុងការបញ្ចូលណាមួយពីមុនអ្នកប្រើ"
+
+msgid "Text shown inline with the widget"
+msgstr "អត្ថបទដែលបានបង្ហាញក្នុងតួជាមួយធាតុក្រាហ្វិក"
+
+msgid "Thank You for Choosing osTicket!"
+msgstr "សូមអរគុណសម្រាប់ការជ្រើសរើស osTicket!"
+
+msgid "Thank you for being a loyal osTicket user!"
+msgstr "សូមអរគុណអ្នកសម្រាប់ការត្រូវបានអ្នកប្រើ osTicket មួយស្មោះត្រង់!"
+
+msgid "Thank you for taking the time to upgrade your osTicket intallation!"
+msgstr "សូមអរគុណចំពោះការយកពេលវេលាដើម្បីធ្វើឱ្យប្រសើរឡើងអ៊ិនតាល់ osTicket របស់អ្នក!"
+
+msgid "Thank you!"
+msgstr "អរគុណ!"
+
+msgid "Thanks for registering for an account."
+msgstr "សូមអរគុណសម្រាប់ការចុះឈ្មោះសម្រាប់គណនី។"
+
+msgid "The \"file_uploads\" directive is disabled in php.ini"
+msgstr "នេះជា \"file_uploads\" សារាចរត្រូវបានបិទក្នុង php.ini"
+
+msgid "The %s task reports there is work to do"
+msgstr "ភារកិច្ច% s បានរាយការណ៍ថាមានការងារធ្វើ"
+
+msgid "The GD extension is required"
+msgstr "ផ្នែកបន្ថែម GD បានប៉ុន្តែត្រូវបានទាមទារ"
+
+msgid "The MySQL user must have full rights to the database."
+msgstr "អ្នកប្រើ MySQL ត្រូវតែមានសិទ្ធិពេញលេញទៅមូលដ្ឋានទិន្នន័យ។"
+
+msgid "The URL of your helpdesk, its name, and the default system email address"
+msgstr "URL របស់ helpdesk, ឈ្មោះរបស់ខ្លួនរបស់អ្នកនិងអាសយដ្ឋានអ៊ីម៉ែលប្រព័ន្ធលំនាំដើម"
+
+msgid "The installer will guide you every step of the way in the installation process. You're minutes away from your awesome customer support system!"
+msgstr "កម្មវិធីដំឡើងនេះនឹងនាំអ្នករាល់ជំហាននៃវិធីក្នុងដំណើរការដំឡើង។ អ្នកមាននាទីពីប្រព័ន្ធគាំទ្ររបស់អតិថិជនល្អមែនទែនរបស់អ្នក!"
+
+msgid "The issue summary must be a field that supports user input, such as short answer"
+msgstr "សង្ខេបបញ្ហានេះត្រូវតែមានវាលដែលគាំទ្រការបញ្ចូលអ្នកប្រើដូចជាចម្លើយខ្លីមួយ"
+
+msgid "The lock you hold on this ticket will expire soon. Would you like to renew the lock?"
+msgstr "សោអ្នកកាន់លើសំបុត្រនេះនឹងផុតកំណត់ឆាប់។ តើអ្នកចង់បន្តជាថ្មីចាក់សោ?"
+
+msgid "The name of your support system e.g [Company Name] Support"
+msgstr "ឈ្មោះរបស់ឧប្រព័ន្ធគាំទ្ររបស់អ្នក [ឈ្មោះក្រុមហ៊ុន] ការគាំទ្រ"
+
+msgid "The order of thread entries"
+msgstr "លំដាប់របស់ធាតុខ្សែស្រឡាយ"
+
+msgid "The originator of this extension cannot be verified"
+msgstr "ប្រភពដើមនៃផ្នែកបន្ថែមនេះមិនអាចត្រូវបានផ្ទៀងផ្ទាត់"
+
+msgid "The search did not match any FAQs."
+msgstr "ការស្វែងរកនេះមិនផ្គូផ្គងនឹងសំនួរណាមួយទេ។"
+
+msgid "The upgrade wizard will guide you every step of the way in the upgrade process. While we try to ensure that the upgrade process is straightforward and painless, we can't guarantee it will be the case for every user."
+msgstr "អ្នកជំនួយការធ្វើឱ្យប្រសើរនឹងនាំអ្នករាល់ជំហាននៃវិធីក្នុងដំណើរការធ្វើឱ្យប្រសើរឡើងបាន។ ខណៈពេលដែលយើងព្យាយាមដើម្បីធានាថាដំណើរការធ្វើឱ្យប្រសើរឡើងគឺត្រង់និងពុំមានការឈឺចាប់, យើងមិនអាចធានាវានឹងក្លាយជាករណីសម្រាប់អ្នកប្រើទាំងអស់នេះ។"
+
+msgid "The upgrade wizard will now attempt to upgrade your database and core settings!"
+msgstr "អ្នកជំនួយការធ្វើឱ្យប្រសើរឥឡូវនេះនឹងព្យាយាមដើម្បីធ្វើឱ្យប្រសើរឡើងការកំណត់មូលដ្ឋានទិន្នន័យនិងស្នូលរបស់អ្នក!"
+
+msgid "The upgrader does NOT support upgrading from the current patch [%s]!"
+msgstr "ធ្វើឱ្យប្រសើរឡើងមិនគាំទ្រការធ្វើឱ្យប្រសើរពីបំណះបច្ចុប្បន្ន [% s]!"
+
+msgid "The upgrader does NOT support upgrading from the current vesion!"
+msgstr "ធ្វើឱ្យប្រសើរឡើងមិនគាំទ្រការធ្វើឱ្យប្រសើរ vesion នាពេលបច្ចុប្បន្ននេះ!"
+
+msgid "Their Signature"
+msgstr "ហត្ថលេខារបស់ពួកគេ"
+
+msgid "There are no tasks matching your criteria."
+msgstr "មានភារកិច្ចដូចនឹងលក្ខណៈវិនិច្ឆ័យរបស់អ្នក។"
+
+msgid "These attachments are always available, regardless of the language in which the article is rendered"
+msgstr "ឯកសារភ្ជាប់ទាំងនេះគឺតែងតែអាចរកបានដោយមិនគិតពីភាសាដែលអត្ថបទត្រូវបានបកប្រែថា"
+
+msgid "These attachments are only available when article is rendered in one of the following languages."
+msgstr "ឯកសារភ្ជាប់ទាំងនេះគឺអាចប្រើបានតែនៅពេលអត្ថបទត្រូវបានបង្ហាញនៅក្នុងមួយនៃភាសាដូចខាងក្រោម។"
+
+msgid "These items are necessary in order to install and use osTicket."
+msgstr "ធាតុទាំងនេះគឺចាំបាច់ដើម្បីដំឡើងនិងប្រើ osTicket ។"
+
+msgid "These items are necessary in order to run the latest version of osTicket."
+msgstr "ធាតុទាំងនេះគឺជាការចាំបាច់ដើម្បីរត់កំណែចុងក្រោយបំផុតនៃ osTicket ។"
+
+msgid "This can be selected when replying to a thread"
+msgstr "នេះអាចត្រូវបានជ្រើសនៅពេលដែលការឆ្លើយតបទៅនឹងខ្សែស្រឡាយមួយ"
+
+msgid "This category does not have any FAQs."
+msgstr "ចំណាត់ថ្នាក់ក្រុមនេះមិនមានជំនួយណាមួយឡើយ។"
+
+msgid "This content is translatable"
+msgstr "មាតិកានេះគឺជាការបកប្រែបាន"
+
+msgid "This could be connection issues related to the mail server. Next delayed login attempt in aprox. %d minutes"
+msgstr "នេះអាចជាបញ្ហាការតភ្ជាប់ដែលទាក់ទងទៅនឹងម៉ាស៊ីនបម្រើសំបុត្រ។ បន្ទាប់ពន្យារពេលប៉ុនប៉ងចូលក្នុង aprox ។ % d នាទី"
+
+msgid "This department is for internal use"
+msgstr "នាយកដ្ឋាននេះគឺសម្រាប់ការប្រើប្រាស់ផ្ទៃក្នុង"
+
+msgid "This field can be disabled which will remove it from the form for new entries, but will preserve the data on all current entries."
+msgstr "វាលនេះអាចត្រូវបានបិទដែលនឹងយកវាចេញពីសំណុំបែបបទសម្រាប់ធាតុថ្មីនេះប៉ុន្តែនឹងការពារទិន្នន័យនៅលើធាតុបច្ចុប្បន្នទាំងអស់។"
+
+msgid "This help desk is for use by authorized users only"
+msgstr "ជំនួយតុនេះគឺសម្រាប់ប្រើដោយអ្នកប្រើត្រូវបានអនុញ្ញាតតែប៉ុណ្ណោះ"
+
+msgid "This is a required field"
+msgstr "នេះគឺជាវាលដែលទាមទារ"
+
+msgid "This organization doesn't have any users yet"
+msgstr "អង្គការនេះមិនមានអ្នកប្រើប្រាស់នៅឡើយទេ"
+
+msgid "This osTicket version is no longer supported. Please consider upgrading"
+msgstr "កំណែ osTicket នេះត្រូវបានគាំទ្រទៀតទេ។ សូមពិចារណាឱ្យប្រសើរឡើង"
+
+msgid "This task"
+msgstr "ភារកិច្ចនេះ"
+
+msgid "This ticket"
+msgstr "សំបុត្រនេះ"
+
+msgid "This type of file is not allowed"
+msgstr "ប្រភេទឯកសារនេះមិនត្រូវបានអនុញ្ញាត"
+
+msgid "This will sign you in to view your ticket."
+msgstr "នេះនឹងឱ្យអ្នកចូលមើលសំបុត្ររបស់អ្នក។"
+
+msgid "Thread (%d)"
+msgstr "ខ្សែស្រឡាយ (% d)"
+
+msgid "Thread + Internal Notes"
+msgstr "ខ្សែស្រឡាយកំណត់ត្រាផ្ទៃក្នុង"
+
+msgid "Thread Count"
+msgstr "ការរាប់ខ្សែស្រឡាយ"
+
+msgid "Thread Entry"
+msgstr "ធាតុខ្សែស្រឡាយ"
+
+msgid "Thread Entry expansions"
+msgstr "ខ្សែស្រឡាយពង្រីកចូល"
+
+msgid "Thread View Order"
+msgstr "ខ្សែស្រឡាយមើលការបញ្ជាទិញ"
+
+msgid "Thread doesn't have any collaborators."
+msgstr "ខ្សែស្រឡាយមិនមានអ្នកសហការណាមួយឡើយ។"
+
+msgid "Ticket #"
+msgstr "Error Translated"
+
+msgid "Ticket #%1$s deleted by %2$s"
+msgstr "Error Translated"
+
+msgid "Ticket #%1$s: %2$s"
+msgstr "Error Translated"
+
+msgid "Ticket #%s"
+msgstr "Error Translated"
+
+msgid "Ticket #%s deleted"
+msgstr "Error Translated"
+
+msgid "Ticket #%s: %s"
+msgstr "Error Translated"
+
+msgid "Ticket Activity"
+msgstr "សកម្មភាព លិខិត"
+
+msgid "Ticket Agent Email Templates"
+msgstr "ភ្នាក់ងារលក់សំបុត្រពុម្ពអ៊ីម៉ែល"
+
+msgid "Ticket Assigned to %s"
+msgstr "សំបុត្របានផ្ដល់ទៅ% s"
+
+msgid "Ticket Assignment"
+msgstr "កិច្ចការសំបុត្រ"
+
+msgid "Ticket Attachment Settings"
+msgstr "ការកំណត់ឯកសារភ្ជាប់សំបុត្រ"
+
+msgid "Ticket Data"
+msgstr "ទិន្នន័យសំបុត្រ"
+
+msgid "Ticket End-User Email Templates"
+msgstr "សំបុត្របញ្ចប់អ្នកប្រើពុម្ពអ៊ីម៉ែល"
+
+msgid "Ticket Filter"
+msgstr "តម្រងសំបុត្រ"
+
+msgid "Ticket Filters"
+msgstr "តម្រងសំបុត្រ"
+
+msgid "Ticket ID"
+msgstr "សំបុត្រលេខសម្គាល់"
+
+msgid "Ticket Information"
+msgstr "ពសំបុត្រ"
+
+msgid "Ticket Information and Options"
+msgstr "ជម្រើសព័តមាននិងសំបុត្រ"
+
+msgid "Ticket Marked Overdue"
+msgstr "សំបុត្រសម្គាល់ហួសកាលកំណត់"
+
+msgid "Ticket Notice"
+msgstr "សេចក្តីជូនដំណឹងសំបុត្រ"
+
+msgid "Ticket Number"
+msgstr "លេខសំបុត្រ"
+
+msgid "Ticket Number Format"
+msgstr "ទ្រង់ទ្រាយលេខសំបុត្រ"
+
+msgid "Ticket Overdue Alerts"
+msgstr "ការជូនដំណឹងសំបុត្រហួសពេលកំណត់"
+
+msgid "Ticket Owner"
+msgstr "ម្ចាស់សំបុត្រ"
+
+msgid "Ticket Print Options"
+msgstr "ជម្រើសសំបុត្របោះពុម្ព"
+
+msgid "Ticket Queue"
+msgstr "ជួរសំបុត្រ"
+
+msgid "Ticket Settings and Options"
+msgstr "សំបុត្រនិងជម្រើសការកំណត់"
+
+msgid "Ticket Sharing"
+msgstr "ការចែករំលែកសំបុត្រ"
+
+msgid "Ticket Source"
+msgstr "ប្រភពសំបុត្រ"
+
+msgid "Ticket State"
+msgstr "រដ្ឋសំបុត្រ"
+
+msgid "Ticket Status"
+msgstr "ស្ថានភាពសំបុត្រ"
+
+msgid "Ticket Submitter"
+msgstr "បញ្ជូនសំបុត្រ"
+
+msgid "Ticket Summary"
+msgstr "សង្ខេបសំបុត្រ"
+
+msgid "Ticket Thread"
+msgstr "ខ្សែស្រឡាយសំបុត្រ"
+
+msgid "Ticket Thread (%d)"
+msgstr "ខ្សែស្រឡាយសំបុត្រ (% d)"
+
+msgid "Ticket Thread expansions"
+msgstr "ពង្រីកខ្សែស្រឡាយសំបុត្រ"
+
+msgid "Ticket Updated"
+msgstr "សំបុត្រដែលបានធ្វើបច្ចុប្បន្នភាព"
+
+msgid "Ticket Variables"
+msgstr "អថេរសំបុត្រ"
+
+msgid "Ticket already set to %s status"
+msgstr "សំបុត្រដែលបានកំណត់រួចហើយដើម្បីឱ្យមានស្ថានភាព% s បាន"
+
+msgid "Ticket claimed by %s"
+msgstr "លក់សំបុត្របានអះអាងដោយ% s"
+
+msgid "Ticket created successfully"
+msgstr "សំបុត្រដែលបានបង្កើតដោយជោគជ័យ"
+
+msgid "Ticket denied"
+msgstr "សំបុត្របានបដិសេធ"
+
+msgid "Ticket denied - %s"
+msgstr "សំបុត្របានបដិសេធ -% s បាន"
+
+msgid "Ticket doesn't have any collaborators."
+msgstr "សំបុត្រមិនមានអ្នកសហការណាមួយឡើយ។"
+
+msgid "Ticket flagged as overdue by %s"
+msgstr "សំបុត្រសម្គាល់ថាជាហួសពេលកំណត់ដោយ% s"
+
+msgid "Ticket is already assigned to %s"
+msgstr "សំបុត្រត្រូវបានកំណត់រួចទៅ% s"
+
+msgid "Ticket is assigned to %s"
+msgstr "សំបុត្រត្រូវបានផ្ដល់ទៅ% s"
+
+msgid "Ticket is locked by %s"
+msgstr "សំបុត្រត្រូវបានចាក់សោដោយ% s"
+
+msgid "Ticket is not assigned!"
+msgstr "សំបុត្រមិនត្រូវបានកំណត់!"
+
+msgid "Ticket is now assigned to you!"
+msgstr "ឥឡូវសំបុត្រត្រូវបានផ្ដល់ទៅអ្នក!"
+
+msgid "Ticket ownership changed to %s"
+msgstr "សំបុត្រផ្លាស់ប្តូរភាពជាម្ចាស់ទៅកាន់% s"
+
+msgid "Ticket rejected (%s) (unregistered client)"
+msgstr "សំបុត្របដិសេធ (% s) បាន (ម៉ាស៊ីនភ្ញៀវមិនបានចុះឈ្មោះ)"
+
+msgid "Ticket rejected (%s) by filter \"%s\""
+msgstr "សំបុត្របដិសេធ (% s) បានដោយតម្រង \"%s\""
+
+msgid "Ticket updated successfully"
+msgstr "សំបុត្របន្ទាន់សម័យដោយជោគជ័យ"
+
+msgid "Ticket variables are only supported in thank-you pages."
+msgstr "អថេរសំបុត្រត្រូវបានគាំទ្រតែនៅក្នុងការដែលអ្នកបានថ្លែងអំណរគុណទំព័រ។"
+
+msgid "Ticket will be reopened on message post"
+msgstr "សំបុត្រនឹងត្រូវបើក​​ឡើងវិញលើប្រកាសសារ"
+
+msgid "Tickets"
+msgstr "សំបុត្រចូលទស្សនា"
+
+msgid "Tickets (%d)"
+msgstr "សំបុត្រចូលទស្សនា (% d)"
+
+msgid "Tickets <b>(%d)</b>"
+msgstr "សំបុត្រចូលទស្សនា <b>(% d)</b>"
+
+msgid "Tickets are marked overdue on grace period violation."
+msgstr "សំបុត្រចូលទស្សនាត្រូវបានសម្គាល់ហួសកាលកំណត់នៅលើការរំលោភរយៈពេលព្រះគុណ។"
+
+msgid "Tickets page refresh rate in minutes."
+msgstr "អត្រាធ្វើឱ្យស្រស់ទំព័រសំបុត្រចូលទស្សនានៅក្នុងនាទី។"
+
+msgid "Time"
+msgstr "ពេលវេលា"
+
+msgid "Time Format"
+msgstr "ទ្រង់ទ្រាយពេលវេលា"
+
+msgid "Time Zone"
+msgstr "ល្វែងម៉ោង"
+
+msgid "Time format is required"
+msgstr "ទ្រង់ទ្រាយពេលវេលាគឺត្រូវបានទាមទារ"
+
+msgid "Time is based on your time zone"
+msgstr "ពេលវេលាត្រូវបានផ្អែកលើតំបន់ពេលវេលារបស់អ្នក"
+
+msgid "Time of last update"
+msgstr "ធ្វើឱ្យទាន់សម័យចុងក្រោយពេលនៃ"
+
+msgid "Timeout"
+msgstr "ដល់​ម៉ោង"
+
+msgid "Timezone"
+msgstr "ល្វែងម៉ោង"
+
+msgid "Timezone Aware"
+msgstr "តំបន់ពេលវេលាដឹង"
+
+msgid "Title"
+msgstr "ចំណងជើង"
+
+msgid "Title already exists"
+msgstr "ចំណងជើងរួចហើយ"
+
+msgid "Title is required"
+msgstr "ចំណងជើងត្រូវបានទាមទារ"
+
+msgid "Title is too short. 3 chars minimum"
+msgstr "ចំណងជើងខ្លីពេក។ តួអក្សរអប្បបរមាចំនួន 3"
+
+msgid "Title required"
+msgstr "ចំណងជើងដែលបានទាមទារ"
+
+msgid "To"
+msgstr "ទៅ"
+
+msgid "To add a plugin into the system, download and place the plugin into the <code>include/plugins</code> folder. Once in the plugin is in the <code>plugins/</code> folder, it will be shown in the list below."
+msgstr "ដើម្បីបន្ថែមកម្មវិធីជំនួយមួយចូលទៅក្នុងប្រព័ន្ធទាញយក, និងដាក់កម្មវិធីជំនួយទៅក្នុង <code>include/plugins</code> &amp; ‧; ។ ពេលដែលនៅក្នុងកម្មវិធីជំនួយគឺនៅក្នុង <code>plugins/</code> ថតនោះវានឹងត្រូវបានបង្ហាញក្នុងបញ្ជីខាងក្រោម។"
+
+msgid "To avoid possible conflicts, please take a minute to rename configuration file as shown below."
+msgstr "ដើម្បីជៀសវាងជម្លោះអាចធ្វើទៅបានសូមចំណាយពេលបន្តិចដើម្បីប្តូរឈ្មោះឯកសារការកំណត់រចនាសម្ព័ន្ធដូចដែលបានបង្ហាញខាងក្រោម។"
+
+msgid "To best assist you, we request that you be specific and detailed"
+msgstr "ដើម្បីជួយអ្នកបានល្អបំផុតយើងស្នើថាអ្នកត្រូវបានជាក់លាក់និងលម្អិត"
+
+msgid "To better serve you, we encourage our clients to register for an account and verify the email address we have on record."
+msgstr "ដើម្បីបម្រើអ្នកល្អប្រសើរជាងមុន, យើងលើកទឹកចិត្តដល់អតិថិជនរបស់យើងដើម្បីចុះឈ្មោះសម្រាប់គណនីមួយនិងផ្ទៀងផ្ទាត់អាសយដ្ឋានអ៊ីម៉ែលដែលយើងមាននៅលើកំណត់ត្រា។"
+
+msgid "To edit or add new pages go to %s Manage &gt; Site Pages %s"
+msgstr "ដើម្បីកែសម្រួលឬបន្ថែមទំព័រថ្មីចូលទៅ% s គ្រប់គ្រង"
+
+msgid "To import items with properties, use the Upload tab."
+msgstr "ដើម្បីនាំចូលធាតុមានលក្ខណៈសម្បត្តិ, ប្រើផ្ទាំងផ្ទុកឡើង។"
+
+msgid "To import more other fields, use the Upload tab."
+msgstr "ដើម្បីនាំចូលវាលផ្សេងទៀតកាន់តែច្រើន, ប្រើផ្ទាំងផ្ទុកឡើង។"
+
+msgid "Toggle"
+msgstr "បិទបើក"
+
+msgid "Toggle Opacity"
+msgstr "បិទបើកភាពស្រអាប់"
+
+msgid "Top-Level Department"
+msgstr "កំរិតខ្ពស់ក្រសួង"
+
+msgid "Top-Level Topic"
+msgstr "កំរិតខ្ពស់ប្រធានបទ"
+
+msgid "Topic"
+msgstr "ប្រធានបទ"
+
+msgid "Topic already exists"
+msgstr "ប្រធានបទរួចហើយ"
+
+msgid "Topic is too short. Five characters minimum"
+msgstr "ប្រធានបទខ្លីពេក។ តួអក្សរអប្បបរមាចំនួនប្រាំ"
+
+msgid "Topics"
+msgstr "ប្រធានបទ"
+
+msgid "Transfer"
+msgstr "សេវាផ្ទេរប្រាក់"
+
+msgid "Transfer Tasks"
+msgstr "ភារកិច្ចសេវាផ្ទេរប្រាក់"
+
+msgid "Translate"
+msgstr "បកប្រែ"
+
+msgid "Trying to remove end users from an unknown organization"
+msgstr "ការព្យាយាមដើម្បីយកអ្នកប្រើប្រាស់ចុងពីអង្គការមិនស្គាល់"
+
+msgid "Type"
+msgstr "ប្រភេទ"
+
+msgid "Type is required"
+msgstr "ប្រភេទត្រូវបានទាមទារ"
+
+msgid "Type of recent activity"
+msgstr "ប្រភេទនៃសកម្មភាពថ្មី"
+
+msgid "Typeahead"
+msgstr "Typeahead"
+
+msgid "Typeahead will work better for large lists"
+msgstr "Typeahead នឹងធ្វើការល្អប្រសើរជាងមុនសម្រាប់បញ្ជីដែលមានទំហំធំ"
+
+msgid "URL not supported"
+msgstr "URL មិនបានគាំទ្រ"
+
+msgid "Unable to %1$s %2$s"
+msgstr "មិនអាច% 1 $ s% 2 $ s"
+
+msgid "Unable to activate %s"
+msgstr "មិនអាចធ្វើឱ្យសកម្មក្នុង% s"
+
+msgid "Unable to add %s."
+msgstr "មិនអាចបន្ថែម% s ។"
+
+msgid "Unable to add %s. Correct error(s) below and try again."
+msgstr "មិនអាចបន្ថែម% s ។ កំហុសត្រឹមត្រូវ (s) បានខាងក្រោមហើយព្យាយាមម្ដងទៀត។"
+
+msgid "Unable to add the email to banlist"
+msgstr "មិនអាចបន្ថែមអ៊ីម៉ែលដើម្បី banlist"
+
+msgid "Unable to add user to organization."
+msgstr "មិនអាចបន្ថែមអ្នកប្រើទៅឱ្យអង្គការ។"
+
+msgid "Unable to assign %s"
+msgstr "មិនអាចផ្ដល់% s បាន"
+
+msgid "Unable to assign task"
+msgstr "មិនអាចផ្ដល់ភារកិច្ច"
+
+msgid "Unable to assign ticket"
+msgstr "មិនអាចផ្ដល់សំបុត្រ"
+
+msgid "Unable to change status for %s"
+msgstr "មិនអាចផ្លាស់ប្តូរស្ថានភាពសម្រាប់% s"
+
+msgid "Unable to change status of %1$s"
+msgstr "មិនអាចប្ដូរស្ថានភាពនៃ% 1 $ s"
+
+msgid "Unable to change status of the task"
+msgstr "មិនអាចផ្លាស់ប្តូរស្ថានភាពភារកិច្ច"
+
+msgid "Unable to claim task"
+msgstr "មិនអាចទាមទារភារកិច្ច"
+
+msgid "Unable to claim ticket"
+msgstr "មិនអាចទាមទារសំបុត្រ"
+
+msgid "Unable to commit %s. Check validation errors"
+msgstr "មិនអាចប្រព្រឹត្ត% s ។ សូមពិនិត្យមើលកំហុសសុពលភាព"
+
+msgid "Unable to connect to MySQL server: %s"
+msgstr "មិនអាចតភ្ជាប់ទៅកាន់ម៉ាស៊ីនបម្រើ MySQL:% s"
+
+msgid "Unable to create %s."
+msgstr "មិនអាចបង្កើត% s ។"
+
+msgid "Unable to create a ticket."
+msgstr "មិនអាចបង្កើត Ticket។"
+
+msgid "Unable to create admin user (#6)"
+msgstr "Error Translated"
+
+msgid "Unable to create config settings"
+msgstr "មិនអាចបង្កើតការកំណត់កំណត់រចនាសម្ព័ន្ធ"
+
+msgid "Unable to create local account. See messages below"
+msgstr "មិនអាចបង្កើតគណនីបាន។ សូមមើលសារដូចខាងក្រោម"
+
+msgid "Unable to create organization."
+msgstr "មិនអាចបង្កើតអង្គការ។"
+
+msgid "Unable to create the database."
+msgstr "មិនអាចបង្កើតមូលដ្ឋានទិន្នន័យ។"
+
+msgid "Unable to create the ticket."
+msgstr "មិនអាចបង្កើតសំបុត្រ។"
+
+msgid "Unable to delete %s."
+msgstr "មិនអាចលុប% s ។"
+
+msgid "Unable to delete %s. They may be in use."
+msgstr "មិនអាចលុប% s ។ ពួកគេអាចមាននៅក្នុងការប្រើប្រាស់។"
+
+msgid "Unable to delete task"
+msgstr "មិនអាចលុបភារកិច្ច"
+
+msgid "Unable to disable %s"
+msgstr "មិនអាចបិទ% s បាន"
+
+msgid "Unable to email via SMTP"
+msgstr "មិនអាចផ្ញើអ៊ីម៉ែលតាមរយៈការរបស់ SMTP"
+
+msgid "Unable to enable %s"
+msgstr "មិនអាចបើក% s បាន"
+
+msgid "Unable to fetch \"%1$s\" template - id #%d"
+msgstr "Error Translated"
+
+msgid "Unable to find user in directory"
+msgstr "មិនអាចរកឃើញអ្នកប្រើក្នុងថត"
+
+msgid "Unable to import (%s): %s"
+msgstr "មិនអាចនាំចូល (% s):% s"
+
+msgid "Unable to import item: %s"
+msgstr "មិនអាចនាំចូលធាតុ:% s"
+
+msgid "Unable to import user: %s"
+msgstr "មិនអាចនាំចូលរបស់អ្នកប្រើ:% s"
+
+msgid "Unable to lock the ticket."
+msgstr "មិនអាចចាក់សោសំបុត្រ។"
+
+msgid "Unable to make %s PRIVATE"
+msgstr "មិនអាចធ្វើឱ្យឯកជនក្នុង% s"
+
+msgid "Unable to make %s PUBLIC."
+msgstr "មិនអាចធ្វើឱ្យ% s បានជាសាធារណៈ។"
+
+msgid "Unable to make %s private. Possibly already private!"
+msgstr "មិនអាចធ្វើឱ្យ% s បានឯកជន។ ប្រហែលអាចជាឯកជនរួចទៅហើយ!"
+
+msgid "Unable to manage any of the selected end users"
+msgstr "មិនអាចគ្រប់គ្រងអ្នកប្រើប្រាស់ចុងណាមួយរបស់ដែលបានជ្រើស"
+
+msgid "Unable to manage any of the selected organizations"
+msgstr "មិនអាចគ្រប់គ្រងអង្គភាពណាមួយដែលបានជ្រើស"
+
+msgid "Unable to open config file for writing. Permission denied! (#3)"
+msgstr "Error Translated"
+
+msgid "Unable to parse submitted csv: "
+msgstr "មិនអាចញែក CSV បានដាក់ស្នើ:"
+
+msgid "Unable to parse submitted items"
+msgstr "មិនអាចញែកធាតុដែលបានដាក់ស្នើ"
+
+msgid "Unable to post internal note - missing or invalid data."
+msgstr "មិនអាចប្រកាសកំណត់ចំណាំផ្ទៃក្នុង - ទិន្នន័យដែលបាត់ឬមិនត្រឹមត្រូវ។"
+
+msgid "Unable to post the message."
+msgstr "មិនអាច​​បញ្ជូន Message បានទេ"
+
+msgid "Unable to post the note - missing or invalid data."
+msgstr "មិនអាចប្រកាសចំណាំ - បាត់ឬទិន្នន័យមិនត្រឹមត្រូវ។"
+
+msgid "Unable to post the note."
+msgstr "មិនអាចប្រកាសចំណាំ។"
+
+msgid "Unable to post the reply - missing or invalid data."
+msgstr "មិនអាចប្រកាសការឆ្លើយតប - បាត់ឬទិន្នន័យមិនត្រឹមត្រូវ។"
+
+msgid "Unable to post the reply."
+msgstr "មិនអាចប្រកាសការឆ្លើយតប។"
+
+msgid "Unable to publish %s. Try editing it."
+msgstr "មិនអាចបោះពុម្ពផ្សាយ% s ។ ព្យាយាមកែវា។"
+
+msgid "Unable to read config file. Permission denied! (#2)"
+msgstr "Error Translated"
+
+msgid "Unable to read request body"
+msgstr "មិនអាចអានរាងកាយសំណើ"
+
+msgid "Unable to register account. See messages below"
+msgstr "មិនអាចចុះឈ្មោះគណនី។ សូមមើលសារដូចខាងក្រោម"
+
+msgid "Unable to remove %s"
+msgstr "មិនអាចយក% s ចេញ"
+
+msgid "Unable to reset password"
+msgstr "មិនអាចកំណត់ឡើងវិញពាក្យសម្ងាត់"
+
+msgid "Unable to reset password. Contact your administrator"
+msgstr "មិនអាចកំណត់ឡើងវិញពាក្យសម្ងាត់។ សូមទាក់ទងអ្នកគ្រប់គ្រងរបស់អ្នក"
+
+msgid "Unable to retrieve password reset email template"
+msgstr "មិនអាចទៅយកពុម្ពអ៊ីមែលប្ដូរពាក្យសម្ងាត់"
+
+msgid "Unable to save draft."
+msgstr "មិនអាចរក្សាទុកសេចក្តីព្រាង។"
+
+msgid "Unable to save file"
+msgstr "មិនអាចរក្សាទុកឯកសារ"
+
+msgid "Unable to select the database"
+msgstr "មិនអាចជ្រើសមូលដ្ឋានទិន្នន័យ"
+
+msgid "Unable to set sorting mode"
+msgstr "មិនអាចកំណត់របៀបតម្រៀប"
+
+msgid "Unable to transfer %s"
+msgstr "មិនអាចផ្ទេរ% s បាន"
+
+msgid "Unable to transfer task"
+msgstr "មិនអាចផ្ទេរភារកិច្ច"
+
+msgid "Unable to transfer ticket"
+msgstr "មិនអាចផ្ទេរសំបុត្រ"
+
+msgid "Unable to unpublish %s. Try editing it."
+msgstr "មិនអាចផ្អាកផ្សាយ% s ។ ព្យាយាមកែវា។"
+
+msgid "Unable to update %s."
+msgstr "មិនអាចធ្វើឱ្យទាន់សម័យ% s ។"
+
+msgid "Unable to update %s. Correct error(s) below and try again."
+msgstr "មិនអាចធ្វើឱ្យទាន់សម័យ% s ។ កំហុសត្រឹមត្រូវ (s) បានខាងក្រោមហើយព្យាយាមម្ដងទៀត។"
+
+msgid "Unable to update account."
+msgstr "មិនអាចធ្វើឱ្យទាន់សម័យគណនី។"
+
+msgid "Unable to update settings."
+msgstr "មិនអាចធ្វើឱ្យទាន់សម័យការកំណត់។"
+
+msgid "Unable to update user account information"
+msgstr "មិនអាចធ្វើឱ្យទាន់សម័យពគណនីរបស់អ្នកប្រើ"
+
+msgid "Unable to upload backdrop image: %s"
+msgstr "មិនអាចផ្ទុករូបភាពផ្ទាំងខាងក្រោយ:% s"
+
+msgid "Unable to upload logo image: %s"
+msgstr "មិនអាចផ្ទុករូបភាពស្លាកសញ្ញា:% s"
+
+msgid "Unable to validate rules as entered"
+msgstr "មិនអាចធ្វើឱ្យមានសុពលភាពច្បាប់ដូចដែលបានបញ្ចូល"
+
+msgid "Unable to write to config file. Permission denied! (#5)"
+msgstr "Error Translated"
+
+msgid "Unassigned"
+msgstr "មិនបានផ្ដល់"
+
+msgid "Unban Email <%s>"
+msgstr "អ៊ីម៉ែល unban &lt;% s បានទេ&gt;"
+
+msgid "Unchanged"
+msgstr "ការផ្លាស់ប្តូរ"
+
+msgid "Underflow or the modes mismatch"
+msgstr "ដំណើរការឬរបៀបមិនត្រូវគ្នា"
+
+msgid "Unexpected control character found"
+msgstr "បានរកឃើញតួអក្សរត្រួតពិនិត្យដែលមិនរំពឹងទុក"
+
+msgid "Unexpected or invalid data received"
+msgstr "ទិន្នន័យដែលមិនបានរំពឹងទុកឬមិនបានទទួល"
+
+msgid "Unformatted"
+msgstr "មិនបានធ្វើទ្រង់ទ្រាយ"
+
+msgid "United States"
+msgstr "សហរដ្ឋអាមេរិក"
+
+msgid "Unknown"
+msgstr "មិនស្គាល់"
+
+msgid "Unknown JSON parsing error"
+msgstr "មិនស្គាល់កំហុសញែក JSON"
+
+msgid "Unknown action"
+msgstr "មិនស្គាល់សកម្មភាព"
+
+msgid "Unknown assignee"
+msgstr "មិនស្គាល់បេសកកម្មតែងតាំង"
+
+msgid "Unknown department"
+msgstr "មិនស្គាល់នាយកដ្ឋាន"
+
+msgid "Unknown error"
+msgstr "មិនស្គាល់កំហុស"
+
+msgid "Unknown object for \"%s\" tag"
+msgstr "វត្ថុមិនស្គាល់សម្រាប់ស្លាក \"%s\" "
+
+msgid "Unknown or invalid"
+msgstr "មិនស្គាល់ឬមិនត្រឹមត្រូវ"
+
+msgid "Unknown or invalid FAQ category"
+msgstr "មិនស្គាល់ឬមិនត្រឹមត្រូវប្រភេទសំណួរគេសួរញឹកញាប់"
+
+msgid "Unknown or invalid file"
+msgstr "ឯកសារដែលមិនស្គាល់ឬមិនត្រឹមត្រូវ"
+
+msgid "Unknown or invalid flag"
+msgstr "ទង់ជាតិមិនស្គាល់ឬមិន"
+
+msgid "Unknown or invalid flag format"
+msgstr "ទ្រង់ទ្រាយទង់ជាតិមិនស្គាល់ឬមិន"
+
+msgid "Unknown or invalid input"
+msgstr "បញ្ចូលមិនស្គាល់ឬមិន"
+
+msgid "Unknown or invalid state"
+msgstr "រដ្ឋមិនស្គាល់ឬមិន"
+
+msgid "Unknown or invalid target"
+msgstr "មិនស្គាល់ឬមិនត្រឹមត្រូវគោលដៅ"
+
+msgid "Unknown or invalid ticket ID."
+msgstr "លេខករណី ឬអ៊ីមែលមិនត្រឹមត្រូវ"
+
+msgid "Unknown organization selected"
+msgstr "អង្គការមិនស្គាល់ដែលបានជ្រើសរើស"
+
+msgid "Unknown status"
+msgstr "មិនស្គាល់ស្ថានភាព"
+
+msgid "Unknown system email"
+msgstr "អ៊ីម៉ែលប្រព័ន្ធមិនស្គាល់"
+
+msgid "Unknown user"
+msgstr "មិនស្គាល់អ្នកប្រើ"
+
+msgid "Unknown user selected"
+msgstr "មិនស្គាល់ប្រើដែលបានជ្រើស"
+
+msgid "Unlock"
+msgstr "ដោះសោ"
+
+msgid "Unsupported data format"
+msgstr "ទ្រង់ទ្រាយទិន្នន័យដែលមិនបានគាំទ្រ"
+
+msgid "Up to date"
+msgstr "រហូតដល់កាលបរិច្ឆេទ"
+
+msgid "Update"
+msgstr "ធ្វើឱ្យទាន់សម័យ"
+
+msgid "Update %s"
+msgstr "ធ្វើឱ្យទាន់សម័យ% s បាន"
+
+msgid "Update API Key"
+msgstr "ធ្វើឱ្យទាន់សម័យកូនសោ API"
+
+msgid "Update Ban Rule"
+msgstr "វិធានលោកបានគីមូធ្វើឱ្យទាន់សម័យ"
+
+msgid "Update Canned Response"
+msgstr "ការលុបចោលធនាគារឆ្លើយតបធ្វើឱ្យទាន់សម័យ"
+
+msgid "Update Category"
+msgstr "ធ្វើឱ្យទាន់សម័យប្រភេទ"
+
+msgid "Update Department"
+msgstr "នាយកដ្ឋានធ្វើឱ្យទាន់សម័យ"
+
+msgid "Update Email Address"
+msgstr "ធ្វើឱ្យទាន់សម័យអាសយដ្ឋានអ៊ីមែល"
+
+msgid "Update FAQ"
+msgstr "ធ្វើឱ្យទាន់សម័យសំណួរគេសួរញឹកញាប់"
+
+msgid "Update Filter"
+msgstr "តម្រងធ្វើឱ្យទាន់សម័យ"
+
+msgid "Update Help Topic"
+msgstr "ធ្វើឱ្យទាន់សម័យជំនួយប្រធានបទ"
+
+msgid "Update Organization"
+msgstr "អង្គការធ្វើឱ្យទាន់សម័យ"
+
+msgid "Update Page"
+msgstr "ទំព័រធ្វើឱ្យទាន់សម័យ"
+
+msgid "Update Role"
+msgstr "តួនាទីធ្វើឱ្យទាន់សម័យ"
+
+msgid "Update SLA Plan"
+msgstr "ធ្វើបច្ចុប្បន្នភាពផែនការសេវាកម្ម"
+
+msgid "Update Team"
+msgstr "ក្រុមធ្វើឱ្យទាន់សម័យ"
+
+msgid "Update Template"
+msgstr "ទំព័រគំរូធ្វើឱ្យទាន់សម័យ"
+
+msgid "Update Ticket #%s"
+msgstr "Error Translated"
+
+msgid "Update User"
+msgstr "ធ្វើឱ្យទាន់សម័យរបស់អ្នកប្រើ"
+
+msgid "Update custom list"
+msgstr "បញ្ជីផ្ទាល់ខ្លួនធ្វើឱ្យទាន់សម័យ"
+
+msgid "Update form section"
+msgstr "ទម្រង់បែបបទធ្វើឱ្យទាន់សម័យផ្នែក"
+
+msgid "Update posted successfully"
+msgstr "ធ្វើឱ្យទាន់សម័យបានបង្ហោះដោយជោគជ័យ"
+
+msgid "Updated"
+msgstr "បានបន្ទាន់សម័យ"
+
+msgid "Updated %s"
+msgstr "បានធ្វើបច្ចុប្បន្នភាព% s បាន"
+
+msgid "Updated by <b>{somebody}</b> {timestamp} — %s"
+msgstr "ធ្វើឱ្យទាន់សម័យដោយ <b>{} {ត្រាពេលវេលារបស់នរណាម្នាក់}</b> -% s បាន"
+
+msgid "Upgrade"
+msgstr "ធ្វើឱ្យប្រសើរឡើង"
+
+msgid "Upgrade Aborted!"
+msgstr "ធ្វើឱ្យប្រសើរឡើងបោះបង់!"
+
+msgid "Upgrade Completed!"
+msgstr "ធ្វើឱ្យប្រសើរឡើងបានបញ្ចប់!"
+
+msgid "Upgrade Failed: Invalid or wrong hash [%s]"
+msgstr "ធ្វើឱ្យប្រសើរឡើងបានបរាជ័យ: សញ្ញាមិនត្រឹមត្រូវឬខុស [% s]"
+
+msgid "Upgrade Now"
+msgstr "ធ្វើឱ្យប្រសើរឡើងឥឡូវនេះ"
+
+msgid "Upgrade Tips"
+msgstr "ជំនួយឱ្យប្រសើរឡើង"
+
+msgid "Upgrade aborted due to errors. Any errors at this stage are fatal."
+msgstr "ធ្វើឱ្យប្រសើរឡើងបានបោះបង់ដោយសារតែកំហុស។ កំហុសណាមួយនៅក្នុងដំណាក់កាលនេះគឺធ្ងន់ធ្ងរបំផុត។"
+
+msgid "Upgrade osTicket to %s"
+msgstr "ធ្វើឱ្យប្រសើរឡើង osTicket ទៅ% s"
+
+msgid "Upgrade to %s"
+msgstr "ធ្វើឱ្យប្រសើរឡើងទៅ% s"
+
+msgid "Upgraded to %s ... post-upgrade checks!"
+msgstr "ធ្វើឱ្យប្រសើរទៅ% s ... ធ្វើឱ្យប្រសើរឡើងការត្រួតពិនិត្យក្រោយ!"
+
+msgid "Upgrader"
+msgstr "ធ្វើឱ្យប្រសើរឡើង"
+
+msgid "Upgrader - %s (task pending)."
+msgstr "ធ្វើឱ្យប្រសើរឡើង -% s បាន (ភារកិច្ចដែលមិនទាន់សម្រេច) ។"
+
+msgid "Upgrader - %s applied"
+msgstr "ធ្វើឱ្យប្រសើរឡើង -% s បានបានអនុវត្ត"
+
+msgid "Upgrader - %s cleanup"
+msgstr "ធ្វើឱ្យប្រសើរឡើង - សម្អាត% s បាន"
+
+msgid "Upgrader Error"
+msgstr "កំហុសក្នុងការធ្វើឱ្យប្រសើរឡើង"
+
+msgid "Upload"
+msgstr "ផ្ទុកឡើង"
+
+msgid "Upload a new backdrop"
+msgstr "ផ្ទុកឡើងស្ថានភាពថ្មី"
+
+msgid "Uploading ..."
+msgstr "ផ្ទុកឡើង ..."
+
+msgid "Use Browser Preference"
+msgstr "ចំណង់ចំណូលចិត្តប្រើប្រាស់កម្មវិធីរុករក"
+
+msgid "Use Default System Email (above)"
+msgstr "ប្រព័ន្ធប្រើលំនាំដើមអ៊ីម៉ែល (ខាងលើ)"
+
+msgid "Use Language Preference"
+msgstr "ប្រើចំណង់ភាសា"
+
+msgid "Use Reply-To Email"
+msgstr "ប្រើការឆ្លើយតបអ៊ីម៉ែល"
+
+msgid "Use a custom backdrop"
+msgstr "ប្រើផ្ទាំងខាងក្រោយផ្ទាល់ខ្លួន"
+
+msgid "Use a custom logo"
+msgstr "ប្រើស្លាកសញ្ញាផ្ទាល់ខ្លួន"
+
+msgid "Use any available backend"
+msgstr "ប្រើកម្មវិធីខាងក្រោយដែលអាចប្រើណាមួយឡើយ"
+
+msgid "Use the columns shown in the table below. To add more fields, visit the Admin Panel -&gt; Manage -&gt; Forms -&gt; %s page to edit the available fields.  Only fields with `variable` defined can be imported."
+msgstr "ប្រើជួរឈរដែលបានបង្ហាញក្នុងតារាងខាងក្រោម។ ដើម្បីបន្ថែមវាលបន្ថែមសូមចូលទៅកាន់ផ្ទាំងគ្រប់គ្រង -"
+
+msgid "Use the columns shown in the table below. To add more properties, use the Properties tab.  Only properties with `variable` defined can be imported."
+msgstr "ប្រើជួរឈរដែលបានបង្ហាញក្នុងតារាងខាងក្រោម។ ដើម្បីបន្ថែមលក្ខណៈសម្បត្តិជាច្រើនទៀត, ប្រើផ្ទាំងលក្ខណៈសម្បត្តិ។ លក្ខណៈសម្បត្តិតែជាមួយនឹង `បានកំណត់ variable` អាចត្រូវបាននាំចូល។"
+
+msgid "Use the following form to test whether your <strong>Outgoing Email</strong> settings are properly established."
+msgstr "<strong>ប្រើទម្រង់ដូចខាងក្រោមដើម្បីសាកល្បងថាតើការកំណត់អ៊ីមែលចេញរបស់អ្នកត្រូវបានបង្កើតឡើងឱ្យបានត្រឹមត្រូវ។</strong>"
+
+msgid "Use the forms below to create or update the information we have on file for your account"
+msgstr "ប្រើទម្រង់ខាងក្រោមដើម្បីបង្កើតឬធ្វើបច្ចុប្បន្នភាពពដែលយើងមាននៅលើឯកសារសម្រាប់គណនីរបស់អ្នក"
+
+msgid "Use the forms below to update the information we have on file for your account"
+msgstr "ប្រើទម្រង់ខាងក្រោមដើម្បីធ្វើឱ្យទាន់សម័យពដែលយើងមាននៅលើឯកសារសម្រាប់គណនីរបស់អ្នក"
+
+msgid "Used for HTML email processing"
+msgstr "ប្រើសម្រាប់ដំណើរការអ៊ីម៉ែលរបស់ HTML"
+
+msgid "Used for email fetching"
+msgstr "ប្រើសម្រាប់នាំយកអ៊ីម៉ែល"
+
+msgid "Used for image manipulation and PDF printing"
+msgstr "ត្រូវបានប្រើសម្រាប់ការរៀបចំរូបភាពនិងការបោះពុម្ពជា PDF"
+
+msgid "Used to detect file types for uploads"
+msgstr "ប្រើដើម្បីរកប្រភេទឯកសារសម្រាប់ឯកសារផ្ទុកឡើង"
+
+msgid "User"
+msgstr "អ្នកប្រើ"
+
+msgid "User Account Login"
+msgstr "គណនីអ្នកប្រើចូល"
+
+msgid "User Data"
+msgstr "ទិន្នន័យអ្នកប្រើ"
+
+msgid "User Directory"
+msgstr "ថតអ្នកប្រើ"
+
+msgid "User Excessive Logins"
+msgstr "ចូលហួសហេតុរបស់អ្នកប្រើ"
+
+msgid "User Information"
+msgstr "ពអ្នកប្រើ"
+
+msgid "User Information Fields"
+msgstr "វាលពរបស់អ្នកប្រើ"
+
+msgid "User Preferences"
+msgstr "ចំណង់ចំណូលចិត្តរបស់អ្នកប្រើ"
+
+msgid "User Settings and Options"
+msgstr "ការកំណត់អ្នកប្រើនិងជម្រើស"
+
+msgid "User already belongs to this organization!"
+msgstr "អ្នកប្រើដែលជាកម្មសិទ្ធិរបស់អង្គការនេះរួចទៅហើយ!"
+
+msgid "User already registered"
+msgstr "អ្នកប្រើដែលបានចុះឈ្មោះរួចហើយ"
+
+msgid "User cannot change password"
+msgstr "អ្នកប្រើមិនអាចផ្លាស់ប្តូរពាក្យសម្ងាត់"
+
+msgid "User login"
+msgstr "ចូលរបស់អ្នកប្រើ"
+
+msgid "User logout"
+msgstr "ចេញរបស់អ្នកប្រើ"
+
+msgid "User posting the message"
+msgstr "អ្នកប្រើដែលបានប្រកាសសារបាន"
+
+msgid "Username"
+msgstr "Username"
+
+msgid "Username already in use"
+msgstr "ឈ្មោះអ្នកប្រើរួចទៅហើយនៅក្នុងការប្រើប្រាស់"
+
+msgid "Username contains invalid characters"
+msgstr "ឈ្មោះអ្នកប្រើមានតួអក្សរមិនត្រឹមត្រូវ"
+
+msgid "Username is required"
+msgstr "ឈ្មោះអ្នកប្រើគឺត្រូវបានទាមទារ"
+
+msgid "Username must have at least two (2) characters"
+msgstr "ឈ្មោះអ្នកប្រើត្រូវតែមានយ៉ាងហោចណាស់ពីរ (2) តួអក្សរ"
+
+msgid "Username required"
+msgstr "ឈ្មោះអ្នកប្រើដែលបានទាមទារ"
+
+msgid "Users"
+msgstr "អ្នកប្រើ"
+
+msgid "Users Settings"
+msgstr "ការកំណត់អ្នកប្រើ"
+
+msgid "Users can always sign in with their email address"
+msgstr "អ្នកប្រើប្រាស់តែងតែអាចចូលដោយប្រើអាសយដ្ឋានអ៊ីម៉ែលរបស់ខ្លួន"
+
+msgid "Users cannot upload more than this many files."
+msgstr "អ្នកប្រើដែលមិនអាចផ្ទុកឡើងឯកសារជាច្រើនបានច្រើនជាងនេះ។"
+
+msgid "Using WS_FTP this would be right hand clicking on the file, selecting chmod, and then giving all permissions to the file."
+msgstr "ដោយប្រើ WS_FTP នេះនឹងត្រូវបានចុចកណ្ដុរខាងស្ដាំដៃលើឯកសារជ្រើស chmod, ហើយបន្ទាប់មកការផ្តល់សិទ្ធិទាំងអស់ទៅឯកសារ។"
+
+msgid "Using WS_FTP this would be right hand clicking on the file, selecting chmod, and then remove write access"
+msgstr "ដោយប្រើ WS_FTP នេះនឹងមានការចុចកណ្ដុរខាងស្ដាំដៃលើឯកសារជ្រើស chmod, ហើយបន្ទាប់មកយកសិទ្ធិសរសេរ"
+
+msgid "Valid API key required"
+msgstr "API ដែលបានតម្រូវសោដែលត្រឹមត្រូវ"
+
+msgid "Valid CSRF Token Required"
+msgstr "សុពលភាព CSRF Token ដែលត្រូវការ"
+
+msgid "Valid IP is required"
+msgstr "IP ត្រឹមត្រូវគឺត្រូវបានទាមទារ"
+
+msgid "Valid email address and ticket number required"
+msgstr "ទាមទារ អាសយដ្ឋានអ៊ីម៉ែលត្រឹមត្រូវ valid email និងលេខករណី ticket number"
+
+msgid "Valid email address is required"
+msgstr "អាសយដ្ឋានអ៊ីម៉ែលត្រឹមត្រូវគឺត្រូវបានទាមទារ"
+
+msgid "Valid email is required"
+msgstr "អ៊ីម៉ែលត្រឹមត្រូវគឺត្រូវបានទាមទារ"
+
+msgid "Valid email required"
+msgstr "អ៊ីម៉ែលត្រឹមត្រូវទាមទារឱ្យ"
+
+msgid "Valid email required for the match type"
+msgstr "អ៊ីម៉ែលត្រឹមត្រូវទាមទារសម្រាប់ប្រភេទការប្រកួតនេះ"
+
+msgid "Valid folder required"
+msgstr "ថតត្រឹមត្រូវបានទាមទារ"
+
+msgid "Valid password reset window required"
+msgstr "បង្អួចកំណត់ឡើងវិញពាក្យសម្ងាត់ត្រឹមត្រូវដែលបានទាមទារ"
+
+msgid "Valid phone number is required"
+msgstr "លេខទូរស័ព្ទដែលមានសុពលភាពគឺត្រូវបានទាមទារ"
+
+msgid "Valid recipient email address required"
+msgstr "អាសយដ្ឋានអ៊ីម៉ែលអ្នកទទួលត្រឹមត្រូវដែលបានទាមទារ"
+
+msgid "Valid regular expression"
+msgstr "កន្សោមធម្មតាដែលមានសុពលភាព"
+
+msgid "Valid username or email address is required"
+msgstr "ទាមទារ ឈ្មោះអ្នកប្រើត្រឹមត្រូវ ឬអាសយដ្ឋានអ៊ីមែលដែលត្រឹមត្រូវ"
+
+msgid "Validation Error"
+msgstr "កំហុសក្នុងការធ្វើឱ្យមានសុពលភាព"
+
+msgid "Validator"
+msgstr "សុពលភាព"
+
+msgid "Value"
+msgstr "តម្លៃ"
+
+msgid "Value already in use"
+msgstr "តម្លៃរួចទៅហើយក្នុងការប្រើប្រាស់"
+
+msgid "Value and Abbreviation"
+msgstr "តម្លៃនិងអក្សរកាត់"
+
+msgid "Value does not match required pattern"
+msgstr "តម្លៃមិនផ្គូផ្គងលំនាំដែលបានទាមទារ"
+
+msgid "Value required"
+msgstr "តម្លៃដែលបានទាមទារ"
+
+msgid "Variable"
+msgstr "អថេរ"
+
+msgid "Variable name is required for required fields"
+msgstr "ឈ្មោះអថេរត្រូវបានទាមទារសម្រាប់វាលដែលបានទាមទារ"
+
+msgid "Verified"
+msgstr "បានផ្ទៀងផ្ទាត់"
+
+msgid "Verified by %s"
+msgstr "បានផ្ទៀងផ្ទាត់ដោយ% s"
+
+msgid "Verify Email Addresses"
+msgstr "ផ្ទៀងផ្ទាត់អាសយដ្ឋានអ៊ីមែល"
+
+msgid "Verify email address domain"
+msgstr "ផ្ទៀងផ្ទាត់ដែនអាសយដ្ឋានអ៊ីម៉ែល"
+
+msgid "Version"
+msgstr "កំណែ"
+
+msgid "View"
+msgstr "មើល"
+
+msgid "View Task"
+msgstr "មើលភារកិច្ច"
+
+msgid "View Ticket"
+msgstr "មើលសំបុត្រ"
+
+msgid "View Ticket Thread"
+msgstr "ខ្សែស្រឡាយមើលសំបុត្រ"
+
+msgid "View ticket status"
+msgstr "ស្ថានភាពមើលសំបុត្រ"
+
+msgid "Viewing"
+msgstr "ការមើល"
+
+msgid "Visibility"
+msgstr "ភាពមើលឃើញ"
+
+msgid "Visible"
+msgstr "ដែលអាចមើលឃើញ"
+
+msgid "WARN"
+msgstr "ព្រមាន"
+
+msgid "Warnings"
+msgstr "ការព្រមាន"
+
+msgid "We are delighted you have chosen osTicket for your customer support ticketing system!"
+msgstr "យើងកំពុងរីករាយយ៉ាងខ្លាំងដែលអ្នកបានជ្រើសសម្រាប់ការគាំទ្ររបស់អតិថិជន osTicket ប្រព័ន្ធលក់សំបុត្ររបស់អ្នក!"
+
+msgid "We can help. Feel free to %1$s contact us %2$s for professional help."
+msgstr "យើងអាចជួយបាន។ មានអារម្មណ៍ដោយឥតគិតថ្លៃដើម្បី% 1 $ s ទាក់ទងមកយើង% 2 $ s សម្រាប់ជំនួយដែលមានជំនាញវិជ្ជាជីវៈ។"
+
+msgid "We have a problem - another installation with same table prefix exists!"
+msgstr "យើងមានបញ្ហា - ការដំឡើងមួយផ្សេងទៀតជាមួយបុព្វបទតារាងដូចគ្នា!"
+
+msgid "We have a problem ... wait a sec."
+msgstr "យើងមានបញ្ហាមួយ ... រង់ចាំមួយវិនាទី។"
+
+msgid "We highly recommend that you follow the steps below."
+msgstr "យើងសូមផ្តល់អនុសាសន៍យ៉ាងខ្ពស់ថាអ្នកធ្វើតាមជំហានខាងក្រោម។"
+
+msgid "We provide %1$s professional upgrade services %2$s and commercial support."
+msgstr "យើងបានធ្វើឱ្យប្រសើរឡើងដែលមានជំនាញវិជ្ជាជីវៈការផ្តល់សេវាកម្ម% 1 $ s% 2 $ s និងការគាំទ្រពាណិជ្ជកម្ម។"
+
+msgid "We provide <u>professional installation services</u> and commercial support with guaranteed response times, and access to the core development team."
+msgstr "<u>យើងផ្តល់ជូននូវសេវាកម្មដែលមានជំនាញវិជ្ជាជីវៈការដំឡើងនិងការគាំទ្រពាណិជ្ជកម្មជាមួយការឆ្លើយតបដងបានធានានិងការចូលទៅកាន់ការអភិវឌ្ឍក្រុមស្នូល។</u>"
+
+msgid "We provide <u>professional installation services</u> and commercial support."
+msgstr "<u>យើងផ្តល់ជូននូវសេវាការដំឡើងដែលមានជំនាញវិជ្ជាជីវៈនិងការគាំទ្រពាណិជ្ជកម្ម។</u>"
+
+msgid "We take user feedback seriously and we're dedicated to making changes based on your input."
+msgstr "យើងទទួលយកមតិអ្នកប្រើយ៉ាងខ្លាំងហើយយើងមានការផ្លាស់ប្តូរឧទ្ទិសទៅដោយផ្អែកលើការបញ្ចូលរបស់អ្នក។"
+
+msgid "We're done!"
+msgstr "យើងកំពុងធ្វើរួច!"
+
+msgid "We've just sent you an email to the address you entered. Please follow the link in the email to confirm your account and gain access to your tickets."
+msgstr "យើងបានគ្រាន់តែជាការផ្ញើអ៊ីមែលទៅអាសយដ្ឋានដែលអ្នកបានបញ្ចូល។ សូមទៅតាមតំណក្នុងអ៊ីមែលនេះដើម្បីបញ្ជាក់គណនីរបស់អ្នកនិងទទួលបាននូវការចូលដំណើរការទៅសំបុត្ររបស់អ្នក។"
+
+msgid "Web"
+msgstr "បណ្ដាញ"
+
+msgid "Web Forms"
+msgstr "សំណុំបែបបទបណ្តាញ"
+
+msgid "Web Server Software"
+msgstr "កម្មវិធីម៉ាស៊ីនបម្រើបណ្ដាញ"
+
+msgid "Weekdays"
+msgstr "ថ្ងៃធ្វើការ"
+
+msgid "Welcome to the Support Center"
+msgstr "សូមស្វាគមន៍មកកាន់ Support Center"
+
+msgid "Welcome, %s."
+msgstr "សូមស្វាគមន៍% s ។"
+
+msgid "What to do?"
+msgstr "អ្វី​ដែល​ត្រូវធ្វើ?"
+
+msgid "What's Next?"
+msgstr "មាន​អ្វី​បន្ទាប់?"
+
+msgid "Whoops. Perhaps you meant to send some CSV records"
+msgstr "អូយ។ ប្រហែលជាអ្នកបានន័យដើម្បីផ្ញើកំណត់ត្រាជា CSV មួយចំនួន"
+
+msgid "Widget"
+msgstr "ធាតុក្រាហ្វិក"
+
+msgid "Widget not defined for this field"
+msgstr "ធាតុក្រាហ្វិកមិនត្រូវបានកំណត់សម្រាប់វាលនេះ"
+
+msgid "Width"
+msgstr "ទទឹង"
+
+msgid "Windows PowerShell"
+msgstr "ប្រព័ន្ធប្រតិបត្តិការ Windows PowerShell"
+
+msgid "Would you also like to remove data currently entered for this field? <em> If you opt not to remove the data now, you will have the option to delete the the data when editing it.</em>"
+msgstr "តើអ្នកចង់យកទិន្នន័យបច្ចុប្បន្នបានបញ្ចូលសម្រាប់វាលនេះឬ? <em>ប្រសិនបើអ្នកបានជ្រើសរើសមិនឱ្យយកទិន្នន័យឥឡូវនេះ, អ្នកនឹងមានជម្រើសដើម្បីលុបទិន្នន័យនៅពេលកែសម្រួលវា។</em>"
+
+msgid "Write access required to continue"
+msgstr "ការចូលដំណើរការសរសេរត្រូវបានទាមទារដើម្បីបន្ត"
+
+msgid "XML API"
+msgstr "ការ API XML មាន"
+
+msgid "XML error: %1$s at line %2$d:%3$d"
+msgstr "កំហុសឯកសារ XML:% 1 $ s បាននៅបន្ទាត់% 2 $ d:% 3 $ d"
+
+msgid "XML extension not supported"
+msgstr "XML ដែលមិនត្រូវបានគាំទ្រផ្នែកបន្ថែម"
+
+msgid "Yes"
+msgstr "បាទ"
+
+msgid "Yes, Delete"
+msgstr "បាទ, លុប"
+
+msgid "Yes, Delete User"
+msgstr "បាទ, លុបអ្នកប្រើ"
+
+msgid "Yes, Do it!"
+msgstr "បាទតើវា!"
+
+msgid "You are about to delete %s fields."
+msgstr "អ្នករៀបនឹងលុប% s វាល។"
+
+msgid "You are trying to upload too many files"
+msgstr "អ្នកកំពុងតែព្យាយាមផ្ទុកឡើងឯកសារច្រើនពេក"
+
+msgid "You can not disable/delete yourself - you could be the only admin!"
+msgstr "អ្នកមិនអាចបិទ / លុបដោយខ្លួនឯង - អ្នកអាចក្លាយជាអ្នកគ្រប់គ្រងតែប៉ុណ្ណោះ!"
+
+msgid "You can now go to %s to enable the system and explore the new features. For complete and up-to-date release notes see the %s"
+msgstr "ឥឡូវអ្នកអាចចូលទៅកាន់% s ដើម្បីអនុញ្ញាតប្រព័ន្ធនេះនិងស្វែងរកលក្ខណៈពិសេសថ្មី។ ចំពោះពេញលេញនិងឡើងទៅកាលបរិច្ឆេទចេញផ្សាយឃើញ% s"
+
+msgid "You can now log in to %1$s Admin Panel %2$s with the username and password you created during the install process. After a successful log in, you can proceed with post-install setup."
+msgstr "ឥឡូវអ្នកអាចចូលទៅ% 1 $ s ផ្ទាំងគ្រប់គ្រង% 2 $ s ជាមួយឈ្មោះអ្នកប្រើនិងពាក្យសម្ងាត់ដែលអ្នកបានបង្កើតក្នុងអំឡុងពេលដំណើរការដំឡើង។ បន្ទាប់ពីទទួលបានជោគជ័យចូលក្នុង, អ្នកអាចបន្តជាមួយនឹងការដំឡើងក្រោយការដំឡើង។"
+
+msgid "You can use osTicket without these, but you may not be able to use all features."
+msgstr "អ្នកអាចប្រើ osTicket ដោយគ្មានការទាំងនេះប៉ុន្តែអ្នកអាចនឹងមិនអាចប្រើលក្ខណៈពិសេសទាំងអស់។"
+
+msgid "You cannot delete a user with tickets!"
+msgstr "អ្នកមិនអាចលុបអ្នកប្រើដែលមានការលក់សំបុត្រមួយ!"
+
+msgid "You cannot disable/delete a default department. Select a new default department and try again."
+msgstr "អ្នកមិនអាចបិទ / លុបនាយកដ្ឋានលំនាំដើម។ ជ្រើសនាយកដ្ឋានលំនាំដើមថ្មីនិងព្យាយាមម្ដងទៀត។"
+
+msgid "You do not have permission %s"
+msgstr "អ្នកមិនមានសិទ្ធិក្នុង% s"
+
+msgid "You do not have permission to %s tasks"
+msgstr "អ្នកមិនមានសិទ្ធិដើម្បីភារកិច្ច% s បាន"
+
+msgid "You do not have permission to create users."
+msgstr "អ្នកមិនមានសិទ្ធិក្នុងការបង្កើតអ្នកប្រើប្រាស់។"
+
+msgid "You do not have permission to delete a user with tickets!"
+msgstr "អ្នកមិនមានសិទ្ធិដើម្បីលុបអ្នកប្រើដែលមានការលក់សំបុត្រមួយ!"
+
+msgid "You don't have a signature"
+msgstr "អ្នកមិនមានហត្ថលេខា"
+
+msgid "You have made changes that you need to save."
+msgstr "អ្នកបានធ្វើការផ្លាស់ប្តូរដែលអ្នកត្រូវការដើម្បីរក្សាទុក។"
+
+msgid "You must select action to perform"
+msgstr "អ្នកត្រូវតែជ្រើសសកម្មភាពដើម្បីអនុវត្ត"
+
+msgid "You must select at least %s to process."
+msgstr "អ្នកត្រូវតែជ្រើសយ៉ាងហោចណាស់% s ដើម្បីដំណើរការ។"
+
+msgid "You must select at least %s."
+msgstr "អ្នកត្រូវតែជ្រើសយ៉ាងហោចណាស់% s ។"
+
+msgid "You must select template"
+msgstr "អ្នកត្រូវតែជ្រើសពុម្ព"
+
+msgid "You must set at least one rule."
+msgstr "អ្នកត្រូវតែកំណត់ច្បាប់យ៉ាងហោចណាស់មួយ។"
+
+msgid "You no longer have access to #%s."
+msgstr "Error Translated"
+
+msgid "You sure?"
+msgstr "អ្នក​ប្រាកដ?"
+
+msgid "You've confirmed your email address and successfully activated your account.  You may proceed to check on previously opened tickets or open a new ticket."
+msgstr "អ្នកបានបញ្ជាក់អាសយដ្ឋានអ៊ីមែលរបស់អ្នកហើយធ្វើឱ្យសកម្មគណនីរបស់អ្នកដោយជោគជ័យ។ អ្នកអាចបន្តពិនិត្យមើលទៅលើការលក់សំបុត្របានបើកមុនឬបើកសំបុត្រថ្មី។"
+
+msgid "You've reached maximum failed login attempts allowed."
+msgstr "អ្នកបានឈានដល់ការបរាជ័យក្នុងការព្យាយាមចូលអតិបរមាដែលត្រូវបានអនុញ្ញាត។"
+
+msgid "You've reached the maximum open tickets allowed."
+msgstr "អ្នកបានឈានដល់ការលក់សំបុត្របើកចំហអតិបរមាដែលបានអនុញ្ញាត។"
+
+msgid "Your Staff Control Panel"
+msgstr "ផ្ទាំងការត្រួតពិនិត្យបុគ្គលិករបស់អ្នក"
+
+msgid "Your browser is not supported"
+msgstr "កម្មវិធីរុករករបស់អ្នកមិនត្រូវបានគាំទ្រ"
+
+msgid "Your friendly support center"
+msgstr "កណ្តាលការគាំទ្រជាមិត្តរបស់អ្នក"
+
+msgid "Your lock is expiring soon."
+msgstr "ចាក់សោរបស់អ្នកត្រូវបានផុតកំណត់ឆាប់។"
+
+msgid "Your osTicket URL"
+msgstr "URL ដែល osTicket របស់អ្នក"
+
+msgid "Your osTicket installation has been completed successfully. Your next step is to fully configure your new support ticket system for use, but before you get to it please take a minute to cleanup."
+msgstr "ការដំឡើង osTicket របស់អ្នកត្រូវបានបញ្ចប់ដោយជោគជ័យ។ ជំហានបន្ទាប់របស់អ្នកគឺដើម្បីកំណត់រចនាសម្ព័ន្ធឱ្យបានពេញលេញប្រព័ន្ធថ្មីរបស់អ្នកលក់សំបុត្រការគាំទ្រសម្រាប់ការប្រើប្រាស់នោះទេប៉ុន្តែមុនពេលដែលអ្នកទទួលបានទៅវាសូមចំណាយពេលបន្តិចដើម្បីសម្អាត។"
+
+msgid "Your primary administrator account - you can add more users later."
+msgstr "គណនីអ្នកគ្រប់គ្រងចម្បងរបស់អ្នក - អ្នកអាចបន្ថែមអ្នកប្រើប្រាស់ជាច្រើនទៀតនៅពេលក្រោយ។"
+
+msgid "Your query did not match any records"
+msgstr "សំណួររបស់អ្នកមិនផ្គូផ្គងនឹងកំណត់ត្រាណាមួយឡើយ"
+
+msgid "a SLA plan"
+msgstr "ផែនការសេវាកម្ម"
+
+msgid "a plugin"
+msgstr "កម្មវិធីជំនួយ"
+
+msgid "a template set"
+msgstr "សំណុំពុម្ពមួយ"
+
+msgid "a year ago"
+msgstr "មួយ​ឆ្នាំមុន"
+
+msgid "about a minute ago"
+msgstr "ប្រហែលមួយនាទីមុន"
+
+msgid "about a month ago"
+msgstr "ប្រហែលមួយខែមុន"
+
+msgid "about an hour ago"
+msgstr "ប្រហែល​មួយ​ម៉ោង​មុន"
+
+msgid "added <strong>%1$s</strong>"
+msgstr "<strong>បានបន្ថែម% 1 $ s</strong>"
+
+msgid "added <strong>%1$s</strong> and removed <strong>%2$s</strong>"
+msgstr "<strong>បានបន្ថែម% 1 $ s</strong> <strong>និងបានយកចេញ% 2 $ s</strong>"
+
+msgid "advanced"
+msgstr "កម្រិតខ្ពស់"
+
+msgid "after"
+msgstr "បន្ទាប់ពី"
+
+msgid "agent"
+msgid_plural "agents"
+msgstr[0] "ភ្នាក់ងារ"
+
+msgid "an API key"
+msgstr "គន្លឹះ API"
+
+msgid "assign"
+msgstr "ផ្ដល់"
+
+msgid "assigned"
+msgstr "ដែលបានផ្ដល់"
+
+msgid "auto claim"
+msgstr "ពាក្យបណ្តឹងរថយន្ត"
+
+msgid "ban list"
+msgstr "បញ្ជីហាមឃាត់"
+
+msgid "ban rule"
+msgstr "ក្បួនហាមឃាត់"
+
+msgid "before"
+msgstr "មុន"
+
+msgid "between"
+msgstr "រវាង"
+
+msgid "canned response"
+msgstr "ជាការឆ្លើយតបបានលុបចោល"
+
+msgid "case-insensitive comparison"
+msgstr "ប្រៀបធៀបករណីអាក្រក់"
+
+msgid "changed from <strong>%1$s</strong> to <strong>%2$s</strong>"
+msgstr "<strong>ផ្លាស់ប្ដូរពី% 1 $ <strong>s%</strong></strong> <strong>2 $ s</strong>"
+
+msgid "changed to <strong>%1$s</strong>"
+msgstr "<strong>ផ្លាស់ប្តូរទៅ% 1 $ s</strong>"
+
+msgid "checked"
+msgstr "គូសធីក"
+
+msgid "claimed"
+msgstr "បានអះអាងថា"
+
+msgid "clear"
+msgstr "ច្បាស់ណាស់"
+
+msgid "contains"
+msgstr "មាន"
+
+msgid "cron.php only supports local cron calls - use http -> api/tasks/cron"
+msgstr "cron.php គាំទ្រតែការហៅទូរស័ព្ទ cron ក្នុងស្រុក - ប្រើ http -&gt; API / ភារកិច្ច / cron"
+
+msgid "current"
+msgstr "នាពេលបច្ចុប្បន្ន"
+
+msgid "custom form"
+msgstr "ទម្រង់បែបបទផ្ទាល់ខ្លួន"
+
+msgid "custom list"
+msgid_plural "custom lists"
+msgstr[0] "បញ្ជីផ្ទាល់ខ្លួន"
+
+msgid "custom list items"
+msgstr "ធាតុបញ្ជីផ្ទាល់ខ្លួន"
+
+msgid "delete"
+msgstr "លុប"
+
+msgid "deleted sucessfully"
+msgstr "លុបជោគជ័យ"
+
+msgid "department"
+msgid_plural "departments"
+msgstr[0] "នាយកដ្ឋាន"
+
+msgid "does not have a value"
+msgstr "មិនមានតម្លៃមួយ"
+
+msgid "does not include"
+msgstr "មិនបានរួមបញ្ចូល"
+
+msgid "e.g."
+msgstr "ឧទាហរណ៍"
+
+msgid "e.g. 051243"
+msgstr "ឧ 051243"
+
+msgid "e.g. John Doe, john.doe@osticket.com"
+msgstr "ឧ John Doe, john.doe@osticket.com"
+
+msgid "e.g. My Location, MY"
+msgstr "ឧទីតាំងខ្ញុំ, ខ្ញុំ"
+
+msgid "e.g. john.doe@osticket.com"
+msgstr "ឧ john.doe@osticket.com"
+
+msgid "e.g. me@mycompany.com"
+msgstr "ឧ me@mycompany.com"
+
+msgid "email"
+msgid_plural "emails"
+msgstr[0] "អ៊ីម៉ែល"
+
+msgid "email message to send."
+msgstr "សារអ៊ីម៉ែលដើម្បីផ្ញើ។"
+
+msgid "enable here"
+msgstr "អនុញ្ញាតឱ្យមាននៅទីនេះ"
+
+msgid "end user"
+msgid_plural "end users"
+msgstr[0] "អ្នកប្រើប្រាស់​ចុងក្រោយ"
+
+msgid "end user account"
+msgstr "គណនីអ្នកប្រើចុង"
+
+msgid "external ID"
+msgstr "លេខសម្គាល់ខាងក្រៅ"
+
+msgid "failed login attempt(s) allowed before a lock-out is enforced"
+msgstr "ប៉ុនប៉ងចូលបានបរាជ័យ (s) បានអនុញ្ញាតឱ្យមុនពេលចាក់សោចេញត្រូវបានអនុវត្ត"
+
+msgid "fields available where this form is used"
+msgstr "វាលដែលអាចប្រើបានដែលជាកន្លែងដែលទម្រង់បែបបទនេះត្រូវបានគេប្រើ"
+
+msgid "filter"
+msgid_plural "filters"
+msgstr[0] "តម្រង"
+
+msgid "form"
+msgid_plural "forms"
+msgstr[0] "ទម្រង់បែបបទ"
+
+msgid "has a value"
+msgstr "មានតម្លៃ"
+
+msgid "help topic"
+msgid_plural "help topics"
+msgstr[0] "ប្រធានបទជំនួយ"
+
+msgid "if public"
+msgstr "បើសិនជាសាធារណៈ"
+
+msgid "if set"
+msgstr "ប្រសិនបើបានកំណត់"
+
+msgid "in %d days"
+msgstr "នៅក្នុង% d ថ្ងៃ"
+
+msgid "in %d hours"
+msgstr "នៅក្នុង% d ម៉ោង"
+
+msgid "in %d minutes"
+msgstr "នៅក្នុង% d នាទី"
+
+msgid "in %d months"
+msgstr "ក្នុងរយៈ% d ខែ"
+
+msgid "in %d seconds"
+msgstr "ក្នុង% d វិនាទី"
+
+msgid "in %d years"
+msgstr "ក្នុងរយៈ% d ឆ្នាំ"
+
+msgid "in a year"
+msgstr "ក្នុងមួយឆ្នាំ"
+
+msgid "in about a minute"
+msgstr "ប្រហែលជាមួយនាទី"
+
+msgid "in about a month"
+msgstr "នៅប្រហែលមួយខែ"
+
+msgid "in about an hour"
+msgstr "នៅប្រហែលមួយម៉ោង"
+
+msgid "in hours"
+msgstr "ក្នុងម៉ោង"
+
+msgid "in the last n days"
+msgstr "នៅ n ថ្ងៃចុងក្រោយនេះ"
+
+msgid "in the next n days"
+msgstr "នៅ n ថ្ងៃបន្ទាប់"
+
+msgid "includes"
+msgstr "រួមបញ្ចូល"
+
+msgid "internal ID"
+msgstr "លេខសម្គាល់ផ្ទៃក្នុង"
+
+msgid "is"
+msgstr "គឺ"
+
+msgid "is not"
+msgstr "មិន​មែន"
+
+msgid "john.doe@osticket.com"
+msgstr "john.doe@osticket.com"
+
+msgid "just now"
+msgstr "គ្រាន់តែឥឡូវនេះ"
+
+msgid "list item"
+msgid_plural "list items"
+msgstr[0] "ធាតុបញ្ជី"
+
+msgid "log entry"
+msgstr "កំណត់ហេតុធាតុ"
+
+msgid "matches"
+msgstr "ការប្រកួត"
+
+msgid "message template"
+msgstr "ពុម្ពសារ"
+
+msgid "minutes"
+msgstr "នាទី"
+
+msgid "minutes locked out"
+msgstr "នាទីចាក់សោរជាប់"
+
+msgid "missing!"
+msgstr "បាត់ខ្លួន!"
+
+msgid "module loaded"
+msgstr "ម៉ូឌុលផ្ទុក"
+
+msgid "never"
+msgstr "មិនដែល"
+
+msgid "next"
+msgstr "បន្ទាប់ទៀត"
+
+msgid "not on"
+msgstr "មិនមែននៅលើ"
+
+msgid "now"
+msgstr "ឥឡូវ​នេះ"
+
+msgid "on"
+msgstr "នៅលើ"
+
+msgid "one API key"
+msgstr "សំខាន់មួយរបស់ API"
+
+msgid "one SLA plan"
+msgstr "មួយផែនសេវាកម្ម"
+
+msgid "one agent"
+msgstr "ភ្នាក់ងារមួយ"
+
+msgid "one canned response"
+msgstr "ការឆ្លើយតបលុបចោលមួយ"
+
+msgid "one category"
+msgstr "ប្រភេទមួយ"
+
+msgid "one custom form"
+msgstr "ទម្រង់បែបបទផ្ទាល់ខ្លួនមួយ"
+
+msgid "one custom list"
+msgstr "បញ្ជីផ្ទាល់ខ្លួនមួយ"
+
+msgid "one department"
+msgstr "នាយកដ្ឋានមួយ"
+
+msgid "one email"
+msgstr "អ៊ីម៉ែលមួយ"
+
+msgid "one end user"
+msgstr "អ្នកប្រើចុងម្ខាង"
+
+msgid "one help topic"
+msgstr "ប្រធានបទជំនួយមួយ"
+
+msgid "one log entry"
+msgstr "ធាតុកំណត់ហេតុមួយ"
+
+msgid "one organization"
+msgstr "អង្គការមួយ"
+
+msgid "one plugin"
+msgstr "កម្មវិធីជំនួយមួយ"
+
+msgid "one role"
+msgstr "តួនាទីមួយ"
+
+msgid "one site page"
+msgstr "ទំព័រវែបសាយមួយ"
+
+msgid "one task"
+msgstr "ភារកិច្ចមួយ"
+
+msgid "one team"
+msgstr "ក្រុមមួយ"
+
+msgid "one template set"
+msgstr "សំណុំពុម្ពមួយ"
+
+msgid "one ticket"
+msgstr "សំបុត្រមួយ"
+
+msgid "one ticket filter"
+msgstr "តម្រងសំបុត្រមួយ"
+
+msgid "or %s register for an account %s for the best experience on our help desk."
+msgstr "ឬចុះឈ្មោះ% s បានសម្រាប់គណនី% s សម្រាប់បទពិសោធល្អបំផុតនៅលើតុជំនួយរបស់យើង។"
+
+msgid "or %s register for an account %s to access all your tickets."
+msgstr "ឬចុះឈ្មោះ% s បានសម្រាប់គណនី% s ដើម្បីចូលដំណើរការសំបុត្ររបស់អ្នកទាំងអស់។"
+
+msgid "organizations"
+msgstr "អង្គការ"
+
+msgid "osTicket %s"
+msgstr "osTicket% s បាន"
+
+msgid "osTicket :: Admin Control Panel"
+msgstr "osTicket :: បន្ទះបញ្ជាអ្នកគ្រប់គ្រង"
+
+msgid "osTicket :: Staff Control Panel"
+msgstr "osTicket បុគ្គលិកផ្ទាំងបញ្ជាការ ::"
+
+msgid "osTicket Alerts"
+msgstr "osTicket ជូនដំណឹង"
+
+msgid "osTicket Basic Installation"
+msgstr "ការដំឡើង osTicket មូលដ្ឋាន"
+
+msgid "osTicket Forums"
+msgstr "វេទិកា osTicket"
+
+msgid "osTicket Installer"
+msgstr "osTicket កម្មវិធីដំឡើង"
+
+msgid "osTicket Team."
+msgstr "ក្រុម osTicket ។"
+
+msgid "osTicket Upgrader"
+msgstr "osTicket ធ្វើឱ្យប្រសើរឡើង"
+
+msgid "osTicket Version"
+msgstr "osTicket កំណែ"
+
+msgid "osTicket installation has been completed successfully."
+msgstr "ការដំឡើង osTicket ត្រូវបានបញ្ចប់ដោយជោគជ័យ។"
+
+msgid "osTicket installer requires ability to write to the configuration file %s"
+msgstr "កម្មវិធីដំឡើង osTicket តម្រូវឱ្យមានសមត្ថភាពក្នុងការសរសេរទៅឯកសារកំណត់រចនាសម្ព័ន្ធ% s បាន"
+
+msgid "osTicket installer requires ability to write to the configuration file, <b>include/ost-config.php</b>. A template copy is located in the include directory (<b>include/ost-sampleconfig.php</b>)."
+msgstr "កម្មវិធីដំឡើង osTicket <b>តម្រូវឱ្យមានសមត្ថភាពក្នុងការសរសេរទៅឯកសារកំណត់រចនាសម្ព័ន្ធរួមមាន /-config.php ភាពយន្ត។</b> ច្បាប់ចម្លងពុម្ពមួយមានទីតាំងស្ថិតនៅក្នុងនោះរួមបញ្ចូលទាំងថត <b>(រួមបញ្ចូលទាំង /-sampleconfig.php ភាពយន្ត)</b> ។"
+
+msgid "osTicket is already installed?"
+msgstr "osTicket ត្រូវបានដំឡើងរួចទៅហើយ?"
+
+msgid "osTicket is having trouble fetching emails from the following mail account"
+msgstr "osTicket កំពុងមានបញ្ហាក្នុងការទៅប្រមូលយកអ៊ីម៉ែលពីគណនីអ៊ីម៉ែលដូចខាងក្រោម"
+
+msgid "osTicket requires MySQL %s or later!"
+msgstr "osTicket តម្រូវឱ្យកម្មវិធី MySQL% s បានឬនៅពេលក្រោយ!"
+
+msgid "osTicket requires table prefix in order to avoid possible table conflicts in a shared database."
+msgstr "osTicket តម្រូវឱ្យបុព្វបទតារាងក្នុងគោលបំណងដើម្បីជៀសវាងជម្លោះតុដែលអាចធ្វើបាននៅក្នុងមូលដ្ឋានទិន្នន័យរួមមួយ។"
+
+msgid "osTicket's base url (FQDN)"
+msgstr "url មូលដ្ឋាន osTicket របស់ (FQDN)"
+
+msgid "per end user"
+msgstr "ដោយចុងបញ្ចប់អ្នកប្រើ"
+
+msgid "per page."
+msgstr "ក្នុងមួយទំព័រ។"
+
+msgid "period"
+msgstr "រយៈពេល"
+
+msgid "pipe.php only supports local piping - use http -> api/tickets.email"
+msgstr "pipe.php គាំទ្រតែបំពង់ក្នុងស្រុក - ប្រើ HTTP -&gt; API / tickets.email"
+
+msgid "plugin"
+msgid_plural "plugins"
+msgstr[0] "កម្មវិធីជំនួយ"
+
+msgid "premade response"
+msgid_plural "premade responses"
+msgstr[0] "ការឆ្លើយតប premade"
+
+msgid "process"
+msgstr "ដំណើរការ"
+
+msgid "properties definable for each item"
+msgstr "លក្ខណៈសម្បត្តិ definable សម្រាប់ធាតុគ្នា"
+
+msgid "recommended for all installations"
+msgstr "បានផ្ដល់អនុសាសន៍សម្រាប់ការដំឡើងទាំងអស់"
+
+msgid "recommended for improved localization"
+msgstr "បានផ្ដល់អនុសាសន៍សម្រាប់ធ្វើឱ្យប្រសើរឡើងការធ្វើមូលដ្ឋានីយកម្ម"
+
+msgid "recommended for plugins and language packs"
+msgstr "បានផ្ដល់អនុសាសន៍សម្រាប់កម្មវិធីជំនួយនិងកញ្ចប់ភាសា"
+
+msgid "removed <strong>%1$s</strong>"
+msgstr "<strong>យកចេញ% 1 $ s</strong>"
+
+msgid "reopen"
+msgstr "បើកជាថ្មី"
+
+msgid "role"
+msgid_plural "roles"
+msgstr[0] "តួនាទី"
+
+msgid "see name expansion"
+msgstr "មើលឃើញការពង្រីកឈ្មោះ"
+
+msgid "selected API key"
+msgid_plural "selected API keys"
+msgstr[0] "កូនសោ API ដែលបានជ្រើសរើស"
+
+msgid "selected SLA plan"
+msgid_plural "selected SLA plans"
+msgstr[0] "ផែនការសេវាកម្មដែលបានជ្រើសរើស"
+
+msgid "selected agent"
+msgid_plural "selected agents"
+msgstr[0] "ភ្នាក់ងារដែលបានជ្រើសរើស"
+
+msgid "selected ban rule"
+msgid_plural "selected ban rules"
+msgstr[0] "ក្បួនការហាមឃាត់ដែលបានជ្រើសរើស"
+
+msgid "selected canned response"
+msgid_plural "selected canned responses"
+msgstr[0] "ជ្រើសរើសជាការឆ្លើយតបបានលុបចោល"
+
+msgid "selected category"
+msgid_plural "selected categories"
+msgstr[0] "ប្រភេទដែលបានជ្រើស"
+
+msgid "selected custom form"
+msgid_plural "selected custom forms"
+msgstr[0] "សំណុំបែបបទដែលបានជ្រើសរើសផ្ទាល់ខ្លួន"
+
+msgid "selected custom list"
+msgid_plural "selected custom lists"
+msgstr[0] "បញ្ជីផ្ទាល់ខ្លួនដែលបានជ្រើសរើស"
+
+msgid "selected department"
+msgid_plural "selected departments"
+msgstr[0] "នាយកដ្ឋានបានជ្រើសរើស"
+
+msgid "selected email"
+msgid_plural "selected emails"
+msgstr[0] "អ៊ីម៉ែលដែលបានជ្រើសរើស"
+
+msgid "selected end user"
+msgid_plural "selected end users"
+msgstr[0] "អ្នកប្រើចុងដែលបានជ្រើសរើស"
+
+msgid "selected filter"
+msgid_plural "selected filters"
+msgstr[0] "តម្រងដែលបានជ្រើស"
+
+msgid "selected help topic"
+msgid_plural "selected help topics"
+msgstr[0] "ប្រធានបទជំនួយដែលបានជ្រើសរើស"
+
+msgid "selected image"
+msgid_plural "selected images"
+msgstr[0] "រូបភាពដែលបានជ្រើស"
+
+msgid "selected log entry"
+msgid_plural "selected log entries"
+msgstr[0] "ធាតុកំណត់ហេតុបានជ្រើសរើស"
+
+msgid "selected plugin"
+msgid_plural "selected plugins"
+msgstr[0] "កម្មវិធីជំនួយដែលបានជ្រើសរើស"
+
+msgid "selected role"
+msgid_plural "selected roles"
+msgstr[0] "តួនាទីដែលបានជ្រើស"
+
+msgid "selected site page"
+msgid_plural "selected site pages"
+msgstr[0] "ទំព័រវែបសាយដែលបានជ្រើសរើស"
+
+msgid "selected task"
+msgid_plural "selected tasks"
+msgstr[0] "ភារកិច្ចដែលបានជ្រើស"
+
+msgid "selected team"
+msgid_plural "selected teams"
+msgstr[0] "ក្រុមដែលបានជ្រើសរើស"
+
+msgid "selected template set"
+msgid_plural "selected template sets"
+msgstr[0] "សំណុំពុម្ពដែលបានជ្រើស"
+
+msgid "selected ticket"
+msgid_plural "selected tickets"
+msgstr[0] "សំបុត្រដែលបានជ្រើសរើស"
+
+msgid "selected ticket filter"
+msgid_plural "selected ticket filters"
+msgstr[0] "តម្រងសំបុត្រដែលបានជ្រើសរើស"
+
+msgid "selected user"
+msgid_plural "selected users"
+msgstr[0] "អ្នកប្រើដែលបានជ្រើស "
+
+msgid "set to <strong>%2$s</strong>"
+msgstr "<strong>កំណត់ទៅ% 2 $ s</strong>"
+
+msgid "show %s records"
+msgstr "បង្ហាញកំណត់ត្រា% s បាន"
+
+msgid "sign in here"
+msgstr "ចូលនៅទីនេះ"
+
+msgid "site page"
+msgid_plural "site pages"
+msgstr[0] "ទំព័រគេហទំព័រ"
+
+msgid "status"
+msgstr "ស្ថានភាព"
+
+msgid "system default"
+msgstr "លំនាំដើមរបស់ប្រព័ន្ធ"
+
+msgid "task"
+msgid_plural "tasks"
+msgstr[0] "ភារកិច្ច"
+
+msgid "team"
+msgid_plural "teams"
+msgstr[0] "ក្រុមការងារ"
+
+msgid "template"
+msgid_plural "templates"
+msgstr[0] "ពុម្ព"
+
+msgid "template set"
+msgstr "សំណុំពុម្ព"
+
+msgid "the agent"
+msgstr "ភ្នាក់ងារ"
+
+msgid "the team"
+msgstr "ក្រុម"
+
+msgid "this API key"
+msgstr "គន្លឹះ API នេះ"
+
+msgid "this FAQ article"
+msgstr "អត្ថបទ FAQ នេះ"
+
+msgid "this SLA plan"
+msgstr "ផែនការសេវាកម្មនេះ"
+
+msgid "this agent"
+msgstr "ភ្នាក់ងារនេះ"
+
+msgid "this ban rule"
+msgstr "បម្រាមនេះក្បួន"
+
+msgid "this canned response"
+msgstr "ការឆ្លើយតបនេះត្រូវបានលុបចោល"
+
+msgid "this category"
+msgstr "ប្រភេទនេះ"
+
+msgid "this custom form"
+msgstr "ទម្រង់បែបបទផ្ទាល់ខ្លួននេះ"
+
+msgid "this custom list"
+msgstr "បញ្ជីផ្ទាល់ខ្លួននេះ"
+
+msgid "this department"
+msgstr "នាយកដ្ឋាននេះ"
+
+msgid "this email"
+msgstr "អ៊ីម៉ែលនេះ"
+
+msgid "this end user"
+msgstr "ចុងបញ្ចប់អ្នកប្រើនេះ"
+
+msgid "this help topic"
+msgstr "ប្រធានបទជំនួយនេះ"
+
+msgid "this message template"
+msgstr "ពុម្ពសារនេះ"
+
+msgid "this role"
+msgstr "តួនាទីនេះ"
+
+msgid "this site page"
+msgstr "ទំព័រវ៉ិបសាយនេះ"
+
+msgid "this task"
+msgstr "ភារកិច្ចនេះ"
+
+msgid "this team"
+msgstr "ក្រុមនេះ"
+
+msgid "this template"
+msgstr "ទំព័រគំរូនេះ"
+
+msgid "this template set"
+msgstr "សំណុំពុម្ពនេះ"
+
+msgid "this ticket"
+msgstr "សំបុត្រនេះ"
+
+msgid "this ticket filter"
+msgstr "តម្រងសំបុត្រនេះ"
+
+msgid "ticket"
+msgid_plural "tickets"
+msgstr[0] "សំបុត្រ"
+
+msgid "ticket filter"
+msgstr "តម្រងសំបុត្រ"
+
+msgid "to a Team"
+msgstr "ក្រុមមួយ"
+
+msgid "to an Agent"
+msgstr "ទៅភ្នាក់ងារមួយ"
+
+msgid "to archive/delete tickets"
+msgstr "ដើម្បីប័ណ្ណសារ / លុបសំបុត្រ"
+
+msgid "to create tickets"
+msgstr "ដើម្បីបង្កើតសំបុត្រ"
+
+msgid "to delete tickets"
+msgstr "លុបសំបុត្រ"
+
+msgid "to mass manage tickets"
+msgstr "ម៉ាស់គ្រប់គ្រងការលក់សំបុត្រ"
+
+msgid "to reopen tickets"
+msgstr "បើកសំបុត្រ"
+
+msgid "to resolve/close tickets"
+msgstr "ដើម្បីដោះស្រាយ / សំបុត្រចូលទស្សនាយ៉ាងជិតស្និទ្ធ"
+
+msgid "transfer"
+msgstr "ការផ្ទេរប្រាក់"
+
+msgid "transferred"
+msgstr "ផ្ទេរ"
+
+msgid "unassigned"
+msgstr "មិនទាន់បែងចែក"
+
+msgid "unchecked"
+msgstr "ធីក &amp; ‧;"
+
+msgid "unset <strong>%1$s</strong>"
+msgstr "<strong>កំណត់% 1 $ s</strong>"
+
+msgid "users"
+msgstr "អ្នកប្រើប្រាស់"
+
+msgid "vacation"
+msgstr "វិស្សមកាល"
+
+msgid "via %s"
+msgstr "តាមរយៈ% s បាន"
+
+msgid "yesterday"
+msgstr "កាលពីម្សិលមិញ"
+
+msgid "you"
+msgstr "អ្នក"
+
+msgctxt "action-button"
+msgid "Open"
+msgstr "បើក"
+
+msgctxt "queue-name"
+msgid "Open"
+msgstr "បើក"
+
+msgctxt "ticket state action"
+msgid "Archive"
+msgstr "ទុកជាឯកសារ Archived"
+
+msgctxt "ticket state action"
+msgid "Close"
+msgstr "បិទ"
+
+msgctxt "ticket state action"
+msgid "Delete"
+msgstr "លុប"
+
+msgctxt "ticket state action"
+msgid "Open"
+msgstr "បើក"
+
+msgctxt "ticket state name"
+msgid "Archived"
+msgstr "ទុកជាឯកសារ Archived"
+
+msgctxt "ticket state name"
+msgid "Closed"
+msgstr "បិទរួចរាល់"
+
+msgctxt "ticket state name"
+msgid "Deleted"
+msgstr "លុប"
+
+msgctxt "ticket state name"
+msgid "Open"
+msgstr "បើក"

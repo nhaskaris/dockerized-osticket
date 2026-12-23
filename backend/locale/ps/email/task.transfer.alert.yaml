@@ -1,0 +1,27 @@
+#Email template: task.transfer.alert.yaml
+#Sent to agents when a task is transfered to their department.
+---
+notes: |
+  اجنټانو ته لیږل کیږي کله چې دنده یوې څانګې ته لیږدول کیږي چې دوی یې غړي وي.
+subject: |
+  دنده #%{task.number} لیږد - %{task.dept.name}
+body: |
+  <h3>سلام %{recipient.name},</h3>
+  دنده <a href="%{task.staff_link}">#%{task.number}</a> شوې
+  لخوا %{task.dept.name} څانګې ته لیږدول شوی
+  <strong>%{staff.name.short}</strong>
+  <br>
+  <br>
+  <blockquote>
+       %{comments}
+  </blockquote>
+  <hr>
+  <div> دندې ته د لیدلو یا ځواب ورکولو لپاره، مهرباني وکړئ <a
+  د ملاتړ سیسټم ته href="%{task.staff_link}">ننوتل</a>.
+  </div>
+  <em style="font-size: small; ">ستاسو دوستانه پیرودونکي ملاتړ
+  سیسټم</em>
+  <br>
+  <a href="https://osticket.com/"><img width="126" height="19"
+       alt="د osTicket لخوا ځواکمن شوی" style="width: 126px;"
+       src="cid:b56944cb4722cc5cda9d1e23a3ea7fbc"/></a>

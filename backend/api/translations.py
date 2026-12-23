@@ -9,8 +9,6 @@ list of texts the React code uses, written at its build) only those texts are se
 import functools
 import json
 import re
-import struct
-import zlib
 from pathlib import Path
 
 from django.conf import settings
@@ -19,96 +17,10 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from .auth import StaffSessionAuthentication
+from .i18n.phar import phar_member, php_array
 from .i18n.resolve import for_request
 
-MARKER = b"__HALT_COMPILER(); ?>"
 CATALOGUE = "LC_MESSAGES/messages.mo.php"
-GZIP, BZIP2 = 0x1000, 0x2000
-
-
-def phar_member(data: bytes, wanted: str) -> bytes | None:
-    start = data.find(MARKER)
-    if start < 0:
-        return None
-    pos = start + len(MARKER)
-    if data[pos:pos + 2] == b"\r\n":
-        pos += 2
-    manifest_length, count = struct.unpack_from("<II", data, pos)
-    cursor = pos + 14  # manifest length, file count, API version (2), global flags (4)
-    cursor += 4 + struct.unpack_from("<I", data, cursor)[0]  # alias
-    cursor += 4 + struct.unpack_from("<I", data, cursor)[0]  # metadata
-    offset = pos + 4 + manifest_length
-    for _ in range(count):
-        (name_length,) = struct.unpack_from("<I", data, cursor)
-        name = data[cursor + 4:cursor + 4 + name_length].decode("utf-8", "replace")
-        cursor += 4 + name_length
-        _size, _time, compressed, _crc, flags, meta = struct.unpack_from("<IIIIII", data, cursor)
-        cursor += 24 + meta
-        if name == wanted:
-            blob = data[offset:offset + compressed]
-            if flags & GZIP:
-                return zlib.decompress(blob, -zlib.MAX_WBITS)
-            if flags & BZIP2:
-                import bz2
-                return bz2.decompress(blob)
-            return blob
-        offset += compressed
-    return None
-
-
-TOKEN = re.compile(r"""\s*(?:(?P<str>'(?:[^'\\]|\\.)*')|(?P<nul>"\\0")|(?P<arrow>=>)|(?P<array>array\s*\()|(?P<close>\))"""
-                   r"""|(?P<comma>,)|(?P<dot>\.)|(?P<int>\d+)|(?P<semi>;)|(?P<ret><\?php\s+return))""", re.S)
-
-
-def _unquote(raw: str) -> str:
-    return raw[1:-1].replace("\\\\", "\x00").replace("\\'", "'").replace("\x00", "\\")
-
-
-def php_array(source: str) -> dict[str, str]:
-    """The catalogue (a PHP array literal): 'text' => 'translation', and for plurals 'one' . "\\0" . 'many' => array(0 => ..,
-    1 => ..), which is read as 'one' => first form."""
-    tokens = [(m.lastgroup, m.group(m.lastgroup)) for m in TOKEN.finditer(source)]
-    pos = 0
-
-    def text():
-        nonlocal pos
-        parts = [_unquote(tokens[pos][1])]
-        pos += 1
-        while pos + 1 < len(tokens) and tokens[pos][0] == "dot":
-            piece = tokens[pos + 1]
-            parts.append("\0" if piece[0] == "nul" else _unquote(piece[1]))
-            pos += 2
-        return "".join(parts)
-
-    def array() -> dict:
-        nonlocal pos
-        out: dict = {}
-        while pos < len(tokens) and tokens[pos][0] != "close":
-            if tokens[pos][0] == "comma":
-                pos += 1
-                continue
-            key = text() if tokens[pos][0] == "str" else int(tokens[pos][1])
-            pos += 1 if not isinstance(key, str) else 0
-            if tokens[pos][0] != "arrow":
-                raise ValueError("unreadable catalogue")
-            pos += 1
-            if tokens[pos][0] == "array":
-                pos += 1
-                out[key] = array()
-                pos += 1  # the closing bracket
-            else:
-                out[key] = text()
-        return out
-
-    while pos < len(tokens) and tokens[pos][0] != "array":
-        pos += 1
-    pos += 1
-    flat: dict[str, str] = {}
-    for key, value in array().items():
-        if isinstance(value, dict):  # a numeric text such as "0" that PHP turned into an integer key
-            value = next((v for v in value.values() if isinstance(v, str)), "")
-        flat.setdefault(str(key).split("\0")[0], value.split("\0")[0])
-    return flat
 
 
 @functools.lru_cache(maxsize=8)

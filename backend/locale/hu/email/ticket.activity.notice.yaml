@@ -1,0 +1,22 @@
+#Email template: ticket.activity.notice.yaml
+#Notice sent to collaborators on ticket activity e.g reply or message
+---
+notes: |
+  A rendszer értesítést küldött a közreműködőknek a hibajegy tevékenységről pl. válasz vagy üzenet.
+subject: |
+  Re: [#%{ticket.number}] %{ticket.subject}
+body: |
+  <h3><strong>Tisztelt %{recipient.name.first}!</strong></h3>
+  <div>
+      <em>%{poster.name}</em> küldött egy üzenetet egy jegyhez, melynek feldolgozásában részt vesz.
+  </div>
+  <br>
+  %{message}
+  <br>
+  <br>
+  <hr>
+  <div style="color: rgb(127, 127, 127); font-size: small; text-align: center;">
+  <em>Ezt az üzenetet azért kapta, mert a <a href="%{recipient.ticket_link}" style="color: rgb(84, 141, 212);"
+  >#%{ticket.number}</a> számú jegy megoldásában közreműködik. Egyszerűen válaszoljon erre az e-mailre vagy <a href="%{recipient.ticket_link}" style="color: rgb(84, 141, 212);"
+  >kattintson ide</a> a jegy archívumának megtekintéséhez.</em>
+  </div>

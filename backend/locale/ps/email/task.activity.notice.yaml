@@ -1,0 +1,21 @@
+#Email template: task.activity.notice.yaml
+#Notice sent to collaborators on task activity e.g reply or message
+---
+notes: |
+  د کاري فعالیت په اړه همکارانو ته خبرتیا لیږل شوي د بیلګې په توګه ځواب یا پیغام.
+subject: |
+  Re: %{task.title} [#%{task.number}]
+body: |
+  <h3><strong>ګرانه %{recipient.name.first},</strong></h3>
+  <div>
+       <em>%{poster.name}</em> یوازې د یوې دندې لپاره یو پیغام ننوتل چې تاسو پکې برخه اخلئ.
+  </div>
+  <br>
+  %{message}
+  <br>
+  <br>
+  <hr>
+  <div style="color: rgb(127, 127, 127); font-size: small; text-align: center;">
+  <em>تاسو دا بریښنالیک ترلاسه کوئ ځکه چې تاسو په دنده کې همکار یاست
+  #%{task.number}. د ګډون لپاره، په ساده ډول دې بریښنالیک ته ځواب ورکړئ.</em>
+  </div>

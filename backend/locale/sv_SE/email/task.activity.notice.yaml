@@ -1,0 +1,20 @@
+#Email template: task.activity.notice.yaml
+#Notice sent to collaborators on task activity e.g reply or message
+---
+notes: |
+  Meddelande som skickats till medarbetare om uppgiftsaktivitet, t.ex. svar eller meddelande.
+subject: |
+  Sv: %{task.title} [#%{task.number}]
+body: |
+  <h3><strong>Hej %{recipient.name.first},</strong></h3>
+  <div>
+      <em>%{poster.name}</em> kommenterade precis en uppgift du är delaktig i.
+  </div>
+  <br>
+  %{message}
+  <br>
+  <br>
+  <hr>
+  <div style="color: rgb(127, 127, 127); font-size: small; text-align: center;">
+  <em>Du får detta meddelande eftersom du är medarbetare i uppgiften %{task.number}. För att själv kommentera uppgiften kan du besvara detta e-postmeddelande.</em>
+  </div>

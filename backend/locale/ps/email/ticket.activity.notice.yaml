@@ -1,0 +1,24 @@
+#Email template: ticket.activity.notice.yaml
+#Notice sent to collaborators on ticket activity e.g reply or message
+---
+notes: |
+  د ټکټ فعالیت کې همکارانو ته خبرتیا لیږل شوې د بیلګې په توګه ځواب یا پیغام.
+subject: |
+  ځواب: %{ticket.subject} [#%{ticket.number}]
+body: |
+  <h3><strong>ګرانه %{recipient.name.first},</strong></h3>
+  <div>
+      <em>%{poster.name}</em> .
+  </div>
+  <br>
+  %{message}
+  <br>
+  <br>
+  <hr>
+  <div style="color: rgb(127, 127, 127); font-size: small; text-align: center;">
+  <em>تاسو دا بریښنالیک ترلاسه کوئ ځکه چې تاسو یو همکار یاست
+  په ټکټ کې<a href="%{recipient.ticket_link}" style="color: rgb(84, 141, 212);"
+  >#%{ticket.number}</a>.  د ګډون لپاره، په ساده ډول دې بریښنالیک ته ځواب ووایاست
+  یا <a href="%{recipient.ticket_link}" style="color: rgb(84, 141, 212);"
+  >دلته زور ورکړی</a>د ټکټ تار د بشپړ آرشیف لپاره.</em>
+  </div>

@@ -1,0 +1,5242 @@
+msgid ""
+msgstr "Language: th\nContent-Type: text/plain; charset=UTF-8\nPlural-Forms: nplurals=1; plural=0;\n"
+
+msgid "\"1\" is recommended if AJAX is not working"
+msgstr "ขอแนะนำ \"1\" ถ้า  AJAX ไม่ทำงาน"
+
+msgid "%1$d - %2$d of %3$d"
+msgstr "%1$d - %2$d จาก %3$d"
+
+msgid "%1$d consecutive errors. Maximum of %2$d allowed"
+msgstr "%1$d ข้อผิดพลาดต่อเนื่องกันจากจำนวนที่รับได้สูงสุด  %2$d "
+
+msgid "%1$d of %2$d %3$s activated"
+msgstr "%1$d จาก %2$d %3$s ได้ยืนยันแล้ว"
+
+msgid "%1$d of %2$d %3$s deleted"
+msgstr "%1$d จาก %2$d %3$s ถูกลบแล้ว"
+
+msgid "%1$d of %2$d %3$s made PRIVATE"
+msgstr "%1$d จาก %2$d %3$s ตั้งค่าเป็น ส่วนตัว"
+
+msgid "%1$d of %2$d %3$s made PUBLIC"
+msgstr "%1$d จาก %2$d %3$s ถูกตั้งเป็นสาธารณะ"
+
+msgid "%1$d of %2$d %3$s removed"
+msgstr "%1$d ของ %2$d %3$s ลบแล้ว"
+
+msgid "%1$d of %2$d %3$s status changed to %4$s"
+msgstr "%1$d ของ %2$d %3$s สถานะเปลี่ยนเป็น %4$s"
+
+msgid "%1$d of %2$d selected tickets"
+msgstr "%1$d จาก %2$d Ticket ที่ถูกเลือก"
+
+msgid "%1$s (%2$s) logged in [%3$s]"
+msgstr "%1$s (%2$s) เข้าสู่ระบบ [%3$s]"
+
+msgid "%1$s Ticket #%2$s"
+msgstr "%1$s Ticket #%2$s"
+
+msgid "%1$s: Invalid data: %2$s"
+msgstr "%1$s:ข้อมูลไม่ถูกต้อง: %2$s"
+
+msgid "%d Closed Ticket"
+msgid_plural "%d Closed Tickets"
+msgstr[0] "%d ปิด Ticket"
+
+msgid "%d FAQs matched your search criteria."
+msgstr "%d FAQs ตรงกับเกษณ์การค้นหา"
+
+msgid "%d Open Ticket"
+msgid_plural "%d Open Tickets"
+msgstr[0] "%d เปิด Ticket"
+
+msgid "%d days ago"
+msgstr "%d วันมาแล้ว"
+
+msgid "%d hours ago"
+msgstr "%d ชั่วโมงที่ผ่านมา"
+
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] "%d นาที"
+
+msgid "%d minutes ago"
+msgstr "%d นาที ที่ผ่านมา"
+
+msgid "%d months ago"
+msgstr "%d เดือน ที่ผ่านมา"
+
+msgid "%d seconds ago"
+msgstr "%d นาที ที่ผ่านมา"
+
+msgid "%d years ago"
+msgstr "%d ปีที่ผ่านมา"
+
+msgid "%s &mdash; Organization"
+msgstr "%s &mdash; Organization"
+
+msgid "%s (%d hours - %s)"
+msgstr "%s (%d hours - %s)"
+
+msgid "%s - Relax!"
+msgstr "%s - Relax!"
+
+msgid "%s - access link sent to your email!"
+msgstr "%s - link เข้าสู่ระบบถูกส่งไปยัง email ของคุณ "
+
+msgid "%s Note"
+msgstr "%s บันทึก"
+
+msgid "%s Tickets"
+msgstr "%s Tickets"
+
+msgid "%s added as a collaborator"
+msgstr "%s added as a collaborator"
+
+msgid "%s assigned to this organization will be orphaned."
+msgstr "%s มอบหมายให้องค์กรนี้สามารถใช้งานได้"
+
+msgid "%s cannot be closed"
+msgstr "%s ไม่สามารถปิด"
+
+msgid "%s does not have any tickets"
+msgstr "%s ไม่มี Ticket ใดๆ"
+
+msgid "%s is a required field"
+msgstr "%s เป็นฟิลด์บังคับ"
+
+msgid "%s is already a collaborator"
+msgstr "%s เข้าร่วมแล้ว"
+
+msgid "%s is required"
+msgstr "%s จำเป็น"
+
+msgid "%s logged in [%s], via %s"
+msgstr "%s เข้าสู่ระบบ [%s], ผ่าน %s "
+
+msgid "%s logged out [%s]"
+msgstr "%s ออก [%s]"
+
+msgid "%s or later"
+msgstr "%s หรือในภายหลัง"
+
+msgid "%s status changed to %s"
+msgstr "%s สถานะเปลี่ยนเป็น %s"
+
+msgid "%s: %s: Field not defined"
+msgstr "%s: %s: ฟิลด์ไม่ได้กำหนด"
+
+msgid "%s: Call to non-existing function"
+msgstr "%s: เรียกฟังก์ชันที่ไม่มีอยู่"
+
+msgid "%s: Call to undefined function"
+msgstr "%s:เรียกฟังก์ชันไม่ได้กำหนด"
+
+msgid "%s: Field must have `variable` set to be imported"
+msgstr "%s:ฟิลด์ต้องมีการตั้งค่า 'ตัวแปร' ชุดที่จะนำเข้า"
+
+msgid "%s: Invalid or unknown"
+msgstr "%s:ไม่ถูกต้องหรือไม่รู้จัก"
+
+msgid "%s: Poorly encoded base64 data"
+msgstr "%s: ข้อมูล base64 ที่เข้ารหัสไม่ดี"
+
+msgid "%s: Reply posted successfully"
+msgstr "%s: โพสต์ตอบสำเร็จแล้ว"
+
+msgid "%s: Unable to process cleanup file"
+msgstr "%s: ไม่สามารถให้กระบวนการล้างไฟล์ข้อมูล"
+
+msgid "%s: Unable to retrieve template"
+msgstr "%s:ไม่สามารถเรียกใช้เทมเพลต"
+
+msgid "%s: Unexpected data received in API request"
+msgstr "%s:ข้อมูลไม่คาดคิดรับคำขอ API"
+
+msgid "%s: Unknown or invalid %s"
+msgstr "% s:ไม่รู้จักหรือไม่ถูกต้อง %s"
+
+msgid "%s: Unknown or invalid ID."
+msgstr "%s: Unknown or invalid ID."
+
+msgid "(0 to disable)"
+msgstr "(0 = ปิดใช้งาน)"
+
+msgid "(Default)"
+msgstr "(Default)"
+
+msgid "(Enter a key). Value selected from the list initially"
+msgstr "(Enter a key). Value selected from the list initially"
+
+msgid "(Latest)"
+msgstr "(Latest)"
+
+msgid "(chars)"
+msgstr "(ตัวอักษร)"
+
+msgid "(disabled)"
+msgstr "(ปิดการใช้งาน)"
+
+msgid "(enabled by default)"
+msgstr "(เปิดใช้งาน โดยใช้ค่าเริ่มต้น)"
+
+msgid "(in-use)"
+msgstr "(in-use)"
+
+msgid "(internal)"
+msgstr "(ภายใน)"
+
+msgid "(optional)"
+msgstr "(optional)"
+
+msgid "(publish)"
+msgstr "(สาธารณะ)"
+
+msgid "(retired)"
+msgstr "(ปลด)"
+
+msgid "(root)"
+msgstr "(root)"
+
+msgid "(rows)"
+msgstr "(แถว)"
+
+msgid "(type not set)"
+msgstr "(ไม่กำหนดชนิด)"
+
+msgid "-- As Entered --"
+msgstr "-ขณะป้อน-"
+
+msgid "<b>Welcome back %s</b>! You are listed as 'on vacation' Please let your manager know that you are back."
+msgstr "<b>ยินดีต้อนรับกลับ %s</b> คุณอยู่ 'ในวันพักร้อน' โปรดแจ้งให้ผู้จัดการของคุณทราบว่า คุณกลับมาแล้ว"
+
+msgid "<strong>Disable</strong> new ticket auto-response"
+msgstr "<strong>ปิดการใช้งาน</strong>การตอบรับอัตโนมัติสำหรับ Ticket ใหม่"
+
+msgid "<strong>Disable</strong> overdue alerts notices."
+msgstr "<strong>ปิด</strong> การแจ้งเตือนเกินกำหนด"
+
+msgid "A collaborator"
+msgstr "ผู้เข้าร่วม"
+
+msgid "A confirmation email has been sent"
+msgstr "ระบบได้ส่งข้อมูลไปยัง Email ของคุณ"
+
+msgid "A page currently in-use CANNOT be disabled!"
+msgstr "หน้าปัจจุบันใช้งานอยู่ ไม่สามารถปิดใช้งาน"
+
+msgid "API"
+msgstr "API"
+
+msgid "API Calls"
+msgstr "การเรียกใช้ API"
+
+msgid "API Error"
+msgstr "ข้อผิดพลาด API"
+
+msgid "API Key"
+msgstr "API Key"
+
+msgid "API Key is auto-generated. Delete and re-add to change the key."
+msgstr "API คีย์ถูกสร้างโดยอัตโนมัติ ลบ และเพิ่มการเปลี่ยนคีย์ใหม่"
+
+msgid "API Keys"
+msgstr "API Keys"
+
+msgid "API key not authorized"
+msgstr "API key not authorized"
+
+msgid "API key not found/active or source IP not authorized"
+msgstr "คีย์ API ไม่พบ/ใช้งานอยู่หรือ IP ต้นทางไม่ได้รับอนุญาต"
+
+msgid "Abbrev"
+msgstr "Abbrev"
+
+msgid "Ability to add/update/disable/delete knowledgebase categories and FAQs"
+msgstr "สามารถเพิ่ม/ปรับปรุง/ปิด/ลบ ประเภทและถาม-ตอบ"
+
+msgid "Ability to assign tasks to agents or teams"
+msgstr "สามารถมอบหมาย Task ไปยังทีม หรือเจ้าหน้าที่"
+
+msgid "Ability to close tasks"
+msgstr "สามารถปิดTask"
+
+msgid "Ability to create new organizations"
+msgstr "สามารถสร้างองค์กรใหม่ได้"
+
+msgid "Ability to create tasks"
+msgstr "สามารถสร้าง Task"
+
+msgid "Ability to delete organizations"
+msgstr "สามารถลบองค์กรได้"
+
+msgid "Ability to delete tasks"
+msgstr "สามารถลบ Task"
+
+msgid "Ability to edit tasks"
+msgstr "สามารถแก้ไข Task"
+
+msgid "Ability to manage organizations"
+msgstr "สามารถจัดการองค์กรได้"
+
+msgid "Ability to post task update"
+msgstr "สามารถโพสต์อัพเดท"
+
+msgid "Ability to transfer tasks between departments"
+msgstr "สามารถถ่ายโอน Task ระหว่างแผนก"
+
+msgid "Accept All Emails"
+msgstr "ยอมรับอีเมล์ทั้งหมด"
+
+msgid "Accept Email Collaborators"
+msgstr "ยอมรับอีเมล์ผู้เข้าร่วม"
+
+msgid "Accept email from unknown Users"
+msgstr "ยอมรับอีเมล์จากผู้ใช้ที่ไม่รู้จัก"
+
+msgid "Access"
+msgstr "การเข้าถึง"
+
+msgid "Access Credentials"
+msgstr "ข้อมูลการเข้าสู่ระบบ"
+
+msgid "Access Denied"
+msgstr "การเข้าถึงถูกปฏิเสธ"
+
+msgid "Access Denied. Contact Admin"
+msgstr "การเข้าถึงถูกปฏิเสธ ติดต่อ Admin"
+
+msgid "Access Denied. Contact your help desk administrator to have an account registered for you"
+msgstr "การเข้าถึงถูกปฏิเสธ ติดต่อผู้ดูแลระบบ เพื่อตรวจสอบสถานะการลงทะเบียนของคุณ"
+
+msgid "Access Denied. Possibly invalid ticket ID"
+msgstr "การเข้าถึงถูกปฏิเสธ รหัส Ticket ID อาจไม่ถูกต้อง"
+
+msgid "Access denied"
+msgstr "การเข้าถึงถูกปฏิเสธ"
+
+msgid "Access denied. Contact admin if you believe this is in error"
+msgstr "การเข้าถึงถูกปฏิเสธ ติดต่อผู้ดูแลระบบถ้าคุณเชื่อว่านี้เป็นข้อผิดพลาด"
+
+msgid "Account Access"
+msgstr "การเข้าถึงบัญชี"
+
+msgid "Account Confirmed Page"
+msgstr "Account Confirmed Page"
+
+msgid "Account Manager"
+msgstr "บัญชีผู้จัดการ"
+
+msgid "Account Registration"
+msgstr "สร้างบัญชี"
+
+msgid "Account Type"
+msgstr "บทบาท"
+
+msgid "Account confirmation required"
+msgstr "ต้องยืนยันบัญชี"
+
+msgid "Account is administratively locked"
+msgstr "บัญชีถูกล็อกโดย administratively"
+
+msgid "Action Denied. Ticket is locked by someone else!"
+msgstr "การดำเนินการปฏิเสธ ตั๋วถูกล็อก โดยผู้อื่น"
+
+msgid "Action Denied. You are not allowed to assign/reassign tickets."
+msgstr "การดำเนินการปฏิเสธ คุณไม่ได้รับสิทธิ์ในการมอบหมาย Ticket "
+
+msgid "Action denied. Contact admin for access"
+msgstr "การดำเนินการปฏิเสธ ติดต่อผู้ดูแลระบบสำหรับการเข้าถึง"
+
+msgid "Active"
+msgstr "ใช้งานอยู่"
+
+msgid "Active (Registered)"
+msgstr "ใช้งาน (ลงทะเบียนแล้ว)"
+
+msgid "Add"
+msgstr "เพิ่ม"
+
+msgid "Add Collaborator"
+msgstr "เพิ่มผู้เข้าร่วม"
+
+msgid "Add Custom Form"
+msgstr "เพิ่มฟอร์มแบบกำหนดเองใหม่"
+
+msgid "Add FAQ"
+msgstr "เพิ่ม FAQ"
+
+msgid "Add Filter"
+msgstr "เพิ่มตัวกรอง"
+
+msgid "Add Form"
+msgstr "เพิ่มแบบฟอร์ม"
+
+msgid "Add Key"
+msgstr "เพิ่มคีย์"
+
+msgid "Add List"
+msgstr "บันทึก"
+
+msgid "Add New"
+msgstr "เพิ่มใหม่"
+
+msgid "Add New API Key"
+msgstr "เพิ่ม API Key ใหม่ "
+
+msgid "Add New Agent"
+msgstr "เพิ่ม Staff ใหม่"
+
+msgid "Add New Canned Response"
+msgstr "เพิ่ม Canned Response ใหม่"
+
+msgid "Add New Category"
+msgstr "เพิ่มประเภทใหม่"
+
+msgid "Add New Custom Form"
+msgstr "เพิ่มฟอร์มแบบกำหนดเองใหม่"
+
+msgid "Add New Custom List"
+msgstr "เพิ่มรายการที่กำหนดเองใหม่"
+
+msgid "Add New Department"
+msgstr "สร้างแผนกใหม่"
+
+msgid "Add New Email"
+msgstr "เพิ่ม Email ใหม่"
+
+msgid "Add New Email Address to Ban List"
+msgstr "เพิ่มอีเมล์ใหม่ลงในรายการกีดกัน"
+
+msgid "Add New FAQ"
+msgstr "เพิ่ม FAQ ใหม่"
+
+msgid "Add New Filter"
+msgstr "เพิ่มตัวกรองใหม่"
+
+msgid "Add New Help Topic"
+msgstr "เพิ่ม Help Topic ใหม่"
+
+msgid "Add New Organization"
+msgstr "เพิ่มองค์กรใหม่"
+
+msgid "Add New Page"
+msgstr "เพิ่มหน้าใหม่"
+
+msgid "Add New Plugin"
+msgstr "เพิ่มปลั๊กอินใหม่"
+
+msgid "Add New Response"
+msgstr "เพิ่มผลตอบรับใหม่"
+
+msgid "Add New Role"
+msgstr "เพิ่มหน้าใหม่"
+
+msgid "Add New SLA Plan"
+msgstr "เพิ่มแผน SLA ใหม่"
+
+msgid "Add New Sequence"
+msgstr "เพิ่มลำดับใหม่"
+
+msgid "Add New Team"
+msgstr "เพิ่มทีมงานใหม่"
+
+msgid "Add New Template"
+msgstr "เพิ่มเทมเพลตใหม่"
+
+msgid "Add New Template Set"
+msgstr "เพิ่มชุดเทมเพลตใหม่"
+
+msgid "Add New User"
+msgstr "เพิ่มผู้ใช้ใหม่"
+
+msgid "Add Organization"
+msgstr "เพิ่มองค์กร"
+
+msgid "Add Page"
+msgstr "เพิ่มหน้า"
+
+msgid "Add Plan"
+msgstr "เพิ่มแผน"
+
+msgid "Add Response"
+msgstr "เพิ่มผลตอบรับ"
+
+msgid "Add Template"
+msgstr "เพิ่มเทมเพลต"
+
+msgid "Add Topic"
+msgstr "เพิ่มหัวข้อ"
+
+msgid "Add User"
+msgstr "เพิ่มผู้ใช้"
+
+msgid "Add a Language"
+msgstr "เลือกภาษา"
+
+msgid "Add a custom form"
+msgstr "เพิ่มฟอร์มแบบกำหนดเองใหม่"
+
+msgid "Add a form"
+msgstr "เพิ่มแบบฟอร์ม"
+
+msgid "Add a separate field for the extension"
+msgstr "เพิ่มเขตข้อมูลที่แยกต่างหากสำหรับส่วนขยาย"
+
+msgid "Add new custom form section"
+msgstr "เพิ่มส่วนของฟอร์มแบบกำหนดเองใหม่"
+
+msgid "Add to Organization"
+msgstr "เพิ่มไปยังองค์กร"
+
+msgid "Add to all tickets from this organization"
+msgstr "เพิ่มตั๋วทั้งหมดจากองค์กรนี้"
+
+msgid "Additional File Type Filters"
+msgstr "No restrictions"
+
+msgid "Addressee (To and Cc)"
+msgstr "Addressee (To and Cc)"
+
+msgid "Admin"
+msgstr "Admin"
+
+msgid "Admin Dashboard"
+msgstr "Admin Dashboard"
+
+msgid "Admin Email"
+msgstr "อีเมล์แจ้ง Admin"
+
+msgid "Admin Notes"
+msgstr "บันทึกย่อของผู้ดูแลระบบ"
+
+msgid "Admin Panel"
+msgstr "Admin Panel"
+
+msgid "Admin's Email Address"
+msgstr "อีเมลล์ของ Admin"
+
+msgid "Administratively Locked"
+msgstr "ล็อก administratively"
+
+msgid "Advanced"
+msgstr "ขั้นสูง"
+
+msgid "Advanced Search"
+msgstr "ค้นหาขั้นสูง"
+
+msgid "Advanced Ticket Search"
+msgstr "ค้นหา Ticket ขั้นสูง"
+
+msgid "Agent"
+msgstr "Staff"
+
+msgid "Agent Assigned"
+msgstr "Staff กำหนด"
+
+msgid "Agent Dashboard"
+msgstr "แดชบอร์ด Staff"
+
+msgid "Agent Directory"
+msgstr "Staff Directory"
+
+msgid "Agent Excessive Logins"
+msgstr "จำนวนการล็อกอิน"
+
+msgid "Agent Identity Masking"
+msgstr "Agent Identity Masking"
+
+msgid "Agent Login"
+msgstr "Staff Login"
+
+msgid "Agent Panel"
+msgstr "Staff Panel"
+
+msgid "Agent Password Reset"
+msgstr "รีเซ็ตรหัสผ่าน Staff"
+
+msgid "Agent Session Timeout"
+msgstr "หมดเวลาของ Session"
+
+msgid "Agent Welcome Email"
+msgstr "Staff Welcome Email"
+
+msgid "Agent assigning the ticket"
+msgstr "Staff assigning the ticket"
+
+msgid "Agent has access to the admin panel"
+msgstr "เจ้าหน้าที่ได้เข้าสู่ admin panel"
+
+msgid "Agent logout"
+msgstr "Staff ออกจากระบบ"
+
+msgid "Agent's ticket view link"
+msgstr "ลิงค์ดู Ticket ของ Staff"
+
+msgid "Agents"
+msgstr "Staff"
+
+msgid "Agents (%d)"
+msgstr "Staff (%d)"
+
+msgid "Alert"
+msgstr "พบข้อผิดพลาด"
+
+msgid "Alert sent out to Agents when internal activity such as an internal note or an agent reply is appended to a ticket."
+msgstr "การแจ้งเตือนจะถูกส่งไปยังเจ้าหน้าที่ เมื่อเกิดเหตุการณ์ เช่น มีการบันทึกภายใน หรือเจ้าหน้าที่ตอบกลับทิคเก็ต"
+
+msgid "Alert sent to agents on stale or overdue tickets."
+msgstr "แจ้งเตือนที่ส่งไปยัง Staff ใน Ticket เก่า หรือเกินกำหนด"
+
+msgid "Alert sent to agents on ticket assignment."
+msgstr "แจ้งเตือนที่ส่งไปยัง Staff ในการมอบหมาย Ticket "
+
+msgid "Alert sent to agents on ticket transfer."
+msgstr "แจ้งเตือนที่ส่งไปยัง Staff ในการโอน Ticket"
+
+msgid "Alert sent to agents, if enabled, on new ticket."
+msgstr "แจ้งเตือนที่ส่งไปยัง Staff ถ้าเปิดใช้งานใน Ticket ใหม่"
+
+msgid "Alert sent to agents, if enabled, when user replies to an existing ticket."
+msgstr "แจ้งเตือนที่ส่งไปยัง Staff ถ้าเปิดใช้งาน เมื่อผู้ใช้ตอบกลับไปยัง Ticket ที่มีอยู่"
+
+msgid "Alerts and Notices"
+msgstr "แจ้งเตือนและแจ้งให้ทราบ"
+
+msgid "All"
+msgstr "ทั้งหมด"
+
+msgid "All Categories"
+msgstr "หมวดหมู่ทั้งหมด"
+
+msgid "All Departments"
+msgstr "แผนกทั้งหมด"
+
+msgid "All Help Topics"
+msgstr "หัวข้อวิธีใช้ทั้งหมด"
+
+msgid "All Teams"
+msgstr "ทุกทีม"
+
+msgid "All Tickets"
+msgstr "All Tickets"
+
+msgid "All logs"
+msgstr "All logs"
+
+msgid "Allow Future Dates"
+msgstr "ใส่วันที่ในอนาคต"
+
+msgid "Allow HTML input in this box"
+msgstr "อนุญาตให้ป้อนข้อมูล HTML ในกล่องนี้"
+
+msgid "Allow Password Resets"
+msgstr "อนุญาตให้ตั้งค่ารหัสผ่านใหม่"
+
+msgid "Allow Reopen"
+msgstr "ยอมให้เปิดอีกครั้ง"
+
+msgid "Allow entries into the future"
+msgstr "ยอมรับข้อมูลในอนาคต"
+
+msgid "Allow multiple selections"
+msgstr "อนุญาตให้มีการเลือกหลายรายการ"
+
+msgid "Allow tickets on this status to be reopened by end users"
+msgstr "ยอมให้ผู้ใช้ Ticket นี้เปลี่ยนสถานะเป็นเปิดใช้งาน"
+
+msgid "Alphabetical"
+msgstr "เรียงตามตัวอักษร"
+
+msgid "Alphabetical (Reversed)"
+msgstr "เรียงตามตัวอักษร (กลับรายการ)"
+
+msgid "Alphabetically"
+msgstr "ตามตัวอักษร"
+
+msgid "Already in use system email"
+msgstr "อีเมล์นี้ถูกใช้งานแล้ว"
+
+msgid "Already in-use as system email"
+msgstr "ถูกกำหนดเป็นอีเมล์ในระบบแล้ว"
+
+msgid "An access link will be emailed to you."
+msgstr "จากนั้นตรวจสอบ Email ระบบจะส่ง Link ไปที่ Email ของคุณ"
+
+msgid "Answer"
+msgstr "คำตอบ"
+
+msgid "Answered"
+msgstr "ตอบ"
+
+msgid "Any"
+msgstr "ใด ๆ"
+
+msgid "Append"
+msgstr "ผนวก"
+
+msgid "Applications"
+msgstr "โปรแกรมประยุกต์"
+
+msgid "Applied cleanup script %s"
+msgstr "ล้างสคริปต์ %s"
+
+msgid "Apply"
+msgstr "Apply"
+
+msgid "Applying updates to database stream: %s"
+msgstr "Applying updates to database stream: %s"
+
+msgid "Archive"
+msgstr "เก็บถาวร"
+
+msgid "Archived"
+msgstr "ถูกเก็บถาวร"
+
+msgid "Are you sure want to flag the selected tasks as <font color=\"red\"><b>overdue</b></font>?"
+msgstr "แน่ใจหรือไม่ว่าคุณต้องการกำหนดสถานะเป็น<font color=\"red\"><b>เกินกำหนด</b></font>"
+
+msgid "Are you sure you want to <b>REMOVE</b> %1$s from <strong>%2$s</strong>?"
+msgstr "คุณแน่ใจหรือไม่ ว่าต้องการ <b>ย้าย</b> %1$s จาก <strong>%2$s</strong>?"
+
+msgid "Are you sure you want to <b>ban</b> %s?"
+msgstr "คุณแน่ใจหรือไม่ว่าต้องการ<b>ban</b> %s"
+
+msgid "Are you sure you want to <b>disable</b> %s?"
+msgstr "คุณแน่ใจหรือไม่ ว่าต้องการ <b>disable</b> %s?"
+
+msgid "Are you sure you want to <b>disable</b> (lock) %s?"
+msgstr "แน่ใจหรือไม่ว่าต้องการ<b>ปิดการใช้งาน</b> (ล็อค) %s?"
+
+msgid "Are you sure you want to <b>enable</b> %s?"
+msgstr "คุณแน่ใจหรือไม่ ว่าต้องการ <b>enable</b> %s?"
+
+msgid "Are you sure you want to <b>enable</b> (unlock) %s?"
+msgstr "คุณแน่ในหรือไม่ ว่าคุณต้องการ <b>enable</b> (ปลดล๊อค) %s?"
+
+msgid "Are you sure you want to <b>remove</b> %s from ban list?"
+msgstr "แน่ใจหรือไม่ว่าคุณต้องการ<b>ลบ</b> %s จากรายการกีดกัน"
+
+msgid "Are you sure you want to <b>unassign</b> ticket from <b>%s</b>?"
+msgstr "แน่ใจหรือไม่ว่าคุณต้องการ<b>ยกเลิกการมอบหมาย</b> Ticket จาก<b>%s</b> "
+
+msgid "Are you sure you want to DELETE %s?"
+msgstr "แน่ใจหรือไม่ว่าคุณต้องการลบ %s "
+
+msgid "Are you sure you want to change the user's organization?"
+msgstr "คุณต้องการเปลี่ยนแปลงองค์กรของผู้ใช้แน่ใจหรือไม่"
+
+msgid "Are you sure you want to flag the ticket as <b>answered</b>?"
+msgstr "คุณแน่ใจหรือไม่ว่าต้องการตั้งค่าสถานะ Ticket เป็น<b>ตอบแล้ว</b>"
+
+msgid "Are you sure you want to flag the ticket as <b>unanswered</b>?"
+msgstr "คุณแน่ใจหรือไม่ว่าต้องการตั้งค่าสถานะ Ticket เป็น<b>ยังไม่ได้ตอบ</b>?"
+
+msgid "Are you sure you want to flag the ticket as <font color=\"red\"><b>overdue</b></font>?"
+msgstr "คุณแน่ใจหรือไม่ว่าต้องการตั้งค่า Ticket เป็น<font color=\"red\"><b>เกินกำหนด</b></font>"
+
+msgid "Are you sure you want to leave? Any changes or info you've entered will be discarded!"
+msgstr "คุณแน่ใจหรือไม่ว่าต้องการออกจากหน้านี้? ข้อมูลที่กรอกจะถูกละทิ้งทั้งหมด"
+
+msgid "Are you sure you want to make %s <b>private</b> (internal)?"
+msgstr "คุณแน่ในหรือไม่ ว่าคุณต้องการกำหนด %s <b>private</b> (internal)?"
+
+msgid "Are you sure you want to make %s <b>public</b>?"
+msgstr "คุณแน่ใจหรือว่า ว่าคุณต้องการสร้าง %s <b>public</b>?"
+
+msgid "Are you sure you want to send a <b>Password Reset Link</b> to <em> %s </em>?"
+msgstr "คุณแน่ใจหรือไม่ว่าคุณต้องการส่ง <b>ลิงค์เปลี่ยนแปลงรหัสผ่าน</b> ไปยัง <em> %s </em>?"
+
+msgid "Are you sure you want to send an <b>Account Activation Link</b> to <em> %s </em>?"
+msgstr "คุณแน่ใจหรือไม่ว่าคุณต้องการส่ง <b>ลิงค์ยืนยันบัญชี</b> ไปยัง <em> %s </em>?"
+
+msgid "Ascending"
+msgstr "จากน้อยไปหามาก"
+
+msgid "Assign"
+msgstr "มอบหมาย"
+
+msgid "Assign Agent"
+msgstr "มอบหมายเจ้าหน้าที่"
+
+msgid "Assign Team"
+msgstr "มอบหมายทีม"
+
+msgid "Assign To"
+msgstr "กำหนดให้"
+
+msgid "Assign tickets from this organization to the <em>Account Manager</em>"
+msgstr "กำหนด Ticket จากองค์กรนี้ให้<em>ผู้จัดการ</em>"
+
+msgid "Assign/transfer comments"
+msgstr "Assign/transfer comments"
+
+msgid "Assigned"
+msgstr "มอบหมายให้"
+
+msgid "Assigned Agent"
+msgstr "มอบหมายเจ้าหน้าที่"
+
+msgid "Assigned Agent / Team"
+msgstr "มอบหมายให้ Staff / ทีม"
+
+msgid "Assigned Teams"
+msgstr "มอบหมายให้ทีม"
+
+msgid "Assigned To"
+msgstr "มอบหมายให้"
+
+msgid "Assigned/closing agent"
+msgstr "Assigned/closing agent"
+
+msgid "Assigned/closing team"
+msgstr "Assigned/closing team"
+
+msgid "Assignee"
+msgstr "ผู้รับมอบหมาย"
+
+msgid "Assignee selection required"
+msgstr "ต้องกำหนดผู้มอบหมาย"
+
+msgid "Assignment Alert"
+msgstr "กำหนดข้อความแจ้งเตือน"
+
+msgid "Attached files"
+msgstr "ไฟล์แนบ"
+
+msgid "Attachment Count"
+msgstr "จำนวนเอกสารแนบ"
+
+msgid "Attachments"
+msgstr "ไฟล์แนบ"
+
+msgid "Attachments (%d)"
+msgstr "สิ่งที่แนบมา (%d)"
+
+msgid "Attachments Storage and Settings"
+msgstr "ตั้งค่าไฟล์แนบ"
+
+msgid "Attempts"
+msgstr "ความพยายาม"
+
+msgid "Auth. token used for auto-login"
+msgstr "Auth. token ใช้สำหรับ auto-login"
+
+msgid "Authentication"
+msgstr "ตรวจสอบการเข้าสู่ระบบ"
+
+msgid "Authentication Backend"
+msgstr "Backend รับรองความถูกต้อง"
+
+msgid "Authentication Required"
+msgstr "ต้องรับรองความถูกต้อง"
+
+msgid "Authentication Settings"
+msgstr "ตั้งค่าการเข้าระบบของ Staff"
+
+msgid "Author"
+msgstr "ผู้เขียน"
+
+msgid "Auto Add Members From"
+msgstr "เพิ่มสมาชิกอัตโนมัติจาก"
+
+msgid "Auto Refresh Rate"
+msgstr "อัตราการรีเฟรชอัตโนมัติ"
+
+msgid "Auto-Assignment"
+msgstr "กำหนดโดยอัตโนมัติ"
+
+msgid "Auto-Response"
+msgstr "ตอบรับอัตโนมัติ"
+
+msgid "Auto-Response Email"
+msgstr "อีเมล์ตอบกลับอัตโนมัติ"
+
+msgid "Auto-assign To"
+msgstr "Auto-assign ให้กับ"
+
+msgid "Automated Collaboration"
+msgstr "ทำงานร่วมกันโดยอัตโนมัติ"
+
+msgid "Automatically add collaborators from email fields"
+msgstr "เพิ่มผู้เข้าร่วมโดยอัตโนมัติจากฟิลด์อีเมล"
+
+msgid "Autoresponder"
+msgstr "ข้อมูลตอบกลับอัตโนมัติ"
+
+msgid "Autoresponder Settings"
+msgstr "การตั้งค่าระบบตอบรับอัตโนมัติ"
+
+msgid "Back To Index"
+msgstr "กลับไป Index"
+
+msgid "Backtrace"
+msgstr "Backtrace"
+
+msgid "Bad data. Expected: %s"
+msgstr "ข้อมูลไม่ถูกต้อง คาดว่า: %s"
+
+msgid "Ban Email <%s>"
+msgstr "Email ที่ถูกกีดกัน<%s>"
+
+msgid "Ban New Email"
+msgstr "กีดกันอีเมลล์ใหม่"
+
+msgid "Ban Status"
+msgstr "สถานะกีดกัน"
+
+msgid "Banlist"
+msgstr "Banlist"
+
+msgid "Banned Email Addresses"
+msgstr "อีเมลที่ถูกแบน"
+
+msgid "Banned Emails"
+msgstr "อีเมล์ที่ถูกกีดกัน"
+
+msgid "Base Variables"
+msgstr "Base Variables"
+
+msgid "Basic Fields"
+msgstr "Basic Fields"
+
+msgid "Basic Information"
+msgstr "ข้อมูลพื้นฐาน"
+
+msgid "Be liberal, they're internal"
+msgstr "รายละเอียด (ถ้ามี)"
+
+msgid "Be patient. The upgrade process will take a couple of seconds."
+msgstr "รอสักครู่ กระบวนการอัพเกรดจะใช้เวลาไม่กี่วินาที"
+
+msgid "Before we begin, we'll check your server configuration to make sure you meet the minimum requirements to run the latest version of osTicket."
+msgstr "ก่อนที่เรา เราจะตรวจสอบการตั้งค่าคอนฟิกเซิร์ฟเวอร์ของคุณให้แน่ใจว่า คุณตอบสนองความต้องการเรียกใช้เวอร์ชันล่าสุดของ osTicket"
+
+msgid "Between"
+msgstr "ระหว่าง"
+
+msgid "Bind Agent Session to IP"
+msgstr "ไม่แสดง IP ของ Staff"
+
+msgid "Built"
+msgstr "สร้างขึ้น"
+
+msgid "Built-in Forms"
+msgstr "ฟอร์ม Built-in "
+
+msgid "CAPTCHA Text"
+msgstr "ข้อความ CAPTCHA"
+
+msgid "CLI"
+msgstr "CLI"
+
+msgid "Can Create Tickets <em>(XML/JSON/EMAIL)</em>"
+msgstr "สามารถสร้าง Tickets <em>(XML/JSON/EMAIL)</em>"
+
+msgid "Can Execute Cron"
+msgstr "สามารถเรียกใช้ Cron"
+
+msgid "Cancel"
+msgstr "ยกเลิก"
+
+msgid "Cancel Changes"
+msgstr "Cancel"
+
+msgid "Canned Attachments"
+msgstr "Canned Attachments"
+
+msgid "Canned Response"
+msgstr "Canned Response"
+
+msgid "Canned Responses"
+msgstr "Canned Response"
+
+msgid "Canned response is in use by email filter(s)"
+msgstr "Canned response ถูกใช้งานโดย email filter(s)"
+
+msgid "Canned response settings"
+msgstr "Canned response settings"
+
+msgid "Cannot compile this regular expression"
+msgstr "Regular Expression"
+
+msgid "Categories"
+msgstr "หมวดหมู่"
+
+msgid "Category Description"
+msgstr "คำอธิบายเกี่ยวกับประเภท"
+
+msgid "Category Listing"
+msgstr "ประเภทรายการ"
+
+msgid "Category Name"
+msgstr "ชื่อประเภท"
+
+msgid "Category Type"
+msgstr "ชนิดประเภท"
+
+msgid "Category already exists"
+msgstr "มีประเภทอยู่แล้ว"
+
+msgid "Category description is required"
+msgstr "จำเป็นต้องกรอกคำอธิบายประเภท"
+
+msgid "Category does not have FAQs"
+msgstr "ประเภทไม่มี  FAQs"
+
+msgid "Category is required"
+msgstr "จำเป็นต้องระบุประเภท"
+
+msgid "Category name is required"
+msgstr "จำเป็นต้องกรอกชื่อประเภท"
+
+msgid "Change"
+msgstr "เปลี่ยน"
+
+msgid "Change Owner"
+msgstr "เปลี่ยนเจ้าของ"
+
+msgid "Change Password"
+msgstr "เปลี่ยนรหัสผ่าน"
+
+msgid "Change Primary Department"
+msgstr "กำหนดสังกัด (แผนก)"
+
+msgid "Change Status"
+msgstr "เปลี่ยนสถานะ"
+
+msgid "Change Tickets Ownership"
+msgstr "เจ้าของเปลี่ยนแปลง Ticket"
+
+msgid "Change user for ticket #%s"
+msgstr "เปลี่ยน user สำหรับ Ticket #%s"
+
+msgid "Check Ticket Status"
+msgstr "ตรวจสอบสถานะทิคเก็ต"
+
+msgid "Check applicable API services enabled for the key."
+msgstr "ตรวจสอบการใช้บริการของ API ที่ใช้สำหรับคีย์"
+
+msgid "Checkbox"
+msgstr "Checkbox"
+
+msgid "Choices"
+msgstr "Choices"
+
+msgid "Choose maximum size of a single file uploaded to this field"
+msgstr "เลือกขนาดสูงสุดของแฟ้มเดี่ยวอัปโหลดไปยังฟิลด์นี้"
+
+msgid "Claim"
+msgstr "ตีกลับ"
+
+msgid "Claim on Response"
+msgstr "Claim on Response"
+
+msgid "Click on the category to browse FAQs or manage its existing FAQs."
+msgstr "คลิกที่ประเภทเพื่อเรียกดูข้อมูล"
+
+msgid "Click on the category to browse FAQs."
+msgstr "คลิกที่ประเภทที่ต้องการทราบคำตอบ"
+
+msgid "Click on the title to edit."
+msgstr "คลิกที่ชื่อเรื่องเมื่อต้องการแก้ไข"
+
+msgid "Click to create a new note"
+msgstr "คลิกเพื่อสร้างบันทึกย่อใหม่"
+
+msgid "Client"
+msgstr "ชื่อผู้ใช้"
+
+msgid "Client Quick Access"
+msgstr "Client Quick Access"
+
+msgid "Client interface is disabled and ONLY admins can access staff control panel."
+msgstr "อินเทอร์เฟซของไคลเอ็นต์ถูกปิดใช้งาน เฉพาะผู้ดูแลระบบเท่านั้นที่สามารถเข้าถึงแผงควบคุมพนักงาน"
+
+msgid "Close"
+msgstr "ปิด"
+
+msgid "Close Date"
+msgstr "วันปิด"
+
+msgid "Closed"
+msgstr "ปิด"
+
+msgid "Closed By"
+msgstr "ปิดโดย"
+
+msgid "Closed Tickets"
+msgstr "ปิดแล้ว"
+
+msgid "Collaborators"
+msgstr "ผู้ร่วมงาน"
+
+msgid "Collaborators (%d)"
+msgstr "ผู้ร่วมงาน (%d)"
+
+msgid "Communication"
+msgstr "การสื่อสาร"
+
+msgid "Company"
+msgstr "องค์กร"
+
+msgid "Company Information"
+msgstr "ข้อมูลบริษัท"
+
+msgid "Company Profile"
+msgstr "ข้อมูลองค์กร"
+
+msgid "Complete the form below to add a new organization."
+msgstr "กรอกแบบฟอร์มด้านล่างเพื่อเพิ่มองค์กรใหม่"
+
+msgid "Completed"
+msgstr "เสร็จสิ้น"
+
+msgid "Config"
+msgstr "การกำหนดค่า"
+
+msgid "Configuration file rename required!"
+msgstr "การกำหนดค่า จำเป็นต้องเปลี่ยนชื่อแฟ้ม"
+
+msgid "Confirm New Password"
+msgstr "ยืนยันรหัสผ่านใหม่"
+
+msgid "Confirm Password"
+msgstr "ยืนยันรหัสผ่าน"
+
+msgid "Confirm your current password and enter a new password to continue"
+msgstr "ยืนยันรหัสผ่านปัจจุบัน และใส่รหัสผ่านใหม่"
+
+msgid "Confirmation sent to user when a new message is appended to an existing ticket."
+msgstr "ยืนยันส่งไปยังผู้ใช้เมื่อข้อความใหม่จะถูกผนวกเข้ากับ Ticket ที่มีอยู่"
+
+msgid "Congratulations! osTicket upgrade has been completed successfully."
+msgstr "ยินดีด้วย! osTicket ได้ถูกอัพเดทสมบูรณ์แล้ว"
+
+msgid "Contact admin for such access"
+msgstr "ติดต่อผู้ดูแลระบบสำหรับการเข้าถึงดังกล่าว"
+
+msgid "Contains"
+msgstr "ประกอบด้วย"
+
+msgid "Content"
+msgstr "เนื้อหา"
+
+msgid "Continue"
+msgstr "ดำเนินการต่อ"
+
+msgid "Copy Paste"
+msgstr "คัดลอกวาง"
+
+msgid "Copyright"
+msgstr "ลิขสิทธิ์"
+
+msgid "Correct any errors below and try again."
+msgstr "แก้ไขข้อผิดพลาดด้านล่างนี้ แล้วลองอีกครั้ง"
+
+msgid "Cpanel"
+msgstr "Cpanel"
+
+msgid "Create Date"
+msgstr "วันที่สร้าง"
+
+msgid "Create Dept"
+msgstr "Create Dept"
+
+msgid "Create New Organization"
+msgstr "สร้างองค์กรใหม่"
+
+msgid "Create New Ticket"
+msgstr "สร้าง Ticket ใหม่"
+
+msgid "Create New User"
+msgstr "สร้างผู้ใช้ใหม่"
+
+msgid "Create Task"
+msgstr "สร้าง Task"
+
+msgid "Create Team"
+msgstr "สร้างทีมงาน"
+
+msgid "Create Ticket"
+msgstr "สร้าง Ticket"
+
+msgid "Create a Password"
+msgstr "สร้างรหัสผ่าน"
+
+msgid "Create an account"
+msgstr "สร้างบัญชีผู้ใช้"
+
+msgid "Created"
+msgstr "สร้าง"
+
+msgid "Created On"
+msgstr "สร้างขึ้นบน"
+
+msgid "Cron Job"
+msgstr "Cron Job"
+
+msgid "Cron job executed"
+msgstr "Cron job executed"
+
+msgid "Current Password"
+msgstr "รหัสผ่านปัจจุบัน"
+
+msgid "Current Status"
+msgstr "สถานะปัจจุบัน"
+
+msgid "Current password is required"
+msgstr "Current password is required"
+
+msgid "Currently selected user"
+msgstr "ผู้ใช้ที่เลือกในปัจจุบัน"
+
+msgid "Custom"
+msgstr "กำหนดเอง"
+
+msgid "Custom (Regular Expression)"
+msgstr "Custom (Regular Expression)"
+
+msgid "Custom Forms"
+msgstr "กำหนดแบบฟอร์มเอง"
+
+msgid "Custom Lists"
+msgstr "รายการที่กำหนดเอง"
+
+msgid "Custom lists are used to provide drop-down lists for custom forms."
+msgstr "เป็นส่วนที่ใช้ในการสร้างรายการตัวเลือก สำหรับนำไปใช้ในการสร้างฟอร์มใหม่"
+
+msgid "Customer Support System"
+msgstr "Customer Support System"
+
+msgid "DEBUG"
+msgstr "DEBUG"
+
+msgid "Dashboard"
+msgstr "Dashboard"
+
+msgid "Date"
+msgstr "วัน"
+
+msgid "Date Added"
+msgstr "สร้างเมื่อวัน"
+
+msgid "Date Created"
+msgstr "วันที่สร้าง"
+
+msgid "Date Format"
+msgstr "รูปแบบ:: วัน"
+
+msgid "Date Installed"
+msgstr "วันติดตั้ง"
+
+msgid "Date and Time"
+msgstr "Date and Time"
+
+msgid "Date and Time Format"
+msgstr "รูปแบบ:: วัน-เวลา"
+
+msgid "Date and Time Options"
+msgstr "ตัวเลือกวันและเวลา"
+
+msgid "Date created"
+msgstr "วันที่สร้าง"
+
+msgid "Date format is required"
+msgstr "จำเป็นต้องกรอกรูปแบบวัน"
+
+msgid "Datetime format is required"
+msgstr "จำเป็นต้องกรอกรูปแบบวันที่และเวลา"
+
+msgid "Day, Date and Time Format"
+msgstr "รูปแบบ:: วัน-วันที่-เวลา"
+
+msgid "Day, Datetime format is required"
+msgstr "จำเป็นต้องกรอกรูปแบบ วัน, วันที่และเวลา"
+
+msgid "Debug logs"
+msgstr "Debug logs"
+
+msgid "Default"
+msgstr "ค่าเริ่มต้น"
+
+msgid "Default Alert Email"
+msgstr "อีเมลล์แจ้งเตือนเริ่มต้น"
+
+msgid "Default Department"
+msgstr "แผนกเริ่มต้น"
+
+msgid "Default Department is required"
+msgstr "จำเป็นต้องกรอกแผนกเริ่มต้น"
+
+msgid "Default From Name"
+msgstr "แบบชื่อเบื้องต้น"
+
+msgid "Default Help Topic"
+msgstr "หัวข้อเริ่มต้น"
+
+msgid "Default Log Level"
+msgstr "Default Log Level"
+
+msgid "Default MTA"
+msgstr "MTA เริ่มต้น"
+
+msgid "Default Page Size"
+msgstr "ขนาดหน้าเริ่มต้น"
+
+msgid "Default Paper Size"
+msgstr "ขนาดกระดาษเริ่มต้น"
+
+msgid "Default Priority"
+msgstr "ระดับความสำคัญเริ่มต้น"
+
+msgid "Default SLA"
+msgstr "ข้อตกลงการใช้บริการ"
+
+msgid "Default Signature"
+msgstr "ลายเซ็นเริ่มต้น"
+
+msgid "Default Status"
+msgstr "สถานะเริ่มต้น"
+
+msgid "Default System Email"
+msgstr "อีเมลล์เริ่มต้นของระบบ"
+
+msgid "Default Task Number Format"
+msgstr "รูปแบบ Task Number"
+
+msgid "Default Task Number Sequence"
+msgstr "ลำดับ Task Number"
+
+msgid "Default Template Set"
+msgstr "ชุดเทมเพลตเริ่มต้น"
+
+msgid "Default Thank-You Page"
+msgstr "ข้อความขอบคุณ"
+
+msgid "Default Ticket Number Format"
+msgstr "รูปแบบ Ticket No. เริ่มต้น"
+
+msgid "Default Ticket Number Sequence"
+msgstr "ลำดับ Ticket No. เริ่มต้น"
+
+msgid "Default Time Zone"
+msgstr "โซนเวลาเริ่มต้น"
+
+msgid "Default Timezone is required"
+msgstr "จำเป็นต้องกรอก Default Timezone "
+
+msgid "Default email is required"
+msgstr "ระบุอีเมล์เริ่มต้น"
+
+msgid "Default email only applies to outgoing emails without SMTP setting."
+msgstr "อีเมล์เริ่มต้น สามารถกำหนดอีเมล์ส่งออกโดยไม่ต้องตั้งค่า SMTP "
+
+msgid "Default help topic must be set to active"
+msgstr "Help topic เริ่มต้นต้องตั้งค่าเป็นใช้งานอยู่"
+
+msgid "Default selection for this field"
+msgstr "Default selection for this field"
+
+msgid "Definition"
+msgstr "สร้างรายการ"
+
+msgid "Delete"
+msgstr "ลบ"
+
+msgid "Delete %1$s %2$s %3$s and any associated attachments and data."
+msgstr "ลบ %1$s %2$s %3$s ผู้เกี่ยวข้อง สิ่งที่แนบมา และข้อมูล"
+
+msgid "Delete %s"
+msgstr "ลบ %s"
+
+msgid "Delete Category"
+msgstr "ลบประเภท"
+
+msgid "Delete Draft"
+msgstr "ลบร่าง"
+
+msgid "Delete FAQ"
+msgstr "ลบ FAQ"
+
+msgid "Delete Organization"
+msgstr "ลบองค์กร"
+
+msgid "Delete Selected Entries"
+msgstr "ลบรายการที่เลือก"
+
+msgid "Delete Ticket"
+msgstr "ลบ Ticket"
+
+msgid "Delete User"
+msgstr "ลบผู้ใช้"
+
+msgid "Delete emails"
+msgstr "ลบอีเมล์"
+
+msgid "Deleted"
+msgstr "ลบแล้ว"
+
+msgid "Deleted data CANNOT be recovered, including any associated attachments."
+msgstr "ลบข้อมูล!! คุณจะไม่สามารถกู้คืนข้อมูลโต้ตอบจากผู้เกี่ยวข้องและไฟล์แนบทั้งหมด "
+
+msgid "Deleted data CANNOT be recovered."
+msgstr "ไม่สามารถกู้คืนข้อมูลที่ถูกลบ"
+
+msgid "Deleted organization CANNOT be recovered"
+msgstr "ลบองค์กรไม่สามารถกู้คืน"
+
+msgid "Deleted tickets CANNOT be recovered, including any associated attachments."
+msgstr "หากคุณยืนยันการลบ Ticket นี้ จะ <0>ไม่สามารถกู้คืน </0> ทั้งข้อมูลการโต้ตอบ และไฟล์แนบใดๆ ทีเ่กี่ยวข้องในภายหลัง "
+
+msgid "Deleted users and tickets CANNOT be recovered"
+msgstr "ไม่สามารถกู้คืนผู้ใช้ และ Ticket ที่ถูกลบ"
+
+msgid "Department"
+msgstr "แผนก"
+
+msgid "Department Email"
+msgstr "อีเมล์แผนก"
+
+msgid "Department Information"
+msgstr "ข้อมูลแผนก"
+
+msgid "Department Manager"
+msgstr "ผู้จัดการแผนก"
+
+msgid "Department Members"
+msgstr "อีเมลล์แจ้งสมาชิกในแผนก"
+
+msgid "Department Name (%s)"
+msgstr "ชื่อแผนก (%s)"
+
+msgid "Department Signature"
+msgstr "ลายเซ็นของแผนก"
+
+msgid "Department Signature (%s)"
+msgstr "ลายเซ็นต์ของแผนก (%s)"
+
+msgid "Department already exists"
+msgstr "มีแผนกอยู่แล้ว"
+
+msgid "Department is required"
+msgstr "จำเป็นต้องกรอกแผนก"
+
+msgid "Department members only"
+msgstr "สมาชิกในแผนกเท่านั้น"
+
+msgid "Department selection is required"
+msgstr "จำเป็นต้องเลือกแผนก"
+
+msgid "Department's Default"
+msgstr "เริ่มต้นของแผนก"
+
+msgid "Departments"
+msgstr "แผนก"
+
+msgid "Departments with agents can not be deleted. Move the agents first."
+msgstr "ไม่สามารถลบหน่วยงาน มี Staff อยู่ ย้ายสังกัด Staff ก่อน"
+
+msgid "Descending"
+msgstr "จากมากไปหาน้อย"
+
+msgid "Description"
+msgstr "คำอธิบาย"
+
+msgid "Diagnostic"
+msgstr "วินิจฉัย"
+
+msgid "Disable"
+msgstr "ปิดใช้งาน"
+
+msgid "Disabled"
+msgstr "ปิดใช้งานแล้ว"
+
+msgid "Disabled — All users are guests"
+msgstr "ปิด— ผู้ใช้ทุกคนเป็นผู้เยี่ยมชม"
+
+msgid "Disabling knowledge base disables clients' interface."
+msgstr "ปิดการใช้งานอินเทอร์เฟซของไคลเอนต์"
+
+msgid "Dispatcher compile error. Function not callable"
+msgstr "Dispatcher compile error. Function not callable"
+
+msgid "Display format"
+msgstr "รูปแบบการแสดงผล"
+
+msgid "Do Not Email Reply"
+msgstr "ไม่ต้องส่งอีเมล์ตอบกลับ"
+
+msgid "Does Not Contain"
+msgstr "ไม่ประกอบด้วย"
+
+msgid "Does Not Match Regex"
+msgstr "ไม่ตรงกับ Regex"
+
+msgid "Download"
+msgstr "ดาวน์โหลด"
+
+msgid "Drop Down"
+msgstr "Drop Down"
+
+msgid "Drop files here or %s choose them %s"
+msgstr "ลากไฟล์แนบมาที่นี่  %s หรือคลิกเพื่อเลือก %s"
+
+msgid "Due Date"
+msgstr "วันครบกำหนด"
+
+msgid "Due date can NOT be set on a closed ticket"
+msgstr "ไม่สามารถตั้งวันกำหนดใน Ticket ที่ปิดอยู่"
+
+msgid "Due date must be in the future"
+msgstr "ต้องกำหนดวันครบกำหนดเป็นวันในอนาคต"
+
+msgid "Due date overrides SLA's grace period."
+msgstr "กำหนดระยะเวลาการตอบสนองตามแผน SLA"
+
+msgid "Dynamic Fields"
+msgstr "Dynamic Fields"
+
+msgid "ERROR"
+msgstr "ERROR"
+
+msgid "Earliest"
+msgstr "Timezone Aware"
+
+msgid "Earliest date selectable"
+msgstr "Earliest date selectable"
+
+msgid "Edit"
+msgstr "แก้ไข"
+
+msgid "Edit Category"
+msgstr "แก้ไขประเภท"
+
+msgid "Edit FAQ"
+msgstr "แก้ไข FAQ"
+
+msgid "Edit Thread Entry"
+msgstr "ป้อนข้อมูลแก้ไข"
+
+msgid "Editing Ticket #%s"
+msgstr "แก้ไข Ticket  #%s "
+
+msgid "Email %s added to banlist"
+msgstr "เพิ่มอีเมล์ %s ในรายการกีดกัน"
+
+msgid "Email (%s)"
+msgstr "อีเมลล์ (%s)"
+
+msgid "Email Access Link"
+msgstr "เข้าสู่ระบบ"
+
+msgid "Email Address"
+msgstr "อีเมล"
+
+msgid "Email Address Name"
+msgstr "อีเมล์"
+
+msgid "Email Addresses"
+msgstr "ที่อยู่อีเมล์"
+
+msgid "Email Diagnostic"
+msgstr "วิเคราะห์อีเมล์"
+
+msgid "Email Fetching"
+msgstr "ดึงข้อมูลอีเมล์"
+
+msgid "Email Meta-Data"
+msgstr "Email Meta-Data"
+
+msgid "Email Name"
+msgstr "Email Name"
+
+msgid "Email Settings"
+msgstr "การตั้งค่าอีเมล์"
+
+msgid "Email Settings and Options"
+msgstr "การตั้งค่าอีเมล์และตัวเลือก"
+
+msgid "Email Subject and Body"
+msgstr "ห้วข้อ Email และเนื้อหา"
+
+msgid "Email Template Set"
+msgstr "ชุดอีเมลเทมเพลต"
+
+msgid "Email Template Sets"
+msgstr "ชุดอีเมลเทมเพลต"
+
+msgid "Email Templates"
+msgstr "แม่แบบอีเมล"
+
+msgid "Email address added to ban list successfully"
+msgstr "ที่เพิ่ม Email กีดกันลงในรายการ เรียบร้อย"
+
+msgid "Email already exists"
+msgstr "มีอีเมล์อยู่แล้ว"
+
+msgid "Email already in banlist"
+msgstr "อีเมล์อยู่ในลิสต์ที่ถูกกีดกันแล้ว"
+
+msgid "Email already in the ban list"
+msgstr "Email อยู่ใน ban list แล้ว"
+
+msgid "Email already in use by another agent"
+msgstr "อีเมล์ถูกใช้แล้ว โดย Staff อื่น"
+
+msgid "Email already registered. Would you like to %1$s sign in %2$s?"
+msgstr "อีเมล์ถูกลงทะเบียนแล้ว คุณต้องการ %1$s  sign in %2$s?"
+
+msgid "Email already setup as system email"
+msgstr "อีเมล์ตั้งค่าแล้วเป็นอีเมล์ระบบ"
+
+msgid "Email already used as admin email!"
+msgstr "อีเมล์ที่ใช้เป็นอีเมล์ admin อยู่แล้ว"
+
+msgid "Email attachments to the user"
+msgstr "ไฟล์ที่แนบอีเมล์ไปยังผู้ใช้"
+
+msgid "Email in use by an agent"
+msgstr "อีเมลล์ถูกใช้งานโดย Staff"
+
+msgid "Email is assigned to another user"
+msgstr "อีเมล์ถูกกำหนดให้กับผู้ใช้อื่น"
+
+msgid "Email is in banlist! Must be removed before any reply/response"
+msgstr "อีเมล์อยู่ใน banlist ต้องเอาออกก่อนการตอบสนองใดๆ"
+
+msgid "Email is in banlist. Must be removed to reply."
+msgstr "อีเมลล์อยู่ในรายการถูกกีดกัน จำเป็นต้องลบออกเพื่อตอบกลับ"
+
+msgid "Email is not in the banlist"
+msgstr "อีเมล์ไม่อยู่ในรายการที่กีดกัน"
+
+msgid "Email name required"
+msgstr "ต้องการชื่ออีเมล์"
+
+msgid "Email or Username"
+msgstr "Email"
+
+msgid "Email removed from banlist"
+msgstr "อีเมล์ที่ถูกลบออกจากรายการที่กีดกัน"
+
+msgid "Email templates must define both \"subject\" and \"body\" parts of the template"
+msgstr "เท็มเพลตอีเมล์ต้องกำหนดทั้ง \"เรื่อง\" และ \"เนื้อหา\" "
+
+msgid "Emailed Tickets Priority"
+msgstr "Emailed Tickets Priority"
+
+msgid "Emails"
+msgstr "อีเมลล์"
+
+msgid "Emails Per Fetch"
+msgstr "จำนวนอีเมลต่อการดึงข้อมูล"
+
+msgid "Enable"
+msgstr "เปิดใช้งาน"
+
+msgid "Enable Attachments"
+msgstr "ยอมรับไฟล์แนบ"
+
+msgid "Enable CAPTCHA on new web tickets."
+msgstr "ใช้งาน CAPTCHA เมื่อสร้าง Ticket ใหม่"
+
+msgid "Enable Canned Responses"
+msgstr "เปิดการโต้ตอบ"
+
+msgid "Enable Knowledge Base"
+msgstr "เปิดใช้งาน"
+
+msgid "Enabled"
+msgstr "เปิดใช้งาน"
+
+msgid "Ends With"
+msgstr "ลงท้ายด้วย"
+
+msgid "Enter a new password"
+msgstr "ใส่รหัสผ่านใหม่"
+
+msgid "Enter a number"
+msgstr "ป้อนหมายเลข"
+
+msgid "Enter a phone number for the extension"
+msgstr "ใส่หมายเลขโทรศัพท์สำหรับการต่ออายุ"
+
+msgid "Enter a valid IP address"
+msgstr "ป้อนที่อยู่ IP ที่ถูกต้อง"
+
+msgid "Enter a valid date"
+msgstr "ป้อนวันถูกต้อง"
+
+msgid "Enter a valid email address"
+msgstr "ป้อนที่อยู่อีเมล์ที่ถูกต้อง"
+
+msgid "Enter a valid email domain, like domain.com"
+msgstr "ป้อนโดเมนอีเมลที่ถูกต้อง, เช่น domain.com"
+
+msgid "Enter a valid phone extension"
+msgstr "ป้อนเบอร์ต่อที่ถูกต้อง"
+
+msgid "Enter a valid phone number"
+msgstr "ป้อนหมายเลขโทรศัพท์ที่ถูกต้อง"
+
+msgid "Enter lock time in minutes"
+msgstr "ป้อนเวลาล็อค เป็นนาที"
+
+msgid "Enter one name and email address per line."
+msgstr "ป้อนชื่อ และอีเมลล์ 1คนต่อบรรทัด"
+
+msgid "Enter text shown on the image"
+msgstr "ป้อนข้อความที่แสดงในรูป"
+
+msgid "Enter the text shown on the image."
+msgstr "ป้อนข้อความที่แสดงในรูป"
+
+msgid "Enter valid numeric value"
+msgstr "ป้อนค่าตัวเลขที่ถูกต้อง"
+
+msgid "Enter your username or email address again in the form below and press the <strong>Login</strong> to access your account and reset your password."
+msgstr "ใส่ชื่อ หรืออีเมลล์ อีกครั้งในช่องด้านล้างนี้ และกด <strong>Login</strong> เพื่อเข้าสู่ระบบ และเปลี่ยนแปลงรหัสผ่านใหม่ "
+
+msgid "Enter your username or email address below"
+msgstr "ป้อน Email ของคุณด้านล่าง"
+
+msgid "Enter your username or email address in the form below and press the <strong>Send Email</strong> button to have a password reset link sent to your email account on file."
+msgstr "ใส่ Email ของคุณในช่องด้านล่างนี้ แล้วคลิกปุ่ม  <strong> ส่งอีเมลล์ </strong>  ระบบจะส่ง Link สำหรับตั้งรหัสผ่านใหม่ไปยัง Email ของคุณ [ ถ้าไม่ได้รับ Email กรุณาตรวจสอบในถังขยะ (Junk) ]"
+
+msgid "Equal"
+msgstr "เท่ากับ"
+
+msgid "Error"
+msgstr "Error"
+
+msgid "Error accessing SQL file %s"
+msgstr "ข้อผิดพลาดเข้าถึงไฟล์ SQL  %s"
+
+msgid "Error updating ticket status"
+msgstr "ข้อผิดพลาด  ปรับปรุงสถานะ Ticket "
+
+msgid "Errors"
+msgstr "ข้อผิดพลาด"
+
+msgid "Errors configuring your profile. See messages below"
+msgstr "ข้อผิดพลาดในการกำหนดค่าโปรไฟล์ของคุณ ดูข้อความด้านล่าง"
+
+msgid "Every minute"
+msgid_plural "Every %d minutes"
+msgstr[0] "ทุก %d นาที"
+
+msgid "Excessive failed login attempts"
+msgstr "ความพยายามเข้าสู่ระบบล้มเหลวมากเกินไป"
+
+msgid "Excessive login attempts (%s)"
+msgstr "ความพยายามเข้าสู่ระบบมากเกินไป (%s)"
+
+msgid "Excessive login attempts (user)"
+msgstr "ความพยายามเข้าสู่ระบบมากเกินไป (ผู้ใช้)"
+
+msgid "Excessive login attempts by a user."
+msgstr "พยายามเข้าสู่ระบบมากเกินไป โดยผู้ใช้"
+
+msgid "Excessive login attempts by an agent?"
+msgstr "Excessive login attempts by Staff?"
+
+msgid "Execution Order"
+msgstr "ลำดับการดำเนินการ"
+
+msgid "Expandable Variables"
+msgstr "Expandable Variables"
+
+msgid "Export"
+msgstr "ส่งออก"
+
+msgid "Ext"
+msgstr "Ext"
+
+msgid "Extension"
+msgstr "ส่วนขยาย"
+
+msgid "F. Last"
+msgstr "F. Last"
+
+msgid "FAQ"
+msgstr "FAQ"
+
+msgid "FAQ Categories"
+msgstr "ประเภท FAQ"
+
+msgid "FAQ answer is required"
+msgstr "จำเป็นต้องตอบ FAQ"
+
+msgid "FAQ category the question belongs to."
+msgstr "FAQ ประเภทคำถามอยู่ภายใต้"
+
+msgid "FAQs"
+msgstr "ถาม-ตอบ"
+
+msgid "FTP"
+msgstr "FTP"
+
+msgid "Failed agent login attempt (%s)"
+msgstr "ความพยายามเข้าสู่ระบบในฐานะ Staff ล้มเหลว (%s)"
+
+msgid "Failed login attempt (user)"
+msgstr "เข้าสู่ระบบล้มเหลว (ผู้ใช้)"
+
+msgid "Fetch Frequency"
+msgstr "ความถึ่ในการดึงข้อมูล"
+
+msgid "Fetch interval required"
+msgstr "นำมาใช้ช่วงที่จำเป็น"
+
+msgid "Fetch on auto-cron"
+msgstr "Fetch on auto-cron"
+
+msgid "Fetched Emails"
+msgstr "ดึงอีเมล"
+
+msgid "Fewest digits allowed in a valid phone number"
+msgstr " Fewest digits allowed in a valid phone number"
+
+msgid "Field Configuration"
+msgstr "กำหนดค่าฟิลด์"
+
+msgid "Fields"
+msgstr "Fields"
+
+msgid "File Import Error"
+msgstr "ไฟล์ที่นำเข้า Error"
+
+msgid "File Upload"
+msgstr "อัปโหลดไฟล์"
+
+msgid "File Upload Error"
+msgstr "ข้อผิดพลาดในการอัปโหลดไฟล์"
+
+msgid "File size is too large"
+msgstr "ขนาดของไฟล์ใหญ่เกินไป"
+
+msgid "File type is not allowed"
+msgstr "ไม่รองรับไฟล์ชนิดนี้"
+
+msgid "Filter"
+msgstr "ตัวกรอง"
+
+msgid "Filter Actions"
+msgstr "ตัวกรองการดำเนินการ"
+
+msgid "Filter Name"
+msgstr "ชื่อตัวกรอง"
+
+msgid "Filter Rules"
+msgstr "สร้างกฏการกรองข้อมูล"
+
+msgid "Filter Status"
+msgstr "ตัวกรองสถานะ"
+
+msgid "First"
+msgstr "ชื่อ"
+
+msgid "First L."
+msgstr "First L."
+
+msgid "First Last"
+msgstr "First Last"
+
+msgid "First M. Last"
+msgstr "First M. Last"
+
+msgid "First Name"
+msgstr "ชื่อ"
+
+msgid "First name is required"
+msgstr "ชื่อที่ถูกต้อง"
+
+msgid "First name required"
+msgstr "กรุณากรอกชื่อ"
+
+msgid "Flagged as overdue by the system {timestamp}"
+msgstr "ระบบแจ้งเตือน สถานะเกิดกำหนด {timestamp}"
+
+msgid "For EndUsers Only"
+msgstr "เฉพาะผู้ใช้"
+
+msgid "For details - please view %s or check your email."
+msgstr "สำหรับรายละเอีย กรุณาตรวจสอบ %s หรือเช็ค Email ของคุณ"
+
+msgid "Forgot My Password"
+msgstr "ลืมรหัสผ่านของฉัน"
+
+msgid "Forgot your login info? Contact Admin."
+msgstr "ลืมข้อมูลล็อกอินของคุณ ติดต่อผู้ดูแลระบบ"
+
+msgid "Form Fields"
+msgstr "Form Fields"
+
+msgid "Format"
+msgstr "รูปแบบ"
+
+msgid "Forms"
+msgstr "แบบฟอร์ม"
+
+msgid "Free text shown in the form, such as a disclaimer"
+msgstr "Free text shown in the form, such as a disclaimer"
+
+msgid "Frequently Asked Questions"
+msgstr "คำถามที่พบบ่อย"
+
+msgid "From"
+msgstr "จาก"
+
+msgid "From Email"
+msgstr "จากอีเมล์"
+
+msgid "From name to use when replying to a thread"
+msgstr "รูปแบบชื่อเพื่อใช้ในการโต้ตอบ"
+
+msgid "Full Name"
+msgstr "ชื่อ - นามสกุล"
+
+msgid "General Settings"
+msgstr "การตั้งค่าทั่วไป"
+
+msgid "Getting ready!"
+msgstr "เตรียมตัว"
+
+msgid "Global default task settings and options."
+msgstr "ค่าเริ่มต้น"
+
+msgid "Global setting - can be disabled at department or email level."
+msgstr "ตั้งค่าส่วนกลาง - สามารถปิดใช้งานในระดับแผนกหรืออีเมล์"
+
+msgid "Go!"
+msgstr "ค้นหา!"
+
+msgid "Good luck."
+msgstr "โชคดี"
+
+msgid "Grace Period"
+msgstr "ระยะเวลาผ่อนผัน"
+
+msgid "Grace Period (hrs)"
+msgstr "ตอบกลับภายใน (ชม.)"
+
+msgid "Guest"
+msgstr "Guest"
+
+msgid "Guest Ticket Access"
+msgstr "Guest Ticket Access"
+
+msgid "Guest User"
+msgstr "ผู้ใช้ที่ยังมิได้ลงทะเบียน"
+
+msgid "HTML"
+msgstr "HTML"
+
+msgid "Have an account with us?"
+msgstr "คุณมีบัญชีผู้ใช้หรือยัง? "
+
+msgid "Header Spoofing"
+msgstr "หัวข้อหลอก"
+
+msgid "Height"
+msgstr "ความสูง"
+
+msgid "Help Text"
+msgstr "ข้อความวิธีใช้"
+
+msgid "Help Topic"
+msgstr "หัวข้อการช่วยเหลือ"
+
+msgid "Help Topic Information"
+msgstr "ข้อมูลหัวข้อการช่วยเหลือ"
+
+msgid "Help Topics"
+msgstr "Help Topics"
+
+msgid "Help text shown with the field"
+msgstr "มีฟิลด์ข้อความวิธีใช้"
+
+msgid "Help topic"
+msgstr "หัวข้อ"
+
+msgid "Help topic name is required"
+msgstr "จำเป็นต้องกรอก Help topic"
+
+msgid "Help topic selection is required"
+msgstr "จำเป็นต้องเลือก Help topic "
+
+msgid "Helpdesk Name"
+msgstr "ชื่อของแผนกช่วยเหลือ"
+
+msgid "Helpdesk Name/Title"
+msgstr "Helpdesk Name/Title"
+
+msgid "Helpdesk Status"
+msgstr "สถานะของแผนกช่วยเหลือ"
+
+msgid "Helpdesk URL"
+msgstr "Helpdesk URL"
+
+msgid "Helpdesk URL is required"
+msgstr "จำเป็นต้องระบุชื่อ URL"
+
+msgid "Helpdesk software - powered by osTicket"
+msgstr "Helpdesk software - powered by osTicket"
+
+msgid "Helpdesk title is required"
+msgstr "จำเป็นต้องระบุชื่อ Helpdesk"
+
+msgid "Hide agent's name on responses."
+msgstr "ซ่อนชื่อของ Staff ในการตอบ"
+
+msgid "Highly recommended for non western european language content"
+msgstr "ขอแนะนำอย่างมาก สำหรับเนื้อหาที่ไม่ใช้ในภาษายุโรปตะวันตก"
+
+msgid "Highly recommended for plugins and language packs"
+msgstr "ขอแนะนำอย่างมาก สำหรับปลั๊กอินและชุดภาษา"
+
+msgid "Host name required"
+msgstr "จำเป็นต้องระบุชื่อโฮสต์"
+
+msgid "Hostname"
+msgstr "ชื่อโฮสต์"
+
+msgid "Human Verification"
+msgstr "ตรวจสอบบุคคล"
+
+msgid "I'm an agent"
+msgstr "เข้าระบบในสถานะ Staff"
+
+msgid "IP"
+msgstr "IP"
+
+msgid "IP Address"
+msgstr "IP Address"
+
+msgid "If this is your first time contacting us or you've lost the ticket number, please %s open a new ticket %s"
+msgstr "ถ้านี่เป็นครั้งแรกของคุณที่ติดต่อเรา หรือคุณจำหมายเลข Ticket ไม่ได้กรุณาติดต่อเรา หรือ %s สร้าง Ticket ใหม่ %s"
+
+msgid "If you experience any problems, you can always restore your files/database backup."
+msgstr "หากคุณประสบปัญหาใด ๆ คุณสามารถคืนค่าสำเนาสำรองของแฟ้ม/ฐานข้อมูลเสมอ"
+
+msgid "Image is too square. Upload a wider image"
+msgstr "รูปสี่เหลี่ยมเกินไป อัปโหลดทีมีความกว้างมากขึ้น"
+
+msgid "Import"
+msgstr "Import"
+
+msgid "Import Remote User"
+msgstr "Import Remote User"
+
+msgid "Import Users"
+msgstr "นำเข้าผู้ใช้งาน"
+
+msgid "Improves performance creating and processing JSON"
+msgstr "ปรับปรุงประสิทธิภาพในการสร้าง และประมวลผล JSON"
+
+msgid "In-Use"
+msgstr "ใช้งานอยู่"
+
+msgid "In-use template set cannot be disabled!"
+msgstr "เทมเพลตถูกใช้งานอยู่ ไม่สามารถปิดได้"
+
+msgid "Incoming Emails"
+msgstr "อีเมลขาเข้า"
+
+msgid "Incoming message"
+msgstr "ข้อความขาเข้า"
+
+msgid "Incomplete client information"
+msgstr "ข้อมูลลูกค้าสมบูรณ์"
+
+msgid "Incomplete selection"
+msgstr "ตัวเลือกที่ไม่สมบูรณ์"
+
+msgid "Increment"
+msgstr "เพิ่มขึ้น"
+
+msgid "Indicate ticket source"
+msgstr "ระบุแหล่งของ Ticket"
+
+msgid "Indicate what to do with fetched emails"
+msgstr "ระบุว่า จะทำอะไรกับอีเมล์ที่ดึง"
+
+msgid "Information"
+msgstr "ข้อมูล"
+
+msgid "Install"
+msgstr "ติดตั้ง"
+
+msgid "Install a new plugin"
+msgstr "ติดตั้งปลั๊กอินใหม่"
+
+msgid "Installed Language Packs"
+msgstr "ติดตั้งชุดภาษา"
+
+msgid "Instructions"
+msgstr "คำอธิบาย"
+
+msgid "Internal"
+msgstr "ภายใน"
+
+msgid "Internal Activity Alert"
+msgstr "แจ้งเตือนภายใน"
+
+msgid "Internal Note"
+msgstr "บันทึกภายใน"
+
+msgid "Internal Notes"
+msgstr "บันทึกภายใน"
+
+msgid "Internal error occurred"
+msgstr "เกิดข้อผิดพลาดภายใน"
+
+msgid "Internal list for email banning. Do not remove"
+msgstr "รายการใช้ภายในสำหรับอีเมลล์ที่ห้ามใช้ ห้ามลบออก"
+
+msgid "Internal note <em>(expandable)</em>"
+msgstr "หมายเหตุภายใน<em>(ขยายได้)</em>"
+
+msgid "Internal note posted successfully"
+msgstr "โพสต์บันทึกภายในสำเร็จแล้ว"
+
+msgid "Internal notes viewable by all admins."
+msgstr "หมายเหตุภายในสามารถดูได้ โดยผู้ดูแลระบบทั้งหมด"
+
+msgid "Internal, Optional"
+msgstr "บันทึกภายใน , Optional"
+
+msgid "Internal, Required"
+msgstr "บันทึกภายใน - บังคับตอบ"
+
+msgid "Invalid CSRF Token"
+msgstr "โทเค็นไม่ถูกต้อง CSRF"
+
+msgid "Invalid CSRF token [%1$s] on %2$s"
+msgstr "ถูกต้อง CSRF โทเค็น [%1$s] บน %2$s"
+
+msgid "Invalid action"
+msgstr "การดำเนินการไม่ถูกต้อง"
+
+msgid "Invalid character in variable name. Please use letters and numbers only."
+msgstr "Invalid character in variable name. Please use letters and numbers only."
+
+msgid "Invalid current password!"
+msgstr "รหัสผ่านปัจจุบันไม่ถูกต้อง"
+
+msgid "Invalid date format - must be MM/DD/YY"
+msgstr "รูปแบบวันไม่ถูก - ต้องเป็น MM/DD/YY"
+
+msgid "Invalid due date"
+msgstr "วันครบกำหนดใช้ไม่ได้"
+
+msgid "Invalid image file type"
+msgstr "ชนิดภาพไม่ถูกต้อง"
+
+msgid "Invalid input"
+msgstr "ป้อนข้อมูลไม่ถูกต้อง"
+
+msgid "Invalid login"
+msgstr "login ไม่ถูกต้อง"
+
+msgid "Invalid match selection"
+msgstr "เลือกจับคู่ไม่ถูกต้อง"
+
+msgid "Invalid match type selection"
+msgstr "เลือกชนิดการจับคู่ไม่ถูกต้อง"
+
+msgid "Invalid object: %s: Expected class"
+msgstr "วัตถุไม่ถูกต้อง: %s:ระดับที่คาดไว้"
+
+msgid "Invalid or missing information"
+msgstr "ข้อมูลไม่ถูกต้อง หรือไม่"
+
+msgid "Invalid reset token"
+msgstr "Invalid reset token"
+
+msgid "Invalid reset token. Logout and try again"
+msgstr "Invalid reset token. ออกจากระบบและลองอีกครั้ง"
+
+msgid "Invalid source given - %s"
+msgstr "กำหนดแหล่งที่มาไม่ถูกต้อง - %s"
+
+msgid "Invalid ticket origin given"
+msgstr "จุดกำเนิดตั๋วไม่ถูกต้อง"
+
+msgid "Invalid user-id"
+msgstr "รหัสผู้ใช้ไม่ถูกต้อง"
+
+msgid "Invalid user-id given"
+msgstr "รหัสผู้ใช้ไม่ถูกต้อง"
+
+msgid "Item Properties"
+msgstr "คุณสมบัติ"
+
+msgid "Knowledge Base Settings and Options"
+msgstr "ตัวเลือกการตั้งค่าฐานข้อมูลองค์ความรู้"
+
+msgid "Knowledge Base Status"
+msgstr "สถานะองค์ความรู้"
+
+msgid "Knowledgebase"
+msgstr "คลังความรู้"
+
+msgid "Knowledgebase Settings"
+msgstr "การตั้งค่าองค์ความรู้"
+
+msgid "Label"
+msgstr "ป้ายชื่อ"
+
+msgid "Label is required for custom form fields"
+msgstr "กำหนดให้ระบุลาเบล สำหรับเขตข้อมูลฟอร์มแบบกำหนดเอง"
+
+msgid "Landing Page"
+msgstr "Landing Page"
+
+msgid "Language"
+msgstr "ภาษา"
+
+msgid "Last"
+msgstr "นามสกุล"
+
+msgid "Last Login"
+msgstr "เข้าสู่ระบบล่าสุด"
+
+msgid "Last Message"
+msgstr "ข้อความล่าสุด"
+
+msgid "Last Name"
+msgstr "นามสกุล"
+
+msgid "Last Respondent"
+msgstr "ตอบล่าสุด"
+
+msgid "Last Response"
+msgstr "ตอบล่าสุด"
+
+msgid "Last Updated"
+msgstr "ปรับปรุงล่าสุดเมื่อ"
+
+msgid "Last Updated %s"
+msgstr "ปรับปรุงล่าสุด %s "
+
+msgid "Last month"
+msgstr "กำหนดวันที่เอง"
+
+msgid "Last name is required"
+msgstr "กรุณากรอกนามสกุล"
+
+msgid "Last name required"
+msgstr "กรุณากรอกนามสกุล"
+
+msgid "Last, First"
+msgstr "Last, First"
+
+msgid "Latest"
+msgstr "Earliest date selectable"
+
+msgid "Latest date selectable"
+msgstr "Latest"
+
+msgid "Leading text shown before a value is selected"
+msgstr "ข้อความที่แสดงก่อนการเลือกค่า"
+
+msgid "Legal"
+msgstr "Legal"
+
+msgid "Letter"
+msgstr "จดหมาย"
+
+msgid "List Name"
+msgstr "ชื่อรายการ"
+
+msgid "List of all recipient names"
+msgstr "รายชื่อผู้รับทั้งหมด"
+
+msgid "List of file names"
+msgstr "เรียงตามรายชื่อไฟล์"
+
+msgid "Listing Type"
+msgstr "ชนิดรายการ"
+
+msgid "Lists"
+msgstr "รายการ"
+
+msgid "Loading ..."
+msgstr "กำลังโหลด ..."
+
+msgid "Localization"
+msgstr "ท้องถิ่น"
+
+msgid "Lock"
+msgstr "ล็อค"
+
+msgid "Lock denied!"
+msgstr "ถูกปฏิเสธ (Lock denied!)"
+
+msgid "Locked"
+msgstr "ล็อค"
+
+msgid "Locked (Administrative)"
+msgstr "Locked (Administrative)"
+
+msgid "Locked (Pending Activation)"
+msgstr "Locked (Pending Activation)"
+
+msgid "Locked staff won't be able to login to Staff Control Panel."
+msgstr "Staff ที่มีสถานะถูกล็อคจะไม่สามารถเข้าสู่ระบบในส่วน Staff Control Panel"
+
+msgid "Log Date"
+msgstr "วันที่ล็อก"
+
+msgid "Log In"
+msgstr "เข้าสู่ระบบ"
+
+msgid "Log Level"
+msgstr "Log Level"
+
+msgid "Log Out"
+msgstr "ออกจากระบบ"
+
+msgid "Log Title"
+msgstr "หัวข้อล็อก"
+
+msgid "Log Type"
+msgstr "ชนิดล็อก"
+
+msgid "Login With"
+msgstr "เข้าสู่ระบบด้วย"
+
+msgid "Logos"
+msgstr "Logo"
+
+msgid "Long Answer"
+msgstr "Long Answer"
+
+msgid "Longest Thread"
+msgstr "การโต้ตอบมากสุด"
+
+msgid "Looking for your other tickets?"
+msgstr "หา Ticket อื่นของคุณ"
+
+msgid "Lookup or create a user"
+msgstr "ค้นหา หรือสร้างผู้ใช้"
+
+msgid "Mail Fetch Error"
+msgstr "จดหมายนำข้อผิดพลาด"
+
+msgid "Mail Fetch Failure Alert"
+msgstr "Mail Fetch Failure Alert"
+
+msgid "Mail Fetcher"
+msgstr "Fetcher อีเมลล์"
+
+msgid "Mailer Error"
+msgstr "ข้อผิดพลาด email"
+
+msgid "Make Public"
+msgstr "ทำให้เผยแพร่ได้"
+
+msgid "Make the title short and clear."
+msgstr "ตั้งชื่อให้สั้น และชัดเจน"
+
+msgid "Malformed UTF-8 characters, possibly incorrectly encoded"
+msgstr "อักขระ UTF-8 มีรูปแบบ อาจเข้ารหัสไม่ถูกต้อง"
+
+msgid "Manage"
+msgstr "จัดการ"
+
+msgid "Manage Access"
+msgstr "จัดการการเข้าถึง"
+
+msgid "Manage Account"
+msgstr "จัดการบัญชี"
+
+msgid "Manage Account Access"
+msgstr "กำหนดการเข้าใช้บัญชี"
+
+msgid "Manage Agents"
+msgstr "บริหารเจ้าหน้าที่"
+
+msgid "Manage Collaborators"
+msgstr "จัดการผู้เข้าร่วม"
+
+msgid "Manage Content"
+msgstr "จัดการข้อมูล"
+
+msgid "Manage Forms"
+msgstr "จัดการแบบฟอร์ม"
+
+msgid "Manage Options"
+msgstr "จัดการตัวเลือก"
+
+msgid "Manage Organization"
+msgstr "จัดการองค์กร"
+
+msgid "Manage Sequences"
+msgstr "จัดการลำดับ"
+
+msgid "Manage User"
+msgstr "จัดการผู้ใช้"
+
+msgid "Manage Your Profile Information"
+msgstr "จัดการข้อมูลส่วนตัวของคุณ"
+
+msgid "Manager"
+msgstr "ผู้จัดการ"
+
+msgid "Manually"
+msgstr "ด้วยตนเอง"
+
+msgid "Manually Sorted"
+msgstr "เรียงลำดับด้วยตนเอง"
+
+msgid "Mark as Answered"
+msgstr "ทำเครื่องหมายเป็นตอบแล้ว"
+
+msgid "Mark as Overdue"
+msgstr "ทำเครื่องหมายเป็นเกินกำหนด"
+
+msgid "Mark as Unanswered"
+msgstr "ทำเครื่องหมายเป็นยังไม่ได้ตอบ"
+
+msgid "Marked overdue!"
+msgstr "ถูกทำเครื่องว่าหมายเกินกำหนด!"
+
+msgid "Match All"
+msgstr "ตรงทั้งหมด"
+
+msgid "Match Any"
+msgstr "ตรงกับใด ๆ"
+
+msgid "Matches Regex"
+msgstr "ตรงกับ Regex"
+
+msgid "Max Length"
+msgstr "ความยาวสูงสุด"
+
+msgid "Max allowed: %d"
+msgstr "ค่าสูงสุดที่: %d"
+
+msgid "Max open tickets (%1$d) reached for %2$s"
+msgstr "Ticket ที่เปิดสูงสุด (%1$d) สำหรับ %2$s"
+
+msgid "Maximum <b>Open</b> Tickets"
+msgstr "<b>เปิด</b> Ticket  ได้ไม่เกิน"
+
+msgid "Maximum File Size"
+msgstr "ขนาดไฟล์สูงสุด"
+
+msgid "Maximum Files"
+msgstr "จำนวนไฟล์สูงสุด"
+
+msgid "Maximum Open Tickets Limit (%s)"
+msgstr "จำนวน Ticket ที่เปิดได้สูงสุด (%s)"
+
+msgid "Maximum Page size"
+msgstr "ขนาดกระดาษสูงสุด"
+
+msgid "Maximum emails required"
+msgstr "อีเมล์สูงสุด (จำเป็น)"
+
+msgid "Maximum failed login attempts reached"
+msgstr "ความพยายามเข้าสู่ระบบล้มเหลวเกินกำหนด"
+
+msgid "Maximum open tickets (%1$d) reached for %2$s"
+msgstr "Ticket ที่ถูกเปิดสูงสุด (%1$d) จาก %2$s"
+
+msgid "Maximum open tickets reached for %s."
+msgstr "Ticket ที่ถูกเปิดสูงสุดถึง  %s."
+
+msgid "Maximum stack depth exceeded"
+msgstr "Maximum stack depth exceeded"
+
+msgid "Me"
+msgstr "ฉัน"
+
+msgid "Members"
+msgstr "สมาชิก"
+
+msgid "Message"
+msgstr "ข้อความ"
+
+msgid "Message Posted Successfully"
+msgstr "ข้อมูลถูกบันทึกเรียบร้อยแล้ว"
+
+msgid "Message content is required"
+msgstr "จำเป็นต้องกรอกข้อมูล"
+
+msgid "Message from the EndUser"
+msgstr "ข้อความจากผู้ใช้งานระบบ"
+
+msgid "Message required"
+msgstr "กรุณาระบุรายละเอียด"
+
+msgid "Message shown to user if the input does not match the validator"
+msgstr "ข้อความแจ้งเตือนเมื่อป้อนข้อมูลไม่ตรงกับที่ตัวตรวจสอบ"
+
+msgid "Migrate to osTicket %s"
+msgstr "ย้ายไป osTicket %s"
+
+msgid "Minimum length"
+msgstr "ความยาวต่ำสุด"
+
+msgid "Missing or invalid data"
+msgstr "ข้อมูลขาดหายไป หรือไม่ถูกต้อง"
+
+msgid "Mobile Number"
+msgstr "เบอร์มือถือ"
+
+msgid "More"
+msgstr "เพิ่มเติม"
+
+msgid "Most Recently Created"
+msgstr "สร้างล่าสุด"
+
+msgid "Most Recently Updated"
+msgstr "อัพเดทล่าสุด"
+
+msgid "Move to folder"
+msgstr "ย้ายไปยังโฟลเดอร์"
+
+msgid "Mr. First M. Last Sr."
+msgstr "Mr. First M. Last Sr."
+
+msgid "Mr. Last"
+msgstr "Mr. Last"
+
+msgid "Multiselect"
+msgstr "Multiselect"
+
+msgid "Must be numeric value"
+msgstr "ต้องเป็นค่าตัวเลข"
+
+msgid "My Account Profile"
+msgstr "โปรไฟล์บัญชีของฉัน"
+
+msgid "My Profile"
+msgstr "My Profile"
+
+msgid "My Signature"
+msgstr "ลายเซ็นของฉัน"
+
+msgid "MySQL Database"
+msgstr "ฐานข้อมูล MySQL"
+
+msgid "MySQL Hostname"
+msgstr "ชื่อโฮสต์ของ MySQL"
+
+msgid "MySQL Password"
+msgstr "รหัสผ่าน MySQL"
+
+msgid "MySQL Table Prefix"
+msgstr "คำนำหน้าชื่อตารางใน MySQL"
+
+msgid "MySQL Username"
+msgstr "ชื่อผู้ใช้ของ MySQL"
+
+msgid "MySQL Version"
+msgstr "MySQL เวอร์ชัน"
+
+msgid "MySQLi extension for PHP"
+msgstr "ส่วนขยาย MySQLi สำหรับ PHP"
+
+msgid "NO FAQs found"
+msgstr "ไม่พบ FAQ"
+
+msgid "Name"
+msgstr "ชื่อ"
+
+msgid "Name Expansion"
+msgstr "ขยายชื่อ"
+
+msgid "Name Formatting"
+msgstr "การจัดรูปแบบชื่อ"
+
+msgid "Name already exists"
+msgstr "มีชื่ออยู่แล้ว"
+
+msgid "Name already in use"
+msgstr "ชื่อนี้ถูกใช้แล้ว"
+
+msgid "Name and Email"
+msgstr "ชื่อและอีเมล์"
+
+msgid "Name is required"
+msgstr "ต้องระบุชื่อ"
+
+msgid "Name is too short. 3 chars minimum"
+msgstr "ชื่อสั้นเกินไป กรอกข้อมูลอักขระขั้นต่ำ 3 คำ "
+
+msgid "Name required"
+msgstr "ต้องระบุชื่อ"
+
+msgid "Need Help?"
+msgstr "ต้องการความช่วยเหลือหรือไม่?"
+
+msgid "Never Purge Logs"
+msgstr "ไม่มีการล้างข้อมูลล็อก"
+
+msgid "New Activity Alert"
+msgstr "แจ้งเตือนกิจกรรมใหม่"
+
+msgid "New Activity Notice"
+msgstr "ประกาศกิจกรรมใหม่"
+
+msgid "New Internal Note"
+msgstr "ข้อความบันทึกภายใน ใหม่"
+
+msgid "New Message"
+msgstr "ข้อความใหม่"
+
+msgid "New Message Alert"
+msgstr "แจ้งเตือนข้อความใหม่"
+
+msgid "New Message Auto-response"
+msgstr "ข้อความใหม่ ตอบอัตโนมัติ"
+
+msgid "New Password"
+msgstr "รหัสผ่านใหม่"
+
+msgid "New Response"
+msgstr "ข้อความตอบกลับใหม่"
+
+msgid "New Sequence"
+msgstr "ลำดับใหม่"
+
+msgid "New Task"
+msgstr "Task ใหม่"
+
+msgid "New Task Alert"
+msgstr "การแจ้งเตือน Task ใหม่"
+
+msgid "New Ticket"
+msgstr "Ticket ใหม่"
+
+msgid "New Ticket Alert"
+msgstr "การแจ้งเตือน Ticket ใหม่"
+
+msgid "New Ticket Auto-reply"
+msgstr "New Ticket Auto-reply"
+
+msgid "New Ticket Auto-response"
+msgstr "การตอบกลับอัตโนมัติสำหรับทิคเก็ตใหม่"
+
+msgid "New Ticket Notice"
+msgstr "แจ้ง Ticket ใหม่"
+
+msgid "New Ticket Settings"
+msgstr "ตั้งค่า Ticket ใหม่"
+
+msgid "New Ticket by Agent"
+msgstr "Ticket ใหม่ที่สร้างโดย Staff"
+
+msgid "New password MUST be different from the current password!"
+msgstr "รหัสผ่านใหม่ต้องแตกต่างจากรหัสผ่านปัจจุบัน"
+
+msgid "New password is required"
+msgstr "บังคับตั้งค่ารหัสผ่านใหม่"
+
+msgid "New ticket options"
+msgstr "ตัวเลือก Ticket ใหม่"
+
+msgid "New tickets from the email address will be auto-rejected."
+msgstr "Ticket ใหม่จากอีเมล์จะถูกปฏิเสธโดยอัตโนมัติ"
+
+msgid "New tickets from the email address will be automatically rejected."
+msgstr "Ticket ใหม่จาก email นี้จะถูกปฏิเสธโดยอัตโนมัติ"
+
+msgid "No"
+msgstr "No"
+
+msgid "No API keys found"
+msgstr "ไม่พบคีย์ API"
+
+msgid "No FAQ categories found!"
+msgstr "ไม่พบประเภท FAQ"
+
+msgid "No agents found!"
+msgstr "ไม่พบข้อมูล Staff"
+
+msgid "No banned emails found!"
+msgstr "ไม่พบอีเมล์ที่ถูกกีดกัน"
+
+msgid "No banned emails matching the query found!"
+msgstr "ไม่กีดกันอีเมลล์ ที่ตรงกับแบบสอบถามที่พบ"
+
+msgid "No departments found!"
+msgstr "ไม่พบแผนก"
+
+msgid "No emails found!"
+msgstr "ไม่พบอีเมล์"
+
+msgid "No errors"
+msgstr "ไม่มีข้อผิดพลาด"
+
+msgid "No extra forms defined yet &mdash; %s add one! %s"
+msgstr "ยังไม่มีแบบฟอร์มเสริม &mdash; %s เพิ่มใหม่? %s"
+
+msgid "No fields set up"
+msgstr "ไม่กำหนดค่า"
+
+msgid "No filters found"
+msgstr "ไม่พบตัวกรอง"
+
+msgid "No help topics found"
+msgstr "ไม่พบ Help topic"
+
+msgid "No limit"
+msgstr "ไม่จำกัด"
+
+msgid "No logs found"
+msgstr "ไม่พบข้อมูล"
+
+msgid "No one (disable Alerts and Notices)"
+msgstr "ไม่มีใคร (ปิดใช้งานการแจ้งเตือนและแจ้งให้ทราบ)"
+
+msgid "No organizations found!"
+msgstr "ไม่พบองค์กร"
+
+msgid "No pages found!"
+msgstr "ไม่พบหน้า"
+
+msgid "No plugins installed yet &mdash; %s add one %s!"
+msgstr "ปลั๊กอินยังไม่ได้ติดตั้ง &mdash; %s เพิ่ม 1 %s!"
+
+msgid "No restrictions"
+msgstr "Optionally, choose acceptable file types."
+
+msgid "No such ticket"
+msgstr "ไม่มี ticket ดังกล่าว"
+
+msgid "No teams found!"
+msgstr "ทีมไม่พบ"
+
+msgid "No users found!"
+msgstr "ไม่พบผู้ใช้งาน"
+
+msgid "No, Cancel"
+msgstr "ไม่มี ยกเลิก"
+
+msgid "None"
+msgstr "ไม่มี"
+
+msgid "None (Disable Logger)"
+msgstr "ไม่มี (Disable Logger)"
+
+msgid "None: Use PHP mail function"
+msgstr "ไม่มี: ใช้ PHP ฟังก์ชันจดหมาย"
+
+msgid "Not Equal"
+msgstr "ไม่เท่ากัน"
+
+msgid "Not yet registered?"
+msgstr "ยังไม่ได้ ลงทะเบียน"
+
+msgid "Note content is required"
+msgstr "Note content is required\nจำเป็นต้องเขียนระบุรายละเอียด "
+
+msgid "Note details"
+msgstr "รายละเอียด"
+
+msgid "Note title - summary of the note (optional)"
+msgstr "หัวข้อหมายเหตุ"
+
+msgid "Notes"
+msgstr "บันทึกย่อ"
+
+msgid "Notes (%d)"
+msgstr "บันทึกย่อ (%d)"
+
+msgid "Notes about the canned response."
+msgstr "Notes about the canned response."
+
+msgid "Notice sent to the user."
+msgstr "แจ้งเตือนส่งถึงผู้ใช้"
+
+msgid "Number"
+msgstr "หมายเลข"
+
+msgid "Numeric value required (in hours)"
+msgstr "ค่าตัวเลขที่ต้องการ (เป็นชั่วโมง)"
+
+msgid "OK"
+msgstr "ตกลง"
+
+msgid "Offline"
+msgstr "ໂໝດອອບລາຍ"
+
+msgid "Offline Page"
+msgstr "เพจแบบออฟไลน์"
+
+msgid "One or more of the %s is in-use and CANNOT be disabled/deleted."
+msgstr "หนึ่งหรือมากกว่าของ %s กำลังใช้งานอยู่ และไม่สามารถ ลบหรือปิดใช้งาน"
+
+msgid "One user"
+msgid_plural "%d users"
+msgstr[0] "%d ผู้ใช้ "
+
+msgid "Online"
+msgstr "Online"
+
+msgid "Open"
+msgstr "เปิด"
+
+msgid "Open Tasks"
+msgstr "เปิด Task"
+
+msgid "Open Tickets"
+msgstr "Ticket ที่เปิดอยู่"
+
+msgid "Open a New Task"
+msgstr "เปิด Task ใหม่"
+
+msgid "Open a New Ticket"
+msgstr "เปิด Ticket ใหม่"
+
+msgid "Open tickets: %d"
+msgstr "Open tickets: %d"
+
+msgid "Opened"
+msgstr "เปิดอยู่"
+
+msgid "Optional"
+msgstr "Optional"
+
+msgid "Optional internal note (recommended on assignment)"
+msgstr "เขียนบันทึกภายใน (แนะนำให้เขียนอธิบาย)"
+
+msgid "Optional reason for deleting %s"
+msgstr "Optional เหตุผลที่ลบ %s"
+
+msgid "Optional reason for status change (internal note)"
+msgstr "เลือกเหตุผลสำหรับการเปลี่ยนสถานะ (บันทึกภายใน)"
+
+msgid "Optional reason for the transfer"
+msgstr "ป้อนเหตุผลสำหรับการโอนงาน"
+
+msgid "Optional response to the above issue."
+msgstr "ตอบจากประเด็นข้างต้น (Optional)"
+
+msgid "Optional signature used on outgoing emails."
+msgstr "สร้างลายเซ็นต์ของคุณเองที่ใช้ในอีเมล์ส่งออก"
+
+msgid "Optionally, choose acceptable file types."
+msgstr "Default selection for this field"
+
+msgid "Optionally, enter comma-separated list of additional file types, by extension. (e.g .doc, .pdf)."
+msgstr "Optionally, enter comma-separated list of additional file types, by extension. (e.g .doc, .pdf)."
+
+msgid "Options"
+msgstr "ตัวเลือก"
+
+msgid "Order"
+msgstr "Order"
+
+msgid "Order required"
+msgstr "Order required"
+
+msgid "Organization"
+msgstr "ชื่อองค์กร"
+
+msgid "Organization Account Manager"
+msgstr "Organization Account Manager"
+
+msgid "Organization Data"
+msgstr "ข้อมูลองค์กร"
+
+msgid "Organization Lookup"
+msgstr "ค้นหาองค์กร"
+
+msgid "Organization Members"
+msgstr "สมาชิกองค์กร"
+
+msgid "Organization for %s"
+msgstr "องค์กรสำหรับ %s"
+
+msgid "Organization with the same name already exists"
+msgstr "Organization with the same name already exists"
+
+msgid "Organizations"
+msgstr "องค์กร"
+
+msgid "Original Message"
+msgstr "ข้อความต้นฉบับ"
+
+msgid "Other"
+msgstr "ช่องทางอื่นๆ"
+
+msgid "Other Variables"
+msgstr "Other Variables"
+
+msgid "Outgoing Email"
+msgstr "อีเมล์ขาออก"
+
+msgid "Outgoing Email Settings"
+msgstr "การตั้งค่าอีเมล์ขาออก"
+
+msgid "Outgoing response"
+msgstr "ข้อความตอบขาออก"
+
+msgid "Overdue"
+msgstr "เกินกำหนด"
+
+msgid "Overdue Task Alert"
+msgstr "อีเมลล์แจ้งเตือนเมื่อเกินกำหนดเวลา"
+
+msgid "Overdue Ticket Alert"
+msgstr "เตือน Ticket เกินกำหนดเวลา"
+
+msgid "Overlimit Notice"
+msgstr "แจ้งเตือนเกินกำหนด"
+
+msgid "PHP Extensions"
+msgstr "PHP Extensions"
+
+msgid "PHP Settings"
+msgstr "การตั้งค่า PHP"
+
+msgid "PHP Version"
+msgstr "PHP Version"
+
+msgid "PNG support is required for Image Captcha"
+msgstr "PNG สนับสนุนเป็นสิ่งจำเป็นสำหรับภาพ Captcha"
+
+msgid "POP mail servers do not support folders"
+msgstr "POP mail servers do not support folders"
+
+msgid "Padding Character"
+msgstr "ระยะห่างอักขระ"
+
+msgid "Page"
+msgstr "หน้า"
+
+msgid "Page Content"
+msgstr "จัดการข้อมูล"
+
+msgid "Page Not Found"
+msgstr "ไม่พบหน้าที่ค้นหา"
+
+msgid "Page body is required"
+msgstr "โปรดระบุเนื้อหา"
+
+msgid "Page information"
+msgstr "ข้อมูล"
+
+msgid "Page is in-use!"
+msgstr "หน้าปัจจุบันใช้งานอยู่"
+
+msgid "Pages"
+msgstr "หน้า"
+
+msgid "Paper Size"
+msgstr "ขนาดกระดาษ"
+
+msgid "Paper size used when printing tickets to PDF"
+msgstr "ขนาดกระดาษที่ใช้เมื่อสั่งพิมพ์งานเป็น PDF"
+
+msgid "Parameter count does not match query"
+msgstr "การตรวจนับพารามิเตอร์ไม่ตรงกับแบบสอบถาม"
+
+msgid "Parent Topic"
+msgstr "หัวข้อหลัก"
+
+msgid "Parent filter ID required"
+msgstr "Parent filter ID required"
+
+msgid "Participants: Send new activity notice"
+msgstr "ผู้เข้าร่วม: ส่งแจ้งเตือนกิจกรรมใหม่"
+
+msgid "Password"
+msgstr "รหัสผ่าน"
+
+msgid "Password Reset Email"
+msgstr "ส่ง อีเมลล์เพื่อเปลียนแปลงรหัสผ่าน"
+
+msgid "Password Reset Required"
+msgstr "ต้องการรีเซ็ตรหัสผ่าน"
+
+msgid "Password change required to continue"
+msgstr "เปลี่ยนรหัสผ่านที่ต้องการ"
+
+msgid "Password must be at least 6 characters"
+msgstr "รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร"
+
+msgid "Password required"
+msgstr "ต้องการรหัสผ่าน"
+
+msgid "Password reset is not enabled for your account. Contact your administrator"
+msgstr "ไม่สามารถ Reset Password ได้ โปรดติดต่อผู้ดูแลระบบ"
+
+msgid "Password resets are disabled"
+msgstr "ปิดใช้งานการตั้งค่ารหัสผ่านใหม่"
+
+msgid "Passwords do not match"
+msgstr "รหัสผ่านไม่ตรงกัน"
+
+msgid "Patch %s applied successfully"
+msgstr "ปรับปรุง %s ใช้เรียบร้อยแล้ว"
+
+msgid "Permission Denied. You are not allowed to ban emails"
+msgstr "ปฏิเสธการอนุญาต คุณไม่สามารถกีดกันอีเมล์"
+
+msgid "Permission Denied. You are not allowed to remove emails from banlist."
+msgstr "ปฏิเสธการอนุญาต คุณไม่สามารถลบอีเมล์จากรายการกีดกัน"
+
+msgid "Permissions"
+msgstr "สิทธิ์การเข้าถึง"
+
+msgid "Phone"
+msgstr "โทรศัพท์"
+
+msgid "Phone Number"
+msgstr "เบอร์โทรศัพท์"
+
+msgid "Phone number | ext"
+msgstr "หมายเลขโทรศัพท์ | ext"
+
+msgid "Placeholder"
+msgstr "Placeholder"
+
+msgid "Please Confirm"
+msgstr "โปรดยืนยัน"
+
+msgid "Please Confirm Email Address Page"
+msgstr "Please Confirm Email Address Page"
+
+msgid "Please Wait!"
+msgstr "กรุณารอสักครู่!"
+
+msgid "Please confirm to continue."
+msgstr "กรุณายืนยัน และดำเนินการต่อ"
+
+msgid "Please don't cancel or close the browser. Any errors at this stage will be fatal."
+msgstr "กรุณาอย่ายกเลิก หรือปิดเบราว์เซอร์ ข้อผิดพลาดในขั้นตอนนี้จะร้ายแรง"
+
+msgid "Please enter your username or email"
+msgstr "กรุณาป้อนชื่อผู้ใช้หรืออีเมล์ของคุณ"
+
+msgid "Please fill in the form below to open a new ticket."
+msgstr "กรุณากรอกแบบฟอร์มด้านล่างเพื่อเปิด Ticket ใหม่"
+
+msgid "Please make at least {0} selections. {1} checked so far."
+msgstr "โปรดเลือกอย่างน้อย {0}  รายการ "
+
+msgid "Please note that non-base variables depend on the context of use. Visit osTicket Wiki for up to date documentation."
+msgstr "Please note that non-base variables depend on the context of use. Visit osTicket Wiki for up to date documentation."
+
+msgid "Please note that updates will be reflected system-wide."
+msgstr "โปรดทราบว่า โปรแกรมปรับปรุงจะมีผลทั้งระบบ"
+
+msgid "Please provide your email address and a ticket number."
+msgstr "กรุณาใส่ Email ของคุณ และ Ticket Number"
+
+msgid "Please re-enter the text again"
+msgstr "กรุณาใส่ข้อความอีกครั้ง"
+
+msgid "Please wait... it will take a second!"
+msgstr "กรุณารอสักครู่"
+
+msgid "Please wait... while we upgrade your osTicket installation!"
+msgstr "กรุณารอ...เราอัพเกรดการติดตั้ง osTicket"
+
+msgid "Plugin Name"
+msgstr "ชื่อปลั๊กอิน"
+
+msgid "Plugins"
+msgstr "ส่วนขยาย"
+
+msgid "Plural Name"
+msgstr "ชื่อในรูปพหูพจน์"
+
+msgid "Port Number"
+msgstr "หมายเลขพอร์ต"
+
+msgid "Port required"
+msgstr "Port required"
+
+msgid "Post Internal Note"
+msgstr "บันทึกภายใน"
+
+msgid "Post Note"
+msgstr "พิมพ์บันทึกย่อ"
+
+msgid "Post Reply"
+msgstr "ตอบกลับผู้ใช้"
+
+msgid "Post a Reply"
+msgstr "พิมพ์ตอบกลับ"
+
+msgid "Post-upgrade"
+msgstr "หลังการอัพเกรด"
+
+msgid "Poster"
+msgstr "Poster"
+
+msgid "Preferences"
+msgstr "กำหนด"
+
+msgid "Preferred Language"
+msgstr "ภาษาที่ต้องการ"
+
+msgid "Preferred Locale"
+msgstr "ภาษาที่ต้องการ"
+
+msgid "Premade Replies"
+msgstr "Premade Replies"
+
+msgid "Prerequisites"
+msgstr "ข้อกำหนดเบื้องต้น"
+
+msgid "Preview Ticket"
+msgstr "แสดง Ticket"
+
+msgid "Primary Contacts"
+msgstr "ผู้ติดต่อหลัก"
+
+msgid "Primary Department"
+msgstr "กำหนดสังกัด (แผนก)"
+
+msgid "Print"
+msgstr "พิมพ์"
+
+msgid "Print <b>Internal</b> Notes/Comments"
+msgstr "พิมพ์หมายเหตุ/ข้อคิดเห็น<b>ภายใน</b>"
+
+msgid "Print Notes"
+msgstr "พิมพ์บันทึกย่อ"
+
+msgid "Priority"
+msgstr "ระดับความสำคัญ"
+
+msgid "Priority Level"
+msgstr "ระดับความสำคัญ"
+
+msgid "Private"
+msgstr "Private"
+
+msgid "Private — Only agents can register users"
+msgstr "Private — เฉพาะ Staff สามารถลงทะเบียนเท่านั้น"
+
+msgid "Private/Internal"
+msgstr "ส่วนตัว/ภายใน"
+
+msgid "Profile"
+msgstr "ข้อมูลส่วนตัว"
+
+msgid "Profile preferences and settings"
+msgstr "ส่วนกำหนดค่าเฉพาะบัญชีของคุณ"
+
+msgid "Profile updated successfully"
+msgstr "ประวัติถูกอัพเดทเรียบร้อยแล้ว"
+
+msgid "Prompt"
+msgstr "Prompt"
+
+msgid "Properties"
+msgstr "คุณสมบัติ"
+
+msgid "Public"
+msgstr "Public"
+
+msgid "Public URL"
+msgstr "URL สาธารณะ"
+
+msgid "Public — Anyone can register"
+msgstr "Public -ทุกคนสามารถลงทะเบียน"
+
+msgid "Published"
+msgstr "เผยแพร่แล้ว"
+
+msgid "Purge Logs"
+msgstr "ล้าง Logs"
+
+msgid "Query argument is required"
+msgstr "Query argument is required"
+
+msgid "QuerySet is read-only"
+msgstr "QuerySet เป็นแบบอ่านอย่างเดียว"
+
+msgid "Question"
+msgstr "คำถาม"
+
+msgid "Question already exists"
+msgstr "มีคำถามแล้ว"
+
+msgid "Question required"
+msgstr "คำถามที่ต้องการ"
+
+msgid "Random"
+msgstr "สุ่ม"
+
+msgid "Re-enter your username or email"
+msgstr "ป้อน email ของคุณอีกครั้ง"
+
+msgid "Reassign"
+msgstr "มอบหมายใหม่"
+
+msgid "Recipient"
+msgstr "ผู้รับ"
+
+msgid "Recipients"
+msgstr "ผู้รับ"
+
+msgid "Refer to %1$s Upgrade Guide %2$s for the latest tips"
+msgstr "อ้างถึง %1$s วิธีอัพเกรด 2$ s สำหรับเคล็ดลับล่าสุด"
+
+msgid "Refresh"
+msgstr "ข้อมูลอ้างอิง"
+
+msgid "Regex compile error: (#%s)"
+msgstr "ข้อผิดพลาดในการคอมไพล์ Regex: (#%s)"
+
+msgid "Register"
+msgstr "ลงทะเบียน"
+
+msgid "Registered"
+msgstr "ลงทะเบียนแล้ว"
+
+msgid "Registration Method"
+msgstr "วิธีการลงทะเบียน"
+
+msgid "Registration Required"
+msgstr "ต้องลงทะเบียน"
+
+msgid "Regular Expression"
+msgstr "Regular Expression"
+
+msgid "Reject Ticket"
+msgstr "ปฏิเสธ Ticket"
+
+msgid "Related Tickets"
+msgstr "Ticket ที่เกี่ยวข้อง"
+
+msgid "Release (unassign) Ticket"
+msgstr "ปล่อย (ยกเลิกการมอบหมาย) Ticket"
+
+msgid "Reload"
+msgstr "โหลดซ้ำ"
+
+msgid "Remember to back up your osTicket database"
+msgstr "อย่าลืมสำรองข้อมูลฐานข้อมูล osTicket ของคุณ "
+
+msgid "Remove"
+msgstr "ลบ"
+
+msgid "Remove Existing Data?"
+msgstr "ลบข้อมูลเลือกอยู่หรือไม่"
+
+msgid "Rename file <b>include/settings.php</b> to <b>include/ost-config.php</b> and click continue below."
+msgstr "เปลี่ยนชื่อแฟ้ม<b>include/settings.php</b> เมื่อต้องการ<b>รวมไว้/ost-config.php</b> และคลิกดำเนินต่อด้านล่าง"
+
+msgid "Reopen"
+msgstr "เปิดอีกครั้ง"
+
+msgid "Reopen Status"
+msgstr "สถานะเปิดใช้งาน"
+
+msgid "Reopened"
+msgstr "เปิดใหม่"
+
+msgid "Reply"
+msgstr "ตอบกลับ"
+
+msgid "Reply Separator Tag"
+msgstr "ตอบแยกแท็ก"
+
+msgid "Reply separator is required to strip quoted reply."
+msgstr "แยกตอบเป็นสิ่งจำเป็นจะเสนอตอบ"
+
+msgid "Reply-To Email"
+msgstr "อีเมลตอบกลับ"
+
+msgid "Reply-To Name"
+msgstr "Reply-To Name"
+
+msgid "Report timeframe"
+msgstr "รายงานตามช่วงเวลา"
+
+msgid "Request failed - retry again!"
+msgstr "ข้อมูลล้มเหลว  - ลองใหม่อีกครั้ง!"
+
+msgid "Require email verification on \"Check Ticket Status\" page"
+msgstr "Require email verification on \"Check Ticket Status\" page"
+
+msgid "Require registration and login to create tickets"
+msgstr "ต้องลงทะเบียนและ Login ก่อนสร้าง Ticket"
+
+msgid "Required"
+msgstr "บังคับเลือก"
+
+msgid "Required for Agents"
+msgstr "บังคับเฉพาะ Staff"
+
+msgid "Required for EndUsers"
+msgstr "บังคับเฉพาะผู้ใช้งาน (End User)"
+
+msgid "Reset"
+msgstr "รีเซ็ต"
+
+msgid "Reset Changes"
+msgstr "Reset"
+
+msgid "Reset Token Expiration"
+msgstr "ตั้งค่าการหมดอายุของโทเค็น"
+
+msgid "Reset link used by the password reset feature"
+msgstr "Reset link ถูกสร้างโดยคำสั่งตั้งค่ารหัสผ่านใหม่"
+
+msgid "Response"
+msgstr "การตอบสนอง"
+
+msgid "Response Time"
+msgstr "ระยะเวลาการตอบกลับ"
+
+msgid "Response content is required"
+msgstr "จำเป็นต้องมีข้อความตอบรับ"
+
+msgid "Response required"
+msgstr "คำตอบที่ต้องการ"
+
+msgid "Response text is required"
+msgstr "จะต้องมีข้อความตอบรับ"
+
+msgid "Response/Reply Template"
+msgstr "เทมเพลต - ตอบ/ตอบรับ"
+
+msgid "Restrict by File Type"
+msgstr "จำกัดตามชนิดแฟ้ม"
+
+msgid "Roles"
+msgstr "บทบาท"
+
+msgid "Rules"
+msgstr "Rules"
+
+msgid "Rules Matching Criteria"
+msgstr "กฎที่ตรงกับเงื่อนไข"
+
+msgid "Rules are applied based on the criteria."
+msgstr "กฎถูกนำไปใช้ตามเงื่อนไข"
+
+msgid "SLA"
+msgstr "SLA"
+
+msgid "SLA Plan"
+msgstr "แผน SLA"
+
+msgid "SMTP"
+msgstr "SMTP"
+
+msgid "SMTP Settings"
+msgstr "การตั้งค่า SMTP"
+
+msgid "SQL errors"
+msgstr "ข้อผิดพลาด SQL"
+
+msgid "SYSTEM"
+msgstr "ระบบ"
+
+msgid "SYSTEM (Auto Assignment)"
+msgstr "ระบบ (มอบหมายโดยอัตโนมัติ)"
+
+msgid "SYSTEM (Canned Reply)"
+msgstr "ระบบ (Canned Reply)"
+
+msgid "Save"
+msgstr "บันทึก"
+
+msgid "Save Changes"
+msgstr "บันทึก"
+
+msgid "Search"
+msgstr "ค้นหา"
+
+msgid "Search Results"
+msgstr "ผลการค้นหา"
+
+msgid "Search by email, phone or name"
+msgstr "ค้นหา ด้วยเบอร์โทรศัพท์ อีเมล หรือชื่อ"
+
+msgid "Search existing organizations or add a new one."
+msgstr "ค้นหาองค์กรที่มีอยู่ หรือเพิ่มใหม่"
+
+msgid "Search existing users or add a new user."
+msgstr "ค้นหาผู้ใช้ที่มีอยู่ หรือเพิ่มผู้ใช้ใหม่"
+
+msgid "Secondary Languages"
+msgstr "Secondary Languages"
+
+msgid "Section Break"
+msgstr "Section Break"
+
+msgid "Select"
+msgstr "เลือก"
+
+msgid "Select Action"
+msgstr "เลือกการดำเนินการ"
+
+msgid "Select Contacts"
+msgstr "เลือกผู้ติดต่อ"
+
+msgid "Select Default Department"
+msgstr "เลือกแผนกเริ่มต้น"
+
+msgid "Select Default Email Template Set"
+msgstr "เลือกชุดเทมเพลตอีเมลล์เริ่มต้น"
+
+msgid "Select Department"
+msgstr "เลือกแผนก"
+
+msgid "Select FAQ Category"
+msgstr "เลือกประเภท FAQ"
+
+msgid "Select FROM Email"
+msgstr "เลือกจากอีเมล์"
+
+msgid "Select Help Topic"
+msgstr "Select Help Topic"
+
+msgid "Select Landing Page"
+msgstr "เลือก เชื่อมโยงไปยังหน้า"
+
+msgid "Select Offline Page"
+msgstr "เลือกเพจแบบออฟไลน์"
+
+msgid "Select One"
+msgstr "เลือกหนึ่งรายการ"
+
+msgid "Select Organization"
+msgstr "เลือกองค์กร"
+
+msgid "Select Page Type"
+msgstr "เลือกชนิดหน้า"
+
+msgid "Select Print Paper Size"
+msgstr "เลือกขนาดของกระดาษพิมพ์"
+
+msgid "Select Role"
+msgstr "เลือกบทบาท"
+
+msgid "Select Source"
+msgstr "เลือกแหล่งที่มา"
+
+msgid "Select Thank-You Page"
+msgstr "เลือกหน้าขอบคุณ"
+
+msgid "Select User"
+msgstr "เลือกผู้ใช้"
+
+msgid "Select a Channel"
+msgstr "เลือกช่องทางการติดต่อ"
+
+msgid "Select a Default"
+msgstr "เลือกข้อมูลเบื้องต้น"
+
+msgid "Select a Help Topic"
+msgstr "เลือกหัวข้อ"
+
+msgid "Select a Language"
+msgstr "เลือกภาษา"
+
+msgid "Select a Team"
+msgstr "เลือกทีม"
+
+msgid "Select a canned response"
+msgstr "เลือก การตอบสนอง"
+
+msgid "Select a department"
+msgstr "เลือกแผนก"
+
+msgid "Select a valid SLA"
+msgstr "เลือก SLA ที่ถูกต้อง"
+
+msgid "Select a value from the list"
+msgstr "เลือกค่าจากรายการ"
+
+msgid "Select an Agent"
+msgstr "เลือก Agent"
+
+msgid "Select an Agent OR a Team"
+msgstr "เลือกตัวแทนหรือทีมงาน"
+
+msgid "Select an agent or team from the list"
+msgstr "เลือก Staff หรือ Team จากรายการนี้"
+
+msgid "Select from email address"
+msgstr "เลือกจากอีเมล์"
+
+msgid "Select protocol"
+msgstr "เลือกโพรโทคอล"
+
+msgid "Select recipient(s)"
+msgstr "เลือกผู้รับ"
+
+msgid "Selected date is earlier than permitted"
+msgstr "Selected date is earlier than permitted"
+
+msgid "Selected date is later than permitted"
+msgstr "Selected date is later than permitted"
+
+msgid "Selection required"
+msgstr "ระบุตัวเลือก"
+
+msgid "Send Activation Email"
+msgstr "ส่ง อีเมลล์ Activation"
+
+msgid "Send Email"
+msgstr "ส่งอีเมล"
+
+msgid "Send Message"
+msgstr "ส่งข้อความ"
+
+msgid "Send Password Reset Email"
+msgstr "ส่ง อีเมลล์เพื่อเปลียนแปลงรหัสผ่าน"
+
+msgid "Send a welcome email with login information"
+msgstr "ส่ง email ต้อนรับ พร้อมข้อมูลเข้าสู่ระบบ"
+
+msgid "Send an Email"
+msgstr "ตั้งค่า Email"
+
+msgid "Sequence"
+msgstr "ลำดับ"
+
+msgid "Server Information"
+msgstr "รายละเอียด Server"
+
+msgid "Service Level Agreement"
+msgstr "ข้อตกลงเกี่ยวกับระดับการให้บริการ"
+
+msgid "Service Level Agreements"
+msgstr "ข้อตกลงเกี่ยวกับระดับการให้บริการ"
+
+msgid "Service Time"
+msgstr "เวลาการให้บริการ"
+
+msgid "Services"
+msgstr "บริการ"
+
+msgid "Set Department"
+msgstr "เลือกแผนก"
+
+msgid "Set Help Topic"
+msgstr "ตั้งค่า Topic"
+
+msgid "Set Priority"
+msgstr "ตั้งค่า Priority"
+
+msgid "Set SLA Plan"
+msgstr "ตั้งค่า SLA Plan"
+
+msgid "Set Ticket Status"
+msgstr "ตั้งค่าสถานะ"
+
+msgid "Settings"
+msgstr "การตั้งค่า"
+
+msgid "Short Answer"
+msgstr "Short Answer"
+
+msgid "Short descriptive name."
+msgstr "ชื่อย่อ"
+
+msgid "Show Avatars"
+msgstr "แสดง Avatars"
+
+msgid "Show Avatars on thread view."
+msgstr "แสดง Avatars ในหน้าโต้ตอบ"
+
+msgid "Show Images"
+msgstr "แสดงรูปภาพ"
+
+msgid "Show all tickets"
+msgstr "แสดง Ticket ทั้งหมด"
+
+msgid "Show date/time relative to user's timezone"
+msgstr "แสดง วัน / เวลา ที่สอดคล้องกับตำแหน่งผู้ใช้"
+
+msgid "Show time selection with date picker"
+msgstr "แสดงตัวเลือกเวลาพร้อมตัวเลือกวันที่ "
+
+msgid "Showing"
+msgstr "แสดงจำนวน"
+
+msgid "Sign In"
+msgstr "เข้าสู่ระบบ"
+
+msgid "Sign Out"
+msgstr "ออกจากระบบ"
+
+msgid "Signature"
+msgstr "ลายเซ็น"
+
+msgid "Signature is made available as a choice, on ticket reply."
+msgstr "เมื่อเราตอบ Ticket จะปรากฏตัวเลือกลายเซ็นต์ที่เราสร้างไว้นี้"
+
+msgid "Site Pages"
+msgstr "หน้าเว็บไซต์"
+
+msgid "Size"
+msgstr "ขนาด"
+
+msgid "Size and maximum uploads setting mainly apply to web tickets."
+msgstr "ขนาด และจำนวนไฟล์ที่สามารถอัพโหลดได้สูงสุด"
+
+msgid "Small"
+msgstr "Small"
+
+msgid "Solution"
+msgstr "โซลูชั่น"
+
+msgid "Sort"
+msgstr "เรียงตาม"
+
+msgid "Sort Order"
+msgstr "ลำดับการจัดเรียง"
+
+msgid "Sort the forms on this ticket by click and dragging on them. Use the box below the forms list to add new forms to the ticket."
+msgstr "จัดเรียงฟอร์มใน Ticket นี้โดยคลิกแล้วลาก ใช้กล่องด้านล่างของรายการ เพื่อสร้างฟอร์มใหม่สำหรับ Ticket "
+
+msgid "Sorting Mode"
+msgstr "จัดเรียงตาม"
+
+msgid "Source"
+msgstr "ช่องทางติดต่อ"
+
+msgid "Staff Control Panel"
+msgstr "Staff Control Panel"
+
+msgid "Start Upgrade Now"
+msgstr "เริ่มการปรับรุ่นเดี๋ยวนี้"
+
+msgid "Start writing your response here. Use canned responses from the drop-down above"
+msgstr "เริ่มต้นเขียนข้อความตอบกลับของคุณที่นี่ หรือใช้ข้อความตอบกลับจากรายการตัวเลือกการตอบกลับใน Drop-down ข้างบน"
+
+msgid "Starts With"
+msgstr "เริ่มต้นด้วย"
+
+msgid "State"
+msgstr "สถานะ"
+
+msgid "State name (e.g. open or closed)"
+msgstr "ชื่อสถานะ (e.g. เปิด หรือ ปิด)"
+
+msgid "Statistics"
+msgstr "สถิติ"
+
+msgid "Statistics of tickets organized by department, help topic, and agent."
+msgstr "สถิติของ Ticket แยกตามแผนก, หัวข้อ, และ Staff"
+
+msgid "Status"
+msgstr "สถานะ"
+
+msgid "Status Changed"
+msgstr "เปลี่ยนสถานะ"
+
+msgid "Status and Settings"
+msgstr "สถานะ และตั้งค่า"
+
+msgid "Status changed to %s"
+msgstr "%s สถานะเปลี่ยนเป็น %s"
+
+msgid "Stay up to date"
+msgstr "ได้ตลอดเวลา"
+
+msgid "Strip Quoted Reply"
+msgstr "ยังมิได้ตอบ"
+
+msgid "Subject"
+msgstr "เรื่อง"
+
+msgid "Subject required"
+msgstr "ต้องระบุเรื่อง"
+
+msgid "Submit"
+msgstr "ส่ง"
+
+msgid "Submitter: Send receipt confirmation"
+msgstr "ผู้ส่ง: ส่งยืนยันการได้รับข้อความ"
+
+msgid "Successfully activated %s"
+msgstr "ยืนยันสถานะสำเร็จแล้ว %s"
+
+msgid "Successfully changed status of %1$s to %2$s"
+msgstr "เปลี่ยนสถานะแล้วจาก %1$s ถึง %2$s"
+
+msgid "Successfully deleted %s."
+msgstr "ลบสำเร็จแล้ว %s."
+
+msgid "Successfully installed %s"
+msgstr "%s ถูกติดตั้งเรียบร้อยแล้ว"
+
+msgid "Successfully made %s PRIVATE"
+msgstr "ตั้งค่า %s เป็นส่วนตัว เรียบร้อยแล้ว"
+
+msgid "Successfully made %s PUBLIC"
+msgstr "ตั้งค่า %s เป็นสาธารณะเรียบร้อยแล้ว "
+
+msgid "Successfully published %s"
+msgstr "เผยแพร่เรียบร้อยแล้ว %s "
+
+msgid "Successfully unpublished %s"
+msgstr "ยกเลิกเผยแพร่เรียบร้อยแล้ว %s"
+
+msgid "Successfully updated %s"
+msgstr "อัพเดทสมบูรณ์ %s"
+
+msgid "Summary of the category."
+msgstr "ข้อมูลโดยย่อเกี่ยวกัประเภท"
+
+msgid "Support Center"
+msgstr "Support Center"
+
+msgid "Support Center Home"
+msgstr "หน้าหลัก"
+
+msgid "Support Ticket System"
+msgstr "Support Ticket System"
+
+msgid "Support Ticket System Offline"
+msgstr "Support Ticket System Offline"
+
+msgid "Support ticket request created"
+msgstr "Support ticket request created"
+
+msgid "Supported Variables"
+msgstr "Supported Variables"
+
+msgid "Syntax error, malformed JSON"
+msgstr "Syntax error, malformed JSON"
+
+msgid "System"
+msgstr "ระบบ"
+
+msgid "System Alerts"
+msgstr "ระบบแจ้งเตือน"
+
+msgid "System Default"
+msgstr "ระบบเริ่มต้น"
+
+msgid "System Default Logo"
+msgstr "โลโก้เริ่มต้นระบบ"
+
+msgid "System Emails"
+msgstr "อีเมลล์ระบบ"
+
+msgid "System Errors"
+msgstr "ข้อผิดพลาดระบบ"
+
+msgid "System Languages"
+msgstr "ภาษา"
+
+msgid "System Logs"
+msgstr "ล็อกของระบบ"
+
+msgid "System Management Templates"
+msgstr "ต้นแบบระบบการจัดการ"
+
+msgid "System Offline"
+msgstr "ระบบออฟไลน์"
+
+msgid "System Settings"
+msgstr "การตั้งค่าระบบ"
+
+msgid "System Settings and Preferences"
+msgstr "การตั้งค่าระบบ"
+
+msgid "System admin email is required"
+msgstr "ระบุอีเมล์ admin "
+
+msgid "System default department cannot be private"
+msgstr "แผนกเริ่มต้น ไม่สามารถตั้งค่าเป็นส่วนตัว"
+
+msgid "System is set to offline mode"
+msgstr "ตั้งค่าระบบเป็นโหมดออฟไลน์"
+
+msgid "System-wide default ticket settings and options."
+msgstr "ตัวเลือกการตั้งค่า Ticket "
+
+msgid "Target"
+msgstr "Target"
+
+msgid "Target Channel"
+msgstr "ช่องทางการติดต่อ"
+
+msgid "Target required"
+msgstr "เป้าหมายที่ต้องการ"
+
+msgid "Task #%1$s deleted by %2$s"
+msgstr "Task #%1$s ถูกลบโดย %2$s"
+
+msgid "Task #%s deleted"
+msgstr "Task #%s ถูกลบ"
+
+msgid "Task Assignment Alert"
+msgstr "อีเมลล์แจ้งเตือนเมื่อมีการมอบหมาย"
+
+msgid "Task Attachment Settings"
+msgstr "ตั้งค่าไฟล์แนบ"
+
+msgid "Task Number"
+msgstr "Task Number"
+
+msgid "Task Queue"
+msgstr "Task Queue"
+
+msgid "Task Settings and Options"
+msgstr "การตั้งค่า Task"
+
+msgid "Task Transfer Alert"
+msgstr "อีเมลล์แจ้งเตือนเมื่อมีการโอน"
+
+msgid "Task already in the department"
+msgstr "Ticket อยู่ในแผนกนี้แล้ว"
+
+msgid "Task assigned to %s"
+msgstr "Ticket มอบหมายให้ %s"
+
+msgid "Tasks"
+msgstr "Tasks"
+
+msgid "Team"
+msgstr "ทีม"
+
+msgid "Team Assigned"
+msgstr "Team กำหนด"
+
+msgid "Team Information"
+msgstr "ข้อมูลทีม"
+
+msgid "Team Lead"
+msgstr "หัวหน้าทีม"
+
+msgid "Team Members"
+msgstr "สมาชิกในทีม"
+
+msgid "Team Name"
+msgstr "ชื่อทีม"
+
+msgid "Team does not have members"
+msgstr "ทีมยังไม่มีการกำหนดสมาชิก"
+
+msgid "Team name already exists"
+msgstr "มีชื่อทีมอยู่แล้ว"
+
+msgid "Team name is required"
+msgstr "จำเป็นต้องระบุชื่อทีม"
+
+msgid "Teams"
+msgstr "ทีม"
+
+msgid "Teams (%d)"
+msgstr "ทีม (%d)"
+
+msgid "Template Fetch Error"
+msgstr "Template Fetch Error"
+
+msgid "Template Set"
+msgstr "ชุดต้นแบบ"
+
+msgid "Template Set To Clone"
+msgstr "เทมเพลตตั้งให้โคลน"
+
+msgid "Template information"
+msgstr "เทมเพลตข้อมูล"
+
+msgid "Template name already exists"
+msgstr "มีชื่อเทมเพลตอยู่แล้ว"
+
+msgid "Template used on ticket response/reply"
+msgstr "เทมเพลตที่ใช้ใน Ticket ตอบรับ/ตอบ"
+
+msgid "Template used to notify collaborators on ticket activity (e.g CC on reply)"
+msgstr "เทมเพลตที่ใช้เพื่อแจ้งผู้เข้าร่วมใน Ticket  เช่น CC ในตอบกลับ"
+
+msgid "Templates"
+msgstr "แม่แบบ"
+
+msgid "Term too short!"
+msgstr "ระยะเวลาสั้นเกินไป"
+
+msgid "Test Outgoing Email"
+msgstr "ทดสอบอีเมลขาออก"
+
+msgid "Test email sent successfully to <%s>"
+msgstr "ทดสอบส่งอีเมลล์ไปที่ <%s> เรียบร้อยแล้ว"
+
+msgid "Text shown in before any input from the user"
+msgstr "ข้อความที่แสดงก่อนป้อนข้อมูล"
+
+msgid "Text shown inline with the widget"
+msgstr "Text shown inline with the widget"
+
+msgid "Thank you for taking the time to upgrade your osTicket intallation!"
+msgstr "ขอบคุณที่สละเวลาเพื่ออัพเกรด intallation osTicket ของคุณ"
+
+msgid "Thank-You Page"
+msgstr "หน้าขอบคุณ"
+
+msgid "Thanks for registering for an account."
+msgstr "ขอบคุณสำหรับการลงทะเบียนสำหรับบัญชี"
+
+msgid "The \"file_uploads\" directive is disabled in php.ini"
+msgstr "คำสั่ง \"file_uploads\" ถูกปิดใช้งานใน php.ini"
+
+msgid "The GD extension is required"
+msgstr "The GD extension is required"
+
+msgid "The order of thread entries"
+msgstr "ลำดับของการโต้ตอบ"
+
+msgid "The search did not match any FAQs."
+msgstr "การค้นหาไม่ตรงกับข้อมูลใน FAQ"
+
+msgid "There are no tasks matching your criteria."
+msgstr "ไม่มี Task ในหมวดนี้"
+
+msgid "These items are necessary in order to run the latest version of osTicket."
+msgstr "ข้อมูลเหล่านี้เป็นสิ่งจำเป็นเพื่อการใช้งานรุ่นล่าสุดของ osTicket"
+
+msgid "This can be selected when replying to a thread"
+msgstr "สามารถเลือกในขณะที่ตอบ Ticket"
+
+msgid "This category does not have any FAQs."
+msgstr "ประเภทนี้ไม่มี FAQs."
+
+msgid "This could be connection issues related to the mail server. Next delayed login attempt in aprox. %d minutes"
+msgstr "This could be connection issues related to the mail server. Next delayed login attempt in aprox. %d minutes"
+
+msgid "This help desk is for use by authorized users only"
+msgstr "Help desk นี้จะใช้โดยผู้ใช้ที่ได้รับอนุญาตเท่านั้น"
+
+msgid "This is a required field"
+msgstr "เป็นฟิลด์บังคับ"
+
+msgid "This organization doesn't have any users yet"
+msgstr "ยังไม่ได้เพิ่มผู้ใช้ในองค์กรนี้"
+
+msgid "This will sign you in to view your ticket."
+msgstr "ท่านสามารถเข้าสู่ระบบเพื่อดูข้อมูล Ticket ที่นี่"
+
+msgid "Thread (%d)"
+msgstr "หัวข้อ (%d)"
+
+msgid "Thread + Internal Notes"
+msgstr "หัวข้อ + หมายเหตุภายใน"
+
+msgid "Thread Count"
+msgstr "Thread Count"
+
+msgid "Thread Entry"
+msgstr "Thread Entry"
+
+msgid "Thread Entry expansions"
+msgstr "Thread Entry expansions"
+
+msgid "Thread View Order"
+msgstr "จัดลำดับการตอบ"
+
+msgid "Ticket"
+msgstr "Ticket ID"
+
+msgid "Ticket #"
+msgstr "Ticket #"
+
+msgid "Ticket #%1$s deleted by %2$s"
+msgstr "Ticket #%1$s ถูกลบโดย %2$s"
+
+msgid "Ticket #%1$s: %2$s"
+msgstr "หมายเลข TICKET"
+
+msgid "Ticket #%s"
+msgstr "Ticket #%s"
+
+msgid "Ticket #%s deleted"
+msgstr "Ticket #%s ถูกลบ"
+
+msgid "Ticket #%s: %s"
+msgstr "Ticket #%s: %s"
+
+msgid "Ticket Activity"
+msgstr "กิจกรรมของ Ticket"
+
+msgid "Ticket Assigned to %s"
+msgstr "Ticket มอบหมายให้ %s"
+
+msgid "Ticket Assignment"
+msgstr "Ticket Assignment"
+
+msgid "Ticket Assignment Alert"
+msgstr "แจ้งเตือนเมื่อมอบหมาย Ticket"
+
+msgid "Ticket Attachment Settings"
+msgstr "ตั้งค่าไฟล์แนบ"
+
+msgid "Ticket Data"
+msgstr "ข้อมูล Ticket"
+
+msgid "Ticket Filter"
+msgstr "ตัวกรอง Ticket"
+
+msgid "Ticket Filters"
+msgstr "ตัวกรอง Ticket"
+
+msgid "Ticket ID"
+msgstr "Ticket ID"
+
+msgid "Ticket Information"
+msgstr "รายละเอียด Ticket"
+
+msgid "Ticket Information and Options"
+msgstr "ข้อมูลและตัวเลือก Ticket"
+
+msgid "Ticket Marked Overdue"
+msgstr "Ticket ที่ทำเครื่องหมายเกินกำหนด"
+
+msgid "Ticket Notice"
+msgstr "แจ้งเตือน "
+
+msgid "Ticket Number"
+msgstr "Ticket number"
+
+msgid "Ticket Number Format"
+msgstr "รูปแบบ Ticket Number"
+
+msgid "Ticket Overdue Alerts"
+msgstr "แจ้งเตือน Ticket เกินกำหนด"
+
+msgid "Ticket Owner"
+msgstr "เจ้าของ Ticket"
+
+msgid "Ticket Print Options"
+msgstr "ตัวเลือกการพิมพ์ Ticket"
+
+msgid "Ticket Queue"
+msgstr "คิว Ticket"
+
+msgid "Ticket Settings and Options"
+msgstr "การตั้งค่า Ticket"
+
+msgid "Ticket Source"
+msgstr "ช่องทางติดต่อ"
+
+msgid "Ticket State"
+msgstr "Ticket State"
+
+msgid "Ticket Status"
+msgstr "สถานะของ Ticket"
+
+msgid "Ticket Submitter"
+msgstr "Ticket Submitter"
+
+msgid "Ticket Summary"
+msgstr "สรุป Ticket"
+
+msgid "Ticket Thread"
+msgstr "หัวข้อ Ticket"
+
+msgid "Ticket Thread (%d)"
+msgstr "ข้อมูลการสนทนา(%d)"
+
+msgid "Ticket Thread expansions"
+msgstr "Ticket Thread expansions"
+
+msgid "Ticket Transfer Alert"
+msgstr "การแจ้งเตือนการโอนความรับผิดชอบ"
+
+msgid "Ticket Updated"
+msgstr "ตั๋วที่ปรับปรุง"
+
+msgid "Ticket Variables"
+msgstr "Ticket Variables"
+
+msgid "Ticket already set to %s status"
+msgstr "Ticket กำหนดสถานะแล้ว %s status"
+
+msgid "Ticket claimed by %s"
+msgstr "Ticket ถูกกำหนดโดย %s"
+
+msgid "Ticket created successfully"
+msgstr "Ticket ถูกสร้างเสร็จเรียบร้อย"
+
+msgid "Ticket denied"
+msgstr "Ticket ถูกปฏิเสธ"
+
+msgid "Ticket denied - %s"
+msgstr "Ticket ถูกปฏิเสธ - %s"
+
+msgid "Ticket doesn't have any collaborators."
+msgstr "Ticket ไม่มีผู้เข้าร่วม"
+
+msgid "Ticket is assigned to %s"
+msgstr "Ticket มอบหมายให้ %s"
+
+msgid "Ticket is locked by %s"
+msgstr "Ticket ถูกล๊อกโดย %s"
+
+msgid "Ticket is not assigned!"
+msgstr "Ticket ยังไม่มีผู้รับมอบหมาย!"
+
+msgid "Ticket rejected (%s) (unregistered client)"
+msgstr "Ticket ถูกปฏิเสธ (%s) (ไม่ได้ลงทะเบียนผู้ใช้)"
+
+msgid "Ticket rejected (%s) by filter \"%s\""
+msgstr "Ticket ถูกปฏิเสธ (%s) โดยตัวกรอง \"%s\""
+
+msgid "Ticket updated successfully"
+msgstr "Ticket อัพเดทแล้ว"
+
+msgid "Ticket variables are only supported in thank-you pages."
+msgstr "ตัวแปรที่แสดงในหน้าขอบคุณ"
+
+msgid "Ticket will be reopened on message post"
+msgstr "Ticket จะถูกเปิดอีกครั้งในการพิมพ์โต้ตอบ"
+
+msgid "Tickets"
+msgstr "Ticket"
+
+msgid "Tickets (%d)"
+msgstr "Tickets (%d)"
+
+msgid "Tickets <b>(%d)</b>"
+msgstr "Tickets <b>(%d)</b>"
+
+msgid "Tickets are marked overdue on grace period violation."
+msgstr "เมื่อเลยระยะเวลาที่กำหนดค่านี้ Ticket ที่รับมาจะแสดงเป็น \"เกินกำหนด\"  "
+
+msgid "Tickets page refresh rate in minutes."
+msgstr "อัตรการรีเฟรชต่อนาที"
+
+msgid "Time"
+msgstr "เวลา"
+
+msgid "Time Format"
+msgstr "รูปแบบ:: เวลา"
+
+msgid "Time Zone"
+msgstr "โซนเวลา"
+
+msgid "Time format is required"
+msgstr "จำเป็นต้องกำหนดรูปแบบเวลา"
+
+msgid "Time is based on your time zone"
+msgstr "เวลาตามโซนเวลาของคุณ"
+
+msgid "Timeout"
+msgstr "หมดเวลา"
+
+msgid "Timezone Aware"
+msgstr "Timezone Aware"
+
+msgid "Title"
+msgstr "ชื่อ"
+
+msgid "Title already exists"
+msgstr "มีชื่อเรื่องอยู่แล้ว"
+
+msgid "Title is required"
+msgstr "ชื่อเรื่องจำเป็น"
+
+msgid "Title is too short. 3 chars minimum"
+msgstr "ชื่อเรื่องสั้นเกินไป กรอกข้อมูลอักขระขั้นต่ำ 3 คำ"
+
+msgid "Title required"
+msgstr "ชื่อเรื่อง(บังคับ)"
+
+msgid "To"
+msgstr "ถึง"
+
+msgid "To add a plugin into the system, download and place the plugin into the <code>include/plugins</code> folder. Once in the plugin is in the <code>plugins/</code> folder, it will be shown in the list below."
+msgstr "การเพิ่มปลั๊กอินในระบบ คุณสามารถดาวน์โหลดปลั๊กอินจาก http://osticket.com/download  จากนั้นวางลงในโฟลเดอร์ <code> include/plugins </ 0>  ข้อมูลจะแสดงในรายการด้านล่างนี้"
+
+msgid "To avoid possible conflicts, please take a minute to rename configuration file as shown below."
+msgstr "เพื่อหลีกเลี่ยงความขัดแย้งเป็นไปได้ กรุณาสละเวลาสักครู่เพื่อเปลี่ยนชื่อแฟ้มการกำหนดค่าดังต่อไปนี้"
+
+msgid "To best assist you, we request that you be specific and detailed"
+msgstr "เพื่อให้การช่วยเหลือที่ดีที่สุด เราขอให้คุณระบุรายละเอียดให้ชัดเจน "
+
+msgid "To better serve you, we encourage our clients to register for an account and verify the email address we have on record."
+msgstr "เพื่อการบริการที่ดีขึ้น เราขอสนับสนุนให้คุณลงทะเบียนสมาชิก และยืนยันอีเมล์เพื่อให้มีการบันทึกไว้ในระบบ"
+
+msgid "To edit or add new pages go to %s Manage &gt; Site Pages %s"
+msgstr "เพื่อแก้ไข หรือเพิ่มหน้าใหม่ไปยัง %s จัดการ &gt; หน้าหลัก %s"
+
+msgid "To import more other fields, use the Upload tab."
+msgstr "การนำเข้าฟิลด์อื่น ๆ ใช้แท็บการอัพโหลด"
+
+msgid "Toggle"
+msgstr "สลับ"
+
+msgid "Top-Level Topic"
+msgstr "หัวข้อระดับบนสุด"
+
+msgid "Topic"
+msgstr "หัวข้อ"
+
+msgid "Topic already exists"
+msgstr "หัวข้อมีอยู่แล้ว"
+
+msgid "Topic is too short. Five characters minimum"
+msgstr "หัวข้อจะสั้นเกินไป ต่ำสุด 5 อักขระ"
+
+msgid "Topics"
+msgstr "หัวข้อ"
+
+msgid "Transfer"
+msgstr "โอนงาน"
+
+msgid "Transient"
+msgstr "ชั่วคราว"
+
+msgid "Type"
+msgstr "ประเภท"
+
+msgid "Type is required"
+msgstr "ต้องระบุชนิด"
+
+msgid "Typeahead"
+msgstr "Typeahead"
+
+msgid "Typeahead will work better for large lists"
+msgstr "Typeahead จะทำงานได้ดีสำหรับรายการขนาดใหญ่"
+
+msgid "URL not supported"
+msgstr "ไม่สนับสนุนURL "
+
+msgid "Unable to activate %s"
+msgstr "ไม่สามารถยืนยัน %s"
+
+msgid "Unable to add %s."
+msgstr "ไม่สามารถเพิ่ม %s"
+
+msgid "Unable to add %s. Correct error(s) below and try again."
+msgstr "ไม่สามารถเพิ่ม%s แก้ไขข้อผิดพลาดด้านล่าง และลองอีกครั้ง"
+
+msgid "Unable to add the email to banlist"
+msgstr "ไม่สามารถเพิ่มอีเมล์ในรายการกีดกัน"
+
+msgid "Unable to add user to organization."
+msgstr "ไม่สามารถเพิ่มผู้ใช้ในองค์กร"
+
+msgid "Unable to change status for %s"
+msgstr "ไม่สามารถเปลี่ยนแปลงสถานะสำหรับ %s"
+
+msgid "Unable to create %s."
+msgstr "ไม่สามารถสร้าง %s"
+
+msgid "Unable to create a ticket."
+msgstr "Unable to create a ticket."
+
+msgid "Unable to create local account. See messages below"
+msgstr "ไม่สามารถสร้างบัญชีผู้ใช้ภายใน ดูข้อความด้านล่าง"
+
+msgid "Unable to create organization."
+msgstr "ไม่สามารถสร้างองค์กร"
+
+msgid "Unable to delete %s."
+msgstr "ไม่สามารถลบ %s"
+
+msgid "Unable to delete task"
+msgstr "ไม่สามารถลบ"
+
+msgid "Unable to email via SMTP"
+msgstr "ไม่สามารถ email โดย SMTP"
+
+msgid "Unable to enable %s"
+msgstr "ไม่สามารถเปิดใช้งาน %s"
+
+msgid "Unable to find user in directory"
+msgstr "ไม่พบผู้ใช้ในไดเรกทอรี"
+
+msgid "Unable to import item: %s"
+msgstr "ไม่สามารถนำเข้า Item : %s"
+
+msgid "Unable to import user: %s"
+msgstr "ไม่สามารถนำเข้าผู้ใช้: %s"
+
+msgid "Unable to post internal note - missing or invalid data."
+msgstr "ไม่สามารถโพสต์บันทึกภายใน - ข้อมูลผิดพลาด"
+
+msgid "Unable to post the message."
+msgstr "ไม่สามารถบันทึกข้อมูล โปรดลองอีกครั้ง"
+
+msgid "Unable to publish %s. Try editing it."
+msgstr "ไม่สามารถเผยแพร่ได้ %s พยายามแก้ไขใหม่"
+
+msgid "Unable to read request body"
+msgstr "ไม่สามารถอ่านได้ จำเป็นต้องกรอกรายละเอียดเพิ่มเติม"
+
+msgid "Unable to register account. See messages below"
+msgstr "ไม่สามารถลงทะเบียนบัญชี ดูข้อความด้านล่าง"
+
+msgid "Unable to remove %s"
+msgstr "ไม่สามารถลบ %s "
+
+msgid "Unable to reset password"
+msgstr "ไม่สามารถรีเซ็ตรหัสผ่าน"
+
+msgid "Unable to reset password. Contact your administrator"
+msgstr "ไม่สามารถรีเซ็ตรหัสผ่าน ติดต่อผู้ดูแลระบบของคุณ"
+
+msgid "Unable to save file"
+msgstr "ไม่สามารถบันทึกไฟล์"
+
+msgid "Unable to unpublish %s. Try editing it."
+msgstr "ไม่สามารถยกเลิกเผยแพร่ได้ %s พยายามแก้ไขใหม่."
+
+msgid "Unable to update %s."
+msgstr "ไม่สามารถปรับปรุง %s"
+
+msgid "Unable to update %s. Correct error(s) below and try again."
+msgstr "ไม่สามารถปรับปรุง%s แก้ไขข้อผิดพลาดด้านล่าง และลองอีกครั้ง"
+
+msgid "Unable to upload logo image: %s"
+msgstr "ไม่สามารถอัปโหลดรูปโลโก้: %s"
+
+msgid "Unable to validate rules as entered"
+msgstr "ไม่สามารถตรวจสอบกฎการป้อน"
+
+msgid "Unassigned"
+msgstr "ไม่ได้มอบหมาย"
+
+msgid "Unban Email <%s>"
+msgstr "ยกเลิกกีดกัน อีเมล์ <%s>"
+
+msgid "Unchanged"
+msgstr "ไม่เปลี่ยนแปลง"
+
+msgid "Underflow or the modes mismatch"
+msgstr "น้อยเกินไปหรือไม่ตรงโหมด"
+
+msgid "Unexpected control character found"
+msgstr "พบอักขระควบคุมที่ไม่คาดคิด"
+
+msgid "Unexpected or invalid data received"
+msgstr "ได้รับข้อมูลไม่ถูกต้อง หรือไม่คาดคิด"
+
+msgid "Unformatted"
+msgstr "ไม่จัดรูปแบบ"
+
+msgid "United States"
+msgstr "สหรัฐอเมริกา"
+
+msgid "Unknown"
+msgstr "ไม่ทราบ"
+
+msgid "Unknown JSON parsing error"
+msgstr "Unknown JSON parsing error"
+
+msgid "Unknown action"
+msgstr "Unknown action"
+
+msgid "Unknown assignee"
+msgstr "ไม่ทราบผู้มอบหมาย"
+
+msgid "Unknown department"
+msgstr "ไม่ระบุ ฝ่าย"
+
+msgid "Unknown error"
+msgstr "ข้อผิดพลาดที่ไม่รู้จัก"
+
+msgid "Unknown object for \"%s\" tag"
+msgstr "วัตถุไม่รู้จักสำหรับแท็ก \"%s\""
+
+msgid "Unknown or invalid"
+msgstr "ไม่รู้จัก หรือไม่ถูกต้อง"
+
+msgid "Unknown or invalid file"
+msgstr "ไฟล์ที่ไม่รู้จัก หรือไม่ถูกต้อง"
+
+msgid "Unknown or invalid flag"
+msgstr "Unknown or invalid flag"
+
+msgid "Unknown or invalid flag format"
+msgstr "Unknown or invalid flag format"
+
+msgid "Unknown or invalid state"
+msgstr "สถานะที่ไม่รู้จัก หรือไม่ถูกต้อง"
+
+msgid "Unknown or invalid target"
+msgstr "เป้าหมายไม่รู้จัก หรือไม่ถูกต้อง"
+
+msgid "Unknown or invalid ticket ID."
+msgstr "รหัส Ticket ไม่ถูกต้อง หรือไม่มี Ticket นี้อยู่ในระบบ"
+
+msgid "Unknown organization selected"
+msgstr "Unknown organization selected"
+
+msgid "Unknown system email"
+msgstr "ระบบไม่รู้จักอีเมล์"
+
+msgid "Unknown user"
+msgstr "ผู้ใช้ที่ไม่รู้จัก"
+
+msgid "Unknown user selected"
+msgstr "เลือกผู้ใช้ที่ไม่รู้จัก"
+
+msgid "Unlock"
+msgstr "ปลดล๊อค"
+
+msgid "Unsupported data format"
+msgstr "รูปแบบข้อมูลที่ไม่สนับสนุน"
+
+msgid "Update"
+msgstr "อัปเดต"
+
+msgid "Update %s"
+msgstr "ปรับปรุง %s"
+
+msgid "Update API Key"
+msgstr "ปรับปรุงคีย์ API"
+
+msgid "Update Ban Rule"
+msgstr "ปรับปรุงเงื่อนไขในการกีดกัน"
+
+msgid "Update Canned Response"
+msgstr "Update Canned Response"
+
+msgid "Update Category"
+msgstr "ปรับปรุงประเภท"
+
+msgid "Update Department"
+msgstr "ปรับปรุงแผนก"
+
+msgid "Update FAQ"
+msgstr "ปรับปรุง FAQ"
+
+msgid "Update Filter"
+msgstr "Update Filter"
+
+msgid "Update Help Topic"
+msgstr "ปรับปรุง Help topic"
+
+msgid "Update Organization"
+msgstr "ปรับปรุงองค์กร"
+
+msgid "Update Page"
+msgstr "ปรับปรุง"
+
+msgid "Update Team"
+msgstr "ตั้งค่าทีม"
+
+msgid "Update Template"
+msgstr "ปรับปรุงเทมเพลต"
+
+msgid "Update Ticket #%s"
+msgstr "ปรับปรุง Ticket #%s"
+
+msgid "Update custom list"
+msgstr "จัดการข้อมูลสร้างรายการ"
+
+msgid "Updated"
+msgstr "อัพเดตเล้ว"
+
+msgid "Updated %s"
+msgstr "อัพเดท %s"
+
+msgid "Upgrade Completed!"
+msgstr "อัพเกรดเรียบร้อยแล้ว"
+
+msgid "Upgrade Failed: Invalid or wrong hash [%s]"
+msgstr "การอัพเกรดล้มเหลว หรือไม่ถูกต้อง [%s]"
+
+msgid "Upgrade Now"
+msgstr "อัพเกรดเดี๋ยวนี้"
+
+msgid "Upgrade Tips"
+msgstr "เคล็ดลับการอัพเกรด"
+
+msgid "Upgrade osTicket to %s"
+msgstr "OsTicket การอัพเกรดไปยัง %s"
+
+msgid "Upgrade to %s"
+msgstr "อัพเกรดไปยัง %s"
+
+msgid "Upgraded to %s ... post-upgrade checks!"
+msgstr "อัพเกรดไปยัง %s...หลังปรับรุ่นตรวจสอบ"
+
+msgid "Upgrader"
+msgstr "Upgrader"
+
+msgid "Upgrader - %s (task pending)."
+msgstr "Upgrader - %s (งานค้างอยู่)"
+
+msgid "Upgrader - %s applied"
+msgstr "Upgrader - ใช้ %s"
+
+msgid "Upgrader - %s cleanup"
+msgstr "Upgrader - ล้างข้อมูล %s"
+
+msgid "Upgrader Error"
+msgstr "ข้อผิดพลาด upgrader"
+
+msgid "Upload"
+msgstr "อัปโหลด"
+
+msgid "Upload a new logo"
+msgstr "อัปโหลดโลโก้ใหม่"
+
+msgid "Use Browser Preference"
+msgstr "ใช้การตั้งค่าเบราว์เซอร์"
+
+msgid "Use Default System Email (above)"
+msgstr "ใช้อีเมลเริ่มต้นของระบบ (ด้านบน)"
+
+msgid "Use Language Preference"
+msgstr "เลือกภาษา"
+
+msgid "Use a custom logo"
+msgstr "ใช้โลโก้ที่กำหนดเอง"
+
+msgid "Use any available backend"
+msgstr "ใช้ backend ใด ๆ ที่พร้อมใช้งาน"
+
+msgid "Use the following form to test whether your <strong>Outgoing Email</strong> settings are properly established."
+msgstr "ใช้แบบฟอร์มต่อไปนี้เพื่อทดสอบว่าการตั้งค่า<strong>อีเมล์ขาออก</strong>ถูกสร้างขึ้นอย่างถูกต้อง"
+
+msgid "Use the forms below to create or update the information we have on file for your account"
+msgstr "ใช้แบบฟอร์มนี้เพื่อสร้าง หรือปรับปรุงข้อมูลบัญชีของคุณ"
+
+msgid "Use the forms below to update the information we have on file for your account"
+msgstr "ใช้แบบฟอร์มด้านล่างเพื่อปรับปรุงข้อมูลของคุณ"
+
+msgid "Used for HTML email processing"
+msgstr "ใช้สำหรับการประมวลผลอีเมล์ HTML"
+
+msgid "Used for email fetching"
+msgstr "ใช้สำหรับดึงข้อมูลอีเมล์"
+
+msgid "Used for image manipulation and PDF printing"
+msgstr "ใช้สำหรับการจัดการภาพและพิมพ์ไฟล์ PDF"
+
+msgid "User"
+msgstr "ผู้ใช้"
+
+msgid "User Avatar"
+msgstr "รูปประจำตัว"
+
+msgid "User Data"
+msgstr "ข้อมูลผู้ใช้"
+
+msgid "User Directory"
+msgstr "รายชื่อผู้ใช้งานระบบ"
+
+msgid "User Excessive Logins"
+msgstr "ล็อกอินผู้ใช้มากเกินไป"
+
+msgid "User Information"
+msgstr "ข้อมูลเจ้าของ Ticket"
+
+msgid "User Information Fields"
+msgstr "รายละเอียดผู้ใช้"
+
+msgid "User Preferences"
+msgstr "กำหนดลักษณะผู้ใช้"
+
+msgid "User Session Timeout"
+msgstr "กำหนดระยะเวลาการเชื่อมต่อของผู้ใช้"
+
+msgid "User already belongs to this organization!"
+msgstr "ผู้ใช้เป็นสมาชิกองค์กรนี้แล้ว"
+
+msgid "User already registered"
+msgstr "ผู้ใช้ลงทะเบียนแล้ว"
+
+msgid "User login"
+msgstr "ผู้ใช้เข้าสู่ระบบ"
+
+msgid "User logout"
+msgstr "ผู้ใช้ออกจากระบบ"
+
+msgid "Username"
+msgstr "ชื่อผู้ใช้"
+
+msgid "Username already in use"
+msgstr "ชื่อผู้ใช้นี้ถูกใช้งานแล้ว"
+
+msgid "Username contains invalid characters"
+msgstr "ชื่อประกอบด้วยอักขระที่ไม่ถูกต้อง"
+
+msgid "Username is required"
+msgstr "จำเป็นต้องมีชื่อผู้ใช้"
+
+msgid "Username must have at least two (2) characters"
+msgstr "ชื่อผู้ใช้ต้องมีอักขระอย่างน้อยสอง (2) ตัวอักษร"
+
+msgid "Users"
+msgstr "ผู้ใช้"
+
+msgid "Users can always sign in with their email address"
+msgstr "ท่านสามารถเข้าสู่ระบบโดยอีเมลล์"
+
+msgid "Users cannot upload more than this many files."
+msgstr "ไม่สามารถอัพโหลดไฟล์มากกว่าจำนวนที่กำหนดไว้"
+
+msgid "Vacation Mode"
+msgstr "โหมดพักร้อน"
+
+msgid "Valid API key required"
+msgstr "คีย์ API ถูกต้องที่จำเป็น"
+
+msgid "Valid CSRF Token Required"
+msgstr "Valid CSRF Token Required"
+
+msgid "Valid IP is required"
+msgstr "ต้องการ Valid IP นะ"
+
+msgid "Valid email address and ticket number required"
+msgstr "Valid email address and ticket number required"
+
+msgid "Valid email address is required"
+msgstr "จำเป็นต้องใช้อีเมล์"
+
+msgid "Valid email is required"
+msgstr "กรุณากรอก Email "
+
+msgid "Valid email required"
+msgstr "อีเมล์ที่ถูกต้อง (จำเป็น)"
+
+msgid "Valid email required for the match type"
+msgstr "Valid email required for the match type"
+
+msgid "Valid folder required"
+msgstr "Valid folder required"
+
+msgid "Valid password reset window required"
+msgstr "ต้องใช้ Valid password reset window"
+
+msgid "Valid phone number is required"
+msgstr "ต้องมีหมายเลขโทรศัพท์ที่ถูกต้อง"
+
+msgid "Valid username or email address is required"
+msgstr "จำเป็นต้องใช้ Username หรือ email "
+
+msgid "Validation Error"
+msgstr "ตรวจสอบข้อผิดพลาด"
+
+msgid "Validator"
+msgstr "ตรวจสอบ"
+
+msgid "Value"
+msgstr "ค่า"
+
+msgid "Value does not match required pattern"
+msgstr "Cannot compile this regular expression"
+
+msgid "Value required"
+msgstr "ค่าที่จำเป็น"
+
+msgid "Variable"
+msgstr "ตัวแปร"
+
+msgid "Variable name is required for required fields"
+msgstr "ชื่อตัวแปรเป็นสิ่งจำเป็นสำหรับฟิลด์บังคับกรอก"
+
+msgid "Verified"
+msgstr "การตรวจสอบ"
+
+msgid "Verified by %s"
+msgstr "ตรวจสอบโดย %s"
+
+msgid "Version"
+msgstr "เวอร์ชัน"
+
+msgid "View"
+msgstr "ดู"
+
+msgid "View Ticket"
+msgstr "ดู TICKET"
+
+msgid "View Ticket Thread"
+msgstr "ดูการโต้ตอบ Ticket"
+
+msgid "View ticket status"
+msgstr "ดูสถานะ Ticket"
+
+msgid "WARN"
+msgstr "WARN"
+
+msgid "Warnings"
+msgstr "คำเตือน"
+
+msgid "We have a problem ... wait a sec."
+msgstr "ระบบมีปัญหา...รอสักครู่"
+
+msgid "We highly recommend that you follow the steps below."
+msgstr "เราแนะนำอย่างสูงให้คุณปฏิบัติตามขั้นตอนด้านล่าง"
+
+msgid "We're done!"
+msgstr "We're done!"
+
+msgid "We've just sent you an email to the address you entered. Please follow the link in the email to confirm your account and gain access to your tickets."
+msgstr "เราได้ส่งอีเมลล์ไปยังบัญชีที่ท่านระบุ กรุณาคลิก Link ในอีเมลล์ เพื่อยืนยันตัวตน และเข้าสู่ Ticket ของท่าน"
+
+msgid "Web"
+msgstr "เว็บไซต์"
+
+msgid "Web Forms"
+msgstr "เว็บฟอร์ม"
+
+msgid "Web Server Software"
+msgstr "Web Server Software"
+
+msgid "Welcome to the Support Center"
+msgstr "ยินดีต้อนรับสู่ Support Center"
+
+msgid "Welcome, %s."
+msgstr "ยินดีต้อนรับ %s"
+
+msgid "Whoops. Perhaps you meant to send some CSV records"
+msgstr "Whoops บางทีคุณตั้งใจ จะส่งบันทึกแบบ CSV"
+
+msgid "Widget"
+msgstr "เครื่องมือ"
+
+msgid "Widget not defined for this field"
+msgstr "เครื่องมือที่ไม่ได้กำหนดสำหรับฟิลด์นี้"
+
+msgid "Width"
+msgstr "ความกว้าง"
+
+msgid "Would you also like to remove data currently entered for this field? <em> If you opt not to remove the data now, you will have the option to delete the the data when editing it.</em>"
+msgstr "คุณต้องการลบข้อมูลที่กำลังป้อนอยู่นี้หรือไม่ <em>หากคุณไม่ต้องการลบข้อมูลนี้ คุณจะสามารถเลือกที่จะลบการข้อมูลเมื่อทำการแก้ไขมัน</em>"
+
+msgid "XML API"
+msgstr "XML API"
+
+msgid "XML error: %1$s at line %2$d:%3$d"
+msgstr "ข้อผิดพลาด XML: %1$s ที่บรรทัด 2$ d: %3$d"
+
+msgid "XML extension not supported"
+msgstr "ไม่สนับสนุนส่วนขยาย XML"
+
+msgid "Yes"
+msgstr "Yes"
+
+msgid "Yes, Delete"
+msgstr "ใช่, ลบ"
+
+msgid "Yes, Delete User"
+msgstr "ใช่, ลบผู้ใช้"
+
+msgid "Yes, Do it!"
+msgstr "Yes, Do it!"
+
+msgid "You are about to delete %s fields."
+msgstr "คุณต้องการจะลบ %s fields หรือไม่"
+
+msgid "You can not disable/delete yourself - you could be the only admin!"
+msgstr "คุณไม่สามารถปิด/ลบตัวเองออกจากระบบ - ติดต่อผู้ดูแลระบบเท่านั้น"
+
+msgid "You cannot delete a user with tickets!"
+msgstr "คุณไม่สามารถลบผู้ใช้ที่ มีตั๋ว"
+
+msgid "You cannot disable/delete a default department. Select a new default department and try again."
+msgstr "คุณไม่สามารถปิด/ลบแผนกเริ่มต้น เลือกแผนกเริ่มต้นใหม่ และลองอีกครั้ง"
+
+msgid "You do not have permission to delete a user with tickets!"
+msgstr "คุณไม่มีสิทธิ์ในการลบผู้ใช้ที่มี Ticket อยู่"
+
+msgid "You don't have a signature"
+msgstr "คุณไม่มีลายเซ็น"
+
+msgid "You have made changes that you need to save."
+msgstr "ข้อมูลของคุณได้ถูกเปลี่ยนแปลง กรุณาบันทึกข้อมูล"
+
+msgid "You must select at least %s."
+msgstr "คุณต้องเลือกอย่างน้อย %s"
+
+msgid "You must select template"
+msgstr "คุณต้องเลือกเทมเพลต"
+
+msgid "You must set at least one rule."
+msgstr "คุณต้องตั้งกฎอย่างน้อย 1 เงื่อนไข"
+
+msgid "You sure?"
+msgstr "คุณแน่ใจเหรอ?"
+
+msgid "You've confirmed your email address and successfully activated your account.  You may proceed to check on previously opened tickets or open a new ticket."
+msgstr "ท่านได้ยืนยันบัญชีผู้ใช้สำเร็จแล้ว  ท่านสามารถตรวจสอบ Ticket ปัจจุบัน หรือสร้าง Ticket ใหม่"
+
+msgid "You've reached maximum failed login attempts allowed."
+msgstr "คุณ Login เข้าสู่ระบบล้มเหลวสูงสุดเกินจำนวนครั้งที่อนุญาต"
+
+msgid "You've reached the maximum open tickets allowed."
+msgstr "คุณได้เปิด Ticket ครบตามจำนวนสูงสุดที่อนุญาต"
+
+msgid "Your friendly support center"
+msgstr "Support Center"
+
+msgid "Your query did not match any records"
+msgstr "แบบสอบถามของคุณไม่ตรงกับเรกคอร์ดใด ๆ"
+
+msgid "a SLA plan"
+msgstr "แผน SLA"
+
+msgid "a plugin"
+msgstr "ปลั๊กอิน"
+
+msgid "a template set"
+msgstr "ชุดเทมเพลต"
+
+msgid "a year ago"
+msgstr "ปีที่ผ่านมา"
+
+msgid "about a minute ago"
+msgstr "ประมาณหนึ่งนาทีที่แล้ว"
+
+msgid "about a month ago"
+msgstr "ประมาณหนึ่งเดือนที่ผ่านมา"
+
+msgid "about an hour ago"
+msgstr "ประมาณหนึ่งชั่วโมงที่ผ่านมา"
+
+msgid "advanced"
+msgstr "ขั้นสูง"
+
+msgid "agent"
+msgid_plural "agents"
+msgstr[0] "Staff"
+
+msgid "ban list"
+msgstr "ban list"
+
+msgid "ban rule"
+msgstr "ban rule"
+
+msgid "canned response"
+msgstr "canned response"
+
+msgid "changed from <strong>%1$s</strong> to <strong>%2$s</strong>"
+msgstr "เปลี่ยนจาก <strong>%1$s</strong> เป็น <strong>%2$s</strong>"
+
+msgid "clear"
+msgstr "ล้าง"
+
+msgid "cron.php only supports local cron calls - use http -> api/tasks/cron"
+msgstr "cron.php สนับสนุนเฉพาะการเรียกใช้ cron แบบ Local - ใช้ http-> api/task/cron"
+
+msgid "current"
+msgstr "ขณะนี้"
+
+msgid "custom list"
+msgid_plural "custom lists"
+msgstr[0] "ตั้งค่ารายการ"
+
+msgid "deleted sucessfully"
+msgstr "ลบเสร็จแล้ว"
+
+msgid "e.g."
+msgstr "เช่น"
+
+msgid "e.g. 051243"
+msgstr "เช่น 051243"
+
+msgid "e.g. john.doe@osticket.com"
+msgstr "เช่น john.doe@osticket.com"
+
+msgid "e.g. me@mycompany.com"
+msgstr "e.g. me@mycompany.com"
+
+msgid "email message to send."
+msgstr "ข้อความอีเมลล์ สำหรับส่ง"
+
+msgid "end user"
+msgid_plural "end users"
+msgstr[0] "end users"
+
+msgid "external ID"
+msgstr "external ID"
+
+msgid "failed login attempt(s) allowed before a lock-out is enforced"
+msgstr "จำนวนครั้งที่ใส่ข้อมูลเข้าสู่ระบบผิดพลาด (บังคับให้ออกจากระบบก่อน)"
+
+msgid "fields available where this form is used"
+msgstr "fields available where this form is used"
+
+msgid "filter"
+msgid_plural "filters"
+msgstr[0] "ตัวกรอง"
+
+msgid "form"
+msgid_plural "forms"
+msgstr[0] "แบบฟอร์ม"
+
+msgid "if set"
+msgstr "ถ้ามี"
+
+msgid "in %d days"
+msgstr "ใน %d วัน"
+
+msgid "in %d hours"
+msgstr "ใน %d ชั่วโมง"
+
+msgid "in %d minutes"
+msgstr "ใน %d นาที"
+
+msgid "in %d months"
+msgstr "ใน %d เดือน"
+
+msgid "in %d seconds"
+msgstr "ใน %d นาที"
+
+msgid "in %d years"
+msgstr "ใน %d ปี"
+
+msgid "in a year"
+msgstr "ในหนึ่งปี"
+
+msgid "in about a minute"
+msgstr "ประมาณ หนึ่งนาที"
+
+msgid "in about a month"
+msgstr "ในหนึ่งเดือน"
+
+msgid "in about an hour"
+msgstr "ในหนึ่งชั่วโมง"
+
+msgid "in hours"
+msgstr "ชั่วโมง"
+
+msgid "internal ID"
+msgstr "internal ID"
+
+msgid "just now"
+msgstr "ขณะนี้"
+
+msgid "log entry"
+msgstr "log entry"
+
+msgid "message template"
+msgstr "เทมเพลตข้อความ"
+
+msgid "minutes"
+msgstr "นาที"
+
+msgid "minutes locked out"
+msgstr "นาทีที่  locked out"
+
+msgid "missing!"
+msgstr "หายไป"
+
+msgid "module loaded"
+msgstr "โมดูลที่โหลด"
+
+msgid "now"
+msgstr "ตอนนี้"
+
+msgid "one SLA plan"
+msgstr "แผน SLA หนึ่ง"
+
+msgid "one category"
+msgstr "1 ประเภท"
+
+msgid "one department"
+msgstr "1 แผนก"
+
+msgid "one email"
+msgstr "1 อีเมลล์"
+
+msgid "one help topic"
+msgstr "หนึ่ง help topic"
+
+msgid "one plugin"
+msgstr "หนึ่งปลั๊กอิน"
+
+msgid "one site page"
+msgstr "หนึ่งหน้าเว็บไซต์"
+
+msgid "one team"
+msgstr "หนึ่งทีม"
+
+msgid "one template set"
+msgstr "1 ชุดเทมเพลต"
+
+msgid "one ticket"
+msgstr "1 Ticket "
+
+msgid "or %s register for an account %s for the best experience on our help desk."
+msgstr "หรือลงทะเบียน %s สำหรับบัญชี %s สำหรับประสบการณ์ดีที่สุดในบริการของเรา"
+
+msgid "or %s register for an account %s to access all your tickets."
+msgstr "หรือ %s สมัครสมาชิก %s เพื่อสร้าง Ticket"
+
+msgid "organizations"
+msgstr "องค์กร"
+
+msgid "osTicket %s"
+msgstr "osTicket %s"
+
+msgid "osTicket :: Admin Control Panel"
+msgstr "osTicket :: Admin Control Panel"
+
+msgid "osTicket :: Staff Control Panel"
+msgstr "osTicket :: Staff Control Panel"
+
+msgid "osTicket Alerts"
+msgstr "osTicket แจ้งเตือน"
+
+msgid "osTicket Team."
+msgstr "osTicket ทีม."
+
+msgid "osTicket Upgrader"
+msgstr "osTicket Upgraded"
+
+msgid "osTicket Version"
+msgstr "osTicket Version"
+
+msgid "osTicket is having trouble fetching emails from the following mail account"
+msgstr "osTicket มีปัญหาในการดึงข้อมูลอีเมล์จากบัญชีจดหมายต่อไปนี้"
+
+msgid "osTicket's base url (FQDN)"
+msgstr "osTicket พื้นฐาน url (FQDN)"
+
+msgid "per end user"
+msgstr "ต่อผู้ใช้"
+
+msgid "per page."
+msgstr "ต่อหน้า"
+
+msgid "period"
+msgstr "รอบระยะเวลา"
+
+msgid "pipe.php only supports local piping - use http -> api/tickets.email"
+msgstr "pipe.php only supports local piping - use http -> api/tickets.email"
+
+msgid "plugin"
+msgid_plural "plugins"
+msgstr[0] "ปลั๊กอิน"
+
+msgid "premade response"
+msgid_plural "premade responses"
+msgstr[0] "ตอบ premade"
+
+msgid "properties definable for each item"
+msgstr "คุณสมบัติเองสำหรับสินค้าแต่ละรายการ"
+
+msgid "reopen"
+msgstr "เปิดอีกครั้ง"
+
+msgid "see name expansion"
+msgstr "see name expansion"
+
+msgid "selected API key"
+msgid_plural "selected API keys"
+msgstr[0] "API keys ที่เลือก"
+
+msgid "selected SLA plan"
+msgid_plural "selected SLA plans"
+msgstr[0] "เลือกแผน SLA"
+
+msgid "selected agent"
+msgid_plural "selected agents"
+msgstr[0] "เลือก Staff"
+
+msgid "selected ban rule"
+msgid_plural "selected ban rules"
+msgstr[0] "เลือกเงื่อนไขในการกีดกัน"
+
+msgid "selected canned response"
+msgid_plural "selected canned responses"
+msgstr[0] "เลือก canned responses"
+
+msgid "selected category"
+msgid_plural "selected categories"
+msgstr[0] "เลือกหมวดแล้ว"
+
+msgid "selected custom form"
+msgid_plural "selected custom forms"
+msgstr[0] "เลือกฟอร์มแบบกำหนดเอง"
+
+msgid "selected custom list"
+msgid_plural "selected custom lists"
+msgstr[0] "เลือกรายการที่กำหนดเอง"
+
+msgid "selected department"
+msgid_plural "selected departments"
+msgstr[0] "เลือกแผนกแล้ว"
+
+msgid "selected email"
+msgid_plural "selected emails"
+msgstr[0] "อีเมล์ที่เลือก"
+
+msgid "selected end user"
+msgid_plural "selected end users"
+msgstr[0] "เลือกผู้ใช้"
+
+msgid "selected filter"
+msgid_plural "selected filters"
+msgstr[0] "เลือกตัวกรอง"
+
+msgid "selected help topic"
+msgid_plural "selected help topics"
+msgstr[0] "เลือก Help topic"
+
+msgid "selected plugin"
+msgid_plural "selected plugins"
+msgstr[0] "เลือกปลั๊กอิน"
+
+msgid "selected site page"
+msgid_plural "selected site pages"
+msgstr[0] "หน้าที่เลือก"
+
+msgid "selected task"
+msgid_plural "selected tasks"
+msgstr[0] "เลือก tasks"
+
+msgid "selected team"
+msgid_plural "selected teams"
+msgstr[0] "เลือกทีม"
+
+msgid "selected template set"
+msgid_plural "selected template sets"
+msgstr[0] "เลือกชุดเท็มเพลต"
+
+msgid "selected ticket"
+msgid_plural "selected tickets"
+msgstr[0] "เลือก Ticket"
+
+msgid "selected user"
+msgid_plural "selected users"
+msgstr[0] "เลือกผู้ใช้"
+
+msgid "show %s records"
+msgstr "แสดง %s รายการ"
+
+msgid "sign in here"
+msgstr "คลิกที่นี่"
+
+msgid "site page"
+msgid_plural "site pages"
+msgstr[0] "หน้า"
+
+msgid "status"
+msgstr "สถานะ"
+
+msgid "system default"
+msgstr "เริ่มต้นระบบ"
+
+msgid "template"
+msgid_plural "templates"
+msgstr[0] "เทมเพลต"
+
+msgid "template set"
+msgstr "ชุดเทมเพลต"
+
+msgid "the agent"
+msgstr "เจ้าหน้าที่"
+
+msgid "the team"
+msgstr "ทีม"
+
+msgid "this API key"
+msgstr "this API key"
+
+msgid "this FAQ article"
+msgstr "บทความนี้ FAQ"
+
+msgid "this SLA plan"
+msgstr "แผน SLA นี้ "
+
+msgid "this agent"
+msgstr "ตัวแทนนี้"
+
+msgid "this canned response"
+msgstr "this canned response"
+
+msgid "this category"
+msgstr "หมวดหมู่นี้"
+
+msgid "this department"
+msgstr "แผนกนี้"
+
+msgid "this email"
+msgstr "อีเมลนี้"
+
+msgid "this help topic"
+msgstr "this help topic"
+
+msgid "this message template"
+msgstr "เทมเพลตข้อความนี้"
+
+msgid "this site page"
+msgstr "หน้าเว็บไซต์นี้"
+
+msgid "this team"
+msgstr "ทีมนี้"
+
+msgid "this template"
+msgstr "เทมเพลตนี้"
+
+msgid "this template set"
+msgstr "เทมเพลตชุดนี้"
+
+msgid "this ticket"
+msgstr "Ticket นี้"
+
+msgid "this ticket filter"
+msgstr "ตัวกรอง Ticket นี้"
+
+msgid "to archive/delete tickets"
+msgstr "การลบ/เก็บ Ticket"
+
+msgid "to mass manage tickets"
+msgstr "การจัดการ Ticket โดยรวม"
+
+msgid "to reopen tickets"
+msgstr "เปิด Ticket อีกครั้ง"
+
+msgid "to resolve/close tickets"
+msgstr "การแก้ไข/ปิด Ticket"
+
+msgid "vacation"
+msgstr "โหมดพ้กร้อน"
+
+msgid "via %s"
+msgstr "โดย %s"
+
+msgid "yesterday"
+msgstr "เมื่อวาน"
+
+msgctxt "action-button"
+msgid "Open"
+msgstr "เปิด"
+
+msgctxt "queue-name"
+msgid "Open"
+msgstr "เปิด"
+
+msgctxt "ticket state action"
+msgid "Archive"
+msgstr "เก็บถาวร"
+
+msgctxt "ticket state action"
+msgid "Close"
+msgstr "ปิด"
+
+msgctxt "ticket state action"
+msgid "Delete"
+msgstr "ลบ"
+
+msgctxt "ticket state action"
+msgid "Open"
+msgstr "เปิด"
+
+msgctxt "ticket state name"
+msgid "Archived"
+msgstr "ถูกเก็บถาวร"
+
+msgctxt "ticket state name"
+msgid "Closed"
+msgstr "ปิด"
+
+msgctxt "ticket state name"
+msgid "Deleted"
+msgstr "ลบแล้ว"
+
+msgctxt "ticket state name"
+msgid "Open"
+msgstr "เปิด"

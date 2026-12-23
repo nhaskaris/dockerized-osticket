@@ -1,0 +1,33 @@
+#Email template: ticket.autoreply.yaml
+#Sent to a user when an automatic canned response is posted to a ticket
+#when it is created
+---
+notes: |
+  Tiek nosūtīts lietotājam, kad viņa izveidotajam pieteikumam automātiski tiek nosūtīta iepriekš sagatavota vēstule.
+
+  Nomaiņai pieejami mainīgie: %{ticket.*}, %{response}
+subject: |
+  Atb: %{ticket.subject} [#%{ticket.number}]
+body: |
+  <h3><strong>Cienītais/ā %{recipient.name.first},</strong></h3>
+  Ir izveidots atbalsta pieprasījums un piešķirts pieteikums <a
+  href="%{recipient.ticket_link}">#%{ticket.number}</a> ar sekojošu automātisko atbildi
+  <br>
+  <br>
+  Tēma: <strong>%{ticket.topic.name}</strong>
+  <br>
+  Subjekts: <strong>%{ticket.subject}</strong>
+  <br>
+  <br>
+  %{response}
+  <br>
+  <br>
+  <div style="color: rgb(127, 127, 127);">Jūsu %{company.name} Komanda,<br>
+  %{signature}</div>
+  <hr>
+  <div style="color: rgb(127, 127, 127); font-size: small;"><em>Mēs ceram
+  šī atbilde ir pietiekami atbildējusi uz jūsu jautājumiem. Ja vēlaties
+  sniegt papildu komentārus vai informāciju, lūdzu, atbildiet uz šo e-pasta ziņojumu
+  vai <a href="%{recipient.ticket_link}"><span
+  style="color: rgb(84, 141, 212);" >pieslēdzies savā kontā</span></a> priekš
+  pilnīga jūsu atbalsta pieprasījumu arhīva.</em></div>

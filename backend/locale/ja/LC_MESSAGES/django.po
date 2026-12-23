@@ -1,0 +1,7793 @@
+msgid ""
+msgstr "Language: ja\nContent-Type: text/plain; charset=UTF-8\nPlural-Forms: nplurals=1; plural=0;\n"
+
+msgid "\"1\" is recommended if AJAX is not working"
+msgstr "AJAXが機能していない場合は「1」を推奨します"
+
+msgid "%1$d - %2$d of %3$d"
+msgstr "%1$d - %2$d / %3$d"
+
+msgid "%1$d consecutive errors. Maximum of %2$d allowed"
+msgstr "%1$d連続エラー。最大%2$dが許可されます"
+
+msgid "%1$d of %2$d %3$s %4$s"
+msgstr "%1$d of %2$d %3$s %4$s"
+
+msgid "%1$d of %2$d %3$s activated"
+msgstr "%1$d / %2$d %3$s がアクティブになりました"
+
+msgid "%1$d of %2$d %3$s deleted"
+msgstr "%1$d / %2$d %3$s が削除されました"
+
+msgid "%1$d of %2$d %3$s disabled"
+msgstr "%1$d / %2$d %3$s が無効になりました"
+
+msgid "%1$d of %2$d %3$s enabled"
+msgstr "%1$d / %2$d %3$s が有効になりました"
+
+msgid "%1$d of %2$d %3$s made PRIVATE"
+msgstr "%1$d / %2$d %3$s がプライベートになりました"
+
+msgid "%1$d of %2$d %3$s made PUBLIC"
+msgstr "%1$d / %2$d %3$s がパブリックになりました"
+
+msgid "%1$d of %2$d %3$s removed"
+msgstr "%1$d / %2$d %3$s が削除されました"
+
+msgid "%1$d of %2$d %3$s status changed to %4$s"
+msgstr "%2$d %3$s の %1$d ステータスが %4$s に変更されました"
+
+msgid "%1$d of %2$d %3$s updated"
+msgstr "%1$d / %2$d %3$s が更新されました"
+
+msgid "%1$d of %2$d selected tickets"
+msgstr "%1$d / %2$d 選択されたチケット"
+
+msgid "%1$s (%2$s) logged in [%3$s]"
+msgstr "%1$s (%2$s) が [%3$s] でログインしました"
+
+msgid "%1$s Contact us %2$s today for <u>expedited</u> help."
+msgstr "<u>迅速</u>なヘルプについては、今すぐ%1$s当社にお問い合わせ%2$sください。"
+
+msgid "%1$s Ticket #%2$s"
+msgstr "チケットを %1$s #%2$s"
+
+msgid "%1$s after %2$s"
+msgstr "%1$s は %2$s 以後"
+
+msgid "%1$s before %2$s"
+msgstr "%1$s は %2$s 以前"
+
+msgid "%1$s between %2$s and %3$s"
+msgstr "%1$s は %2$s と %3$s の間"
+
+msgid "%1$s has %2$d open tasks and cannot be closed"
+msgstr "%1$s は %2$d がありタスクのオープンができますが、クローズはできません"
+
+msgid "%1$s in the last %2$s"
+msgstr "最新の %2$s に %1$s"
+
+msgid "%1$s in the next %2$s"
+msgstr "次の %2$s に %1$s"
+
+msgid "%1$s is missing data on %2$s one or more required fields %3$s and cannot be closed"
+msgstr "%1$s は ひとつ以上のフィールド %3$s が必要な %2$s 上でデータが失われていますので、クローズできません。"
+
+msgid "%1$s transferred from %2$s to %3$s"
+msgstr "%1$sが%2$sから%3$sに転送されました"
+
+msgid "%1$s: Invalid data: %2$s"
+msgstr "%1$s: 無効なデータ: %2$s"
+
+msgid "%d Closed Ticket"
+msgid_plural "%d Closed Tickets"
+msgstr[0] "%d終了したチケット"
+
+msgid "%d FAQs matched your search criteria."
+msgstr "%d 件のよくある質問が検索基準に一致しました。"
+
+msgid "%d Open Ticket"
+msgid_plural "%d Open Tickets"
+msgstr[0] "%dオープンチケット"
+
+msgid "%d days ago"
+msgstr "%d 日前"
+
+msgid "%d hours ago"
+msgstr "%d 時間前"
+
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] "%d分"
+
+msgid "%d minutes ago"
+msgstr "%d 分前"
+
+msgid "%d months ago"
+msgstr "%d ヶ月前"
+
+msgid "%d overdue tasks!"
+msgstr "%d は期限切れタスクです!"
+
+msgid "%d seconds ago"
+msgstr "%d 秒前"
+
+msgid "%d years ago"
+msgstr "%d 年前"
+
+msgid "%s #%s deleted successfully"
+msgstr "%s #%s は正常に削除されました"
+
+msgid "%s &mdash; Organization"
+msgstr "%s &mdash; 組織"
+
+msgid "%s (%d hours - %s)"
+msgstr "%s (%d時間 - %s)"
+
+msgid "%s - Relax!"
+msgstr "%s - リラックスしてください!"
+
+msgid "%s - access link sent to your email!"
+msgstr "%s - あなたのメールアドレスにアクセスリンクを送信します！"
+
+msgid "%s Note"
+msgstr "%s メモ"
+
+msgid "%s Tickets"
+msgstr "%s チケット"
+
+msgid "%s added as a collaborator"
+msgstr "%s が協力者として追加されました"
+
+msgid "%s already assigned to %s"
+msgstr "%s はすでに%sにアサインされました"
+
+msgid "%s already in the department"
+msgstr "%s はすでに部署にあります"
+
+msgid "%s assigned to %s"
+msgstr "%s は %s へアサインされました"
+
+msgid "%s assigned to this organization will be orphaned."
+msgstr "この組織にアサインされた %s は孤立します。"
+
+msgid "%s by {somebody} {timestamp}"
+msgstr "%s by {somebody} {timestamp}"
+
+msgid "%s cannot be closed"
+msgstr "%s がクローズできません"
+
+msgid "%s contains \"%s\""
+msgstr "%s は \"%s\" を含んでいます"
+
+msgid "%s does not have a value"
+msgstr "%s は値がありません"
+
+msgid "%s does not have any tasks"
+msgstr "%s はタスクがありません"
+
+msgid "%s does not have any tickets"
+msgstr "%s にはチケットがありません"
+
+msgid "%s does not include %s"
+msgstr "%s は %s を含まない"
+
+msgid "%s has a value"
+msgstr "%s は値があります"
+
+msgid "%s in (%s)"
+msgstr "%s は (%s) にある"
+
+msgid "%s includes %s"
+msgstr "%s は %s を含む"
+
+msgid "%s is %s"
+msgstr "%s は %s です"
+
+msgid "%s is a required field"
+msgstr "%s は必須フィールドです"
+
+msgid "%s is already a collaborator"
+msgstr "%s はすでに協力者です"
+
+msgid "%s is available"
+msgstr "%s が利用可能"
+
+msgid "%s is currently assigned to <b>%s</b>"
+msgstr "%s は <b>%s</b> へ正常にアサインされました"
+
+msgid "%s is not %s"
+msgstr "%s は %s ではありません"
+
+msgid "%s is required"
+msgstr "%s が必要です"
+
+msgid "%s logged in [%s], via %s"
+msgstr "%s が [%s] にログインしました。 %s 経由"
+
+msgid "%s logged out [%s]"
+msgstr "%s がログアウトしました [%s]"
+
+msgid "%s matches pattern %s"
+msgstr "%s はパターン %s に一致"
+
+msgid "%s not in (%s)"
+msgstr "%s は (%s) にない"
+
+msgid "%s of the Month"
+msgstr "月の %s"
+
+msgid "%s or greater"
+msgstr "%s またはそれ以降"
+
+msgid "%s or later"
+msgstr "%s またはそれ以降"
+
+msgid "%s status changed to %s"
+msgstr "%s ステータスが %s に変更されました"
+
+msgid "%s successfully"
+msgstr "%s は成功しました"
+
+msgid "%s transferred to %s department"
+msgstr "%s は %s 部署へ転送されました"
+
+msgid "%s updated"
+msgstr "%s 更新しました"
+
+msgid "%s: %s: Field not defined"
+msgstr "%s: %s: フィールドが定義されていません。"
+
+msgid "%s: Call to non-existing function"
+msgstr "%s: 存在しない関数への呼び出し"
+
+msgid "%s: Call to undefined function"
+msgstr "%s: 定義されていない関数への呼び出し"
+
+msgid "%s: Error parsing SQL schema! Get help from developers (#4)"
+msgstr "%s: SQLスキーマの解析エラー! 開発者からヘルプを受けてください (#4)"
+
+msgid "%s: Field must have `variable` set to be imported"
+msgstr "%s: インポートするにはフィールドに `変数` セットが必要です"
+
+msgid "%s: Invalid or unknown"
+msgstr "%s: 無効または不明"
+
+msgid "%s: Model does not define meta.pk"
+msgstr "%s: meta.pkを定義していないモデル"
+
+msgid "%s: Model does not define meta.table"
+msgstr "%s: meta.tableを定義していないモデル"
+
+msgid "%s: Not a valid email address"
+msgstr "%s: 無効なメールアドレス"
+
+msgid "%s: Poorly encoded base64 data"
+msgstr "%s: 不適切にエンコードされたbase64データ"
+
+msgid "%s: Reply posted successfully"
+msgstr "%s: 正常にメッセージが投稿されました。"
+
+msgid "%s: Reverse does not specify any constraints"
+msgstr "%s: リバースは制約を指定しません"
+
+msgid "%s: Unable to map header to the object field"
+msgstr "%s: オブジェクトフィールドにヘッダをマッピングできません"
+
+msgid "%s: Unable to process cleanup file"
+msgstr "%s: クリーアップファイルを処理できません"
+
+msgid "%s: Unable to retrieve template"
+msgstr "%s: テンプレートを取得できません"
+
+msgid "%s: Unexpected data received in API request"
+msgstr "%s: APIリクエストで予期されないデータを受信しました"
+
+msgid "%s: Unknown or invalid"
+msgstr "%s: 不明なまたは無効"
+
+msgid "%s: Unknown or invalid %s"
+msgstr "%s: 不明なまたは無効な %s です。"
+
+msgid "%s: Unknown or invalid ID."
+msgstr "%s: 不明なまたは無効なIDです"
+
+msgid "%s: Unknown or invalid number."
+msgstr "%s: 不明なまたは無効な番号です。"
+
+msgid "%s: Unknown or invalid schema signature (%s .. %s)"
+msgstr "%s: 不明または無効なスキーマの署名 (%s .. %s)"
+
+msgid "%s: Unknown template style %s"
+msgstr "%s: 不明なテンプレートスタイル %s"
+
+msgid "(0 to disable)"
+msgstr "(無効にするには0)"
+
+msgid "(Default)"
+msgstr "(デフォルト)"
+
+msgid "(Enter a key). Value selected from the list initially"
+msgstr "(キーを入力してください)。最初にリストから選択された値"
+
+msgid "(Latest)"
+msgstr "(最新)"
+
+msgid "(Override global setting)"
+msgstr "(グローバル設定の上書き)"
+
+msgid "(chars)"
+msgstr "(文字)"
+
+msgid "(disabled)"
+msgstr "(無効)"
+
+msgid "(enabled by default)"
+msgstr "(デフォルトで有効)"
+
+msgid "(faster performance)"
+msgstr "(高速パフォーマンス)"
+
+msgid "(for HTML email processing)"
+msgstr "(HTMLメールの処理用)"
+
+msgid "(for XML API)"
+msgstr "(XML API用)"
+
+msgid "(in-use and default template sets cannot be disabled)"
+msgstr "(使用中およびデフォルトのテンプレートセットは無効にできません)"
+
+msgid "(in-use)"
+msgstr "(使用中)"
+
+msgid "(internal)"
+msgstr "(内部)"
+
+msgid "(on front-page sidebar)"
+msgstr "(フロントページサイドバー)"
+
+msgid "(optional)"
+msgstr "(オプション)"
+
+msgid "(publish)"
+msgstr "(公開)"
+
+msgid "(retired)"
+msgstr "(廃止)"
+
+msgid "(root)"
+msgstr "(ルート)"
+
+msgid "(rows)"
+msgstr "(行)"
+
+msgid "(truncated)"
+msgstr "(切り捨てられました)"
+
+msgid "(type not set)"
+msgstr "(タイプが設定されていません)"
+
+msgid "-- As Entered --"
+msgstr "-- 入力された --"
+
+msgid "<b>%s</b> posted %s"
+msgstr "<b>%s</b> は %s に投稿されました"
+
+msgid "<b>Hi %s</b> - You must <a>change your password to continue</a>!"
+msgstr "<b>%sさん</b> - <a>続行するにはパスワードの変更</a>が必要です!"
+
+msgid "<b>Welcome back %s</b>! You are listed as 'on vacation' Please let your manager know that you are back."
+msgstr "<b>おかえりなさい %s さん</b>! あなたは「休暇中」に指定されています。戻ったことをマネジャーに伝えてください。"
+
+msgid "<b>{somebody}</b> added <strong>%s</strong> as collaborators {timestamp}"
+msgstr "<b>{somebody}</b> は <strong>%s</strong> を協力者として追加しました {timestamp}"
+
+msgid "<b>{somebody}</b> assigned this to <strong>{<Staff>data.staff}</strong> {timestamp}"
+msgstr "<b>{somebody}</b> は <strong>{<Staff>data.staff}</strong> へアサインされました {timestamp}"
+
+msgid "<b>{somebody}</b> assigned this to <strong>{<Team>data.team}</strong> {timestamp}"
+msgstr "<b>{somebody}</b> は <strong>{<Team>data.team}</strong> へアサインされました {timestamp}"
+
+msgid "<b>{somebody}</b> changed ownership to {<User>data.owner} {timestamp}"
+msgstr "<b>{somebody}</b> がオーナーを {<User>data.owner} へ変更しました {timestamp}"
+
+msgid "<b>{somebody}</b> changed the status to <strong>{<TicketStatus>data.status}</strong> {timestamp}"
+msgstr "<b>{somebody}</b> が状態を <strong>{<TicketStatus>data.status}</strong> へ変更しました {timestamp}"
+
+msgid "<b>{somebody}</b> claimed this {timestamp}"
+msgstr "<b>{somebody}</b> はこれを請求されました {timestamp}"
+
+msgid "<b>{somebody}</b> removed <strong>%s</strong> from the collaborators {timestamp}"
+msgstr "<b>{somebody}</b> は <strong>%s</strong> を協力者から削除しました {timestamp}"
+
+msgid "<b>{somebody}</b> resent <strong><a href=\"#thread-entry-{data.entry}\">a previous response</a></strong> {timestamp}"
+msgstr "<b>{somebody}</b> が <strong><a href=\"#thread-entry-{data.entry}\">前の応答</a></strong>をリセット {timestamp}"
+
+msgid "<b>{somebody}</b> transferred this to <strong>{dept}</strong> {timestamp}"
+msgstr "<b>{somebody}</b> は <strong>{dept}</strong> へ転送されました {timestamp}"
+
+msgid "<strong>%1$s</strong> changed from <strong>%2$s</strong> to <strong>%3$s</strong>"
+msgstr "<strong>%1$s</strong> は <strong>%2$s</strong>から<strong>%3$s</strong>へ変更されました"
+
+msgid "<strong>%1$s</strong> set to <strong>%2$s</strong>"
+msgstr "<strong>%1$s</strong>から<strong>%2$s</strong>へ設定"
+
+msgid "<strong>Disable</strong> new ticket auto-response"
+msgstr "新着チケットの自動返信を<strong>無効</strong>にする"
+
+msgid "<strong>Disable</strong> overdue alerts notices."
+msgstr "期限切れアラート通知を<strong>無効</strong>にする"
+
+msgid "<strong>Stop</strong> processing further on match!"
+msgstr "一致でこれ以上の処理を<strong>停止</strong>します!"
+
+msgid "<strong>Use</strong> the Reply-To email header"
+msgstr "Reply-Toをメールヘッダで<strong>利用</strong>"
+
+msgid "A collaborator"
+msgstr "協力者"
+
+msgid "A confirmation email has been sent"
+msgstr "確認メールが送信されました"
+
+msgid "A one-time notice sent, if enabled, when user has reached the maximum allowed open tickets."
+msgstr "ユーザーが許可されたオープンチケットの最大数に達したときに、有効になっている場合に一度だけ送信される通知。"
+
+msgid "A page currently in-use CANNOT be disabled!"
+msgstr "現在使用中のページは無効にできません!"
+
+msgid "A primary system language is required"
+msgstr "プライマリシステム言語は、必須です。"
+
+msgid "API"
+msgstr "API"
+
+msgid "API Calls"
+msgstr "API呼び出し"
+
+msgid "API Error"
+msgstr "APIエラー"
+
+msgid "API Key"
+msgstr "API キー"
+
+msgid "API Key is auto-generated. Delete and re-add to change the key."
+msgstr "APIキーは自動的に生成されています。キーを変更するには、キーを削除して再度追加してください。"
+
+msgid "API Keys"
+msgstr "APIキー"
+
+msgid "API key not authorized"
+msgstr "APIキーが承認されていません"
+
+msgid "API key not found/active or source IP not authorized"
+msgstr "APIキーが見つからないかアクティブでないか、ソース IPが承認されていません"
+
+msgid "Abbrev"
+msgstr "略語"
+
+msgid "Abbreviation"
+msgstr "略語"
+
+msgid "Ability to access the user directory"
+msgstr "ユーザーディレクトリーにアクセスする機能"
+
+msgid "Ability to add new users"
+msgstr "新規ユーザーを追加する機能"
+
+msgid "Ability to add/remove emails from banlist via ticket interface"
+msgstr "チケットのインターフェイスを通じて禁止リストにメールアドレスを追加、禁止リストからメールアドレスを削除できるようにします"
+
+msgid "Ability to add/update/disable/delete canned responses"
+msgstr "回答集を追加/更新/無効/削除できます。"
+
+msgid "Ability to add/update/disable/delete knowledgebase categories and FAQs"
+msgstr "ナレッジベースのカテゴリとよくある質問を追加/更新/無効/削除できます"
+
+msgid "Ability to assign tasks to agents or teams"
+msgstr "タスクをエージェントまたはチームへアサインする機能"
+
+msgid "Ability to assign tickets to agents or teams"
+msgstr "チケットをエージェントまたはチームへアサインする機能"
+
+msgid "Ability to close tasks"
+msgstr "タスクをクローズする機能"
+
+msgid "Ability to close tickets"
+msgstr "チケットをクローズする機能"
+
+msgid "Ability to create new organizations"
+msgstr "新規の組織を作成する機能"
+
+msgid "Ability to create tasks"
+msgstr "タスクを作成する機能"
+
+msgid "Ability to delete organizations"
+msgstr "組織を削除する機能"
+
+msgid "Ability to delete tasks"
+msgstr "タスクを削除する機能"
+
+msgid "Ability to delete tickets"
+msgstr "チケットを削除する機能"
+
+msgid "Ability to delete users"
+msgstr "ユーザーを削除する機能"
+
+msgid "Ability to edit tasks"
+msgstr "タスクを編集する機能"
+
+msgid "Ability to edit thread items of other agents"
+msgstr "他のエージェントのスレッド項目を編集する機能"
+
+msgid "Ability to edit tickets"
+msgstr "チケットを編集する機能"
+
+msgid "Ability to manage active user accounts"
+msgstr "アクティブなユーザーアカウントを管理する機能"
+
+msgid "Ability to manage organizations"
+msgstr "組織を管理する機能"
+
+msgid "Ability to manage user information"
+msgstr "ユーザー情報を管理する機能"
+
+msgid "Ability to open tickets on behalf of users"
+msgstr "ユーザーに代わってチケットをオープンする機能"
+
+msgid "Ability to post a ticket reply"
+msgstr "チケットの返信を投稿する機能"
+
+msgid "Ability to post task update"
+msgstr "タスクの更新を投稿する機能"
+
+msgid "Ability to transfer tasks between departments"
+msgstr "タスクを部署間で転送する機能"
+
+msgid "Ability to transfer tickets between departments"
+msgstr "部署間でチケットを転送する機能"
+
+msgid "Ability to view stats of other agents in allowed departments"
+msgstr "許可された部門で他のエージェントのステータスを表示できます"
+
+msgid "About this osTicket Installation"
+msgstr "このosTicketインストール情報"
+
+msgid "Accept All Emails"
+msgstr "すべてのメールを受け入れる"
+
+msgid "Accept Email Collaborators"
+msgstr "メールの協力者を受け入れる"
+
+msgid "Accept email from unknown Users"
+msgstr "不明なユーザーからのメールを受け入れる"
+
+msgid "Access"
+msgstr "アクセス"
+
+msgid "Access Credentials"
+msgstr "アクセス資格情報"
+
+msgid "Access Denied"
+msgstr "アクセスが拒否されました"
+
+msgid "Access Denied. Contact Admin"
+msgstr "アクセスが拒否されました。管理者にお問い合わせください。"
+
+msgid "Access Denied. Contact your help desk administrator to have an account registered for you"
+msgstr "アクセスが拒否されました。あなたの登録アカウントをヘルプ デスク管理者に連絡して下さい"
+
+msgid "Access Denied. Possibly invalid ticket ID"
+msgstr "アクセスが拒否されました。無効なチケット ID です"
+
+msgid "Access denied"
+msgstr "アクセスが拒否されました"
+
+msgid "Access denied. Contact admin if you believe this is in error"
+msgstr "アクセスが許可されました。これがエラーであると思われる場合は管理者にお問い合わせください"
+
+msgid "Access link"
+msgstr "アクセスリンク"
+
+msgid "Account"
+msgstr "アカウント"
+
+msgid "Account Access"
+msgstr "アカウントのアクセス"
+
+msgid "Account Confirmation Email"
+msgstr "アカウントの確認メール"
+
+msgid "Account Confirmed Page"
+msgstr "アカウントを確認ページ"
+
+msgid "Account Flags"
+msgstr "アカウントのフラグ"
+
+msgid "Account Manager"
+msgstr "アカウントマネジャー"
+
+msgid "Account Registration"
+msgstr "アカウント登録"
+
+msgid "Account Type"
+msgstr "アカウントタイプ"
+
+msgid "Account activation email sent to %s"
+msgstr "%s にアカウントのアクティベーションメールを送信します"
+
+msgid "Account confirmation required"
+msgstr "アカウントの確認が必要です"
+
+msgid "Account is administratively locked"
+msgstr "アカウントが管理者によりロックされています"
+
+msgid "Account is already confirmed"
+msgstr "アカウントはすでに確認されています"
+
+msgid "Account password reset email sent to %s"
+msgstr "%s にアカウントのパスワードのリセットメールを送信します"
+
+msgid "Acquiring Lock"
+msgstr "取得ロック"
+
+msgid "Action Denied. Ticket is locked by someone else!"
+msgstr "アクションが拒否されました。チケットが他の誰かによってロックされています!"
+
+msgid "Action Denied. You are not allowed to assign/reassign tickets."
+msgstr "アクションが拒否されました。チケットのアサイン/アサイン解除が許可されていません。"
+
+msgid "Action denied. Contact admin for access"
+msgstr "アクセスが許可されました。アクセスするには管理者にお問い合わせください"
+
+msgid "Actions"
+msgstr "アクション"
+
+msgid "Actions are executed in the order declared below"
+msgstr "アクションは、次の宣言された順序で実行されます"
+
+msgid "Active"
+msgstr "アクティブ"
+
+msgid "Active (Registered)"
+msgstr "アクティブ (登録済み)"
+
+msgid "Activity Description"
+msgstr "アクティビティの説明"
+
+msgid "Activity Title"
+msgstr "アクティビティタイトル"
+
+msgid "Add"
+msgstr "追加"
+
+msgid "Add \"Full Access\" permission for the \"Everyone\" user"
+msgstr "\"Everyone\" ユーザーに \"フル コントロール\" の許可を追加します"
+
+msgid "Add Arrow"
+msgstr "矢印を追加"
+
+msgid "Add Collaborator"
+msgstr "協力者の追加"
+
+msgid "Add Custom Form"
+msgstr "カスタムフォーム追加"
+
+msgid "Add Ellipse"
+msgstr "楕円を追加"
+
+msgid "Add FAQ"
+msgstr "よくある質問の追加"
+
+msgid "Add Filter"
+msgstr "フィルターの追加"
+
+msgid "Add Form"
+msgstr "フォームの追加"
+
+msgid "Add Key"
+msgstr "キーの追加"
+
+msgid "Add List"
+msgstr "リストの追加"
+
+msgid "Add New"
+msgstr "新規追加"
+
+msgid "Add New API Key"
+msgstr "新しいAPIキーの追加"
+
+msgid "Add New Agent"
+msgstr "新しいエージェントの追加"
+
+msgid "Add New Canned Response"
+msgstr "新しい回答集の追加"
+
+msgid "Add New Category"
+msgstr "新しいカテゴリの追加"
+
+msgid "Add New Custom Form"
+msgstr "新しいカスタムフォームの追加"
+
+msgid "Add New Custom List"
+msgstr "新しいカスタムリストを追加"
+
+msgid "Add New Department"
+msgstr "新しい部門の追加"
+
+msgid "Add New Email"
+msgstr "新しいメールを追加"
+
+msgid "Add New Email Address"
+msgstr "新規メールアドレス追加"
+
+msgid "Add New Email Address to Ban List"
+msgstr "禁止リストに新しいメールアドレスを追加"
+
+msgid "Add New FAQ"
+msgstr "新しいよくある質問の追加"
+
+msgid "Add New Filter"
+msgstr "新しいフィルターの追加"
+
+msgid "Add New Help Topic"
+msgstr "新しいヘルプ トピックの追加"
+
+msgid "Add New Item"
+msgstr "新規項目追加"
+
+msgid "Add New List Item"
+msgstr "新規リスト項目追加"
+
+msgid "Add New Organization"
+msgstr "新しい組織を追加"
+
+msgid "Add New Page"
+msgstr "新しいページを追加"
+
+msgid "Add New Plugin"
+msgstr "新しいプラグインを追加"
+
+msgid "Add New Response"
+msgstr "新しい返信の追加"
+
+msgid "Add New Role"
+msgstr "新規ロール追加"
+
+msgid "Add New SLA Plan"
+msgstr "新しいSLAプランの追加"
+
+msgid "Add New Sequence"
+msgstr "新しいシーケンスの追加"
+
+msgid "Add New Task"
+msgstr "新しいタスクの追加"
+
+msgid "Add New Team"
+msgstr "新しいチームの追加"
+
+msgid "Add New Template"
+msgstr "新しいテンプレートの追加"
+
+msgid "Add New Template Set"
+msgstr "新しいテンプレートセットの追加"
+
+msgid "Add New User"
+msgstr "新しいユーザーの追加"
+
+msgid "Add Organization"
+msgstr "組織を追加"
+
+msgid "Add Other Field"
+msgstr "他のフィールド追加"
+
+msgid "Add Page"
+msgstr "ページを追加"
+
+msgid "Add Plan"
+msgstr "プランを追加"
+
+msgid "Add Response"
+msgstr "返信の追加"
+
+msgid "Add Role"
+msgstr "ロール追加"
+
+msgid "Add Rule"
+msgstr "ルール追加"
+
+msgid "Add Template"
+msgstr "テンプレートの追加"
+
+msgid "Add Text"
+msgstr "テキストを追加"
+
+msgid "Add Topic"
+msgstr "トピックの追加"
+
+msgid "Add User"
+msgstr "ユーザーを追加"
+
+msgid "Add a Language"
+msgstr "言語の追加"
+
+msgid "Add a collaborator"
+msgstr "協力者の追加"
+
+msgid "Add a custom form"
+msgstr "カスタムフォーム追加"
+
+msgid "Add a form"
+msgstr "フォームの追加"
+
+msgid "Add a separate field for the extension"
+msgstr "内線番号用に別のフィールドを追加"
+
+msgid "Add new custom form section"
+msgstr "新しいカスタムフォームセクションを追加"
+
+msgid "Add to Organization"
+msgstr "組織へ追加"
+
+msgid "Add to all tickets from this organization"
+msgstr "この組織からのすべてのチケットに追加"
+
+msgid "Additional File Type Filters"
+msgstr "追加ファイルタイプフィルター"
+
+msgid "Addressee (To and Cc)"
+msgstr "宛先 (宛先とCc)"
+
+msgid "Admin"
+msgstr "管理者"
+
+msgid "Admin Dashboard"
+msgstr "管理者ダッシュボード"
+
+msgid "Admin Email"
+msgstr "管理者メール"
+
+msgid "Admin Notes"
+msgstr "管理者のメモ"
+
+msgid "Admin Panel"
+msgstr "管理者パネル"
+
+msgid "Admin User"
+msgstr "管理者ユーザー"
+
+msgid "Admin's Email Address"
+msgstr "管理者のメールアドレス"
+
+msgid "Admin's first name"
+msgstr "管理者の名"
+
+msgid "Admin's last name"
+msgstr "管理者の姓"
+
+msgid "Admin's login name. Must be at least three (3) characters."
+msgstr "管理者のログイン名（3文字以上)。\\n"
+
+msgid "Admin's personal email address. Must be different from system's default email."
+msgstr "管理者の個人メールアドレス。デフォルトのシステムメールアドレスと異なる必要があります。"
+
+msgid "Administratively Locked"
+msgstr "管理者によりロック"
+
+msgid "Administrator"
+msgstr "管理者"
+
+msgid "Advanced"
+msgstr "詳細"
+
+msgid "Advanced Search"
+msgstr "詳細検索"
+
+msgid "Advanced Ticket Search"
+msgstr "チケットの詳細検索"
+
+msgid "After %d month"
+msgid_plural "After %d months"
+msgstr[0] "%d ヶ月後"
+
+msgid "Agent"
+msgstr "エージェント"
+
+msgid "Agent Assigned"
+msgstr "エージェントをアサイン"
+
+msgid "Agent Dashboard"
+msgstr "エージェントダッシュボード"
+
+msgid "Agent Directory"
+msgstr "エージェントディレクトリ"
+
+msgid "Agent Excessive Logins"
+msgstr "エージェントの過剰ログイン"
+
+msgid "Agent Identity Masking"
+msgstr "エージェントの識別情報を非表示"
+
+msgid "Agent Login"
+msgstr "エージェントログイン"
+
+msgid "Agent Maximum File Size"
+msgstr "エージェントの最大ファイルサイズ"
+
+msgid "Agent Panel"
+msgstr "エージェントパネル"
+
+msgid "Agent Password Reset"
+msgstr "エージェントのパスワードのリセット"
+
+msgid "Agent Session Timeout"
+msgstr "エージェントセッションのタイムアウト"
+
+msgid "Agent Settings and Options"
+msgstr "エージェント設定とオプション"
+
+msgid "Agent Welcome Email"
+msgstr "エージェントようこそメール"
+
+msgid "Agent assigning the ticket"
+msgstr "チケットをアサインするエージェント"
+
+msgid "Agent has access to the admin panel"
+msgstr "エージェントは管理者パネルへのアクセス権を持っています"
+
+msgid "Agent is unavailable for assignment"
+msgstr "アサインに利用可能なエージェントはいません"
+
+msgid "Agent logout"
+msgstr "エージェントログアウト"
+
+msgid "Agent name"
+msgstr "エージェント名"
+
+msgid "Agent performing the assignment"
+msgstr "エージェントは割り当てを実行します"
+
+msgid "Agent posting the note or response"
+msgstr "エージェントの投稿するノートまたは回答"
+
+msgid "Agent will have access to tickets assigned to a team they belong to regardless of the ticket's department. Alerts can be enabled for each associated team."
+msgstr "エージェントは関係なく、チケット部門の彼らが所属するチームに割り当てられたチケットにアクセスする必要があります。アラートは、関連する各チームのために有効にすることができます。"
+
+msgid "Agent's ticket view link"
+msgstr "エージェントのチケット表示リンク"
+
+msgid "Agents"
+msgstr "エージェント"
+
+msgid "Agents (%d)"
+msgstr "エージェント (%d)"
+
+msgid "Agents Settings"
+msgstr "エージェント設定"
+
+msgid "Alert"
+msgstr "アラート"
+
+msgid "Alert sent out to Agents when internal activity such as an internal note or an agent reply is appended to a ticket."
+msgstr "内部ノートの更新やエージェントに返信があった際にエージェントへアラートが送信されます。"
+
+msgid "Alert sent to agents on stale or overdue task."
+msgstr "放置タスクまたは期限切れのタスクに関してエージェントに送信されるアラート。"
+
+msgid "Alert sent to agents on stale or overdue tickets."
+msgstr "放置チケットまたは期限切れのチケットに関してエージェントに送信されるアラート。"
+
+msgid "Alert sent to agents on task assignment."
+msgstr "タスクがアサインされたときにエージェントに送られるアラート。"
+
+msgid "Alert sent to agents on task transfer."
+msgstr "タスクの転送に関してエージェントに送られるアラート。"
+
+msgid "Alert sent to agents on ticket assignment."
+msgstr "チケットがアサインされたときにエージェントに送られるアラート。"
+
+msgid "Alert sent to agents on ticket transfer."
+msgstr "チケットの転送に関してエージェントに送られるアラート。"
+
+msgid "Alert sent to agents, if enabled, on new task."
+msgstr "新着タスクで有効になっている場合にエージェントに送信されるアラート"
+
+msgid "Alert sent to agents, if enabled, on new ticket."
+msgstr "新着チケットで有効になっている場合にエージェントに送信されるアラート"
+
+msgid "Alert sent to agents, if enabled, when user replies to an existing ticket."
+msgstr "ユーザーが既存のチケットに返信するときにエージェントに送信されるアラート。"
+
+msgid "Alert sent to selected agents, if enabled, on new activity."
+msgstr "新しいアクティビティで有効になっている場合にエージェントに送信されるアラート"
+
+msgid "Alerts"
+msgstr "警告"
+
+msgid "Alerts &amp; Notices"
+msgstr "警告 &amp; 通知"
+
+msgid "Alerts and Notices"
+msgstr "アラートと通知"
+
+msgid "All"
+msgstr "すべて"
+
+msgid "All Categories"
+msgstr "すべてのカテゴリ"
+
+msgid "All Day"
+msgstr "終日"
+
+msgid "All Departments"
+msgstr "すべての部門"
+
+msgid "All Help Topics"
+msgstr "すべてのヘルプ・トピック"
+
+msgid "All Tasks (%s)"
+msgstr "全てのタスク (%s)"
+
+msgid "All Teams"
+msgstr "すべてのチーム"
+
+msgid "All Tickets"
+msgstr "すべてのチケット"
+
+msgid "All Topics"
+msgstr "全てのトピック"
+
+msgid "All logs"
+msgstr "すべてのログ"
+
+msgid "All members see all tickets"
+msgstr "全てのメンバーは全てのチケットを参照"
+
+msgid "Allow Future Dates"
+msgstr "今後の日付を許可"
+
+msgid "Allow HTML input in this box"
+msgstr "このボックスでHTML入力を許可する"
+
+msgid "Allow Password Resets"
+msgstr "パスワードのリセットを許可"
+
+msgid "Allow Reopen"
+msgstr "再開を許可"
+
+msgid "Allow entries into the future"
+msgstr "今後の日付のエントリーを許可します"
+
+msgid "Allow multiple selections"
+msgstr "複数選択を許可"
+
+msgid "Allow tickets on this status to be reopened by end users"
+msgstr "このステータスでエンドユーザーがチケットを再開することを許可します"
+
+msgid "Alphabetical"
+msgstr "アルファベット順"
+
+msgid "Alphabetical (Reversed)"
+msgstr "アルファベット順 (逆順)"
+
+msgid "Alphabetically"
+msgstr "アルファベット順"
+
+msgid "Already in use system email"
+msgstr "すでにシステムメールとして使用されています"
+
+msgid "Already in-use as system email"
+msgstr "メールはすでにシステムメールとして使用されています"
+
+msgid "An access link will be emailed to you."
+msgstr "アクセスリンクがメールで配信されます。"
+
+msgid "Annotate"
+msgstr "注釈を付けます"
+
+msgid "Answer"
+msgstr "回答"
+
+msgid "Answered"
+msgstr "返信済み"
+
+msgid "Any"
+msgstr "どれでも"
+
+msgid "Append"
+msgstr "付加"
+
+msgid "Applications"
+msgstr "アプリケーション"
+
+msgid "Applied cleanup script %s"
+msgstr "適用されたクリーンアップスクリプト %s"
+
+msgid "Apply"
+msgstr "適用"
+
+msgid "Applying updates to database stream: %s"
+msgstr "アップグレードをデータベースストリームに適用中: %s"
+
+msgid "April"
+msgstr "4月"
+
+msgid "Archive"
+msgstr "アーカイブ"
+
+msgid "Archived"
+msgstr "アーカイブ済み"
+
+msgid "Are you sure want to <b>disable</b> %s?"
+msgstr "%s を<b>無効</b>にしますか？"
+
+msgid "Are you sure want to <b>enable</b> %s?"
+msgstr "%s を<b>有効</b> にしますか？"
+
+msgid "Are you sure want to flag the selected tasks as <font color=\"red\"><b>overdue</b></font>?"
+msgstr "選択したタスクに<font color=\"red\"><b>期限切れ</b></font>というフラグを付けてもよろしいですか?"
+
+msgid "Are you sure you want to <b>REMOVE</b> %1$s from <strong>%2$s</strong>?"
+msgstr "<strong>%2$s</strong>から%1$sを<b>削除</b>してもよろしいですか？"
+
+msgid "Are you sure you want to <b>ban</b> %s?"
+msgstr "%s を<b>禁止</b>にしてもよろしいですか？"
+
+msgid "Are you sure you want to <b>change</b> ticket owner to %s?"
+msgstr "チケット所有者を %s に<b>変更</b>してもよろしいですか？"
+
+msgid "Are you sure you want to <b>disable</b> %s?"
+msgstr "%s を<b>有効</b>にしてもよろしいですか？"
+
+msgid "Are you sure you want to <b>disable</b> (lock) %s?"
+msgstr "%s を<b>無効</b>(ロック) にしてもよろしいですか？"
+
+msgid "Are you sure you want to <b>enable</b> %s?"
+msgstr "%s を<b>有効</b>にしてもよろしいですか？"
+
+msgid "Are you sure you want to <b>enable</b> (unlock) %s?"
+msgstr "%s を<b>有効</b>(ロック解除) にしてもよろしいですか？"
+
+msgid "Are you sure you want to <b>remove</b> %s from ban list?"
+msgstr "禁止リストから %s を<b>削除</b>してもよろしいですか？"
+
+msgid "Are you sure you want to <b>unassign</b> ticket from <b>%s</b>?"
+msgstr "<b>%s</b> からチケットの<b>アサインを解除</b>してもよろしいですか？"
+
+msgid "Are you sure you want to CLAIM %s?"
+msgstr "本当に %s に請求してよろしいですか？"
+
+msgid "Are you sure you want to DELETE %s?"
+msgstr "%s を削除してもよろしいですか？"
+
+msgid "Are you sure you want to change the user's organization?"
+msgstr "ユーザーの組織を変更してもよろしいですか？"
+
+msgid "Are you sure you want to flag the ticket as <b>answered</b>?"
+msgstr "このチケットに<b>回答済み</b>というフラグを付けてもよろしいですか？"
+
+msgid "Are you sure you want to flag the ticket as <b>unanswered</b>?"
+msgstr "このチケットに<b>未回答</b>というフラグを付けてもよろしいですか？"
+
+msgid "Are you sure you want to flag the ticket as <font color=\"red\"><b>overdue</b></font>?"
+msgstr "このチケットに<font color=\"red\"><b>期限切れ</b></font>というフラグを付けてもよろしいですか？"
+
+msgid "Are you sure you want to leave? Any changes or info you've entered will be discarded!"
+msgstr "中止してもよろしいですか? 行ったあらゆる変更または入力した情報が破棄されます!"
+
+msgid "Are you sure you want to make %s <b>private</b> (internal)?"
+msgstr "%s を<b>プライベート</b>(内部) にしてもよろしいですか？"
+
+msgid "Are you sure you want to make %s <b>public</b>?"
+msgstr "%s を<b>公開</b>にしてもよろしいですか？"
+
+msgid "Are you sure you want to remove this attachment?"
+msgstr "この添付ファイルを削除してもよろしいですか？"
+
+msgid "Are you sure you want to send a <b>Password Reset Link</b> to <em> %s </em>?"
+msgstr "<em>%s</em>に<b>パスワードのリセットリンク</b>を送信してもよろしいですか？"
+
+msgid "Are you sure you want to send an <b>Account Activation Link</b> to <em> %s </em>?"
+msgstr "<em> %s </em>に<b>アカウントのアクティベーションリンク</b>を送信してもよろしいですか？"
+
+msgid "Article Content"
+msgstr "記事内容"
+
+msgid "Ascending"
+msgstr "上行"
+
+msgid "Assign"
+msgstr "アサイン"
+
+msgid "Assign Agent"
+msgstr "エージェントをアサイン"
+
+msgid "Assign Tasks"
+msgstr "タスクアサイン"
+
+msgid "Assign Team"
+msgstr "チームをアサイン"
+
+msgid "Assign To"
+msgstr "アサイン先"
+
+msgid "Assign tickets from this organization to the <em>Account Manager</em>"
+msgstr "この組織からチケットを<em>アカウントマネジャー</em>にアサインします"
+
+msgid "Assign to Agent"
+msgstr "エージェントへアサイン"
+
+msgid "Assign to Team"
+msgstr "チームへアサイン"
+
+msgid "Assign/transfer comments"
+msgstr "コメントのアサイン/転送"
+
+msgid "Assigned"
+msgstr "アサイン済み"
+
+msgid "Assigned Agent"
+msgstr "アサインされたエージェント"
+
+msgid "Assigned Agent / Team"
+msgstr "アサインされたエージェント/チーム"
+
+msgid "Assigned Tasks"
+msgstr "アサインされたタスク"
+
+msgid "Assigned Teams"
+msgstr "アサインされたチーム"
+
+msgid "Assigned To"
+msgstr "アサイン先"
+
+msgid "Assigned/closing agent"
+msgstr "アサインされた/終了するエージェント"
+
+msgid "Assigned/closing team"
+msgstr "アサインされた/終了するチーム"
+
+msgid "Assignee"
+msgstr "アサインを受ける人"
+
+msgid "Assignee changed by <b>{somebody}</b> to <strong>{assignees}</strong> {timestamp}"
+msgstr "アサイン者が <b>{somebody}</b> により <strong>{assignees}</strong> へ変更されます {timestamp}"
+
+msgid "Assignee selection required"
+msgstr "アサイン先の選択が必要です"
+
+msgid "Assignment Alert"
+msgstr "アサインアラート"
+
+msgid "Attach Canned Response"
+msgstr "回答集の添付"
+
+msgid "Attached files"
+msgstr "添付されたファイル"
+
+msgid "Attachment Count"
+msgstr "添付ファイル数"
+
+msgid "Attachments"
+msgstr "添付ファイル"
+
+msgid "Attachments (%d)"
+msgstr "添付ファイル (%d)"
+
+msgid "Attachments Storage and Settings"
+msgstr "添付のストレージと設定"
+
+msgid "Attachments for %s"
+msgstr "%s の添付"
+
+msgid "Attempts"
+msgstr "試行数"
+
+msgid "August"
+msgstr "8月"
+
+msgid "Auth. token used for auto-login"
+msgstr "自動ログインに使用する認証トークン"
+
+msgid "Authentication"
+msgstr "認証"
+
+msgid "Authentication Backend"
+msgstr "認証バックエンド"
+
+msgid "Authentication Required"
+msgstr "認証が必要です。"
+
+msgid "Authentication Settings"
+msgstr "認証設定"
+
+msgid "Authentication Sources"
+msgstr "認証ソース"
+
+msgid "Authentication Token"
+msgstr "認証トークン"
+
+msgid "Authentication and Registration Templates &amp; Pages"
+msgstr "認証と登録テンプレート&amp; ページ"
+
+msgid "Authentication backend does not support password updates"
+msgstr "認証バックエンドがパスワード更新をサポートしていません"
+
+msgid "Author"
+msgstr "作者"
+
+msgid "Auto Add Members From"
+msgstr "メンバーを自動追加"
+
+msgid "Auto Cron"
+msgstr "自動Cron"
+
+msgid "Auto Detect"
+msgstr "自動検出"
+
+msgid "Auto Refresh Rate"
+msgstr "自動リフレッシュレート"
+
+msgid "Auto-Assignment"
+msgstr "自動アサイン"
+
+msgid "Auto-Response"
+msgstr "自動返信"
+
+msgid "Auto-Response Email"
+msgstr "自動返信メール"
+
+msgid "Auto-assign To"
+msgstr "自動アサイン先"
+
+msgid "Automated Collaboration"
+msgstr "自動協力"
+
+msgid "Automatically add collaborators from email fields"
+msgstr "メールフィールドから自動的に協力者を追加します"
+
+msgid "Autoresponder"
+msgstr "自動返信"
+
+msgid "Autoresponder Settings"
+msgstr "自動返信設定"
+
+msgid "Autoresponse sent to user, if enabled, on new ticket."
+msgstr "新着チケットで有効になっている場合にユーザーに送信される自動返信"
+
+msgid "Avatar"
+msgstr "アバター"
+
+msgid "Avatar Source"
+msgstr "アバターソース"
+
+msgid "Back To Index"
+msgstr "インデックスに戻る"
+
+msgid "Back up the current database if you haven't done so already."
+msgstr "まだ現在のデータベースをバックアップしていない場合はバックアップします。"
+
+msgid "Backend"
+msgstr "バックエンド"
+
+msgid "Backtrace"
+msgstr "バックトレース"
+
+msgid "Bad data. Expected: %s"
+msgstr "不正なデータ。期待値: %s"
+
+msgid "Bad prefix. Must have underscore (_) at the end. e.g 'ost_'"
+msgstr "不正なプリフェックス。最後に下線 (_) が必要です。例:  'ost_'"
+
+msgid "Bad username"
+msgstr "不正なユーザー名"
+
+msgid "Ban Email <%s>"
+msgstr "メールアドレス <%s> を禁止"
+
+msgid "Ban New Email"
+msgstr "新しいメールアドレスを禁止"
+
+msgid "Ban Status"
+msgstr "禁止のステータス"
+
+msgid "Banlist"
+msgstr "禁止リスト"
+
+msgid "Banned Email Addresses"
+msgstr "禁止されているメール アドレス"
+
+msgid "Banned Emails"
+msgstr "禁止されたメールアドレス"
+
+msgid "Base Variables"
+msgstr "基本変数"
+
+msgid "Basic Fields"
+msgstr "基本フィールド"
+
+msgid "Basic Information"
+msgstr "基本情報"
+
+msgid "Basic Installation Completed"
+msgstr "基本インストールが完了しました"
+
+msgid "Basic Ticket Information"
+msgstr "基本チケット情報"
+
+msgid "Be liberal, they're internal"
+msgstr "内部用のため、自由に記入してください"
+
+msgid "Be patient. The upgrade process will take a couple of seconds."
+msgstr "アップグレード処理には数秒かかりますので、少々お待ちください。"
+
+msgid "Before we begin, we'll check your server configuration to make sure you meet the minimum requirements to run the latest version of osTicket."
+msgstr "開始する前に、サーバーの設定を調べてosTicketの最新バージョンを実行するための最低要件を満たしていることを確認します。"
+
+msgid "Below is a summary of the database patches to be applied."
+msgstr "以下に、適用するデータベースパッチのサマリーを示します。"
+
+msgid "Below, you'll find some useful links regarding your installation."
+msgstr "以下に、インストールに関する役立つリンクがあります。"
+
+msgid "Between"
+msgstr "間"
+
+msgid "Bind Agent Session to IP"
+msgstr "エージェントセッションをIPにバインド"
+
+msgid "Bring Forward"
+msgstr "前面に移動"
+
+msgid "Bro, not sure how you got here!"
+msgstr "エラーがあります!"
+
+msgid "Built"
+msgstr "ビルド"
+
+msgid "Built-In"
+msgstr "組み込み"
+
+msgid "Built-in Forms"
+msgstr "組み込みフォーム"
+
+msgid "Business Hours"
+msgstr "営業時間"
+
+msgid "CAPTCHA Text"
+msgstr "CAPTCHAテキスト"
+
+msgid "CLI"
+msgstr "CLI"
+
+msgid "Can Create Tickets <em>(XML/JSON/EMAIL)</em>"
+msgstr "チケットを作成可能<em>(XML/JSON/メール)</em>"
+
+msgid "Can Execute Cron"
+msgstr "Cronを実行可能"
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgid "Cancel Changes"
+msgstr "変更のキャンセル"
+
+msgid "Canned Attachments"
+msgstr "テンプレートの添付ファイル"
+
+msgid "Canned Auto-reply sent to user on new ticket, based on filter matches. Overwrites \"normal\" auto-response."
+msgstr "フィルターの一致に基づいてユーザーに送信される回答集自動返信"
+
+msgid "Canned Response"
+msgstr "テンプレート"
+
+msgid "Canned Responses"
+msgstr "Canned Response"
+
+msgid "Canned response is in use by email filter(s)"
+msgstr "回答集はメールフィルターによって使用されています。"
+
+msgid "Canned response settings"
+msgstr "回答集の設定"
+
+msgid "Cannot compile this regular expression"
+msgstr "この正規表現をコンパイルできません"
+
+msgid "Categories"
+msgstr "カテゴリ"
+
+msgid "Category"
+msgstr "カテゴリ"
+
+msgid "Category Description"
+msgstr "カテゴリの説明"
+
+msgid "Category Information"
+msgstr "カテゴリ情報"
+
+msgid "Category Listing"
+msgstr "カテゴリのリスト"
+
+msgid "Category Name"
+msgstr "カテゴリ名"
+
+msgid "Category Type"
+msgstr "カテゴリの種類"
+
+msgid "Category already exists"
+msgstr "カテゴリがすでに存在します"
+
+msgid "Category description is required"
+msgstr "カテゴリの説明が必要です"
+
+msgid "Category does not have FAQs"
+msgstr "カテゴリには、よくある質問はありません"
+
+msgid "Category is required"
+msgstr "カテゴリが必要です"
+
+msgid "Category name is required"
+msgstr "カテゴリ名が必要です"
+
+msgid "Change"
+msgstr "変更"
+
+msgid "Change Department"
+msgstr "部署変更"
+
+msgid "Change Owner"
+msgstr "所有者の変更"
+
+msgid "Change Password"
+msgstr "パスワード変更"
+
+msgid "Change Primary Department"
+msgstr "プライマリ部署"
+
+msgid "Change Status"
+msgstr "ステータスの変更"
+
+msgid "Change Status &mdash; %1$d %2$s selected"
+msgstr "ステータス変更 &mdash; 選択された %1$d %2$s"
+
+msgid "Change Tasks Status"
+msgstr "タスク状態変更"
+
+msgid "Change Tickets Ownership"
+msgstr "チケットの所有権を変更"
+
+msgid "Change Tickets Status"
+msgstr "チケットステータス変更"
+
+msgid "Change User"
+msgstr "ユーザーの変更"
+
+msgid "Change permission of ost-config.php to remove write access as shown below."
+msgstr "以下に示すように、ost-config.phpの許可を変更して書き込み権限を削除します。"
+
+msgid "Change the primary department and primary role of the selected agents"
+msgstr "選択したエージェントのプライマリ部門とプライマリロールを変更"
+
+msgid "Change user for ticket #%s"
+msgstr "チケットのユーザーを変更 #%s"
+
+msgid "Check Ticket Status"
+msgstr "チケットのステータスを確認する"
+
+msgid "Check applicable API services enabled for the key."
+msgstr "キーに有効な適用可能なAPIサービスを確認してください。"
+
+msgid "Check one or more"
+msgstr "1つ以上のチェックボックスを選択してください"
+
+msgid "Checkbox"
+msgstr "チェックボックス"
+
+msgid "Choices"
+msgstr "選択肢"
+
+msgid "Choose maximum size of a single file uploaded to this field"
+msgstr "このフィールドへの単一ファイルのアップロードの最大サイズを選択してください"
+
+msgid "Claim"
+msgstr "担当する"
+
+msgid "Claim on Response"
+msgstr "返信で担当する"
+
+msgid "Cleaning up!..."
+msgstr "クリーニングアップ!..."
+
+msgid "Clear all filters and sort"
+msgstr "全てのフィルタとソートをクリア"
+
+msgid "Click on the category to browse FAQs or manage its existing FAQs."
+msgstr "カテゴリをクリックして、よくある質問を参照するか、既存のよくある質問を管理します。"
+
+msgid "Click on the category to browse FAQs."
+msgstr "FAQを見るにはカテゴリをクリックしてください"
+
+msgid "Click on the file, select change permission, and then giving all permissions to the file."
+msgstr "ファイルをクリックして許可の変更を選択して、ファイルにすべての許可を与えます。"
+
+msgid "Click on the file, select change permission, and then remove write access."
+msgstr "ファイルをクリックして許可の変更を選択して、書き込み権限を削除します。"
+
+msgid "Click on the title to edit."
+msgstr "タイトルをクリックして編集します。"
+
+msgid "Click to create a new note"
+msgstr "クリックして新しいメモを作成します"
+
+msgid "Clicking <strong>Save Changes</strong> will permanently delete data associated with the deleted forms"
+msgstr "<strong>変更を保存</strong>をクリックすると、削除されたフォームに関連するデータが永久に削除されます。"
+
+msgid "Client"
+msgstr "クライアント"
+
+msgid "Client Quick Access"
+msgstr "クライアントクイックアクセス"
+
+msgid "Client interface is disabled and ONLY admins can access staff control panel."
+msgstr "クライアントインターフェイスは無効になっており、管理者のみがスタッフコントロールパネルにアクセスできます。"
+
+msgid "Clone an existing agent"
+msgstr "存在するエージェントをコピー"
+
+msgid "Clone an existing role"
+msgstr "存在するロールをコピー"
+
+msgid "Close"
+msgstr "終了"
+
+msgid "Close Date"
+msgstr "終了日"
+
+msgid "Close Task #%s"
+msgstr "タスク #%sのクローズ"
+
+msgid "Closed"
+msgstr "終了"
+
+msgid "Closed By"
+msgstr "終了者"
+
+msgid "Closed Date"
+msgstr "終了日"
+
+msgid "Closed Tickets"
+msgstr "終了したチケット"
+
+msgid "Closed by <b>{somebody}</b> with status of {<TicketStatus>data.status} {timestamp}"
+msgstr "<b>{somebody}</b> により {<TicketStatus>data.status} の状態でクローズされました {timestamp}"
+
+msgid "Closed by <b>{somebody}</b> {timestamp}"
+msgstr "<b>{somebody}</b> によりクローズされました {timestamp}"
+
+msgid "Collaborator"
+msgstr "協力者"
+
+msgid "Collaborators"
+msgstr "協力者"
+
+msgid "Collaborators (%d)"
+msgstr "協力者 (%d)"
+
+msgid "Collaborators for {<Organization>data.org} organization added"
+msgstr "組織 {<Organization>data.org} を追加する協力者"
+
+msgid "Collision Avoidance Duration"
+msgstr "衝突防止持続時間"
+
+msgid "Commercial Support Available"
+msgstr "商用サポートをご利用いただけます"
+
+msgid "Common Attachments"
+msgstr "一般的な添付ファイル"
+
+msgid "Communication"
+msgstr "コミュニケーション"
+
+msgid "Company"
+msgstr "会社"
+
+msgid "Company Information"
+msgstr "会社情報"
+
+msgid "Company Profile"
+msgstr "会社プロフィール"
+
+msgid "Complete the form below to add a new organization."
+msgstr "新しい組織を追加するには以下のフォームを完了してください。"
+
+msgid "Complete the form below to create a user account for <b>%s</b>."
+msgstr "以下のフォームを完了して <b>%s</b> のユーザーアカウントを作成します。"
+
+msgid "Completed"
+msgstr "完了"
+
+msgid "Completed Tasks"
+msgstr "完了タスク"
+
+msgid "Config"
+msgstr "設定"
+
+msgid "Config file permission"
+msgstr "設定ファイルの許可"
+
+msgid "Config file rename required to continue!"
+msgstr "続行するには設定ファイルの名前を変更する必要があります!"
+
+msgid "Configuration file does NOT exist. Follow steps below to add one."
+msgstr "設定ファイルが存在しません。以下の手順に従って設定ファイルを追加してください。"
+
+msgid "Configuration file is not writable"
+msgstr "設定ファイルが書き込み可能でありません"
+
+msgid "Configuration file missing!"
+msgstr "設定ファイルがありません!"
+
+msgid "Configuration file rename required!"
+msgstr "設定ファイルの名前を変更する必要があります!"
+
+msgid "Configuration for deleted plugins CANNOT be recovered."
+msgstr "削除されたプラグインの設定は復元できません。"
+
+msgid "Confirm New Password"
+msgstr "新しいパスワードの確認"
+
+msgid "Confirm Password"
+msgstr "パスワードの確認"
+
+msgid "Confirm your current password and enter a new password to continue"
+msgstr "続行するために現在のパスワードと新規パスワードを入力して確認してください"
+
+msgid "Confirmation sent to user when a new message is appended to an existing ticket."
+msgstr "新しいメッセージが既存のチケットに追加されるときにユーザーに送られる確認。"
+
+msgid "Conflicts with system email above"
+msgstr "上記のシステムメールとの競合"
+
+msgid "Congratulations!"
+msgstr "おめでとうございます!"
+
+msgid "Congratulations! osTicket upgrade has been completed successfully."
+msgstr "おめでとうございます!　osTicketのアップグレードが正常に完了しました。"
+
+msgid "Contact Us"
+msgstr "当社にお問い合わせください"
+
+msgid "Contact admin for such access"
+msgstr "そのようなアクセスについては、管理者にお問い合わせください"
+
+msgid "Contains"
+msgstr "含む"
+
+msgid "Content"
+msgstr "コンテンツ"
+
+msgid "Continue"
+msgstr "続行"
+
+msgid "Copy Paste"
+msgstr "コピーして貼り付け"
+
+msgid "Copyright"
+msgstr "著作権"
+
+msgid "Correct any errors below and try again"
+msgstr "再試行する前に全てのエラーを修正してください"
+
+msgid "Correct any errors below and try again."
+msgstr "再試行する前に全てのエラーを修正してください"
+
+msgid "Corresponding Role"
+msgstr "対応するロール"
+
+msgid "Could not find or read this file"
+msgstr "このファイルが見つからないか読み取れません"
+
+msgid "Cowardly refusing to remove or lock out the only active administrator"
+msgstr "問題者を拒否するための削除またはブロックできるのは有効な管理者のみです。"
+
+msgid "Cpanel"
+msgstr "Cpanel"
+
+msgid "Create"
+msgstr "作成"
+
+msgid "Create Account"
+msgstr "アカウントを作成"
+
+msgid "Create Date"
+msgstr "作成日"
+
+msgid "Create Dept"
+msgstr "部門の作成"
+
+msgid "Create New Organization"
+msgstr "新しい組織を作成"
+
+msgid "Create New Ticket"
+msgstr "新しいチケットを作成"
+
+msgid "Create New User"
+msgstr "新しいユーザーを作成"
+
+msgid "Create Task"
+msgstr "タスク作成"
+
+msgid "Create Team"
+msgstr "チームの作成"
+
+msgid "Create Ticket"
+msgstr "作成"
+
+msgid "Create a Password"
+msgstr "パスワードの作成"
+
+msgid "Create an account"
+msgstr "アカウントを作成"
+
+msgid "Created"
+msgstr "作成"
+
+msgid "Created On"
+msgstr "作成日時"
+
+msgid "Created by <b>{somebody}</b> {timestamp}"
+msgstr "<b>{somebody}</b> により作成されました {timestamp}"
+
+msgid "Cron Job"
+msgstr "Cronジョブ"
+
+msgid "Cron job executed"
+msgstr "Cronジョブが実行されました"
+
+msgid "Current Password"
+msgstr "現在のパスワード"
+
+msgid "Current Status"
+msgstr "現在のステータス"
+
+msgid "Current password is required"
+msgstr "現在のパスワードが必要です"
+
+msgid "Current ticket status (%s) does not allow the end user to reply."
+msgstr "現在のチケットのステータス (%s) がエンドユーザーの返信を許可しません。"
+
+msgid "Currently locked by %s"
+msgstr "今 %s によりロックされました"
+
+msgid "Currently selected user"
+msgstr "現在選択されたユーザー"
+
+msgid "Custom"
+msgstr "カスタム"
+
+msgid "Custom (Regular Expression)"
+msgstr "カスタム (正規表現)"
+
+msgid "Custom Forms"
+msgstr "カスタムフォーム"
+
+msgid "Custom Lists"
+msgstr "カスタム リスト"
+
+msgid "Custom lists are used to provide drop-down lists for custom forms."
+msgstr "カスタムリストは、カスタムフォームでドロップダウンリストを提供するために使用されます。"
+
+msgid "Customer Support System"
+msgstr "カスタマーサポートシステム"
+
+msgid "DEBUG"
+msgstr "デバッグ"
+
+msgid "Dashboard"
+msgstr "ダッシュボード"
+
+msgid "Data Integrity"
+msgstr "データの整合性"
+
+msgid "Data is required in this field in order to close the related ticket"
+msgstr "関連チケットをクローズするためにこのフィールドにデータが必要です"
+
+msgid "Database Information and Usage"
+msgstr "データベース情報と使用状況"
+
+msgid "Database Settings"
+msgstr "データベース設定"
+
+msgid "Database connection information"
+msgstr "データベース接続情報"
+
+msgid "Database doesn't exist"
+msgstr "データベースが存在しません"
+
+msgid "Database name required"
+msgstr "データベース名が必要です"
+
+msgid "Date"
+msgstr "日付"
+
+msgid "Date Added"
+msgstr "追加された日付"
+
+msgid "Date Closed"
+msgstr "クローズ日"
+
+msgid "Date Created"
+msgstr "作成日"
+
+msgid "Date Format"
+msgstr "日付のフォーマット"
+
+msgid "Date Installed"
+msgstr "インストール日"
+
+msgid "Date Time"
+msgstr "日時"
+
+msgid "Date and Time"
+msgstr "日付と時刻"
+
+msgid "Date and Time Format"
+msgstr "日付と時刻のフォーマット"
+
+msgid "Date and Time Options"
+msgstr "日付と時刻オプション"
+
+msgid "Date created"
+msgstr "作成日"
+
+msgid "Date format is required"
+msgstr "日付のフォーマットが必要です"
+
+msgid "Datetime format is required"
+msgstr "日付と時刻のフォーマットが必要です"
+
+msgid "Day"
+msgstr "日"
+
+msgid "Day of the Week"
+msgstr "曜日"
+
+msgid "Day, Date and Time Format"
+msgstr "曜日、日付と時刻のフォーマット"
+
+msgid "Day, Datetime format is required"
+msgstr "曜日、日付と時刻のフォーマットが必要です"
+
+msgid "Debug logs"
+msgstr "デバッグログ"
+
+msgid "December"
+msgstr "12月"
+
+msgid "Default"
+msgstr "デフォルト"
+
+msgid "Default 2FA"
+msgstr "デフォルト2要素認証"
+
+msgid "Default Alert Email"
+msgstr "デフォルトのアラート メールアドレス"
+
+msgid "Default Basic Policy"
+msgstr "デフォルトベーシックポリシー"
+
+msgid "Default Department"
+msgstr "デフォルトの部門"
+
+msgid "Default Department is required"
+msgstr "デフォルトの部門が必要です"
+
+msgid "Default Email"
+msgstr "デフォルトのメールアドレス"
+
+msgid "Default From Name"
+msgstr "既定のFrom名"
+
+msgid "Default Help Topic"
+msgstr "デフォルトのヘルプ トピック"
+
+msgid "Default Locale"
+msgstr "既定のロケール"
+
+msgid "Default Log Level"
+msgstr "デフォルトのログレベル"
+
+msgid "Default MTA"
+msgstr "デフォルトのMTA"
+
+msgid "Default Page Size"
+msgstr "デフォルトのページサイズ"
+
+msgid "Default Paper Size"
+msgstr "既定の用紙サイズ"
+
+msgid "Default Priority"
+msgstr "デフォルト優先順位"
+
+msgid "Default SLA"
+msgstr "デフォルトのSLA"
+
+msgid "Default Signature"
+msgstr "既定の署名"
+
+msgid "Default Status"
+msgstr "デフォルトのステータス"
+
+msgid "Default System Email"
+msgstr "デフォルトのシステム・メールアドレス"
+
+msgid "Default Task Number Format"
+msgstr "既定タスク番号形式"
+
+msgid "Default Task Number Sequence"
+msgstr "既定タスク番号シーケンス"
+
+msgid "Default Template Set"
+msgstr "デフォルトのテンプレートセット"
+
+msgid "Default Thank-You Page"
+msgstr "デフォルトのお問い合わせ完了ページ"
+
+msgid "Default Ticket Number Format"
+msgstr "デフォルトのチケット番号フォーマット"
+
+msgid "Default Ticket Number Sequence"
+msgstr "デフォルトのチケット番号シーケンス"
+
+msgid "Default Time Zone"
+msgstr "デフォルトタイムゾーン"
+
+msgid "Default Timezone is required"
+msgstr "デフォルトのタイムゾーンが必要です"
+
+msgid "Default email address"
+msgstr "既定のメールアドレス"
+
+msgid "Default email address e.g support@yourcompany.com - you can add more later!"
+msgstr "デフォルトのメールアドレス（例：support@yourcompany.com）- あとから追加できます"
+
+msgid "Default email address of ticket owner"
+msgstr "チケットオーナーの既定のメールアドレス"
+
+msgid "Default email is required"
+msgstr "デフォルトのメールアドレスが必要です"
+
+msgid "Default email only applies to outgoing emails without SMTP setting."
+msgstr "デフォルトメールはSMTP設定なしに送信メールのみに適用されます。"
+
+msgid "Default help topic must be set to active"
+msgstr "デフォルトのヘルプトピックは’アクティブに設定する必要があります"
+
+msgid "Default selection for this field"
+msgstr "このフィールドの既定選択"
+
+msgid "Definition"
+msgstr "定義"
+
+msgid "Delete"
+msgstr "削除"
+
+msgid "Delete %1$s %2$s %3$s and any associated attachments and data."
+msgstr "%1$s %2$s %3$sおよびすべての関連する添付ファイルとデータを削除します。"
+
+msgid "Delete %s"
+msgstr "%s を削除"
+
+msgid "Delete Category"
+msgstr "カテゴリの削除"
+
+msgid "Delete Draft"
+msgstr "下書きを削除"
+
+msgid "Delete FAQ"
+msgstr "よくある質問を削除"
+
+msgid "Delete Organization"
+msgstr "組織を削除"
+
+msgid "Delete Selected Entries"
+msgstr "選択されたエントリを削除"
+
+msgid "Delete Tasks"
+msgstr "タスクを削除"
+
+msgid "Delete Ticket"
+msgstr "チケットを削除"
+
+msgid "Delete User"
+msgstr "ユーザーを削除"
+
+msgid "Delete emails"
+msgstr "メールの削除"
+
+msgid "Deleted"
+msgstr "削除済み"
+
+msgid "Deleted data CANNOT be recovered, including any associated FAQs."
+msgstr "削除されたデータは復元できません。関連するよくある質問も復元できません。"
+
+msgid "Deleted data CANNOT be recovered, including any associated attachments."
+msgstr "削除されたデータは復元できません。関連する添付ファイルも復元できません。"
+
+msgid "Deleted data CANNOT be recovered, including any associated rules."
+msgstr "削除されたデータは復元できません。関連するルールも復元できません。"
+
+msgid "Deleted data CANNOT be recovered."
+msgstr "削除されたデータは復元できません。"
+
+msgid "Deleted organization CANNOT be recovered"
+msgstr "削除された組織は復元できません"
+
+msgid "Deleted roles CANNOT be recovered."
+msgstr "削除されたロールは元に戻せません。"
+
+msgid "Deleted tasks CANNOT be recovered, including any associated attachments."
+msgstr "削除されたタスクは、関連ファイル含め、元に戻せません。"
+
+msgid "Deleted tickets CANNOT be recovered, including any associated attachments."
+msgstr "削除されたチケットは復元できません。関連する添付ファイルも復元できません。"
+
+msgid "Deleted users and tickets CANNOT be recovered"
+msgstr "削除されたユーザーとチケットは復元できません"
+
+msgid "Department"
+msgstr "部門"
+
+msgid "Department Email"
+msgstr "部門メール"
+
+msgid "Department Information"
+msgstr "部門情報"
+
+msgid "Department Manager"
+msgstr "部門管理者"
+
+msgid "Department Members"
+msgstr "部門のメンバー"
+
+msgid "Department Name (%s)"
+msgstr "部署名 (%s)"
+
+msgid "Department Signature"
+msgstr "部門の署名"
+
+msgid "Department Signature (%s)"
+msgstr "部門の署名 (%s)"
+
+msgid "Department already exists"
+msgstr "部門がすでに存在します"
+
+msgid "Department and extended access members"
+msgstr "部署と拡張アクセスメンバー"
+
+msgid "Department is required"
+msgstr "部門が必要です"
+
+msgid "Department members only"
+msgstr "部門のメンバーのみ"
+
+msgid "Department selection is required"
+msgstr "部門の選択が必要です"
+
+msgid "Department selection required"
+msgstr "部署の選択が必要です"
+
+msgid "Department's Default"
+msgstr "部門のデフォルト"
+
+msgid "Departments"
+msgstr "部門"
+
+msgid "Departments with agents can not be deleted. Move the agents first."
+msgstr "エージェントを持つ部門は削除できません。最初にエージェントを移動してください。"
+
+msgid "Descending"
+msgstr "下行"
+
+msgid "Description"
+msgstr "説明"
+
+msgid "Diagnostic"
+msgstr "診断"
+
+msgid "Disable"
+msgstr "無効"
+
+msgid "Disable autoresponse"
+msgstr "自動回答を無効化"
+
+msgid "Disabled"
+msgstr "無効"
+
+msgid "Disabled — All users are guests"
+msgstr "無効 — すべてのユーザーとゲスト"
+
+msgid "Disabling knowledge base disables clients' interface."
+msgstr "ナレッジベースを無効にすると、クライアントのインターフェイスが無効になります。"
+
+msgid "Dispatcher compile error. Function not callable"
+msgstr "ディスパッチャーコンパイルエラー。関数が呼び出し可能でありません"
+
+msgid "Display format"
+msgstr "表示フォーマット"
+
+msgid "Do Not Email Reply"
+msgstr "返信をメールで送信しない"
+
+msgid "Does Not Contain"
+msgstr "含まない"
+
+msgid "Does Not Match Regex"
+msgstr "正規表現に一致しない"
+
+msgid "Doing stuff!"
+msgstr "実行中です!"
+
+msgid "Domain"
+msgstr "ドメイン"
+
+msgid "Don't just make customers happy, make happy customers!"
+msgstr "お客様に喜んでいただくだけでなく、幸せなお客様を生み出します!"
+
+msgid "Don't let technical problems impact your osTicket implementation. Get guidance and hands-on expertise to address unique challenges and make sure your osTicket runs smoothly, efficiently, and securely."
+msgstr "osTicketの実装に技術的な問題の影響を与えないでください。ガイダンスや実践的な専門知識を取得して、ユニークなチャレンジに対処して、osTicketがスムーズで効率的でセキュアに実行されることを確認してください。"
+
+msgid "Don't worry! We'll remind you to take away the write access post-install"
+msgstr "ご心配は無用です。インストール後に書き込み権限を取り除くようにお知らせします"
+
+msgid "Done? Continue"
+msgstr "終了しましたか? 続行してください"
+
+msgid "Download"
+msgstr "ダウンロード"
+
+msgid "Draft body not found in request"
+msgstr "リクエストにドラフト本文は見つかりません"
+
+msgid "Drop Down"
+msgstr "ドロップダウン"
+
+msgid "Drop files here or %s choose them %s"
+msgstr "ここにファイルをドロップするか %s がファイルを選択します %s"
+
+msgid "Due Date"
+msgstr "期限日"
+
+msgid "Due date can NOT be set on a closed ticket"
+msgstr "期限日は終了したチケットには設定できません"
+
+msgid "Due date must be in the future"
+msgstr "期限日は今後の秀家でなければなりません"
+
+msgid "Due date overrides SLA's grace period."
+msgstr "期限日がSLAの猶予期間を上書きします。"
+
+msgid "Dynamic Fields"
+msgstr "動的フィールド"
+
+msgid "ERROR"
+msgstr "エラー"
+
+msgid "Earliest"
+msgstr "一番早い"
+
+msgid "Earliest date selectable"
+msgstr "選択可能な最初の日付"
+
+msgid "Edit"
+msgstr "編集"
+
+msgid "Edit Category"
+msgstr "カテゴリの編集"
+
+msgid "Edit FAQ"
+msgstr "よくある質問を編集"
+
+msgid "Edit Thread"
+msgstr "スレッド編集"
+
+msgid "Edit Thread Entry"
+msgstr "スレッドエントリーの編集"
+
+msgid "Edit Ticket"
+msgstr "チケット編集"
+
+msgid "Editable"
+msgstr "編集可能"
+
+msgid "Edited"
+msgstr "編集済み"
+
+msgid "Edited on %s by %s"
+msgstr "%s 上で %s により編集済み"
+
+msgid "Editing Ticket #%s"
+msgstr "チケットの編集 #%s"
+
+msgid "Email %s added to banlist"
+msgstr "メールアドレス %s が禁止リストに追加されました"
+
+msgid "Email (%s)"
+msgstr "メール (%s)"
+
+msgid "Email Access Link"
+msgstr "メールアクセスリンク"
+
+msgid "Email Address"
+msgstr "メールアドレス"
+
+msgid "Email Address Name"
+msgstr "メールアドレス名"
+
+msgid "Email Address — e.g. me@mycompany.com"
+msgstr "メールアドレス — 例. me@mycompany.com"
+
+msgid "Email Addresses"
+msgstr "メールアドレス"
+
+msgid "Email Diagnostic"
+msgstr "メール診断"
+
+msgid "Email Domain"
+msgstr "メールドメイン"
+
+msgid "Email Fetching"
+msgstr "メールの取得"
+
+msgid "Email Information and Settings"
+msgstr "メール情報と設定"
+
+msgid "Email Mailbox"
+msgstr "Emailメールボックス"
+
+msgid "Email Meta-Data"
+msgstr "メールのメタデータ"
+
+msgid "Email Name"
+msgstr "メール名"
+
+msgid "Email Settings"
+msgstr "メール設定"
+
+msgid "Email Settings and Options"
+msgstr "メール設定とオプション"
+
+msgid "Email Subject and Body"
+msgstr "メールの件名と本文"
+
+msgid "Email Template Set"
+msgstr "メールテンプレートセット"
+
+msgid "Email Template Sets"
+msgstr "メールテンプレートセット"
+
+msgid "Email Templates"
+msgstr "メール テンプレート"
+
+msgid "Email address added to ban list successfully"
+msgstr "メールアドレスが禁止リストに正常に追加されました"
+
+msgid "Email already exists"
+msgstr "メールアドレスがすでに存在します"
+
+msgid "Email already in banlist"
+msgstr "メールアドレスがすでに禁止リストに含まれています"
+
+msgid "Email already in the ban list"
+msgstr "メールアドレスがすでに禁止リストに含まれています"
+
+msgid "Email already in use by another agent"
+msgstr "メールアドレスが別のエージェントによりすでに使用されています"
+
+msgid "Email already registered. Would you like to %1$s sign in %2$s?"
+msgstr "メールはすでに登録されています。 %1$s サインイン %2$s しますか？"
+
+msgid "Email already setup as system email"
+msgstr "メールはすでにシステムメールとして設定されました"
+
+msgid "Email already used as admin email!"
+msgstr "メールアドレスがすでに管理者メールアドレスとして使用されています!"
+
+msgid "Email attachments to the user"
+msgstr "ユーザーに添付ファイルをメールで送信します"
+
+msgid "Email in use by an agent"
+msgstr "メールアドレスがエージェントにより使用されています"
+
+msgid "Email is assigned to another user"
+msgstr "メールが別のユーザーにアサインされています"
+
+msgid "Email is in banlist! Must be removed before any reply/response"
+msgstr "メールアドレスが禁止リストに含まれています! 返信するには、禁止リストからメールアドレスを削除する必要があります"
+
+msgid "Email is in banlist. Must be removed to reply."
+msgstr "メールアドレスが禁止リストに含まれています! 返信するには、禁止リストからメールアドレスを削除する必要があります。"
+
+msgid "Email is not in the banlist"
+msgstr "メールアドレスが禁止リストに含まれていません"
+
+msgid "Email loop detected"
+msgstr "メールループが検出されました"
+
+msgid "Email name required"
+msgstr "メール名が必要です"
+
+msgid "Email or Username"
+msgstr "メールまたはユーザー名"
+
+msgid "Email removed from banlist"
+msgstr "メールアドレスが禁止リストから削除されました"
+
+msgid "Email templates must define both \"subject\" and \"body\" parts of the template"
+msgstr "メールテンプレートは、テンプレートの「件名」と「本文」の両方の部分を定義する必要があります。"
+
+msgid "Emailed Tickets Priority"
+msgstr "メールされたチケットの優先順位"
+
+msgid "Emails"
+msgstr "メール"
+
+msgid "Emails Per Fetch"
+msgstr "取得ごとのメール"
+
+msgid "Enable"
+msgstr "有効"
+
+msgid "Enable Attachments"
+msgstr "添付ファイルを有効にする"
+
+msgid "Enable CAPTCHA on new web tickets."
+msgstr "新着webチケットでCAPTCHAを有効にします。"
+
+msgid "Enable Canned Responses"
+msgstr "回答集を有効にする"
+
+msgid "Enable Knowledge Base"
+msgstr "ナレッジベースを有効にする"
+
+msgid "Enable Rich Text"
+msgstr "リッチテキスト有効"
+
+msgid "Enable html in thread entries and email correspondence."
+msgstr "スレッドエントリーとメール対応でHTMLを有効"
+
+msgid "Enable use of authentication tokens to auto-login users"
+msgstr "自動ログインユーザーに認証トークンの使用を有効"
+
+msgid "Enabled"
+msgstr "有効"
+
+msgid "Enables attachments, regardless of channel"
+msgstr "チャンネルに関わらず添付ファイルを有効にする"
+
+msgid "EndUser email address is not valid! Consider updating it before responding"
+msgstr "エンドユーザーメールアドレスは、無効です！返信前に更新してください"
+
+msgid "Ends With"
+msgstr "〜で終了"
+
+msgid "Ends at"
+msgstr "終了"
+
+msgid "Enter a new password"
+msgstr "新しいパスワードを入力"
+
+msgid "Enter a number"
+msgstr "数字を入力してください"
+
+msgid "Enter a phone number for the extension"
+msgstr "内線の電話番号を入力してください"
+
+msgid "Enter a valid IP address"
+msgstr "有効なIPアドレスを入力してください"
+
+msgid "Enter a valid date"
+msgstr "有効な日付を入力してください"
+
+msgid "Enter a valid email address"
+msgstr "有効なメールアドレスを入力してください"
+
+msgid "Enter a valid email domain, like domain.com"
+msgstr "有効なメールドメインを入力してください。例: domain.com"
+
+msgid "Enter a valid phone extension"
+msgstr "有効な内線番号を入力してください"
+
+msgid "Enter a valid phone number"
+msgstr "有効な電話番号を入力してください"
+
+msgid "Enter lock time in minutes"
+msgstr "ロック時間を分で入力してください"
+
+msgid "Enter one name and abbreviation per line."
+msgstr "行ごとに名前と略語を入力"
+
+msgid "Enter one name and email address per line."
+msgstr "一行につき1つの名前とメールアドレスを入力してください。"
+
+msgid "Enter text shown on the image"
+msgstr "画像上に表示されるテキストを入力して下さい"
+
+msgid "Enter the text shown on the image."
+msgstr "画像に表示されるテキストを入力してください。"
+
+msgid "Enter valid numeric value"
+msgstr "有効な数値を入力してください"
+
+msgid "Enter your username or email address again in the form below and press the <strong>Login</strong> to access your account and reset your password."
+msgstr "以下のフォームにユーザー名とメールアドレスをもう一度入力して<strong>ログイン</strong>を押してアカウントにアクセスして、パスワードをリセットしてください。"
+
+msgid "Enter your username or email address below"
+msgstr "下にあなたのユーザー名または電子メールアドレスを入力してください"
+
+msgid "Enter your username or email address in the form below and press the <strong>Send Email</strong> button to have a password reset link sent to your email account on file."
+msgstr "以下のフォームにユーザー名とメールアドレスを入力して<strong>メールを送信</strong>を押して、記録されているメールアカウントに、パスワードのリセットのリンクが送信されるようにします。"
+
+msgid "Entered date span is invalid. Selection ignored."
+msgstr "入力された日付の範囲が無効です。選択が無視されます。"
+
+msgid "Equal"
+msgstr "等しい"
+
+msgid "Error"
+msgstr "エラー"
+
+msgid "Error accessing SQL file %s"
+msgstr "SQLファイル %s へのアクセスエラー"
+
+msgid "Error adding task"
+msgstr "タスク追加失敗"
+
+msgid "Error installing osTicket."
+msgstr "osTicketインストールエラー"
+
+msgid "Error occurred.  Aborting..."
+msgstr "エラーが発生しました。中断します..."
+
+msgid "Error parsing SQL schema"
+msgstr "SQLスキーマの解析エラー"
+
+msgid "Error updating ticket status"
+msgstr "チケットのステータスの更新エラー"
+
+msgid "Errors"
+msgstr "エラー"
+
+msgid "Errors configuring your profile. See messages below"
+msgstr "あなたのプロファイルの構成エラーです。以下のメッセージを参照してください"
+
+msgid "Every minute"
+msgid_plural "Every %d minutes"
+msgstr[0] "%d分毎"
+
+msgid "Excessive failed login attempts"
+msgstr "ログインの失敗数が多すぎます"
+
+msgid "Excessive login attempts (%s)"
+msgstr "ログイン試行数が多すぎます (%s)"
+
+msgid "Excessive login attempts (user)"
+msgstr "ログイン試行数が多すぎます。(ユーザー)"
+
+msgid "Excessive login attempts by a user."
+msgstr "ユーザーのログイン試行数が多すぎます。"
+
+msgid "Excessive login attempts by an agent?"
+msgstr "エージェントによる過剰なログインの試行?"
+
+msgid "Execution Order"
+msgstr "実行順"
+
+msgid "Expandable Variables"
+msgstr "拡張可能な変数"
+
+msgid "Expecting NULL or instance of %s. Got a %s instead"
+msgstr "NULLあるいは、%s のインスタンスが期待されます。%s を代わりに取得します"
+
+msgid "Export"
+msgstr "エクスポート"
+
+msgid "Ext"
+msgstr "内線"
+
+msgid "Extended Access"
+msgstr "拡張アクセス"
+
+msgid "Extension"
+msgstr "内線"
+
+msgid "F. Last"
+msgstr "名 姓"
+
+msgid "FAQ"
+msgstr "よくある質問"
+
+msgid "FAQ Categories"
+msgstr "よくある質問のカテゴリ"
+
+msgid "FAQ answer is required"
+msgstr "よくある質問の回答が必要です"
+
+msgid "FAQ article"
+msgstr "よくある質問の記事"
+
+msgid "FAQ category"
+msgstr "よくある質問のカテゴリ"
+
+msgid "FAQ category the question belongs to."
+msgstr "質問が属するよくある質問のカテゴリ"
+
+msgid "FAQs"
+msgstr "よくある質問"
+
+msgid "FTP"
+msgstr "FTP"
+
+msgid "Failed agent login attempt (%s)"
+msgstr "エージェントがログインに失敗しました (%s)"
+
+msgid "Failed login attempt (user)"
+msgstr "ログインに失敗しました (ユーザー)"
+
+msgid "Featured"
+msgstr "機能"
+
+msgid "Featured (promote to front page)"
+msgstr "特徴 (フロントページへ推進)"
+
+msgid "Featured Questions"
+msgstr "注目の質問"
+
+msgid "February"
+msgstr "2月"
+
+msgid "Fetch Frequency"
+msgstr "周波数をフェッチします。"
+
+msgid "Fetch interval required"
+msgstr "取得の間隔が必要です"
+
+msgid "Fetch on auto-cron"
+msgstr "自動cronで取得"
+
+msgid "Fetched Emails"
+msgstr "取得したメール"
+
+msgid "Fewest digits allowed in a valid phone number"
+msgstr "有効な電話番号の最小桁数"
+
+msgid "Field Configuration"
+msgstr "フィールドの設定"
+
+msgid "Field Setup"
+msgstr "フィールド設定"
+
+msgid "Field has validation errors"
+msgstr "フィールドに検証エラーがあります"
+
+msgid "Field variable name is not unique"
+msgstr "フィールド変数名が固有でありません"
+
+msgid "Fields"
+msgstr "フィールド"
+
+msgid "Fields marked editable allow agents and endusers to update the content of this field after the form entry has been created."
+msgstr "フィールドが編集可能にマークされるとエージェントとエンドユーザーはフォームでエントリーが作成された後にこのフィールドのコンテンツを更新できます。"
+
+msgid "Fifth"
+msgstr "5日"
+
+msgid "File Import Error"
+msgstr "ファイルのインポートエラー"
+
+msgid "File Upload"
+msgstr "ファイルのアップロード"
+
+msgid "File Upload Error"
+msgstr "ファイルのアップロードエラー"
+
+msgid "File is too large"
+msgstr "ファイルが大き過ぎます"
+
+msgid "File size is too large"
+msgstr "ファイルサイズが大き過ぎます"
+
+msgid "File type is not allowed"
+msgstr "ファイルタイプが許可されていません"
+
+msgid "Filter"
+msgstr "フィルター"
+
+msgid "Filter Actions"
+msgstr "フィルターアクション"
+
+msgid "Filter Name"
+msgstr "フィルター名"
+
+msgid "Filter Rules"
+msgstr "フィルタールール"
+
+msgid "Filter Status"
+msgstr "フィルターステータス"
+
+msgid "Filters"
+msgstr "フィルター"
+
+msgid "Filters are executed based on execution order. Filter can target specific ticket source."
+msgstr "フィルターは実行順に基づいて実行されます。フィルターは特定のチケットソースをターゲットにして実行できます。"
+
+msgid "First"
+msgstr "名"
+
+msgid "First L."
+msgstr "名 姓"
+
+msgid "First Last"
+msgstr "名"
+
+msgid "First M. Last"
+msgstr "名 ミドルネーム 姓"
+
+msgid "First Name"
+msgstr "名"
+
+msgid "First name is required"
+msgstr "名が必要です"
+
+msgid "First name required"
+msgstr "名が必要です"
+
+msgid "Flagged as overdue by the system {timestamp}"
+msgstr "システムによる期限切れフラグ {timestamp}"
+
+msgid "For Agents"
+msgstr "エージェント向け"
+
+msgid "For EndUsers"
+msgstr "エンドユーザー向け"
+
+msgid "For EndUsers Only"
+msgstr "エンドユーザーのみ"
+
+msgid "For complete and upto date guide see %1$s osTicket wiki %2$s"
+msgstr "完全で最新のガイドは、%1$s osTicket wiki %2$sを参照してください"
+
+msgid "For details - please view %s or check your email."
+msgstr "詳細については、 %s を参照するかメールを確認してください。"
+
+msgid "Forever"
+msgstr "永久に"
+
+msgid "Forgot My Password"
+msgstr "パスワードを忘れました"
+
+msgid "Forgot your login info? Contact Admin."
+msgstr "ログイン情報をお忘れですか? 管理者にお問い合わせください。"
+
+msgid "Form Fields"
+msgstr "フォームフィールド"
+
+msgid "Format"
+msgstr "フォーマット"
+
+msgid "Forms"
+msgstr "フォーム"
+
+msgid "Forms are used to allow for collection of custom data"
+msgstr "カスタムデータを許可するフォーム"
+
+msgid "Fourth"
+msgstr "4日"
+
+msgid "Free text shown in the form, such as a disclaimer"
+msgstr "免責事項など、フォームに表示されるフリーテキスト"
+
+msgid "Frequently Asked Questions"
+msgstr "よくある質問"
+
+msgid "From"
+msgstr "差出人"
+
+msgid "From Email"
+msgstr "メールから"
+
+msgid "From name to use when replying to a thread"
+msgstr "スレッドへ返信する時に利用するFrom名"
+
+msgid "Full Name"
+msgstr "氏名"
+
+msgid "General Settings"
+msgstr "一般設定"
+
+msgid "Get Professional Help"
+msgstr "プロフェッショナルヘルプを取得"
+
+msgid "Getting ready!"
+msgstr "準備してください!"
+
+msgid "Global default task settings and options."
+msgstr "全体既定タスク設定とオプション"
+
+msgid "Global setting - can be disabled at department or email level."
+msgstr "グローバル設定 - 部門またはメールレベルで無効にできます。"
+
+msgid "Go!"
+msgstr "実行!"
+
+msgid "Good luck."
+msgstr "よろしくお願いいたします。"
+
+msgid "Grace Period"
+msgstr "猶予期間"
+
+msgid "Grace Period (hrs)"
+msgstr "猶予期間 (時間)"
+
+msgid "Grace period required"
+msgstr "猶予期間が必要です"
+
+msgid "Guest"
+msgstr "ゲスト"
+
+msgid "Guest Ticket Access"
+msgstr "ゲストチケットアクセス"
+
+msgid "Guest User"
+msgstr "ゲストユーザー"
+
+msgid "HTML"
+msgstr "HTML"
+
+msgid "Have an account with us?"
+msgstr "アカウントをお持ちですか？"
+
+msgid "Header Spoofing"
+msgstr "ヘッダースプーフィング"
+
+msgid "Height"
+msgstr "高さ"
+
+msgid "Help Text"
+msgstr "ヘルプテキスト"
+
+msgid "Help Topic"
+msgstr "ヘルプトピック"
+
+msgid "Help Topic Information"
+msgstr "ヘルプトピック情報"
+
+msgid "Help Topics"
+msgstr "ヘルプトピック"
+
+msgid "Help text shown with the field"
+msgstr "フィールドに表示するヘルプテキスト"
+
+msgid "Help topic"
+msgstr "ヘルプトピック"
+
+msgid "Help topic full path"
+msgstr "ヘルプトピックのフルパス"
+
+msgid "Help topic name is required"
+msgstr "ヘルプとピック名が必要です"
+
+msgid "Help topic selection is required"
+msgstr "ヘルプトピックの選択が必要です"
+
+msgid "Helpdesk Name"
+msgstr "ヘルプデスク名"
+
+msgid "Helpdesk Name/Title"
+msgstr "ヘルプデスク名/タイトル"
+
+msgid "Helpdesk Status"
+msgstr "ヘルプデスクのステータス"
+
+msgid "Helpdesk URL"
+msgstr "ヘルプデスク用URL"
+
+msgid "Helpdesk URL is required"
+msgstr "ヘルプデスクのURLが必要です"
+
+msgid "Helpdesk software - powered by osTicket"
+msgstr "Helpdesk software - powered by osTicket"
+
+msgid "Helpdesk title is required"
+msgstr "ヘルプデスクのタイトルが必要です"
+
+msgid "Here you can manage the question and answer for the article. Multiple languages are available if enabled in the admin panel."
+msgstr "ここで記事に対する質問と回答をを管理することができます。管理者パネルで有効化された複数言語が利用できます。"
+
+msgid "Hidden"
+msgstr "非表示"
+
+msgid "Hide agent's name on responses."
+msgstr "返信でエージェントの名前を非表示にします。"
+
+msgid "Highly recommended for non western european language content"
+msgstr "西ヨーロッパ言語以外のコンテンツに大いに推奨されます"
+
+msgid "Highly recommended for plugins and language packs"
+msgstr "プラグインと言語パックに大いに推奨されます"
+
+msgid "Holiday Hours"
+msgstr "休日"
+
+msgid "Host name required"
+msgstr "ホスト名が必要です"
+
+msgid "Hostname"
+msgstr "ホスト名"
+
+msgid "Hours"
+msgstr "時間"
+
+msgid "Human Verification"
+msgstr "人間による検証"
+
+msgid "I'd like to receive the following notifications"
+msgstr "次の通知を受け取ることを希望します"
+
+msgid "I'm an agent"
+msgstr "エージェントです"
+
+msgid "IP"
+msgstr "IP"
+
+msgid "IP Address"
+msgstr "IP アドレス"
+
+msgid "IP address of remote user, for web submissions"
+msgstr "Web送信するリモートユーザーのIPアドレス"
+
+msgid "If sample config file is missing - please make sure you uploaded all files in 'upload' folder or refer to the %1$s Installation Guide %2$s"
+msgstr "サンプルファイルがない場合 - すべてのファイルを 'upload' フォルダーにアップロードしたことを確認するか、%1$s インストールガイド%2$sを参照してください"
+
+msgid "If this is your first time contacting us or you've lost the ticket number, please %s open a new ticket %s"
+msgstr "はじめての問い合わせ、もしくはチケット番号を忘れた場合は、 %s チケットを作成 %s してください"
+
+msgid "If you are looking for a greater level of support, we provide <u>professional installation services</u> and commercial support with guaranteed response times, and access to the core development team. We can also help customize osTicket or even add new features to the system to meet your unique needs."
+msgstr "より優れたレベルのサポートをご希望の場合、当社は<u>プロフェッショナルインストールサービス</u>および商用サポートを提供し、対応時間の速さと中核開発チームへのアクセスを保証しています。当社ではまた、osTicketのカスタマイズの支援を行い、貴社独自のニーズを満たすために新機能を追加することさえできます。"
+
+msgid "If you believe this is in error, please try replacing the config file with a unchanged template copy and try again or get technical help."
+msgstr "これが誤りだと思われる場合、設定ファイルを変更されていないテンプレートコピーで置き換えて、もう一度やり直すか、テクニカルヘルプを受けてください。"
+
+msgid "If you experience any problems, you can always restore your files/database backup."
+msgstr "問題が起きた場合、ファイル/データベースのバックアップをいつでも復元できます。"
+
+msgid "Image is too square. Upload a wider image"
+msgstr "画像が四角すぎます。もっと広い画像をアップロードしてください"
+
+msgid "Immutable"
+msgstr "不変"
+
+msgid "Import"
+msgstr "インポート"
+
+msgid "Import Items"
+msgstr "アイテムインポート"
+
+msgid "Import Remote User"
+msgstr "リモートユーザーのインポート"
+
+msgid "Import Users"
+msgstr "ユーザーのインポート"
+
+msgid "Import a CSV File"
+msgstr "CSVファイルのインポート"
+
+msgid "Improves overall performance"
+msgstr "全体的なパフォーマンス向上"
+
+msgid "Improves performance creating and processing JSON"
+msgstr "JSONの作成と処理のパフォーマンスを向上します"
+
+msgid "In order to upgrade to this version of osTicket, a database migration is required. This upgrader will automatically apply the database patches shipped with osTicket since your last upgrade."
+msgstr "osTicketのこのバージョンにアップグレードするには、データベースの移行が必要です。このアップグレーダーは、前回のアップグレードのosTicketで出荷されたデータベースパッチを自動的に適用します。"
+
+msgid "In the database"
+msgstr "データベースにある"
+
+msgid "In-Use"
+msgstr "使用中"
+
+msgid "In-use template set cannot be disabled!"
+msgstr "使用中のテンプレートセットは無効にできません"
+
+msgid "Incoming Emails"
+msgstr "着信メール"
+
+msgid "Incoming message"
+msgstr "着信メッセージ"
+
+msgid "Incomplete client information"
+msgstr "不完全なクライアント情報"
+
+msgid "Incomplete selection"
+msgstr "不完全な選択"
+
+msgid "Increment"
+msgstr "増分"
+
+msgid "Indicate ticket source"
+msgstr "チケットのソースを示します"
+
+msgid "Indicate what to do with fetched emails"
+msgstr "取得したメールをどうするかを示してください"
+
+msgid "Information"
+msgstr "情報"
+
+msgid "Initial response for the ticket"
+msgstr "チケットの初回返信"
+
+msgid "Install"
+msgstr "インストール"
+
+msgid "Install Now"
+msgstr "今インストール"
+
+msgid "Install a new plugin"
+msgstr "新しいプラグインのインストール"
+
+msgid "Installation Guide"
+msgstr "インストールガイド"
+
+msgid "Installed Language Packs"
+msgstr "インストールされた言語パック"
+
+msgid "Installing osTicket %s"
+msgstr "osTicket %s のインストール"
+
+msgid "Instructions"
+msgstr "手順"
+
+msgid "Internal"
+msgstr "内部"
+
+msgid "Internal Activity Alert"
+msgstr "内部アクティビティアラート"
+
+msgid "Internal Note"
+msgstr "内部メモ"
+
+msgid "Internal Note details"
+msgstr "内部ノート詳細"
+
+msgid "Internal Notes"
+msgstr "備考"
+
+msgid "Internal error occurred"
+msgstr "内部エラーが発生しました"
+
+msgid "Internal list for email banning. Do not remove"
+msgstr "メールを禁止するための内部リスト。削除しないでください"
+
+msgid "Internal note <em>(expandable)</em>"
+msgstr "備考 <em>(拡張可能)</em>"
+
+msgid "Internal note posted successfully"
+msgstr "正常にメモが投稿されました"
+
+msgid "Internal notes viewable by all admins."
+msgstr "すべての管理者が表示できる内部メモ。"
+
+msgid "Internal, Optional"
+msgstr "内部、オプション"
+
+msgid "Internal, Required"
+msgstr "内部、必須"
+
+msgid "Interpreted as %s"
+msgstr "%s として解釈"
+
+msgid "Invalid"
+msgstr "無効"
+
+msgid "Invalid CSRF Token"
+msgstr "無効なCSRFトークン"
+
+msgid "Invalid CSRF token [%1$s] on %2$s"
+msgstr "無効なCSRFトークン [%1$s] %2$s"
+
+msgid "Invalid Password"
+msgstr "無効なパスワード"
+
+msgid "Invalid action"
+msgstr "無効なアクション"
+
+msgid "Invalid character in variable name. Please use letters and numbers only."
+msgstr "変数名に無効な文字があります。文字と数字のみを使用してください。"
+
+msgid "Invalid check function: Must be callable"
+msgstr "無効なチェック関数。呼び出し可能でなければなりません"
+
+msgid "Invalid current password!"
+msgstr "無効な現在のパスワード"
+
+msgid "Invalid database port number"
+msgstr "無効なデータベースポート番号"
+
+msgid "Invalid date format - must be MM/DD/YY"
+msgstr "無効な日付フォーマット - MM/DD/YYでなければなりません"
+
+msgid "Invalid due date"
+msgstr "無効な期限日"
+
+msgid "Invalid email or ticket number"
+msgstr "メールかチケット番号が間違っている"
+
+msgid "Invalid image file type"
+msgstr "無効な画像ファイルタイプ"
+
+msgid "Invalid input"
+msgstr "無効な入力"
+
+msgid "Invalid login"
+msgstr "無効なログイン"
+
+msgid "Invalid match selection"
+msgstr "無効な一致の選択"
+
+msgid "Invalid match type selection"
+msgstr "無効な一致タイプの選択"
+
+msgid "Invalid object: %s: Expected class"
+msgstr "無効なオブジェクト %s: 予期されるクラス"
+
+msgid "Invalid or missing information"
+msgstr "無効または欠落している情報"
+
+msgid "Invalid reset token"
+msgstr "無効なリセットトークン"
+
+msgid "Invalid reset token. Logout and try again"
+msgstr "無効なリセットトークン。ログアウトしてから、もう一度やり直してください"
+
+msgid "Invalid source given - %s"
+msgstr "無効なソースが指定されました - %s"
+
+msgid "Invalid template set specified"
+msgstr "無効なテンプレートセットが指定されました"
+
+msgid "Invalid ticket origin given"
+msgstr "無効なチケットの発行元が指定されました"
+
+msgid "Invalid time span"
+msgstr "無効な期間"
+
+msgid "Invalid user-id"
+msgstr "無効なユーザー ID"
+
+msgid "Invalid user-id given"
+msgstr "無効なユーザー ID が入力されました"
+
+msgid "Invalid username or password"
+msgstr "無効なユーザ名またはパスワードです"
+
+msgid "It's important to keep your osTicket installation up to date. Get announcements, security updates and alerts delivered directly to you!"
+msgstr "osTicketのインストールを最新に保つことは重要です。お知らせ、セキュリティの更新とアラートを直接お客様にお届けいたします。"
+
+msgid "Item Properties"
+msgstr "項目プロパティ"
+
+msgid "Items (%d)"
+msgstr "項目 (%d)"
+
+msgid "January"
+msgstr "1月"
+
+msgid "John Doe"
+msgstr "John Doe"
+
+msgid "July"
+msgstr "7月"
+
+msgid "June"
+msgstr "6月"
+
+msgid "Keep me Updated"
+msgstr "最新情報を希望する"
+
+msgid "Keywords — Optional"
+msgstr "キーワード — オプション"
+
+msgid "Knowledge Base Settings and Options"
+msgstr "ナレッジベース設定とオプション"
+
+msgid "Knowledge Base Status"
+msgstr "ナレッジベースステータス"
+
+msgid "Knowledgebase"
+msgstr "ナレッジベース"
+
+msgid "Knowledgebase Article Content"
+msgstr "ナレッジベース記事内容"
+
+msgid "Knowledgebase Settings"
+msgstr "ナレッジベース設定"
+
+msgid "Label"
+msgstr "ラベル"
+
+msgid "Label is required for custom form fields"
+msgstr "カスタムフォームフィールドにはラベルが必要です"
+
+msgid "Landing Page"
+msgstr "ランディングページ"
+
+msgid "Language"
+msgstr "言語"
+
+msgid "Language-Specific Attachments"
+msgstr "言語固有の添付"
+
+msgid "Last"
+msgstr "姓"
+
+msgid "Last Login"
+msgstr "前回のログイン"
+
+msgid "Last Message"
+msgstr "前回のメッセージ"
+
+msgid "Last Name"
+msgstr "姓"
+
+msgid "Last Respondent"
+msgstr "前回の返信者"
+
+msgid "Last Response"
+msgstr "前回の返信"
+
+msgid "Last Updated"
+msgstr "前回の更新"
+
+msgid "Last Updated %s"
+msgstr "前回の更新 %s"
+
+msgid "Last month"
+msgstr "先月"
+
+msgid "Last name is required"
+msgstr "姓が必要です"
+
+msgid "Last name required"
+msgstr "姓が必要です"
+
+msgid "Last, First"
+msgstr "姓, 名"
+
+msgid "Latest"
+msgstr "一番遅い"
+
+msgid "Latest date selectable"
+msgstr "選択可能な最後の日付"
+
+msgid "Launching a new customer support platform can be a daunting task. Let us get you started! We provide professional support services to help get osTicket up and running smoothly for your organization."
+msgstr "新しいカスタマーサポートプラットフォームを開始するのは、困難な仕事になりえます。当社におまかせください。当社は、プロフェッショナルサポートサービスを提供して、貴社でosTicketをスムーズに実行するためのお手伝いをいたします。"
+
+msgid "Leading text shown before a value is selected"
+msgstr "値が選択される前に先行テキストが表示されています"
+
+msgid "Learn More!"
+msgstr "詳細情報"
+
+msgid "Legal"
+msgstr "リーガル"
+
+msgid "Letter"
+msgstr "レター"
+
+msgid "Limit ticket access to ONLY assigned tickets"
+msgstr "チケットへのアクセスをアサインされたチケットのみに制限"
+
+msgid "Link to view the ticket"
+msgstr "チケット閲覧リンク"
+
+msgid "List Name"
+msgstr "リスト名"
+
+msgid "List of all recipient names"
+msgstr "全受信者名リスト"
+
+msgid "List of email addresses"
+msgstr "メールアドレスのリスト"
+
+msgid "List of file names"
+msgstr "ファイル名リスト"
+
+msgid "List of names"
+msgstr "名前のリスト"
+
+msgid "List of names and email addresses"
+msgstr "名前とメールアドレスのリスト"
+
+msgid "Listing Type"
+msgstr "種類の一覧表示"
+
+msgid "Lists"
+msgstr "リスト"
+
+msgid "Loading"
+msgstr "読み込んでいます"
+
+msgid "Loading ..."
+msgstr "読み込み中..."
+
+msgid "Locale Defaults"
+msgstr "ロケールの既定値"
+
+msgid "Locale Defaults, 24-hour Time"
+msgstr "ロケールの既定値、24時間表示"
+
+msgid "Localization"
+msgstr "ローカライゼーション"
+
+msgid "Lock"
+msgstr "ロック"
+
+msgid "Lock Semantics"
+msgstr "セマンティックをロック"
+
+msgid "Lock denied!"
+msgstr "ロックが拒否されました！"
+
+msgid "Lock on activity"
+msgstr "アクティビティをロック"
+
+msgid "Lock on view"
+msgstr "ビューをロック"
+
+msgid "Locked"
+msgstr "ロック"
+
+msgid "Locked (Administrative)"
+msgstr "ロック (管理者)"
+
+msgid "Locked (Pending Activation)"
+msgstr "ロック (保留中のアクティベーション)"
+
+msgid "Locked staff won't be able to login to Staff Control Panel."
+msgstr "ロックされたスタッフは、スタッフコントロールパネルにログインできません。"
+
+msgid "Log Date"
+msgstr "ログ日付"
+
+msgid "Log In"
+msgstr "ログイン"
+
+msgid "Log Level"
+msgstr "ログレベル"
+
+msgid "Log Out"
+msgstr "ログアウト"
+
+msgid "Log Title"
+msgstr "ログタイトル"
+
+msgid "Log Type"
+msgstr "ログの種類"
+
+msgid "Login Backdrop"
+msgstr "ログイン背景"
+
+msgid "Login With"
+msgstr "ログイン"
+
+msgid "Login via email"
+msgstr "メールアドレスでログイン"
+
+msgid "Logos"
+msgstr "ロゴ"
+
+msgid "Long Answer"
+msgstr "長い回答"
+
+msgid "Longest Thread"
+msgstr "最長スレッド"
+
+msgid "Looking for your other tickets?"
+msgstr "その他のチケットを探しますか？"
+
+msgid "Lookup a user"
+msgstr "ユーザーを探す"
+
+msgid "Lookup or create a user"
+msgstr "ユーザーの選択または作成"
+
+msgid "Mail Fetch Error"
+msgstr "メールの取得エラー"
+
+msgid "Mail Fetch Failure Alert"
+msgstr "メールの取得失敗アラート"
+
+msgid "Mail Fetcher"
+msgstr "メールの取得"
+
+msgid "Mail fetcher cron call [%s]"
+msgstr "メール取得 cron 呼び出し [%s]"
+
+msgid "Mailbox"
+msgstr "メールボックス"
+
+msgid "Mailer Error"
+msgstr "メーラーエラー"
+
+msgid "Maintain access to current primary department"
+msgstr "現在のプライマリ部門へのアクセスを維持"
+
+msgid "Make Internal"
+msgstr "内部にする"
+
+msgid "Make Public"
+msgstr "パブリックにする"
+
+msgid "Make the title short and clear."
+msgstr "タイトルを短く明確にしてください。"
+
+msgid "Making fields <em>visible</em> allows agents and endusers to view and create information in this field."
+msgstr "フィールドを<em>可視</em>にすることでエージェントとエンドユーザーへ表示し、このフィールドに情報を作成します。"
+
+msgid "Malformed UTF-8 characters, possibly incorrectly encoded"
+msgstr "不正な形式のUTF-8文字。誤ってエンコードされた可能性があります"
+
+msgid "Manage"
+msgstr "管理"
+
+msgid "Manage Access"
+msgstr "アクセスの管理"
+
+msgid "Manage Account"
+msgstr "アカウントの管理"
+
+msgid "Manage Account Access"
+msgstr "アカウントのアクセスを管理"
+
+msgid "Manage Agent"
+msgstr "エージェントの管理"
+
+msgid "Manage Agents"
+msgstr "エージェントの管理"
+
+msgid "Manage Collaborators"
+msgstr "協力者の管理"
+
+msgid "Manage Content"
+msgstr "コンテンツの管理"
+
+msgid "Manage FAQ Access"
+msgstr "FAQアクセス管理"
+
+msgid "Manage Forms"
+msgstr "フォームの管理"
+
+msgid "Manage Options"
+msgstr "管理オプション"
+
+msgid "Manage Organization"
+msgstr "組織を管理"
+
+msgid "Manage Sequences"
+msgstr "シーケンスの管理"
+
+msgid "Manage User"
+msgstr "ユーザーの管理"
+
+msgid "Manage Your Profile Information"
+msgstr "プロフィール情報の管理"
+
+msgid "Manager"
+msgstr "マネジャー"
+
+msgid "Manual upgrade required (ajax failed)"
+msgstr "手動アップグレードが必要です (ajaxが失敗しました)"
+
+msgid "Manually"
+msgstr "手動"
+
+msgid "Manually Sorted"
+msgstr "手動で並べ替え"
+
+msgid "March"
+msgstr "3月"
+
+msgid "Mark as Answered"
+msgstr "回答済みに指定"
+
+msgid "Mark as Overdue"
+msgstr "期限切れとして指定"
+
+msgid "Mark as Unanswered"
+msgstr "未回答に指定"
+
+msgid "Marked overdue!"
+msgstr "期限が切れました！"
+
+msgid "Match All"
+msgstr "すべて一致"
+
+msgid "Match Any"
+msgstr "いずれかに一致"
+
+msgid "Matches Regex"
+msgstr "正規表現に一致"
+
+msgid "Max Length"
+msgstr "最大長"
+
+msgid "Max allowed: %d"
+msgstr "許可される最大数 %d"
+
+msgid "Max open tickets (%1$d) reached for %2$s"
+msgstr "%2$sの最大オープンチケット (%1$d) に達しました"
+
+msgid "Maximum <b>Open</b> Tickets"
+msgstr "最大<b>オープン</b>チケット"
+
+msgid "Maximum File Size"
+msgstr "最大ファイルサイズ"
+
+msgid "Maximum Files"
+msgstr "最大ファイル数"
+
+msgid "Maximum Open Tickets Limit (%s)"
+msgstr "最大オープンチケット制限 (%s)"
+
+msgid "Maximum Page size"
+msgstr "最大ページサイズ"
+
+msgid "Maximum emails required"
+msgstr "最大メール数が必要です"
+
+msgid "Maximum failed login attempts reached"
+msgstr "ログインの最大試行数に達しました"
+
+msgid "Maximum open tickets (%1$d) reached for %2$s"
+msgstr "%2$sの最大オープンチケット (%1$d) に達しました"
+
+msgid "Maximum open tickets reached for %s."
+msgstr "%s の最大オープンチケットに達しました"
+
+msgid "Maximum stack depth exceeded"
+msgstr "最大スタック深度を超えました"
+
+msgid "May"
+msgstr "5月"
+
+msgid "Me"
+msgstr "自分"
+
+msgid "Members"
+msgstr "メンバー"
+
+msgid "Message"
+msgstr "メッセージ"
+
+msgid "Message Posted Successfully"
+msgstr "正常にメッセージが投稿されました"
+
+msgid "Message body"
+msgstr "メッセージ本文"
+
+msgid "Message content"
+msgstr "メッセージコンテンツ"
+
+msgid "Message content is required"
+msgstr "メッセージの内容が必要です"
+
+msgid "Message from the EndUser"
+msgstr "エンドユーザーからのメッセージ"
+
+msgid "Message recipient"
+msgstr "メッセージ受信者"
+
+msgid "Message required"
+msgstr "メッセージが必要です"
+
+msgid "Message shown to user if the input does not match the validator"
+msgstr "入力がバリデーターと一致しない場合、ユーザーにメッセージを表示します"
+
+msgid "Message shown to user if the item entered is not in the list"
+msgstr "項目が入力された場合、ユーザーに示すメッセージがリストにありません"
+
+msgid "Migrate to osTicket %s"
+msgstr "osTicket %s に移行"
+
+msgid "Minimum length"
+msgstr "最小長"
+
+msgid "Minimum requirements not met!"
+msgstr "最小要件が満たされていません!"
+
+msgid "Minimum requirements not met! Refer to Release Notes for more information"
+msgstr "最小要件が満たされていません!  詳細については、リリースノートを参照してください"
+
+msgid "Miscellaneous"
+msgstr "雑多"
+
+msgid "Missing or invalid data"
+msgstr "欠落しているか無効なデータ"
+
+msgid "Mobile Number"
+msgstr "携帯電話番号"
+
+msgid "Mon-Fri"
+msgstr "月-金"
+
+msgid "Month"
+msgstr "月"
+
+msgid "Monthly"
+msgstr "毎月"
+
+msgid "More"
+msgstr "その他"
+
+msgid "Most Recently Closed"
+msgstr "最近クローズされたもの"
+
+msgid "Most Recently Created"
+msgstr "最近作成されたもの"
+
+msgid "Most Recently Updated"
+msgstr "最近更新されたもの"
+
+msgid "Most hosts use 'localhost' for local database hostname. Check with your host if localhost fails. Default port set in php.ini is assumed."
+msgstr "ほとんどのホストは、ローカルデータベースのホスト名に 'localhost' を使用します。localhostが失敗する場合はホストを確認してください。php.iniでデフォルトのポートセットが想定されます。"
+
+msgid "Move to folder"
+msgstr "フォルダーに移動"
+
+msgid "Mr. First M. Last Sr."
+msgstr "Mr. 名 ミドルネーム 姓 Sr."
+
+msgid "Mr. Last"
+msgstr "Mr. 姓"
+
+msgid "Multiselect"
+msgstr "複数選択"
+
+msgid "Must be numeric value"
+msgstr "数値でなければなりません"
+
+msgid "Must check at least one permission for the role"
+msgstr "ロールには少なくとも一つの権限をチェックする必要があります"
+
+msgid "My Account Profile"
+msgstr "アカウントプロフィール"
+
+msgid "My Location"
+msgstr "私のロケーション"
+
+msgid "My Name"
+msgstr "マイネーム"
+
+msgid "My Profile"
+msgstr "マイプロフィール"
+
+msgid "My Signature"
+msgstr "署名"
+
+msgid "My Tasks"
+msgstr "私のタスク"
+
+msgid "MySQL Database"
+msgstr "MySQLデータベース名"
+
+msgid "MySQL Hostname"
+msgstr "MySQLホスト名"
+
+msgid "MySQL Password"
+msgstr "MySQLパスワード"
+
+msgid "MySQL Table Prefix"
+msgstr "MySQLテーブルのプレフィックス"
+
+msgid "MySQL Username"
+msgstr "MySQLユーザー名"
+
+msgid "MySQL Version"
+msgstr "MySQLバージョン"
+
+msgid "MySQL password associated with above user."
+msgstr "上記ユーザーのMySQLパスワード"
+
+msgid "MySQLi extension for PHP"
+msgstr "PHPのMySQLi拡張モジュール"
+
+msgid "Mystery Man"
+msgstr "謎の男"
+
+msgid "NO FAQs found"
+msgstr "よくある質問が見つかりません"
+
+msgid "Name"
+msgstr "名前"
+
+msgid "Name Expansion"
+msgstr "名前の拡張"
+
+msgid "Name Formatting"
+msgstr "名前形式"
+
+msgid "Name already exists"
+msgstr "名前がすでに存在します"
+
+msgid "Name already in use"
+msgstr "名前はすでに使用されています"
+
+msgid "Name and Email"
+msgstr "名前とメール"
+
+msgid "Name is required"
+msgstr "名前が必要です"
+
+msgid "Name is too short. 3 chars minimum"
+msgstr "名前が短すぎます。少なくとも3文字必要です"
+
+msgid "Name of the database osTicket will use."
+msgstr "データベースosTicket名が使用されます。"
+
+msgid "Name of ticket owner"
+msgstr "チケットオーナー名"
+
+msgid "Name required"
+msgstr "名前が必要です"
+
+msgid "Need Help?"
+msgstr "ヘルプが必要ですか？"
+
+msgid "Never Purge Logs"
+msgstr "ログをパージしない"
+
+msgid "New Activity Alert"
+msgstr "新規アクティビティアラート"
+
+msgid "New Activity Notice"
+msgstr "新しいアクティビティの通知"
+
+msgid "New Internal Activity Alert"
+msgstr "新着内部アクティビティアラート"
+
+msgid "New Internal Note"
+msgstr "新規内部ノート"
+
+msgid "New Message"
+msgstr "新しいメッセージ"
+
+msgid "New Message Alert"
+msgstr "新着メッセージのアラート"
+
+msgid "New Message Auto-response"
+msgstr "新着メッセージ自動返信"
+
+msgid "New Password"
+msgstr "新しいパスワード"
+
+msgid "New Response"
+msgstr "新しい返信"
+
+msgid "New Sequence"
+msgstr "新しいシーケンス"
+
+msgid "New Task"
+msgstr "新規タスク"
+
+msgid "New Task Alert"
+msgstr "新規タスクアラート"
+
+msgid "New Ticket"
+msgstr "新着チケット"
+
+msgid "New Ticket Alert"
+msgstr "新規チケットの投稿"
+
+msgid "New Ticket Auto-reply"
+msgstr "新着チケット自動返信"
+
+msgid "New Ticket Auto-response"
+msgstr "新着チケット自動返信"
+
+msgid "New Ticket Notice"
+msgstr "新しいチケットの通知"
+
+msgid "New Ticket Settings"
+msgstr "新しいチケットの設定"
+
+msgid "New Ticket by Agent"
+msgstr "エージェントによる新着チケット"
+
+msgid "New entries cannot be created unless all <em>required</em> fields have valid data."
+msgstr "新規エントリーは全ての<em>必須</em>フィールドに有効なデータが無い限り作成されません。"
+
+msgid "New internal note posted"
+msgstr "新規内部ノート投稿"
+
+msgid "New password MUST be different from the current password!"
+msgstr "新しいパスワードは現在のパスワードと同じにできません!"
+
+msgid "New password is required"
+msgstr "新しいパスワードが必要です"
+
+msgid "New response posted"
+msgstr "新規回答投稿"
+
+msgid "New ticket options"
+msgstr "新しいチケットのオプション"
+
+msgid "New tickets from the email address will be auto-rejected."
+msgstr "そのメールアドレスからの新着チケットは自動的に拒否されます。"
+
+msgid "New tickets from the email address will be automatically rejected."
+msgstr "そのメールアドレスからの新着チケットは自動的に拒否されます。"
+
+msgid "News &amp; Announcements"
+msgstr "ニュースとお知らせ"
+
+msgid "Next"
+msgstr "次へ"
+
+msgid "No"
+msgstr "いいえ"
+
+msgid "No API keys found"
+msgstr "APIキーが見つかりません"
+
+msgid "No FAQ categories found!"
+msgstr "よくある質問のカテゴリが見つかりません!"
+
+msgid "No SLA plans found"
+msgstr "SLAプランが見つかりません"
+
+msgid "No agents available for assignment"
+msgstr "アサイン可能なエージェントがいません"
+
+msgid "No agents found!"
+msgstr "エージェントが見つかりません!"
+
+msgid "No banned emails found!"
+msgstr "禁止されたメールアドレスが見つかりません!"
+
+msgid "No banned emails matching the query found!"
+msgstr "クエリーに一致する禁止されたメールアドレスが見つかりませんでした!"
+
+msgid "No canned responses"
+msgstr "回答集なし"
+
+msgid "No custom lists defined yet &mdash; %s add one %s!"
+msgstr "カスタムリストがまだ定義されていません&mdash; %s 1つ %s を追加してください！"
+
+msgid "No departments found!"
+msgstr "部門が見つかりません!"
+
+msgid "No emails found!"
+msgstr "メールが見つかりません!"
+
+msgid "No entries have been posted to this thread."
+msgstr "このスレッドに投稿されたエントリはありません。"
+
+msgid "No errors"
+msgstr "エラーなし"
+
+msgid "No extra forms defined yet &mdash; %s add one! %s"
+msgstr "追加フォームがまだ定義されていません&mdash; %s フォームを1つ追加してください! %s"
+
+msgid "No fields selected for searching"
+msgstr "選択された検索フィールドがありません"
+
+msgid "No fields set up"
+msgstr "フィールドが設定されていません"
+
+msgid "No filters found"
+msgstr "フィルターが見つかりません"
+
+msgid "No help topics found"
+msgstr "ヘルプトピックが見つかりません"
+
+msgid "No limit"
+msgstr "制限なし"
+
+msgid "No logs found"
+msgstr "ログが見つかりません"
+
+msgid "No one (disable Alerts and Notices)"
+msgstr "なし (アラートと通知を無効)"
+
+msgid "No organizations found!"
+msgstr "組織が見つかりません!"
+
+msgid "No pages found!"
+msgstr "ページが見つかりません!"
+
+msgid "No plugins installed yet &mdash; %s add one %s!"
+msgstr "プラグインがまだインストールされていません&mdash; %s 1つ %s を追加してください！"
+
+msgid "No premade responses found!"
+msgstr "事前作成の返信が見つかりません!"
+
+msgid "No restrictions"
+msgstr "無制限"
+
+msgid "No roles defined yet &mdash; %s add one %s!"
+msgstr "まだロールが定義されていません &mdash; %s 追加 %s!"
+
+msgid "No such agent"
+msgstr "そのようなエージェントはいません"
+
+msgid "No such task"
+msgstr "そのようなタスクはありません"
+
+msgid "No such thread"
+msgstr "そのようなスレッドがありません"
+
+msgid "No such ticket"
+msgstr "該当するチケットがありません"
+
+msgid "No teams available for assignment"
+msgstr "アサイン可能なチームがありません"
+
+msgid "No teams found!"
+msgstr "チームが見つかりません!"
+
+msgid "No templates found!"
+msgstr "テンプレートが見つかりません!"
+
+msgid "No thanks."
+msgstr "希望しない"
+
+msgid "No users found!"
+msgstr "ユーザーが見つかりません!"
+
+msgid "No, Cancel"
+msgstr "いいえ、キャンセルします!"
+
+msgid "None"
+msgstr "なし"
+
+msgid "None (Disable Logger)"
+msgstr "なし (ロガーを無効)"
+
+msgid "None: Use PHP mail function"
+msgstr "なし: PHPメール関数を使用してください"
+
+msgid "Not Equal"
+msgstr "等しくない"
+
+msgid "Not all selected items were updated"
+msgstr "更新されたアイテムがありません"
+
+msgid "Not currently translated"
+msgstr "現在翻訳されていません"
+
+msgid "Not yet registered?"
+msgstr "まだ登録していませんか？"
+
+msgid "Note content is required"
+msgstr "メモの内容が必要です"
+
+msgid "Note details"
+msgstr "メモの詳細"
+
+msgid "Note posted successfully"
+msgstr "ノートが正常に投稿されました"
+
+msgid "Note title - summary of the note (optional)"
+msgstr "メモのタイトル - メモのサマリー (オプション)"
+
+msgid "Notes"
+msgstr "メモ"
+
+msgid "Notes (%d)"
+msgstr "メモ (%d)"
+
+msgid "Notes about the canned response."
+msgstr "回答集についてのメモ。"
+
+msgid "Nothing to do! System already upgraded to <b>%s</b> with no pending patches to apply."
+msgstr "行う作業はありません! システムはすでに <b>%s</b> バージョンにアップグレードされ、適用するパッチはありません。"
+
+msgid "Nothing to do! System already upgraded to the current version"
+msgstr "行う作業はありません! システムはすでに現行バージョンにアップグレードされました"
+
+msgid "Notice sent to the user."
+msgstr "ユーザーに通知が送信されました。"
+
+msgid "Notice sent to user, if enabled, on new ticket created by an agent on their behalf (e.g phone calls)."
+msgstr "ユーザーの代理でエージェントが作成する新しいチケットで有効になっている場合、ユーザーに送信される通知 (電話)。"
+
+msgid "November"
+msgstr "11月"
+
+msgid "Number"
+msgstr "番号"
+
+msgid "Numeric value required (in hours)"
+msgstr "数値が必要です (時間)"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "October"
+msgstr "10月"
+
+msgid "Offline"
+msgstr "オフライン"
+
+msgid "Offline Page"
+msgstr "オフラインページ"
+
+msgid "Once"
+msgstr "一度"
+
+msgid "Once again, thank you for choosing osTicket as your new customer support platform! "
+msgstr "貴社の新しいカスタマーサポートプラットフォームにosTicketをお選びいただき、誠にありがとうございます。 "
+
+msgid "Once again, thank you for choosing osTicket."
+msgstr "osTicketをお選びいただき、誠にありがとうございます。"
+
+msgid "One of my teams"
+msgstr "私のチームの一人"
+
+msgid "One or more of the %s is in-use and CANNOT be disabled/deleted."
+msgstr "%s の1つ以上が使用中なため無効にしたり削除することはできません。"
+
+msgid "One user"
+msgid_plural "%d users"
+msgstr[0] "%dユーザー"
+
+msgid "Online"
+msgstr "オンライン"
+
+msgid "Only open tickets can be assigned"
+msgstr "オープンチケットのみアサインできます"
+
+msgid "Open"
+msgstr "オープン"
+
+msgid "Open Tasks"
+msgstr "タスクをオープン"
+
+msgid "Open Tickets"
+msgstr "オープンチケット"
+
+msgid "Open a New Task"
+msgstr "新規タスク開始"
+
+msgid "Open a New Ticket"
+msgstr "チケットを作成する"
+
+msgid "Open tickets: %d"
+msgstr "オープンチケット: %d"
+
+msgid "Opened"
+msgstr "オープン済み"
+
+msgid "Optional"
+msgstr "オプション"
+
+msgid "Optional internal note (recommended on assignment)"
+msgstr "オプションの内部メモ (アサインに推奨)"
+
+msgid "Optional reason for deleting %s"
+msgstr "%s を削除するオプションの理由"
+
+msgid "Optional reason for status change (internal note)"
+msgstr "ステータス変更のオプションの理由 (内部メモ)"
+
+msgid "Optional reason for the assignment"
+msgstr "オプション アサイン理由"
+
+msgid "Optional reason for the claim"
+msgstr "オプション 請求理由"
+
+msgid "Optional reason for the deletion"
+msgstr "オプション 削除理由"
+
+msgid "Optional reason for the transfer"
+msgstr "オプション 転送理由"
+
+msgid "Optional response to the above issue."
+msgstr "上の問題へのオプションの返信"
+
+msgid "Optional signature used on outgoing emails."
+msgstr "送信メールで使用されるオプションの署名"
+
+msgid "Optionally select a leader for the team"
+msgstr "必要に応じてチームのためにリーダーを選択"
+
+msgid "Optionally, choose acceptable file types."
+msgstr "オプションで、使用可能なファイルタイプを選択してください。"
+
+msgid "Optionally, enter comma-separated list of additional file types, by extension. (e.g .doc, .pdf)."
+msgstr "オプションで、追加のファイルタイプを拡張子 (.doc、.pdfなど) で示し、コンマで区切ったリストを入力します。"
+
+msgid "Optionally, this field can prevent closing a thread until it has valid data."
+msgstr "オプション　このフィールドが有効なデータを保持するまで、クローズすることを防ぎます。"
+
+msgid "Options"
+msgstr "オプション"
+
+msgid "Order"
+msgstr "順序"
+
+msgid "Order required"
+msgstr "順序が必要です"
+
+msgid "Organization"
+msgstr "組織"
+
+msgid "Organization Account Manager"
+msgstr "組織アカウントマネジャー"
+
+msgid "Organization Data"
+msgstr "組織データ"
+
+msgid "Organization ID must be specified for import"
+msgstr "インポートするには、組織 IDを指定する必要があります"
+
+msgid "Organization Lookup"
+msgstr "組織の検索"
+
+msgid "Organization Members"
+msgstr "組織のメンバー"
+
+msgid "Organization for %s"
+msgstr "%s の組織"
+
+msgid "Organization with the same name already exists"
+msgstr "同じ名前の組織がすでに存在します"
+
+msgid "Organizations"
+msgstr "組織"
+
+msgid "Original"
+msgstr "オリジナル"
+
+msgid "Original Message"
+msgstr "元のメッセージ"
+
+msgid "Original Thread Entry"
+msgstr "オリジナルスレッドエントリー"
+
+msgid "Oscar's A-Team"
+msgstr "オスカーAチーム"
+
+msgid "Other"
+msgstr "その他"
+
+msgid "Other Languages"
+msgstr "他の言語"
+
+msgid "Other Resources"
+msgstr "他のリソース"
+
+msgid "Other Variables"
+msgstr "他の変数"
+
+msgid "Outgoing Email"
+msgstr "送信メール"
+
+msgid "Outgoing Email Settings"
+msgstr "送信メール設定"
+
+msgid "Outgoing response"
+msgstr "発信返信"
+
+msgid "Overdue"
+msgstr "期限切れ"
+
+msgid "Overdue Task Alert"
+msgstr "期限切れタスクアラート"
+
+msgid "Overdue Tasks"
+msgstr "期限切れタスク"
+
+msgid "Overdue Ticket Alert"
+msgstr "期限切れチケットアラート"
+
+msgid "Overlimit Notice"
+msgstr "制限超過通知"
+
+msgid "PHP Extensions"
+msgstr "PHP拡張モジュール"
+
+msgid "PHP Settings"
+msgstr "PHP設定"
+
+msgid "PHP Version"
+msgstr "PHPバージョン"
+
+msgid "PNG support is required for Image Captcha"
+msgstr "画像CAPTCHAにはPNGのサポートが必要です"
+
+msgid "POP mail servers do not support folders"
+msgstr "POPメールサーバはフォルダをサポートしていません"
+
+msgid "PS"
+msgstr "追伸"
+
+msgid "Padding Character"
+msgstr "埋め草文字"
+
+msgid "Page"
+msgstr "ページ"
+
+msgid "Page Content"
+msgstr "ページコンテンツ"
+
+msgid "Page Not Found"
+msgstr "ページが見つかりません"
+
+msgid "Page body is required"
+msgstr "ページの本文が必要です"
+
+msgid "Page information"
+msgstr "ページ情報"
+
+msgid "Page is in-use!"
+msgstr "ページは使用中です!"
+
+msgid "Pages"
+msgstr "ページ"
+
+msgid "Paper Size"
+msgstr "用紙サイズ"
+
+msgid "Paper size used when printing tickets to PDF"
+msgstr "チケットをPDFで印刷されるときの用紙サイズ"
+
+msgid "Parameter count does not match query"
+msgstr "パラメーターかうんとがクエリーに一致しません"
+
+msgid "Parent"
+msgstr "親"
+
+msgid "Parent Topic"
+msgstr "親トピック"
+
+msgid "Parent filter ID required"
+msgstr "親フィルター ID が必要です"
+
+msgid "Participants: Send new activity notice"
+msgstr "参加者: 新しいアクティビティの通知を送信"
+
+msgid "Password"
+msgstr "パスワード"
+
+msgid "Password Change"
+msgstr "パスワードの変更"
+
+msgid "Password Required"
+msgstr "パスワードが必要です"
+
+msgid "Password Reset Email"
+msgstr "パスワードリセットメール"
+
+msgid "Password Reset Required"
+msgstr "パスワードのリセットが必要です"
+
+msgid "Password change required to continue"
+msgstr "パスワードの変更を続行するために必要です"
+
+msgid "Password must be at least 6 characters"
+msgstr "パスワードには少なくとも６文字必要です"
+
+msgid "Password required"
+msgstr "パスワードが必要です"
+
+msgid "Password reset is not enabled for your account. Contact your administrator"
+msgstr "アカウントのパスワードのリセットは無効です。管理者に問い合わせてください"
+
+msgid "Password resets are disabled"
+msgstr "パスワードのリセットは無効になります"
+
+msgid "Password update failed:"
+msgstr "パスワード更新失敗："
+
+msgid "Passwords do not match"
+msgstr "パスワードが一致しません"
+
+msgid "Patch %s applied successfully"
+msgstr "パス %s が正常に適用されました"
+
+msgid "Permission Denied. You are not allowed to assign/claim tickets."
+msgstr "許可されませんでした。チケットをアサインしたり自分で担当することが許可されていません。"
+
+msgid "Permission Denied. You are not allowed to ban emails"
+msgstr "許可が拒否されました。メールの禁止が許可されていません"
+
+msgid "Permission Denied. You are not allowed to edit tickets"
+msgstr "許可が拒否されました。チケットの編集が許可されていません"
+
+msgid "Permission Denied. You are not allowed to flag tickets overdue"
+msgstr "許可が拒否されました。チケットの期限切れのフラグが許可されていません"
+
+msgid "Permission Denied. You are not allowed to remove emails from banlist."
+msgstr "許可が拒否されました。禁止リストからのメールの削除が許可されていません。"
+
+msgid "Permission denied"
+msgstr "権限がありません"
+
+msgid "Permissions"
+msgstr "権限"
+
+msgid "Personal name"
+msgstr "個人名"
+
+msgid "Phone"
+msgstr "電話"
+
+msgid "Phone Number"
+msgstr "電話番号"
+
+msgid "Phone number of ticket owner"
+msgstr "チケットオーナーの電話番号"
+
+msgid "Phone number | ext"
+msgstr "電話番号 | 内線番号"
+
+msgid "Placeholder"
+msgstr "プレースホルダー"
+
+msgid "Please Confirm"
+msgstr "確認してください"
+
+msgid "Please Confirm Email Address Page"
+msgstr "メールアドレスページを確認してください"
+
+msgid "Please Wait!"
+msgstr "しばらくお待ちください..."
+
+msgid "Please change permission of config file (%1$s) to remove write access. e.g <i>chmod 644 %2$s</i>"
+msgstr "設定ファイル (%1$s) の許可を変更して書き込みアクセスを削除してください。例: <i>chmod 644 %2$s</i>"
+
+msgid "Please confirm to continue."
+msgstr "確認して続行してください。"
+
+msgid "Please consider turning off register globals if possible"
+msgstr "可能な場合、register globalsをオフにすることを考慮してください。"
+
+msgid "Please don't cancel or close the browser. Any errors at this stage will be fatal."
+msgstr "キャンセルしたりブラウザを閉じないでください。この段階でのあらゆるエラーは、重大になります。"
+
+msgid "Please enter your username or email"
+msgstr "ユーザー名または電子メールを入力してください"
+
+msgid "Please fill in the form below to open a new ticket."
+msgstr "以下のフォームに記入してください。"
+
+msgid "Please fill out the information below to continue your osTicket installation. All fields are required."
+msgstr "以下に情報を入力してosTicketのインストールを継続してください。すべてのフィールドに入力する必要があります。"
+
+msgid "Please follow the instructions below to give read and write access to the web server user."
+msgstr "以下の手順に従って、Webサーバーユーザーに読み取りと書き込み権限を与えてください。"
+
+msgid "Please make at least {0} selections. {1} checked so far."
+msgstr "少なくても{0}項目選択してください。 現在{1}項目選択されています。"
+
+msgid "Please note that non-base variables depend on the context of use. Visit osTicket Wiki for up to date documentation."
+msgstr "基本変数以外の変数は、使用中のコンテキストに依存することに注意してください。osTicket Wiki で最新のドキュメントをご覧ください。"
+
+msgid "Please note that updates will be reflected system-wide."
+msgstr "更新はシステム全体に反映されることにご注意ください。"
+
+msgid "Please note the error(s), if any, when %1$s seeking help %2$s."
+msgstr "%1$s ヘルプを求める%2$sときには、エラーがある場合、エラーをメモしてください。"
+
+msgid "Please provide your email address and a ticket number."
+msgstr "メールアドレスとチケット番号を入力してください。"
+
+msgid "Please re-enter the text again"
+msgstr "テキストをもう一度入力してください"
+
+msgid "Please refer to %s for more information about changes and/or new features."
+msgstr "変更や新機能の詳細については、 %s を参照してください。"
+
+msgid "Please refer to the %1$s Upgrade Guide %2$s for more information."
+msgstr "詳細は、%1$s アップグレードガイド%2$sを参照してください。"
+
+msgid "Please remove {0} selection(s)."
+msgstr "{0} の選択を解除してください。"
+
+msgid "Please rename config file include/%s to include/ost-config.php to avoid possible conflicts"
+msgstr "競合を防ぐために、設定ファイルinclude/%s の名前をinclude/ost-config.phpに変更してください。"
+
+msgid "Please try again!"
+msgstr "もう一度"
+
+msgid "Please wait... it will take a second!"
+msgstr "しばらくお待ちください…"
+
+msgid "Please wait... while we install your new support ticket system!"
+msgstr "貴社の新しいサポートチケットシステムをインストールしています... お待ちください。"
+
+msgid "Please wait... while we upgrade your osTicket installation!"
+msgstr "osTicketのインストールをアップグレードします。お待ちください。"
+
+msgid "Plugin Name"
+msgstr "プラグイン名"
+
+msgid "Plugins"
+msgstr "プラグイン"
+
+msgid "Plural Name"
+msgstr "複数形の名前"
+
+msgid "Port Number"
+msgstr "ポート番号"
+
+msgid "Port required"
+msgstr "ポートが必要です"
+
+msgid "Post Internal Note"
+msgstr "内部メモを投稿"
+
+msgid "Post Note"
+msgstr "メモの投稿"
+
+msgid "Post Reply"
+msgstr "返信の投稿"
+
+msgid "Post Update"
+msgstr "投稿更新"
+
+msgid "Post a Reply"
+msgstr "返信の投稿"
+
+msgid "Post-Install Setup"
+msgstr "インストール後のセットアップ"
+
+msgid "Post-upgrade"
+msgstr "アップグレード後"
+
+msgid "Poster"
+msgstr "投稿者"
+
+msgid "Powered by"
+msgstr "Powered by"
+
+msgid "Preferences"
+msgstr "設定情報"
+
+msgid "Preferred Language"
+msgstr "優先言語"
+
+msgid "Preferred Locale"
+msgstr "優先ロケール"
+
+msgid "Prefix already in-use"
+msgstr "プリフェックスはすでに使用されています"
+
+msgid "Premade"
+msgstr "予め作成された"
+
+msgid "Premade Replies"
+msgstr "事前作成の返信"
+
+msgid "Prerequisites"
+msgstr "前提条件"
+
+msgid "Preview Task"
+msgstr "タスクのプレビュー"
+
+msgid "Preview Ticket"
+msgstr "チケットのプレビュー"
+
+msgid "Primary Contacts"
+msgstr "担当者"
+
+msgid "Primary Department"
+msgstr "主要部門"
+
+msgid "Primary Language"
+msgstr "主要言語"
+
+msgid "Primary Role"
+msgstr "プライマリロール"
+
+msgid "Primary contacts see all tickets"
+msgstr "プライマリ連絡先は、全てのチケットを参照"
+
+msgid "Print"
+msgstr "印刷"
+
+msgid "Print <b>Internal</b> Notes/Comments"
+msgstr "<b>内部</b>メモ/コメントを印刷"
+
+msgid "Print Notes"
+msgstr "印刷のメモ"
+
+msgid "Priority"
+msgstr "優先順位"
+
+msgid "Priority Level"
+msgstr "優先順位"
+
+msgid "Private"
+msgstr "プライベート"
+
+msgid "Private — Only agents can register users"
+msgstr "プライベート — エージェントのみがユーザーを登録できます"
+
+msgid "Private/Internal"
+msgstr "プライベート/内部"
+
+msgid "Profile"
+msgstr "プロフィール"
+
+msgid "Profile preferences and settings"
+msgstr "プロフィールの設定情報と設定"
+
+msgid "Profile update error."
+msgstr "プロフィール更新エラー"
+
+msgid "Profile updated successfully"
+msgstr "プロフィールが正常に更新されました"
+
+msgid "Prompt"
+msgstr "プロンプト"
+
+msgid "Properties"
+msgstr "プロパティ"
+
+msgid "Public"
+msgstr "パブリック"
+
+msgid "Public URL"
+msgstr "パブリックURL"
+
+msgid "Public — Anyone can register"
+msgstr "パブリック — 誰でも登録可能"
+
+msgid "Published"
+msgstr "公開"
+
+msgid "Purge Logs"
+msgstr "ログのパージ"
+
+msgid "Query argument is required"
+msgstr "クエリー引数が必要です"
+
+msgid "Query returned 0 results."
+msgstr "クエリーが0件の結果を返しました。"
+
+msgid "Query token not found"
+msgstr "クエリートークンが見つかりません"
+
+msgid "QuerySet is read-only"
+msgstr "QuerySetは読み取り専用です"
+
+msgid "Question"
+msgstr "質問"
+
+msgid "Question already exists"
+msgstr "質問がすでに存在します"
+
+msgid "Question required"
+msgstr "質問が必要です"
+
+msgid "Random"
+msgstr "ランダム"
+
+msgid "Raw Email Headers"
+msgstr "生のメールヘッダ"
+
+msgid "Re-enter your username or email"
+msgstr "ユーザー名または電子メールを再入力して下さい"
+
+msgid "Reason for editing the task (optional)"
+msgstr "タスク編集の理由 (オプション)"
+
+msgid "Reassign"
+msgstr "再アサイン"
+
+msgid "Received From: %1$s <%2$s>"
+msgstr "受信 From: %1$s <%2$s>"
+
+msgid "Recipient"
+msgstr "受信者"
+
+msgid "Recipients"
+msgstr "受信者"
+
+msgid "Recommended"
+msgstr "推奨"
+
+msgid "Refer to %1$s Upgrade Guide %2$s for the latest tips"
+msgstr "%1$s アップグレードガイド%2$sで最新のヒントを参照してください。"
+
+msgid "Refer to the %s Installation Guide %s on the wiki for more information."
+msgstr "詳細はwikiで %s インストールガイド %s を参照してください。"
+
+msgid "Refresh"
+msgstr "リフレッシュ"
+
+msgid "Refresh the current page to restore and continue your draft."
+msgstr "ドラフトを復旧し、続行するためにを現在のページをリフレッシュします。"
+
+msgid "Regex compile error: (#%s)"
+msgstr "正規表現コンパイルエラー: (#%s)"
+
+msgid "Register"
+msgstr "登録"
+
+msgid "Register: %s"
+msgstr "登録: %s"
+
+msgid "Registered"
+msgstr "登録済み"
+
+msgid "Registration Method"
+msgstr "登録方法"
+
+msgid "Registration Required"
+msgstr "登録が必要です"
+
+msgid "Regular Expression"
+msgstr "正規表現"
+
+msgid "Reject Ticket"
+msgstr "チケットを拒否"
+
+msgid "Related Resources"
+msgstr "関連リソース"
+
+msgid "Related Tickets"
+msgstr "関連するチケット"
+
+msgid "Relative Time"
+msgstr "相対時間"
+
+msgid "Release (unassign) Ticket"
+msgstr "チケットをリリース (アサイン解除)"
+
+msgid "Release Notes"
+msgstr "リリースノート"
+
+msgid "Relevance"
+msgstr "関連性"
+
+msgid "Reload"
+msgstr "再読み込み"
+
+msgid "Remember to back up your osTicket database"
+msgstr "osTicketデータベースをバックアップしてください"
+
+msgid "Remove"
+msgstr "削除"
+
+msgid "Remove Existing Data?"
+msgstr "既存のデータを削除しますか？"
+
+msgid "Remove all data entered for <u> %s </u>?"
+msgstr "<u>%s</u>に入力されたすべてのデータを削除しますか？"
+
+msgid "Rename file <b>include/settings.php</b> to <b>include/ost-config.php</b> and click continue below."
+msgstr "<b>include/settings.php</b>ファイルを<b>include/ost-config.php</b>に変更して、以下の 「続行」をクリックしてください。"
+
+msgid "Rename the sample file <b>include/ost-sampleconfig.php</b> to <b>ost-config.php</b> and click continue below."
+msgstr "サンプルファイル<b>include/ost-sampleconfig.php</b>を<b>ost-config.php</b>に変更して、以下の 「続行」をクリックしてください。"
+
+msgid "Renew"
+msgstr "更新"
+
+msgid "Reopen"
+msgstr "再オープン"
+
+msgid "Reopen Status"
+msgstr "再開のステータス"
+
+msgid "Reopen Task #%s"
+msgstr "タスク #%sの再オープン"
+
+msgid "Reopened"
+msgstr "再開"
+
+msgid "Reopened by <b>{somebody}</b> {timestamp}"
+msgstr "<b>{somebody}</b> による再オープン {timestamp}"
+
+msgid "Repeats"
+msgstr "繰り返し"
+
+msgid "Reply"
+msgstr "返信"
+
+msgid "Reply Separator Tag"
+msgstr "返信セパレータータグ"
+
+msgid "Reply posted successfully"
+msgstr "正常にメッセージが投稿されました"
+
+msgid "Reply separator is required to strip quoted reply."
+msgstr "引用された返信の削除には、返信セパレーターが必要です"
+
+msgid "Reply-To Email"
+msgstr "返信メールアドレス"
+
+msgid "Reply-To Name"
+msgstr "返信名"
+
+msgid "Report timeframe"
+msgstr "レポート期間"
+
+msgid "Request failed - retry again!"
+msgstr "リクエストが失敗しました - もう一度やり直してください！"
+
+msgid "Require Client Login"
+msgstr "クライアントログインが必要"
+
+msgid "Require email verification on \"Check Ticket Status\" page"
+msgstr "「チケットのステータスを確認」ページでメールの検証が必要"
+
+msgid "Require entry to close a thread"
+msgstr "スレッドをクロースするのに必要な入力"
+
+msgid "Require password change at next login"
+msgstr "次回ログイン時にパスワードの変更が必要"
+
+msgid "Require password change on login"
+msgstr "ログイン時にパスワードの変更が必要"
+
+msgid "Require registration and login to create tickets"
+msgstr "チケットを作成するには、登録とログインが必要です"
+
+msgid "Required"
+msgstr "必須"
+
+msgid "Required for Agents"
+msgstr "エージェントに必須"
+
+msgid "Required for EndUsers"
+msgstr "エンドユーザーに必須"
+
+msgid "Required for mail fetching"
+msgstr "メールの取得に必要"
+
+msgid "Required to close a thread"
+msgstr "スレッドをクローズするのに必要なこと"
+
+msgid "Required to close ticket"
+msgstr "チケットをクローズするのに必要なこと"
+
+msgid "Resend"
+msgstr "再送信"
+
+msgid "Resend Entry"
+msgstr "エントリー再送信"
+
+msgid "Resent"
+msgstr "再送信"
+
+msgid "Reset"
+msgstr "リセット"
+
+msgid "Reset Access"
+msgstr "アクセスリセット"
+
+msgid "Reset Agent Permissions"
+msgstr "エージェント権限リセット"
+
+msgid "Reset Changes"
+msgstr "変更のリセット"
+
+msgid "Reset Permissions"
+msgstr "権限リセット"
+
+msgid "Reset Token Expiration"
+msgstr "リセットトークンの有効期限"
+
+msgid "Reset link used by the password reset feature"
+msgstr "パスワードのリセット機能で使用されるリセットリンク"
+
+msgid "Response"
+msgstr "返信"
+
+msgid "Response Time"
+msgstr "応答時間"
+
+msgid "Response content is required"
+msgstr "返信内容が必要です"
+
+msgid "Response required"
+msgstr "返信が必要です"
+
+msgid "Response text is required"
+msgstr "返信テキストが必要です"
+
+msgid "Response/Reply Template"
+msgstr "返信テンプレート"
+
+msgid "Restore your previous version from backup and try again or %1$s seek help %2$s."
+msgstr "バックアップから前のバージョンを復元してもう一度やり直すか、%1$sテクニカルサポートにお問い合わせください%2$s。"
+
+msgid "Restrict by File Type"
+msgstr "ファイルタイプで制限"
+
+msgid "Retype Password"
+msgstr "パスワードを再度入力"
+
+msgid "Retype admin's password. Must match."
+msgstr "管理者パスワードを再入力してください。一致する必要があります。"
+
+msgid "Role"
+msgstr "ロール"
+
+msgid "Role for primary department is required"
+msgstr "プライマリ部署のロールが必要です"
+
+msgid "Role updated successfully"
+msgstr "ロールが正常に更新されました"
+
+msgid "Roles"
+msgstr "ロール"
+
+msgid "Roles are used to define agents' permissions"
+msgstr "エージェント権限に利用されるロール"
+
+msgid "Rules"
+msgstr "ルール"
+
+msgid "Rules Matching Criteria"
+msgstr "ルールの一致条件"
+
+msgid "Rules are applied based on the criteria."
+msgstr "ルールは基準に基づいて適用されます。"
+
+msgid "SLA"
+msgstr "SLA"
+
+msgid "SLA Plan"
+msgstr "SLAプラン"
+
+msgid "SLA can be overridden on ticket transfer or help topic change"
+msgstr "SLAはチケットの転送またはヘルプトピックの変更で上書きできます"
+
+msgid "SMTP"
+msgstr "SMTP"
+
+msgid "SMTP Settings"
+msgstr "SMTP の設定"
+
+msgid "SQL errors"
+msgstr "SQLエラー"
+
+msgid "SYSTEM"
+msgstr "システム"
+
+msgid "SYSTEM (Auto Assignment)"
+msgstr "システム (自動アサイン)"
+
+msgid "SYSTEM (Canned Reply)"
+msgstr "システム (回答集返信)"
+
+msgid "SYSTEM BAN LIST filter is <b>DISABLED</b>"
+msgstr "システム禁止リストフィルターが<b>無効</b>になっています"
+
+msgid "Sat-Sun"
+msgstr "土日"
+
+msgid "Saturday"
+msgstr "土曜日"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Save Changes"
+msgstr "変更の保存"
+
+msgid "Save and Resend"
+msgstr "保存して再送信"
+
+msgid "Saving"
+msgstr "保存しています"
+
+msgid "Schedules"
+msgstr "スケジュール"
+
+msgid "Schema"
+msgstr "スキーマ"
+
+msgid "Schema Signature"
+msgstr "スキーマの署名"
+
+msgid "Search"
+msgstr "検索"
+
+msgid "Search Results"
+msgstr "検索結果"
+
+msgid "Search by email, phone or name"
+msgstr "メール、電話、または名前で検索"
+
+msgid "Search existing organizations or add a new one."
+msgstr "既存の組織を検索するか新しい組織を追加します。"
+
+msgid "Search existing users or add a new user."
+msgstr "既存のユーザーを検索するか新しいユーザーを追加します。"
+
+msgid "Search existing users."
+msgstr "既存ユーザー検索"
+
+msgid "Search items"
+msgstr "項目検索"
+
+msgid "Search our knowledge base"
+msgstr "ナレッジベース検索"
+
+msgid "Second"
+msgstr "秒"
+
+msgid "Secondary Languages"
+msgstr "セカンダリ言語"
+
+msgid "Section Break"
+msgstr "セクション分割"
+
+msgid "Security Alerts"
+msgstr "セキュリティアラート"
+
+msgid "See all tickets in search results, regardless of access"
+msgstr "アクセス権に関係なく検索結果の全てのチケットを表示"
+
+msgid "Select"
+msgstr "選択"
+
+msgid "Select Action"
+msgstr "アクションを選択してください"
+
+msgid "Select Agent"
+msgstr "エージェント選択"
+
+msgid "Select Contacts"
+msgstr "連絡先の選択"
+
+msgid "Select Day of the Week"
+msgstr "曜日選択"
+
+msgid "Select Default Department"
+msgstr "デフォルトの部門を選択"
+
+msgid "Select Default Email Template Set"
+msgstr "デフォルトのメールテンプレートセットを選択"
+
+msgid "Select Department"
+msgstr "部門の選択"
+
+msgid "Select FAQ Category"
+msgstr "よくある質問のカテゴリを選択してください"
+
+msgid "Select FROM Email"
+msgstr "メールから選択"
+
+msgid "Select Help Topic"
+msgstr "ヘルプトピックを選択してください"
+
+msgid "Select Landing Page"
+msgstr "ランディングページの選択"
+
+msgid "Select Offline Page"
+msgstr "オフラインページの選択"
+
+msgid "Select One"
+msgstr "1つ選択"
+
+msgid "Select Organization"
+msgstr "組織を選択"
+
+msgid "Select Page Type"
+msgstr "ページタイプの選択"
+
+msgid "Select Print Paper Size"
+msgstr "印刷用紙サイズを選択"
+
+msgid "Select Role"
+msgstr "ロール選択"
+
+msgid "Select Source"
+msgstr "ソースの選択"
+
+msgid "Select Storage Backend"
+msgstr "ストレージバックエンドを選択"
+
+msgid "Select Team"
+msgstr "チームを選択"
+
+msgid "Select Thank-You Page"
+msgstr "お問い合わせ完了ページの選択"
+
+msgid "Select User"
+msgstr "ユーザーの選択"
+
+msgid "Select a Channel"
+msgstr "チャネルの選択"
+
+msgid "Select a Default"
+msgstr "デフォルトを選択してください"
+
+msgid "Select a Help Topic"
+msgstr "ヘルプ・トピックを選択してください。"
+
+msgid "Select a Language"
+msgstr "言語選択"
+
+msgid "Select a Team"
+msgstr "チームを選択"
+
+msgid "Select a canned response"
+msgstr "回答集を選択"
+
+msgid "Select a department"
+msgstr "部署を選択"
+
+msgid "Select a valid SLA"
+msgstr "有効なSLAを選択してください"
+
+msgid "Select a valid role"
+msgstr "有効なロールを選択"
+
+msgid "Select a value from the list"
+msgstr "リストから値を選択してください"
+
+msgid "Select an Action"
+msgstr "アクションを選択"
+
+msgid "Select an Agent"
+msgstr "エージェント選択"
+
+msgid "Select an Agent OR a Team"
+msgstr "エージェントまたはチームを選択"
+
+msgid "Select an agent or team from the list"
+msgstr "リストからエージェントまたはチームを選択してください"
+
+msgid "Select from email address"
+msgstr "メールアドレスから選択"
+
+msgid "Select protocol"
+msgstr "プロトコルを選択してください"
+
+msgid "Select recipient(s)"
+msgstr "受信者の選択"
+
+msgid "Selected date is earlier than permitted"
+msgstr "選択された日付は許可された日付より前です"
+
+msgid "Selected date is later than permitted"
+msgstr "選択された日付は許可された日付より後です"
+
+msgid "Selection required"
+msgstr "選択が必要です"
+
+msgid "Send Activation Email"
+msgstr "アクティベーションメールを送信"
+
+msgid "Send Email"
+msgstr "メールを送信"
+
+msgid "Send Message"
+msgstr "メッセージの送信"
+
+msgid "Send Password Reset Email"
+msgstr "パスワードのリセットメールを送信"
+
+msgid "Send a welcome email with login information"
+msgstr "ログイン情報の記載されたようこそメールを送信"
+
+msgid "Send account activation email to %s."
+msgstr "%s にアカウントのアクティベーションメールを送信します。"
+
+msgid "Send an Email"
+msgstr "メール送信"
+
+msgid "Send the agent a password reset email"
+msgstr "エージェントへパスワードリセットメールを送信"
+
+msgid "September"
+msgstr "9月"
+
+msgid "Sequence"
+msgstr "シーケンス"
+
+msgid "Server Information"
+msgstr "サーバー情報"
+
+msgid "Server configuration error"
+msgstr "サーバー設定エラー"
+
+msgid "Service Level Agreement"
+msgstr "サービスレベル合意書"
+
+msgid "Service Level Agreements"
+msgstr "サービスレベル合意書"
+
+msgid "Service Time"
+msgstr "サービス時間"
+
+msgid "Services"
+msgstr "サービス"
+
+msgid "Session timed out due to inactivity"
+msgstr "アクティビティがないためセッションがタイムアウトしました。"
+
+msgid "Set"
+msgstr "設定"
+
+msgid "Set Agent Password"
+msgstr "エージェントパスワード設定"
+
+msgid "Set Department"
+msgstr "部署設定"
+
+msgid "Set Help Topic"
+msgstr "ヘルプトピック設定"
+
+msgid "Set Password"
+msgstr "パスワード設定"
+
+msgid "Set Priority"
+msgstr "優先度設定"
+
+msgid "Set SLA Plan"
+msgstr "SLAプラン設定"
+
+msgid "Set Ticket Status"
+msgstr "チケットステータス設定"
+
+msgid "Setting default timezone is highly recommended"
+msgstr "デフォルトのタイムゾーンを設定することを大いに推奨します"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "Short Answer"
+msgstr "短い回答"
+
+msgid "Short descriptive name."
+msgstr "短い記述的な名前。"
+
+msgid "Show Avatars"
+msgstr "アバター表示"
+
+msgid "Show Avatars on thread view."
+msgstr "スレッドビューでアバター表示"
+
+msgid "Show Images"
+msgstr "画像を表示"
+
+msgid "Show all tickets"
+msgstr "すべてのチケットを表示"
+
+msgid "Show date/time relative to user's timezone"
+msgstr "ユーザーのタームゾーンに相対する日付/時間を表示します"
+
+msgid "Show time selection with date picker"
+msgstr "日付ピッカーを使用して時刻の選択を表示"
+
+msgid "Showing"
+msgstr "表示"
+
+msgid "Sign In"
+msgstr "サインイン"
+
+msgid "Sign Out"
+msgstr "サインアウト"
+
+msgid "Sign-In Page"
+msgstr "サインインページ"
+
+msgid "Sign-in Login Banner"
+msgstr "サインインログインバナー"
+
+msgid "Signature"
+msgstr "署名"
+
+msgid "Signature is made available as a choice, on ticket reply."
+msgstr "署名はチケットの返信で希望に応じて使用できます。"
+
+msgid "Site Pages"
+msgstr "サイトのページ"
+
+msgid "Size"
+msgstr "サイズ"
+
+msgid "Size and maximum uploads setting mainly apply to web tickets."
+msgstr "サイズと最大アップロードの設定は主にWebチケットに適用されます。"
+
+msgid "Small"
+msgstr "小"
+
+msgid "Solution"
+msgstr "解決策"
+
+msgid "Someone else could be working on the same ticket."
+msgstr "他の誰かが同じチケットで作業することができました。"
+
+msgid "Something went wrong"
+msgstr "エラーが発生しました"
+
+msgid "Sort"
+msgstr "ソート"
+
+msgid "Sort Order"
+msgstr "並べ変え"
+
+msgid "Sort the forms on this ticket by click and dragging on them. Use the box below the forms list to add new forms to the ticket."
+msgstr "このチケットのフォームをクリックしてドラッグして並べ替えます。チケットに新しいフォームを追加するには、フォームリストの下のボックスを使用してください。"
+
+msgid "Sorting Mode"
+msgstr "並べ替えモード"
+
+msgid "Source"
+msgstr "ソース"
+
+msgid "Space Used"
+msgstr "使用されたスペース"
+
+msgid "Space for Attachments"
+msgstr "添付ファイルのスペース"
+
+msgid "Staff Control Panel"
+msgstr "スタッフコントロールパネル"
+
+msgid "Stale Tasks"
+msgstr "古いタスク"
+
+msgid "Start Upgrade Now"
+msgstr "アップグレードを今開始"
+
+msgid "Start writing your response here. Use canned responses from the drop-down above"
+msgstr "ここで返事を書き始めます。上のドロップダウンから回答集を使用してください"
+
+msgid "Start writing your update here."
+msgstr "ここで更新の書き込みを開始します。"
+
+msgid "Starts With"
+msgstr "〜で開始"
+
+msgid "Starts at"
+msgstr "開始"
+
+msgid "State"
+msgstr "ステータス"
+
+msgid "State name (e.g. open or closed)"
+msgstr "状態名 (例. open or closed)"
+
+msgid "Statistics"
+msgstr "統計"
+
+msgid "Statistics of tickets organized by department, help topic, and agent."
+msgstr "部門、ヘルプトピック、エージェント別に整理されたチケットの統計。"
+
+msgid "Stats"
+msgstr "統計"
+
+msgid "Status"
+msgstr "ステータス"
+
+msgid "Status Changed"
+msgstr "ステータスが変更されました"
+
+msgid "Status and Settings"
+msgstr "ステータスと設定"
+
+msgid "Status changed to %s"
+msgstr "ステータスを %s へ変更"
+
+msgid "Status label"
+msgstr "ステータスラベル"
+
+msgid "Status selection required"
+msgstr "ステータスの選択が必要です"
+
+msgid "Stay up to date"
+msgstr "最新の状態を保持"
+
+msgid "Still busy... smile #"
+msgstr "まだ忙しいです... 笑 #"
+
+msgid "Stock Templates"
+msgstr "標準テンプレート"
+
+msgid "Store Attachments"
+msgstr "添付ファイルを保管"
+
+msgid "Strip Quoted Reply"
+msgstr "引用された返信の削除"
+
+msgid "Subject"
+msgstr "件名"
+
+msgid "Subject required"
+msgstr "件名が必要です"
+
+msgid "Subject, if any"
+msgstr "件名、もし全て"
+
+msgid "Submit"
+msgstr "送信"
+
+msgid "Submitter of the thread item"
+msgstr "スレッド項目の送信者"
+
+msgid "Submitter: Send receipt confirmation"
+msgstr "送信者: 受領確認を送信"
+
+msgid "Successfully activated %s"
+msgstr "%s が正常にアクティブになりました"
+
+msgid "Successfully added %s"
+msgstr "%s が正常に追加されました"
+
+msgid "Successfully added %s."
+msgstr "%s を正常に追加しました。"
+
+msgid "Successfully changed status of %1$s to %2$s"
+msgstr "%1$s のステータスが %2$s に正常に変更されました"
+
+msgid "Successfully deleted %s."
+msgstr "%s が正常に削除されました。"
+
+msgid "Successfully deleted%s."
+msgstr "%sが削除されました"
+
+msgid "Successfully disabled %s"
+msgstr "%s が正常に無効になりました"
+
+msgid "Successfully enabled %s"
+msgstr "%s が正常に有効になりました"
+
+msgid "Successfully imported %1$d %2$s"
+msgstr "%1$d %2$sが正常にインポートされました"
+
+msgid "Successfully installed %s"
+msgstr "%s が正常にインストールされました"
+
+msgid "Successfully made %s PRIVATE"
+msgstr "%s が正常にプライベートになりました"
+
+msgid "Successfully made %s PUBLIC"
+msgstr "%s が正常にパブリックになりました"
+
+msgid "Successfully managed selected end users"
+msgstr "選択されたエンドユーザーが正常に管理されました"
+
+msgid "Successfully managed selected organizations"
+msgstr "選択された組織が正常に管理されました"
+
+msgid "Successfully published %s"
+msgstr "%s が正常に公開されました"
+
+msgid "Successfully removed %s."
+msgstr "%sが正常に削除されました。"
+
+msgid "Successfully set sorting configuration"
+msgstr "並べ替えの設定が正常に行われました"
+
+msgid "Successfully unpublished %s"
+msgstr "%s が正常に非公開になりました"
+
+msgid "Successfully updated %s"
+msgstr "%s が正常に更新されました"
+
+msgid "Successfully updated %s."
+msgstr "%s を正常に更新しました。"
+
+msgid "Summary of the category."
+msgstr "カテゴリのサマリー。"
+
+msgid "Sunday"
+msgstr "日曜日"
+
+msgid "Support Center"
+msgstr "サポートセンター"
+
+msgid "Support Center Home"
+msgstr "ホーム"
+
+msgid "Support Ticket System"
+msgstr "サポートチケットシステム"
+
+msgid "Support Ticket System Offline"
+msgstr "サポートチケットシステムがオフラインです"
+
+msgid "Support ticket request created"
+msgstr "サポートチケットのリクエストが作成されました"
+
+msgid "Supported Variables"
+msgstr "サポートされる変数"
+
+msgid "Syntax error, malformed JSON"
+msgstr "構文エラー、不正な形式のJSON"
+
+msgid "System"
+msgstr "システム"
+
+msgid "System Alerts"
+msgstr "システムアラート"
+
+msgid "System Default"
+msgstr "システムデフォルト"
+
+msgid "System Default Backdrop"
+msgstr "システム既定の背景"
+
+msgid "System Default Logo"
+msgstr "システムデフォルトロゴ"
+
+msgid "System Emails"
+msgstr "システムメール"
+
+msgid "System Errors"
+msgstr "システムエラー"
+
+msgid "System Languages"
+msgstr "システム言語"
+
+msgid "System Logs"
+msgstr "システムログ"
+
+msgid "System Management Templates"
+msgstr "システム管理テンプレート"
+
+msgid "System Offline"
+msgstr "システムオフライン"
+
+msgid "System Settings"
+msgstr "システム設定"
+
+msgid "System Settings and Preferences"
+msgstr "システム設定と設定情報"
+
+msgid "System admin email is required"
+msgstr "システム管理者のメールアドレスが必要です"
+
+msgid "System ban list is empty."
+msgstr "システム禁止リストが空白です。"
+
+msgid "System default department cannot be private"
+msgstr "システムデフォルトの部門はプライベートにできません"
+
+msgid "System is set to offline mode"
+msgstr "システムがオフラインモードに設定されています"
+
+msgid "System upgrade is pending"
+msgstr "システムアップグレードが保留中です"
+
+msgid "System-wide default ticket settings and options."
+msgstr "システム全体に渡るデフォルトチケット設定とオプション。"
+
+msgid "Table prefix required"
+msgstr "テーブルプリフェックスが必要です"
+
+msgid "Target"
+msgstr "ターゲット"
+
+msgid "Target Channel"
+msgstr "ターゲットチャネル"
+
+msgid "Target required"
+msgstr "ターゲットが必要です"
+
+msgid "Task"
+msgstr "タスク"
+
+msgid "Task #%1$s deleted by %2$s"
+msgstr "タスク #%1$sが%2$sによって削除されました"
+
+msgid "Task #%s"
+msgstr "タスク #%s"
+
+msgid "Task #%s deleted"
+msgstr "タスク#%sが削除されました"
+
+msgid "Task #%s: %s"
+msgstr "タスク #%s: %s"
+
+msgid "Task Assignment Alert"
+msgstr "タスクアサインアラート"
+
+msgid "Task Attachment Settings"
+msgstr "タスク添付設定"
+
+msgid "Task Email Templates"
+msgstr "タスクのメールテンプレート"
+
+msgid "Task Information"
+msgstr "タスク情報"
+
+msgid "Task Number"
+msgstr "タスク番号"
+
+msgid "Task Queue"
+msgstr "タスクキュー"
+
+msgid "Task Settings and Options"
+msgstr "タスク設定とオプション"
+
+msgid "Task Summary"
+msgstr "タスク概要"
+
+msgid "Task Thread"
+msgstr "タスクスレッド"
+
+msgid "Task Transfer Alert"
+msgstr "タスク転送アラート"
+
+msgid "Task Visibility & Assignment"
+msgstr "タスクの可視性＆アサイン"
+
+msgid "Task already in the department"
+msgstr "タスクがすでに部署にあります"
+
+msgid "Task assigned to %s"
+msgstr "タスクが %s へアサインされました"
+
+msgid "Task doesn't have any collaborators."
+msgstr "タスクには協力者がいません。"
+
+msgid "Tasks"
+msgstr "タスク"
+
+msgid "Team"
+msgstr "チーム"
+
+msgid "Team Assigned"
+msgstr "チームをアサイン"
+
+msgid "Team Information"
+msgstr "チーム情報"
+
+msgid "Team Lead"
+msgstr "チームリード"
+
+msgid "Team Members"
+msgstr "チームメンバー"
+
+msgid "Team Name"
+msgstr "チーム名"
+
+msgid "Team does not have members"
+msgstr "チームにはメンバーがいません"
+
+msgid "Team is disabled"
+msgstr "チームが無効です"
+
+msgid "Team name already exists"
+msgstr "チーム名がすでに存在します"
+
+msgid "Team name is required"
+msgstr "チーム名が必要です"
+
+msgid "Teams"
+msgstr "チーム"
+
+msgid "Teams (%d)"
+msgstr "チーム (%d)"
+
+msgid "Template Fetch Error"
+msgstr "テンプレートの取得エラー"
+
+msgid "Template Set"
+msgstr "テンプレートセット"
+
+msgid "Template Set To Clone"
+msgstr "複製するテンプレートセット"
+
+msgid "Template information"
+msgstr "テンプレート情報"
+
+msgid "Template name already exists"
+msgstr "テンプレート名がすでに存在します"
+
+msgid "Template used on ticket response/reply"
+msgstr "チケットの返信に使用されるテンプレート"
+
+msgid "Template used to notify collaborators on task activity."
+msgstr "タスクのアクティビティについて協力者に通知するために使用されるテンプレート"
+
+msgid "Template used to notify collaborators on ticket activity (e.g CC on reply)"
+msgstr "チケットのアクティビティについて協力者に通知するために使用されるテンプレート (例: 返信のCC)"
+
+msgid "Templates"
+msgstr "テンプレート"
+
+msgid "Temporary Password"
+msgstr "一時パスワード"
+
+msgid "Term too short!"
+msgstr "期限が短すぎます!"
+
+msgid "Test Outgoing Email"
+msgstr "電子メールの送信テストを行います。"
+
+msgid "Test email sent successfully to <%s>"
+msgstr "<%s> にテストメールが正常に送信されました"
+
+msgid "Text"
+msgstr "テキスト"
+
+msgid "Text Input"
+msgstr "テキスト入力"
+
+msgid "Text shown in before any input from the user"
+msgstr "ユーザーの入力前に表示されるテキスト"
+
+msgid "Text shown inline with the widget"
+msgstr "ウィジェットでインラインに表示するテキスト"
+
+msgid "Thank You for Choosing osTicket!"
+msgstr "osTicketをお選びいただき、誠にありがとうございます!"
+
+msgid "Thank you for being a loyal osTicket user!"
+msgstr "忠実なosTicketユーザーであるお客様に感謝しております!"
+
+msgid "Thank you for taking the time to upgrade your osTicket intallation!"
+msgstr "osTicketのインストールのアップグレードにお時間をいただき、ありがとうございました!"
+
+msgid "Thank you!"
+msgstr "ありがとうございます。"
+
+msgid "Thank-You Page"
+msgstr "お問い合わせ完了ページ"
+
+msgid "Thanks for registering for an account."
+msgstr "アカウントのご登録ありがとうございました。"
+
+msgid "The \"file_uploads\" directive is disabled in php.ini"
+msgstr "\"file_uploads\"ディレクティブはphp.iniで無効になっています"
+
+msgid "The %s task reports there is work to do"
+msgstr "%s タスクが行う作業があることを報告しています"
+
+msgid "The GD extension is required"
+msgstr "GD拡張モジュールが必要です"
+
+msgid "The MySQL user must have full rights to the database."
+msgstr "MySQLユーザーはデータベースへのすべての権限を持っている必要があります。"
+
+msgid "The URL of your helpdesk, its name, and the default system email address"
+msgstr "貴社のヘルプデスクのURL、ヘルプデスクの名前とデフォルトのシステムメールアドレス"
+
+msgid "The installer will guide you every step of the way in the installation process. You're minutes away from your awesome customer support system!"
+msgstr "インストーラーは、インストール処理の各手順を案内します。貴社のすばらしいカスタマーサポートシステムが間もなく完備します!"
+
+msgid "The issue summary must be a field that supports user input, such as short answer"
+msgstr "問題のサマリーは、短い答えなど、ユーザーの入力をサポートするフィールドでなければなりません。"
+
+msgid "The lock you hold on this ticket will expire soon. Would you like to renew the lock?"
+msgstr "このチケットを保持するロックがまもなく期限切れになります。あなたがロックを更新しますか？"
+
+msgid "The name of your support system e.g [Company Name] Support"
+msgstr "お客様のサポートシステム名（例：[会社名] サポート"
+
+msgid "The order of thread entries"
+msgstr "スレッドエントリーのオーダー"
+
+msgid "The originator of this extension cannot be verified"
+msgstr "この拡張機能の発行者は検証できません"
+
+msgid "The search did not match any FAQs."
+msgstr "検索がよくある質問に何も一致しませんでした。"
+
+msgid "The upgrade wizard will guide you every step of the way in the upgrade process. While we try to ensure that the upgrade process is straightforward and painless, we can't guarantee it will be the case for every user."
+msgstr "アップグレードウィザードは、アップグレード処理の各手順を案内します。当社は、アップグレード処理が簡単に行えるようにしておりますが、すべてのユーザーにとってそうであることを保証することはできかねます。"
+
+msgid "The upgrade wizard will now attempt to upgrade your database and core settings!"
+msgstr "アップグレードウィザードは、データベースとコア設定のアップグレードを今実行します。"
+
+msgid "The upgrader does NOT support upgrading from the current patch [%s]!"
+msgstr "アップグレーダーは現行のパッチ [%s] からのアップグレードをサポートしません!"
+
+msgid "The upgrader does NOT support upgrading from the current vesion!"
+msgstr "アップグレーダーは現行バージョンからのアップグレードをサポートしません!"
+
+msgid "Their Signature"
+msgstr "彼らの署名"
+
+msgid "There are no tasks matching your criteria."
+msgstr "あなたの条件に一致するタスクがありません。"
+
+msgid "These attachments are always available, regardless of the language in which the article is rendered"
+msgstr "これらの添付は記載記事の言語に関わらずいつでも利用可能です。"
+
+msgid "These attachments are only available when article is rendered in one of the following languages."
+msgstr "これらの添付は、記事が利用言語の一つで記載された時のみ利用可能です。"
+
+msgid "These items are necessary in order to install and use osTicket."
+msgstr "これらの事項は、osTicketのインストールし使用するために必要です。"
+
+msgid "These items are necessary in order to run the latest version of osTicket."
+msgstr "これらの事項は、osTicketの最新バージョンを実行するために必要です。"
+
+msgid "Third"
+msgstr "3日"
+
+msgid "This Month"
+msgstr "今月"
+
+msgid "This Week"
+msgstr "今週"
+
+msgid "This can be selected when replying to a thread"
+msgstr "これは、スレッドに返信するときに選択できます"
+
+msgid "This category does not have any FAQs."
+msgstr "このカテゴリには、よくある質問はありません。"
+
+msgid "This content is translatable"
+msgstr "このコンテンツは翻訳可能です"
+
+msgid "This could be connection issues related to the mail server. Next delayed login attempt in aprox. %d minutes"
+msgstr "これは、メールサーバーに関係する接続の問題である可能性があります。次のログインが約%d分後に試行されます"
+
+msgid "This department is for internal use"
+msgstr "この部署は内部利用です"
+
+msgid "This field can be disabled which will remove it from the form for new entries, but will preserve the data on all current entries."
+msgstr "新規エントリー用のフォームから削除するためにこのフィールドを無効にできますが、現在の全てのデータは保存されます。"
+
+msgid "This help desk is for use by authorized users only"
+msgstr "このヘルプデスクは承認されたユーザーのみが使用できます"
+
+msgid "This is a required field"
+msgstr "これは必須フィールドです"
+
+msgid "This organization doesn't have any users yet"
+msgstr "この組織には、まだユーザーがいません"
+
+msgid "This osTicket version is no longer supported. Please consider upgrading"
+msgstr "このosTicketバージョンはすでにサポートされていません。アップグレードをご検討ください"
+
+msgid "This task"
+msgstr "このタスク"
+
+msgid "This ticket"
+msgstr "このチケット"
+
+msgid "This type of file is not allowed"
+msgstr "このファイルタイプが許可されていません"
+
+msgid "This will sign you in to view your ticket."
+msgstr "これによりサインインしてチケットを表示できます。"
+
+msgid "Thread (%d)"
+msgstr "スレッド (%d)"
+
+msgid "Thread + Internal Notes"
+msgstr "スレッド + 内部メモ"
+
+msgid "Thread Count"
+msgstr "スレッド数"
+
+msgid "Thread Entry"
+msgstr "スレッドエントリー"
+
+msgid "Thread Entry expansions"
+msgstr "スレッドの入力拡張"
+
+msgid "Thread View Order"
+msgstr "スレッド表示オーダー"
+
+msgid "Thread doesn't have any collaborators."
+msgstr "スレッドには協力者はいません。"
+
+msgid "Ticket"
+msgstr "チケット"
+
+msgid "Ticket #"
+msgstr "チケット番号"
+
+msgid "Ticket #%1$s deleted by %2$s"
+msgstr "チケット #%1$sが%2$sによって削除されました"
+
+msgid "Ticket #%1$s: %2$s"
+msgstr "チケット #%1$s: %2$s"
+
+msgid "Ticket #%s"
+msgstr "チケット #%s"
+
+msgid "Ticket #%s deleted"
+msgstr "チケット#%s が削除されました"
+
+msgid "Ticket #%s: %s"
+msgstr "チケット #%s: %s"
+
+msgid "Ticket Activity"
+msgstr "チケットのアクティビティ"
+
+msgid "Ticket Agent Email Templates"
+msgstr "チケットのエージェントのメールテンプレート"
+
+msgid "Ticket Assigned to %s"
+msgstr "%s にチケットがアサインされました"
+
+msgid "Ticket Assignment"
+msgstr "チケットアサイン"
+
+msgid "Ticket Assignment Alert"
+msgstr "チケットアサインアラート"
+
+msgid "Ticket Attachment Settings"
+msgstr "チケット添付設定"
+
+msgid "Ticket Data"
+msgstr "チケットデータ"
+
+msgid "Ticket End-User Email Templates"
+msgstr "チケットのエンドユーザーのメールテンプレート"
+
+msgid "Ticket Filter"
+msgstr "チケットフィルター"
+
+msgid "Ticket Filters"
+msgstr "チケットフィルター"
+
+msgid "Ticket ID"
+msgstr "チケット ID"
+
+msgid "Ticket Information"
+msgstr "チケット情報"
+
+msgid "Ticket Information and Options"
+msgstr "チケット情報とオプション"
+
+msgid "Ticket Marked Overdue"
+msgstr "期限切れのチケット"
+
+msgid "Ticket Notice"
+msgstr "チケットの通知"
+
+msgid "Ticket Number"
+msgstr "チケット番号"
+
+msgid "Ticket Number Format"
+msgstr "チケット番号フォーマット"
+
+msgid "Ticket Overdue Alerts"
+msgstr "チケットの期限切れアラート"
+
+msgid "Ticket Owner"
+msgstr "チケット所有者"
+
+msgid "Ticket Print Options"
+msgstr "チケットの印刷オプション"
+
+msgid "Ticket Queue"
+msgstr "チケットキュー"
+
+msgid "Ticket Settings and Options"
+msgstr "チケット設定とオプション"
+
+msgid "Ticket Sharing"
+msgstr "チケット共有"
+
+msgid "Ticket Source"
+msgstr "チケットのソース"
+
+msgid "Ticket State"
+msgstr "チケットのステータス"
+
+msgid "Ticket Status"
+msgstr "チケットのステータス"
+
+msgid "Ticket Submitter"
+msgstr "チケット送信者"
+
+msgid "Ticket Summary"
+msgstr "チケットサマリー"
+
+msgid "Ticket Thread"
+msgstr "チケットスレッド"
+
+msgid "Ticket Thread (%d)"
+msgstr "チケットスレッド (%d)"
+
+msgid "Ticket Thread expansions"
+msgstr "チケットスレッド拡張"
+
+msgid "Ticket Transfer Alert"
+msgstr "チケット転送アラート"
+
+msgid "Ticket Updated"
+msgstr "チケットが更新されました"
+
+msgid "Ticket Variables"
+msgstr "チケット変数"
+
+msgid "Ticket already set to %s status"
+msgstr "チケットはすでに %s ステータスに設定されました"
+
+msgid "Ticket claimed by %s"
+msgstr "%s が要求したチケット"
+
+msgid "Ticket created successfully"
+msgstr "チケットが正常に作成されました"
+
+msgid "Ticket denied"
+msgstr "チケットが拒否されました"
+
+msgid "Ticket denied - %s"
+msgstr "チケットが拒否されました - %s"
+
+msgid "Ticket doesn't have any collaborators."
+msgstr "チケットに協力者がいません。"
+
+msgid "Ticket flagged as overdue by %s"
+msgstr "%s によりチケットが期限切れとしてフラグを付けられています"
+
+msgid "Ticket is already assigned to %s"
+msgstr "チケットはすでに %s にアサインされました"
+
+msgid "Ticket is assigned to %s"
+msgstr "%s にチケットがアサインされました"
+
+msgid "Ticket is locked by %s"
+msgstr "チケットは %s によってロックされています"
+
+msgid "Ticket is not assigned!"
+msgstr "チケットが割り当てられていません!"
+
+msgid "Ticket is now assigned to you!"
+msgstr "チケットがあなたにアサインされました!"
+
+msgid "Ticket ownership changed to %s"
+msgstr "チケットオーナーが %s へ変更されました"
+
+msgid "Ticket rejected (%s) (unregistered client)"
+msgstr "チケットが拒否されました (%s) (未登録クライアント)"
+
+msgid "Ticket rejected (%s) by filter \"%s\""
+msgstr "チケットが拒否されました (%s) フィルター \"%s\" が拒否"
+
+msgid "Ticket updated successfully"
+msgstr "チケットが正常に更新されました"
+
+msgid "Ticket variables are only supported in thank-you pages."
+msgstr "チケット変数は、お問い合わせ完了ページでのみサポートされています。"
+
+msgid "Ticket will be reopened on message post"
+msgstr "チケットはメッセージの投稿で再開されます"
+
+msgid "Tickets"
+msgstr "チケット"
+
+msgid "Tickets (%d)"
+msgstr "チケット (%d)"
+
+msgid "Tickets <b>(%d)</b>"
+msgstr "チケット<b>(%d)</b>"
+
+msgid "Tickets are marked overdue on grace period violation."
+msgstr "チケットは、猶予期間を超えたため期限切れとなりました。"
+
+msgid "Tickets page refresh rate in minutes."
+msgstr "数分のチケットページのリフレッシュレート"
+
+msgid "Time"
+msgstr "時間"
+
+msgid "Time Format"
+msgstr "時刻のフォーマット"
+
+msgid "Time Zone"
+msgstr "タイムゾーン"
+
+msgid "Time format is required"
+msgstr "時刻のフォーマットが必要です"
+
+msgid "Time is based on your time zone"
+msgstr "時刻はタイムゾーンに基づいています"
+
+msgid "Time of last update"
+msgstr "最終更新時刻"
+
+msgid "Timeout"
+msgstr "タイムアウト"
+
+msgid "Timezone"
+msgstr "タイムゾーン"
+
+msgid "Timezone Aware"
+msgstr "タイムゾーン認識"
+
+msgid "Title"
+msgstr "タイトル"
+
+msgid "Title already exists"
+msgstr "タイトルがすでに存在します"
+
+msgid "Title is required"
+msgstr "タイトルが必要です"
+
+msgid "Title is too short. 3 chars minimum"
+msgstr "タイトルが短すぎます。少なくとも3文字必要です"
+
+msgid "Title required"
+msgstr "タイトルが必要です"
+
+msgid "To"
+msgstr "宛先"
+
+msgid "To add a plugin into the system, download and place the plugin into the <code>include/plugins</code> folder. Once in the plugin is in the <code>plugins/</code> folder, it will be shown in the list below."
+msgstr "システムにプラグインを追加するには、プラグインをダウンロードして<code>include/plugins</code>フォルダーに配置してください。プラグインが <code>plugins/</code>フォルダーに配置されると、以下のリストに表示されます。"
+
+msgid "To avoid possible conflicts, please take a minute to rename configuration file as shown below."
+msgstr "競合が起きるのを防ぐために、以下に表示されるように設定ファイルの名前を変更してください。"
+
+msgid "To best assist you, we request that you be specific and detailed"
+msgstr "最善な支援をお届けするために、具体的に詳細をご記入ください"
+
+msgid "To better serve you, we encourage our clients to register for an account and verify the email address we have on record."
+msgstr "当社がお客様により良いサービスをお届けするために、アカウントに登録して、記録されているメールアドレスを確認することを奨励しています。"
+
+msgid "To edit or add new pages go to %s Manage &gt; Site Pages %s"
+msgstr "ページを編集または新しいページを追加するには、 %s 管理 &gt; サイトページ %s に移動してください"
+
+msgid "To import items with properties, use the Upload tab."
+msgstr "プロパティ項目をインポートするのにアップロードタブを使用します。"
+
+msgid "To import more other fields, use the Upload tab."
+msgstr "その他のフィールドをインポートするには、アップロードタブを使用してください。"
+
+msgid "Today"
+msgstr "本日"
+
+msgid "Toggle"
+msgstr "切り替え"
+
+msgid "Toggle Opacity"
+msgstr "不透明度トグル"
+
+msgid "Top-Level Department"
+msgstr "トップレベル部署"
+
+msgid "Top-Level Topic"
+msgstr "トップレベルトピック"
+
+msgid "Topic"
+msgstr "トピック"
+
+msgid "Topic already exists"
+msgstr "トピックがすでに存在します"
+
+msgid "Topic is too short. Five characters minimum"
+msgstr "タイトルが短すぎます。少なくとも5文字必要です"
+
+msgid "Topics"
+msgstr "トピック"
+
+msgid "Transfer"
+msgstr "転送"
+
+msgid "Transfer Tasks"
+msgstr "タスク転送"
+
+msgid "Transient"
+msgstr "一時的"
+
+msgid "Translate"
+msgstr "翻訳"
+
+msgid "Trying to remove end users from an unknown organization"
+msgstr "不明な組織からエンドユーザーの削除を試行しています"
+
+msgid "Type"
+msgstr "タイプ"
+
+msgid "Type is required"
+msgstr "タイプが必要です"
+
+msgid "Type of recent activity"
+msgstr "最近の活動のタイプ"
+
+msgid "Typeahead"
+msgstr "Typeahead"
+
+msgid "Typeahead will work better for large lists"
+msgstr "Typeaheadは大きなリストでより良く機能します"
+
+msgid "URL not supported"
+msgstr "URLがサポートされていません"
+
+msgid "Unable to %1$s %2$s"
+msgstr "%1$s %2$sができません"
+
+msgid "Unable to activate %s"
+msgstr "%s をアクティブにできません"
+
+msgid "Unable to add %s."
+msgstr "%s を追加できません。"
+
+msgid "Unable to add %s. Correct error(s) below and try again."
+msgstr "%s を追加できません。以下のエラーを修正して、もう一度やり直してください。"
+
+msgid "Unable to add the email to banlist"
+msgstr "禁止リストにメールを追加できません"
+
+msgid "Unable to add user to organization."
+msgstr "ユーザーを組織に追加できません。"
+
+msgid "Unable to assign %s"
+msgstr "%s へのアサインができません"
+
+msgid "Unable to assign task"
+msgstr "タスクのアサインができません"
+
+msgid "Unable to assign ticket"
+msgstr "チケットへアサインできません"
+
+msgid "Unable to change status for %s"
+msgstr "%s のステータスを変更できません"
+
+msgid "Unable to change status of %1$s"
+msgstr "%1$sのステータス変更ができません"
+
+msgid "Unable to change status of the task"
+msgstr "タスクのステータスの変更ができません"
+
+msgid "Unable to claim task"
+msgstr "タスクの請求ができません"
+
+msgid "Unable to claim ticket"
+msgstr "チケットの請求ができません"
+
+msgid "Unable to commit %s. Check validation errors"
+msgstr "%s をコミットできません。検証エラーを調べてください"
+
+msgid "Unable to connect to MySQL server: %s"
+msgstr "MySQLサーバーに接続できません: %s"
+
+msgid "Unable to create %s."
+msgstr "%s を作成できません。"
+
+msgid "Unable to create a ticket."
+msgstr "チケット作成の無効化"
+
+msgid "Unable to create admin user (#6)"
+msgstr "管理者ユーザーを作成できません (#6)"
+
+msgid "Unable to create config settings"
+msgstr "コンフィグ設定を作成できません"
+
+msgid "Unable to create local account. See messages below"
+msgstr "ローカル アカウントを作成できません。以下のメッセージを参照してください"
+
+msgid "Unable to create new account."
+msgstr "新しいアカウントを作成できません"
+
+msgid "Unable to create organization."
+msgstr "組織を作成できません。"
+
+msgid "Unable to create the database."
+msgstr "データベースを作成できません。"
+
+msgid "Unable to create the ticket."
+msgstr "チケットを作成できません。"
+
+msgid "Unable to delete %s."
+msgstr "%s を移動できません。"
+
+msgid "Unable to delete %s. They may be in use."
+msgstr "%s を削除できません。彼らは利用されています。"
+
+msgid "Unable to delete organization"
+msgstr "組織を削除できません"
+
+msgid "Unable to delete task"
+msgstr "タスクの削除ができません"
+
+msgid "Unable to disable %s"
+msgstr "%s を無効にできません"
+
+msgid "Unable to email via SMTP"
+msgstr "SMTP経由で電子メールを送ることができません"
+
+msgid "Unable to enable %s"
+msgstr "%s を有効にできません"
+
+msgid "Unable to fetch \"%1$s\" template - id #%d"
+msgstr "\"%1$s\" テンプレートを取得できません - ID #%d"
+
+msgid "Unable to find user in directory"
+msgstr "ユーザーがディレクトリに見つかりません"
+
+msgid "Unable to import (%s): %s"
+msgstr "インポート無効 (%s): %s"
+
+msgid "Unable to import item: %s"
+msgstr "アイテムをインポートできません: %s"
+
+msgid "Unable to import user: %s"
+msgstr "ユーザーをインポートできません - %s"
+
+msgid "Unable to load config info from DB."
+msgstr "DBから設定情報を読み込めません。"
+
+msgid "Unable to lock the ticket."
+msgstr "チケットをロックできません。"
+
+msgid "Unable to make %s PRIVATE"
+msgstr "%s をプライベートにできません"
+
+msgid "Unable to make %s PUBLIC."
+msgstr "%s をパブリックにできません。"
+
+msgid "Unable to make %s private. Possibly already private!"
+msgstr "%s をプライベートにできません!　すでにプライベートになっている可能性があります!"
+
+msgid "Unable to manage any of the selected end users"
+msgstr "選択されたエンドユーザーの管理の無効化"
+
+msgid "Unable to manage any of the selected organizations"
+msgstr "選択された組織の管理を無効化"
+
+msgid "Unable to open config file for writing. Permission denied! (#3)"
+msgstr "書き込みに設定ファイルを開けません。許可が拒否されました! (#3)"
+
+msgid "Unable to parse submitted csv: "
+msgstr "送信されたCSVを解析できません: "
+
+msgid "Unable to parse submitted items"
+msgstr "送信された項目を解析できません"
+
+msgid "Unable to post internal note - missing or invalid data."
+msgstr "内部メモが投稿できません - データがないか無効です。"
+
+msgid "Unable to post the message."
+msgstr "メッセージ投稿が無効です。"
+
+msgid "Unable to post the note - missing or invalid data."
+msgstr "ノートの投稿ができません - データがないか無効です。"
+
+msgid "Unable to post the note."
+msgstr "ノート投稿が無効です。"
+
+msgid "Unable to post the reply - missing or invalid data."
+msgstr "返信の投稿ができません - データがないか無効です。"
+
+msgid "Unable to post the reply."
+msgstr "返信投稿が無効です。"
+
+msgid "Unable to publish %s. Try editing it."
+msgstr "%s を公開できません。編集してみてください。"
+
+msgid "Unable to read config file. Permission denied! (#2)"
+msgstr "設定ファイルを読み込めません。許可が拒否されました! (#2)"
+
+msgid "Unable to read request body"
+msgstr "リクエストの本文を読み込めません"
+
+msgid "Unable to register account. See messages below"
+msgstr "アカウントを登録することができません。以下のメッセージを参照してください"
+
+msgid "Unable to remove %s"
+msgstr "%s を削除できません"
+
+msgid "Unable to reset password"
+msgstr "パスワードをリセットできません"
+
+msgid "Unable to reset password. Contact your administrator"
+msgstr "パスワードをリセットできません。管理者にお問い合わせください。"
+
+msgid "Unable to retrieve password reset email template"
+msgstr "パスワードのリセットメールテンプレートを取得できません"
+
+msgid "Unable to save draft."
+msgstr "ドラフトが保存できません。"
+
+msgid "Unable to save file"
+msgstr "ファイルを保存できません"
+
+msgid "Unable to select the database"
+msgstr "データベースを選択できません"
+
+msgid "Unable to send reset email."
+msgstr "リセットメールが送れません"
+
+msgid "Unable to set sorting mode"
+msgstr "並べ替えモードを設定できません"
+
+msgid "Unable to transfer %s"
+msgstr "%s への転送ができません"
+
+msgid "Unable to transfer task"
+msgstr "タスクの転送ができません"
+
+msgid "Unable to transfer ticket"
+msgstr "チケットを転送できません"
+
+msgid "Unable to unpublish %s. Try editing it."
+msgstr "%s を非公開にできません。編集してみてください。"
+
+msgid "Unable to update %s."
+msgstr "%s を更新できません。"
+
+msgid "Unable to update %s. Correct error(s) below and try again."
+msgstr "%s を更新できません。以下のエラーを修正して、もう一度やり直してください。"
+
+msgid "Unable to update account."
+msgstr "アカウントを更新できません。"
+
+msgid "Unable to update settings."
+msgstr "設定を更新できません。"
+
+msgid "Unable to update user account information"
+msgstr "ユーザーアカウントを更新できません"
+
+msgid "Unable to upload backdrop image: %s"
+msgstr "背景画像をアップロードできません: %s"
+
+msgid "Unable to upload logo image: %s"
+msgstr "ロゴ画像をアップロードできません: %s"
+
+msgid "Unable to validate rules as entered"
+msgstr "入力したようにルールを検証できません"
+
+msgid "Unable to write to config file. Permission denied! (#5)"
+msgstr "設定ファイルに書き込めません。許可が拒否されました! (#5)"
+
+msgid "Unassigned"
+msgstr "アサインされていない"
+
+msgid "Unban Email <%s>"
+msgstr "メールアドレス <%s> の禁止解除"
+
+msgid "Unchanged"
+msgstr "変更されていない"
+
+msgid "Underflow or the modes mismatch"
+msgstr "アンダーフローまたはモードの不一致"
+
+msgid "Unexpected control character found"
+msgstr "予期されないコントロール文字が見つかりました"
+
+msgid "Unexpected or invalid data received"
+msgstr "予期されないまたは無効なデータを受信しました"
+
+msgid "Unformatted"
+msgstr "フォーマットなし"
+
+msgid "United States"
+msgstr "米国"
+
+msgid "Unknown"
+msgstr "不明"
+
+msgid "Unknown JSON parsing error"
+msgstr "不明なJSON解析エラー"
+
+msgid "Unknown action"
+msgstr "不明なアクション"
+
+msgid "Unknown assignee"
+msgstr "不明なアサイン先"
+
+msgid "Unknown department"
+msgstr "不明な部署"
+
+msgid "Unknown error"
+msgstr "不明なエラー"
+
+msgid "Unknown object for \"%s\" tag"
+msgstr "\"%s\" タグの不明なオブジェクト"
+
+msgid "Unknown or invalid"
+msgstr "不明または無効"
+
+msgid "Unknown or invalid FAQ category"
+msgstr "不明なまたは無効なよくある質問カテゴリ"
+
+msgid "Unknown or invalid file"
+msgstr "不明なまたは無効なファイルです"
+
+msgid "Unknown or invalid flag"
+msgstr "不明なまたは無効なフラグ"
+
+msgid "Unknown or invalid flag format"
+msgstr "不明なまたは無効なフラグフォーマット"
+
+msgid "Unknown or invalid input"
+msgstr "不明なまたは無効な入力です"
+
+msgid "Unknown or invalid state"
+msgstr "不明なまたは無効な状況"
+
+msgid "Unknown or invalid target"
+msgstr "不明なまたは無効なターゲットです"
+
+msgid "Unknown or invalid ticket ID."
+msgstr "不明なまたは無効なチケット ID です。"
+
+msgid "Unknown organization selected"
+msgstr "不明な組織が選択されました"
+
+msgid "Unknown status"
+msgstr "不明なステータス"
+
+msgid "Unknown system email"
+msgstr "不明なシステムメール"
+
+msgid "Unknown user"
+msgstr "不明なユーザー"
+
+msgid "Unknown user selected"
+msgstr "不明なユーザーが選択されました"
+
+msgid "Unlock"
+msgstr "解除"
+
+msgid "Unsupported data format"
+msgstr "サポートされないデータフォーマット"
+
+msgid "Until"
+msgstr "まで"
+
+msgid "Up to date"
+msgstr "最新"
+
+msgid "Update"
+msgstr "更新"
+
+msgid "Update %s"
+msgstr "更新 %s"
+
+msgid "Update API Key"
+msgstr "APIキーの更新"
+
+msgid "Update Ban Rule"
+msgstr "禁止ルールの更新"
+
+msgid "Update Canned Response"
+msgstr "回答集の更新"
+
+msgid "Update Category"
+msgstr "カテゴリの更新"
+
+msgid "Update Department"
+msgstr "部門の更新"
+
+msgid "Update Email Address"
+msgstr "メールアドレス更新"
+
+msgid "Update FAQ"
+msgstr "よくある質問を更新"
+
+msgid "Update Filter"
+msgstr "フィルターを更新"
+
+msgid "Update Help Topic"
+msgstr "ヘルプ トピックの更新"
+
+msgid "Update Organization"
+msgstr "組織を更新"
+
+msgid "Update Page"
+msgstr "ページの更新"
+
+msgid "Update Role"
+msgstr "ロール更新"
+
+msgid "Update SLA Plan"
+msgstr "SLAプランの更新"
+
+msgid "Update Team"
+msgstr "チームの更新"
+
+msgid "Update Template"
+msgstr "テンプレートの更新"
+
+msgid "Update Ticket #%s"
+msgstr "チケットの更新 #%s"
+
+msgid "Update User"
+msgstr "ユーザーの更新"
+
+msgid "Update custom list"
+msgstr "カスタムリストの更新"
+
+msgid "Update form section"
+msgstr "フォームセクション更新"
+
+msgid "Update posted successfully"
+msgstr "更新が正常に投稿されました"
+
+msgid "Updated"
+msgstr "更新しました"
+
+msgid "Updated %s"
+msgstr "%s を更新しました"
+
+msgid "Updated by <b>{somebody}</b> {timestamp} — %s"
+msgstr "<b>{somebody}</b> により更新されました {timestamp} — %s"
+
+msgid "Upgrade"
+msgstr "アップグレード"
+
+msgid "Upgrade Aborted!"
+msgstr "アップグレードが中断されました!"
+
+msgid "Upgrade Completed!"
+msgstr "アップグレードが完了しました!"
+
+msgid "Upgrade Failed: Invalid or wrong hash [%s]"
+msgstr "アップグレードに失敗: 無効または謝ったハッシュ [%s]"
+
+msgid "Upgrade Now"
+msgstr "今アップグレード!"
+
+msgid "Upgrade Tips"
+msgstr "アップグレードのヒント"
+
+msgid "Upgrade aborted due to errors. Any errors at this stage are fatal."
+msgstr "エラーのためアップグレードが中断されました。この段階でのあらゆるエラーは重大です。"
+
+msgid "Upgrade osTicket to %s"
+msgstr "osTicketを %s にアップグレード"
+
+msgid "Upgrade to %s"
+msgstr "%s にアップグレード"
+
+msgid "Upgraded to %s ... post-upgrade checks!"
+msgstr "%s にアップグレードしました ...アップグレード後のチェック!"
+
+msgid "Upgrader"
+msgstr "アップグレーダー"
+
+msgid "Upgrader - %s (task pending)."
+msgstr "アップグレーダー - %s (タスク保留)"
+
+msgid "Upgrader - %s applied"
+msgstr "アップグレーダー - %s が適用されました"
+
+msgid "Upgrader - %s cleanup"
+msgstr "アップグレーダー - %s クリーンアップ"
+
+msgid "Upgrader Error"
+msgstr "アップグレーダーエラー"
+
+msgid "Upload"
+msgstr "アップロード"
+
+msgid "Upload a new backdrop"
+msgstr "新しい背景のアップロード"
+
+msgid "Upload a new logo"
+msgstr "新しいロゴのアップロード"
+
+msgid "Uploading ..."
+msgstr "アップロード中..."
+
+msgid "Use Browser Preference"
+msgstr "ブラウザの環境設定を使用"
+
+msgid "Use Default System Email (above)"
+msgstr "デフォルトのシステムメールアドレス (上記) を使用"
+
+msgid "Use Language Preference"
+msgstr "言語設定の使用"
+
+msgid "Use Reply-To Email"
+msgstr "Reply-Toを利用"
+
+msgid "Use a custom backdrop"
+msgstr "カスタム背景の使用"
+
+msgid "Use a custom logo"
+msgstr "カスタムロゴを使用"
+
+msgid "Use any available backend"
+msgstr "使用可能なバックエンドを使用"
+
+msgid "Use the columns shown in the table below. To add more fields, visit the Admin Panel -&gt; Manage -&gt; Forms -&gt; %s page to edit the available fields.  Only fields with `variable` defined can be imported."
+msgstr "以下のテーブルに示す列を使用します。さらにフィールドを追加するには、管理者パネル -&gt; 管理 -&gt; フォーム -&gt; %s ページに移動して使用可能なフィールドを編集してください。`変数` が定義されたフィールドのみインポートできます。"
+
+msgid "Use the columns shown in the table below. To add more properties, use the Properties tab.  Only properties with `variable` defined can be imported."
+msgstr "次の表に示す列を使用してください。さらにプロパティを追加するには、プロパティタブを使用します。"
+
+msgid "Use the following form to test whether your <strong>Outgoing Email</strong> settings are properly established."
+msgstr "次のフォームを使用して<strong>送信メール</strong>設定が正しく確立されたかテストしてください。"
+
+msgid "Use the forms below to create or update the information we have on file for your account"
+msgstr "以下のフォームを使用して、アカウントに記録されている情報を作成または更新してください"
+
+msgid "Use the forms below to update the information we have on file for your account"
+msgstr "以下のフォームを使用して、アカウントに記録されている情報を更新してください"
+
+msgid "Used for HTML email processing"
+msgstr "HTMLメールの処理に使用"
+
+msgid "Used for email fetching"
+msgstr "メールの取得に使用"
+
+msgid "Used for image manipulation and PDF printing"
+msgstr "画像の操作とPDF印刷に使用"
+
+msgid "Used to detect file types for uploads"
+msgstr "使用可能なアップロードファイル形式"
+
+msgid "User"
+msgstr "ユーザー"
+
+msgid "User Account Login"
+msgstr "ユーザーアカウントログイン"
+
+msgid "User Data"
+msgstr "ユーザーデータ"
+
+msgid "User Directory"
+msgstr "ユーザーディレクトリ"
+
+msgid "User Excessive Logins"
+msgstr "ユーザーの過剰ログイン"
+
+msgid "User Information"
+msgstr "ユーザー情報"
+
+msgid "User Information Fields"
+msgstr "ユーザー情報フィールド"
+
+msgid "User Not Found"
+msgstr "ユーザーが見つかりません"
+
+msgid "User Preferences"
+msgstr "ユーザーの設定情報"
+
+msgid "User Session Timeout"
+msgstr "ユーザーセッションのタイムアウト"
+
+msgid "User Settings and Options"
+msgstr "ユーザー設定とオプション"
+
+msgid "User already belongs to this organization!"
+msgstr "ユーザーはすでにこの組織に属しています！"
+
+msgid "User already registered"
+msgstr "ユーザーはすでに登録されています"
+
+msgid "User cannot change password"
+msgstr "ユーザーはパスワードを変更できません"
+
+msgid "User login"
+msgstr "ユーザーログイン"
+
+msgid "User logout"
+msgstr "ユーザーログアウト"
+
+msgid "User posting the message"
+msgstr "ユーザー投稿メッセージ"
+
+msgid "Username"
+msgstr "ユーザー名"
+
+msgid "Username already in use"
+msgstr "ユーザー名はすでに使用されています"
+
+msgid "Username contains invalid characters"
+msgstr "ユーザー名に無効な文字が含まれています"
+
+msgid "Username is required"
+msgstr "ユーザー名が必要です"
+
+msgid "Username must have at least two (2) characters"
+msgstr "ユーザー名には少なくとも2文字必要です"
+
+msgid "Username required"
+msgstr "ユーザー名が必要です"
+
+msgid "Users"
+msgstr "ユーザー"
+
+msgid "Users Settings"
+msgstr "ユーザー設定"
+
+msgid "Users can always sign in with their email address"
+msgstr "ユーザーはいつでもメールアドレスでサインインできます"
+
+msgid "Users cannot upload more than this many files."
+msgstr "ユーザーは、この数を超えるファイルをアップロードできません。"
+
+msgid "Using WS_FTP this would be right hand clicking on the file, selecting chmod, and then giving all permissions to the file."
+msgstr "WS_FTPを使用してファイルを右クリックしてchmodを選択して、ファイルにすべての許可を与えます。"
+
+msgid "Using WS_FTP this would be right hand clicking on the file, selecting chmod, and then remove write access"
+msgstr "WS_FTPを使用してファイルを右クリックしてchmodを選択して、書き込み権限を削除します。"
+
+msgid "Vacation Mode"
+msgstr "休暇モード"
+
+msgid "Valid API key required"
+msgstr "有効なAPIキーが必要です"
+
+msgid "Valid CSRF Token Required"
+msgstr "有効な CSRF トークンが必要です"
+
+msgid "Valid IP is required"
+msgstr "有効なIPが必要です"
+
+msgid "Valid email address and ticket number required"
+msgstr "有効なメールアドレス、チケット番号が必要です"
+
+msgid "Valid email address is required"
+msgstr "有効なメールアドレスが必要です"
+
+msgid "Valid email is required"
+msgstr "有効なメールアドレスが必要です"
+
+msgid "Valid email required"
+msgstr "有効なメールアドレスが必要です"
+
+msgid "Valid email required for the match type"
+msgstr "一致タイプに有効なメールアドレスが必要です"
+
+msgid "Valid folder required"
+msgstr "有効なフォルダーが必要です"
+
+msgid "Valid password reset window required"
+msgstr "有効なパスワードリセットウィンドウが必要です"
+
+msgid "Valid phone number is required"
+msgstr "有効な電話番号が必要です"
+
+msgid "Valid recipient email address required"
+msgstr "有効な受信メールアドレスが必要です"
+
+msgid "Valid regular expression"
+msgstr "有効な正規表現"
+
+msgid "Valid username or email address is required"
+msgstr "有効なユーザー名または電子メールアドレスが必要です。"
+
+msgid "Validation Error"
+msgstr "検証エラー"
+
+msgid "Validator"
+msgstr "バリデーター"
+
+msgid "Value"
+msgstr "値"
+
+msgid "Value already in use"
+msgstr "値が既に利用されています"
+
+msgid "Value and Abbreviation"
+msgstr "値と略語"
+
+msgid "Value does not match required pattern"
+msgstr "必要なパターンに値が一致しません"
+
+msgid "Value required"
+msgstr "値が必要です"
+
+msgid "Variable"
+msgstr "変数"
+
+msgid "Variable name is required for required fields"
+msgstr "必須フィールドには変数名が必要です"
+
+msgid "Verified"
+msgstr "検証済み"
+
+msgid "Verified by %s"
+msgstr "%s により検証"
+
+msgid "Verify"
+msgstr "確認"
+
+msgid "Verify Email Addresses"
+msgstr "メールアドレスのチェック"
+
+msgid "Verify email address domain"
+msgstr "メールアドレスのドメインチェック"
+
+msgid "Verifying"
+msgstr "確認して"
+
+msgid "Version"
+msgstr "バージョン"
+
+msgid "View"
+msgstr "表示"
+
+msgid "View Task"
+msgstr "タスク閲覧"
+
+msgid "View Ticket"
+msgstr "チケットの表示"
+
+msgid "View Ticket Thread"
+msgstr "チケットスレッドを表示"
+
+msgid "View ticket status"
+msgstr "チケットのステータスを表示する"
+
+msgid "Viewing"
+msgstr "表示"
+
+msgid "Visibility"
+msgstr "可視性"
+
+msgid "Visible"
+msgstr "可視"
+
+msgid "WARN"
+msgstr "警告"
+
+msgid "Warnings"
+msgstr "警告"
+
+msgid "We are delighted you have chosen osTicket for your customer support ticketing system!"
+msgstr "貴社のカスタマーサポートチケットシステムにosTicketをお選びになったことを光栄に思います。"
+
+msgid "We can help. Feel free to %1$s contact us %2$s for professional help."
+msgstr "当社のプロフェッショナルヘルプについて、お気軽に%1$s当社にお問い合わせ%2$sください。"
+
+msgid "We have a problem - another installation with same table prefix exists!"
+msgstr "問題があります - 同じテーブルプリフェックスを持つ別のインストールが存在します!"
+
+msgid "We have a problem ... wait a sec."
+msgstr "問題があります ... 少々お待ちください。"
+
+msgid "We highly recommend that you follow the steps below."
+msgstr "以下の手順に従うことを大いに推奨します。"
+
+msgid "We provide %1$s professional upgrade services %2$s and commercial support."
+msgstr "当社は、%1$s プロフェッショナルアップグレードサービス%2$sと商用サポートを提供します。"
+
+msgid "We provide <u>professional installation services</u> and commercial support with guaranteed response times, and access to the core development team."
+msgstr "当社は<u>プロフェッショナルインストールサービス</u>および商用サポートを提供し、対応時間の速さと中核開発チームへのアクセスを保証しています。"
+
+msgid "We provide <u>professional installation services</u> and commercial support."
+msgstr "当社は、 <u>プロフェッショナルインストールサービス </u>と商用サポートを提供します。"
+
+msgid "We take user feedback seriously and we're dedicated to making changes based on your input."
+msgstr "当社はユーザーの皆様からのフィードバックを真剣に受け止め、皆様のご意見に基づいて変更を行うことに注力しております。"
+
+msgid "We're done!"
+msgstr "終了しました!"
+
+msgid "We've just sent you an email to the address you entered. Please follow the link in the email to confirm your account and gain access to your tickets."
+msgstr "入力したアドレスにメールを送信しました。そのメールに記載されているリンクにアクセスして、アカウントを確認してチケットにアクセスしてください。"
+
+msgid "Web"
+msgstr "Web"
+
+msgid "Web Forms"
+msgstr "Webフォーム"
+
+msgid "Web Server Software"
+msgstr "Webサーバーソフトウェア"
+
+msgid "Weekends"
+msgstr "週末"
+
+msgid "Weekly"
+msgstr "毎週"
+
+msgid "Welcome to the Support Center"
+msgstr "サポートセンター へようこそ"
+
+msgid "Welcome, %s."
+msgstr "ようこそ、 %s 。"
+
+msgid "What to do?"
+msgstr "どうしたらよいですか？"
+
+msgid "What's Next?"
+msgstr "次は何ですか？"
+
+msgid "Whoops. Perhaps you meant to send some CSV records"
+msgstr "CSVレコードを送信しようとしたと思われます"
+
+msgid "Widget"
+msgstr "ウィジェット"
+
+msgid "Widget not defined for this field"
+msgstr "このフィールドにウィジェットが定義されていません"
+
+msgid "Width"
+msgstr "幅"
+
+msgid "Windows PowerShell"
+msgstr "Windows PowerShell"
+
+msgid "Would you also like to remove data currently entered for this field? <em> If you opt not to remove the data now, you will have the option to delete the the data when editing it.</em>"
+msgstr "このフィールドに現在入力されているデータも削除しますか? <em>データを今削除しないことを選択すると、データを編集するときに削除できます。</em>"
+
+msgid "Write access required to continue"
+msgstr "続行するには書き込み権限が必要です"
+
+msgid "XML API"
+msgstr "XML API"
+
+msgid "XML error: %1$s at line %2$d:%3$d"
+msgstr "XMLエラー: %1$s 行%2$d:%3$d"
+
+msgid "XML extension not supported"
+msgstr "XML拡張子はサポートされていません"
+
+msgid "Yearly"
+msgstr "毎年"
+
+msgid "Yes"
+msgstr "はい"
+
+msgid "Yes, Delete"
+msgstr "はい、削除します"
+
+msgid "Yes, Delete User"
+msgstr "はい、ユーザーを削除します"
+
+msgid "Yes, Do it!"
+msgstr "はい、実行します!"
+
+msgid "Yesterday"
+msgstr "昨日"
+
+msgid "You are about to delete %s fields."
+msgstr "%s フィールドを削除しようとしています。"
+
+msgid "You are trying to upload too many files"
+msgstr "アップロードしようとしているファイルの数が多すぎます。"
+
+msgid "You can not disable/delete yourself - you could be the only admin!"
+msgstr "自分自身を無効/削除することはできません - あなたが唯1人の管理者である可能性もあります!"
+
+msgid "You can now go to %s to enable the system and explore the new features. For complete and up-to-date release notes see the %s"
+msgstr "%s にアクセスしてシステムを有効にして新機能を探索してください。完全で最新のリリースノートは、 %s をご覧ください。"
+
+msgid "You can now log in to %1$s Admin Panel %2$s with the username and password you created during the install process. After a successful log in, you can proceed with post-install setup."
+msgstr "インストール処理中に作成したユーザー名とパスワードを使用して、%1$s管理者パネル%2$sにアクセスします。ログインに成功すると、インストール後のセットアップに進むことができます。"
+
+msgid "You can use osTicket without these, but you may not be able to use all features."
+msgstr "これらなしでosTicketを使用することはできますが、すべての機能を使用できない可能性があります。"
+
+msgid "You cannot delete a user with tickets!"
+msgstr "チケットを持つユーザーは削除できません!"
+
+msgid "You cannot disable/delete a default department. Select a new default department and try again."
+msgstr "デフォルトの部門は無効/削除できません。新しいデフォルトの部門を選択して、もう一度やり直してください。"
+
+msgid "You do not have permission %s"
+msgstr "%s 許可がありません。"
+
+msgid "You do not have permission to %s tasks"
+msgstr "%s タスクへの権限がありません"
+
+msgid "You do not have permission to create users."
+msgstr "ユーザー作成の権限がありません"
+
+msgid "You do not have permission to delete a user with tickets!"
+msgstr "チケットを持つユーザーを削除する許可がありません!"
+
+msgid "You don't have a signature"
+msgstr "署名がありません"
+
+msgid "You have made changes that you need to save."
+msgstr "保存する必要のある変更があります。"
+
+msgid "You must select action to perform"
+msgstr "実行するアクションを選択する必要があります"
+
+msgid "You must select at least %s to process."
+msgstr "処理するには少なくとも %s を選択する必要があります。"
+
+msgid "You must select at least %s."
+msgstr "少なくとも %s を選択する必要があります。"
+
+msgid "You must select template"
+msgstr "テンプレートを選択する必要があります"
+
+msgid "You must set at least one rule."
+msgstr "少なくとも1つのルールを設定する必要があります"
+
+msgid "You no longer have access to #%s."
+msgstr "あなたはもはや #%s にアクセスできません"
+
+msgid "You sure?"
+msgstr "確かですか？"
+
+msgid "You've confirmed your email address and successfully activated your account.  You may proceed to check on previously opened tickets or open a new ticket."
+msgstr "メールアドレスが確認され、アカウントのアクティベーションが完了しました。前にオープンしたチケットを調べるか、新しいチケットをオープンしてください。"
+
+msgid "You've reached maximum failed login attempts allowed."
+msgstr "許可されたログインの試行数に達しました。"
+
+msgid "You've reached the maximum open tickets allowed."
+msgstr "許可されたオープンチケット数に達しました。"
+
+msgid "Your Staff Control Panel"
+msgstr "スタッフコントロールパネル"
+
+msgid "Your browser is not supported"
+msgstr "お使いのブラウザはサポートされていません。"
+
+msgid "Your friendly support center"
+msgstr "サポートセンター"
+
+msgid "Your lock is expiring soon."
+msgstr "ロックはまもなく期限切れとなります。"
+
+msgid "Your osTicket URL"
+msgstr "あなたのosTicket URL"
+
+msgid "Your osTicket installation has been completed successfully. Your next step is to fully configure your new support ticket system for use, but before you get to it please take a minute to cleanup."
+msgstr "osTicketのインストールが正常に完了しました。次のステップは、新しいサポートチケットシステムを使用するために完全に設定することですが、その前にクリーンアップを行ってください。"
+
+msgid "Your primary administrator account - you can add more users later."
+msgstr "主要管理者アカウント - 後でさらにユーザーを追加できます。"
+
+msgid "Your query did not match any records"
+msgstr "クエリーがどのレコードにも一致しませんでした"
+
+msgid "a SLA plan"
+msgstr "SLAプラン"
+
+msgid "a plugin"
+msgstr "プラグイン"
+
+msgid "a template set"
+msgstr "テンプレートセット"
+
+msgid "a year ago"
+msgstr "1年前"
+
+msgid "about a minute ago"
+msgstr "1分前に"
+
+msgid "about a month ago"
+msgstr "1ヶ月に"
+
+msgid "about an hour ago"
+msgstr "1時間前に"
+
+msgid "added <strong>%1$s</strong>"
+msgstr "<strong>%1$s</strong>を追加"
+
+msgid "added <strong>%1$s</strong> and removed <strong>%2$s</strong>"
+msgstr "<strong>%1$s</strong>を追加し、<strong>%2$s</strong>を削除"
+
+msgid "advanced"
+msgstr "詳細"
+
+msgid "after"
+msgstr "以後"
+
+msgid "agent"
+msgid_plural "agents"
+msgstr[0] "エージェント"
+
+msgid "an API key"
+msgstr "APIキー"
+
+msgid "assign"
+msgstr "アサイン"
+
+msgid "assigned"
+msgstr "アサイン"
+
+msgid "auto claim"
+msgstr "自動請求"
+
+msgid "ban list"
+msgstr "禁止リスト"
+
+msgid "ban rule"
+msgstr "禁止ルール"
+
+msgid "before"
+msgstr "以前"
+
+msgid "between"
+msgstr "期間"
+
+msgid "canned response"
+msgstr "回答集"
+
+msgid "case-insensitive comparison"
+msgstr "大文字小文字を区別しない比較"
+
+msgid "changed from <strong>%1$s</strong> to <strong>%2$s</strong>"
+msgstr "<strong>%1$s</strong>から<strong>%2$s</strong>へ変更されました"
+
+msgid "changed to <strong>%1$s</strong>"
+msgstr "<strong>%1$s</strong>を変更"
+
+msgid "checked"
+msgstr "チェックされた"
+
+msgid "claimed"
+msgstr "主張"
+
+msgid "clear"
+msgstr "クリア"
+
+msgid "contains"
+msgstr "含む"
+
+msgid "cron.php only supports local cron calls - use http -> api/tasks/cron"
+msgstr "cron.php のみローカル cron の呼び出しをサポートしています - http -> api/tasks/cron を使用します"
+
+msgid "current"
+msgstr "現在"
+
+msgid "custom form"
+msgstr "カスタムフォーム"
+
+msgid "custom list"
+msgid_plural "custom lists"
+msgstr[0] "カスタムリスト"
+
+msgid "custom list items"
+msgstr "カスタムリスト項目"
+
+msgid "delete"
+msgstr "削除"
+
+msgid "deleted sucessfully"
+msgstr "正常に削除されました"
+
+msgid "department"
+msgid_plural "departments"
+msgstr[0] "部署"
+
+msgid "does not have a value"
+msgstr "値がありません"
+
+msgid "does not include"
+msgstr "含まない"
+
+msgid "e.g."
+msgstr "例"
+
+msgid "e.g. 051243"
+msgstr "e.g. 051243"
+
+msgid "e.g. John Doe, john.doe@osticket.com"
+msgstr "例:  John Doe, john.doe@osticket.com"
+
+msgid "e.g. My Location, MY"
+msgstr "例．My Location, MY"
+
+msgid "e.g. john.doe@osticket.com"
+msgstr "e.g. john.doe@osticket.com"
+
+msgid "e.g. me@mycompany.com"
+msgstr "例．me@mycompany.com"
+
+msgid "email"
+msgid_plural "emails"
+msgstr[0] "メールアドレス"
+
+msgid "email message to send."
+msgstr "メールメッセージが送信されました。"
+
+msgid "enable here"
+msgstr "ここで有効にします"
+
+msgid "end user"
+msgid_plural "end users"
+msgstr[0] "エンドユーザー"
+
+msgid "end user account"
+msgstr "エンドユーザーアカウント"
+
+msgid "external ID"
+msgstr "外部 ID"
+
+msgid "failed login attempt(s) allowed before a lock-out is enforced"
+msgstr "アカウントがロックアウトされるまでに許可されるログインの試行回数"
+
+msgid "fields available where this form is used"
+msgstr "このフォームが使用されるところでフィールドを使用できます"
+
+msgid "filter"
+msgid_plural "filters"
+msgstr[0] "フィルター"
+
+msgid "form"
+msgid_plural "forms"
+msgstr[0] "フォーム"
+
+msgid "has a value"
+msgstr "値があります"
+
+msgid "help topic"
+msgid_plural "help topics"
+msgstr[0] "ヘルプトピック"
+
+msgid "if public"
+msgstr "公開するなら"
+
+msgid "if set"
+msgstr "設定された場合"
+
+msgid "in %d days"
+msgstr "%d 日間に"
+
+msgid "in %d hours"
+msgstr "%d 時間に"
+
+msgid "in %d minutes"
+msgstr "%d 分間に"
+
+msgid "in %d months"
+msgstr "%d ヶ月間に"
+
+msgid "in %d seconds"
+msgstr "%d 秒で"
+
+msgid "in %d years"
+msgstr "%d 年間に"
+
+msgid "in a year"
+msgstr "1年に"
+
+msgid "in about a minute"
+msgstr "1分前に"
+
+msgid "in about a month"
+msgstr "1ヶ月間に"
+
+msgid "in about an hour"
+msgstr "1時間に"
+
+msgid "in hours"
+msgstr "時間"
+
+msgid "in the last n days"
+msgstr "最新n日間"
+
+msgid "in the next n days"
+msgstr "次のn日間"
+
+msgid "includes"
+msgstr "含む"
+
+msgid "internal ID"
+msgstr "内部 ID"
+
+msgid "is"
+msgstr "等しい"
+
+msgid "is not"
+msgstr "等しくない"
+
+msgid "john.doe@osticket.com"
+msgstr "john.doe@osticket.com"
+
+msgid "just now"
+msgstr "たった今"
+
+msgid "link"
+msgstr "リンク"
+
+msgid "list item"
+msgid_plural "list items"
+msgstr[0] "リスト項目"
+
+msgid "log entry"
+msgstr "ログエントリ"
+
+msgid "matches"
+msgstr "一致"
+
+msgid "message template"
+msgstr "メッセージテンプレート"
+
+msgid "minutes"
+msgstr "分"
+
+msgid "minutes locked out"
+msgstr "分ロックアウト"
+
+msgid "missing!"
+msgstr "ありません!"
+
+msgid "module loaded"
+msgstr "モジュールを読み込みました"
+
+msgid "never"
+msgstr "ずっと"
+
+msgid "next"
+msgstr "次"
+
+msgid "not on"
+msgstr "オンでない"
+
+msgid "now"
+msgstr "今"
+
+msgid "on"
+msgstr "オン"
+
+msgid "one API key"
+msgstr "1つのAPIキー"
+
+msgid "one SLA plan"
+msgstr "1つのSLAプラン"
+
+msgid "one agent"
+msgstr "1人のエージェント"
+
+msgid "one canned response"
+msgstr "1つの回答集"
+
+msgid "one category"
+msgstr "1つのカテゴリ"
+
+msgid "one custom form"
+msgstr "1つのカスタムフォーム"
+
+msgid "one custom list"
+msgstr "1つのカスタムリスト"
+
+msgid "one department"
+msgstr "1つの部門"
+
+msgid "one email"
+msgstr "1つのメール"
+
+msgid "one end user"
+msgstr "1人のエンドユーザー"
+
+msgid "one help topic"
+msgstr "1つのヘルプトピック"
+
+msgid "one log entry"
+msgstr "1つのログエントリ"
+
+msgid "one organization"
+msgstr "組織"
+
+msgid "one plugin"
+msgstr "1つのプラグイン"
+
+msgid "one role"
+msgstr "一つのロール"
+
+msgid "one site page"
+msgstr "1つのサイトページ"
+
+msgid "one task"
+msgstr "1タスク"
+
+msgid "one team"
+msgstr "1つのチーム"
+
+msgid "one template set"
+msgstr "1つのテンプレートセット"
+
+msgid "one ticket"
+msgstr "1つのチケット"
+
+msgid "one ticket filter"
+msgstr "1つのチケットフィルター"
+
+msgid "or %s register for an account %s for the best experience on our help desk."
+msgstr "または %s 登録して (アカウント %s) ヘルプデスクで最善の体験を得てください。"
+
+msgid "or %s register for an account %s to access all your tickets."
+msgstr "または %s 登録して (アカウント %s) あなたのすべてのチケットにアクセスしてください。"
+
+msgid "organizations"
+msgstr "組織"
+
+msgid "osTicket %s"
+msgstr "osTicket %s"
+
+msgid "osTicket :: Admin Control Panel"
+msgstr "osTicket :: 管理者コントロールパネル"
+
+msgid "osTicket :: Staff Control Panel"
+msgstr "osTicket :: スタッフコントロールパネル"
+
+msgid "osTicket Alerts"
+msgstr "osTicketアラート"
+
+msgid "osTicket Basic Installation"
+msgstr "osTicket 基本インストール"
+
+msgid "osTicket Forums"
+msgstr "osTicketフォーラム"
+
+msgid "osTicket Installer"
+msgstr "osTicketインストーラー"
+
+msgid "osTicket Team."
+msgstr "osTicketチーム"
+
+msgid "osTicket Upgrader"
+msgstr "osTicketアップグレーダー"
+
+msgid "osTicket Version"
+msgstr "osTicketバージョン"
+
+msgid "osTicket installation has been completed successfully."
+msgstr "osTicketのインストールが正常に完了しました。"
+
+msgid "osTicket installer requires ability to write to the configuration file %s"
+msgstr "osTicketインストーラーは、設定ファイル %s への書き込み権限を必要とします"
+
+msgid "osTicket installer requires ability to write to the configuration file, <b>include/ost-config.php</b>. A template copy is located in the include directory (<b>include/ost-sampleconfig.php</b>)."
+msgstr "osTicketインストーラーは、設定ファイル<b>include/ost-config.php</b>への書き込み権限を必要とします。テンプレートのコピーはincludeにあります (<b>include/ost-sampleconfig.php</b>)。"
+
+msgid "osTicket is already installed?"
+msgstr "osTicketがすでにインストールされていますか？"
+
+msgid "osTicket is having trouble fetching emails from the following mail account"
+msgstr "osTicketが次のメールアカウントからメールを取得するのに問題があります"
+
+msgid "osTicket requires MySQL %s or later!"
+msgstr "osTicketはMySQL %s またはそれ以降が必要です!"
+
+msgid "osTicket requires table prefix in order to avoid possible table conflicts in a shared database."
+msgstr "共有データベースでテーブル名の衝突を避けるためにテーブルのプレフィックスを設定する必要があります。"
+
+msgid "osTicket's base url (FQDN)"
+msgstr "osTicket の基本URL (FQDN)"
+
+msgid "per end user"
+msgstr "エンドユーザーごと"
+
+msgid "per page."
+msgstr "ページごと。"
+
+msgid "period"
+msgstr "期間"
+
+msgid "pipe.php only supports local piping - use http -> api/tickets.email"
+msgstr "pipe.php はローカルパイピングのみをサポートします - http -> api/tickets.email を使用します"
+
+msgid "plugin"
+msgid_plural "plugins"
+msgstr[0] "プラグイン"
+
+msgid "premade response"
+msgid_plural "premade responses"
+msgstr[0] "事前作成の返信"
+
+msgid "process"
+msgstr "手続き"
+
+msgid "properties definable for each item"
+msgstr "各項目に定義できるプロパティ"
+
+msgid "recommended for all installations"
+msgstr "すべてのインストールに推奨されます"
+
+msgid "recommended for improved localization"
+msgstr "改善されたローカライズ推奨"
+
+msgid "recommended for plugins and language packs"
+msgstr "プラグインと言語パックに推奨されます"
+
+msgid "removed <strong>%1$s</strong>"
+msgstr "<strong>%1$s</strong>を削除"
+
+msgid "reopen"
+msgstr "再オープン"
+
+msgid "role"
+msgid_plural "roles"
+msgstr[0] "ロール"
+
+msgid "see name expansion"
+msgstr "名前の拡張を参照"
+
+msgid "selected API key"
+msgid_plural "selected API keys"
+msgstr[0] "選択されたAPIキー"
+
+msgid "selected SLA plan"
+msgid_plural "selected SLA plans"
+msgstr[0] "選択されたSLAプラン"
+
+msgid "selected agent"
+msgid_plural "selected agents"
+msgstr[0] "選択されたエージェント"
+
+msgid "selected ban rule"
+msgid_plural "selected ban rules"
+msgstr[0] "選択された禁止ルール"
+
+msgid "selected canned response"
+msgid_plural "selected canned responses"
+msgstr[0] "選択した回答集"
+
+msgid "selected category"
+msgid_plural "selected categories"
+msgstr[0] "選択されたカテゴリ"
+
+msgid "selected custom form"
+msgid_plural "selected custom forms"
+msgstr[0] "選択されたカスタムフォーム"
+
+msgid "selected custom list"
+msgid_plural "selected custom lists"
+msgstr[0] "選択されたカスタムリスト"
+
+msgid "selected department"
+msgid_plural "selected departments"
+msgstr[0] "選択された部門"
+
+msgid "selected email"
+msgid_plural "selected emails"
+msgstr[0] "選択されたメール"
+
+msgid "selected end user"
+msgid_plural "selected end users"
+msgstr[0] "選択されたエンドユーザー"
+
+msgid "selected filter"
+msgid_plural "selected filters"
+msgstr[0] "選択されたフィルター"
+
+msgid "selected help topic"
+msgid_plural "selected help topics"
+msgstr[0] "選択されたヘルプトピック"
+
+msgid "selected image"
+msgid_plural "selected images"
+msgstr[0] "選択された画像"
+
+msgid "selected log entry"
+msgid_plural "selected log entries"
+msgstr[0] "選択されたログのエントリ"
+
+msgid "selected plugin"
+msgid_plural "selected plugins"
+msgstr[0] "選択されたプラグイン"
+
+msgid "selected role"
+msgid_plural "selected roles"
+msgstr[0] "選択されたロール"
+
+msgid "selected site page"
+msgid_plural "selected site pages"
+msgstr[0] "選択されたサイトのページ"
+
+msgid "selected task"
+msgid_plural "selected tasks"
+msgstr[0] "選択されたタスク"
+
+msgid "selected team"
+msgid_plural "selected teams"
+msgstr[0] "選択されたチーム"
+
+msgid "selected template set"
+msgid_plural "selected template sets"
+msgstr[0] "選択されたテンプレートセット"
+
+msgid "selected ticket"
+msgid_plural "selected tickets"
+msgstr[0] "選択されたチケット"
+
+msgid "selected ticket filter"
+msgid_plural "selected ticket filters"
+msgstr[0] "選択されたチケットフィルター"
+
+msgid "selected user"
+msgid_plural "selected users"
+msgstr[0] "選択されたユーザー"
+
+msgid "set to <strong>%2$s</strong>"
+msgstr "<strong>%2$s</strong>へ設定"
+
+msgid "show %s records"
+msgstr "%s レコードを表示"
+
+msgid "sign in here"
+msgstr "ここでサインインしてください"
+
+msgid "site page"
+msgid_plural "site pages"
+msgstr[0] "サイトのページ"
+
+msgid "status"
+msgstr "ステータス"
+
+msgid "successfully"
+msgstr "成功した"
+
+msgid "system default"
+msgstr "システムデフォルト"
+
+msgid "task"
+msgid_plural "tasks"
+msgstr[0] "タスク"
+
+msgid "team"
+msgid_plural "teams"
+msgstr[0] "チーム"
+
+msgid "template"
+msgid_plural "templates"
+msgstr[0] "テンプレート"
+
+msgid "template set"
+msgstr "テンプレートセット"
+
+msgid "the agent"
+msgstr "エージェント"
+
+msgid "the team"
+msgstr "チーム"
+
+msgid "this API key"
+msgstr "このAPIキー"
+
+msgid "this FAQ article"
+msgstr "このよくある質問の記事"
+
+msgid "this SLA plan"
+msgstr "このSLAプラン"
+
+msgid "this agent"
+msgstr "このエージェント"
+
+msgid "this ban rule"
+msgstr "この禁止ルール"
+
+msgid "this canned response"
+msgstr "この回答集"
+
+msgid "this category"
+msgstr "このカテゴリ"
+
+msgid "this custom form"
+msgstr "このカスタムフォーム"
+
+msgid "this custom list"
+msgstr "このカスタムリスト"
+
+msgid "this department"
+msgstr "この部門"
+
+msgid "this email"
+msgstr "このメール"
+
+msgid "this end user"
+msgstr "このエンドユーザー"
+
+msgid "this help topic"
+msgstr "このヘルプトピック"
+
+msgid "this message template"
+msgstr "このメッセージテンプレート"
+
+msgid "this role"
+msgstr "このロール"
+
+msgid "this site page"
+msgstr "このサイトページ"
+
+msgid "this task"
+msgstr "このタスク"
+
+msgid "this team"
+msgstr "このチーム"
+
+msgid "this template"
+msgstr "このテンプレート"
+
+msgid "this template set"
+msgstr "このテンプレートセット"
+
+msgid "this ticket"
+msgstr "このチケット"
+
+msgid "this ticket filter"
+msgstr "このチケットフィルター"
+
+msgid "ticket"
+msgid_plural "tickets"
+msgstr[0] "チケット"
+
+msgid "ticket filter"
+msgstr "チケットフィルター"
+
+msgid "to a Team"
+msgstr "チームへ"
+
+msgid "to an Agent"
+msgstr "エージェントへ"
+
+msgid "to archive/delete tickets"
+msgstr "チケットをアーカイブ/削除する"
+
+msgid "to create tickets"
+msgstr "チケットを作成するには"
+
+msgid "to delete tickets"
+msgstr "チケットを削除するには"
+
+msgid "to mass manage tickets"
+msgstr "一括管理チケットに"
+
+msgid "to reopen tickets"
+msgstr "チケットを再開する"
+
+msgid "to resolve/close tickets"
+msgstr "チケットを解決/終了する"
+
+msgid "transfer"
+msgstr "転送"
+
+msgid "transferred"
+msgstr "転送"
+
+msgid "unassigned"
+msgstr "アサインされていない"
+
+msgid "unchecked"
+msgstr "チェック解除"
+
+msgid "unset <strong>%1$s</strong>"
+msgstr "<strong>%1$s</strong>を外す"
+
+msgid "updated"
+msgstr "更新しました"
+
+msgid "users"
+msgstr "ユーザー"
+
+msgid "vacation"
+msgstr "休暇"
+
+msgid "via %s"
+msgstr "%s 経由"
+
+msgid "yesterday"
+msgstr "昨日"
+
+msgid "you"
+msgstr "あなた"
+
+msgctxt "action-button"
+msgid "Open"
+msgstr "オープン"
+
+msgctxt "queue-name"
+msgid "Open"
+msgstr "オープン"
+
+msgctxt "ticket state action"
+msgid "Archive"
+msgstr "アーカイブ"
+
+msgctxt "ticket state action"
+msgid "Close"
+msgstr "終了"
+
+msgctxt "ticket state action"
+msgid "Delete"
+msgstr "削除"
+
+msgctxt "ticket state action"
+msgid "Open"
+msgstr "オープン"
+
+msgctxt "ticket state name"
+msgid "Archived"
+msgstr "アーカイブ済み"
+
+msgctxt "ticket state name"
+msgid "Closed"
+msgstr "終了"
+
+msgctxt "ticket state name"
+msgid "Deleted"
+msgstr "削除済み"
+
+msgctxt "ticket state name"
+msgid "Open"
+msgstr "オープン"

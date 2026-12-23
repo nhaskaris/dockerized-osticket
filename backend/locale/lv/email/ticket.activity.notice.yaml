@@ -1,0 +1,22 @@
+#Email template: ticket.activity.notice.yaml
+#Notice sent to collaborators on ticket activity e.g reply or message
+---
+notes: |
+  Līdzautoram tiek nosūtīts paziņojums par pieteikuma aktivitāti, piemēram - par pieteikumam pievienotu atbildi.
+subject: |
+  Atb: %{ticket.subject} [#%{ticket.number}]
+body: |
+  <h3><strong>Sveiki %{recipient.name.first},</strong></h3>
+  <div>
+      <em>%{poster.name}</em> tikko pievienoja jaunu ziņu pieteikumam, kurā Jūs piedalaties.
+  </div>
+  <br>
+  %{message}
+  <br>
+  <br>
+  <hr>
+  <div style="color: rgb(127, 127, 127); font-size: small; text-align: center;">
+  <em>Jūs saņemāt šo ziņu, jo Jūs esat pievienoti šai biļetei: <a href="%{recipient.ticket_link}" style="color: rgb(84, 141, 212);"
+  >#%{ticket.number}</a>.  Lai piedalītos, vienkārši atbildat uz šo e-pastu, vai <a href="%{recipient.ticket_link}" style="color: rgb(84, 141, 212);"
+  >nospiediet šeit</a> lai arhivētu pieteikuma ziņas.</em>
+  </div>

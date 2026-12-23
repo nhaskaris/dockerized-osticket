@@ -1,0 +1,1622 @@
+msgid ""
+msgstr "Language: sq\nContent-Type: text/plain; charset=UTF-8\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%1$d of %2$d %3$s %4$s"
+msgstr "%1$d of %2$d %3$s %4$s"
+
+msgid "%1$d of %2$d %3$s status changed to %4$s"
+msgstr "Statusi i %1$d prej %2$d %3$s është ndryshuar në %4$s"
+
+msgid "%1$d of %2$d selected tickets"
+msgstr "%1$d prej %2$d tiketave të selektuara"
+
+msgid "%1$s Ticket #%2$s"
+msgstr "%1$s Tiketa #%2$s"
+
+msgid "%1$s after %2$s"
+msgstr "%1$s pas %2$s"
+
+msgid "%1$s before %2$s"
+msgstr "%1$s para %2$s"
+
+msgid "%1$s between %2$s and %3$s"
+msgstr "%1$s mes %2$s dhe %3$s"
+
+msgid "%1$s in the last %2$s"
+msgstr "%1$s ne %2$s e fundit"
+
+msgid "%1$s in the next %2$s"
+msgstr "%1$s net %2$s te ardhshme"
+
+msgid "%1$s is missing data on %2$s one or more required fields %3$s and cannot be closed"
+msgstr "%1$s i mungojnë të dhënat në %2$s një ose më shumë fusha të detyrueshme %3$s dhe nuk mund të mbyllet"
+
+msgid "%1$s transferred from %2$s to %3$s"
+msgstr "%1$s u transferua nga %2$s në %3$s"
+
+msgid "%d days ago"
+msgstr "%d dite me pare"
+
+msgid "%d hours ago"
+msgstr "%d ore me pare"
+
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] "%d minut"
+msgstr[1] "%d minuta"
+
+msgid "%d minutes ago"
+msgstr "%d minuta me pare"
+
+msgid "%d months ago"
+msgstr "%d muaj me pare"
+
+msgid "%d seconds ago"
+msgstr "%d sekonda me pare"
+
+msgid "%d years ago"
+msgstr "%d vite me pare"
+
+msgid "%s #%s deleted successfully"
+msgstr "%s #%s fshire me sukses"
+
+msgid "%s - access link sent to your email!"
+msgstr "%s - vegëza për qasje është dërguar në emailin Tuaj!"
+
+msgid "%s added as a collaborator"
+msgstr "%s është shtuar shtuar si bashkëpunëtorë"
+
+msgid "%s already assigned to %s"
+msgstr "%s i është caktuar tashmë %s"
+
+msgid "%s assigned to %s"
+msgstr "%s caktuar per %s"
+
+msgid "%s cannot be closed"
+msgstr "%s nuk mund të mbyllet"
+
+msgid "%s contains \"%s\""
+msgstr "%s permban \"%s\""
+
+msgid "%s does not have a value"
+msgstr "%s nuk ka vlere"
+
+msgid "%s does not include %s"
+msgstr "%s nuk permban %s"
+
+msgid "%s has a value"
+msgstr "%s ka vlere"
+
+msgid "%s in (%s)"
+msgstr "%s ne (%s)"
+
+msgid "%s includes %s"
+msgstr "%s permban %s"
+
+msgid "%s is %s"
+msgstr "%s eshte %s"
+
+msgid "%s is currently assigned to <b>%s</b>"
+msgstr "%s aktualisht eshte caktur per <b>%s</b>"
+
+msgid "%s is not %s"
+msgstr "%s nuk eshte %s"
+
+msgid "%s matches pattern %s"
+msgstr "%s përputhet me modelin %s"
+
+msgid "%s not in (%s)"
+msgstr "%s nuk eshte ne (%s)"
+
+msgid "%s status changed to %s"
+msgstr "Statusi i %s është ndryshuar në %s"
+
+msgid "%s successfully"
+msgstr "%s me sukses"
+
+msgid "%s transferred to %s department"
+msgstr "%s transferuar te %s departmenti"
+
+msgid "%s: Model does not define meta.pk"
+msgstr "Modeli nuk përcakton meta.pk"
+
+msgid "%s: Model does not define meta.table"
+msgstr "Modeli nuk përcakton meta.tabela"
+
+msgid "%s: Not a valid email address"
+msgstr "%s: Nuk eshte email adrese valide"
+
+msgid "%s: Unable to map header to the object field"
+msgstr "Csv e dorëzuar nuk mund të analizohet:"
+
+msgid "%s: Unknown or invalid ID."
+msgstr "%s: ID e panjohur ose jo-valide."
+
+msgid "%s: Unknown template style %s"
+msgstr "%s: Stili i panjohur template %s"
+
+msgid "<b>Hi %s</b> - You must <a>configure and save Two Factor Authentication </a>!"
+msgstr "<b>Përshëndetje %s</b> - Ju duhet <a>të konfiguroni dhe ruani Verifikimin e Dyfishtë </a>!"
+
+msgid "<b>{somebody}</b> added <strong>%s</strong> as collaborators {timestamp}"
+msgstr "<b>{somebody}</b> ka shtuar <strong>%s</strong> si bashkepunetor {timestamp}"
+
+msgid "<b>{somebody}</b> assigned this to <strong>{<Staff>data.staff}</strong> {timestamp}"
+msgstr "<b>{somebody}</b> ka caktuar kete per <strong>{<Staff>data.staff}</strong> {timestamp}"
+
+msgid "<b>{somebody}</b> assigned this to <strong>{<Team>data.team}</strong> {timestamp}"
+msgstr "<b>{somebody}</b> ka caktuar kete per <strong>{<Team>data.team}</strong> {timestamp}"
+
+msgid "<b>{somebody}</b> claimed this {timestamp}"
+msgstr "<b>{somebody}</b> ka kerkuar kete {timestamp}"
+
+msgid "<b>{somebody}</b> removed <strong>%s</strong> from the collaborators {timestamp}"
+msgstr "<b>{somebody}</b> ka hequr <strong>%s</strong> nga bashkepunetoret {timestamp}"
+
+msgid "<strong>%1$s</strong> changed from <strong>%2$s</strong> to <strong>%3$s</strong>"
+msgstr "<strong>%1$s</strong> ndryshuar nga <strong>%2$s</strong> to <strong>%3$s</strong>"
+
+msgid "<strong>%1$s</strong> set to <strong>%2$s</strong>"
+msgstr "<strong>%1$s</strong> vendosur ne <strong>%2$s</strong>"
+
+msgid "<strong>Use</strong> the Reply-To email header"
+msgstr "<strong>Perdor</strong> qe te pergjigjesh ne emailin"
+
+msgid "A primary system language is required"
+msgstr "Kërkohet një gjuhë primare e sistemit"
+
+msgid "Abbreviation"
+msgstr "Shkurtesë"
+
+msgid "Ability to add/remove emails from banlist via ticket interface"
+msgstr "Aftësia për të shtuar / hequr email nga lista banlist përmes ndërfaqes së biletave"
+
+msgid "Ability to add/update/disable/delete canned responses"
+msgstr "Aftësia për të shtuar / përditësuar / çaktivizuar / fshirë përgjigjet e konservuara"
+
+msgid "Ability to add/update/disable/delete knowledgebase categories and FAQs"
+msgstr "Aftësia për të shtuar / përditësuar / çaktivizuar / fshirë kategoritë e bazës së të dhënave dhe FAQ"
+
+msgid "Ability to assign tasks to agents or teams"
+msgstr "Aftësia për të caktuar detyra agjentëve ose ekipeve"
+
+msgid "Ability to close tasks"
+msgstr "Aftësia për të mbyllur detyrat"
+
+msgid "Ability to create new organizations"
+msgstr "Mundësia për të krijuar organizata të reja"
+
+msgid "Ability to create tasks"
+msgstr "Mundësia për të krijuar detyra"
+
+msgid "Ability to delete organizations"
+msgstr "Mundësia për të fshirë organizata"
+
+msgid "Ability to delete tasks"
+msgstr "Aftësia për të fshirë detyrat"
+
+msgid "Ability to edit tasks"
+msgstr "Aftësia për të redaktuar detyrat"
+
+msgid "Ability to manage organizations"
+msgstr "Aftësia për të menaxhuar organizata"
+
+msgid "Ability to post task update"
+msgstr "Aftësia për të postuar përditësimin e detyrës"
+
+msgid "Ability to transfer tasks between departments"
+msgstr "Aftësia për të transferuar detyra midis departamenteve"
+
+msgid "Ability to view stats of other agents in allowed departments"
+msgstr "Aftësia për të parë statistikat e agjentëve të tjerë në departamentet e lejuara"
+
+msgid "Access Denied"
+msgstr "Çasja Është Refuzuar"
+
+msgid "Access Denied. Contact your help desk administrator to have an account registered for you"
+msgstr "Çasje e ndaluar/kufizuar. Kontakto administratorin e help-deskut për ta regjistruar një llogari"
+
+msgid "Access Denied. Possibly invalid ticket ID"
+msgstr "Nuk jeni të autorizuar. Me siguri numri i Kërkesës është jo-valid"
+
+msgid "Add New"
+msgstr "Shto te Re"
+
+msgid "Add New Agent"
+msgstr "Shto nje Agjent te ri"
+
+msgid "Add New Organization"
+msgstr "Shto një Organizatë të re"
+
+msgid "Add New Role"
+msgstr "Shto Rol te Ri"
+
+msgid "Add New Task"
+msgstr "Shto Pune te Re"
+
+msgid "Add New User"
+msgstr "Shto Përdorues të Ri"
+
+msgid "Add User"
+msgstr "Shto përdorues"
+
+msgid "Add a collaborator"
+msgstr "Shto bashkepunetorin"
+
+msgid "Agent"
+msgstr "Zyrtar/Agjent"
+
+msgid "Agent Panel"
+msgstr "Paneli i Agjentit"
+
+msgid "Agent assigning the ticket"
+msgstr "Cakto një Kërkese te Agjenti"
+
+msgid "Agent has access to the admin panel"
+msgstr "Agjenti ka qasje në panelin e administratorit"
+
+msgid "Agent is unavailable for assignment"
+msgstr "Agjenti nuk është i disponueshëm për caktimin"
+
+msgid "Agent name"
+msgstr "Emri i Agjentit"
+
+msgid "Agent's ticket view link"
+msgstr "Kërkesa e agjentit shiqo vegëzen"
+
+msgid "Alert sent to agents on task assignment."
+msgstr "Alarmi u dërgua agjentëve në caktimin e detyrës."
+
+msgid "Alert sent to agents, if enabled, on new task."
+msgstr "Modelet e postës elektronike të detyrave"
+
+msgid "Alert sent to selected agents, if enabled, on new activity."
+msgstr "Sinjalizimi u dërgohet agjentëve të zgjedhur, nëse aktivizohet, për një aktivitet të ri."
+
+msgid "Archived"
+msgstr "E arkivuar"
+
+msgid "Are you sure want to flag the selected tasks as <font color=\"red\"><b>overdue</b></font>?"
+msgstr "Jeni i sigurt se doni të shënoni detyrat e zgjedhura si<font color=\"red\"><b>e vonuar</b></font>?"
+
+msgid "Are you sure you want to CLAIM %s?"
+msgstr "A jeni të sigurtë se doni të KERKONI %s?"
+
+msgid "Are you sure you want to DELETE %s?"
+msgstr "A jeni të sigurtë se doni të FSHINI %s?"
+
+msgid "Are you sure you want to change the user's organization?"
+msgstr "Jeni te sigurte qe doni të ndryshoni organizatën e përdoruesit?"
+
+msgid "Assign Agent"
+msgstr "Cakto Agjentin"
+
+msgid "Assign Team"
+msgstr "Cakto Ekipin"
+
+msgid "Assign/transfer comments"
+msgstr "Cakto/Transfero Komentet"
+
+msgid "Assigned"
+msgstr "Caktohet"
+
+msgid "Assigned/closing agent"
+msgstr "Caktuesi/Mbyllësi agjenti"
+
+msgid "Assigned/closing team"
+msgstr "Caktuesi/Mbyllësi Ekipa"
+
+msgid "Assignee selection required"
+msgstr "Kërkohet përzgjedhja e percaktimit"
+
+msgid "Attach Canned Response"
+msgstr "Bashkangjisni përgjigjen e parapergaditur"
+
+msgid "Attached files"
+msgstr "Dosjet e bashkangjitura"
+
+msgid "Attachments"
+msgstr "Adjuntos"
+
+msgid "Attachments (%d)"
+msgstr "Dokumentet e bashkangjitura (%d)"
+
+msgid "Attempts"
+msgstr "Tentimet"
+
+msgid "Auth. token used for auto-login"
+msgstr "Auth. token used for auto-login"
+
+msgid "Authentication backend does not support password updates"
+msgstr "Mbështetja e vërtetimit nuk mbështet përditësimet e fjalëkalimit"
+
+msgid "Auto Refresh Rate"
+msgstr "Norma Automatike e Rifreskimit"
+
+msgid "Avatar"
+msgstr "Avatar"
+
+msgid "Banned Email Addresses"
+msgstr "Email Adresat e Bllokuara"
+
+msgid "Base Variables"
+msgstr "Variablat bazike"
+
+msgid "Built-In"
+msgstr "Built-In"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Category"
+msgstr "Kategoria"
+
+msgid "Change Password"
+msgstr "Ndrysho Fjalekalimin"
+
+msgid "Change Primary Department"
+msgstr "Ndrysho Departamentin Kryesor"
+
+msgid "Change Status &mdash; %1$d %2$s selected"
+msgstr "Ndryshuar Statusi &mdash; %1$d %2$s zgjedhur"
+
+msgid "Change the primary department and primary role of the selected agents"
+msgstr "Ndryshoni departamentin primar dhe rolin primar të agjentëve të përzgjedhur"
+
+msgid "Change user for ticket #%s"
+msgstr "Ndrysho përdoruesin për tiketën #%s"
+
+msgid "Check Ticket Status"
+msgstr "Ver Estado de un Ticket"
+
+msgid "Clone an existing agent"
+msgstr "Klononi një agjent ekzistues"
+
+msgid "Clone an existing role"
+msgstr "Klono rolin egzistues"
+
+msgid "Close Task #%s"
+msgstr "Mbylle Punen #%s"
+
+msgid "Closed"
+msgstr "E Mbyllur"
+
+msgid "Closed Date"
+msgstr "Data e Mbylljes"
+
+msgid "Closed by <b>{somebody}</b> with status of {<TicketStatus>data.status} {timestamp}"
+msgstr "Mbyllur nga <b>{somebody}</b> me statusin e {<TicketStatus>data.status} {timestamp}"
+
+msgid "Closed by <b>{somebody}</b> {timestamp}"
+msgstr "Mbyllur nga <b>{somebody}</b> {timestamp}"
+
+msgid "Communication"
+msgstr "Komunikimi"
+
+msgid "Company Information"
+msgstr "Informatat e Kompanisë"
+
+msgid "Complete the form below and then click Next to verify the setup"
+msgstr "Plotësoni formularin e mëposhtëm dhe më pas klikoni Tjetër për të verifikuar konfigurimin"
+
+msgid "Completed"
+msgstr "E përfunduar"
+
+msgid "Confirm New Password"
+msgstr "Konfirmo fjalëkalimin"
+
+msgid "Confirm your current password and enter a new password to continue"
+msgstr "Konfirmo fjalëkalimin dhe vendos fjalëkalimin e ri që të vazhdosh më tutje"
+
+msgid "Contact admin for such access"
+msgstr "Kontaktoni administratorin për çasje të tillë"
+
+msgid "Correct any errors below and try again."
+msgstr "Korigjo ndonje nga gabimet me poshte dhe provo serish."
+
+msgid "Corresponding Role"
+msgstr "Roli korespondues"
+
+msgid "Create Ticket"
+msgstr "Crear Ticket"
+
+msgid "Created by <b>{somebody}</b> {timestamp}"
+msgstr "Krijuar nga <b>{somebody}</b> {timestamp}"
+
+msgid "Current Password"
+msgstr "Fjalëkalimi i tanishëm"
+
+msgid "Currently locked by %s"
+msgstr "Aktualisht mbyllur nga %s"
+
+msgid "Custom Lists"
+msgstr "Listat e Personalizimit"
+
+msgid "Date Closed"
+msgstr "Data e Mbylljes"
+
+msgid "Date Created"
+msgstr "Data e Krijimit"
+
+msgid "Date created"
+msgstr "Data e krijimit"
+
+msgid "Default Paper Size"
+msgstr "Madhësia e letrës"
+
+msgid "Default SLA"
+msgstr "SLA e zakonshme"
+
+msgid "Default Signature"
+msgstr "Nënshkrimi"
+
+msgid "Default System Email"
+msgstr "Posta Elektronike e Sistemit"
+
+msgid "Delete Tasks"
+msgstr "Fshij detyrat"
+
+msgid "Deleted"
+msgstr "E fshirë"
+
+msgid "Deleted tasks CANNOT be recovered, including any associated attachments."
+msgstr "Tiketat e fshira NUK MUND të kthehen prapa, duke përfshirë edhe bashkangjitjet relevante."
+
+msgid "Deleted tickets CANNOT be recovered, including any associated attachments."
+msgstr "Tiketat e fshira NUK MUND të kthehen prapa, duke përfshirë edhe bashkangjitjet relevante."
+
+msgid "Disable autoresponse"
+msgstr "Çaktivizo autopergjigjejen"
+
+msgid "Domain"
+msgstr "Domaini"
+
+msgid "Draft body not found in request"
+msgstr "Projekti i trupit nuk u gjet në kërkesë"
+
+msgid "Edit"
+msgstr "Edito"
+
+msgid "Email Access Link"
+msgstr "Liga de Acceso a tu Email"
+
+msgid "Email Address"
+msgstr "Posta elektronike(e-mail)"
+
+msgid "Email Address — e.g. me@mycompany.com"
+msgstr "Email adresa - p.sh besnik@kompania.com"
+
+msgid "Email Mailbox"
+msgstr "Email Mailbox"
+
+msgid "Email already registered. Would you like to %1$s sign in %2$s?"
+msgstr "Ky email është i regjistruar. Dëshironi që të %1$s identifikoheni %2$s?"
+
+msgid "Enables attachments, regardless of channel"
+msgstr "Aktivizon bashkëngjitjet, pavarësisht nga kanali"
+
+msgid "Enter a new password"
+msgstr "Vendos fjalëkalimin-passwordin e ri"
+
+msgid "Enter text shown on the image"
+msgstr "Shkruaj tekstin e shfaqur në fotografi"
+
+msgid "Enter the token sent to you and click Verify"
+msgstr "Futni kodin që ju është dërguar dhe klikoni Verifiko"
+
+msgid "Enter your username or email address below"
+msgstr "Shkruaje emrin e përdoruesit ose email adresën Tuaj me poshtë"
+
+msgid "Error"
+msgstr "Gabim"
+
+msgid "Error updating ticket status"
+msgstr "Gabim gjatë freskimit të statusit të tiketës"
+
+msgid "Errors configuring your profile. See messages below"
+msgstr "Gabime rreth konfigurimit të profilit Tuaj. Shiqo mesazhet më poshtë"
+
+msgid "Excessive login attempts (%s)"
+msgstr "Tentime të tepërta për kyçje (%s)"
+
+msgid "Excessive login attempts (user)"
+msgstr "Tentime të tepërta për kyçje (përdorues)"
+
+msgid "Excessive login attempts by a user."
+msgstr "Tentime të tepërta për kyçje nga përdoruesi."
+
+msgid "Expandable Variables"
+msgstr "Variablat ekspanduese"
+
+msgid "Expecting NULL or instance of %s. Got a %s instead"
+msgstr "Pritet NULL ose shembulli i %s. Përkundrazi, mora një %s"
+
+msgid "F. Last"
+msgstr "E. Mbiemri"
+
+msgid "Failed agent login attempt (%s)"
+msgstr "Agjenti dështoi të kyçet (%s)"
+
+msgid "Failed login attempt (user)"
+msgstr "Kyçja dështoi (përdorues)"
+
+msgid "Featured"
+msgstr "Të zgjedhura"
+
+msgid "First L."
+msgstr "First L."
+
+msgid "First Last"
+msgstr "Emri ose Mbiemri"
+
+msgid "First Name"
+msgstr "Emri"
+
+msgid "Forgot your login info? Contact Admin."
+msgstr "Keni harruar informatat e kyçjes? Kontakto Administratorin."
+
+msgid "From"
+msgstr "Prej"
+
+msgid "Guest User"
+msgstr "Invitado"
+
+msgid "Have an account with us?"
+msgstr "Tienes una cuenta con nosotros?"
+
+msgid "Help topic"
+msgstr "Kapitulli mbështetës"
+
+msgid "Helpdesk Name"
+msgstr "Emri i zyrës së ndihmës"
+
+msgid "Helpdesk software - powered by osTicket"
+msgstr "Поддержка от osTicket"
+
+msgid "Hidden"
+msgstr "Fshehur"
+
+msgid "IP Address"
+msgstr "IP Adresa"
+
+msgid "If this is your first time contacting us or you've lost the ticket number, please %s open a new ticket %s"
+msgstr "Si es tu primera vez que nos contactas o perdiste tu numero de ticket, por favor %s abre un nuevo ticket %s"
+
+msgid "Immutable"
+msgstr "I pandryshueshëm"
+
+msgid "Import Items"
+msgstr "Importo Emertimet"
+
+msgid "Import Users"
+msgstr "Importo përdoruesit"
+
+msgid "In the database"
+msgstr "Në bazën e të dhënave"
+
+msgid "Incoming message"
+msgstr "Mesazh i Ri"
+
+msgid "Incomplete client information"
+msgstr "Informatat e klientit nuk janë të plota"
+
+msgid "Internal list for email banning. Do not remove"
+msgstr "Lista e brendshme për ndalimin e postës elektronike. Mos e fshi"
+
+msgid "Internal note <em>(expandable)</em>"
+msgstr "Shënim Intern <em>(i Zgjëruar)</em>"
+
+msgid "Invalid Code"
+msgstr "Kod i pavlefshëm"
+
+msgid "Invalid Code format"
+msgstr "Formati i kodit i pavlefshëm"
+
+msgid "Keywords — Optional"
+msgstr "Fjalë kyçe — Opcionale"
+
+msgid "Knowledgebase"
+msgstr "FAQs"
+
+msgid "Language"
+msgstr "Gjuha"
+
+msgid "Last Message"
+msgstr "Mesazhi i fundit"
+
+msgid "Last Name"
+msgstr "Mbiemri"
+
+msgid "Last, First"
+msgstr "Mbiemri, Emri"
+
+msgid "Link to view the ticket"
+msgstr "Lidhje për të parë biletën"
+
+msgid "List of all recipient names"
+msgstr "Lista e të gjitha emrave pranues"
+
+msgid "List of file names"
+msgstr "Lista e emrave të skedarëve"
+
+msgid "List of names"
+msgstr "Lista e emrave"
+
+msgid "Lock denied!"
+msgstr "Mbyllja ndalohet!"
+
+msgid "Log Date"
+msgstr "Data e Logut"
+
+msgid "Log Out"
+msgstr "Dil"
+
+msgid "Log Title"
+msgstr "Titulli i Logut"
+
+msgid "Log Type"
+msgstr "Lloji i Logut"
+
+msgid "Lookup a user"
+msgstr "Kerko shfrytezuesin"
+
+msgid "Mailbox"
+msgstr "Mailboxi"
+
+msgid "Maintain access to current primary department"
+msgstr "Ruani aksesin në departamentin aktual primar"
+
+msgid "Manage FAQ Access"
+msgstr "Menaxho FAQ (Pyetjet e Shpeshta) Qasjet"
+
+msgid "Message"
+msgstr "Mesazhi"
+
+msgid "Message Posted Successfully"
+msgstr "Mesazhi u dërgua me sukses"
+
+msgid "Message from the EndUser"
+msgstr "Mesazh nga Shfrytezuesi"
+
+msgid "Message recipient"
+msgstr "Pranuesi i mesazhit"
+
+msgid "Message required"
+msgstr "Mesazhi është obligativ"
+
+msgid "Message shown to user if the item entered is not in the list"
+msgstr "Mesazhi i treguar përdoruesit nëse elementi i futur nuk është në listë"
+
+msgid "Miscellaneous"
+msgstr "te ndryshme"
+
+msgid "Must check at least one permission for the role"
+msgstr "Duhet të kontrollojë të paktën një leje për rolin"
+
+msgid "MySQL Password"
+msgstr "MySQL Fjalekalimi"
+
+msgid "MySQL Username"
+msgstr "MySQL Emri i shfrytezuesit"
+
+msgid "Mystery Man"
+msgstr "Njeriu Mister"
+
+msgid "Name"
+msgstr "Emri"
+
+msgid "Name Expansion"
+msgstr "Shfaq Emrin e plotë"
+
+msgid "New Activity Alert"
+msgstr "Vëmendje - Aktivitet i ri"
+
+msgid "New Password"
+msgstr "Fjalëkalimi i ri"
+
+msgid "New Task Alert"
+msgstr "Vëmendje - Detyrë e re"
+
+msgid "New password is required"
+msgstr "Një fjalëkalim i ri ju duhet"
+
+msgid "Next"
+msgstr "Tjetër"
+
+msgid "No agents available for assignment"
+msgstr "Nuk ka agjent per caktim"
+
+msgid "No fields selected for searching"
+msgstr "Nuk ka fusha të zgjedhura për kërkim"
+
+msgid "No such agent"
+msgstr "Nuk ka nje agjent te ketille"
+
+msgid "No such task"
+msgstr "Nuk ka nje pune te tille"
+
+msgid "No such thread"
+msgstr "Asnjë thred i tillë"
+
+msgid "No such ticket"
+msgstr "Kërkesa nuk ekziston"
+
+msgid "No teams available for assignment"
+msgstr "Ska ekip per caktim"
+
+msgid "Not yet registered?"
+msgstr "Nuk jeni regjistruar ende?"
+
+msgid "Note posted successfully"
+msgstr "Mesazhi u dërgua me sukses"
+
+msgid "One of my teams"
+msgstr "Nje nga ekipet e mia"
+
+msgid "Open a New Ticket"
+msgstr "Abrir un nuevo Ticket"
+
+msgid "Opened"
+msgstr "E Hapur"
+
+msgid "Optional reason for deleting %s"
+msgstr "Arsye e jo-domosdoshme për fshirjen e %s"
+
+msgid "Optional reason for the assignment"
+msgstr "Arsyeja Opcionale për caktimin"
+
+msgid "Optional reason for the claim"
+msgstr "Arsyeja fakultative e kërkesës"
+
+msgid "Optional reason for the transfer"
+msgstr "Arsyeja origjinale për transfer"
+
+msgid "Optionally select a leader for the team"
+msgstr "Opsionale zgjidhni një udhëheqës për ekipin"
+
+msgid "Organization Lookup"
+msgstr "Kërko Organizatën"
+
+msgid "Original Message"
+msgstr "Mesazhi fillestar"
+
+msgid "Oscar's A-Team"
+msgstr "Ekipi A-Oscar"
+
+msgid "Other Languages"
+msgstr "Gjuhet tjera"
+
+msgid "Other Variables"
+msgstr "Variabla të tjera"
+
+msgid "Outgoing response"
+msgstr "Përgjigjeja e Kerkeses"
+
+msgid "Overdue"
+msgstr "e vonuar"
+
+msgid "Pages"
+msgstr "Faqet"
+
+msgid "Parent"
+msgstr "Prindi"
+
+msgid "Password"
+msgstr "Fjalekalimi"
+
+msgid "Password change required to continue"
+msgstr "Ndryshimi i fjalëkalimit është i obligueshëm për të vazhduar"
+
+msgid "Password reset is not enabled for your account. Contact your administrator"
+msgstr "Mundësia e ndryshimit të fjalëkalimit në llogarinë Tuaj nuk është aktivizuar. Kontakto administratorin"
+
+msgid "Password resets are disabled"
+msgstr "Ndryshimi i fjalëkalimit është i bllokuar"
+
+msgid "Password update failed:"
+msgstr "Deshtoi freskimi i fjalekalimit:"
+
+msgid "Passwords do not match"
+msgstr "Fjalëkalimi duhet të jetë i njejtë"
+
+msgid "Permission denied"
+msgstr "Qasja refuzohet"
+
+msgid "Personal name"
+msgstr "Emri personal"
+
+msgid "Phone number | ext"
+msgstr "Numri i Telefonit | ext"
+
+msgid "Please Wait!"
+msgstr "Ожидайте"
+
+msgid "Please fill in the form below to open a new ticket."
+msgstr "Por favor complete el formulario a continuacion."
+
+msgid "Please note that non-base variables depend on the context of use. Visit osTicket Wiki for up to date documentation."
+msgstr "Vërejtëje: variablat bazike bazohen në mënyren kontekstuale të përdorimit. Vizitojeni osTicket Wiki për manualet e përditësuara."
+
+msgid "Please provide your email address and a ticket number."
+msgstr "Por favor escribe tu email y tu numero de ticket."
+
+msgid "Please wait... it will take a second!"
+msgstr "Ожидайте... это займет пару секунд."
+
+msgid "Poster"
+msgstr "Dërguesi"
+
+msgid "Premade"
+msgstr "Premade"
+
+msgid "Primary Role"
+msgstr "Roli kryesor"
+
+msgid "Profile"
+msgstr "Profil"
+
+msgid "Query argument is required"
+msgstr "Argumenti i kërkesës është i domosdoshëm"
+
+msgid "Re-enter your username or email"
+msgstr "Ri-shkruaj emrin e përdoruesit ose emailin"
+
+msgid "Received From: %1$s <%2$s>"
+msgstr "Pranuar nga: %1$s <%2$s>"
+
+msgid "Recipient"
+msgstr "Pranuesi"
+
+msgid "Refresh"
+msgstr "Actualizar"
+
+msgid "Related Resources"
+msgstr "Burime të ngjashme"
+
+msgid "Reopen"
+msgstr "Rihap"
+
+msgid "Reopen Task #%s"
+msgstr "Rihape Punen #%s"
+
+msgid "Reopened"
+msgstr "E Rihapur"
+
+msgid "Report timeframe"
+msgstr "Afati kohor i raportimit"
+
+msgid "Require password change at next login"
+msgstr "Kërkoni ndryshim të fjalëkalimit në hyrjen tjetër"
+
+msgid "Reset"
+msgstr "Resetear"
+
+msgid "Reset Agent Permissions"
+msgstr "Reset Autorizimet e Agjentit"
+
+msgid "Reset link used by the password reset feature"
+msgstr "Vegëza për ndihmën e ndryshimit te fjalëkalimit te harruar"
+
+msgid "Response Time"
+msgstr "Koha e përgjigjeve"
+
+msgid "Role for primary department is required"
+msgstr "Kërkohet roli për departamentin parësor"
+
+msgid "Roles"
+msgstr "Rolet"
+
+msgid "See all tickets in search results, regardless of access"
+msgstr "Shikoni të gjitha biletat në rezultatet e kërkimit, pavarësisht nga aksesi"
+
+msgid "Select Organization"
+msgstr "Zgjedh një Organizatë"
+
+msgid "Select Role"
+msgstr "Zgjedhë Rolin"
+
+msgid "Select a Help Topic"
+msgstr "Seleccione un topico de ayuda"
+
+msgid "Select a Team"
+msgstr "Zgjedh Ekipin"
+
+msgid "Select a department"
+msgstr "Zgjedh departamentin"
+
+msgid "Select a valid role"
+msgstr "Zgjidh një rol të vlefshëm"
+
+msgid "Select an Agent"
+msgstr "Zgjedh nje Agjent"
+
+msgid "Send a welcome email with login information"
+msgstr "Dërgoni një email mirëseardhjeje me informacionin e hyrjes"
+
+msgid "Send an Email"
+msgstr "Dergo Email"
+
+msgid "Send the agent a password reset email"
+msgstr "Dërgojini agjentit një email për rivendosjen e fjalëkalimit"
+
+msgid "Service Time"
+msgstr "Koha e shërbimit"
+
+msgid "Set"
+msgstr "Vendos"
+
+msgid "Set Agent Password"
+msgstr "Vendos Fjalekalimin e Agjentit"
+
+msgid "Set Department"
+msgstr "Vendose Departmentin"
+
+msgid "Set Help Topic"
+msgstr "Cakto temën e ndihmës"
+
+msgid "Set Priority"
+msgstr "Vendos prioritetin"
+
+msgid "Set SLA Plan"
+msgstr "Vendosni Planin SLA"
+
+msgid "Set Ticket Status"
+msgstr "Vendos Statusin e Tiketes"
+
+msgid "Setup completed successfully"
+msgstr "Setup u krye me sukses"
+
+msgid "Sign In"
+msgstr "Identifikohu"
+
+msgid "Signature"
+msgstr "Nënshkrimi"
+
+msgid "State"
+msgstr "Gjendja"
+
+msgid "State name (e.g. open or closed)"
+msgstr "Gjendja (p.sh. e hapur ose e mbyllur)"
+
+msgid "Statistics"
+msgstr "Statistikat"
+
+msgid "Stats"
+msgstr "Statistikat"
+
+msgid "Status"
+msgstr "Statusi"
+
+msgid "Status changed to %s"
+msgstr "Statusi u ndryshua në %s"
+
+msgid "Status label"
+msgstr "Etiketa e statusit"
+
+msgid "Status selection required"
+msgstr "Kerkohet zgjedhja e statusit"
+
+msgid "Subject"
+msgstr "Subjekti"
+
+msgid "Successfully changed status of %1$s to %2$s"
+msgstr "Statusi i %1$s u ndryshua me sukses në %2$s"
+
+msgid "Successfully deleted %s."
+msgstr "%s u fshi me sukses."
+
+msgid "Support Center"
+msgstr "Centro de soporte"
+
+msgid "Support Center Home"
+msgstr "Inicio Centro de Soporte"
+
+msgid "Support Ticket System Offline"
+msgstr "Sistemi për mbështetjen e kërkesave është jashtë funksionit"
+
+msgid "Support ticket request created"
+msgstr "Kërkesa për mbështetje është krijuar"
+
+msgid "System Logs"
+msgstr "Logat e Sistemit"
+
+msgid "Task"
+msgstr "Puna"
+
+msgid "Task #%1$s deleted by %2$s"
+msgstr "Detyra #%1$s u fshi nga %2$s"
+
+msgid "Task #%s deleted"
+msgstr "Detyra #%s është fshirë"
+
+msgid "Task #%s: %s"
+msgstr "Tiketa #%s: %s"
+
+msgid "Task Assignment Alert"
+msgstr "Sinjalizim për caktimin e detyrave"
+
+msgid "Task Email Templates"
+msgstr "Modelet e postës elektronike të detyrave"
+
+msgid "Task Number"
+msgstr "Numri i Punes"
+
+msgid "Task Queue"
+msgstr "Radha e detyrave"
+
+msgid "Task Thread"
+msgstr "%1$s transferohet nga %2$s në %3$s"
+
+msgid "Task already in the department"
+msgstr "Detyra egziston në departament"
+
+msgid "Task assigned to %s"
+msgstr "Detyra i është caktuar %s"
+
+msgid "Tasks"
+msgstr "Detyrat"
+
+msgid "Team does not have members"
+msgstr "Ekipi nuk ka anëtarë"
+
+msgid "Team is disabled"
+msgstr "Ekipi është i çaktivizuar"
+
+msgid "Template used to notify collaborators on task activity."
+msgstr "Modelet e postës elektronike të detyrave"
+
+msgid "Test Outgoing Email"
+msgstr "Testimi i Dergimit te Mailit"
+
+msgid "Text Input"
+msgstr "Text Input"
+
+msgid "There are no tasks matching your criteria."
+msgstr "Nuk ka detyra që përputhen me kriteret tuaja."
+
+msgid "This department is for internal use"
+msgstr "Ky departament është për përdorim të brendshëm"
+
+msgid "This is a required field"
+msgstr "Kjo është një fushë e kërkuar"
+
+msgid "This task"
+msgstr "Kjo pune"
+
+msgid "This ticket"
+msgstr "Kjo tiketë"
+
+msgid "Thread Entry expansions"
+msgstr "Thread Entry expansions"
+
+msgid "Ticket #%1$s: %2$s"
+msgstr "Tiketa #%1$s: %2$s"
+
+msgid "Ticket #%s"
+msgstr "Tiketa #%s"
+
+msgid "Ticket #%s: %s"
+msgstr "Tiketa #%s: %s"
+
+msgid "Ticket Activity"
+msgstr "Aktiviteti i Tiketes"
+
+msgid "Ticket Agent Email Templates"
+msgstr "Modelet e postës elektronike të agjentit të biletave"
+
+msgid "Ticket End-User Email Templates"
+msgstr "Modelet e emailit të përdoruesit përfundimtar të biletave"
+
+msgid "Ticket ID"
+msgstr "ID e Kërkesës"
+
+msgid "Ticket Number"
+msgstr "Numero de Ticket"
+
+msgid "Ticket Thread"
+msgstr "Historiku Kërkesës"
+
+msgid "Ticket Thread expansions"
+msgstr "Ekspando historikun e kërkesës"
+
+msgid "Ticket Variables"
+msgstr "Variablat e Kërkesës"
+
+msgid "Ticket already set to %s status"
+msgstr "Statusi i tiketës vetëm është përcaktuar si %s"
+
+msgid "Time"
+msgstr "Koha"
+
+msgid "Time Zone"
+msgstr "Time Zone"
+
+msgid "Time of last update"
+msgstr "Koha e përditësimit të fundit"
+
+msgid "Timeout"
+msgstr "Jashtë kohe"
+
+msgid "To"
+msgstr "Per"
+
+msgid "To better serve you, we encourage our clients to register for an account and verify the email address we have on record."
+msgstr "Për t'ju shërbyer më mirë, ne inkurajojmë klientët tanë të regjistrohen për një llogari dhe të verifikojnë adresën e emailit që kemi në regjistrim."
+
+msgid "Token sent to you!"
+msgstr "Token u dërgua"
+
+msgid "Top-Level Department"
+msgstr "Departamenti i nivelit më të lart"
+
+msgid "Topics"
+msgstr "Tema të ndryshme"
+
+msgid "Two Factor Authentication configuration required to continue"
+msgstr "Që të vazhdoni kërkohet të konfigurohet Verifikimi i Dyfishtë"
+
+msgid "Type"
+msgstr "Lloji"
+
+msgid "Unable to %1$s %2$s"
+msgstr "E pamundur %1$s %2$s"
+
+msgid "Unable to assign %s"
+msgstr "E pamundur te caktohet %s"
+
+msgid "Unable to assign task"
+msgstr "E pamundur te caktohet puna"
+
+msgid "Unable to assign ticket"
+msgstr "E pamundur te caktohet puna"
+
+msgid "Unable to change status for %s"
+msgstr "Statusi i %s nuk mund të ndryshohet"
+
+msgid "Unable to change status of %1$s"
+msgstr "Statusi i %s nuk mund të ndryshohet"
+
+msgid "Unable to change status of the task"
+msgstr "Statusi i punes nuk mund të ndryshohet"
+
+msgid "Unable to claim task"
+msgstr "E pamundur te kerkohet puna"
+
+msgid "Unable to claim ticket"
+msgstr "E pamundur te krijohet tiketa"
+
+msgid "Unable to create a ticket."
+msgstr "E pamundur te krijohet tiketa."
+
+msgid "Unable to create local account. See messages below"
+msgstr "E pamundur te krijohet llogaria. Shiqo mesazhin më poshtë"
+
+msgid "Unable to delete task"
+msgstr "E pamundur te fshihet puna"
+
+msgid "Unable to email via SMTP"
+msgstr "E kam të pamundur që të dërgoj email përmes SMTP"
+
+msgid "Unable to find user in directory"
+msgstr "Përdoruesi nuk mund të gjendet në direktori"
+
+msgid "Unable to import (%s): %s"
+msgstr "Nuk mund të importohet (%s): %s"
+
+msgid "Unable to import item: %s"
+msgstr "E kam të pamundur që të importoj %s"
+
+msgid "Unable to parse submitted csv: "
+msgstr "Csv e dorëzuar nuk mund të analizohet:"
+
+msgid "Unable to parse submitted items"
+msgstr "Artikujt e dorëzuar nuk mund të analizohen"
+
+msgid "Unable to post the message."
+msgstr "E pamundur te postoj porosine."
+
+msgid "Unable to post the note - missing or invalid data."
+msgstr "Nuk mund të postoj shënimi - të dhënat e zhdukura ose të pavlefshme."
+
+msgid "Unable to post the reply - missing or invalid data."
+msgstr "Nuk mund të postoj përgjigjejen - të dhënat e zhdukura ose të pavlefshme."
+
+msgid "Unable to register account. See messages below"
+msgstr "E pamundur të regjistrohet/krijohet llogaria. Shiqo mesazhin më poshtë"
+
+msgid "Unable to transfer %s"
+msgstr "E pamundur te bartet %s"
+
+msgid "Unable to transfer task"
+msgstr "E pamundur te bartet puna"
+
+msgid "Unable to transfer ticket"
+msgstr "E pamundur te bartet puna"
+
+msgid "Unable to update account."
+msgstr "Nuk mund të përditësohet llogaria."
+
+msgid "Unable to upload backdrop image: %s"
+msgstr "E pamundur të ngarkoni imazhin e sfondit: %s"
+
+msgid "Unable to verify the token - try again!"
+msgstr "E pamundur të verifikohet token"
+
+msgid "Unknown action"
+msgstr "Veprim i panjohur"
+
+msgid "Unknown assignee"
+msgstr "Percaktimi i panjohur"
+
+msgid "Unknown department"
+msgstr "Departament i panjofshëm"
+
+msgid "Unknown or invalid"
+msgstr "I panjofshëm ose jo-valid"
+
+msgid "Unknown or invalid file"
+msgstr "Dokument i panjohur ose jo valid"
+
+msgid "Unknown or invalid input"
+msgstr "Shenim i panjohur ose jo valid"
+
+msgid "Unknown or invalid ticket ID."
+msgstr "ID e Kërkesës është e panjohur ose jo-valide."
+
+msgid "Unknown status"
+msgstr "Statusi i panjohur"
+
+msgid "Unknown user selected"
+msgstr "Përdoruesi i zgjedhur është i panjohur"
+
+msgid "Update %s"
+msgstr "Përditëso %s"
+
+msgid "Update posted successfully"
+msgstr "Ndryshimi u postua me sukses"
+
+msgid "Updated by <b>{somebody}</b> {timestamp} — %s"
+msgstr "Ndryshuar nga <b>{somebody}</b> {timestamp} — %s"
+
+msgid "Upgrade Failed: Invalid or wrong hash [%s]"
+msgstr "Freskimi Dështoi: Hash jo-valid ose i gabuar [%s]"
+
+msgid "Upgraded to %s ... post-upgrade checks!"
+msgstr "Freskimi në %s ... kontrollimet pas freskimit!"
+
+msgid "Use Reply-To Email"
+msgstr "Përdorni përgjigjen në email"
+
+msgid "User already belongs to this organization!"
+msgstr "Përdoruesi tashmë i përket kësaj organizate!"
+
+msgid "User already registered"
+msgstr "Përdoruesi vetëm ekziston"
+
+msgid "User posting the message"
+msgstr "Zyrtari që postoi mesazhin"
+
+msgid "Username"
+msgstr "Emri i shfrytezuesit"
+
+msgid "Valid CSRF Token Required"
+msgstr "Validiteti i CSFR Token kërkohet"
+
+msgid "Valid email address and ticket number required"
+msgstr "Një email valid dhe numri i kërkesës Tuaj - Kërkohen"
+
+msgid "Valid regular expression"
+msgstr "Shprehje e rregullt e vlefshme"
+
+msgid "Valid username or email address is required"
+msgstr "Një emër-përdoruesi dhe një email valid është obligativ"
+
+msgid "Value already in use"
+msgstr "Vlera eshte perdorur"
+
+msgid "View"
+msgstr "Shfaq"
+
+msgid "We have a problem ... wait a sec."
+msgstr "Kemi një problem... prisni pak sekonda."
+
+msgid "We're done!"
+msgstr "Përfunduam!"
+
+msgid "Web"
+msgstr "Siti"
+
+msgid "Welcome to the Support Center"
+msgstr "Mirësevini në Suport Center"
+
+msgid "You cannot delete a user with tickets!"
+msgstr "Nuk mund të fshini përdorues që ka tiketa!"
+
+msgid "You do not have permission %s"
+msgstr "Nuk keni leje %s"
+
+msgid "You do not have permission to %s tasks"
+msgstr "Nuk keni qasje per %s punet"
+
+msgid "You do not have permission to delete a user with tickets!"
+msgstr "Nuk keni leje të fshini përdorues që ka tiketa!"
+
+msgid "You must select at least %s."
+msgstr "Duhet të zgjidhni së paku %s."
+
+msgid "You no longer have access to #%s."
+msgstr "Nuk keni qasje ne #%s."
+
+msgid "You've reached maximum failed login attempts allowed."
+msgstr "Keni arritur maksimumin e lejuar të dështimeve për kyçje."
+
+msgid "a year ago"
+msgstr "nje vite me pare"
+
+msgid "about a minute ago"
+msgstr "nje minute me pare"
+
+msgid "about a month ago"
+msgstr "nje muaj me pare"
+
+msgid "about an hour ago"
+msgstr "afer nje ore me pare"
+
+msgid "added <strong>%1$s</strong>"
+msgstr "shtuar <strong>%1$s</strong>"
+
+msgid "added <strong>%1$s</strong> and removed <strong>%2$s</strong>"
+msgstr "shtuar <strong>%1$s</strong> dhe hequr <strong>%2$s</strong>"
+
+msgid "advanced"
+msgstr "Avanzado"
+
+msgid "after"
+msgstr "pas"
+
+msgid "assign"
+msgstr "cakto"
+
+msgid "assigned"
+msgstr "caktohet"
+
+msgid "before"
+msgstr "para"
+
+msgid "between"
+msgstr "ne mes"
+
+msgid "changed from <strong>%1$s</strong> to <strong>%2$s</strong>"
+msgstr "ndryshuar nga <strong>%1$s</strong> ne <strong>%2$s</strong>"
+
+msgid "changed to <strong>%1$s</strong>"
+msgstr "ndryshuar <strong>%1$s</strong>"
+
+msgid "checked"
+msgstr "zgjedhur"
+
+msgid "claimed"
+msgstr "kerkuar"
+
+msgid "contains"
+msgstr "permban"
+
+msgid "cron.php only supports local cron calls - use http -> api/tasks/cron"
+msgstr "Cron.php përkrahë vetem thirrjet lokale të  cron-it - http -> api/tasks/cron"
+
+msgid "delete"
+msgstr "fshi"
+
+msgid "deleted sucessfully"
+msgstr "është fshirë me sukses"
+
+msgid "does not have a value"
+msgstr "nuk ka vlere"
+
+msgid "does not include"
+msgstr "nuk perfshine"
+
+msgid "e.g. 051243"
+msgstr "Ej. 234312"
+
+msgid "e.g. john.doe@osticket.com"
+msgstr "Ej. jcesar@chambix.com"
+
+msgid "email"
+msgid_plural "emails"
+msgstr[0] "emaili"
+msgstr[1] "emailat"
+
+msgid "end user"
+msgid_plural "end users"
+msgstr[0] "përdoruesi"
+msgstr[1] "përdoruesit"
+
+msgid "external ID"
+msgstr "ID eksterne"
+
+msgid "has a value"
+msgstr "ka vlere"
+
+msgid "in %d days"
+msgstr "per %d dite"
+
+msgid "in %d hours"
+msgstr "per %d ore"
+
+msgid "in %d minutes"
+msgstr "per %d minuta"
+
+msgid "in %d months"
+msgstr "per %d muaj"
+
+msgid "in %d seconds"
+msgstr "ne %d sekonda"
+
+msgid "in %d years"
+msgstr "per %d vite"
+
+msgid "in a year"
+msgstr "per nje vite"
+
+msgid "in about a minute"
+msgstr "per nje minute"
+
+msgid "in about a month"
+msgstr "per nje muaj"
+
+msgid "in about an hour"
+msgstr "per nje ore"
+
+msgid "in the last n days"
+msgstr "ne n ditet e fundit"
+
+msgid "in the next n days"
+msgstr "ne n ditet e ardhshme"
+
+msgid "includes"
+msgstr "perfshine"
+
+msgid "internal ID"
+msgstr "ID interne"
+
+msgid "is"
+msgstr "eshte"
+
+msgid "is not"
+msgstr "nuk eshte"
+
+msgid "just now"
+msgstr "mu tani"
+
+msgid "log entry"
+msgstr "hyrje në librin e gjurmëve"
+
+msgid "matches"
+msgstr "perputhet"
+
+msgid "merge into this one"
+msgstr "Bashko tek kjo"
+
+msgid "not on"
+msgstr "not on"
+
+msgid "now"
+msgstr "tani"
+
+msgid "on"
+msgstr "on"
+
+msgid "one task"
+msgstr "nje pune"
+
+msgid "one ticket"
+msgstr "një tiketë"
+
+msgid "or %s register for an account %s to access all your tickets."
+msgstr "o %s registrate %s para accesar a todos tus tickets."
+
+msgid "osTicket's base url (FQDN)"
+msgstr "osTicket URL-ja (FQDN)"
+
+msgid "pipe.php only supports local piping - use http -> api/tickets.email"
+msgstr "pipe.php përkrahë vetëm tunelin lokal - pëerdor http -> api/tickets.email"
+
+msgid "process"
+msgstr "procesi"
+
+msgid "removed <strong>%1$s</strong>"
+msgstr "hequr <strong>%1$s</strong>"
+
+msgid "reopen"
+msgstr "rihap"
+
+msgid "see name expansion"
+msgstr "Shfaqe Emrin e plotë"
+
+msgid "selected task"
+msgid_plural "selected tasks"
+msgstr[0] "puna e zgjedhur"
+msgstr[1] "punet e zgjedhura"
+
+msgid "selected ticket"
+msgid_plural "selected tickets"
+msgstr[0] "tiketa e selektuar"
+msgstr[1] "tiketat e selektuara"
+
+msgid "set to <strong>%2$s</strong>"
+msgstr "ndrysho ne <strong>%2$s</strong>"
+
+msgid "status"
+msgstr "statusi"
+
+msgid "the agent"
+msgstr "agjenti"
+
+msgid "the team"
+msgstr "ekipi"
+
+msgid "this task"
+msgstr "kjo pune"
+
+msgid "this ticket"
+msgstr "kjo tiketë"
+
+msgid "ticket"
+msgid_plural "tickets"
+msgstr[0] "tiketa"
+msgstr[1] "tiketat"
+
+msgid "to a Team"
+msgstr "per Ekipin"
+
+msgid "to an Agent"
+msgstr "per nje Agjent"
+
+msgid "to archive/delete tickets"
+msgstr "të arkivoni/fshini tiketa"
+
+msgid "to delete tickets"
+msgstr "të fshihen tiketat"
+
+msgid "to mass manage tickets"
+msgstr "të administroni tiketa me shumicë"
+
+msgid "to reopen tickets"
+msgstr "të ri-hapni tiketa"
+
+msgid "to resolve/close tickets"
+msgstr "të zgjidhni/mbyllni tiketa"
+
+msgid "transfer"
+msgstr "transfero"
+
+msgid "transferred"
+msgstr "transferuar"
+
+msgid "unassigned"
+msgstr "pacaktuar"
+
+msgid "unchecked"
+msgstr "pa zgjedhur"
+
+msgid "unset <strong>%1$s</strong>"
+msgstr "hequr <strong>%1$s</strong>"
+
+msgid "yesterday"
+msgstr "dje"
+
+msgid "you"
+msgstr "ju"
+
+msgctxt "ticket state name"
+msgid "Archived"
+msgstr "E arkivuar"
+
+msgctxt "ticket state name"
+msgid "Closed"
+msgstr "E Mbyllur"
+
+msgctxt "ticket state name"
+msgid "Deleted"
+msgstr "E fshirë"

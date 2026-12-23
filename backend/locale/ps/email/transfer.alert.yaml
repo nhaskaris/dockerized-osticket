@@ -1,0 +1,30 @@
+#Email template: transfer.alert.yaml
+#Sent to staff members when a ticket is assigned to them. Tickets can be
+#assigned automatically by the system or manually by another staff member.
+#Use %{assigner} to distinguish who made the assignment.
+---
+notes: |
+  Sent to agents when a ticket is transfered to a department to which
+  they are a member.
+subject: |
+  ټکټ #%{ticket.number} انتقال - %{ticket.dept.name}
+body: |
+  <h3>سلام %{recipient.name},</h3>
+  ټکټ <a href="%{ticket.staff_link}">#%{ticket.number}</a> شوی دی
+  لخوا %{ticket.dept.name} څانګې ته لیږدول شوی
+  <strong>%{staff.name.short}</strong>
+  <br>
+  <br>
+  <blockquote>
+       %{comments}
+  </blockquote>
+  <hr>
+  <div>ټیکټ ته د لیدلو یا ځواب ورکولو لپاره، مهرباني وکړئ <a
+  د ملاتړ ټکټ سیسټم ته href="%{ticket.staff_link}">ننوتل</a>.
+  </div>
+  <em style="font-size: small; ">ستاسو دوستانه پیرودونکي ملاتړ
+  سیسټم</em>
+  <br>
+  <a href="https://osticket.com/"><img width="126" height="19"
+       alt="د osTicket لخوا ځواکمن شوی" style="width: 126px;"
+       src="cid:b56944cb4722cc5cda9d1e23a3ea7fbc"/></a>

@@ -1,0 +1,45 @@
+#Email template: ticket.alert.yaml
+#Sent to a staff member when a new ticket is created in the system. This
+#applies to tickets created via email, the web portal, or the api.
+---
+notes: |
+  Tiek nosūtīts atbalsta grupas darbiniekam, kad sistēmā tiek izveidots jauns pieteikums. Šī darbība tiek piemērota pieteikumiem, kas tiek izveidoti caur e-pastu, portālu vai API.
+subject: |
+  Jaunas biļetes ziņojums
+body: |
+  <h2>Sveiki %{recipient.name},</h2>
+  Izveidots jauns pieteikums #%{ticket.number}
+  <br>
+  <br>
+  <table>
+  <tbody>
+  <tr>
+      <td>
+          <strong>No</strong>:
+      </td>
+      <td>
+          %{ticket.name} &lt;%{ticket.email}&gt;
+      </td>
+  </tr>
+  <tr>
+      <td>
+          <strong>Nodaļa</strong>:
+      </td>
+      <td>
+          %{ticket.dept.name}
+      </td>
+  </tr>
+  </tbody>
+  </table>
+  <br>
+  %{message}
+  <br>
+  <br>
+  <hr>
+  <div>Lai apskatītu pieteikumu vai atbildētu uz to, lūdzu <a
+  href="%{ticket.staff_link}">pieslēdzies</a> pieteikumu sistēmai</div>
+  <em style="font-size: small">Jūsu draudzīgā klientu atbalsta sistēma</em>
+  <br>
+  <a href="https://osticket.com/"><img width="126" height="19"
+      style="width: 126px; " alt="Powered By osTicket"
+      src="cid:b56944cb4722cc5cda9d1e23a3ea7fbc"/></a>

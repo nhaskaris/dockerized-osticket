@@ -1,0 +1,50 @@
+#Email template: assigned.alert.yaml
+#Sent to staff members when a ticket is assigned to them. Tickets can be
+#assigned automatically by the system or manually by another staff member.
+#Use %{assigner} to distinguish who made the assignment.
+---
+notes: |
+  د کارمندانو غړو ته لیږل کیږي کله چې دوی ته ټکټ ورکړل شي. ټکټونه کیدی شي
+  د سیسټم لخوا په اوتومات ډول یا په لاسي ډول د بل کارمندانو لخوا ټاکل شوی
+  غړی %{assigner} وکاروئ د دې توپیر لپاره چې دنده چا کړې.
+subject: |
+  ټکټ تاسو ته ټاکل شوی
+body: |
+  <h3><strong>سلام%{assignee.name.first},</strong></h3>
+  ټکټ<a href="%{ticket.staff_link}">#%{ticket.number}</a> 
+  لخوا تاسو ته ګمارل شوی %{assigner.name.short}
+  <br>
+  <br>
+  <table>
+  <tbody>
+  <tr>
+      <td>
+           <strong>څخه</strong>:
+      </td>
+      <td>
+           %{ticket.name} &lt;%{ticket.email}&gt;
+      </td>
+  </tr>
+  <tr>
+      <td>
+           <strong>موضوع</strong>:
+      </td>
+      <td>
+           %{ticket.subject}
+      </td>
+  </tr>
+  </tbody>
+  </table>
+  <br>
+  %{comments}
+  <br>
+  <br>
+  <hr>
+  <div>ټیکټ ته د لیدو / ځواب ورکولو لپاره ، مهرباني وکړئ <a
+  href="%{ticket.staff_link}"><span style="color: rgb(84, 141, 212);"
+  >د ننه کیدل</span></a>د ملاتړ ټکټ سیسټم ته</div>
+  <em style="font-size: small; ">ستاسو دوستانه پیرودونکي ملاتړ
+  سیسټم</em>
+  <br>
+  <img src="cid:b56944cb4722cc5cda9d1e23a3ea7fbc"
+  alt="Powered by osTicket" width="126" height="19" style="width: 126px;">

@@ -1,0 +1,1285 @@
+msgid ""
+msgstr "Language: is\nContent-Type: text/plain; charset=UTF-8\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%1$d of %2$d %3$s %4$s"
+msgstr "%1$d af %2$d %3$s %4$s"
+
+msgid "%1$d of %2$d %3$s status changed to %4$s"
+msgstr "%1$d af %2$d %3$s stöðum breytt í %4$s"
+
+msgid "%1$d of %2$d selected tickets"
+msgstr "%1$d af %2$d völdum beiðnum"
+
+msgid "%1$s (%2$s) logged in [%3$s]"
+msgstr "%1$s (%2$s) tengdi [%3$s]"
+
+msgid "%1$s Ticket #%2$s"
+msgstr "%1$s Beiðni #%2$s"
+
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] "%d mínúta"
+msgstr[1] "%d mínútur"
+
+msgid "%s &mdash; Organization"
+msgstr "%s &mdash; Stofnun"
+
+msgid "%s - access link sent to your email!"
+msgstr "%s - aðgangs hlekkur sendur í tölvupósti til þín!"
+
+msgid "%s added as a collaborator"
+msgstr "%s bætt við sem þáttakanda"
+
+msgid "%s is a required field"
+msgstr "Það verður að skrá %s"
+
+msgid "%s is already a collaborator"
+msgstr "%s er nú þegar þáttakandi"
+
+msgid "%s is required"
+msgstr "Það verður að skrá %s"
+
+msgid "%s logged in [%s], via %s"
+msgstr "%s tengdi sig [%s], í gegnum %s"
+
+msgid "%s logged out [%s]"
+msgstr "%s aftengdist [%s]"
+
+msgid "%s status changed to %s"
+msgstr "stöðu %s breytt í %s"
+
+msgid "%s successfully"
+msgstr "%s tókst"
+
+msgid "%s transferred to %s department"
+msgstr "%s fært til %s deildar"
+
+msgid "%s: Poorly encoded base64 data"
+msgstr "%s: Illa enkóðuð base64 gögn"
+
+msgid "%s: Unexpected data received in API request"
+msgstr "%s: Unexpected data received in API request"
+
+msgid "%s: Unknown or invalid ID."
+msgstr "%s: Óþekkt eða ógilt auðkennisnúmer."
+
+msgid "(disabled)"
+msgstr "(óvirkt)"
+
+msgid "API Error"
+msgstr "API Error"
+
+msgid "API key not authorized"
+msgstr "Þessi API lykill hefur ekki heimild"
+
+msgid "API key not found/active or source IP not authorized"
+msgstr "API lykill fannst ekki/ekki virkur eða þá að IP tala uppruna þjónst hefur ekki leyfi"
+
+msgid "Accept All Emails"
+msgstr "Samþykkja alla pósta"
+
+msgid "Access Denied. Contact your help desk administrator to have an account registered for you"
+msgstr "Aðgangi hafnað. Hafðu samband við stjórnanda eða kerfisstjóra til að fá aðgang"
+
+msgid "Access Denied. Possibly invalid ticket ID"
+msgstr "Aðgangur bannaður. Hugsanlega ógilt beiðnar númer"
+
+msgid "Access denied"
+msgstr "Aðgangi hafnað"
+
+msgid "Account confirmation required"
+msgstr "Það er þarf að staðfesta aðganginn"
+
+msgid "Account is administratively locked"
+msgstr "Aðganginum hefur verið læst af stjórnanda"
+
+msgid "Active"
+msgstr "Virkt"
+
+msgid "Add New Help Topic"
+msgstr "Bæta við hjálparflokk"
+
+msgid "Add New Organization"
+msgstr "Bæta við stofnun"
+
+msgid "Add New Role"
+msgstr "Skrá nýja stöðu (role)"
+
+msgid "Add New User"
+msgstr "Bæta við nýjum notanda"
+
+msgid "Add Topic"
+msgstr "Bæta við flokk"
+
+msgid "Add User"
+msgstr "Bæta við notanda"
+
+msgid "Agent"
+msgstr "Þjónustufulltrúi"
+
+msgid "Agent Assigned"
+msgstr "Úthlutaður þjónustufulltrúi"
+
+msgid "Agent assigning the ticket"
+msgstr "Þjónustufulltrúi að úthluta beiðni"
+
+msgid "Agent logout"
+msgstr "Skrá út þjónustufulltrúa"
+
+msgid "Agent's ticket view link"
+msgstr "Beiðnarhlekkur þjónustufulltrúa"
+
+msgid "All"
+msgstr "Allt"
+
+msgid "All Help Topics"
+msgstr "Allir hjálparflokkar"
+
+msgid "Alphabetically"
+msgstr "Stafrófsröð"
+
+msgid "Answered"
+msgstr "Svarað"
+
+msgid "Archived"
+msgstr "Geymt"
+
+msgid "Are you sure you want to CLAIM %s?"
+msgstr "Ertu viss um að þú viljir EYÐA %s?"
+
+msgid "Are you sure you want to DELETE %s?"
+msgstr "Ertu viss um að þú viljir EYÐA %s?"
+
+msgid "Are you sure you want to change the user's organization?"
+msgstr "Ertu viss um að þú viljir breyta stofnunn þessa notanda?"
+
+msgid "Assign/transfer comments"
+msgstr "Úthluta/flytja athugasemdir"
+
+msgid "Assigned"
+msgstr "Úthlutað"
+
+msgid "Assigned/closing agent"
+msgstr "Úthlutaður/lokandi þjónustufulltrúi"
+
+msgid "Assigned/closing team"
+msgstr "Úthlutað/lokandi teymi"
+
+msgid "Attachment Count"
+msgstr "Fjöldi viðhengja"
+
+msgid "Attachments (%d)"
+msgstr "Viðhengi (%d)"
+
+msgid "Attempts"
+msgstr "Tilraunir"
+
+msgid "Auth. token used for auto-login"
+msgstr "Auth. token used for auto-login"
+
+msgid "Banned Email Addresses"
+msgstr "Bannlisti netfanga"
+
+msgid "Base Variables"
+msgstr "Base Variables"
+
+msgid "Category already exists"
+msgstr "Flokkur er nú þegar til"
+
+msgid "Category description is required"
+msgstr "Það er nauðsynlegt að skrá lýsingu flokks"
+
+msgid "Category is required"
+msgstr "Það verður að velja flokk"
+
+msgid "Category name is required"
+msgstr "Það verður að skrá nafn flokks"
+
+msgid "Change Password"
+msgstr "Breyta lykilorði"
+
+msgid "Change Primary Department"
+msgstr "Breyta aðal deild"
+
+msgid "Change user for ticket #%s"
+msgstr "Breyta notanda fyrir beiðni #%s"
+
+msgid "Check Ticket Status"
+msgstr "Athugaðu stöðu á beðni"
+
+msgid "Closed"
+msgstr "Lokað"
+
+msgid "Company Information"
+msgstr "Upplýsingar um fyrirtæki"
+
+msgid "Confirm New Password"
+msgstr "Staðfesta nýtt lykilorð"
+
+msgid "Confirm Password"
+msgstr "Staðfestið lykilorð"
+
+msgid "Contact admin for such access"
+msgstr "Hafðu samband við stjórnanda fyrir aðgang"
+
+msgid "Correct any errors below and try again."
+msgstr "Lagfærðu villurnar ef þær eru og reyndu aftur."
+
+msgid "Cron Job"
+msgstr "Cron starf"
+
+msgid "Cron job executed"
+msgstr "Cron starf keyrt"
+
+msgid "Current Password"
+msgstr "Núverandi lykilorð"
+
+msgid "Current Status"
+msgstr "Núverandi staða"
+
+msgid "Current password is required"
+msgstr "Það er verður að skrifa núverandi lykilorð"
+
+msgid "Date Closed"
+msgstr "Lokað dags"
+
+msgid "Date Created"
+msgstr "Stofnað dags"
+
+msgid "Date created"
+msgstr "Dags skráð"
+
+msgid "Date format is required"
+msgstr "Það verður að skrá sniðmát dagsetningar"
+
+msgid "Datetime format is required"
+msgstr "Það verður að skrá sniðmát dagsetningartíma"
+
+msgid "Day, Datetime format is required"
+msgstr "Það verður að skrá sniðmát dags, dagsetningartíma"
+
+msgid "Default Alert Email"
+msgstr "Sjálfgefið tölvupóstfang tilkynninga"
+
+msgid "Default Department"
+msgstr "Sjálfgefin deild"
+
+msgid "Default Department is required"
+msgstr "Það verður að velja sjálfgefna deild"
+
+msgid "Default Help Topic"
+msgstr "Sjálfgefinn hjálparflokkur"
+
+msgid "Default Log Level"
+msgstr "Sjálfgefin log skráning"
+
+msgid "Default MTA"
+msgstr "Sjálfgefin póstþjónn MTA"
+
+msgid "Default Page Size"
+msgstr "Sjálfgefin síðustærð"
+
+msgid "Default Paper Size"
+msgstr "Sjálfgefin pappírsstærð"
+
+msgid "Default Priority"
+msgstr "Sjálfgefinn forgangur"
+
+msgid "Default SLA"
+msgstr "Sjálfgefið ÞS"
+
+msgid "Default Signature"
+msgstr "Sjálfgefin undirskrift"
+
+msgid "Default System Email"
+msgstr "Sjálfgefið tölvupóstfang kerfis"
+
+msgid "Default Timezone is required"
+msgstr "Það verður að velja sjálfgefið tímabelti"
+
+msgid "Default email is required"
+msgstr "Það verður að skrá sjálfgefið netfang"
+
+msgid "Default help topic must be set to active"
+msgstr "Sjálfgefni hjálparflokkurinn verður að vera virkur"
+
+msgid "Delete"
+msgstr "Eyða"
+
+msgid "Deleted"
+msgstr "Eytt"
+
+msgid "Deleted data CANNOT be recovered."
+msgstr "Ekki er hægt að endurheimta eyddum gögnum."
+
+msgid "Deleted tasks CANNOT be recovered, including any associated attachments."
+msgstr "Eydd verk GETA EKKI verið bjargað, það á einnig við um viðhengin."
+
+msgid "Deleted tickets CANNOT be recovered, including any associated attachments."
+msgstr "EKKI er hægt að endurheimta eyddar beiðnir, þar með talið eyddum viðhengjum."
+
+msgid "Department already exists"
+msgstr "Þessi deild er nú þegar til"
+
+msgid "Department is required"
+msgstr "Það verður að velja deild"
+
+msgid "Department selection is required"
+msgstr "Það verður að velja deild"
+
+msgid "Disable"
+msgstr "Óvirkt"
+
+msgid "Disabled"
+msgstr "Óvirkt"
+
+msgid "Draft body not found in request"
+msgstr "Uppkast finnst ekki skv beiðni"
+
+msgid "Due Date"
+msgstr "Klára fyrir"
+
+msgid "Edit"
+msgstr "Breyta"
+
+msgid "Email Address"
+msgstr "Tölvupóstur"
+
+msgid "Email Fetching"
+msgstr "Sækja skilaboð"
+
+msgid "Email Mailbox"
+msgstr "Netfang pósthólf"
+
+msgid "Email already registered. Would you like to %1$s sign in %2$s?"
+msgstr "Þetta netfang er þegar skráð. Viltu %1$s skrá þig inn %2$s?"
+
+msgid "Emails"
+msgstr "Netföng"
+
+msgid "Enable"
+msgstr "Virkja"
+
+msgid "Enter lock time in minutes"
+msgstr "Skrifaðu tíma læsingar í mínútum"
+
+msgid "Enter text shown on the image"
+msgstr "Skrifaðu textann sem stendur á myndinni"
+
+msgid "Enter valid numeric value"
+msgstr "Skrifaðu gilda tölu"
+
+msgid "Enter your username or email address below"
+msgstr "Skrifaðu notendanafn og netfang hér fyrir neðan"
+
+msgid "Error"
+msgstr "Villa"
+
+msgid "Error updating ticket status"
+msgstr "Villa við að uppfæra stöðu beiðnar"
+
+msgid "Errors configuring your profile. See messages below"
+msgstr "Það kom upp villa við að stilla prófílin þinn. Sjáðu skilaboðin hér fyrir neðan"
+
+msgid "Excessive login attempts (%s)"
+msgstr "Of margar innskráninga tilraunir (%s)"
+
+msgid "Excessive login attempts by an agent?"
+msgstr "Óhóflegar innskráningar tilraunir hjá þjónustufulltrúa?"
+
+msgid "Execution Order"
+msgstr "Röðun aðgerða"
+
+msgid "F. Last"
+msgstr "F. Last"
+
+msgid "FAQ answer is required"
+msgstr "Það verður að skrá svar"
+
+msgid "Failed agent login attempt (%s)"
+msgstr "Innskráning þjónustufulltrúa klikkaði (%s)"
+
+msgid "First L."
+msgstr "First L."
+
+msgid "First Last"
+msgstr "Fullt nafn"
+
+msgid "First M. Last"
+msgstr "Firsta M. Eftir"
+
+msgid "First Name"
+msgstr "Fornafn"
+
+msgid "First name is required"
+msgstr "Það verður að skrifa nafn"
+
+msgid "For EndUsers Only"
+msgstr "Aðeins fyrir viðskiptavini"
+
+msgid "Forgot your login info? Contact Admin."
+msgstr "Gleymdiru notanda upplýsingunum  þínum? Hafðu samband við stjórnanda."
+
+msgid "From Email"
+msgstr "Frá netfangi"
+
+msgid "Guest User"
+msgstr "Gesta notendur"
+
+msgid "Help Topics"
+msgstr "Hjálparflokkar"
+
+msgid "Help topic"
+msgstr "HJálparflokkur"
+
+msgid "Help topic name is required"
+msgstr "Það verður að skrá nafn hjálparflokks"
+
+msgid "Help topic selection is required"
+msgstr "Það verður að velja hjálparflokk"
+
+msgid "Helpdesk Name"
+msgstr "Nafn þjónustuborðs"
+
+msgid "Helpdesk Status"
+msgstr "Staða þjónustuborðs"
+
+msgid "Helpdesk URL is required"
+msgstr "Það þarf að skrifa URL þjónustuborðs"
+
+msgid "Helpdesk title is required"
+msgstr "Það þarf að skrifa titil þjónustuborðs"
+
+msgid "Hidden"
+msgstr "Falin"
+
+msgid "IP"
+msgstr "IP"
+
+msgid "Immutable"
+msgstr "Ekki hægt að slökkva"
+
+msgid "Import Items"
+msgstr "Lesa inn hluti"
+
+msgid "Import Remote User"
+msgstr "Flytja inn ytri notanda"
+
+msgid "Import Users"
+msgstr "Flytja inn notendur"
+
+msgid "Incoming message"
+msgstr "Skeyti á leiðinni"
+
+msgid "Incomplete client information"
+msgstr "Upplýsingar viðskiptavins ófullnægjandi"
+
+msgid "Internal error occurred"
+msgstr "Kerfisvilla kom upp"
+
+msgid "Internal list for email banning. Do not remove"
+msgstr "Innankerfis listi til þess að banna netföng. Ekki eyða/fjarlægja"
+
+msgid "Internal note <em>(expandable)</em>"
+msgstr "Innanhúss athugasemd <em>(stækkanlegt)</em>"
+
+msgid "Internal, Optional"
+msgstr "Innanhúss, valfrjálst"
+
+msgid "Internal, Required"
+msgstr "Innanhúss, nauðsynlegt"
+
+msgid "Invalid character in variable name. Please use letters and numbers only."
+msgstr "Ólgildur stafur í nafni reits. Vinsamlegast nota aðeins bók og tölustafi."
+
+msgid "Invalid current password!"
+msgstr "Ógilt núverandi lykilorð!"
+
+msgid "Invalid or missing information"
+msgstr "Upplýsingar eru ógildar eða þær vantar"
+
+msgid "Invalid reset token. Logout and try again"
+msgstr "Ógildur endurstillinga lykill. Skráðu þig út og reyndu aftur"
+
+msgid "Label is required for custom form fields"
+msgstr "Það verður að merkja sérsniðna reiti"
+
+msgid "Last Name"
+msgstr "Eftirnafn"
+
+msgid "Last Updated"
+msgstr "Seinast uppfært"
+
+msgid "Last name is required"
+msgstr "Það verður að skrifa eftirnafn"
+
+msgid "Last, First"
+msgstr "Last, First"
+
+msgid "Legal"
+msgstr "Löglegt"
+
+msgid "Letter"
+msgstr "Stafur"
+
+msgid "Lock denied!"
+msgstr "Læsingu hafnað!"
+
+msgid "Lookup or create a user"
+msgstr "Finna eða búa til notanda"
+
+msgid "Manage"
+msgstr "Stjórna"
+
+msgid "Manage FAQ Access"
+msgstr "Viðhalda FAQ aðgengi"
+
+msgid "Manually"
+msgstr "Handvirkt"
+
+msgid "Maximum failed login attempts reached"
+msgstr "Hámarksfjölda mishlukkaðra innskráninga tilrauna náð"
+
+msgid "Message Posted Successfully"
+msgstr "Það tókst að senda skilaboðin"
+
+msgid "Message content is required"
+msgstr "Það verður að skrifa efni skilaboða"
+
+msgid "Message required"
+msgstr "Það verður að skrifa skilaboð"
+
+msgid "Message shown to user if the item entered is not in the list"
+msgstr "Skilaboð til notanda ef erindi er ekki í lista"
+
+msgid "Mr. Last"
+msgstr "Mr. Last"
+
+msgid "MySQL Database"
+msgstr "MySQL gagnagrunnur"
+
+msgid "MySQL Hostname"
+msgstr "MySQL Hýsingarheiti e. Hostname"
+
+msgid "MySQL Password"
+msgstr "MySQL lykilorð"
+
+msgid "MySQL Table Prefix"
+msgstr "MySQL töflu forskeyti"
+
+msgid "MySQL Username"
+msgstr "MySQL Notendanafn"
+
+msgid "Name"
+msgstr "Fullt Nafn"
+
+msgid "Name Expansion"
+msgstr "Name Expansion"
+
+msgid "Name is required"
+msgstr "Það verður að skrá nafn"
+
+msgid "Name is too short. 3 chars minimum"
+msgstr "Nafnið er of stutt. Lágmark 3 stafir að lengd"
+
+msgid "Name required"
+msgstr "Það verður að skrifa nafn"
+
+msgid "New Message Alert"
+msgstr "Tilkynning um ný skilaboð"
+
+msgid "New Password"
+msgstr "Nýtt lykilorð"
+
+msgid "New Ticket"
+msgstr "Ný beiðni"
+
+msgid "New password MUST be different from the current password!"
+msgstr "Nýja lykilorðið VERÐUR að vera öðruvísi en núverandi lykilorð!"
+
+msgid "New password is required"
+msgstr "Það verður að skrifa nýtt lykilorð"
+
+msgid "No agents available for assignment"
+msgstr "Enginn fulltrúi í boði fyrir verkefnið"
+
+msgid "No help topics found"
+msgstr "Engir hjálparflokkar fundust"
+
+msgid "No such agent"
+msgstr "Engin slíkur fulltrúi"
+
+msgid "No such task"
+msgstr "Ekkert slíkt verk"
+
+msgid "No such ticket"
+msgstr "Engin slík beiðni"
+
+msgid "No teams available for assignment"
+msgstr "Ekkert teymi i boði fyrir verkefnið"
+
+msgid "None"
+msgstr "Ekkert"
+
+msgid "Note content is required"
+msgstr "Það verður að skrifa efni athugasemdar"
+
+msgid "Open a New Ticket"
+msgstr "Skrá nýja beiðni"
+
+msgid "Opened"
+msgstr "Opnað"
+
+msgid "Optional"
+msgstr "Valfrjálst"
+
+msgid "Optional reason for deleting %s"
+msgstr "Ástæður fyrir því að eyða %s (Valfrjálst)"
+
+msgid "Organization"
+msgstr "Stofnun"
+
+msgid "Organization Lookup"
+msgstr "Leita að stofnun"
+
+msgid "Organization for %s"
+msgstr "Stofnun fyrir %s"
+
+msgid "Other Variables"
+msgstr "Other Variables"
+
+msgid "Outgoing response"
+msgstr "Sent svar"
+
+msgid "Overdue"
+msgstr "Fallið á tíma"
+
+msgid "Overdue Ticket Alert"
+msgstr "Tilkynning um gamla beini"
+
+msgid "Overlimit Notice"
+msgstr "Tilkynning um hámarks fjölda beiðna"
+
+msgid "PNG support is required for Image Captcha"
+msgstr "PNG support is required for Image Captcha"
+
+msgid "Page body is required"
+msgstr "Það verður að skrá efni síðu"
+
+msgid "Pages"
+msgstr "Síður"
+
+msgid "Password"
+msgstr "Lykilorð"
+
+msgid "Password change required to continue"
+msgstr "Það þarf að breyta lykilorðinu áður en haldið er áfram"
+
+msgid "Password must be at least 6 characters"
+msgstr "Lykilorðið verður að vera að lágmarki 6 stafir að lengd"
+
+msgid "Password reset is not enabled for your account. Contact your administrator"
+msgstr "Það er ekki kveikt á endurstillingu lykilorðs fyrir aðganginn þinn. Hafðu samband við kerfisstjóra"
+
+msgid "Password resets are disabled"
+msgstr "Það er slökkt á endurstillingu lykilorða"
+
+msgid "Password update failed:"
+msgstr "Uppfærsla lykilorðs mistókst:"
+
+msgid "Passwords do not match"
+msgstr "Lykilorðin passa ekki"
+
+msgid "Permission denied"
+msgstr "Heimild vantar"
+
+msgid "Phone number | ext"
+msgstr "Símanúmer | landskóði"
+
+msgid "Please Confirm"
+msgstr "Vinsamlegast staðfestu"
+
+msgid "Please confirm to continue."
+msgstr "Vinsamlegast staðfestu til að halda áfram."
+
+msgid "Please note that non-base variables depend on the context of use. Visit osTicket Wiki for up to date documentation."
+msgstr "Please note that non-base variables depend on the context of use. Visit osTicket Wiki for up to date documentation."
+
+msgid "Purge Logs"
+msgstr "Eyða logskráningum"
+
+msgid "Query argument is required"
+msgstr "Query argument is required"
+
+msgid "Question already exists"
+msgstr "Spurningin er nú þegar til"
+
+msgid "Question required"
+msgstr "Nauðsynlegt að skrá spurningu"
+
+msgid "Re-enter your username or email"
+msgstr "Endurskrifaðu notendanafn eða netfangið þitt"
+
+msgid "Reopened"
+msgstr "Enduropnað"
+
+msgid "Report timeframe"
+msgstr "Gefðu upp tímabil"
+
+msgid "Request failed - retry again!"
+msgstr "Beiðni mistókst - reyndu aftur!"
+
+msgid "Required"
+msgstr "Nauðsynlegt"
+
+msgid "Required for Agents"
+msgstr "Nauðsynlegt fyrir þjónustufulltrúa"
+
+msgid "Required for EndUsers"
+msgstr "Nauðsynlegt fyrir viðskiptavin"
+
+msgid "Reset"
+msgstr "Endurstilla"
+
+msgid "Reset Agent Permissions"
+msgstr "Endurstilla heimildir fulltrúa"
+
+msgid "Reset link used by the password reset feature"
+msgstr "Endurstillingar hlekkur notaður af lykilorðs endurstillinga möguleikanum"
+
+msgid "Response Time"
+msgstr "Viðbragðstími"
+
+msgid "Response content is required"
+msgstr "Það verður að skrifa efni svars"
+
+msgid "Response text is required"
+msgstr "Það er nauðsynlegt að skrifa svartexta"
+
+msgid "SLA can be overridden on ticket transfer or help topic change"
+msgstr "ÞS getur verið yfirskrifað í beiðnarflutning eða breytingu á hjálparflokk"
+
+msgid "Save Changes"
+msgstr "Vista breytingar"
+
+msgid "Select"
+msgstr "Velja"
+
+msgid "Select Help Topic"
+msgstr "Velja hjálparflokk"
+
+msgid "Select Organization"
+msgstr "Velja stofnun"
+
+msgid "Select User"
+msgstr "Velja Notanda"
+
+msgid "Select a Help Topic"
+msgstr "Veldu hjálparflokk"
+
+msgid "Select a Team"
+msgstr "Velja teymi"
+
+msgid "Select a valid role"
+msgstr "Veldu stöðu sem er gild"
+
+msgid "Select a value from the list"
+msgstr "Veldu gildi úr listanum"
+
+msgid "Select an Agent"
+msgstr "Velja fulltrúa"
+
+msgid "Select recipient(s)"
+msgstr "Veldu móttakendur"
+
+msgid "Selection required"
+msgstr "Það verður að velja"
+
+msgid "Service Time"
+msgstr "Þjónustu Tími"
+
+msgid "Set"
+msgstr "Skrá"
+
+msgid "Set Agent Password"
+msgstr "Skrá lykilorð fulltrúa"
+
+msgid "Sign In"
+msgstr "Innskráning"
+
+msgid "Signature"
+msgstr "Undirskrift"
+
+msgid "Source"
+msgstr "Uppruni"
+
+msgid "State"
+msgstr "Staða"
+
+msgid "Statistics"
+msgstr "Tölfræði"
+
+msgid "Statistics of tickets organized by department, help topic, and agent."
+msgstr "Tölfræði beiðna raðað eftir deild, hjálparflokk og þjónustufulltrúum."
+
+msgid "Status selection required"
+msgstr "Stöðu vals nauðsynlegt"
+
+msgid "Successfully changed status of %1$s to %2$s"
+msgstr "Tókst að breyta stöðunni á %1$s í %2$s"
+
+msgid "Successfully deleted %s."
+msgstr "Tókst að eyða %s."
+
+msgid "Support Ticket System Offline"
+msgstr "Það er slökkt á þjónustuborðinu"
+
+msgid "Support ticket request created"
+msgstr "Þjónustubeiðni skráð"
+
+msgid "System Alerts"
+msgstr "Tilkynningar úr kerfi"
+
+msgid "System Default"
+msgstr "System Default"
+
+msgid "System admin email is required"
+msgstr "Það verður að skrá netfang kerfisstjóra"
+
+msgid "System default department cannot be private"
+msgstr "Sjálfgefin deild kerfisins má ekki vera private"
+
+msgid "Task"
+msgstr "Verk"
+
+msgid "Task #%s: %s"
+msgstr "Verkefni #%s: %s"
+
+msgid "Team Assigned"
+msgstr "Úthlutað teymi"
+
+msgid "Team name is required"
+msgstr "Það verður að skrifa nafn teymis"
+
+msgid "Text Input"
+msgstr "Setja inn texta"
+
+msgid "The GD extension is required"
+msgstr "The GD extension is required"
+
+msgid "This department is for internal use"
+msgstr "Þessi deild er fyrir innri vinnslu"
+
+msgid "Thread Count"
+msgstr "Fjöldi þráða"
+
+msgid "Ticket #%s"
+msgstr "Beiðni #%s"
+
+msgid "Ticket #%s: %s"
+msgstr "Beiðni $%s: %s"
+
+msgid "Ticket Activity"
+msgstr "Virkni Beiðnar"
+
+msgid "Ticket Assignment Alert"
+msgstr "Tilkynning um úthlutaða beiðni"
+
+msgid "Ticket Data"
+msgstr "Gögn beiðnar"
+
+msgid "Ticket ID"
+msgstr "Einkennisnúmer Beiðnar"
+
+msgid "Ticket Number"
+msgstr "Beiðnarnúmer"
+
+msgid "Ticket Transfer Alert"
+msgstr "Tilkynning vegna flutnings"
+
+msgid "Ticket Variables"
+msgstr "Breytur beiðnar"
+
+msgid "Ticket already set to %s status"
+msgstr "Beiðni nú þegar skráð með stöðu %s"
+
+msgid "Ticket denied"
+msgstr "Beiðni hafnað"
+
+msgid "Time"
+msgstr "Tími"
+
+msgid "Time Zone"
+msgstr "Tímabelti"
+
+msgid "Time format is required"
+msgstr "Það verður að skrá sniðmát tíma"
+
+msgid "Timeout"
+msgstr "Tímamörkum náð"
+
+msgid "Title already exists"
+msgstr "Titillinn er nú þegar skráður annarsstaðar"
+
+msgid "Title is required"
+msgstr "Það verður að skrá titil"
+
+msgid "Title is too short. 3 chars minimum"
+msgstr "Titillinn er of stuttur. Lágmark 3 stafir að lengd"
+
+msgid "Title required"
+msgstr "Það þarf að skrá titil"
+
+msgid "Toggle"
+msgstr "Víxla"
+
+msgid "Top-Level Department"
+msgstr "Efsta deild"
+
+msgid "Top-Level Topic"
+msgstr "Efsta-stigs flokkur"
+
+msgid "Topic"
+msgstr "Flokkur"
+
+msgid "Topics"
+msgstr "Umræðuefni"
+
+msgid "Type is required"
+msgstr "Það verður að skrá gerð"
+
+msgid "URL not supported"
+msgstr "URL ekki gilt"
+
+msgid "Unable to %1$s %2$s"
+msgstr "Get ekki %1$s %2$s"
+
+msgid "Unable to add %s."
+msgstr "Get ekki skráð %s."
+
+msgid "Unable to add %s. Correct error(s) below and try again."
+msgstr "Gat ekki skráð %s. Leiðréttu villurnar hér fyrir neðan og reyndu aftur."
+
+msgid "Unable to add user to organization."
+msgstr "Gat ekki skráð notanda í stofnun."
+
+msgid "Unable to assign %s"
+msgstr "Get ekki úthlutað %s"
+
+msgid "Unable to change status for %s"
+msgstr "Gat ekki breytt stöðu á %s"
+
+msgid "Unable to change status of %1$s"
+msgstr "Get ekki breytt stöðu á %1$s"
+
+msgid "Unable to create %s."
+msgstr "Gat ekki skráð %s."
+
+msgid "Unable to create a ticket."
+msgstr "Get ekki búið til beiðni."
+
+msgid "Unable to create local account. See messages below"
+msgstr "Get ekki stofnað staðbundinn aðgang. Sjáðu skilaboðin hér fyrir neðan"
+
+msgid "Unable to create organization."
+msgstr "Gat ekki búið til stofnun."
+
+msgid "Unable to find user in directory"
+msgstr "Fann ekki notanda á skrá"
+
+msgid "Unable to post the message."
+msgstr "Gat ekki sent skilaboðin."
+
+msgid "Unable to read request body"
+msgstr "Gat ekki lesið líkama beiðnar"
+
+msgid "Unable to register account. See messages below"
+msgstr "Gat ekki skráð aðgang. Sjáðu skilaboðin hér fyrir neðan"
+
+msgid "Unable to transfer %s"
+msgstr "Get ekki fært %s"
+
+msgid "Unable to update %s."
+msgstr "Tókst ekki að uppfæra %s."
+
+msgid "Unable to upload backdrop image: %s"
+msgstr "Get ekki uppfært bakenda mynd: %s"
+
+msgid "Unexpected or invalid data received"
+msgstr "Óvænt eða ógild gögn bárust"
+
+msgid "Unknown action"
+msgstr "Óþekkt aðgerð"
+
+msgid "Unknown or invalid"
+msgstr "Óþekkt eða ógiilt"
+
+msgid "Unknown or invalid file"
+msgstr "Óþekkt eða ogild skrá"
+
+msgid "Unknown or invalid input"
+msgstr "Óþekkt eða ógild færsla"
+
+msgid "Unknown or invalid ticket ID."
+msgstr "Óþekkt eða ógilt beiðnar númer."
+
+msgid "Unknown organization selected"
+msgstr "Óþekkt stofnun valin"
+
+msgid "Unknown user"
+msgstr "Óþekktur notandi"
+
+msgid "Unknown user selected"
+msgstr "Óþekktur notandi valinn"
+
+msgid "Unsupported data format"
+msgstr "Unsupported data format"
+
+msgid "Update %s"
+msgstr "Uppfæra %s"
+
+msgid "Update Help Topic"
+msgstr "Uppfæra hjálparflokk"
+
+msgid "Upgrade Failed: Invalid or wrong hash [%s]"
+msgstr "Uppfærsla klikkaði: Ógilt eða vitlaust hash [%s]"
+
+msgid "Upgraded to %s ... post-upgrade checks!"
+msgstr "Uppfærði í %s ... keyri próf eftir uppfærslu!"
+
+msgid "User"
+msgstr "Notandi"
+
+msgid "User Information"
+msgstr "Notanda upplýsingar"
+
+msgid "User already belongs to this organization!"
+msgstr "Notandinn er nú þegar í þessari stofnun!"
+
+msgid "User already registered"
+msgstr "Notandi nú þegar skráður"
+
+msgid "User login"
+msgstr "Innskráning"
+
+msgid "User logout"
+msgstr "Útskrá"
+
+msgid "Username"
+msgstr "Notendanafn"
+
+msgid "Username is required"
+msgstr "Það verður að skrifa notendanafn"
+
+msgid "Valid API key required"
+msgstr "Það þarf gildan API lykil"
+
+msgid "Valid CSRF Token Required"
+msgstr "Gildur CSRF auðkennislykill er nauðsynlegur"
+
+msgid "Valid IP is required"
+msgstr "Það verður að skrá gilda IP tölu"
+
+msgid "Valid email address and ticket number required"
+msgstr "Það verður að skrá gilt netfang og beiðnarnúmer"
+
+msgid "Valid email address is required"
+msgstr "Það verður að skrifa gilt netfang"
+
+msgid "Valid email is required"
+msgstr "Það verður að skrifa gilt netfang"
+
+msgid "Valid folder required"
+msgstr "Það verður að skrá gilda möppu"
+
+msgid "Valid phone number is required"
+msgstr "Það verður að skrifa gilt símanúmer"
+
+msgid "Valid username or email address is required"
+msgstr "Það verður að skrá gilt notendanafn eða netfang"
+
+msgid "Value already in use"
+msgstr "Valmöguleik nú þegar í notkun"
+
+msgid "Value required"
+msgstr "Það verður að skrá gildi"
+
+msgid "Variable name is required for required fields"
+msgstr "Það er þarf að skrifa nafn fyrir nauðsynlega reiti"
+
+msgid "View"
+msgstr "Skoða"
+
+msgid "We have a problem ... wait a sec."
+msgstr "Það hefur komið upp vandamál ... augnablik."
+
+msgid "We're done!"
+msgstr "Tilbúið!"
+
+msgid "Web"
+msgstr "Vefsíða"
+
+msgid "Welcome to the Support Center"
+msgstr "Velkomin/n á Þjónustuborðið"
+
+msgid "XML extension not supported"
+msgstr "XML extension not supported"
+
+msgid "You cannot delete a user with tickets!"
+msgstr "Þú getur ekki eytt notendum með beiðnir!"
+
+msgid "You do not have permission to %s tasks"
+msgstr "Þú hefur ekki heimild fyrir %s verk"
+
+msgid "You do not have permission to delete a user with tickets!"
+msgstr "Þú hefur ekki heimild til að eyða notendum með beiðnir!"
+
+msgid "You must select at least %s."
+msgstr "Þú verður að velja að minnst kosti %s."
+
+msgid "You've reached maximum failed login attempts allowed."
+msgstr "Þú hefur náð hámarksfjölda misheppnaðra innskráninga tilrauna."
+
+msgid "added <strong>%1$s</strong>"
+msgstr "viðbætt<strong>%1$s</strong>"
+
+msgid "added <strong>%1$s</strong> and removed <strong>%2$s</strong>"
+msgstr "viðbætt<strong>%1$s</strong> og frátekið <strong>%2$s</strong>"
+
+msgid "assigned"
+msgstr "úthlutað"
+
+msgid "changed to <strong>%1$s</strong>"
+msgstr "breytt i <strong>%1$s</strong>"
+
+msgid "claimed"
+msgstr "upptekið"
+
+msgid "cron.php only supports local cron calls - use http -> api/tasks/cron"
+msgstr "cron.php styðu aðeins local cron köll - notaðu http -> api/tasks/cron"
+
+msgid "deleted sucessfully"
+msgstr "var eytt"
+
+msgid "does not have a value"
+msgstr "hefur ekki gildi"
+
+msgid "does not include"
+msgstr "inniheldur ekki"
+
+msgid "end user"
+msgid_plural "end users"
+msgstr[0] "notandi"
+msgstr[1] "notendur"
+
+msgid "external ID"
+msgstr "ytra einkennisnúmer"
+
+msgid "has a value"
+msgstr "hefur gildi"
+
+msgid "includes"
+msgstr "inniheldur"
+
+msgid "internal ID"
+msgstr "innra einkennisnúmer"
+
+msgid "log entry"
+msgstr "log entry"
+
+msgid "one help topic"
+msgstr "einn hjálparflokkur"
+
+msgid "one task"
+msgstr "eitt verk"
+
+msgid "one ticket"
+msgstr "ein beiðni"
+
+msgid "osTicket's base url (FQDN)"
+msgstr "osTicket's base url (FQDN)"
+
+msgid "pipe.php only supports local piping - use http -> api/tickets.email"
+msgstr "pipe.php styður aðeins local piping - nota http _> api/tickets.email"
+
+msgid "process"
+msgstr "verkstaða"
+
+msgid "removed <strong>%1$s</strong>"
+msgstr "frátekið<strong>%1$s</strong>"
+
+msgid "reopen"
+msgstr "enduropna"
+
+msgid "see name expansion"
+msgstr "see name expansion"
+
+msgid "selected help topic"
+msgid_plural "selected help topics"
+msgstr[0] "valinn hjálparflokkur"
+msgstr[1] "valdir hjálparflokkar"
+
+msgid "selected task"
+msgid_plural "selected tasks"
+msgstr[0] "valið verk"
+msgstr[1] "valið verk"
+
+msgid "selected ticket"
+msgid_plural "selected tickets"
+msgstr[0] "valin beiðni"
+msgstr[1] "valdar beiðnir"
+
+msgid "status"
+msgstr "staða"
+
+msgid "this API key"
+msgstr "þessi API lykill"
+
+msgid "this canned response"
+msgstr "þetta tilbúna svar"
+
+msgid "this department"
+msgstr "þessi deild"
+
+msgid "this email"
+msgstr "þetta netfang"
+
+msgid "this help topic"
+msgstr "þessi hjálparflokkur"
+
+msgid "this task"
+msgstr "þetta verk"
+
+msgid "this ticket"
+msgstr "þessi beiðni"
+
+msgid "to archive/delete tickets"
+msgstr "til að geyma/eyða beiðnum"
+
+msgid "to mass manage tickets"
+msgstr "til að magn breyta beiðnum"
+
+msgid "to reopen tickets"
+msgstr "til að enduropna beiðnir"
+
+msgid "to resolve/close tickets"
+msgstr "til að leysa/loka beiðnum"
+
+msgid "transferred"
+msgstr "flutt"
+
+msgctxt "ticket state action"
+msgid "Delete"
+msgstr "Eyða"
+
+msgctxt "ticket state name"
+msgid "Archived"
+msgstr "Geymt"
+
+msgctxt "ticket state name"
+msgid "Closed"
+msgstr "Lokað"
+
+msgctxt "ticket state name"
+msgid "Deleted"
+msgstr "Eytt"

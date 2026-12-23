@@ -1,0 +1,47 @@
+#Email template: note.alert.yaml
+#Sent to staff members when a new internal note is appended to a ticket.
+#Internal notes can only be added by staff members.
+---
+notes: |
+  Notis som skickas ut till handläggare när intern aktivitet, t.ex. en intern anteckning eller ett svar från en handläggare läggs till i ett ärende.
+subject: |
+  Ny intern aktivitet
+body: |
+  <h3><strong>Hej %{recipient.name},</strong></h3>
+  En handläggare har gjort ändringar i ärende <a
+  href="%{ticket.staff_link}">#%{ticket.number}</a>
+  <br>
+  <br>
+  <table>
+  <tbody>
+  <tr>
+      <td>
+          <strong>Från</strong>:
+      </td>
+      <td>
+          %{note.poster}
+      </td>
+  </tr>
+  <tr>
+      <td>
+          <strong>Titel</strong>:
+      </td>
+      <td>
+          %{note.title}
+      </td>
+  </tr>
+  </tbody>
+  </table>
+  <br>
+  %{note.message}
+  <br>
+  <br>
+  <hr>
+  För att visa eller kommentera ärendet, <a
+  href="%{ticket.staff_link}">logga in</a> till supportsystemet.
+  <br>
+  <br>
+  <em style="font-size: small; ">Ditt vänliga supportsystem</em>
+  <br>
+  <img src="cid:b56944cb4722cc5cda9d1e23a3ea7fbc"
+  alt="Powered by osTicket" width="126" height="19" style="width: 126px;">
