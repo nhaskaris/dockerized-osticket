@@ -1068,6 +1068,7 @@ CREATE TABLE `%TABLE_PREFIX%user_account` (
   UNIQUE KEY `username` (`username`)
 ) DEFAULT CHARSET=utf8;
 
+-- Upgraded sites get this shape from the upgrader patch 56ca55c7
 DROP TABLE IF EXISTS `%TABLE_PREFIX%webhook`;
 CREATE TABLE `%TABLE_PREFIX%webhook` (
   `id` int(11) unsigned NOT NULL AUTO_INCREMENT,

@@ -5,15 +5,17 @@
  */
 
 CREATE TABLE IF NOT EXISTS `%TABLE_PREFIX%webhook` (
-  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
-  `name` varchar(255) NOT NULL,
-  `url` varchar(255) NOT NULL,
-  `event` varchar(255) NOT NULL,
-  `is_active` tinyint(1) unsigned NOT NULL DEFAULT '0',
+  `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
+  `status` tinyint(1) unsigned NOT NULL DEFAULT '1',
+  `name` varchar(255) NOT NULL DEFAULT '',
+  `url` varchar(2048) NOT NULL,
+  `method` varchar(8) NOT NULL DEFAULT 'POST',
+  `headers` text,
   `created` datetime NOT NULL,
-  `updated` datetime NOT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+  `updated` datetime NOT NULL ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `status` (`status`)
+) DEFAULT CHARSET=utf8;
 
 -- Finished with patch
 UPDATE `%TABLE_PREFIX%config`
