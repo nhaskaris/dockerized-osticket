@@ -1,6 +1,6 @@
-# What the Django backend does today (map, keep it current)
+# Django port: what is done, what is left, and how it compares with PHP
 
-Read this first when picking the work up again. **`legacy/ported.yaml` says which PHP routes are already ported (do not read their PHP again) and which are todo**; refresh it with `python manage.py ported_routes --write [--todo]` (a test fails if it is stale). Details are in `README.md`; routes are in `api/urls.py`.
+Checked against the code on 2026-12-23. Read this first when picking the work up again. **`legacy/ported.yaml` says which PHP routes are already ported (do not read their PHP again) and which are todo**; refresh it with `python manage.py ported_routes --write [--todo]` (a test fails if it is stale). Details are in `README.md`; routes are in `api/urls.py`.
 
 ```
 /api/v1  (Django 5.2 + DRF, managed=False models on the osTicket tables, problem+json errors)
@@ -38,7 +38,11 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 +-- Sign-in steps            api/twofa.py, signin.py, translations.py, mail/system.py
 |     POST /auth/sessions/two-factor (email + authenticator), /auth/password-resets (+ PUT {token}), GET /translations
 +-- My profile               api/profile.py
-|     GET/PATCH /me/profile (settings + picker options), PUT /me/avatar
+|     GET/PATCH /me/profile (settings + picker options, language), avatar, signature pictures
++-- Other sign-ins           api/ldap_auth.py, sso.py, portal_sso.py, plugin_signin.py
+|     LDAP agents, OAuth2/OpenID for agents and users, pass-through, captcha on the public forms, forced password change
++-- Audit log                api/audit.py, plugin_activity.py
+|     list with filters, ticket/agent/user histories, CSV export; records changes, views and sign-ins
 +-- Queues and look-ups     api/queues.py, queue_views.py, lookups.py
 |     GET /queues, /queues/counts, GET /tickets?queue=|adv=, /tickets/search-options, saved searches (POST/DELETE),
 |     per-queue CSV export columns, GET /departments, /users/lookup, /directory/agents
@@ -56,7 +60,7 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 |     osTicket Message-IDs and access-token links, template variables
 |
 +-- Data model               osticket/models/  (every ost_ table; LegacyForeignKey: 0 = none, write None not 0)
-+-- Tests                    tests/  (sqlite via config.settings_test; 644 passing)
++-- Tests                    tests/  (sqlite via config.settings_test; 645 passing)
 ```
 
 ## Users and organizations
@@ -133,33 +137,57 @@ Read this first when picking the work up again. **`legacy/ported.yaml` says whic
 - System logs (filter, read, delete), information page (versions, database size, language packs), check for a new release.
 - Asset Manager: JPG, PNG, GIF and WebP images in the site's `/images/` folder, at most 5 MB each.
 
-## Not done yet (5 of 189 routes todo, 179 ported, 5 retired, see `legacy/ported.yaml`; `legacy/rest-map.yaml` is the full checklist)
+## Left to do
 
-**Run it for real**
-- The cron update check comes with the admin area; `ensureCdataTables`
-  stays out (schema changes). Make the workers the default at the production switch.
-- No tool to reset agents locked out of the PHP panel after an Argon2 rollback (only matters if PHP is ever used again);
-  nothing tested yet on a large or migrated database or with non-UTC database time zones.
+**A. Needed before PHP can be removed**
+1. External API (`/api/...` with an API key): create a ticket, list, read, reply, assign, attachments, help topics,
+   departments, teams (`osTicket/upload/api/http.php`). Django manages the keys but answers none of these.
+2. Mail piping (`api/pipe.php`) and the remote cron address (`api/cron.php`). The workers cover what cron does.
+3. A new installation: the database is still created by PHP's `setup/`, which `docker-entrypoint.sh` calls.
+4. Database upgrades: the models are `managed = False` and nothing in Django changes an existing schema.
+5. Command-line tools (`manage.php`: agent, user, organization, export, import, list, upgrade ...): decide which are
+   still wanted.
+6. Settings screens for LDAP and OAuth2. Signing in works from the settings already in the database, but they can no
+   longer be changed: the old plugin screens are gone and no new plugin replaces them.
+7. Public addresses that still point at PHP pages: mail links (`view.php`, `pwreset.php`, `email-change.php`,
+   `status.php`), the portal's page names (`kb/faq.php` ...), the heartbeat, the Admin / Settings / logo links of the
+   agent header and the redirect to `login.php`. Also logos, files and avatars served by `*.php`.
+8. The switch itself: workers on by default, PHP fallbacks removed from the React code, PHP removed.
 
-**Tickets, tasks and sign-in**
-- Overdue tasks are flagged and alerted by the overdue worker (new: the PHP panel never did). Tasks already more than
-  a day late are flagged without mail.
-- Queues filter on requester (name, e-mail, organisation), SLA plan, IP address, merged/linked and the thread,
-  attachment, collaborator, task and reopen counts; other related-record columns answer 422. Keywords use `LIKE` (words and "quoted phrases"); results are
-  ordered by where they matched (number, subject, requester, conversation), not by osTicket's search index.
-- Sign-in: Agents with LDAP/SSO or a forced password change still get
-  `403 sign-in-not-supported`.
-- Custom upload (`files`) fields take files on tickets (agent: upload tokens; portal: `field-<id>` parts), stored as
-  osTicket stores them, under the field's type, size and count rules and the help desk's allowed types. Forms of users,
-  organisations and tasks take no files yet, and filters don't see them.
+**B. Missing features**
+- Upload (`files`) fields on user, organization and task forms (tickets only today), and filters on such fields.
+- Queues cannot filter on every related-record column (those answer 422).
+- `openapi.yaml` with a test against drift, and consistent error codes.
 
-**Areas not started**
-- Plugins: no screens of their own, no React screen for managing them and no captcha widget on the screens yet.
-- Rest of admin: diagnostics.
-- Client portal gaps: the React screens themselves.
+**C. Differs from PHP**
+- Keyword search uses `LIKE` and orders by where it matched, not osTicket's search index.
+- Some audit descriptions are shorter (a settings change shows the setting's name, not its label).
+- Overdue tasks are flagged and alerted (PHP never did); tasks more than a day late are flagged without mail.
+- Plugin setting labels show in English on Greek screens; some server error texts may too (not checked).
 
-**Cross-cutting**
-- `openapi.yaml` + drift test, error codes and per-user language, moving each React screen from `app-api.php` to
-  `/api/v1`, the single production switch, then removing the PHP code.
+**D. Not tested**
+- In a browser: password reset, forced password change, a new plugin version and roll-back, portal registration and
+  access links, a visual pass of the portal, LDAP and OAuth2 against a real provider.
+- A large or migrated database, and a database time zone other than UTC.
+- No tool resets agents locked out of the PHP panel after an Argon2 rollback (matters only if PHP is used again).
 
-Suggested order: the remaining admin routes, plugins last.
+## Comparison with PHP (tick in the final check)
+
+| PHP | Django | Checked side by side |
+|---|---|---|
+| Agent panel: tickets, queues, tasks, users, organizations, knowledge base, dashboard, directory, profile | done | [ ] |
+| Admin: agents, teams, roles, departments | done | [ ] |
+| Admin: help topics, filters, SLA, schedules, forms, lists, queues, pages | done | [ ] |
+| Admin: settings, e-mails, templates, ban list, API keys, webhooks, logos, assets, system logs and information | done | [ ] |
+| Client portal and status page | done, page addresses open (A7) | [ ] |
+| Issues and system status | done | [ ] |
+| Incoming and outgoing e-mail, scheduled jobs | done, piping open (A2) | [ ] |
+| Sign-in: password, 2FA, LDAP, OAuth2, pass-through, captcha | done, LDAP/OAuth2 settings open (A6) | [ ] |
+| Plugin: audit | done | [ ] |
+| Plugins: password policy, storage (folder, S3), reCAPTCHA, Turnstile, project head sync, pass-through | done | [ ] |
+| Plugins: two-factor, LDAP, OAuth2 | built into Django (A6) | [ ] |
+| External API (`api/http.php`) | missing (A1) | [ ] |
+| Installer, upgrader, command line | missing (A3-A5) | [ ] |
+
+`legacy/ported.yaml` covers only the routes the React screens used (not A1-A5); `legacy/rest-map.yaml` is that list.
+Its `manage*` entries show `todo` because they name a generic `{resource}`; the screens behind them are ported.

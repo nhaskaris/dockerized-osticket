@@ -128,7 +128,7 @@ staff:adminassetupload: {status: ported, where: 'api/system_views.py: Assets'}
 staff:adminassetdelete: {status: ported, where: 'api/system_views.py: Asset'}
 staff:adminsystem: {status: ported, where: 'api/system_views.py: SystemStatus'}
 staff:adminsystemcheck: {status: ported, where: 'api/system_views.py: UpdateChecks'}
-staff:adminauditexport: {status: todo}
+staff:adminauditexport: {status: ported, where: 'api/audit.py: AuditExport'}
 staff:managelist: {status: todo}
 staff:manageitem: {status: todo}
 staff:managesave: {status: todo}

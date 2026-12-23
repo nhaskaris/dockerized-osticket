@@ -142,7 +142,7 @@ staff:adminassetupload: "POST /api/v1/assets"
 staff:adminassetdelete: "DELETE /api/v1/assets/{name}"
 staff:adminsystem: "GET /api/v1/system/status"
 staff:adminsystemcheck: "POST /api/v1/system/update-checks"
-staff:adminauditexport: "GET /api/v1/audit-log/export"
+staff:adminauditexport: "GET /api/v1/audits/export"
 
 # ---- admin panel: the Manage menu. One generic PHP route served many kinds (res=...), now one resource each:
 #   sla -> sla-plans, apikey -> api-keys, page -> pages, schedule -> schedules, form -> forms, list -> lists,
