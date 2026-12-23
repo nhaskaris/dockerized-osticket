@@ -390,9 +390,26 @@ services:
       - no-new-privileges:true
     ports:
       - "${WEB_BIND:-127.0.0.1}:${WEB_PORT}:80"
-    env_file: .env
     environment:
       - TZ=${TZ}
+      # only what the web container reads: not the whole .env, which has the database root password
+      - OST_DB_HOST=${OST_DB_HOST:-}
+      - OST_DB_NAME=${OST_DB_NAME:-}
+      - OST_DB_USER=${OST_DB_USER:-}
+      - OST_DB_PASS=${OST_DB_PASS:-}
+      - OST_DB_PREFIX=${OST_DB_PREFIX:-}
+      - OST_DISABLE_CRON=${OST_DISABLE_CRON:-}
+      - OST_NAME=${OST_NAME:-}
+      - OST_EMAIL=${OST_EMAIL:-}
+      - OST_HELPDESK_URL=${OST_HELPDESK_URL:-}
+      - OST_FNAME=${OST_FNAME:-}
+      - OST_LNAME=${OST_LNAME:-}
+      - OST_ADMIN_EMAIL=${OST_ADMIN_EMAIL:-}
+      - OST_USERNAME=${OST_USERNAME:-}
+      - OST_PASSWD=${OST_PASSWD:-}
+      - OST_TIMEZONE=${OST_TIMEZONE:-}
+      - OST_ENABLE_TEST_TICKET_GENERATION=${OST_ENABLE_TEST_TICKET_GENERATION:-}
+      - WEB_PORT=${WEB_PORT:-}
     volumes:
       - osticket_config:/var/osticket-config
       - osticket_attachments:/var/www/html/attachments

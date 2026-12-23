@@ -40,6 +40,17 @@ docker compose up -d --build
 
 No database or `.env` changes are needed for the hardening update itself.
 
+**The web container no longer receives the whole `.env`** (it holds the database root password): `docker-compose.yml`
+names the settings it gets. If you added your own variables to `.env` for the web container, list them there too.
+
+**Installs moved with `migrate-to-docker.sh`** keep their own compose file, which `git pull` does not change. Run this
+once in the clone (the old file is kept as `docker-compose.migrate.yml.bak`):
+
+```bash
+sed -i.bak '/^  web:/,/^    volumes:/{/^    env_file: \.env$/d; s/^      - TZ=\${TZ}$/&\n      - OST_DB_HOST=${OST_DB_HOST:-}\n      - OST_DB_NAME=${OST_DB_NAME:-}\n      - OST_DB_USER=${OST_DB_USER:-}\n      - OST_DB_PASS=${OST_DB_PASS:-}\n      - OST_DB_PREFIX=${OST_DB_PREFIX:-}\n      - OST_DISABLE_CRON=${OST_DISABLE_CRON:-}\n      - WEB_PORT=${WEB_PORT:-}/}' docker-compose.migrate.yml
+docker compose up -d
+```
+
 **Coming from the old layout** (code bind-mounted from `./osTicket/upload`, with
 `ost-config.php` inside that folder)? The image now keeps the config in a Docker
 volume. The container detects your existing database, skips the automatic
