@@ -819,11 +819,12 @@ html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-mo
 .reflist { list-style: none; padding: 0; margin: 0 0 12px; }
 .reflist li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; }
 .reflist small, .drafted { color: var(--muted); }
-.reflist button.link, .entry header button.link { border: 0; background: transparent; color: var(--primary); cursor: pointer; padding: 4px 8px; }
+.reflist button.link, .entry header button.link, .formlist button.link, .filesinput button.link, .dfield .row button.link { border: 0; background: transparent; color: var(--primary); cursor: pointer; padding: 4px 8px; }
 .history { margin-bottom: 12px; }
 .history summary { cursor: pointer; }
 .history .entry-body { border-top: 1px solid var(--border); }
 .formlist { list-style: none; margin: 0 0 12px; padding: 0; }
-.formlist li { padding: 6px 0; }
+.formlist li, .dfield .row { display: flex; gap: 8px; align-items: center; padding: 6px 0; }
+.formlist .spacer, .dfield .row .spacer { flex: 1; }
 .filesinput { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
 .filelink { display: inline-block; margin-right: 12px; }

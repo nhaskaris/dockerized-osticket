@@ -212,7 +212,7 @@ export default function NewTicket({ from, forUser }: { from?: number; forUser?: 
             <span>{t('Issue Details')}</span>
             <div className="composer">
               {rich
-                ? <RichEditor initial={seed ? body : ''} onChange={setBody} placeholder="" label={t('Issue Details')} />
+                ? <RichEditor initial={seed ? (seed.format === 'html' ? seed.body : escaped(seed.text)) : ''} onChange={setBody} placeholder="" label={t('Issue Details')} />
                 : <textarea rows={8} value={body} onChange={(e) => setBody(e.target.value)} aria-label={t('Issue Details')} />}
             </div>
           </div>
