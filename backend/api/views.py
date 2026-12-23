@@ -345,11 +345,15 @@ def can_payload(staff, ticket) -> dict:
         ("edit", "ticket.edit"), ("transfer", "ticket.transfer"), ("delete", "ticket.delete"))}
 
 
-def visible_queryset(staff):
+def all_tickets():
     return (
-        Ticket.objects.filter(visible_tickets(staff))
+        Ticket.objects.all()
         .select_related("status", "dept", "staff", "team", "topic", "lock", "user", "user__default_email", "cdata")
     )
+
+
+def visible_queryset(staff):
+    return all_tickets().filter(visible_tickets(staff))
 
 
 def list_queryset(staff, params):
@@ -357,14 +361,18 @@ def list_queryset(staff, params):
     export share it. A queue or an advanced search (adv: the search dialog's answers as JSON) decides by itself
     which tickets are open or closed; status is applied on top only when it is given."""
     from . import queues  # late: queues imports the visibility rules next to this module
+    from .directory import has_perm
 
     scope, default_order, keywords = None, [], ""
+    text = params.get("q", "").strip()[:200]
+    searching = bool(text)
     if params.get("queue") not in (None, ""):
         if not str(params["queue"]).isdigit():
             raise serializers.ValidationError({"queue": ["Use a queue id."]})
         queue = queues.find(staff, int(params["queue"]))
         scope, default_order = queues.queue_filter(staff, queue), queues.default_ordering(staff, queue)
         keywords = queues.keywords_of(staff, queue)
+        searching = searching or (queue.staff_id == staff.pk and not queue.flags & queues.FLAG_QUEUE)
     elif params.get("adv") not in (None, ""):
         try:
             answers = json.loads(params["adv"])
@@ -373,12 +381,14 @@ def list_queryset(staff, params):
         criteria = queues.adv_to_criteria(staff, answers)
         if not criteria:
             raise serializers.ValidationError({"adv": ["No criteria specified."]})
+        searching = True
         scope = queues.search_q(staff, criteria)
         keywords = next((c[2] for c in criteria if c[0] == ":keywords"), "")
     state = params.get("status", None if scope is not None else "open")
     if state is not None and state not in STATUS:
         raise serializers.ValidationError({"status": ["Use open, closed or any."]})
-    qs = visible_queryset(staff)
+    # ignoreVisibilityConstraints(): a search (not a queue) lists every ticket for agents with search.all
+    qs = all_tickets() if searching and has_perm(staff, "search.all") else visible_queryset(staff)
     if scope is not None:
         qs = qs.filter(scope)
     if state is not None:
@@ -390,7 +400,7 @@ def list_queryset(staff, params):
             qs = qs.filter(staff_id=int(assignee))
         else:
             raise serializers.ValidationError({"assignee": ["Use me or an agent id."]})
-    if text := params.get("q", "").strip()[:200]:
+    if text:
         qs = qs.filter(Q(number__startswith=text) | Q(cdata__subject__icontains=text))
     if "ordering" not in params and keywords:
         return qs.order_by(queues.keyword_rank(keywords).desc(), "-created", "-ticket_id")
