@@ -450,7 +450,7 @@ function BulkBar({ count, total, csrf, ids, rows, onAll, onClear, onDone }: { co
           )}
         </>
       )}
-      {live() && <BulkMore rows={rows} disabled={busy || !count} onDone={onDone} say={setMsg} />}
+      {live() && <BulkMore rows={rows} disabled={busy || !count} onDone={onDone} onGone={onClear} say={setMsg} />}
       {msg && <span className="bulkmsg" role="status">{msg}</span>}
     </div>
   )

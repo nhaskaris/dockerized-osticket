@@ -131,7 +131,7 @@ export function EditDialog({ ticket, entry, onClose }: { ticket: number; entry: 
   )
 }
 
-export function BulkMore({ rows, disabled, onDone, say }: { rows: Row[]; disabled: boolean; onDone: () => void; say: (text: string) => void }) {
+export function BulkMore({ rows, disabled, onDone, onGone, say }: { rows: Row[]; disabled: boolean; onDone: () => void; onGone: () => void; say: (text: string) => void }) {
   const [dialog, setDialog] = useState<'transfer' | 'delete' | 'merge' | null>(null)
   const [depts, setDepts] = useState<{ id: number; name: string }[]>([])
   const [dept, setDept] = useState(0)
@@ -157,6 +157,7 @@ export function BulkMore({ rows, disabled, onDone, say }: { rows: Row[]; disable
       say(await job())
       setDialog(null)
       onDone()
+      if (dialog === 'delete') onGone()
     } catch (e) { setError(reason(e)) } finally { setBusy(false) }
   }
 
