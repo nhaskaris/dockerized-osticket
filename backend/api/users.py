@@ -24,7 +24,7 @@ from osticket.models import (
     UserEmail,
 )
 
-from . import actions, directory
+from . import actions, directory, ldap_auth
 from .create import USER_FORM_ID, org_for_domain
 from .directory import has_perm, invalid, require
 from .exports import stamp
@@ -184,6 +184,24 @@ def add(name, email, values: dict, *, partial: bool = False) -> User:
     directory.add_entry(USER_FORM_ID, "U", user.pk, stored)
     _copy(user, stored)
     return user
+
+
+def from_directory(text: str) -> dict:
+    people = ldap_auth.people(text) if len(text) >= 3 else []
+    known = {a.lower() for a in UserEmail.objects.filter(address__in=[p["email"] for p in people]).values_list("address", flat=True)}
+    return {"available": bool(ldap_auth.directories(staff_only=False)),
+            "results": [p | {"exists": p["email"].lower() in known} for p in people]}
+
+
+@transaction.atomic
+def import_from_directory(email: str) -> User:
+    """Create the user the directory has under this address; its name and phone are taken from there."""
+    found = next((p for p in ldap_auth.people(email, exact=True) if p["email"].lower() == email.lower()), None)
+    if found is None:
+        raise invalid("email", "Unable to find user in directory")
+    phone = next((f for f in directory.form_fields(USER_FORM_ID) if f.name == "phone" and directory.editable(f)), None)
+    values = {str(phone.pk): found["phone"]} if phone and found["phone"] else {}
+    return add(found["name"] or found["email"], found["email"], values, partial=True)
 
 
 def _copy(user: User, stored: dict) -> None:

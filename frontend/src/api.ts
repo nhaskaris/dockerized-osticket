@@ -352,6 +352,10 @@ export const userAction = async (csrf: string, action: UserAction, ids: number[]
 export const fetchOrgs = async () => (await ppl.orgNames()) ?? (await get<{ orgs: { id: number; name: string }[] }>({ r: 'orgs' })).orgs
 export const addUser = async (csrf: string, u: { name: string; email: string; phone?: string; notes?: string }) =>
   (await hasSession()) ? ppl.userAdd(u) : send<{ ok: boolean; id: number; name: string }>('useradd', csrf, u)
+export type DirectoryPeople = { available: boolean; results: { name: string; email: string; exists: boolean }[] }
+export const searchDirectory = async (q: string) => (await hasSession())
+  ? django<DirectoryPeople>('GET', `/users/directory?q=${encodeURIComponent(q)}`) : undefined
+export const importFromDirectory = (email: string) => django<{ id: number }>('POST', '/users/directory', { email })
 export const importUsers = async (csrf: string, pasted: string, file?: File | null): Promise<number> => {
   if (await hasSession()) return ppl.userImport(pasted, file)
   if (!file) return (await send<{ count: number }>('userimport', csrf, { pasted })).count

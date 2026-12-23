@@ -108,6 +108,26 @@ class UserImport(UserView):
         return Response({"imported": users.import_text(request.user.staff, text)})
 
 
+class DirectoryImportInput(serializers.Serializer):
+    email = serializers.EmailField(max_length=255)
+
+
+class UserDirectory(UserView):
+    """Search the LDAP directory and import a user from it."""
+
+    def get(self, request):
+        require(request.user.staff, users.CREATE)
+        return Response(users.from_directory(request.query_params.get("q", "").strip()[:100]))
+
+    def post(self, request):
+        staff = request.user.staff
+        require(staff, users.CREATE)
+        data = DirectoryImportInput(data=request.data)
+        data.is_valid(raise_exception=True)
+        user = users.import_from_directory(data.validated_data["email"])
+        return Response({"id": user.pk}, status=status.HTTP_201_CREATED)
+
+
 class ChangeInput(serializers.Serializer):
     values = serializers.DictField(allow_empty=False)
 

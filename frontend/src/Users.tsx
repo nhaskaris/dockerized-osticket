@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { AuthError, addUser, fetchOrgs, fetchUsers, importUsers, userAction, usersExportUrl, type UserAction, type UserList } from './api'
+import { AuthError, addUser, fetchOrgs, fetchUsers, importFromDirectory, importUsers, searchDirectory, type DirectoryPeople, userAction, usersExportUrl, type UserAction, type UserList } from './api'
 import { Dialog } from './Actions'
 import { t } from './i18n'
 import { SkRows } from './Skeleton'
@@ -62,12 +62,46 @@ function ImportUsers({ csrf, onDone, onClose }: { csrf: string; onDone: (n: numb
       <label className="dfield"><span>{t('or upload a CSV file')}</span>
         <input type="file" accept=".csv,text/csv" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
       </label>
+      <FromDirectory onDone={() => onDone(1)} />
       {error && <div className="state err" role="alert">{error}</div>}
       <div className="dfoot">
         <button type="button" className="btn" onClick={onClose}>{t('Cancel')}</button>
         <button type="button" className="send" disabled={busy || (!pasted.trim() && !file)} onClick={go}>{busy ? t('Working…') : t('Import')}</button>
       </div>
     </Dialog>
+  )
+}
+
+// search the LDAP directory and import one person at a time; shows nothing when no directory is set up
+function FromDirectory({ onDone }: { onDone: () => void }) {
+  const [q, setQ] = useState('')
+  const [data, setData] = useState<DirectoryPeople | null>(null)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const fail = (x: unknown) => setError(x instanceof Error ? x.message : t('Something went wrong'))
+  useEffect(() => {
+    const wait = setTimeout(() => { searchDirectory(q.trim()).then((d) => setData(d ?? null)).catch(fail) }, 300)
+    return () => clearTimeout(wait)
+  }, [q])
+  async function add(email: string) {
+    setBusy(true); setError('')
+    try { await importFromDirectory(email); onDone() } catch (x) { fail(x); setBusy(false) }
+  }
+  if (!data?.available) return null
+  return (
+    <div className="dfield">
+      <label><span>{t('or find a user in the directory')}</span>
+        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('At least 3 characters')} />
+      </label>
+      {data.results.map((p) => (
+        <span key={p.email} className="row">
+          <span>{p.name} · {p.email}</span>
+          <span className="spacer" />
+          {p.exists ? <span className="muted">{t('Already a user')}</span> : <button type="button" className="link" disabled={busy} onClick={() => add(p.email)}>{t('Import')}</button>}
+        </span>
+      ))}
+      {error && <span className="error" role="alert">{error}</span>}
+    </div>
   )
 }
 

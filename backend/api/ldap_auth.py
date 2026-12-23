@@ -49,11 +49,13 @@ def _settings(instance: PluginInstance) -> dict[str, str]:
     return values
 
 
-def directories() -> list[dict[str, str]]:
+def directories(*, staff_only: bool = True) -> list[dict[str, str]]:
     found = []
     for instance in PluginInstance.objects.filter(plugin__name=PLUGIN, plugin__isactive=1).order_by("pk"):
-        if instance.flags & 1 and (values := _settings(instance)).get("auth-staff", "1") not in ("0", "", "false"):
-            found.append(values)
+        if instance.flags & 1:
+            values = _settings(instance)
+            if not staff_only or values.get("auth-staff", "1") not in ("0", "", "false"):
+                found.append(values)
     return found
 
 
@@ -142,6 +144,53 @@ def verify(username: str, password: str) -> bool:
         except (LDAPException, OSError, ValueError, KeyError, json.JSONDecodeError) as exc:
             log.warning("LDAP sign-in could not ask the directory: %s", exc)
     return False
+
+
+SEARCHED = {"msad": ("mail", "displayName", "sAMAccountName"), "2307": ("mail", "displayName", "cn", "uid")}
+PERSON = ("givenName", "sn", "displayName", "cn", "mail", "telephoneNumber")
+
+
+def _first(entry, name: str) -> str:
+    value = entry.entry_attributes_as_dict.get(name) or []
+    return str(value[0]).strip() if value else ""
+
+
+def _person(entry) -> dict:
+    full = " ".join(filter(None, [_first(entry, "givenName"), _first(entry, "sn")]))
+    return {"name": full or _first(entry, "displayName") or _first(entry, "cn"), "email": _first(entry, "mail"),
+            "phone": _first(entry, "telephoneNumber")}
+
+
+def _lookup(values: dict[str, str], text: str, exact: bool, limit: int) -> list[dict]:
+    for host, port, ssl in _hosts(values):
+        conn = _connect(values, host, port, ssl, values.get("bind_dn") or None, values.get("bind_pw") or None)
+        if conn is None:
+            continue
+        name = _schema(values, conn)
+        q = escape_filter_chars(text)
+        if exact:
+            wanted = f"(mail={q})"
+        else:
+            wanted = "(|" + "".join(f"({attr}=*{q}*)" for attr in SEARCHED[name]) + ")"
+        person = SCHEMAS[name]["lookup"].split("({attr}")[0].removeprefix("(&")
+        conn.search(_search_base(values), f"(&{person}{wanted})", SUBTREE, size_limit=limit, attributes=list(PERSON))
+        found = [_person(entry) for entry in conn.entries]
+        conn.unbind()
+        return found
+    return []
+
+
+def people(text: str, *, exact: bool = False, limit: int = 20) -> list[dict]:
+    """The people of the directories who have an e-mail address and match `text` (or have it as that address)."""
+    found: dict[str, dict] = {}
+    for values in directories(staff_only=False):
+        try:
+            for person in _lookup(values, text, exact, limit):
+                if person["email"]:
+                    found.setdefault(person["email"].lower(), person)
+        except (LDAPException, OSError, ValueError, KeyError) as exc:
+            log.warning("LDAP search could not ask the directory: %s", exc)
+    return sorted(found.values(), key=lambda p: (p["name"].lower(), p["email"].lower()))[:limit]
 
 
 def local_name(username: str) -> str:

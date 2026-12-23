@@ -6,6 +6,7 @@ from rest_framework.test import APIClient
 from api import ldap_auth
 from osticket.models import Config, Plugin, PluginInstance, Staff
 from tests import factories as f
+from tests.test_mail import client
 from tests.test_signin import csrf
 
 pytestmark = pytest.mark.django_db
@@ -101,3 +102,15 @@ def test_other_external_backends_are_still_not_supported_here():
     f.staff("sam", f.dept(), backend="oauth2:10")
     r = sign_in("sam", f.PASSWORD)
     assert r.status_code == 403 and r.json()["type"].endswith("sign-in-not-supported")
+
+
+def test_a_user_is_found_in_the_directory_and_imported(directory):
+    agent = f.staff("ann", f.dept(), permissions='{"user.dir": 1, "user.create": 1}')
+    api = client(agent)
+    found = api.get("/api/v1/users/directory?q=example").json()
+    assert found["available"] and sorted(p["email"] for p in found["results"]) == ["pat@example.com", "sam@example.com"]
+    created = api.post("/api/v1/users/directory", {"email": "sam@example.com"}, format="json")
+    assert created.status_code == 201, created.content
+    assert api.get("/api/v1/users/directory?q=sam").json()["results"][0]["exists"]
+    assert api.post("/api/v1/users/directory", {"email": "sam@example.com"}, format="json").status_code == 422
+    assert api.post("/api/v1/users/directory", {"email": "no@example.com"}, format="json").status_code == 422

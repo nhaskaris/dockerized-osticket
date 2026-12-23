@@ -199,6 +199,7 @@ urlpatterns = [
     path("users/form", user_views.UserForm.as_view(), name="user-form"),
     path("users/export", user_views.UserExport.as_view(), name="users-export"),
     path("users/import", user_views.UserImport.as_view(), name="users-import"),
+    path("users/directory", user_views.UserDirectory.as_view(), name="users-directory"),
     path("users/<int:user_id>", user_views.UserDetail.as_view(), name="user"),
     path("users/<int:user_id>/account", user_views.UserAccountView.as_view(), name="user-account"),
     path("users/<int:user_id>/password-reset", user_views.UserPasswordReset.as_view(), name="user-password-reset"),
