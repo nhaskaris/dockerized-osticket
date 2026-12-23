@@ -2,6 +2,7 @@ from django.urls import include, path
 
 urlpatterns = [
     path("api/v1/", include("api.urls")),
+    path("api/", include("api.external.urls")),
     path("", include("core.urls")),
     path("", include("api.oldlinks")),
 ]

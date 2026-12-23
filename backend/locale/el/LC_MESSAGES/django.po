@@ -12472,3 +12472,66 @@ msgstr "Χαμηλή"
 
 msgid "Normal priority"
 msgstr "Κανονική"
+
+msgid "%s: this file is not allowed or too large"
+msgstr "%s: το αρχείο δεν επιτρέπεται ή είναι πολύ μεγάλο"
+
+msgid "A JSON object is required"
+msgstr "Απαιτείται αντικείμενο JSON"
+
+msgid "Agent not found"
+msgstr "Ο εκπρόσωπος δεν βρέθηκε"
+
+msgid "Attachment not found"
+msgstr "Το συνημμένο δεν βρέθηκε"
+
+msgid "Attachment: invalid or empty data"
+msgstr "Συνημμένο: μη έγκυρα ή κενά δεδομένα"
+
+msgid "Attachments must be a list"
+msgstr "Τα συνημμένα πρέπει να είναι λίστα"
+
+msgid "Invalid rules or actions"
+msgstr "Μη έγκυροι κανόνες ή ενέργειες"
+
+msgid "Invalid source"
+msgstr "Μη έγκυρη προέλευση"
+
+msgid "Message is required"
+msgstr "Απαιτείται μήνυμα"
+
+msgid "Poorly encoded base64 data"
+msgstr "Λανθασμένη κωδικοποίηση base64"
+
+msgid "Subject is required"
+msgstr "Απαιτείται θέμα"
+
+msgid "The request is too large"
+msgstr "Το αίτημα προς τον διακομιστή είναι πολύ μεγάλο"
+
+msgid "This API key is not allowed to use that department"
+msgstr "Αυτό το κλειδί API δεν επιτρέπεται να χρησιμοποιεί αυτό το τμήμα"
+
+msgid "This API key is not allowed to use that help topic"
+msgstr "Αυτό το κλειδί API δεν επιτρέπεται να χρησιμοποιεί αυτόν τον τομέα βοήθειας"
+
+msgid "Ticket is closed"
+msgstr "Το αίτημα είναι κλειστό"
+
+msgid "Ticket not found"
+msgstr "Το αίτημα δεν βρέθηκε"
+
+msgid "Too many requests for this API key"
+msgstr "Πάρα πολλές κλήσεις με αυτό το κλειδί API"
+
+msgid "Unexpected field: %s"
+msgstr "Μη αναμενόμενο πεδίο: %s"
+
+msgid "staffId is required"
+msgstr "Απαιτείται staffId"
+
+msgid "staffId is required (0 to unassign)"
+msgstr "Απαιτείται staffId (0 για αφαίρεση της ανάθεσης)"
+
+msgid "values array required"
+msgstr "Απαιτείται πίνακας values"

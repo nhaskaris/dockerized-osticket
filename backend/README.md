@@ -522,6 +522,49 @@ Today's PHP API is kept as an inventory so nothing is forgotten:
 - Once the Django code exists, `openapi.yaml` is generated from it and the legacy files go away with the last
   PHP route.
 
+## The API for other programs (`api/external/`)
+
+The addresses osTicket's `api/http.php` answered (also with `http.php/` in front), with the API keys of Admin → Manage →
+API keys sent as `X-API-Key`. JSON only; errors are problem+json like the rest of the backend.
+
+| request | permission of the key |
+|---|---|
+| `POST /api/tickets.json` (the answer is the ticket number, as text) | can create tickets |
+| `GET /api/tickets/list.json`, `/api/tickets/{number}.json`, `/api/tickets/{number}/attachments/{file_id}` | `read` |
+| `POST /api/tickets/{number}/reply` | can reply to tickets |
+| `POST /api/tickets/{number}/assign` | `assign` |
+| `GET /api/tickets/topics`, `/departments`, `/teams`, `GET /api/lists` | `meta` |
+| `POST /api/lists/{id}`, `GET`/`POST /api/filters`, `PUT`/`DELETE /api/filters/{id}`, `GET /api/filters/fields` | `manage` |
+| `POST /api/tasks/cron` | can run cron |
+
+Differences from PHP:
+
+- A reply needs `staffId`: it is written by that agent. The agent's role is not checked, as before.
+- A key limited to departments or help topics is limited on every ticket request, not only on creation: other tickets are
+  "not found", and a reply cannot move a ticket outside the limits.
+- No XML, and no `tickets.email` (e-mail is read over IMAP).
+
+`manage.py ensure_tables` (run at start-up) adds the API key columns and the service status tables that PHP only made when
+first used.
+
+## Commands (what PHP's `manage.py` did)
+
+| command | actions |
+|---|---|
+| `agent` | `list`, `export`, `import` (`--welcome` e-mails a link to set a password) |
+| `user` | `list`, `export`, `import` (`--org`), `activate` (`--send-mail`), `lock`, `set-password` |
+| `org` | `export`, `import` |
+| `list` | `show`, `export`, `import` (`--id`) |
+| `file` | `list`, `backends`, `dump`, `load`, `zip`, `migrate` (`--to`), `expunge` |
+
+`python manage.py <command> --help` lists the options. Without `-f` the CSV is read from standard input and written to
+standard output (`docker compose ... exec -T backend python manage.py user import < users.csv`). Unlike PHP, `activate`,
+`lock`, `set-password` and `expunge` refuse to run on everything unless told which (`--all` for users).
+
+Not ported: `agent login`/`backends`, `file export`/`import` (PHP's own stream format; use `file zip`, or back up the
+database), `export`/`import` of the whole database (`mysqldump`), and the developer tools (`deploy`, `unpack`, `package`,
+`serve`, `i18n`, `test`).
+
 ## Packages
 
 `requirements.in` lists the direct dependencies; `requirements.txt` pins every package, indirect ones included,

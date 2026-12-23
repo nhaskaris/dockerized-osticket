@@ -34,6 +34,7 @@ CONF
         # OST_BACKEND_PAGES=1: the addresses of the PHP pages (bookmarks, links in mails) are answered by the backend too
         if [ "${OST_BACKEND_PAGES:-0}" = "1" ]; then
             cat >> /etc/apache2/conf-available/$BACKEND_CONF.conf <<CONF
+ProxyPassMatch "^/(api/(?:http\.php/)?(?:tickets\.json|tickets/.+|(?:lists|filters)(?:[./].*)?|tasks/cron))\$"  "$OST_BACKEND_URL/\$1"
 ProxyPassMatch "^(/)\$"  "$OST_BACKEND_URL\$1"
 ProxyPassMatch "^/((?:index|open|tickets|view|login|logout|account|profile|pwreset|email-change|status|offline|logo|avatar)\.php)\$"  "$OST_BACKEND_URL/\$1"
 ProxyPassMatch "^/(kb/(?:index\.php|faq\.php)?|pages/[^.]*|pages/index\.php/[^.]*)\$"  "$OST_BACKEND_URL/\$1"
