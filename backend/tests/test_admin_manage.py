@@ -1,5 +1,4 @@
 import hashlib
-from pathlib import Path
 
 import pytest
 from django.core.files.uploadedfile import SimpleUploadedFile
@@ -216,7 +215,6 @@ def test_unsaved_messages_show_and_send_the_stock_text(w, settings, tmp_path):
     Department.objects.update(tpl=pk)
     found = notices.template_for(Department.objects.get(), "task.overdue.alert")
     assert found.subject == "Stale Task Alert" and found.pk is None
-    settings.OST_LANGUAGES_DIR = str(Path(__file__).resolve().parents[2] / "languages")
     assert stock_templates.stock("el", "ticket.overdue")[0] != "Stale Ticket Alert"
 
 

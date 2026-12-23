@@ -1,13 +1,9 @@
 """The message texts osTicket ships, used for any message a template set has not saved (EmailTemplate::fromInitialData):
-the set's language pack first, then the English files."""
+the set's language first, then English."""
 
 import re
-from pathlib import Path
 
-from django.conf import settings
-
-from .i18n.phar import phar_member
-from .translations import pack_for
+from .i18n import catalog
 
 BLOCK = re.compile(r"^(\w+):[ \t]*\|[ \t]*\n((?:(?:[ \t]+[^\n]*)?\n)*)", re.M)
 
@@ -23,11 +19,10 @@ def _blocks(source: str) -> dict[str, str]:
 
 
 def _source(lang: str, code: str) -> str | None:
-    member = f"templates/email/{code}.yaml"
-    if lang and not lang.startswith("en") and (pack := pack_for(lang)) and (data := phar_member(pack.read_bytes(), member)):
-        return data.decode("utf-8", "replace")
-    path = Path(settings.OST_STOCK_DIR) / "email" / f"{code}.yaml"
-    return path.read_text(encoding="utf-8") if path.is_file() else None
+    member = f"email/{code}.yaml"
+    own = catalog.find(lang) if lang and not lang.startswith("en") else None
+    path = (catalog.file(own, member) if own else None) or catalog.file("en_US", member)
+    return path.read_text(encoding="utf-8", errors="replace") if path else None
 
 
 def stock(lang: str, code: str) -> tuple[str, str] | None:

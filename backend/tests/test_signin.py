@@ -1,15 +1,14 @@
 import json
 import re
-import struct
 import time
 from datetime import timedelta
-from pathlib import Path
 
 import pytest
 from django.utils import timezone
 from rest_framework.test import APIClient
 
-from api import signin, throttle, translations, twofa
+from api import signin, throttle, twofa
+from api.i18n import catalog, po
 from osticket.models import Config, Content
 from tests import factories as f
 from tests.test_mail import mailworld  # noqa: F401
@@ -239,29 +238,24 @@ def test_guessing_tokens_is_throttled(world):
 
 # ---- translations -----------------------------------------------------------------------------------------------
 
-def make_phar(catalogue: dict[str, str]) -> bytes:
-    def quote(text: str) -> str:
-        return "'" + text.replace("\\", "\\\\").replace("'", "\\'") + "'"
-
-    body = ("<?php return array (\n  '' => 'Language: el_GR\n',\n" + "".join(f"  {quote(k)} => {quote(v)},\n" for k, v in catalogue.items())
-            + ");\n").encode()
-    files = [("MANIFEST.php", b"<?php return array();"), ("LC_MESSAGES/messages.mo.php", body)]
-    entries = b"".join(struct.pack("<I", len(n)) + n.encode() + struct.pack("<IIIIII", len(d), 0, len(d), 0, 0x1B6, 0) for n, d in files)
-    manifest = struct.pack("<IHI", len(files), 0x1100, 0) + struct.pack("<I", 0) + struct.pack("<I", 0) + entries
-    return b"<?php Phar::mapPhar(); __HALT_COMPILER(); ?>\r\n" + struct.pack("<I", len(manifest)) + manifest + b"".join(d for _, d in files)
+def add_language(folder, code: str, texts: dict[str, str]) -> None:
+    target = folder / code / "LC_MESSAGES"
+    target.mkdir(parents=True)
+    entries = {("", text, None): [value] for text, value in texts.items()}
+    (target / "django.po").write_text(po.write(code, "nplurals=2; plural=(n != 1);", entries), encoding="utf-8")
 
 
 @pytest.fixture
 def packs(db, tmp_path, settings):
     set_config("core", "secondary_langs", "el,pt_BR")
-    settings.OST_LANGUAGES_DIR = str(tmp_path)
+    settings.OST_LOCALE_DIR = str(tmp_path)
     settings.OST_STRINGS_FILE = ""
-    (tmp_path / "el.phar").write_bytes(make_phar({"View all": "Προβολή όλων", "It's": "Είναι", "Same": "Same", "Back\\slash": "Πίσω"}))
-    (tmp_path / "pt_BR.phar").write_bytes(make_phar({"View all": "Ver tudo"}))
+    add_language(tmp_path, "el", {"View all": "Προβολή όλων", "It's": "Είναι", "Same": "Same", "Back\\slash": "Πίσω"})
+    add_language(tmp_path, "pt_BR", {"View all": "Ver tudo"})
     return tmp_path
 
 
-def test_a_language_pack_is_read_without_php(packs):
+def test_a_language_is_read_from_its_po_file(packs):
     r = anonymous().get("/api/v1/translations?lang=el")
     assert r.status_code == 200 and r.json()["language"] == "el"
     assert r.json()["strings"] == {"View all": "Προβολή όλων", "It's": "Είναι", "Back\\slash": "Πίσω"}  # untranslated ones are left out
@@ -296,17 +290,19 @@ def test_only_the_texts_the_screens_use_are_sent_when_the_list_exists(packs, set
     assert APIClient().get("/api/v1/translations?lang=el").json()["strings"] == {"View all": "Προβολή όλων"}
 
 
-REAL = Path(__file__).resolve().parents[2] / "languages" / "el.phar"
+def test_a_sites_own_folder_adds_and_overrides(packs, settings, tmp_path):
+    own = tmp_path / "own"
+    add_language(own, "el", {"View all": "Όλα"})
+    settings.OST_EXTRA_LOCALE_DIR = str(own)
+    strings = APIClient().get("/api/v1/translations?lang=el").json()["strings"]
+    assert strings["View all"] == "Όλα" and strings["It's"] == "Είναι"
 
 
-@pytest.mark.skipif(not REAL.is_file(), reason="the real Greek pack is not in the checkout")
-def test_the_real_greek_pack_of_the_repository_reads(db, settings):
+def test_the_greek_of_the_repository_reads(db):
     set_config("core", "secondary_langs", "el")
-    settings.OST_LANGUAGES_DIR = str(REAL.parent)
-    settings.OST_STRINGS_FILE = ""
     strings = APIClient().get("/api/v1/translations?lang=el").json()["strings"]
     assert len(strings) > 1000 and strings["View all"] == "Προβολή όλων"
-    assert translations.pack_for("el_GR") == REAL
+    assert catalog.find("el_GR") == "el"
 
 
 # ---- setting two-factor up, changing it, resetting it ---------------------------------------------------------------

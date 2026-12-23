@@ -75,10 +75,9 @@ def test_only_images_get_into_the_folder(w):
     assert not (w["folder"] / "a_php.png").exists()
 
 
-def test_a_language_pack_is_described(monkeypatch, settings, tmp_path):
-    (tmp_path / "el.phar").write_bytes(b"x")
-    settings.OST_LANGUAGES_DIR = str(tmp_path)
-    manifest = b"<?php return array (\n 'Build-Date' => 'Tue, 04 Feb 25',\n 'Language' => 'el_GR',\n 'Version' => 173825,\n);"
-    monkeypatch.setattr(admin_system, "phar_member", lambda data, name: manifest)
+def test_an_installed_language_is_listed(settings, tmp_path):
+    (tmp_path / "el" / "LC_MESSAGES").mkdir(parents=True)
+    (tmp_path / "el" / "LC_MESSAGES" / "django.po").write_text('msgid ""\nmsgstr "Language: el_GR\\n"\n', encoding="utf-8")
+    settings.OST_LOCALE_DIR = str(tmp_path)
     pack = admin_system._language_packs()[0]
-    assert (pack["built"], pack["language"], pack["version"]) == ("Tue, 04 Feb 25", "el_GR", "173825")
+    assert (pack["code"], pack["language"]) == ("el", "el_GR")

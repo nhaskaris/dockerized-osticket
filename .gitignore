@@ -41,3 +41,5 @@ osTicket/upload/scp/app/
 frontend/public/strings.json
 __pycache__/
 *.pyc
+/locale/*
+!/locale/README.md

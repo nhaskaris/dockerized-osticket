@@ -26,3 +26,15 @@ def test_the_file_name_must_be_a_language(tmp_path):
     (tmp_path / "..x.phar").write_bytes(b"")
     with pytest.raises(ValueError):
         packs.convert(tmp_path / "..x.phar", tmp_path)
+
+
+def test_what_is_written_is_read_back():
+    entries = {("", 'a "b"\n', None): ['c \\ "d"\n'], ("menu", "Open", None): ["x"], ("", "%d T", "%d Ts"): ["one", "many"]}
+    found = po.read(po.write("el", packs.DEFAULT_PLURALS, entries))
+    assert found['a "b"\n'] == 'c \\ "d"\n' and found["menu\x04Open"] == "x" and found["%d T"] == "one"
+    assert "Plural-Forms" in found[""]
+
+
+def test_fuzzy_and_wrapped_entries():
+    text = '#, fuzzy\nmsgid "a"\nmsgstr "no"\n\nmsgid ""\n"lo"\n"ng"\nmsgstr ""\n"yes"\n'
+    assert po.read(text) == {"long": "yes"}

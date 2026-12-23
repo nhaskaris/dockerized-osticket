@@ -34,7 +34,7 @@ x-backend-base: &backend
       - OST_ASSETS_DIR=/assets
       - OST_APP_DIR=/app-build
       - OST_PLUGINS_ENABLED=${BACKEND_PLUGINS_ENABLED:-1}
-      - OST_STOCK_DIR=/stock-templates
+      - OST_EXTRA_LOCALE_DIR=/locale-extra
       - DB_HOST=db
       - DB_NAME=${MYSQL_DATABASE}
       - DB_USER=${MYSQL_USER:?set MYSQL_USER in .env}
@@ -43,10 +43,8 @@ x-backend-base: &backend
     # SECRET_SALT is read from here (read-only) to open the stored SMTP passwords and sign Message-IDs / ticket links
     volumes:
       - osticket_config:/var/osticket-config:ro
-      # the language packs (<code>.phar) that GET /translations reads
-      - ./languages:/languages:ro
-      # the stock e-mail texts, for messages a template set has not saved
-      - ./osTicket/upload/include/i18n/en_US/templates:/stock-templates:ro
+      # a site's own languages and changes to the built-in ones (locale/README.md)
+      - ./locale:/locale-extra:ro
       # the site's /images/ (Asset Manager), and the version number for the update check
       - osticket_images:/assets
       - osticket_plugins:/plugins

@@ -21,7 +21,7 @@ from osticket.models import Config, Syslog
 
 from . import actions, languages
 from .exports import stamp
-from .i18n.phar import phar_member
+from .i18n import catalog
 from .problems import Problem
 
 log = logging.getLogger("api.system")
@@ -146,21 +146,8 @@ def _database() -> dict:
 
 
 def _language_packs() -> list[dict]:
-    out = []
-    for path in sorted(Path(settings.OST_LANGUAGES_DIR).glob("*.phar")):
-        try:
-            manifest = (phar_member(path.read_bytes(), "MANIFEST.php") or b"").decode("utf-8", "replace")
-        except Exception:  # noqa: BLE001 - one broken pack must not break the page
-            log.warning("could not read the language pack %s", path.name)
-            manifest = ""
-
-        def value(key, manifest=manifest):
-            found = re.search(rf"'{key}'\s*=>\s*'?([^',\n]*(?:, [^']*)?)'?,", manifest)
-            return found.group(1) if found else ""
-
-        out.append({"code": path.stem, "name": languages.describe(path.stem), "language": value("Language"),
-                    "version": value("Version"), "for_version": value("Phrases-Version"), "built": value("Build-Date")})
-    return out
+    return [{"code": code, "name": languages.describe(code), "language": catalog.header(code, "Language")}
+            for code in catalog.installed()]
 
 
 def status(staff) -> dict:

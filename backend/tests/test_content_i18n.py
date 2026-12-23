@@ -11,8 +11,8 @@ GREEK = {"HTTP_ACCEPT_LANGUAGE": "el"}
 
 @pytest.fixture(autouse=True)
 def greek_pack(settings, tmp_path):
-    (tmp_path / "el.phar").write_bytes(b"")
-    settings.OST_LANGUAGES_DIR = str(tmp_path)
+    (tmp_path / "el" / "email").mkdir(parents=True)
+    settings.OST_LOCALE_DIR = str(tmp_path)
 
 
 def admin(db):

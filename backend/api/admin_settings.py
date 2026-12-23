@@ -6,10 +6,8 @@ import ipaddress
 import json
 import re
 import zoneinfo
-from pathlib import Path
 from urllib.parse import urlparse
 
-from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
 from django.db import transaction
@@ -40,6 +38,7 @@ from osticket.models import (
 
 from .admin_common import AdminView
 from .clientip import client_ip
+from .i18n import catalog
 from .languages import describe
 from .problems import Problem
 from .queues import FLAG_DISABLED
@@ -125,8 +124,7 @@ def public_departments(values):
 
 
 def installed_languages() -> list[str]:
-    folder = Path(settings.OST_LANGUAGES_DIR)
-    return ["en_US"] + sorted(p.stem for p in folder.glob("*.phar") if p.stem != "en_US")
+    return ["en_US"] + [code for code in catalog.installed() if code != "en_US"]
 
 
 def languages(values):

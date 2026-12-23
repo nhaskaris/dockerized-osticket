@@ -21,6 +21,7 @@ COPY --chown=root:root config ./config
 COPY --chown=root:root core ./core
 COPY --chown=root:root osticket ./osticket
 COPY --chown=root:root api ./api
+COPY --chown=root:root locale ./locale
 COPY --chown=root:root osticket_plugin ./osticket_plugin
 # uploaded plugins; a named volume takes this owner when it is created
 RUN install -d -o app -g app /plugins

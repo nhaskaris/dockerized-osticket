@@ -1,4 +1,10 @@
-"""Writing gettext .po files."""
+"""Reading and writing gettext .po files."""
+
+import re
+
+LINE = re.compile(r'(msgctxt|msgid_plural|msgid|msgstr(?:\[\d+\])?)?\s*"(.*)"\s*')
+ESCAPE = re.compile(r"\\(.)", re.S)
+ESCAPED = {"n": "\n", "t": "\t", "r": "\r"}
 
 
 def quote(text: str) -> str:
@@ -30,3 +36,29 @@ def write(language: str, plural_forms: str, entries: dict) -> str:
         forms = (forms + forms[-1:] * count)[:count]
         out += [f"msgstr[{n}] {quote(_like(text if n == 0 else plural, form))}" for n, form in enumerate(forms)]
     return "\n".join(out) + "\n"
+
+
+def _unquote(text: str) -> str:
+    return ESCAPE.sub(lambda m: ESCAPED.get(m[1], m[1]), text)
+
+
+def read(text: str) -> dict[str, str]:
+    """{text: translation}; the header is under "", a text with a context under "context\\x04text", a plural gives its
+    first form. Entries marked fuzzy are not used, as msgfmt leaves them out."""
+    found: dict[str, str] = {}
+    for block in re.split(r"\n[ \t]*\n", text.replace("\r\n", "\n")):
+        parts: dict[str, str] = {}
+        current, fuzzy = "", False
+        for line in block.split("\n"):
+            if line.startswith("#"):
+                fuzzy = fuzzy or (line.startswith("#,") and "fuzzy" in line)
+                continue
+            if match := LINE.fullmatch(line.strip()):
+                current = match[1] or current
+                parts[current] = parts.get(current, "") + _unquote(match[2])
+        if "msgid" not in parts or (fuzzy and parts["msgid"]):
+            continue
+        key = f"{parts['msgctxt']}\x04{parts['msgid']}" if "msgctxt" in parts else parts["msgid"]
+        if value := parts.get("msgstr") or parts.get("msgstr[0]"):
+            found[key] = value
+    return found

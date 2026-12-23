@@ -137,10 +137,10 @@ two fetchers on one mailbox can open a ticket twice. Without the profile nothing
   which signed the agent in at once and then forced a password change. Disabled by *Allow password resets* off (403). Wrong tokens
   are throttled (400, then 429).
 - **`GET /translations`** (signed in or not): `{language, strings}`: the English text -> translation of the user's language:
-  `?lang=`, else the agent's own language, else `Accept-Language`, else the help desk's system language. The packs are osTicket's
-  `<code>.phar` files, read without PHP from `OST_LANGUAGES_DIR` (compose mounts `./languages` at `/languages`); untranslated texts
-  are left out and English needs none. `OST_STRINGS_FILE` can point at the build's `strings.json` to send only the texts the
-  React code uses; without it all texts of the pack are sent.
+  `?lang=`, else the saved language of the agent or customer, else `Accept-Language`, else the help desk's system language; only
+  the system and secondary languages count. The texts come from the `.po` files (see Languages below); untranslated ones are left
+  out and English needs none. `OST_STRINGS_FILE` can point at the build's `strings.json` to send only the texts the React code
+  uses; without it all texts of the language are sent.
 
 ### Images folder (Asset Manager)
 
@@ -564,4 +564,7 @@ The PHP plugins rewritten for this format. Pack one with `python -m osticket_plu
 `backend/locale/<code>/` holds a language: `LC_MESSAGES/django.po` (screen and server texts) and `email/` (the stock
 texts of the message templates). A site that moves over with its own language pack turns it into these files with:
 
-    python manage.py convert_language_packs /path/to/el.phar
+    python manage.py convert_language_packs /path/to/el.phar --out /tmp/locale
+
+A site's own languages, and its changes to the built-in ones, go in `locale/` next to the compose files, laid out the
+same way; they need no rebuild.

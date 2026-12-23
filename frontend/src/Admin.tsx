@@ -580,7 +580,7 @@ export function SystemInfo() {
       <h2>{t('Installed Language Packs')}</h2>
       {data.languages.map((l) => (
         <div key={l.code} className="dfield"><strong>{l.name}</strong>{l.language && <> — {l.language}</>}
-          <div className="muted"><code>{l.code}</code> — {l.path}{l.version && <><br />{t('Version')}: {l.version}, {t('for version %s', l.forVersion)}<br />{t('Built')}: {l.built}</>}</div></div>))}
+          <div className="muted"><code>{l.code}</code> — {l.path}</div></div>))}
     </div>
   )
 }

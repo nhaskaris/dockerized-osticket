@@ -172,7 +172,7 @@ async function system() {
       [t('Schema'), `${db.name} (${db.host})`], [t('Schema Signature'), db.schema_signature], [t('Space Used'), size(db.size_mib)],
       [t('Space for Attachments'), size(db.attachments_mib)], [t('Timezone'), db.timezone],
     ],
-    languages: d.languages.map((l: Any) => ({ ...l, path: `${l.code}.phar`, forVersion: l.for_version })),
+    languages: d.languages.map((l: Any) => ({ ...l, path: `locale/${l.code}` })),
   }
 }
 
