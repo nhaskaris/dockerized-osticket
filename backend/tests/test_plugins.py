@@ -4,7 +4,6 @@ import zipfile
 import pytest
 from django.core.files.uploadedfile import SimpleUploadedFile
 
-from api import grants  # noqa: F401
 from osticket.models import Config, ThreadCollaborator, ThreadEntry, Ticket
 from osticket_plugin import kit
 from tests import factories as f

@@ -3,7 +3,7 @@
   expired ticket locks, old system logs, old drafts, orphaned files, expired password-reset tokens.
 
 Not ported on purpose: PHP session clean-up (the sessions here are signed cookies, nothing is stored), OPTIMIZE TABLE
-(the database user has no right to, and InnoDB does not need it), and the plugin signals of the cron job (the update
+(InnoDB does not need it), and the plugin signals of the cron job (the update
 check belongs to the admin area, search indexing to the PHP search). The service health checks of Issues run here.
 Every job is safe to repeat and to run next to the PHP cron.
 """

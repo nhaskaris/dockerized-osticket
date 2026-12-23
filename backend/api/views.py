@@ -127,8 +127,8 @@ def unsupported_reason(staff: Staff) -> str | None:
 
 def upgrade_hash(staff: Staff, new_hash: str) -> None:
     """Store the stronger hash of a password just proved right. Only if the stored hash is still the one that was
-    checked, so a password changed a moment ago is never overwritten. Failing to store it (the database user may
-    not be allowed to) must not stop the sign-in: the old hash simply stays and is tried again next time."""
+    checked, so a password changed a moment ago is never overwritten. Failing to
+    store it must not stop the sign-in: the old hash simply stays and is tried again next time."""
     try:
         if Staff.objects.filter(pk=staff.pk, passwd=staff.passwd).update(passwd=new_hash):
             staff.passwd = new_hash

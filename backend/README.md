@@ -10,17 +10,10 @@ Add to `.env`:
 
 ```
 BACKEND_SECRET_KEY=<a long random string>     # python3 -c "import secrets;print(secrets.token_urlsafe(64))"
-BACKEND_DB_USER=osticket_api
-BACKEND_DB_PASSWORD=<a long random string>
 ```
 
-Create the database user once (never use root), then give it its rights with `backend/tools/apply-grants.sh` (see
-"Database rights" below; run that script again after every update):
-
-```bash
-docker compose exec db sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" -e "CREATE USER IF NOT EXISTS \"osticket_api\"@\"%\" IDENTIFIED BY \"<same password>\";"'
-backend/tools/apply-grants.sh
-```
+It connects to the database with the same user as PHP (`MYSQL_USER` / `MYSQL_PASSWORD`), so an existing installation
+needs nothing else. The one table osTicket's setup does not make, `ost_audit`, is created when the container starts.
 
 ```bash
 docker compose -f docker-compose.yml -f docker-compose.backend.yml up -d --build backend
@@ -74,8 +67,8 @@ Built so far, following `docs/rest-api.md` (errors are `application/problem+json
   `403 sign-in-not-supported` and keep using the classic panel for now.
 - **Session**: a signed cookie (`ost_api_session`, HttpOnly, Secure, SameSite=Lax) that holds only the agent id, the
   sign-in time and a fingerprint of the password hash. Every request reads the agent again, so a changed password or a
-  locked account ends the session at once; it lasts 8 hours idle and 24 hours at most. There is no session table, so
-  the database user needs no extra rights; the price is that a copy of a cookie taken before sign-out stays valid
+  locked account ends the session at once; it lasts 8 hours idle and 24 hours at most. There is no session table;
+  the price is that a copy of a cookie taken before sign-out stays valid
   until then (a server-side session table can replace this later without changing the routes).
 - **Argon2 and the PHP panel** (matters while both run, and for a rollback to the PHP site): the hash is stored as the standard `$argon2id$v=19$...` string (not with Django's
   own `argon2` prefix), and `osTicket/upload/include/class.passwd.php` reads it with PHP's `password_verify()`, so an
@@ -114,11 +107,11 @@ two fetchers on one mailbox can open a ticket twice. Without the profile nothing
 - Purges: system log entries older than *Log retention* (months, 0 = keep) from the settings; drafts not touched for 14 days
   with their attachment rows; password-reset tokens older than the reset window; ticket files nothing refers to after a day,
   only those stored in the database (a file in another storage backend is left and counted in the log, because deleting
-  its row would leave the bytes behind). Needs `DELETE` on `lock`, `syslog`, `file`, `file_chunk` (in `api/grants.py`).
+  its row would leave the bytes behind).
 - **Not ported, on purpose**: PHP session clean-up (sessions here are signed cookies, nothing is stored); `OPTIMIZE TABLE`
-  (the database user may not, and InnoDB does not need it); the plugin signals of the cron job: service health checks (issues
+  (InnoDB does not need it); the plugin signals of the cron job: service health checks (issues
   area), update check (admin area), search indexing (PHP search), and the creation of missing custom-form data tables
-  (`ensureCdataTables`, a DDL job the database user must never do). The first two come with the issues and admin areas.
+  (`ensureCdataTables`, not ported). The first two come with the issues and admin areas.
 
 ### Second factor, forgotten password, translations (`api/twofa.py`, `signin.py`, `translations.py`)
 
@@ -154,28 +147,6 @@ two fetchers on one mailbox can open a ticket twice. Without the profile nothing
 The `osticket_images` volume (see `docker-compose.yml`) is also mounted as the backend's `/assets` (`OST_ASSETS_DIR`). At every
 start the web container lets group 10001 (the backend) write there. When updating from a version without the volume, copy
 the uploaded images out first (see the main README).
-
-### Database rights (`api/grants.py`)
-
-osTicket owns the schema, so the backend's database user gets `SELECT` on everything and write rights only on the tables (and,
-for updates to `staff`, the columns) the code writes to: never root, never DDL. Because the administrator screens are
-served by the same backend, this user can change agents, roles and department access; keep its password as secret as the
-database root password. **`api/grants.py` is the one list of those rights.** Three
-tools keep every installation in step with it:
-
-- `backend/tools/apply-grants.sh` applies all of them as the database root user and then checks the result. It can be run
-  again at any time, and **must be run after every update** (a new feature can need a new right). If the account was created
-  for another host than `%`, run it with `GRANT_HOST=10.0.0.%`.
-- `python manage.py check_grants` compares the list with what the database user really has and prints the exact `GRANT`
-  statements that are missing (exit code 1 when something is). `--sql` prints all statements instead. The container runs
-  `check_grants --warn` at every start, so `docker compose logs backend` says what is missing; it never stops the start.
-- The test run fails when the code writes to a table or column that `grants.py` does not list, so a new feature cannot ship
-  without its right being added to the list (and then it reaches every install through the two tools above).
-
-`ost_audit` is the one table osTicket's setup does not make: the statements printed by `--sql` (and so `apply-grants.sh`)
-create it first, run by the root user.
-
-Without a right, the feature that needs it answers an error or, for logs, skips the write; nothing else is affected.
 
 ### Ticket actions (`api/actions.py`, `api/ticket_views.py`)
 
@@ -356,7 +327,7 @@ status/assignee changes, transfer, people, merge, fields, create). Those need th
   is assumed to be in UTC.
 - `POST /saved-searches {name, adv}` stores a private saved search (a `queue` row, title HTML-escaped as the PHP writes it);
   422 for a name already used or no criteria. `DELETE /saved-searches/{id}` deletes one of the agent's own (404 for anything
-  else, so a shared queue cannot be deleted here). Both need the grants in `api/grants.py` (`tools/apply-grants.sh`).
+  else, so a shared queue cannot be deleted here).
 - `GET /departments`: the active departments (the transfer targets). `GET /users/lookup?q=`: up to 8 known users by name
   or e-mail while typing a requester (two characters at least; needs the right to create tickets or the user directory).
   `GET /directory/agents?q=&dept=&sort=name|email|dept|phone|mobile|ext&dir=asc|desc`: the agents of the departments the
@@ -574,7 +545,7 @@ The PHP plugins rewritten for this format. Pack one with `python -m osticket_plu
 
 | Plugin | Notes |
 |---|---|
-| `audit` | records sign-ins, changes and views in `ost_audit` (made by `apply-grants.sh`); Admin > Audit Logs and the histories of tickets, agents and users read it, with CSV export |
+| `audit` | records sign-ins, changes and views in `ost_audit` (created at start-up where it is missing); Admin > Audit Logs and the histories of tickets, agents and users read it, with CSV export |
 | `password-policy` | can only be stricter than the built-in rules (12 characters and more) |
 | `passthru` | the proxy must send the user name and a shared secret; `POST auth/sessions/passthru` or `portal/sessions/passthru` |
 | `turnstile`, `recaptcha` | one setting per form: agent and user sign-in, guest ticket, registration, password reset (both sides), status subscription. The React screens read `GET auth/challenges` and send the answer as `challenge`. If both are enabled, only one passes: use one. |

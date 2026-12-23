@@ -10,7 +10,7 @@
 # everything else stays with PHP. A development aid while the routes are ported (production switches over only
 # when all of them are); not the final way to run. Start it with:
 #   docker compose -f docker-compose.yml -f docker-compose.backend.yml up -d --build backend
-# Needs in .env (see backend/README.md): BACKEND_SECRET_KEY, BACKEND_DB_USER, BACKEND_DB_PASSWORD
+# Needs in .env (see backend/README.md): BACKEND_SECRET_KEY
 x-backend-base: &backend
     build: ./backend
     image: osticket-backend
@@ -36,8 +36,8 @@ x-backend-base: &backend
       - OST_STOCK_DIR=/stock-templates
       - DB_HOST=db
       - DB_NAME=${MYSQL_DATABASE}
-      - DB_USER=${BACKEND_DB_USER:?set BACKEND_DB_USER in .env}
-      - DB_PASSWORD=${BACKEND_DB_PASSWORD:?set BACKEND_DB_PASSWORD in .env}
+      - DB_USER=${MYSQL_USER:?set MYSQL_USER in .env}
+      - DB_PASSWORD=${MYSQL_PASSWORD:?set MYSQL_PASSWORD in .env}
       - TZ=${TZ}
     # SECRET_SALT is read from here (read-only) to open the stored SMTP passwords and sign Message-IDs / ticket links
     volumes:

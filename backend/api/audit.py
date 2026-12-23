@@ -86,6 +86,21 @@ SENTENCES = {
 }
 SIGNING = {"login": "%s signed in", "logout": "%s signed out"}
 COLUMNS = "object_type, object_id, event_id, staff_id, user_id, data, ip, timestamp, id"
+# the definition of the PHP plugin, which made the table when it was installed
+SCHEMA = """CREATE TABLE IF NOT EXISTS {name} (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `object_type` char(1) NOT NULL DEFAULT '',
+  `object_id` int(10) unsigned NOT NULL,
+  `event_id` int(11) unsigned DEFAULT NULL,
+  `staff_id` int(10) unsigned NOT NULL DEFAULT '0',
+  `user_id` int(10) unsigned NOT NULL DEFAULT '0',
+  `data` text,
+  `ip` varchar(64) DEFAULT NULL,
+  `timestamp` datetime NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `staff_id` (`staff_id`),
+  KEY `object_type` (`object_type`,`object_id`)
+) CHARSET=utf8"""
 
 
 def table() -> str:
@@ -99,6 +114,14 @@ def available() -> bool:
         return True
     except DatabaseError:
         return False
+
+
+def create_table() -> bool:
+    if available():
+        return False
+    with connection.cursor() as cursor:
+        cursor.execute(SCHEMA.format(name=table()))
+    return True
 
 
 def names(letter: str, ids) -> dict[int, str]:

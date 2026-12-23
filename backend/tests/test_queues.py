@@ -5,7 +5,7 @@ from django.core.cache import cache
 from django.db.models import Q
 from django.utils import timezone
 
-from api import exports, grants, queues
+from api import exports, queues
 from osticket.models import (
     Form,
     FormEntry,
@@ -226,12 +226,6 @@ def test_departments_users_and_the_directory(world):
     assert [a["email"] for a in c.get("/api/v1/directory/agents?q=bob").json()["results"]] == ["bob@example.com"]
     assert c.get("/api/v1/directory/agents?sort=nonsense").status_code == 422
     assert c.get("/api/v1/directory/agents?dept=abc").status_code == 422
-
-
-def test_the_rights_for_saved_searches_are_in_the_grants_list():
-    for table in ("queue", "queue_columns", "queue_sorts", "queue_config", "queue_export"):
-        assert grants.covered_by_list(table, "DELETE", set()), table
-    assert grants.covered_by_list("queue", "INSERT", set()) and grants.covered_by_list("queue", "UPDATE", {"path"})
 
 
 def test_the_csv_export_uses_the_export_columns_of_the_queue(world):
