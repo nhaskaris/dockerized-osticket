@@ -27,6 +27,7 @@ from django.utils import timezone
 from osticket.models import Config, Staff
 
 from .auth import fingerprint
+from .i18n import N_
 from .mail import system
 from .problems import Problem
 
@@ -80,7 +81,7 @@ def problem(staff: Staff) -> str | None:
     """Why this agent cannot sign in here because of two-factor settings (None: nothing in the way)."""
     chosen = backend_id(staff)
     if chosen and chosen not in METHODS:
-        return "This account uses a two-factor method that is not supported here yet."
+        return N_("This account uses a two-factor method that is not supported here yet.")
     return None
 
 

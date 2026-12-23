@@ -46,7 +46,8 @@ from . import (
 from .auth import StaffSessionAuthentication, enforce_csrf, fingerprint, sign_in, sign_out
 from .clientip import client_ip
 from .entries import shown as shown_entries
-from .i18n import resolve
+from .i18n import N_, resolve
+from .i18n.current import say, tr
 from .mail.notices import company
 from .mail.render import render
 from .passwords import hash_new, verify
@@ -135,7 +136,7 @@ def find_staff(username: str) -> Staff | None:
 
 def unsupported_reason(staff: Staff) -> str | None:
     if staff.backend not in (None, "", "local") and not ldap_auth.is_ldap(staff):
-        return "This account signs in through an external service (single sign-on)."
+        return N_("This account signs in through an external service (single sign-on).")
     return twofa.problem(staff)
 
 
@@ -187,7 +188,7 @@ class SessionCreate(APIView):
         except throttle.ThrottleUnavailable:
             raise Problem(503, "unavailable", "Sign-in is not available right now") from None
         if reason := unsupported_reason(staff):
-            raise Problem(403, "sign-in-not-supported", reason + " Sign in on the classic panel for now.")
+            raise Problem(403, "sign-in-not-supported", tr(reason) + " " + tr("Sign in on the classic panel for now."))
         if verdict.new_hash:
             upgrade_hash(staff, verdict.new_hash)
         if staff.backend in (None, "", "local") and (password_expired(staff) or plugins.must_change_password(
@@ -435,7 +436,7 @@ def list_queryset(staff, params):
     ordering = params.get("ordering", "-created")
     field = ORDERING.get(ordering.lstrip("-"))
     if field is None:
-        raise serializers.ValidationError({"ordering": [f"Use one of: {', '.join(sorted(ORDERING))}, with - for descending."]})
+        raise serializers.ValidationError({"ordering": [say('Use one of: %s, with - for descending.', ', '.join(sorted(ORDERING)))]})
     return qs.order_by(("-" if ordering.startswith("-") else "") + field, "-ticket_id")
 
 

@@ -44,6 +44,7 @@ from .fields import (
     _choices,
 )
 from .hooks import after_commit
+from .i18n.current import say
 from .mail import autoreply, notices
 from .mail.render import NameValue, render
 from .permissions import _perms, ticket_permissions
@@ -187,7 +188,7 @@ def _form_values(form: Form, given: dict, off: tuple | list = (), *, client: boo
         if field.type == "files":
             chosen = field_files.choose(field, raw, tokens=not client)  # an end user only sends files
             if flags & needed and not chosen:
-                raise _fail(f"field-{field.pk}", f"{field.label} is required")
+                raise _fail(f"field-{field.pk}", say('%s is required', field.label))
             out.append((field, chosen))
             continue
         if kind == "bool":
@@ -196,12 +197,12 @@ def _form_values(form: Form, given: dict, off: tuple | list = (), *, client: boo
             chosen = raw if isinstance(raw, list) else [str(raw).strip()] if raw not in (None, "") else []
             known = {c["key"]: c["name"] for c in _choices(field)}
             if any(str(v) not in known for v in chosen):
-                raise _fail(f"field-{field.pk}", f"{field.label}: Invalid selection")
+                raise _fail(f"field-{field.pk}", say('%s: Invalid selection', field.label))
             text = json.dumps({str(v): known[str(v)] for v in chosen}) if chosen else ""
         else:
             text = "" if raw is None else str(raw).strip()
         if flags & needed and field.name not in ("subject", "priority") and not text:
-            raise _fail(f"field-{field.pk}", f"{field.label} is required")
+            raise _fail(f"field-{field.pk}", say('%s is required', field.label))
         out.append((field, text))
     return out
 
@@ -280,7 +281,7 @@ def _create(staff: Staff, data: dict, ip: str) -> Ticket:
     if not can_create(staff, dept):
         raise Problem(403, "forbidden", "You do not have permission to create tickets")
     if data["source"] not in dict(Ticket.SOURCES):
-        raise _fail("source", f"Invalid source given - {data['source']}")
+        raise _fail("source", say('Invalid source given - %s', data['source']))
     assignee = data.get("assignee")
     if assignee and not any(perm.ASSIGN in p for p in all_role_perms(staff)):
         raise _fail("assignee", "Action Denied. You are not allowed to assign/reassign tickets.")

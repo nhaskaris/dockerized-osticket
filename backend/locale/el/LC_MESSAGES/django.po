@@ -11297,3 +11297,1074 @@ msgstr "Διαγεγραμμένα"
 msgctxt "ticket state name"
 msgid "Open"
 msgstr "Ανοικτό"
+
+msgid "%s is already assigned this value"
+msgstr "Το «%s» έχει ήδη αυτή την τιμή"
+
+msgid "%s is empty"
+msgstr "Το %s είναι κενό"
+
+msgid "%s is not a language of the knowledge base"
+msgstr "Η %s δεν είναι γλώσσα της βάσης γνώσεων"
+
+msgid "%s is too large (the limit is %s bytes)"
+msgstr "Το %s είναι πολύ μεγάλο (το όριο είναι %s bytes)"
+
+msgid "%s must be a number"
+msgstr "Το %s πρέπει να είναι αριθμός"
+
+msgid "%s name is required"
+msgstr "Απαιτείται όνομα: %s"
+
+msgid "%s required"
+msgstr "Απαιτείται: %s"
+
+msgid "%s: Invalid selection"
+msgstr "%s: μη έγκυρη επιλογή"
+
+msgid "%s: at most %s files"
+msgstr "%s: το πολύ %s αρχεία"
+
+msgid "%s: not a regular expression"
+msgstr "%s: δεν είναι κανονική έκφραση"
+
+msgid "%s: not one of the choices"
+msgstr "%s: δεν είναι μία από τις επιλογές"
+
+msgid "%s: this file type is not allowed"
+msgstr "%s: αυτός ο τύπος αρχείου δεν επιτρέπεται"
+
+msgid "%s: unknown upload"
+msgstr "%s: άγνωστη μεταφόρτωση"
+
+msgid "A built-in sequence cannot be deleted"
+msgstr "Μια ενσωματωμένη ακολουθία δεν μπορεί να διαγραφεί"
+
+msgid "A category can only be placed under a top-level category"
+msgstr "Μια κατηγορία μπορεί να μπει μόνο κάτω από κατηγορία πρώτου επιπέδου"
+
+msgid "A category with sub-categories has to stay at the top"
+msgstr "Μια κατηγορία με υποκατηγορίες πρέπει να μείνει στο πρώτο επίπεδο"
+
+msgid "A form field uses this list"
+msgstr "Ένα πεδίο φόρμας χρησιμοποιεί αυτή τη λίστα"
+
+msgid "A mailbox needs a user name and password"
+msgstr "Μια θυρίδα χρειάζεται όνομα χρήστη και κωδικό"
+
+msgid "A merged group cannot be turned into links"
+msgstr "Μια συγχωνευμένη ομάδα δεν μπορεί να μετατραπεί σε συνδέσεις"
+
+msgid "A name is required"
+msgstr "Απαιτείται όνομα"
+
+msgid "A saved search with this name exists."
+msgstr "Υπάρχει ήδη αποθηκευμένη αναζήτηση με αυτό το όνομα."
+
+msgid "A service with this name exists"
+msgstr "Υπάρχει ήδη υπηρεσία με αυτό το όνομα"
+
+msgid "A system page keeps its type and stays active"
+msgstr "Μια σελίδα συστήματος διατηρεί τον τύπο της και μένει ενεργή"
+
+msgid "A ticket filter uses this canned response"
+msgstr "Ένα φίλτρο αιτημάτων χρησιμοποιεί αυτή την έτοιμη απάντηση"
+
+msgid "A topic can't be placed under itself"
+msgstr "Ένα θέμα δεν μπορεί να μπει κάτω από τον εαυτό του"
+
+msgid "A user with tickets can not be deleted"
+msgstr "Χρήστης με αιτήματα δεν μπορεί να διαγραφεί"
+
+msgid "A variable name is required for required fields"
+msgstr "Τα υποχρεωτικά πεδία χρειάζονται όνομα μεταβλητής"
+
+msgid "Access link sent to your email!"
+msgstr "Ο σύνδεσμος πρόσβασης στάλθηκε στο e-mail σας!"
+
+msgid "Add the address first, then set up its mailbox"
+msgstr "Προσθέστε πρώτα τη διεύθυνση και μετά ρυθμίστε τη θυρίδα της"
+
+msgid "Agent already has access to this department"
+msgstr "Ο συνεργάτης έχει ήδη πρόσβαση σε αυτό το τμήμα"
+
+msgid "An action can be used once"
+msgstr "Μια ενέργεια μπορεί να χρησιμοποιηθεί μία φορά"
+
+msgid "Archive folder cannot be same as fetched folder (INBOX)"
+msgstr "Ο φάκελος αρχειοθέτησης δεν μπορεί να είναι ο ίδιος με τον φάκελο ανάγνωσης (INBOX)"
+
+msgid "Assign to an agent or a team, not both"
+msgstr "Αναθέστε σε συνεργάτη ή σε ομάδα, όχι και στα δύο"
+
+msgid "At most %s files at a time"
+msgstr "Το πολύ %s αρχεία κάθε φορά"
+
+msgid "Authentication backend does not support password updates"
+msgstr "Η υπηρεσία ταυτοποίησης δεν υποστηρίζει αλλαγή κωδικού"
+
+msgid "Auto-Response: canned response"
+msgstr "Αυτόματη απάντηση: έτοιμη απάντηση"
+
+msgid "Bad request"
+msgstr "Μη έγκυρο αίτημα"
+
+msgid "Both `name` and `email` fields are required"
+msgstr "Απαιτούνται και τα δύο πεδία `name` και `email`"
+
+msgid "Built-in and default statuses cannot be deleted"
+msgstr "Οι ενσωματωμένες και προεπιλεγμένες καταστάσεις δεν διαγράφονται"
+
+msgid "Built-in and default statuses stay enabled"
+msgstr "Οι ενσωματωμένες και προεπιλεγμένες καταστάσεις μένουν ενεργές"
+
+msgid "Built-in forms cannot be deleted"
+msgstr "Οι ενσωματωμένες φόρμες δεν διαγράφονται"
+
+msgid "Canned Response: Unknown or invalid ID."
+msgstr "Έτοιμη απάντηση: άγνωστο ή μη έγκυρο ID."
+
+msgid "Changing the password is not available right now"
+msgstr "Η αλλαγή κωδικού δεν είναι διαθέσιμη αυτή τη στιγμή"
+
+msgid "Choose a closed status"
+msgstr "Επιλέξτε κλειστή κατάσταση"
+
+msgid "Choose a method first."
+msgstr "Επιλέξτε πρώτα μια μέθοδο."
+
+msgid "Choose a password you do not use already."
+msgstr "Επιλέξτε έναν κωδικό που δεν χρησιμοποιείτε ήδη."
+
+msgid "Choose an open status"
+msgstr "Επιλέξτε ανοιχτή κατάσταση"
+
+msgid "Configure Authentication"
+msgstr "Ρύθμιση ταυτοποίησης"
+
+msgid "Conflict"
+msgstr "Σύγκρουση"
+
+msgid "Could not find a free number"
+msgstr "Δεν βρέθηκε ελεύθερος αριθμός"
+
+msgid "Cowardly refusing to lock out active administrator"
+msgstr "Δεν επιτρέπεται να κλειδωθεί έξω ενεργός διαχειριστής"
+
+msgid "Current password is required."
+msgstr "Απαιτείται ο τρέχων κωδικός."
+
+msgid "Delete or move its sub-queues first"
+msgstr "Διαγράψτε ή μετακινήστε πρώτα τις υποουρές"
+
+msgid "Department selected must be active"
+msgstr "Το επιλεγμένο τμήμα πρέπει να είναι ενεργό"
+
+msgid "Departments with agents cannot be deleted."
+msgstr "Τμήματα με συνεργάτες δεν μπορούν να διαγραφούν."
+
+msgid "Due Date is already assigned this value"
+msgstr "Η προθεσμία έχει ήδη αυτή την τιμή"
+
+msgid "Email changes are unavailable for this account."
+msgstr "Η αλλαγή e-mail δεν είναι διαθέσιμη για αυτόν τον λογαριασμό."
+
+msgid "Enter a color such as #1a2b3c"
+msgstr "Δώστε χρώμα, π.χ. #1a2b3c"
+
+msgid "Enter a date as YYYY-MM-DD HH:MM"
+msgstr "Δώστε ημερομηνία ως ΕΕΕΕ-ΜΜ-ΗΗ ΩΩ:ΛΛ"
+
+msgid "Enter a different, unused email address."
+msgstr "Δώστε μια διαφορετική διεύθυνση e-mail που δεν χρησιμοποιείται."
+
+msgid "Enter a full http(s) address"
+msgstr "Δώστε πλήρη διεύθυνση http(s)"
+
+msgid "Enter a valid email address."
+msgstr "Δώστε έγκυρη διεύθυνση e-mail."
+
+msgid "Enter a valid phone number."
+msgstr "Δώστε έγκυρο αριθμό τηλεφώνου."
+
+msgid "Enter a whole number"
+msgstr "Δώστε ακέραιο αριθμό"
+
+msgid "Enter a whole number, %s or more"
+msgstr "Δώστε ακέραιο αριθμό, %s ή μεγαλύτερο"
+
+msgid "Enter comma separated list of IP addresses"
+msgstr "Δώστε λίστα διευθύνσεων IP χωρισμένων με κόμμα"
+
+msgid "Enter comma separated list of domains"
+msgstr "Δώστε λίστα domains χωρισμένων με κόμμα"
+
+msgid "Enter the 6-digit code."
+msgstr "Δώστε τον 6ψήφιο κωδικό."
+
+msgid "Entered date span is invalid"
+msgstr "Μη έγκυρο χρονικό διάστημα"
+
+msgid "Entry"
+msgstr "Καταχώριση"
+
+msgid "Expected an object"
+msgstr "Αναμενόταν αντικείμενο"
+
+msgid "Finish the required password change or two-factor setup first."
+msgstr "Ολοκληρώστε πρώτα την υποχρεωτική αλλαγή κωδικού ή τη ρύθμιση δύο παραγόντων."
+
+msgid "First name is required."
+msgstr "Απαιτείται το όνομα."
+
+msgid "Give a position per queue"
+msgstr "Δώστε μια θέση για κάθε ουρά"
+
+msgid "Give a status code such as 200"
+msgstr "Δώστε κωδικό κατάστασης, π.χ. 200"
+
+msgid "Give an http(s) address"
+msgstr "Δώστε διεύθυνση http(s)"
+
+msgid "Give an http(s) address per installed language"
+msgstr "Δώστε μια διεύθυνση http(s) για κάθε εγκατεστημένη γλώσσα"
+
+msgid "Give either staff or team."
+msgstr "Δώστε συνεργάτη ή ομάδα."
+
+msgid "Give host:port"
+msgstr "Δώστε host:port"
+
+msgid "Give status, assignee, department or delete."
+msgstr "Δώστε κατάσταση, ανάθεση, τμήμα ή διαγραφή."
+
+msgid "Give the field a variable name before making it required"
+msgstr "Δώστε όνομα μεταβλητής στο πεδίο πριν το κάνετε υποχρεωτικό"
+
+msgid "Help Topic is already assigned this value"
+msgstr "Το θέμα βοήθειας έχει ήδη αυτή την τιμή"
+
+msgid "IP address required when selecting panel"
+msgstr "Απαιτείται διεύθυνση IP όταν επιλέγεται πίνακας"
+
+msgid "Import at most %s users at a time"
+msgstr "Εισαγάγετε το πολύ %s χρήστες κάθε φορά"
+
+msgid "Instructions are too long"
+msgstr "Οι οδηγίες είναι πολύ μεγάλες"
+
+msgid "Invalid - Please try again!"
+msgstr "Μη έγκυρο - Δοκιμάστε ξανά!"
+
+msgid "Invalid Credentials: %s"
+msgstr "Μη έγκυρα διαπιστευτήρια: %s"
+
+msgid "Invalid credentials"
+msgstr "Μη έγκυρα διαπιστευτήρια"
+
+msgid "Invalid email or ticket number - Please try again!"
+msgstr "Μη έγκυρο e-mail ή αριθμός αιτήματος - Δοκιμάστε ξανά!"
+
+msgid "Invalid time span"
+msgstr "Μη έγκυρο χρονικό διάστημα"
+
+msgid "Invalid username or password - Please try again!"
+msgstr "Μη έγκυρο όνομα χρήστη ή κωδικός - Δοκιμάστε ξανά!"
+
+msgid "Issue Summary is required"
+msgstr "Απαιτείται η σύνοψη του ζητήματος"
+
+msgid "Items cannot be added to this list"
+msgstr "Δεν μπορούν να προστεθούν στοιχεία σε αυτή τη λίστα"
+
+msgid "Label is required"
+msgstr "Απαιτείται ετικέτα"
+
+msgid "Last name is required."
+msgstr "Απαιτείται το επώνυμο."
+
+msgid "Mail sending is off or there is no address to send from"
+msgstr "Η αποστολή αλληλογραφίας είναι κλειστή ή δεν υπάρχει διεύθυνση αποστολής"
+
+msgid "Maximum failed login attempts reached. Try again later."
+msgstr "Ξεπεράστηκαν οι αποτυχημένες προσπάθειες σύνδεσης. Δοκιμάστε αργότερα."
+
+msgid "Message body is required"
+msgstr "Απαιτείται το κείμενο του μηνύματος"
+
+msgid "Message cannot be empty"
+msgstr "Το μήνυμα δεν μπορεί να είναι κενό"
+
+msgid "Message cannot be empty."
+msgstr "Το μήνυμα δεν μπορεί να είναι κενό."
+
+msgid "Method not allowed"
+msgstr "Η μέθοδος δεν επιτρέπεται"
+
+msgid "Must be after the start date"
+msgstr "Πρέπει να είναι μετά την ημερομηνία έναρξης"
+
+msgid "Must be true or false"
+msgstr "Πρέπει να είναι αληθές ή ψευδές"
+
+msgid "Must check at least one permission for the role"
+msgstr "Επιλέξτε τουλάχιστον ένα δικαίωμα για τον ρόλο"
+
+msgid "Name is too long"
+msgstr "Το όνομα είναι πολύ μεγάλο"
+
+msgid "No active SMTP server is set up for this address"
+msgstr "Δεν έχει ρυθμιστεί ενεργός διακομιστής SMTP για αυτή τη διεύθυνση"
+
+msgid "No criteria specified."
+msgstr "Δεν ορίστηκαν κριτήρια."
+
+msgid "No logo is set"
+msgstr "Δεν έχει οριστεί λογότυπο"
+
+msgid "No mailbox is set up for this address"
+msgstr "Δεν έχει ρυθμιστεί θυρίδα για αυτή τη διεύθυνση"
+
+msgid "No such attachment"
+msgstr "Δεν υπάρχει τέτοιο συνημμένο"
+
+msgid "No such collaborator"
+msgstr "Δεν υπάρχει τέτοιος συμμετέχων"
+
+msgid "No such entry"
+msgstr "Δεν υπάρχει τέτοια καταχώριση"
+
+msgid "No such image"
+msgstr "Δεν υπάρχει τέτοια εικόνα"
+
+msgid "No such instance"
+msgstr "Δεν υπάρχει τέτοια παρουσία"
+
+msgid "No such list item"
+msgstr "Δεν υπάρχει τέτοιο στοιχείο λίστας"
+
+msgid "No such message"
+msgstr "Δεν υπάρχει τέτοιο μήνυμα"
+
+msgid "No such picture"
+msgstr "Δεν υπάρχει τέτοια εικόνα"
+
+msgid "No such plugin"
+msgstr "Δεν υπάρχει τέτοιο πρόσθετο"
+
+msgid "No such property"
+msgstr "Δεν υπάρχει τέτοια ιδιότητα"
+
+msgid "No such queue"
+msgstr "Δεν υπάρχει τέτοια ουρά"
+
+msgid "No such queue."
+msgstr "Δεν υπάρχει τέτοια ουρά."
+
+msgid "No such referral"
+msgstr "Δεν υπάρχει τέτοια παραπομπή"
+
+msgid "No such setting"
+msgstr "Δεν υπάρχει τέτοια ρύθμιση"
+
+msgid "No such sign-in provider"
+msgstr "Δεν υπάρχει τέτοιος πάροχος σύνδεσης"
+
+msgid "No such team"
+msgstr "Δεν υπάρχει τέτοια ομάδα"
+
+msgid "No such update"
+msgstr "Δεν υπάρχει τέτοια ενημέρωση"
+
+msgid "No ticket #%s"
+msgstr "Δεν υπάρχει αίτημα #%s"
+
+msgid "Not a language of the help desk"
+msgstr "Δεν είναι γλώσσα του συστήματος υποστήριξης"
+
+msgid "Not a valid %s"
+msgstr "Μη έγκυρο: %s"
+
+msgid "Not a valid value"
+msgstr "Μη έγκυρη τιμή"
+
+msgid "Not allowed"
+msgstr "Δεν επιτρέπεται"
+
+msgid "Not found"
+msgstr "Δεν βρέθηκε"
+
+msgid "Not signed in"
+msgstr "Δεν έχετε συνδεθεί"
+
+msgid "Note title or content is required"
+msgstr "Απαιτείται τίτλος ή περιεχόμενο σημείωσης"
+
+msgid "Nothing to change."
+msgstr "Δεν υπάρχει κάτι προς αλλαγή."
+
+msgid "Only an administrator can reset two-factor authentication."
+msgstr "Μόνο διαχειριστής μπορεί να επαναφέρει τον έλεγχο δύο παραγόντων."
+
+msgid "Only business hours can be diagnosed"
+msgstr "Διάγνωση γίνεται μόνο στο ωράριο εργασίας"
+
+msgid "Only http and https URLs are used"
+msgstr "Χρησιμοποιούνται μόνο διευθύνσεις http και https"
+
+msgid "Only open tickets can be marked overdue"
+msgstr "Μόνο ανοιχτά αιτήματα μπορούν να σημανθούν εκπρόθεσμα"
+
+msgid "Only true is accepted: a ticket stops being overdue when it is closed."
+msgstr "Δεκτό μόνο το true: ένα αίτημα παύει να είναι εκπρόθεσμο όταν κλείνει."
+
+msgid "Other entries already exist"
+msgstr "Υπάρχουν ήδη άλλες καταχωρίσεις"
+
+msgid "Parent Department cannot contain the current Department"
+msgstr "Το γονικό τμήμα δεν μπορεί να περιέχει το τρέχον τμήμα"
+
+msgid "Parent Department selected must be active"
+msgstr "Το επιλεγμένο γονικό τμήμα πρέπει να είναι ενεργό"
+
+msgid "Password change is not enabled for your account"
+msgstr "Η αλλαγή κωδικού δεν είναι ενεργή για τον λογαριασμό σας"
+
+msgid "Precondition failed"
+msgstr "Η προϋπόθεση απέτυχε"
+
+msgid "Question is too long"
+msgstr "Η ερώτηση είναι πολύ μεγάλη"
+
+msgid "Refused"
+msgstr "Απορρίφθηκε"
+
+msgid "Regex compile error"
+msgstr "Σφάλμα στην κανονική έκφραση"
+
+msgid "Registration is disabled"
+msgstr "Η εγγραφή είναι απενεργοποιημένη"
+
+msgid "Resetting the password is not available right now"
+msgstr "Η επαναφορά κωδικού δεν είναι διαθέσιμη αυτή τη στιγμή"
+
+msgid "Response must be at least %s characters"
+msgstr "Η απάντηση πρέπει να έχει τουλάχιστον %s χαρακτήρες"
+
+msgid "Row %s: %s"
+msgstr "Γραμμή %s: %s"
+
+msgid "SLA Plan is already assigned this value"
+msgstr "Το πλάνο SLA έχει ήδη αυτή την τιμή"
+
+msgid "SLA plan"
+msgstr "Πλάνο SLA"
+
+msgid "Select a field and a search method"
+msgstr "Επιλέξτε πεδίο και μέθοδο αναζήτησης"
+
+msgid "Select a valid department"
+msgstr "Επιλέξτε έγκυρο τμήμα"
+
+msgid "Select a valid department and role"
+msgstr "Επιλέξτε έγκυρο τμήμα και ρόλο"
+
+msgid "Select an installed language"
+msgstr "Επιλέξτε εγκατεστημένη γλώσσα"
+
+msgid "Select installed languages"
+msgstr "Επιλέξτε εγκατεστημένες γλώσσες"
+
+msgid "Select values from the list"
+msgstr "Επιλέξτε τιμές από τη λίστα"
+
+msgid "Send 1 to 20 images"
+msgstr "Στείλτε από 1 έως 20 εικόνες"
+
+msgid "Send an Email: %s is required"
+msgstr "Αποστολή e-mail: απαιτείται %s"
+
+msgid "Send an Email: not a valid recipient"
+msgstr "Αποστολή e-mail: μη έγκυρος παραλήπτης"
+
+msgid "Send an Email: select the sending address"
+msgstr "Αποστολή e-mail: επιλέξτε τη διεύθυνση αποστολής"
+
+msgid "Send at most 20 files"
+msgstr "Στείλτε το πολύ 20 αρχεία"
+
+msgid "Send between 1 and 20 files in the field \"file\""
+msgstr "Στείλτε από 1 έως 20 αρχεία στο πεδίο \"file\""
+
+msgid "Send one of status, assignee or claim"
+msgstr "Στείλτε ένα από: κατάσταση, ανάθεση ή ανάληψη"
+
+msgid "Send the .zip in the field \"file\""
+msgstr "Στείλτε το .zip στο πεδίο \"file\""
+
+msgid "Send the search as JSON."
+msgstr "Στείλτε την αναζήτηση ως JSON."
+
+msgid "Sending e-mail is switched off on this server"
+msgstr "Η αποστολή e-mail είναι απενεργοποιημένη σε αυτόν τον διακομιστή"
+
+msgid "Service unavailable"
+msgstr "Η υπηρεσία δεν είναι διαθέσιμη"
+
+msgid "Set up the sign-in of the mailbox first"
+msgstr "Ρυθμίστε πρώτα τη σύνδεση της θυρίδας"
+
+msgid "Set up the sign-in of this mailbox first"
+msgstr "Ρυθμίστε πρώτα τη σύνδεση αυτής της θυρίδας"
+
+msgid "Set up two-factor authentication first (My Profile)."
+msgstr "Ρυθμίστε πρώτα τον έλεγχο ταυτότητας δύο παραγόντων (Το προφίλ μου)."
+
+msgid "Sign in again."
+msgstr "Συνδεθείτε ξανά."
+
+msgid "Sign in on the classic panel for now."
+msgstr "Συνδεθείτε προς το παρόν από τον κλασικό πίνακα."
+
+msgid "Sign in with your password first."
+msgstr "Συνδεθείτε πρώτα με τον κωδικό σας."
+
+msgid "Sign-in is not available right now"
+msgstr "Η σύνδεση δεν είναι διαθέσιμη αυτή τη στιγμή"
+
+msgid "Sign-in method not supported yet"
+msgstr "Η μέθοδος σύνδεσης δεν υποστηρίζεται ακόμη"
+
+msgid "Task already assigned to the agent"
+msgstr "Η εργασία είναι ήδη ανατεθειμένη στον συνεργάτη"
+
+msgid "Task already assigned to the team"
+msgstr "Η εργασία είναι ήδη ανατεθειμένη στην ομάδα"
+
+msgid "Template set"
+msgstr "Σύνολο προτύπων"
+
+msgid "That user is already the owner of the ticket"
+msgstr "Αυτός ο χρήστης είναι ήδη ο κάτοχος του αιτήματος"
+
+msgid "That user is not a member"
+msgstr "Αυτός ο χρήστης δεν είναι μέλος"
+
+msgid "The .zip is larger than 5 MB"
+msgstr "Το .zip είναι μεγαλύτερο από 5 MB"
+
+msgid "The account is already activated"
+msgstr "Ο λογαριασμός είναι ήδη ενεργοποιημένος"
+
+msgid "The address of a key can't be changed"
+msgstr "Η διεύθυνση ενός κλειδιού δεν αλλάζει"
+
+msgid "The audit table (ost_audit) does not exist"
+msgstr "Ο πίνακας ελέγχου ενεργειών (ost_audit) δεν υπάρχει"
+
+msgid "The avatar of this system comes from an outside service and cannot be changed here."
+msgstr "Το avatar αυτού του συστήματος προέρχεται από εξωτερική υπηρεσία και δεν αλλάζει από εδώ."
+
+msgid "The code expired or there were too many wrong ones. Sign in again."
+msgstr "Ο κωδικός έληξε ή έγιναν πολλές λανθασμένες προσπάθειες. Συνδεθείτε ξανά."
+
+msgid "The code expired or there were too many wrong ones. Start again."
+msgstr "Ο κωδικός έληξε ή έγιναν πολλές λανθασμένες προσπάθειες. Ξεκινήστε ξανά."
+
+msgid "The current password is not right."
+msgstr "Ο τρέχων κωδικός δεν είναι σωστός."
+
+msgid "The default SLA plan can't be deleted"
+msgstr "Το προεπιλεγμένο πλάνο SLA δεν διαγράφεται"
+
+msgid "The default and alert addresses can't be deleted"
+msgstr "Η προεπιλεγμένη διεύθυνση και η διεύθυνση ειδοποιήσεων δεν διαγράφονται"
+
+msgid "The default department has to stay active"
+msgstr "Το προεπιλεγμένο τμήμα πρέπει να μείνει ενεργό"
+
+msgid "The default help topic can't be deleted"
+msgstr "Το προεπιλεγμένο θέμα βοήθειας δεν διαγράφεται"
+
+msgid "The default help topic must stay active"
+msgstr "Το προεπιλεγμένο θέμα βοήθειας πρέπει να μείνει ενεργό"
+
+msgid "The default queue cannot be deleted"
+msgstr "Η προεπιλεγμένη ουρά δεν διαγράφεται"
+
+msgid "The file could not be deleted"
+msgstr "Το αρχείο δεν μπόρεσε να διαγραφεί"
+
+msgid "The file could not be stored"
+msgstr "Το αρχείο δεν μπόρεσε να αποθηκευτεί"
+
+msgid "The file has no name"
+msgstr "Το αρχείο δεν έχει όνομα"
+
+msgid "The file is too large"
+msgstr "Το αρχείο είναι πολύ μεγάλο"
+
+msgid "The file must be a UTF-8 CSV file"
+msgstr "Το αρχείο πρέπει να είναι CSV σε κωδικοποίηση UTF-8"
+
+msgid "The help desk is offline"
+msgstr "Το σύστημα υποστήριξης είναι εκτός λειτουργίας"
+
+msgid "The help text is too long"
+msgstr "Το κείμενο βοήθειας είναι πολύ μεγάλο"
+
+msgid "The image is too large"
+msgstr "Η εικόνα είναι πολύ μεγάλη"
+
+msgid "The images folder is not available to this server"
+msgstr "Ο φάκελος εικόνων δεν είναι διαθέσιμος σε αυτόν τον διακομιστή"
+
+msgid "The issue summary must be a field that takes input"
+msgstr "Η σύνοψη του ζητήματος πρέπει να είναι πεδίο που δέχεται είσοδο"
+
+msgid "The language and source of a set are chosen when it is made"
+msgstr "Η γλώσσα και η πηγή ενός συνόλου ορίζονται κατά τη δημιουργία του"
+
+msgid "The mail system refused the message (see the system logs)"
+msgstr "Ο διακομιστής αλληλογραφίας απέρριψε το μήνυμα (δείτε τα αρχεία καταγραφής)"
+
+msgid "The message has no sender address"
+msgstr "Το μήνυμα δεν έχει διεύθυνση αποστολέα"
+
+msgid "The number format requires at least one hash character (#)"
+msgstr "Η μορφή αριθμού απαιτεί τουλάχιστον έναν χαρακτήρα δίεσης (#)"
+
+msgid "The organization form is missing"
+msgstr "Λείπει η φόρμα οργανισμού"
+
+msgid "The page is in use"
+msgstr "Η σελίδα χρησιμοποιείται"
+
+msgid "The password is not right."
+msgstr "Ο κωδικός δεν είναι σωστός."
+
+msgid "The password was changed in the meantime. Sign in again."
+msgstr "Ο κωδικός άλλαξε στο μεταξύ. Συνδεθείτε ξανά."
+
+msgid "The plugin could not be loaded"
+msgstr "Το πρόσθετο δεν μπόρεσε να φορτωθεί"
+
+msgid "The plugin is too large"
+msgstr "Το πρόσθετο είναι πολύ μεγάλο"
+
+msgid "The plugin that keeps this file is not enabled"
+msgstr "Το πρόσθετο που φυλάσσει αυτό το αρχείο δεν είναι ενεργοποιημένο"
+
+msgid "The schedule has no working time for that"
+msgstr "Το πρόγραμμα δεν έχει χρόνο εργασίας για αυτό"
+
+msgid "The sequence is in use"
+msgstr "Η ακολουθία χρησιμοποιείται"
+
+msgid "The state of a built-in status cannot change"
+msgstr "Η κατάσταση μιας ενσωματωμένης κατάστασης δεν αλλάζει"
+
+msgid "The task is already closed"
+msgstr "Η εργασία είναι ήδη κλειστή"
+
+msgid "The task is already open"
+msgstr "Η εργασία είναι ήδη ανοιχτή"
+
+msgid "The template set is in use"
+msgstr "Το σύνολο προτύπων χρησιμοποιείται"
+
+msgid "The type of a schedule cannot change"
+msgstr "Ο τύπος ενός προγράμματος δεν αλλάζει"
+
+msgid "The upload holds another plugin"
+msgstr "Η μεταφόρτωση περιέχει άλλο πρόσθετο"
+
+msgid "The variable name of this field is fixed"
+msgstr "Το όνομα μεταβλητής αυτού του πεδίου είναι σταθερό"
+
+msgid "The verification code could not be e-mailed. Try again later."
+msgstr "Ο κωδικός επαλήθευσης δεν μπόρεσε να σταλεί με e-mail. Δοκιμάστε αργότερα."
+
+msgid "There is no earlier version"
+msgstr "Δεν υπάρχει προηγούμενη έκδοση"
+
+msgid "This account signs in through an external service (single sign-on)."
+msgstr "Αυτός ο λογαριασμός συνδέεται μέσω εξωτερικής υπηρεσίας (single sign-on)."
+
+msgid "This account uses a two-factor method that is not supported here yet."
+msgstr "Αυτός ο λογαριασμός χρησιμοποιεί μέθοδο δύο παραγόντων που δεν υποστηρίζεται ακόμη εδώ."
+
+msgid "This address is already in use as a system email."
+msgstr "Αυτή η διεύθυνση χρησιμοποιείται ήδη ως e-mail του συστήματος."
+
+msgid "This address is used by another agent."
+msgstr "Αυτή η διεύθυνση χρησιμοποιείται από άλλον συνεργάτη."
+
+msgid "This email change can no longer be completed."
+msgstr "Αυτή η αλλαγή e-mail δεν μπορεί πλέον να ολοκληρωθεί."
+
+msgid "This email confirmation link is invalid or expired."
+msgstr "Αυτός ο σύνδεσμος επιβεβαίωσης e-mail δεν είναι έγκυρος ή έχει λήξει."
+
+msgid "This field cannot be deleted"
+msgstr "Αυτό το πεδίο δεν διαγράφεται"
+
+msgid "This field is required."
+msgstr "Αυτό το πεδίο είναι υποχρεωτικό."
+
+msgid "This file cannot be read right now"
+msgstr "Αυτό το αρχείο δεν μπορεί να διαβαστεί αυτή τη στιγμή"
+
+msgid "This form cannot be removed"
+msgstr "Αυτή η φόρμα δεν αφαιρείται"
+
+msgid "This help desk requires two-factor authentication. Ask an administrator to reset it."
+msgstr "Αυτό το σύστημα απαιτεί έλεγχο ταυτότητας δύο παραγόντων. Ζητήστε από διαχειριστή να τον επαναφέρει."
+
+msgid "This is not a .zip file (old .phar plugins do not run here)"
+msgstr "Αυτό δεν είναι αρχείο .zip (τα παλιά πρόσθετα .phar δεν εκτελούνται εδώ)"
+
+msgid "This is required"
+msgstr "Αυτό είναι υποχρεωτικό"
+
+msgid "This item cannot be deleted"
+msgstr "Αυτό το στοιχείο δεν διαγράφεται"
+
+msgid "This language is not enabled."
+msgstr "Αυτή η γλώσσα δεν είναι ενεργοποιημένη."
+
+msgid "This list cannot be deleted"
+msgstr "Αυτή η λίστα δεν διαγράφεται"
+
+msgid "This queue uses a criterion that is not supported yet (%s)."
+msgstr "Αυτή η ουρά χρησιμοποιεί κριτήριο που δεν υποστηρίζεται ακόμη (%s)."
+
+msgid "This search uses a criterion that is not supported yet (%s)"
+msgstr "Αυτή η αναζήτηση χρησιμοποιεί κριτήριο που δεν υποστηρίζεται ακόμη (%s)"
+
+msgid "This search uses a criterion that is not supported yet (%s)."
+msgstr "Αυτή η αναζήτηση χρησιμοποιεί κριτήριο που δεν υποστηρίζεται ακόμη (%s)."
+
+msgid "This setting is fixed for this field"
+msgstr "Αυτή η ρύθμιση είναι σταθερή για αυτό το πεδίο"
+
+msgid "This task is currently assigned to %s"
+msgstr "Η εργασία είναι ήδη ανατεθειμένη σε: %s"
+
+msgid "This task is missing data on one or more required fields (%s) and cannot be closed"
+msgstr "Λείπουν δεδομένα από υποχρεωτικά πεδία της εργασίας (%s) και δεν μπορεί να κλείσει"
+
+msgid "This ticket has no conversation to add to"
+msgstr "Αυτό το αίτημα δεν έχει συνομιλία για να προστεθεί κάτι"
+
+msgid "This ticket has no e-mail address"
+msgstr "Αυτό το αίτημα δεν έχει διεύθυνση e-mail"
+
+msgid "This ticket has open tasks and cannot be closed"
+msgstr "Το αίτημα έχει ανοιχτές εργασίες και δεν μπορεί να κλείσει"
+
+msgid "This ticket is merged into another ticket. Please reply there."
+msgstr "Αυτό το αίτημα έχει συγχωνευθεί με άλλο. Απαντήστε εκεί."
+
+msgid "This ticket is missing a Help Topic and cannot be closed"
+msgstr "Το αίτημα δεν έχει θέμα βοήθειας και δεν μπορεί να κλείσει"
+
+msgid "This ticket is not linked to another"
+msgstr "Αυτό το αίτημα δεν είναι συνδεδεμένο με άλλο"
+
+msgid "This type cannot be used here"
+msgstr "Αυτός ο τύπος δεν μπορεί να χρησιμοποιηθεί εδώ"
+
+msgid "Ticket #%s has tickets of its own; unlink it first"
+msgstr "Το αίτημα #%s έχει δικά του αιτήματα. Αποσυνδέστε το πρώτα"
+
+msgid "Ticket #%s is a child of another ticket; unlink it first"
+msgstr "Το αίτημα #%s είναι θυγατρικό άλλου αιτήματος. Αποσυνδέστε το πρώτα"
+
+msgid "Ticket #%s is merged into another ticket"
+msgstr "Το αίτημα #%s έχει συγχωνευθεί σε άλλο αίτημα"
+
+msgid "Ticket Owner cannot be a Collaborator"
+msgstr "Ο κάτοχος του αιτήματος δεν μπορεί να είναι συμμετέχων"
+
+msgid "Ticket Source is already assigned this value"
+msgstr "Η πηγή του αιτήματος έχει ήδη αυτή την τιμή"
+
+msgid "Ticket already in the department"
+msgstr "Το αίτημα είναι ήδη στο τμήμα"
+
+msgid "Ticket number format requires at least one hash character (#)"
+msgstr "Η μορφή αριθμού αιτήματος απαιτεί τουλάχιστον έναν χαρακτήρα δίεσης (#)"
+
+msgid "Tickets have this status"
+msgstr "Υπάρχουν αιτήματα με αυτή την κατάσταση"
+
+msgid "Title is too long"
+msgstr "Ο τίτλος είναι πολύ μεγάλος"
+
+msgid "Too long"
+msgstr "Πολύ μεγάλο"
+
+msgid "Too many attempts. Try again later."
+msgstr "Πάρα πολλές προσπάθειες. Δοκιμάστε αργότερα."
+
+msgid "Too many failed sign-ins"
+msgstr "Πάρα πολλές αποτυχημένες συνδέσεις"
+
+msgid "Too many requests"
+msgstr "Πάρα πολλά αιτήματα"
+
+msgid "Too many reset requests. Try again later."
+msgstr "Πάρα πολλά αιτήματα επαναφοράς. Δοκιμάστε αργότερα."
+
+msgid "Too many wrong passwords. Try again later."
+msgstr "Πάρα πολλοί λανθασμένοι κωδικοί. Δοκιμάστε αργότερα."
+
+msgid "Two-factor settings are not available right now"
+msgstr "Οι ρυθμίσεις δύο παραγόντων δεν είναι διαθέσιμες αυτή τη στιγμή"
+
+msgid "Type must be %s to clone this schedule"
+msgstr "Ο τύπος πρέπει να είναι %s για να κλωνοποιηθεί αυτό το πρόγραμμα"
+
+msgid "Type the password again for another server"
+msgstr "Πληκτρολογήστε ξανά τον κωδικό για άλλον διακομιστή"
+
+msgid "Unable to create the archive folder"
+msgstr "Δεν ήταν δυνατή η δημιουργία του φακέλου αρχειοθέτησης"
+
+msgid "Unable to delete the role. It may be in use."
+msgstr "Δεν ήταν δυνατή η διαγραφή του ρόλου. Ίσως χρησιμοποιείται."
+
+msgid "Unable to refer ticket"
+msgstr "Δεν ήταν δυνατή η παραπομπή του αιτήματος"
+
+msgid "Unable to reopen the ticket"
+msgstr "Δεν ήταν δυνατό το εκ νέου άνοιγμα του αιτήματος"
+
+msgid "Unable to send a confirmation email."
+msgstr "Δεν ήταν δυνατή η αποστολή του e-mail επιβεβαίωσης."
+
+msgid "Unable to send the email. Please try again!"
+msgstr "Δεν ήταν δυνατή η αποστολή του e-mail. Δοκιμάστε ξανά!"
+
+msgid "Unable to update settings"
+msgstr "Δεν ήταν δυνατή η ενημέρωση των ρυθμίσεων"
+
+msgid "Unknown column"
+msgstr "Άγνωστη στήλη"
+
+msgid "Unknown column %s"
+msgstr "Άγνωστη στήλη %s"
+
+msgid "Unknown entry"
+msgstr "Άγνωστη καταχώριση"
+
+msgid "Unknown export field"
+msgstr "Άγνωστο πεδίο εξαγωγής"
+
+msgid "Unknown field"
+msgstr "Άγνωστο πεδίο"
+
+msgid "Unknown form"
+msgstr "Άγνωστη φόρμα"
+
+msgid "Unknown group"
+msgstr "Άγνωστη ομάδα"
+
+msgid "Unknown help topic"
+msgstr "Άγνωστο θέμα βοήθειας"
+
+msgid "Unknown holiday schedule"
+msgstr "Άγνωστο πρόγραμμα αργιών"
+
+msgid "Unknown language."
+msgstr "Άγνωστη γλώσσα."
+
+msgid "Unknown locale."
+msgstr "Άγνωστη τοπική ρύθμιση."
+
+msgid "Unknown or invalid FAQ article"
+msgstr "Άγνωστο ή μη έγκυρο άρθρο FAQ"
+
+msgid "Unknown or invalid agent"
+msgstr "Άγνωστος ή μη έγκυρος συνεργάτης"
+
+msgid "Unknown or invalid department"
+msgstr "Άγνωστο ή μη έγκυρο τμήμα"
+
+msgid "Unknown or invalid end user"
+msgstr "Άγνωστος ή μη έγκυρος τελικός χρήστης"
+
+msgid "Unknown or invalid end user account"
+msgstr "Άγνωστος ή μη έγκυρος λογαριασμός τελικού χρήστη"
+
+msgid "Unknown or invalid issue"
+msgstr "Άγνωστο ή μη έγκυρο ζήτημα"
+
+msgid "Unknown or invalid log entry"
+msgstr "Άγνωστη ή μη έγκυρη εγγραφή καταγραφής"
+
+msgid "Unknown or invalid message template"
+msgstr "Άγνωστο ή μη έγκυρο πρότυπο μηνύματος"
+
+msgid "Unknown or invalid organization"
+msgstr "Άγνωστος ή μη έγκυρος οργανισμός"
+
+msgid "Unknown or invalid role"
+msgstr "Άγνωστος ή μη έγκυρος ρόλος"
+
+msgid "Unknown or invalid team"
+msgstr "Άγνωστη ή μη έγκυρη ομάδα"
+
+msgid "Unknown permission: %s"
+msgstr "Άγνωστο δικαίωμα: %s"
+
+msgid "Unknown referral"
+msgstr "Άγνωστη παραπομπή"
+
+msgid "Unknown schedule"
+msgstr "Άγνωστο πρόγραμμα"
+
+msgid "Unknown scope"
+msgstr "Άγνωστο εύρος"
+
+msgid "Unknown selection"
+msgstr "Άγνωστη επιλογή"
+
+msgid "Unknown service"
+msgstr "Άγνωστη υπηρεσία"
+
+msgid "Unknown setting"
+msgstr "Άγνωστη ρύθμιση"
+
+msgid "Unknown sort"
+msgstr "Άγνωστη ταξινόμηση"
+
+msgid "Unknown style"
+msgstr "Άγνωστο στυλ"
+
+msgid "Unknown text"
+msgstr "Άγνωστο κείμενο"
+
+msgid "Unknown time zone"
+msgstr "Άγνωστη ζώνη ώρας"
+
+msgid "Unknown time zone."
+msgstr "Άγνωστη ζώνη ώρας."
+
+msgid "Unknown upload"
+msgstr "Άγνωστη μεταφόρτωση"
+
+msgid "Unsafe path in the .zip: %s"
+msgstr "Μη ασφαλής διαδρομή μέσα στο .zip: %s"
+
+msgid "Unsupported media type"
+msgstr "Μη υποστηριζόμενος τύπος περιεχομένου"
+
+msgid "Upload the file again"
+msgstr "Μεταφορτώστε ξανά το αρχείο"
+
+msgid "Use a queue id."
+msgstr "Χρησιμοποιήστε το id μιας ουράς."
+
+msgid "Use an id."
+msgstr "Χρησιμοποιήστε ένα id."
+
+msgid "Use letters, numbers and underscores, not starting with a number"
+msgstr "Χρησιμοποιήστε γράμματα, αριθμούς και κάτω παύλες, χωρίς αριθμό στην αρχή"
+
+msgid "Use me or an agent id."
+msgstr "Χρησιμοποιήστε «me» ή το id ενός συνεργάτη."
+
+msgid "Use one of: %s, with - for descending."
+msgstr "Χρησιμοποιήστε ένα από: %s, με - για φθίνουσα σειρά."
+
+msgid "Use one of: %s."
+msgstr "Χρησιμοποιήστε ένα από: %s."
+
+msgid "Use open, closed or any."
+msgstr "Χρησιμοποιήστε open, closed ή any."
+
+msgid "Use the form YYYY-MM-DD"
+msgstr "Χρησιμοποιήστε τη μορφή ΕΕΕΕ-ΜΜ-ΗΗ"
+
+msgid "Username Required"
+msgstr "Απαιτείται όνομα χρήστη"
+
+msgid "Username is already in use"
+msgstr "Το όνομα χρήστη χρησιμοποιείται ήδη"
+
+msgid "Username must have 2 to 32 characters"
+msgstr "Το όνομα χρήστη πρέπει να έχει από 2 έως 32 χαρακτήρες"
+
+msgid "Validation failed"
+msgstr "Η επικύρωση απέτυχε"
+
+msgid "Value is too long"
+msgstr "Η τιμή είναι πολύ μεγάλη"
+
+msgid "Webhook"
+msgstr "Webhook"
+
+msgid "Write an update or change the status"
+msgstr "Γράψτε μια ενημέρωση ή αλλάξτε την κατάσταση"
+
+msgid "You do not have a signature."
+msgstr "Δεν έχετε υπογραφή."
+
+msgid "You must change your password first."
+msgstr "Πρέπει πρώτα να αλλάξετε τον κωδικό σας."
+
+msgid "dept must be a department id"
+msgstr "Το dept πρέπει να είναι id τμήματος"
+
+msgid "id must be a department id"
+msgstr "Το id πρέπει να είναι id τμήματος"
+
+msgid "ordering must be one of %s"
+msgstr "Το ordering πρέπει να είναι ένα από: %s"
+
+msgid "sort must be one of %s"
+msgstr "Το sort πρέπει να είναι ένα από: %s"
+
+msgid "type must be one of %s"
+msgstr "Το type πρέπει να είναι ένα από: %s"
+
+msgid "Unknown or invalid API key"
+msgstr "Άγνωστο ή μη έγκυρο κλειδί API"
+
+msgid "Unknown or invalid SLA plan"
+msgstr "Άγνωστο ή μη έγκυρο πλάνο SLA"
+
+msgid "Unknown or invalid ban rule"
+msgstr "Άγνωστος ή μη έγκυρος κανόνας αποκλεισμού"
+
+msgid "Unknown or invalid custom form"
+msgstr "Άγνωστη ή μη έγκυρη προσαρμοσμένη φόρμα"
+
+msgid "Unknown or invalid custom list"
+msgstr "Άγνωστη ή μη έγκυρη προσαρμοσμένη λίστα"
+
+msgid "Unknown or invalid email"
+msgstr "Άγνωστη ή μη έγκυρη διεύθυνση e-mail"
+
+msgid "Unknown or invalid help topic"
+msgstr "Άγνωστο ή μη έγκυρο θέμα βοήθειας"
+
+msgid "Unknown or invalid schedule"
+msgstr "Άγνωστο ή μη έγκυρο πρόγραμμα"
+
+msgid "Unknown or invalid sequence"
+msgstr "Άγνωστη ή μη έγκυρη ακολουθία"
+
+msgid "Unknown or invalid site page"
+msgstr "Άγνωστη ή μη έγκυρη σελίδα ιστότοπου"
+
+msgid "Unknown or invalid template set"
+msgstr "Άγνωστο ή μη έγκυρο σύνολο προτύπων"
+
+msgid "Unknown or invalid ticket filter"
+msgstr "Άγνωστο ή μη έγκυρο φίλτρο αιτημάτων"
+
+msgid "Unknown or invalid webhook"
+msgstr "Άγνωστο ή μη έγκυρο webhook"

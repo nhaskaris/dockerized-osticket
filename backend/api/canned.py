@@ -11,6 +11,7 @@ from osticket.models import Attachment, CannedResponse, Department, FilterAction
 from . import actions, kb_files, richtext
 from .directory import invalid
 from .exports import stamp
+from .i18n.current import say
 from .permissions import _perms
 from .problems import Problem
 
@@ -55,7 +56,7 @@ def find(staff, pk: int) -> CannedResponse:
 def rows(staff, ordering: str) -> list[dict]:
     key = ordering.lstrip("-")
     if key not in SORTS:
-        raise Problem(422, "invalid", f"ordering must be one of {', '.join(SORTS)}")
+        raise Problem(422, "invalid", say('ordering must be one of %s', ', '.join(SORTS)))
     mine = managed_departments(staff)
     found = [c for c in CannedResponse.objects.all() if not c.dept_id or c.dept_id in mine]
     names = dict(Department.objects.values_list("pk", "name"))

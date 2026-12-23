@@ -39,6 +39,7 @@ from osticket.models import (
 from .admin_common import AdminView
 from .clientip import client_ip
 from .i18n import catalog
+from .i18n.current import say
 from .languages import describe
 from .problems import Problem
 from .queues import FLAG_DISABLED
@@ -294,7 +295,7 @@ def parsed(name: str, field: Field, value, values: dict[str, str], errors: dict)
     elif field.kind == "number":
         if not (value.isascii() and value.isdigit() and len(value) <= 12
                 and field.low <= int(value) and (field.high is None or int(value) <= field.high)):
-            errors[name] = [f"Enter a whole number, {field.low} or more"]
+            errors[name] = [say('Enter a whole number, %s or more', field.low)]
     elif field.kind == "choice":
         if value not in {c["id"] for c in field.choices(values)}:
             errors[name] = ["Select a value from the list"]

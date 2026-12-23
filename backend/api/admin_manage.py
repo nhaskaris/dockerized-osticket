@@ -31,6 +31,7 @@ from osticket.models import (
 from . import banlist, kb_files, richtext
 from .admin_common import AdminView, BulkInput, clean_name, each, validated
 from .directory import invalid
+from .i18n.current import say
 from .lookups import active_departments
 from .problems import Problem
 
@@ -266,7 +267,7 @@ class ApiKeys(Resource):
             raise invalid("ip_address", "The address of a key can't be changed")
         rules = values["extra_ips"].replace(",", " ").split()
         if bad := [r for r in rules if not valid_rule(r)]:
-            raise invalid("extra_ips", f"{strip_tags(bad[0])} is not a valid address or range")
+            raise invalid("extra_ips", say('%s is not a valid address or range', strip_tags(bad[0])))
         now = timezone.now()
         secret = None
         if obj is None:

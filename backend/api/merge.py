@@ -27,6 +27,7 @@ from osticket.models import (
 from . import actions
 from . import permissions as perm
 from .actions import FLAG_COMBINE, FLAG_LINKED, FLAG_PARENT, FLAG_SEPARATE, log_event, thread_of
+from .i18n.current import say
 from .permissions import ticket_permissions
 from .problems import Problem
 
@@ -54,14 +55,14 @@ def merge(parent: Ticket, numbers: list[str], mode: str, participants: str, clos
         found = Ticket.objects.filter(number=number).values_list("pk", flat=True).first()
         child = lookup(found) if found else None
         if child is None:
-            raise Problem(422, "invalid", f"No ticket #{number}")
+            raise Problem(422, "invalid", say('No ticket #%s', number))
         if child.pk == parent.pk:
             continue
         actions.require(ticket_permissions(staff, child), needed)
         children.append(child)
     group, was_link = _group(parent)
     if parent.ticket_pid_id:
-        raise Problem(422, "already-related", f"Ticket #{parent.number} is a child of another ticket; unlink it first")
+        raise Problem(422, "already-related", say('Ticket #%s is a child of another ticket; unlink it first', parent.number))
     if group and was_link != (mode == "link"):
         if not was_link:
             raise Problem(422, "already-related", "A merged group cannot be turned into links")
@@ -74,12 +75,12 @@ def merge(parent: Ticket, numbers: list[str], mode: str, participants: str, clos
     fresh_children = [c for c in children if c.pk not in carried]
     for child in fresh_children:
         if child.flags & FLAG_PARENT:
-            raise Problem(422, "already-related", f"Ticket #{child.number} has tickets of its own; unlink it first")
+            raise Problem(422, "already-related", say('Ticket #%s has tickets of its own; unlink it first', child.number))
         if child.ticket_pid_id:
             if child.flags & FLAG_LINKED:
                 _detach(child, Ticket.objects.get(pk=child.ticket_pid_id), staff)
             else:
-                raise Problem(422, "already-related", f"Ticket #{child.number} is merged into another ticket")
+                raise Problem(422, "already-related", say('Ticket #%s is merged into another ticket', child.number))
     if not fresh_children and not group:
         raise Problem(422, "invalid", "Select at least one ticket")
     event = "linked" if mode == "link" else "merged"

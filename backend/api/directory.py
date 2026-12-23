@@ -10,6 +10,7 @@ from osticket.models import FormEntry, FormEntryValue, FormField, Note, Ticket
 from . import content_i18n, field_files, fields, richtext
 from .exports import stamp
 from .fields import AGENT_EDIT, AGENT_REQUIRED, AGENT_VIEW, EXT_STORED
+from .i18n.current import say
 from .problems import Problem
 from .visibility import visible_tickets
 
@@ -48,7 +49,7 @@ def store_files(entry: FormEntry, field: FormField, value) -> bool:
     old = FormEntryValue.objects.filter(entry=entry, field=field).values_list("value", flat=True).first()
     chosen = field_files.choose(field, value, old)
     if (field.flags or 0) & AGENT_REQUIRED and not chosen:
-        raise invalid(str(field.pk), f"{field.label} is required")
+        raise invalid(str(field.pk), say('%s is required', content_i18n.phrase('field.label', field.pk, field.label)))
     if old is not None and {f["id"] for f in field_files.listed(old)} == {f.pk for f in chosen}:
         return False
     field_files.write(entry, field, chosen)
@@ -107,7 +108,7 @@ def read_values(form_id: int, given: dict, *, partial: bool) -> dict[FormField, 
         for field in form_fields(form_id):
             flags = field.flags or 0
             if flags & AGENT_REQUIRED and not flags & EXT_STORED and editable(field) and field not in out:
-                raise invalid(str(field.pk), f"{field.label} is required")
+                raise invalid(str(field.pk), say('%s is required', content_i18n.phrase('field.label', field.pk, field.label)))
     return out
 
 

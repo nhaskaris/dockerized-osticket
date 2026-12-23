@@ -11,6 +11,7 @@ from rest_framework.permissions import IsAuthenticated
 from osticket.models import Config, Staff
 
 from .clientip import client_ip
+from .i18n.current import activate
 from .security import staff_session_alive
 
 KEYS = ("staff_id", "fp", "login_at")
@@ -90,6 +91,7 @@ class StaffSessionAuthentication(SessionAuthentication):
         if not valid:
             session.flush()
             return None
+        activate(request._request, staff.lang or "")
         self.enforce_csrf(request)
         return Principal(staff), None
 

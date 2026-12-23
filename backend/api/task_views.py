@@ -26,6 +26,7 @@ from osticket.models import (
 from . import exports, files, from_entry, tasks
 from .clientip import client_ip
 from .entries import shown
+from .i18n.current import say
 from .problems import Problem
 from .thread_tools import EditInput, edit_source, rewrite
 from .ticket_views import MAX_BULK, AssigneeField, visible_ticket
@@ -62,7 +63,7 @@ def listed(staff, params):
     """-> (queryset in order, the queue that applies)."""
     qs, queue = base(staff), params.get("queue") or "open"
     if queue not in QUEUES:
-        raise serializers.ValidationError({"queue": [f"Use one of: {', '.join(QUEUES)}."]})
+        raise serializers.ValidationError({"queue": [say('Use one of: %s.', ', '.join(QUEUES))]})
     if q := (params.get("q") or "").strip():
         titled = Exists(TaskCdata.objects.filter(task_id=OuterRef("pk"), title__icontains=q))
         qs, queue = qs.filter(Q(number__startswith=q) | Q(titled)), ""  # a search looks in every queue
@@ -71,7 +72,7 @@ def listed(staff, params):
     ordering = params.get("ordering", "-created")
     fields = ORDERING.get(ordering.lstrip("-"))
     if fields is None:
-        raise serializers.ValidationError({"ordering": [f"Use one of: {', '.join(sorted(ORDERING))}, with - for descending."]})
+        raise serializers.ValidationError({"ordering": [say('Use one of: %s, with - for descending.', ', '.join(sorted(ORDERING)))]})
     descending = ordering.startswith("-")
     order = [(F(f) if isinstance(f, str) else f) for f in fields]
     order = [e.desc() if descending else e.asc() for e in order]

@@ -12,6 +12,7 @@ from . import admin_system as system
 from . import richtext
 from .admin_common import AdminView, BulkInput, validated
 from .directory import invalid
+from .i18n.current import tr
 from .problems import Problem
 from .views import Pagination
 
@@ -47,7 +48,7 @@ class SystemLog(AdminView):
     def get(self, request, log_id: int):
         row = Syslog.objects.filter(pk=log_id).first()
         if row is None:
-            raise Problem(404, "not-found", "Unknown or invalid log entry")
+            raise Problem(404, "not-found", tr("Unknown or invalid log entry"))
         return Response({**system.log_row(request.user.staff, row), "text": richtext.clean(row.log.replace(",", ", "))})
 
 

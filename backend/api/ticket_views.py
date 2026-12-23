@@ -24,6 +24,7 @@ from osticket.models import (
 from . import actions, banlist, content_i18n, create, field_files, fields, files, from_entry, merge, relations
 from . import permissions as perm
 from .clientip import client_ip
+from .i18n.current import say, tr
 from .mail import notices
 from .mail.render import NameValue, render
 from .mail.text import html_to_text
@@ -148,7 +149,7 @@ class TicketBulk(APIView):
         for ticket_id in dict.fromkeys(data.validated_data["ids"]):
             ticket = visible_queryset(staff).filter(pk=ticket_id).first()
             if ticket is None:
-                failed.append({"id": ticket_id, "number": "", "detail": "No such ticket"})
+                failed.append({"id": ticket_id, "number": "", "detail": tr("No such ticket")})
                 continue
             try:
                 if data.validated_data["delete"]:
@@ -218,7 +219,7 @@ class Uploads(APIView):
         with transaction.atomic():
             for upload in sent:
                 if upload.size > files.max_size():
-                    raise Problem(413, "too-large", f"{upload.name} is too large (the limit is {files.max_size()} bytes)")
+                    raise Problem(413, "too-large", say('%s is too large (the limit is %s bytes)', upload.name, files.max_size()))
                 stored = files.store(upload.name, upload.read(), upload.content_type)
                 out.append({"token": files.token(stored), "name": stored.name, "size": stored.size, "type": stored.type})
         return Response({"results": out}, status=status.HTTP_201_CREATED)

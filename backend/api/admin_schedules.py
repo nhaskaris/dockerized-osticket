@@ -17,6 +17,7 @@ from . import sla
 from .admin_common import AdminView, BulkInput, clean_name, validated
 from .admin_manage import RESOURCES, Resource, choices
 from .directory import invalid
+from .i18n.current import say, tr
 from .problems import Problem
 
 BIZHRS = sla.BIZHRS
@@ -86,7 +87,7 @@ class Schedules(Resource):
         if obj and data.get("type") not in (None, kind_of(obj)):
             raise invalid("type", "The type of a schedule cannot change")
         if source and kind_of(source) != values["type"]:
-            raise invalid("type", f"Type must be {TYPES[kind_of(source)]} to clone this schedule")
+            raise invalid("type", say('Type must be %s to clone this schedule', TYPES[kind_of(source)]))
         now = timezone.now()
         obj = obj or Schedule(created=now, flags=BIZHRS if values["type"] == "bizhrs" else 0)
         obj.name, obj.timezone, obj.updated = name, zone or None, now
@@ -321,7 +322,7 @@ class EntriesBulk(AdminView):
         ids = validated(EntryBulk, request)["ids"]
         done = list(ScheduleEntry.objects.filter(schedule=schedule, pk__in=ids).values_list("pk", flat=True))
         ScheduleEntry.objects.filter(pk__in=done).delete()
-        return Response({"done": done, "failed": [{"id": i, "detail": "Unknown entry"} for i in ids if i not in done]})
+        return Response({"done": done, "failed": [{"id": i, "detail": tr("Unknown entry")} for i in ids if i not in done]})
 
 
 class DiagnosticInput(serializers.Serializer):

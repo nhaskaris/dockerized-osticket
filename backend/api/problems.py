@@ -2,21 +2,24 @@ from rest_framework import exceptions, status
 from rest_framework.response import Response
 from rest_framework.views import exception_handler as drf_exception_handler
 
+from .i18n import N_
+from .i18n.current import tr
+
 CONTENT_TYPE = "application/problem+json"
 BASE = "https://osticket.invalid/problems/"  # an identifier, not a page; .invalid never resolves
 
 TITLES = {
-    400: "Bad request",
-    401: "Not signed in",
-    403: "Not allowed",
-    404: "Not found",
-    405: "Method not allowed",
-    409: "Conflict",
-    412: "Precondition failed",
-    415: "Unsupported media type",
-    422: "Validation failed",
-    429: "Too many requests",
-    503: "Service unavailable",
+    400: N_("Bad request"),
+    401: N_("Not signed in"),
+    403: N_("Not allowed"),
+    404: N_("Not found"),
+    405: N_("Method not allowed"),
+    409: N_("Conflict"),
+    412: N_("Precondition failed"),
+    415: N_("Unsupported media type"),
+    422: N_("Validation failed"),
+    429: N_("Too many requests"),
+    503: N_("Service unavailable"),
 }
 
 
@@ -29,18 +32,21 @@ class Problem(exceptions.APIException):
 
 
 CODE_TITLES = {
-    "invalid-credentials": "Invalid credentials",
-    "too-many-attempts": "Too many failed sign-ins",
-    "sign-in-not-supported": "Sign-in method not supported yet",
-    "forbidden": "Not allowed",
-    "not-signed-in": "Not signed in",
+    "invalid-credentials": N_("Invalid credentials"),
+    "too-many-attempts": N_("Too many failed sign-ins"),
+    "sign-in-not-supported": N_("Sign-in method not supported yet"),
+    "forbidden": N_("Not allowed"),
+    "not-signed-in": N_("Not signed in"),
 }
 
 
 def body(status_code: int, code: str, detail: str, **extra) -> dict:
     title = CODE_TITLES.get(code) or TITLES.get(status_code, "Error")
-    return {"type": BASE + code, "title": title, "status": status_code,
-            "detail": detail, **extra}
+    if errors := extra.get("errors"):
+        extra["errors"] = {field: [tr(str(m)) for m in messages] if isinstance(messages, list) else messages
+                           for field, messages in errors.items()}
+    return {"type": BASE + code, "title": tr(title), "status": status_code,
+            "detail": tr(detail), **extra}
 
 
 def exception_handler(exc, context):

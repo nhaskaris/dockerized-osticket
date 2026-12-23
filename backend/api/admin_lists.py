@@ -20,6 +20,7 @@ from .admin_forms import FieldInput, field_row, field_types, save_fields
 from .admin_manage import RESOURCES, Resource, choices, core
 from .directory import invalid
 from .fields import KINDS, convert
+from .i18n.current import say
 from .problems import Problem
 
 LOCK_EDIT, LOCK_ADD, LOCK_DELETE, NO_ABBREV = 0x1, 0x2, 0x4, 0x8
@@ -378,7 +379,7 @@ class ListItemsImport(AdminView):
         if rows and "value" in [c.strip().lower() for c in rows[0]]:
             header = [c.strip().lower() for c in rows.pop(0)]
             if unknown := [c for c in header if c not in names]:
-                raise invalid("csv", f"Unknown column {unknown[0]}")
+                raise invalid("csv", say('Unknown column %s', unknown[0]))
             columns = [names[c] for c in header]
         if not rows:
             raise invalid("csv", "Unable to parse submitted items")
@@ -390,5 +391,5 @@ class ListItemsImport(AdminView):
             try:
                 items.save(items.rows().filter(**{column: data.get("value", "")}).first(), data)
             except Problem as problem:
-                raise invalid("csv", f"Row {number}: {problem.detail}") from None
+                raise invalid("csv", say('Row %s: %s', number, problem.detail)) from None
         return Response({"imported": len(rows)})

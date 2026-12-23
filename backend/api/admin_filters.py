@@ -29,6 +29,8 @@ from .admin_common import clean_name, full_name
 from .admin_manage import RESOURCES, Resource, choices
 from .directory import invalid
 from .filters import _config, _preg
+from .i18n import N_
+from .i18n.current import say, tr
 from .lookups import active_departments
 
 TARGETS = {"Any": "Any", "Web": "Web Forms", "API": "API Calls", "Email": "Emails"}
@@ -38,20 +40,20 @@ MATCH_FIELDS = {"name": "Name", "email": "Email", "reply-to": "Reply-To Email", 
                 "addressee": "Addressee (To and Cc)"}
 # action type -> (its setting, what it may be); None: it has no setting
 ACTIONS = {
-    "reject": ("Reject Ticket", None, None),
-    "replyto": ("Use Reply-To Email", None, None),
-    "noresp": ("Disable auto-response", None, None),
-    "canned": ("Auto-Response: canned response", "canned_id",
+    "reject": (N_("Reject Ticket"), None, None),
+    "replyto": (N_("Use Reply-To Email"), None, None),
+    "noresp": (N_("Disable auto-response"), None, None),
+    "canned": (N_("Auto-Response: canned response"), "canned_id",
                lambda: CannedResponse.objects.order_by("title").values_list("pk", "title")),
-    "dept": ("Set Department", "dept_id", lambda: [(d.pk, d.name) for d in active_departments()]),
-    "pri": ("Set Priority", "priority", lambda: TicketPriority.objects.values_list("priority_id", "priority_desc")),
-    "sla": ("Set SLA Plan", "sla_id", lambda: Sla.objects.order_by("name").values_list("pk", "name")),
-    "team": ("Assign Team", "team_id", lambda: Team.objects.order_by("name").values_list("pk", "name")),
-    "agent": ("Assign Agent", "staff_id", lambda: [(s.pk, full_name(s)) for s in Staff.objects.filter(isactive=1)]),
-    "topic": ("Set Help Topic", "topic_id",
+    "dept": (N_("Set Department"), "dept_id", lambda: [(d.pk, d.name) for d in active_departments()]),
+    "pri": (N_("Set Priority"), "priority", lambda: TicketPriority.objects.values_list("priority_id", "priority_desc")),
+    "sla": (N_("Set SLA Plan"), "sla_id", lambda: Sla.objects.order_by("name").values_list("pk", "name")),
+    "team": (N_("Assign Team"), "team_id", lambda: Team.objects.order_by("name").values_list("pk", "name")),
+    "agent": (N_("Assign Agent"), "staff_id", lambda: [(s.pk, full_name(s)) for s in Staff.objects.filter(isactive=1)]),
+    "topic": (N_("Set Help Topic"), "topic_id",
               lambda: [(t.pk, t.topic) for t in HelpTopic.objects.order_by("topic") if (t.flags or 0) & 0x2]),
-    "status": ("Set Ticket Status", "status_id", lambda: TicketStatus.objects.values_list("pk", "name")),
-    "email": ("Send an Email", None, None),
+    "status": (N_("Set Ticket Status"), "status_id", lambda: TicketStatus.objects.values_list("pk", "name")),
+    "email": (N_("Send an Email"), None, None),
 }
 
 
@@ -138,7 +140,7 @@ class Filters(Resource):
         if kind == "email":
             out = {k: str(given.get(k) or "").strip() for k in ("recipients", "subject", "message")}
             if missing := [k for k, v in out.items() if not v]:
-                raise invalid("actions", f"Send an Email: {missing[0]} is required")
+                raise invalid("actions", say('Send an Email: %s is required', missing[0]))
             for address in out["recipients"].split(","):
                 found = re.search(r"<([^<>]*)>\s*$", address)
                 address = (found[1] if found else address).strip()
@@ -156,7 +158,7 @@ class Filters(Resource):
             return []  # osTicket writes [] for an action with no settings
         value = given.get(key)
         if value not in [pk for pk, _ in source()]:
-            raise invalid("actions", ACTIONS[kind][0] + ": not one of the choices")
+            raise invalid("actions", say("%s: not one of the choices", tr(ACTIONS[kind][0])))
         return {key: value}
 
     def save(self, obj, data: dict):

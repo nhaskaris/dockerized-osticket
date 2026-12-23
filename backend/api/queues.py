@@ -53,6 +53,7 @@ from osticket.models import (
 )
 
 from . import content_i18n
+from .i18n.current import say
 from .problems import Problem
 from .visibility import team_ids, visible_tickets
 
@@ -665,14 +666,14 @@ def search_q(staff, criteria: list) -> Q:
     try:
         return criteria_q(staff, criteria) & regular_tickets()
     except Unsupported as why:
-        raise serializers.ValidationError({"queue": [f"This search uses a criterion that is not supported yet ({why})."]}) from None
+        raise serializers.ValidationError({"queue": [say('This search uses a criterion that is not supported yet (%s).', why)]}) from None
 
 
 def queue_filter(staff, queue: Queue) -> Q:
     try:
         return queue_q(staff, queue)
     except Unsupported as why:
-        raise serializers.ValidationError({"queue": [f"This queue uses a criterion that is not supported yet ({why})."]}) from None
+        raise serializers.ValidationError({"queue": [say('This queue uses a criterion that is not supported yet (%s).', why)]}) from None
 
 
 # ---------------------------------------------------------------------------------------------- saved searches

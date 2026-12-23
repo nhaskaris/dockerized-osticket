@@ -21,6 +21,8 @@ from osticket.models import Config, Department, Email, EmailAccount, HelpTopic, 
 from .admin_common import AdminView, clean_name, validated
 from .admin_manage import RESOURCES, Resource, choices, core
 from .directory import invalid
+from .i18n import N_
+from .i18n.current import say
 from .mail import mailbox, smtp
 from .mail.secrets import SecretMissing
 from .problems import Problem
@@ -75,7 +77,7 @@ def check_mailbox(values: dict, current: str) -> None:
     if values["auth"] and values["auth"] != current:
         fail("auth", "Configure Authentication")
     if values["active"]:
-        for name, message in (("host", "Host name required"), ("port", "Port required"), ("protocol", "Select protocol"),
+        for name, message in (("host", N_("Host name required")), ("port", N_("Port required")), ("protocol", "Select protocol"),
                               ("auth", "Select Authentication"), ("fetch_frequency", "Fetch interval required"),
                               ("fetch_max", "Maximum emails required"),
                               ("after_fetch", "Indicate what to do with fetched emails")):
@@ -255,7 +257,7 @@ class Authentication(AdminView):
                     pass
         except CONNECT_ERRORS as exc:
             logging.getLogger("api.mail").warning("Sign-in of %s (%s) failed: %s", email.email, kind, exc)
-            raise Problem(422, "sign-in-failed", f"Invalid Credentials: {exc}") from None
+            raise Problem(422, "sign-in-failed", say('Invalid Credentials: %s', exc)) from None
 
 
 class Emails(Resource):

@@ -30,6 +30,7 @@ from . import richtext
 from .admin_common import full_name
 from .admin_departments import ACTIVE, full_names
 from .directory import invalid
+from .i18n.current import say, tr
 from .mail import system
 from .mail.domain import accepts_mail
 from .passwords import hash_new
@@ -99,7 +100,7 @@ def held(staff) -> list[str]:
 def _stored(permissions) -> str:
     wanted = set(permissions)
     if unknown := wanted - set(KNOWN):
-        raise invalid("permissions", f"Unknown permission: {sorted(unknown)[0]}")
+        raise invalid("permissions", say('Unknown permission: %s', sorted(unknown)[0]))
     return json.dumps({k: 1 for k in KNOWN if k in wanted}) if wanted else ""
 
 
@@ -111,7 +112,7 @@ def listed(ordering: str, department: int | None, team: int | None) -> list[dict
     keys = ("name", "username", "status", "department", "created", "last_login")
     key = ordering.lstrip("-")
     if key not in keys:
-        raise Problem(422, "invalid", f"ordering must be one of {', '.join(keys)}")
+        raise Problem(422, "invalid", say('ordering must be one of %s', ', '.join(keys)))
     agents = Staff.objects.all()
     if department:
         agents = agents.filter(dept_id=department)
@@ -172,7 +173,7 @@ def _identity(agent: Staff | None, data: dict, fields: dict) -> None:
         if agent is None or key in data:
             value = re.sub(r"<[^>]*>", "", data.get(key) or "").strip()
             if not value:
-                raise invalid(key, f"{label} required")
+                raise invalid(key, say('%s required', tr(label)))
             if len(value) > 32:
                 raise invalid(key, "Too long")
             fields[key] = value

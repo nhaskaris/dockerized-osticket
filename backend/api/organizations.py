@@ -11,6 +11,7 @@ from osticket.models import Form, Organization, OrganizationCdata, Staff, Team, 
 from . import directory
 from .directory import has_perm, invalid
 from .exports import stamp
+from .i18n.current import say
 from .problems import Problem
 from .users import EDIT as USER_EDIT
 from .users import display_name, email_of
@@ -47,7 +48,7 @@ def listed(params):
     ordering = params.get("ordering") or "name"
     key = ordering.lstrip("-")
     if key not in SORTS:
-        raise Problem(422, "invalid", f"ordering must be one of {', '.join(SORTS)}")
+        raise Problem(422, "invalid", say('ordering must be one of %s', ', '.join(SORTS)))
     qs = Organization.objects.all()
     if text := params.get("q", "").strip():
         qs = qs.filter(name__icontains=text)
@@ -193,7 +194,7 @@ def add_member(org: Organization, user_id: int) -> None:
     if user is None:
         raise invalid("user", "Unknown user selected")
     if user.org_id == org.pk:
-        raise invalid("user", f"{user.name} already belongs to the organization")
+        raise invalid("user", say('%s already belongs to the organization', user.name))
     user.org = org
     user.status &= ~PRIMARY_CONTACT
     user.updated = timezone.now()

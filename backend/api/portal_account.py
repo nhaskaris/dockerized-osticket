@@ -32,6 +32,7 @@ from .admin_common import validated
 from .clientip import client_ip
 from .create import USER_FORM_ID, org_for_domain
 from .directory import invalid
+from .i18n.current import tr
 from .mail import system
 from .mail.messageid import BASE32, access_token
 from .mail.notices import company
@@ -229,7 +230,7 @@ class Sessions(PortalView):
         if switched_on("client_verify_email", "1"):
             limit.strike()  # also bounds how many mails can be requested
             send_ticket_link(address.user, ticket)
-            return Response({"status": "link", "message": "Access link sent to your email!"})
+            return Response({"status": "link", "message": tr("Access link sent to your email!")})
         sign_in(request, address.user, None, ticket.pk)
         return self._signed_in(request, ticket.pk)
 

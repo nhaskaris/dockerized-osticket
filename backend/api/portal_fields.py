@@ -7,6 +7,7 @@ from osticket.models import FormField
 from . import content_i18n, directory, field_files, fields, files
 from .directory import invalid
 from .fields import CLIENT_EDIT, CLIENT_REQUIRED, CLIENT_VIEW, ENABLED, EXT_STORED
+from .i18n.current import say
 
 OWN = ("name", "email")
 
@@ -63,5 +64,5 @@ def read(form_id: int, given: dict, *, partial: bool) -> dict[FormField, tuple[s
     for field in editable:
         absent = not partial if field not in out else not out[field][0]
         if required(field) and absent:
-            raise invalid(str(field.pk), f"{field.label} is required")
+            raise invalid(str(field.pk), say('%s is required', content_i18n.phrase('field.label', field.pk, field.label)))
     return out

@@ -2,28 +2,14 @@
 (CustomDataTranslation). Phrases are shown in the language of the request; without one the original stays."""
 
 import hashlib
-from contextvars import ContextVar
 
 from django.db.models import Q
 
 from osticket.models import Translation
 
-from .i18n import resolve
+from .i18n import current, resolve
 
 PAGE_TEXT = "page.name:body"
-_request: ContextVar[dict | None] = ContextVar("content_language", default=None)
-
-
-class LanguageMiddleware:
-    def __init__(self, get_response):
-        self.get_response = get_response
-
-    def __call__(self, request):
-        token = _request.set({"request": request})
-        try:
-            return self.get_response(request)
-        finally:
-            _request.reset(token)
 
 
 def tag(subject: str, object_id: int) -> str:
@@ -33,7 +19,7 @@ def tag(subject: str, object_id: int) -> str:
 
 def _phrases() -> dict[str, str]:
     """Every translated phrase for the language of this request, read once."""
-    state = _request.get()
+    state = current.state()
     if state is None:
         return {}
     if "phrases" not in state:

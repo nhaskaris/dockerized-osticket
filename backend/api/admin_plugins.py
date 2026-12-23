@@ -25,6 +25,7 @@ from osticket_plugin import describe, kit
 from . import ldap_auth, plugins
 from .admin_common import AdminView, validated
 from .directory import invalid
+from .i18n.current import say
 from .passwords import verify
 from .problems import Problem
 
@@ -53,7 +54,7 @@ def unpack(data: bytes, target: Path) -> None:
     for info, name in zip(files, names, strict=True):
         parts = name.split("/")
         if name.startswith("/") or "\\" in name or ".." in parts or stat.S_ISLNK(info.external_attr >> 16):
-            raise _bad(f"Unsafe path in the .zip: {name}")
+            raise _bad(say('Unsafe path in the .zip: %s', name))
     # a zipped folder holds everything one level down
     skip = 1 if names and all("/" in n for n in names) and len({n.split("/")[0] for n in names}) == 1 else 0
     for info, name in zip(files, names, strict=True):
@@ -262,7 +263,7 @@ def read_settings(plugin_id: str, row: dict, stored: dict, given: dict) -> dict:
                     value = plugins.seal(plugin_id, value) if value else stored.get(key, "")  # blank keeps it
             out[key] = value
         if item.get("required") and kind != "bool" and out[key] in ("", None):
-            raise invalid(name, f"{item['label']} is required")
+            raise invalid(name, say('%s is required', item['label']))
     return out
 
 

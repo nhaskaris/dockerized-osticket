@@ -25,6 +25,7 @@ from osticket.models import (
 
 from . import plugins
 from .hooks import after_commit
+from .i18n.current import tr
 from .mail.notices import config
 
 log = logging.getLogger("api.webhooks")
@@ -167,7 +168,7 @@ def forms_of(ticket: Ticket) -> list[dict]:
 def fire(hook, payload: dict, attempt: int) -> dict:
     url, headers_text, timeout = hook.url, hook.headers, hook.timeout or 5
     if urlparse(url).scheme not in ("http", "https"):
-        return {"ok": False, "code": 0, "error": "Only http and https URLs are used"}
+        return {"ok": False, "code": 0, "error": tr("Only http and https URLs are used")}
     headers = {
         "Content-Type": "application/json", "User-Agent": "osTicket-Webhook/1.0", "X-Webhook-Event": payload["event"],
         "X-Webhook-Delivery": payload["delivery_id"], "X-Webhook-Attempt": str(attempt),
@@ -185,7 +186,7 @@ def fire(hook, payload: dict, attempt: int) -> dict:
         code = exc.code
     except (urllib.error.URLError, OSError) as exc:
         return {"ok": False, "code": 0, "error": str(getattr(exc, "reason", exc))[:255] or "No response"}
-    return {"ok": 200 <= code < 300, "code": code, "error": f"HTTP {code}" if code else "No response"}
+    return {"ok": 200 <= code < 300, "code": code, "error": f"HTTP {code}" if code else tr("No response")}
 
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):

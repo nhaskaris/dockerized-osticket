@@ -10,6 +10,7 @@ from django.http import HttpResponse
 from osticket.models import Attachment, File, FormEntry, FormEntryValue, FormField
 
 from . import files
+from .i18n.current import say
 from .problems import Problem
 
 TYPE = "E"
@@ -44,12 +45,12 @@ def rules(field: FormField) -> dict:
 def check(field: FormField, name: str, size: int, mime: str) -> None:
     rule = rules(field)
     if size > rule["size"]:
-        raise Problem(413, "too-large", f"{name} is too large (the limit is {rule['size']} bytes)")
+        raise Problem(413, "too-large", say('%s is too large (the limit is %s bytes)', name, rule['size']))
     if not (rule["extensions"] or rule["mimes"]):
         return
     if (mime or "").lower() in rule["mimes"] or any(name.lower().endswith(e) for e in rule["extensions"]):
         return
-    raise Problem(422, "type-not-allowed", f"{name}: this file type is not allowed")
+    raise Problem(422, "type-not-allowed", say('%s: this file type is not allowed', name))
 
 
 def listed(value: str | None) -> list[dict]:
@@ -73,13 +74,13 @@ def choose(field: FormField, items, current: str | None = None, *, tokens: bool 
         elif tokens and isinstance(item, str):
             found = files.by_tokens([item])[0]
         else:
-            raise invalid(field, f"{field.label}: unknown upload")
+            raise invalid(field, say('%s: unknown upload', field.label))
         if str(found.pk) not in held:
             check(field, found.name, found.size, found.type)
         out.append(found)
     out = list(dict.fromkeys(out))
     if (limit := rules(field)["max"]) and len(out) > limit:
-        raise invalid(field, f"{field.label}: at most {limit} files")
+        raise invalid(field, say('%s: at most %s files', field.label, limit))
     return out
 
 

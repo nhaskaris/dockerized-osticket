@@ -34,6 +34,7 @@ from osticket.models import (
 
 from . import actions, content_i18n, create, directory, field_files, fields, files, richtext, syslog
 from .actions import core_config
+from .i18n.current import say, tr
 from .permissions import _perms
 from .problems import Problem
 from .visibility import department_ids, team_ids
@@ -235,13 +236,13 @@ def _ticket_note(ticket: Ticket, task: Task, word: str, staff: Staff) -> None:
 def set_status(task: Task, status: str, comments: str, staff: Staff) -> None:
     closing = status == "closed"
     if closing != is_open(task):
-        raise Problem(422, "invalid", "The task is already " + ("closed" if closing else "open"))
+        raise Problem(422, "invalid", tr("The task is already closed") if closing else tr("The task is already open"))
     require(task, staff, CLOSE if closing else CREATE)
     now = timezone.now()
     if closing:
         if missing := missing_required_fields(task):
             names = ", ".join(f.label for f in missing)
-            raise Problem(422, "cannot-close", f"This task is missing data on one or more required fields ({names}) and cannot be closed")
+            raise Problem(422, "cannot-close", say('This task is missing data on one or more required fields (%s) and cannot be closed', names))
         task.flags &= ~OPEN
         task.closed = now
     else:
@@ -273,10 +274,10 @@ def assign(task: Task, kind: str, who_id: int, staff: Staff, *, comments: str = 
     require(task, staff, ASSIGN)
     who = _assignee(kind, who_id)
     if claim and is_assigned(task):
-        raise Problem(422, "invalid", f"This task is currently assigned to {assignee_name(task)}")
+        raise Problem(422, "invalid", say('This task is currently assigned to %s', assignee_name(task)))
     current = task.staff_id if kind == "staff" else task.team_id
     if current == who.pk:
-        message = f"Task already assigned to {'the agent' if kind == 'staff' else 'the team'}"
+        message = tr("Task already assigned to the agent") if kind == "staff" else tr("Task already assigned to the team")
         raise Problem(422, "invalid", message, errors={"assignee": [message]})
     if not actions._dept_can_assign(task.dept, who):
         raise Problem(422, "cannot-assign", "Permission denied")

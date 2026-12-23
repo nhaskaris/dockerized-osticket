@@ -10,6 +10,7 @@ from . import canned, kb, kb_files, richtext
 from .directory import require
 from .exports import download, paper_of, safe_name
 from .i18n import resolve
+from .i18n.current import say
 from .problems import Problem
 
 
@@ -20,7 +21,7 @@ def language(request) -> str:
 def number(request, name: str) -> int:
     value = request.query_params.get(name, "")
     if value and not value.isdigit():
-        raise Problem(422, "invalid", f"{name} must be a number")
+        raise Problem(422, "invalid", say('%s must be a number', name))
     return int(value or 0)
 
 
@@ -72,7 +73,7 @@ class Categories(ManageView):
         key = ordering.lstrip("-")
         sorts = {"name": "full_name", "visibility": "public", "articles": "articles", "updated": "updated"}
         if key not in sorts:
-            raise Problem(422, "invalid", f"ordering must be one of {', '.join(sorts)}")
+            raise Problem(422, "invalid", say('ordering must be one of %s', ', '.join(sorts)))
         staff, names, counts = request.user.staff, kb.full_names(), kb.article_counts()
         rows = [kb.category_row(staff, c, counts, names, language(request)) for c in FaqCategory.objects.all()]
         rows.sort(key=lambda r: r[sorts[key]].lower() if isinstance(r[sorts[key]], str) else r[sorts[key]],

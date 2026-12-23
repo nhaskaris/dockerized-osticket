@@ -16,6 +16,7 @@ from osticket.models import Issue, IssueService, IssueSubscriber, IssueUpdate, S
 
 from . import issues, plugins
 from .admin_common import validated
+from .i18n.current import tr
 from .mail.system import base_url
 from .portal import PortalView
 from .portal_account import Limit
@@ -141,8 +142,8 @@ class Subscriptions(PortalView):
             targets = [(0, s, names[s]) for s in dict.fromkeys(data["services"]) if s in names]
             targets = targets or [(0, 0, "all system status updates")]
         self._ask(email, targets)
-        return Response({"message": "Almost done. If that address is valid we have sent a message with a link to confirm "
-                                    "your subscription."}, status=status.HTTP_202_ACCEPTED)
+        return Response({"message": tr("Almost done. If that address is valid we have sent a message with a link to confirm "
+                                    "your subscription.")}, status=status.HTTP_202_ACCEPTED)
 
     def _ask(self, email: str, targets: list[tuple[int, int, str]]) -> None:
         pending = []

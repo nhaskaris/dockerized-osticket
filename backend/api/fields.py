@@ -21,6 +21,7 @@ from osticket.models import (
 from . import actions, content_i18n, field_files, sla
 from . import permissions as perm
 from .actions import log_event, require
+from .i18n.current import say
 from .problems import Problem
 
 AGENT_VIEW, AGENT_EDIT, AGENT_REQUIRED = 0x01000, 0x02000, 0x04000
@@ -271,7 +272,7 @@ def convert(field: FormField, value) -> tuple[str, int | None]:
             raise _invalid("Invalid selection")
         if field.type == "priority":
             if not text:
-                raise _invalid(f"{field.label} is required")
+                raise _invalid(say('%s is required', field.label))
             stored_id, text = int(text), known[text]
         elif text:
             text = json.dumps({text: known[text]})  # choices are stored as {"key":"name"}
@@ -282,7 +283,7 @@ def convert(field: FormField, value) -> tuple[str, int | None]:
         if kind == "memo":
             text = text if text.startswith("<") else f"<p>{text}</p>" if text else ""
     if flags & AGENT_REQUIRED and not text:
-        raise _invalid(f"{field.label} is required")
+        raise _invalid(say('%s is required', field.label))
     return text, stored_id
 
 
@@ -296,11 +297,11 @@ def _change_answer(ticket: Ticket, key: str, value) -> dict:
         return _change_files(entry, field, current, value)
     kind = KINDS.get(field.type)
     if kind is None or flags & EXT_STORED or not (flags & AGENT_EDIT or field.type == "priority" or field.name == "subject"):
-        raise _invalid(f"{field.label} can not be edited")
+        raise _invalid(say('%s can not be edited', field.label))
     text, stored_id = convert(field, value)
     old = current.value if current else None
     if (old or "") == text and (field.type != "priority" or (current and current.value_id == stored_id)):
-        raise _invalid(f"{field.label} is already assigned this value")
+        raise _invalid(say('%s is already assigned this value', field.label))
     if current:
         FormEntryValue.objects.filter(entry=entry, field=field).update(value=text, value_id=stored_id)
     else:
@@ -321,9 +322,9 @@ def _change_files(entry: FormEntry, field: FormField, current, value) -> dict:
     old = (current.value if current else None) or ""
     chosen = field_files.choose(field, value, old)
     if (field.flags or 0) & AGENT_REQUIRED and not chosen:
-        raise _invalid(f"{field.label} is required")
+        raise _invalid(say('%s is required', field.label))
     if {f["id"] for f in field_files.listed(old)} == {f.pk for f in chosen}:
-        raise _invalid(f"{field.label} is already assigned this value")
+        raise _invalid(say('%s is already assigned this value', field.label))
     new = field_files.write(entry, field, chosen)
     entry.updated = timezone.now()
     entry.save()

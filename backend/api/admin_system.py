@@ -22,6 +22,7 @@ from osticket.models import Config, Syslog
 from . import actions, languages
 from .exports import stamp
 from .i18n import catalog
+from .i18n.current import say
 from .problems import Problem
 
 log = logging.getLogger("api.system")
@@ -41,9 +42,9 @@ def logs(staff, kind: str, first, last, ordering: str):
     """`first` and `last` are whole days in the agent's time zone."""
     key = ordering.lstrip("-")
     if key not in LOG_ORDER:
-        raise Problem(422, "invalid", f"ordering must be one of {', '.join(LOG_ORDER)}")
+        raise Problem(422, "invalid", say('ordering must be one of %s', ', '.join(LOG_ORDER)))
     if kind and kind not in LOG_TYPES:
-        raise Problem(422, "invalid", f"type must be one of {', '.join(LOG_TYPES)}")
+        raise Problem(422, "invalid", say('type must be one of %s', ', '.join(LOG_TYPES)))
     if first and last and first > last:
         raise Problem(422, "invalid", "Entered date span is invalid")
     rows = Syslog.objects.all()

@@ -11,6 +11,7 @@ from osticket.models import Attachment, Config, Translation
 from . import files, richtext
 from .exports import download
 from .i18n import resolve
+from .i18n.current import say
 from .problems import Problem
 
 FAQ, CANNED = "F", "C"
@@ -64,7 +65,7 @@ def save(kind: str, object_id: int, texts: list[str], new_tokens: list[str], kee
     attachments(kind, object_id, inline=True).exclude(file__key__in=used).delete()
     have = set(Attachment.objects.filter(type=kind, object_id=object_id).values_list("file_id", flat=True))
     if len(new_tokens) > MAX_FILES:
-        raise Problem(422, "invalid", f"At most {MAX_FILES} files at a time")
+        raise Problem(422, "invalid", say('At most %s files at a time', MAX_FILES))
     for file in dict.fromkeys(files.by_tokens(new_tokens)):
         if file.pk not in have:
             picture = file.key in used and file.type in files.INLINE_IMAGES
@@ -115,7 +116,7 @@ def save_translations(tag_: str, sent: dict, fields: tuple[str, str], staff) -> 
     configured = languages()["others"]
     for lang, texts in sent.items():
         if lang not in configured or not isinstance(texts, dict):
-            raise Problem(422, "invalid", f"{lang} is not a language of the knowledge base")
+            raise Problem(422, "invalid", say('%s is not a language of the knowledge base', lang))
         title, body = fields
         data = {title: str(texts.get(title) or "").strip(), body: richtext.clean(str(texts.get(body) or ""))}
         if not any(data.values()):

@@ -12,6 +12,7 @@ from . import richtext
 from .admin_common import clean_name, full_name
 from .directory import invalid
 from .exports import stamp
+from .i18n.current import say
 from .permissions import _perms
 from .problems import Problem
 
@@ -75,7 +76,7 @@ def teams(staff, ordering: str) -> list[dict]:
             "updated": "updated_at"}
     key = ordering.lstrip("-")
     if key not in keys:
-        raise Problem(422, "invalid", f"ordering must be one of {', '.join(keys)}")
+        raise Problem(422, "invalid", say('ordering must be one of %s', ', '.join(keys)))
     counts = dict(TeamMember.objects.values_list("team_id").annotate(n=Count("staff_id")))
     rows = []
     for t in Team.objects.select_related("lead"):
@@ -185,7 +186,7 @@ def save_role(role: Role | None, data: dict) -> Role:
     if new or "permissions" in data:
         wanted = set(data.get("permissions") or [])
         if unknown := wanted - set(KNOWN):
-            raise invalid("permissions", f"Unknown permission: {sorted(unknown)[0]}")
+            raise invalid("permissions", say('Unknown permission: %s', sorted(unknown)[0]))
         if not wanted:
             raise invalid("permissions", "Must check at least one permission for the role")
         other = _perms(role) - set(KNOWN)

@@ -39,6 +39,7 @@ from osticket.models import (
 from . import fields, files, queues, richtext
 from .actions import FLAG_COMBINE, FLAG_LINKED, FLAG_SEPARATE
 from .entries import shown
+from .i18n.current import say
 from .mail.text import html_to_text
 from .permissions import ticket_permissions
 from .views import list_queryset, priorities
@@ -487,7 +488,7 @@ def requester_pdf(ticket: Ticket, paper: str, department: str, sections: list[tu
 def paper_of(request, staff: Staff) -> str:
     asked = request.query_params.get("psize")
     if asked is not None and asked not in PAPERS:
-        raise serializers.ValidationError({"psize": [f"Use one of: {', '.join(PAPERS)}."]})
+        raise serializers.ValidationError({"psize": [say('Use one of: %s.', ', '.join(PAPERS))]})
     return asked or (staff.default_paper_size if staff.default_paper_size in PAPERS else "Letter")
 
 

@@ -36,6 +36,8 @@ from . import permissions as perm
 from .files import attach as attach_files
 from .files import shown_in
 from .hooks import after_commit
+from .i18n import N_
+from .i18n.current import say
 from .problems import Problem
 from .visibility import department_ids
 
@@ -141,9 +143,9 @@ def _close_blockers(ticket: Ticket) -> str | None:
         names = ", ".join(f.label for f in missing)
         return f"This ticket is missing data on one or more required fields ({names}) and cannot be closed"
     if Task.objects.filter(object_id=ticket.pk, object_type="T").extra(where=["flags & %s"], params=[TASK_OPEN]).exists():
-        return "This ticket has open tasks and cannot be closed"
+        return N_("This ticket has open tasks and cannot be closed")
     if core_flag("require_topic_to_close", False) and not ticket.topic_id:
-        return "This ticket is missing a Help Topic and cannot be closed"
+        return N_("This ticket is missing a Help Topic and cannot be closed")
     return None
 
 
@@ -372,7 +374,7 @@ def _post_entry(ticket: Ticket, kind: str, text: str, title: str, status: Ticket
         if not text.strip():
             raise Problem(422, "invalid", "Response required", errors={"body": ["Response required"]})
         if minimum and len(text.strip()) < minimum:
-            msg = f"Response must be at least {minimum} characters"
+            msg = say("Response must be at least %s characters", minimum)
             raise Problem(422, "invalid", msg, errors={"body": [msg]})
         pid = (ThreadEntry.objects.filter(thread=thread, type=ThreadEntry.MESSAGE).order_by("-pk")
                .values_list("pk", flat=True).first())
@@ -515,7 +517,7 @@ def add_collaborator(ticket: Ticket, user: User, staff: Staff, permissions: set[
     if user.pk == ticket.user_id:
         raise Problem(422, "invalid", "Ticket Owner cannot be a Collaborator")
     if ThreadCollaborator.objects.filter(thread=thread, user_id=user.pk).exists():
-        raise Problem(409, "already-collaborator", f"{user.name} is already a collaborator")
+        raise Problem(409, "already-collaborator", say('%s is already a collaborator', user.name))
     now = timezone.now()
     collab = ThreadCollaborator.objects.create(thread=thread, user=user, flags=COLLAB_ACTIVE | COLLAB_CC, role="M",
                                                created=now, updated=now)

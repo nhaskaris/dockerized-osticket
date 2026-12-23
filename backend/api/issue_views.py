@@ -16,6 +16,7 @@ from . import admin_settings, issues
 from .admin_common import full_name, validated
 from .admin_manage import choices
 from .directory import invalid
+from .i18n.current import say
 from .mail.system import base_url
 from .problems import Problem
 
@@ -228,8 +229,8 @@ class NotificationTest(APIView):
         if not issues.send_mail(address, "Test: status notifications",
                                 "This is a test of the status page email notifications. If you can read it, subscribers "
                                 "can be emailed too."):
-            raise Problem(502, "mail-failed", f"The test email could not be sent: {issues.last_mail().get('error', '')}")
-        return Response({"message": f"A test email was handed to the mail system for {address}. Check that inbox (and spam)."})
+            raise Problem(502, "mail-failed", say('The test email could not be sent: %s', issues.last_mail().get('error', '')))
+        return Response({"message": say('A test email was handed to the mail system for %s. Check that inbox (and spam).', address)})
 
 
 # ---- services ------------------------------------------------------------------------------------------------

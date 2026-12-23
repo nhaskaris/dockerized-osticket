@@ -5,6 +5,7 @@ from rest_framework import serializers
 from rest_framework.views import APIView
 
 from .directory import invalid
+from .i18n.current import say, tr
 from .problems import Problem
 
 
@@ -33,14 +34,14 @@ def each(ids: list[int], action) -> dict:
             action(pk)
             done.append(pk)
         except Problem as exc:
-            failed.append({"id": pk, "detail": str(exc.detail)})
+            failed.append({"id": pk, "detail": tr(str(exc.detail))})
     return {"done": done, "failed": failed}
 
 
 def clean_name(value, label: str, limit: int) -> str:
     name = strip_tags(value or "").strip()
     if not name:
-        raise invalid("name", f"{label} name is required")
+        raise invalid("name", say('%s name is required', tr(label)))
     if len(name) > limit:
         raise invalid("name", "Name is too long")
     return name

@@ -30,6 +30,7 @@ from . import exports, fields, queue_views, queues
 from .admin_common import AdminView, BulkInput, each, validated
 from .admin_manage import choices
 from .directory import invalid
+from .i18n.current import say, tr
 from .problems import Problem
 from .visibility import visible_tickets
 
@@ -205,12 +206,12 @@ def rows_in(sent: list, known: dict, kept: list, key: str) -> list:
         widget = widget_for(method, entry)
         value = None if widget == "none" else stored_value(widget, entry, row.get("value"))
         if widget != "none" and value is None:
-            raise invalid(where, f"{entry['label']}: a value is required")
+            raise invalid(where, say('%s: a value is required', tr(entry['label'])))
         if method == "match":
             try:
                 queues._pattern(value)
             except queues.Unsupported:
-                raise invalid(where, f"{entry['label']}: not a regular expression") from None
+                raise invalid(where, say('%s: not a regular expression', tr(entry['label']))) from None
         out.append([path, method, value])
     return out
 
@@ -234,7 +235,7 @@ def styles_in(sent, index: int) -> dict:
             raise invalid(f"conditions.{index}", "Unknown style")
         allowed = STYLES[name]
         if value and not (value in allowed if allowed else COLOR.fullmatch(value)):
-            raise invalid(f"conditions.{index}", f"Not a valid {name}")
+            raise invalid(f"conditions.{index}", say('Not a valid %s', name))
         if value:
             out[name] = value
     return out
@@ -485,7 +486,7 @@ def save(staff, queue: Queue, data: dict) -> dict:
     queue.save(update_fields=["flags"])
     repath(queue)
     out = editor(staff, queue, shared().get(queue.parent_id or 0), new=False)
-    return out | {"message": f"Successfully {'added' if new else 'updated'} {queues.display_title(queue)}"}
+    return out | {"message": say("Successfully added %s" if new else "Successfully updated %s", queues.display_title(queue))}
 
 
 class QueuesRoot(queue_views.Queues):
@@ -548,7 +549,7 @@ class QueuePreview(AdminView):
                                                                          & queues.regular_tickets()).distinct()
             total = found.count()
         except queues.Unsupported as why:
-            raise invalid("criteria", f"This search uses a criterion that is not supported yet ({why})") from None
+            raise invalid("criteria", say('This search uses a criterion that is not supported yet (%s)', why)) from None
         shown = column_rows(queue) if queue.pk else []
         if "columns" in data:
             shown = [dict(c) for c in data["columns"]]

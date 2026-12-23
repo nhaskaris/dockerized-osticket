@@ -7,8 +7,8 @@ Translations of the texts written in the code (standard library only).
   dev/i18n.py status         how much of each language is translated
   dev/i18n.py list           every text and the files it is in (JSON)
 
-Collected: t('...') in frontend/src, and t("...") and N_("...") in backend/api (N_ marks a text that is translated
-later, from a table for instance). The translations are in backend/locale/<code>/LC_MESSAGES/django.po.
+Collected: t('...') in frontend/src, and in backend/api the messages given to Problem(), invalid(), ValidationError()
+and the like, say("... %s", value) for one built from values, tr("...") and N_("...") (marks a text translated later). The translations are in backend/locale/<code>/LC_MESSAGES/django.po.
 """
 import ast
 import importlib.util
@@ -27,7 +27,49 @@ po = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(po)
 
 
-def found() -> dict[str, set[str]]:
+# functions whose argument at this position is a message for the user
+MESSAGE_ARG = {"t": 0, "tr": 0, "say": 0, "N_": 0, "Problem": 2, "invalid": 1, "_bad": 0, "_fail": 1, "_invalid": 0, "fail": -1,
+               "clean_name": 1, "ValidationError": 0}
+MESSAGE_NAMES = {"message", "msg", "error", "unknown"}
+
+
+def literals(node, built: list) -> list[str]:
+    """The fixed texts a message expression can be; a text built from values is noted in `built`."""
+    if isinstance(node, ast.Constant):
+        return [node.value] if isinstance(node.value, str) and re.search(r"[A-Za-z]{2}", node.value) else []
+    if isinstance(node, ast.IfExp):
+        return literals(node.body, built) + literals(node.orelse, built)
+    if isinstance(node, ast.BoolOp):
+        return [s for value in node.values for s in literals(value, built)]
+    if isinstance(node, ast.Dict):
+        return [s for value in node.values for s in literals(value, built)]
+    if isinstance(node, (ast.List, ast.Tuple)):
+        return [s for value in node.elts for s in literals(value, built)]
+    if isinstance(node, ast.JoinedStr) and any(isinstance(p, ast.Constant) and re.search(r"[A-Za-z]{3}", p.value) for p in node.values):
+        built.append(node.lineno)
+    return []
+
+
+def server_messages(tree, built: list) -> list[str]:
+    out = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call):
+            name = getattr(node.func, "id", getattr(node.func, "attr", ""))
+            at = MESSAGE_ARG.get(name)
+            if at is not None and -len(node.args) <= at < len(node.args):
+                out += literals(node.args[at], built)
+            for keyword in node.keywords:
+                if keyword.arg == "error_messages":
+                    out += literals(keyword.value, built)
+        elif isinstance(node, ast.Assign):
+            target = node.targets[0]
+            if ((isinstance(target, ast.Name) and target.id in MESSAGE_NAMES)
+                    or (isinstance(target, ast.Subscript) and getattr(target.value, "id", "") == "errors")):
+                out += literals(node.value, built)
+    return out
+
+
+def found(problems: list | None = None) -> dict[str, set[str]]:
     out: dict[str, set[str]] = {}
 
     def add(text: str, path: Path) -> None:
@@ -38,10 +80,13 @@ def found() -> dict[str, set[str]]:
             for match in QUOTED.finditer(path.read_text(encoding="utf-8")):
                 add(re.sub(r"\\(['\"\\])", r"\1", match[1][1:-1]), path)
     for path in sorted((ROOT / "backend" / "api").rglob("*.py")):
-        for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
-            if (isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in ("t", "N_")
-                    and node.args and isinstance(node.args[0], ast.Constant) and isinstance(node.args[0].value, str)):
-                add(node.args[0].value, path)
+        if "management" in path.parts or "i18n" in path.parts:  # command line only
+            continue
+        built: list[int] = []
+        for text in server_messages(ast.parse(path.read_text(encoding="utf-8")), built):
+            add(text, path)
+        if problems is not None:
+            problems += [f"{path.relative_to(ROOT)}:{line}" for line in built]
     return out
 
 
@@ -58,8 +103,10 @@ def placeholders(text: str) -> list[str]:
     return sorted(re.findall(r"%(?:\d+\$)?[sd]", text))
 
 
-def check(texts: dict[str, set[str]]) -> int:
-    failed = 0
+def check(texts: dict[str, set[str]], built: list[str] = ()) -> int:
+    failed = len(built)
+    for place in built:
+        print(f"UNMARKED   {place}   (a message built from values: use say(\"... %s\", value))")
     for language in REQUIRED:
         have = translations(language)
         missing = sorted(k for k in texts if k not in have)
@@ -97,9 +144,10 @@ def status(texts: dict[str, set[str]]) -> int:
 
 if __name__ == "__main__":
     command = sys.argv[1] if len(sys.argv) > 1 else "check"
-    texts = found()
+    built: list[str] = []
+    texts = found(built)
     if command == "check":
-        sys.exit(check(texts))
+        sys.exit(check(texts, built))
     elif command == "update":
         sys.exit(update(texts, sys.argv[2] if len(sys.argv) > 2 else "el"))
     elif command == "status":

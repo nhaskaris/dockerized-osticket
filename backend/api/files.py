@@ -10,6 +10,7 @@ from django.utils import timezone
 from osticket.models import Attachment, Config, File, FileChunk
 
 from . import plugins
+from .i18n.current import say
 from .problems import Problem
 
 CHUNK_SIZE = 500 * 1024  # the same as osTicket's CHUNK_SIZE
@@ -52,12 +53,12 @@ def store(name: str, data: bytes, mime: str | None = None) -> File:
     if not name:
         raise Problem(422, "invalid", "The file has no name")
     if not data:
-        raise Problem(422, "invalid", f"{name} is empty")
+        raise Problem(422, "invalid", say('%s is empty', name))
     if len(data) > max_size():
-        raise Problem(413, "too-large", f"{name} is too large (the limit is {max_size()} bytes)")
+        raise Problem(413, "too-large", say('%s is too large (the limit is %s bytes)', name, max_size()))
     mime = (mime or mimetypes.guess_type(name)[0] or "application/octet-stream").lower()[:255]
     if not allowed(name, mime):
-        raise Problem(422, "type-not-allowed", f"{name}: this file type is not allowed")
+        raise Problem(422, "type-not-allowed", say('%s: this file type is not allowed', name))
     key, sig = key_and_signature(data)
     if existing := File.objects.filter(signature=sig, size=len(data)).first():
         existing.sent_as = name  # the same content under another name: the attachment keeps this one

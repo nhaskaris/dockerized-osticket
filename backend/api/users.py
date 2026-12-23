@@ -28,6 +28,7 @@ from . import actions, directory, ldap_auth
 from .create import USER_FORM_ID, org_for_domain
 from .directory import has_perm, invalid, require
 from .exports import stamp
+from .i18n.current import say
 from .mail import system
 from .mail.domain import accepts_mail
 from .passwords import hash_new
@@ -96,7 +97,7 @@ def listed(params):
     ordering = params.get("ordering") or "name"
     key = ordering.lstrip("-")
     if key not in SORTS:
-        raise Problem(422, "invalid", f"ordering must be one of {', '.join(SORTS)}")
+        raise Problem(422, "invalid", say('ordering must be one of %s', ', '.join(SORTS)))
     column = SORTS[key]
     return (search(params.get("q", "")).select_related("default_email", "org")
             .order_by(f"-{column}" if ordering.startswith("-") else column, "pk"))
@@ -350,9 +351,9 @@ def parse_rows(text: str) -> list[dict]:
         header = [f.name for f in named]
     else:
         unknown = next(c for c, h in zip(lines[0], header, strict=True) if not h)
-        raise invalid("text", f"{unknown.strip()}: Unable to map header to the object field")
+        raise invalid("text", say('%s: Unable to map header to the object field', unknown.strip()))
     if len(lines) > MAX_IMPORT:
-        raise invalid("text", f"Import at most {MAX_IMPORT} users at a time")
+        raise invalid("text", say('Import at most %s users at a time', MAX_IMPORT))
     return [dict(zip(header, (c.strip() for c in row), strict=False)) for row in lines]
 
 
@@ -373,6 +374,6 @@ def import_text(staff, text: str) -> int:
             else:
                 add(row["name"], row["email"], values, partial=True)
         except Problem as exc:
-            raise Problem(exc.status_code, exc.code, f"Row {number}: {exc.detail}", row=number) from None
+            raise Problem(exc.status_code, exc.code, say('Row %s: %s', number, exc.detail), row=number) from None
         count += 1
     return count

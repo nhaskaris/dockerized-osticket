@@ -42,6 +42,7 @@ from . import (
 from .admin_common import validated
 from .entries import shown
 from .fields import EXT_STORED
+from .i18n.current import say
 from .mail import intake
 from .mail.notices import system_actor
 from .mail.parse import Incoming
@@ -309,14 +310,14 @@ class TicketPage(PortalView):
                 kept = value if isinstance(value, list) else []
                 chosen = field_files.choose(field, [*kept, *added], old, tokens=False)
                 if portal_fields.required(field) and not chosen:
-                    raise directory.invalid(key, f"{field.label} is required")
+                    raise directory.invalid(key, say('%s is required', content_i18n.phrase('field.label', field.pk, field.label)))
                 if {f["id"] for f in field_files.listed(old)} != {f.pk for f in chosen}:
                     changes[key] = [old, field_files.write(entry, field, chosen)]
                     FormEntry.objects.filter(pk=entry.pk).update(updated=timezone.now())
                 continue
             text, value_id = ("", None) if value in ("", None) else fields.convert(field, value)
             if portal_fields.required(field) and not text:
-                raise directory.invalid(key, f"{field.label} is required")
+                raise directory.invalid(key, say('%s is required', content_i18n.phrase('field.label', field.pk, field.label)))
             if (old or "") == text and (current.value_id if current else None) == value_id:
                 continue
             FormEntryValue.objects.filter(entry=entry, field=field).delete()
@@ -356,7 +357,7 @@ class TicketPrint(PortalView):
         _, ticket = find(request, ticket_id)
         paper = request.query_params.get("psize") or core("default_paper_size", "Letter")
         if paper not in exports.PAPERS:
-            raise Problem(422, "invalid", f"Use one of: {', '.join(exports.PAPERS)}.")
+            raise Problem(422, "invalid", say('Use one of: %s.', ', '.join(exports.PAPERS)))
         sections = [(s["title"], [(r["label"], html_to_text(r["html"])) for r in s["rows"]]) for s in _sections(ticket)]
         data = exports.requester_pdf(ticket, paper, _public_department(ticket), sections,
                                      hide_staff=switched_on("hide_staff_name"))
@@ -374,7 +375,7 @@ def uploads(request) -> list:
         raise Problem(422, "invalid", "Send at most 20 files")
     for upload in sent:
         if upload.size > files.max_size():
-            raise Problem(413, "too-large", f"{upload.name} is too large (the limit is {files.max_size()} bytes)")
+            raise Problem(413, "too-large", say('%s is too large (the limit is %s bytes)', upload.name, files.max_size()))
     return sent
 
 

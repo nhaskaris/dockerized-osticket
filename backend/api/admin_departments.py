@@ -23,6 +23,7 @@ from osticket.models import (
 from . import actions, richtext
 from .admin_common import clean_name, full_name
 from .directory import invalid
+from .i18n.current import say
 from .problems import Problem
 
 MEMBERS_ONLY, NO_AUTO_CLAIM, ACTIVE, ARCHIVED, PRIMARY_ONLY, NO_REOPEN_ASSIGN = 0x1, 0x2, 0x4, 0x8, 0x10, 0x20
@@ -69,7 +70,7 @@ def listed(ordering: str) -> list[dict]:
     keys = ("name", "status", "public", "members", "email", "manager", "created")
     key = ordering.lstrip("-")
     if key not in keys:
-        raise Problem(422, "invalid", f"ordering must be one of {', '.join(keys)}")
+        raise Problem(422, "invalid", say('ordering must be one of %s', ', '.join(keys)))
     names, default = full_names(), default_id()
     counts = dict(Staff.objects.values_list("dept_id").annotate(n=Count("pk")))
     rows = []

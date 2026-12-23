@@ -8,6 +8,7 @@ from rest_framework.views import APIView
 from osticket.models import Department, Staff, StaffDeptAccess, User
 
 from . import actions, create
+from .i18n.current import say
 from .phone import format_phone
 from .problems import Problem
 from .visibility import department_ids
@@ -77,7 +78,7 @@ class AgentDirectory(APIView):
             agents = agents.filter(dept_id=int(dept))
         key = params.get("sort", "name")
         if key not in SORTS:
-            raise Problem(422, "invalid", f"sort must be one of {', '.join(SORTS)}")
+            raise Problem(422, "invalid", say('sort must be one of %s', ', '.join(SORTS)))
         columns = SORTS[key]
         if key == "name" and actions.core_config("agent_name_format", "full") in ("last", "lastfirst", "legal"):
             columns = ("lastname", "firstname")
