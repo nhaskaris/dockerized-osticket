@@ -8,7 +8,7 @@ from tests import factories as f
 
 pytestmark = pytest.mark.django_db
 
-ALL = {"ticket.reply": 1, "ticket.close": 1, "ticket.assign": 1, "ticket.edit": 1}
+ALL = {"ticket.reply": 1, "ticket.close": 1, "ticket.assign": 1, "ticket.edit": 1, "ticket.release": 1, "ticket.markanswered": 1}
 
 
 def login(staff):

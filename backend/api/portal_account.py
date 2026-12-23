@@ -86,6 +86,9 @@ class Limit:
     def strike(self) -> None:
         self._counts(True)
 
+    def failed(self) -> None:
+        throttle.report(self._counts(True), self.maximum, self.who, self.ip, realm="user")
+
     def clear(self) -> None:
         throttle.clear_account(self.who, self.ip, self.window, realm="user")
 
@@ -204,7 +207,7 @@ class Sessions(PortalView):
         account = find_account(username)
         verdict = verify(password, account.passwd if account else None)
         if account is None or not verdict.ok:
-            limit.strike()
+            limit.failed()
             raise _bad_sign_in()
         _allowed(account)
         if verdict.new_hash:
@@ -221,7 +224,7 @@ class Sessions(PortalView):
         ticket = Ticket.objects.filter(number=number).first()
         address = UserEmail.objects.filter(address__iexact=email).select_related("user", "user__default_email").first()
         if ticket is None or address is None or address.user is None or not on_ticket(address.user, ticket):
-            limit.strike()
+            limit.failed()
             raise Problem(401, "invalid-credentials", "Invalid email or ticket number - Please try again!")
         if switched_on("client_verify_email", "1"):
             limit.strike()  # also bounds how many mails can be requested

@@ -292,8 +292,13 @@ def assign(ticket: Ticket, kind: str, who_id: int, staff: Staff, permissions: se
 
 
 @transaction.atomic
-def set_answered(ticket: Ticket, answered: bool, permissions: set[str]) -> None:
-    require(permissions, perm.REPLY)
+def is_manager(staff: Staff, ticket: Ticket) -> bool:
+    return bool(ticket.dept_id) and ticket.dept.manager_id == staff.pk
+
+
+def set_answered(ticket: Ticket, answered: bool, staff: Staff, permissions: set[str]) -> None:
+    if not is_manager(staff, ticket):
+        require(permissions, perm.MARK_ANSWERED)
     if ticket.isanswered != answered:
         ticket.isanswered = answered
         ticket.updated = timezone.now()

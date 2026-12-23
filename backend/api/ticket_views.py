@@ -95,13 +95,14 @@ def apply_changes(ticket: Ticket, changes: dict, staff, ip: str = "") -> None:
             permissions = ticket_permissions(staff, ticket)
             who = changes["assignee"]
             if who is None:
-                actions.require(permissions, perm.ASSIGN)
+                if not actions.is_manager(staff, ticket):
+                    actions.require(permissions, perm.RELEASE)
                 actions.unassign(ticket)
             else:
                 kind, who_id = next(iter(who.items()))
                 actions.assign(ticket, kind, who_id, staff, permissions, comments=changes.get("comments", ""), ip=ip)
         if "is_answered" in changes:
-            actions.set_answered(ticket, changes["is_answered"], ticket_permissions(staff, ticket))
+            actions.set_answered(ticket, changes["is_answered"], staff, ticket_permissions(staff, ticket))
         if changes.get("is_overdue"):
             actions.mark_overdue(ticket, staff)
 

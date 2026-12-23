@@ -76,7 +76,9 @@ def sign_out(request) -> None:
 
 def _resolve(data: dict) -> Visitor | None:
     now = time.time()
-    if now - data.get("at", 0) >= settings.SESSION_ABSOLUTE_SECONDS:
+    lifetime = core("client_session_max_lifetime", "0")
+    lifetime = int(lifetime) * 60 if lifetime.isdigit() and int(lifetime) else settings.SESSION_ABSOLUTE_SECONDS
+    if now - data.get("at", 0) >= lifetime:
         return None
     idle = core("client_session_timeout", "30")
     if idle.isdigit() and int(idle) and now - data.get("seen", 0) >= int(idle) * 60:

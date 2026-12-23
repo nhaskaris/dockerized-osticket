@@ -34,10 +34,12 @@ def _core(key: str, default: str = "") -> str:
     return Config.objects.filter(namespace="core", key=key).values_list("value", flat=True).first() or default
 
 
-def _limits(request, who: str, *, strike: bool = False):
+def _limits(request, who: str, *, strike: bool = False, report: bool = False):
     try:
         maximum, window = throttle.settings_from_admin()
         found = throttle.counts(who, client_ip(request), window, strike=strike)
+        if report:
+            throttle.report(found, maximum, who, client_ip(request))
     except throttle.ThrottleUnavailable:
         raise Problem(503, "unavailable", "Sign-in is not available right now") from None
     return maximum, window, found
@@ -70,7 +72,7 @@ class TwoFactor(APIView):
         if throttle.over_limit(found, maximum):
             raise Problem(429, "too-many-attempts", "Maximum failed login attempts reached. Try again later.")
         if not twofa.check(pending, staff, data.validated_data["token"]):
-            _limits(request, staff.username, strike=True)
+            _limits(request, staff.username, strike=True, report=True)
             session["tfa"] = {**pending, "strikes": pending["strikes"] + 1}
             raise Problem(401, "invalid-code", "Invalid Code")
         throttle.clear_account(staff.username, client_ip(request), window)

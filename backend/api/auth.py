@@ -10,6 +10,9 @@ from rest_framework.permissions import IsAuthenticated
 
 from osticket.models import Config, Staff
 
+from .clientip import client_ip
+from .security import staff_session_alive
+
 KEYS = ("staff_id", "fp", "login_at")
 
 
@@ -40,6 +43,8 @@ def sign_in(request, staff: Staff) -> None:
     request.session["staff_id"] = staff.pk
     request.session["fp"] = fingerprint(staff)
     request.session["login_at"] = int(time.time())
+    request.session["seen"] = request.session["login_at"]
+    request.session["ip"] = client_ip(request)
     if staff.change_passwd:  # the password must be changed first: only PUT /me/password (and GET /me) work until then
         request.session["force_pw"] = True
     rotate_token(request)
@@ -80,7 +85,7 @@ class StaffSessionAuthentication(SessionAuthentication):
             staff is not None
             and staff.isactive
             and hmac.compare_digest(session.get("fp", ""), fingerprint(staff))
-            and time.time() - int(session.get("login_at", 0)) < settings.SESSION_ABSOLUTE_SECONDS
+            and staff_session_alive(request._request)
         )
         if not valid:
             session.flush()

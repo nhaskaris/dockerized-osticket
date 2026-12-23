@@ -18,6 +18,8 @@ from django.db.models.functions import Cast, Least
 
 from osticket.models import Config
 
+from . import security, syslog
+
 BUCKET = 10
 NAMESPACE = "security.login.api"
 
@@ -88,6 +90,20 @@ def counts(username: str, ip: str, window: int, *, strike: bool = False, realm: 
 
 def over_limit(found: dict[str, int], maximum: int) -> bool:
     return found["account"] > maximum or found["source"] > max(100, maximum * 20)
+
+
+def report(found: dict[str, int], maximum: int, username: str, ip: str, *, realm: str = "staff") -> None:
+    """A failed sign-in in the system log, as PHP keeps it: every third one, and the one that goes over the limit,
+    which is also mailed to the administrator when send_login_errors is on."""
+    strikes = max(found["account"], found["source"])
+    text = f"Username: {username}\nIP: {ip}\nTime: {datetime.now(UTC):%Y-%m-%d %H:%M} UTC\n\nAttempts: {strikes}"
+    who = "agent" if realm == "staff" else "user"
+    if over_limit(found, maximum):
+        title = f"Excessive login attempts ({username})" if who == "agent" else "Excessive login attempts (user)"
+        syslog.warning(title, text, alert=security.setting("send_login_errors", "1") not in ("0", ""))
+    elif strikes and strikes % 3 == 0:
+        title = f"Failed agent login attempt ({username})" if who == "agent" else "Failed login attempt (user)"
+        syslog.warning(title, text, alert=False)
 
 
 def clear_account(username: str, ip: str, window: int, *, realm: str = "staff") -> None:

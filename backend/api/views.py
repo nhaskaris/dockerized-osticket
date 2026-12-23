@@ -30,7 +30,7 @@ from osticket.models import (
     TicketPriority,
 )
 
-from . import banlist, files, ldap_auth, locks, plugins, richtext, screen_thread, throttle, twofa
+from . import banlist, files, ldap_auth, locks, plugins, richtext, screen_thread, security, throttle, twofa
 from .auth import StaffSessionAuthentication, enforce_csrf, fingerprint, sign_in, sign_out
 from .clientip import client_ip
 from .mail.notices import company
@@ -125,6 +125,15 @@ def unsupported_reason(staff: Staff) -> str | None:
     return twofa.problem(staff)
 
 
+def password_expired(staff: Staff) -> bool:
+    """passwd_reset_period, in months (0 = passwords do not expire)."""
+    months = security.setting("passwd_reset_period", "0")
+    if not (months.isdigit() and int(months) and staff.passwdreset):
+        return False
+    changed = staff.passwdreset if staff.passwdreset.tzinfo else staff.passwdreset.replace(tzinfo=UTC)
+    return (datetime.now(UTC) - changed).total_seconds() > int(months) * 2629800
+
+
 def upgrade_hash(staff: Staff, new_hash: str) -> None:
     """Store the stronger hash of a password just proved right. Only if the stored hash is still the one that was
     checked, so a password changed a moment ago is never overwritten. Failing to
@@ -157,7 +166,7 @@ class SessionCreate(APIView):
             else:
                 verdict = verify(password, staff.passwd if staff else None)
             if not (verdict.ok and staff and staff.isactive):
-                throttle.counts(username, ip, window, strike=True)
+                throttle.report(throttle.counts(username, ip, window, strike=True), maximum, username, ip)
                 raise Problem(401, "invalid-credentials", "Invalid login")
             if not twofa.configured(staff):  # with a second factor the count is cleared once that is passed
                 throttle.clear_account(username, ip, window)
@@ -167,13 +176,13 @@ class SessionCreate(APIView):
             raise Problem(403, "sign-in-not-supported", reason + " Sign in on the classic panel for now.")
         if verdict.new_hash:
             upgrade_hash(staff, verdict.new_hash)
+        if staff.backend in (None, "", "local") and (password_expired(staff) or plugins.must_change_password(
+                "agent", staff.username, password, staff.passwdreset or staff.created)):
+            Staff.objects.filter(pk=staff.pk).update(change_passwd=True)
+            staff.change_passwd = True
         if twofa.configured(staff):
             started = twofa.begin(request._request, staff, twofa.backend_id(staff))
             return Response({**started, "csrf_token": get_token(request._request)}, status=status.HTTP_202_ACCEPTED)
-        if staff.backend in (None, "", "local") and plugins.must_change_password(
-                "agent", staff.username, password, staff.passwdreset or staff.created):
-            Staff.objects.filter(pk=staff.pk).update(change_passwd=True)
-            staff.change_passwd = True
         sign_in(request._request, staff)
         if twofa.needs_setup(staff):  # required, and not set up yet: this session may only be used to set it up
             request._request.session["enrol"] = True
