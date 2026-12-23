@@ -335,6 +335,8 @@ export const fetchUsers = async (p: { q?: string; page?: number; sort?: string; 
 export const hasAudit = () => auditOn
 export const auditExportUrl = (params: Record<string, string>) =>
   live() ? `/api/v1/audits/export?${new URLSearchParams(params)}` : `${API}?${new URLSearchParams({ r: 'adminauditexport', ...params })}`
+// every ticket of a user or an organization, open and closed (Django only)
+export const ownerExportUrl = (kind: 'user' | 'org', id: number) => (live() ? `/api/v1/tickets/export?${kind}=${id}` : '')
 export const usersExportUrl = (q: string) => live() ? `/api/v1/users/export${q ? '?q=' + encodeURIComponent(q) : ''}` : `${API}?r=userlist&export=1${q ? '&q=' + encodeURIComponent(q) : ''}`
 export type UserAction = 'lock' | 'unlock' | 'reset' | 'register' | 'setorg' | 'delete'
 export const userAction = async (csrf: string, action: UserAction, ids: number[], extra: { orgId?: number; deleteTickets?: boolean } = {}) =>

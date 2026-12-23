@@ -32,7 +32,7 @@ export function applyTheme(set?: string) {
 
 
 /* ---- routes: #/  ·  #/queue/3  ·  #/queue/3/ticket/14  ·  #/ticket/14 ---- */
-type Route = { queue?: number; ticket?: number; full?: number; search?: string; create?: boolean; from?: number; users?: boolean; user?: number; orgs?: boolean; org?: number; adv?: string; tasks?: boolean; tq?: string; task?: number; dash?: boolean; dir?: boolean; issues?: { view: 'list' | 'new' | 'services' | 'one' | 'edit'; id?: number }; profile?: boolean; admin?: { kind: 'agents' | 'teams' | 'roles' | 'departments' | 'manage' | 'logs' | 'system' | 'audits' | 'assets'; res?: string; id?: number; isNew?: boolean; sub?: Sub; clone?: number; parent?: number; slug?: string }; kb?: { view: 'browse' | 'faq' | 'faqedit' | 'faqnew' | 'cats' | 'canned'; id?: number } }
+type Route = { queue?: number; ticket?: number; full?: number; search?: string; create?: boolean; from?: number; forUser?: number; users?: boolean; user?: number; orgs?: boolean; org?: number; adv?: string; tasks?: boolean; tq?: string; task?: number; dash?: boolean; dir?: boolean; issues?: { view: 'list' | 'new' | 'services' | 'one' | 'edit'; id?: number }; profile?: boolean; admin?: { kind: 'agents' | 'teams' | 'roles' | 'departments' | 'manage' | 'logs' | 'system' | 'audits' | 'assets'; res?: string; id?: number; isNew?: boolean; sub?: Sub; clone?: number; parent?: number; slug?: string }; kb?: { view: 'browse' | 'faq' | 'faqedit' | 'faqnew' | 'cats' | 'canned'; id?: number } }
 function adminScreen(a: NonNullable<Route['admin']>) {
   if (a.kind === 'manage' && a.res === 'queueedit') return <QueueEditor key={'q' + (a.id ?? 'new') + (a.parent ?? '') + (a.clone ?? '')} id={a.id} parent={a.parent} clone={a.clone} />
   if (a.kind === 'manage' && a.res === 'plugin') return <Plugins key={'p' + (a.slug ?? '')} id={a.slug} />
@@ -50,7 +50,7 @@ function adminScreen(a: NonNullable<Route['admin']>) {
 function parse(hash: string): Route {
   const p = hash.replace(/^#\/?/, '').split('/')
   const r: Route = {}
-  if (p[0] === 'new') return { create: true, from: Number(p[1]) || undefined }
+  if (p[0] === 'new') return p[1] === 'user' ? { create: true, forUser: Number(p[2]) || undefined } : { create: true, from: Number(p[1]) || undefined }
   if (p[0] === 'dashboard') return { dash: true }
   if (p[0] === 'full') return { full: Number(p[1]) || undefined }
   if (p[0] === 'issues') {
@@ -552,7 +552,7 @@ function MainApp() {
       <div className={'body' + (route.create ? ' creating' : '')}>
         <Views queues={queues} counts={counts} current={route.search || route.adv || route.create ? undefined : queue} saved={saved} onAdvanced={() => setDlg('adv')}
           onDeleteSaved={async (id) => { if (!shell) return; try { await deleteSearch(shell.csrf, id); setSaved((l) => l.filter((x) => x.id !== id)); if (wanted === id) location.hash = '#/' } catch (e) { fail(e) } }} />
-        {route.create ? <NewTicket key={route.from ?? 0} from={route.from} /> : <>
+        {route.create ? <NewTicket key={`${route.from ?? 0}-${route.forUser ?? 0}`} from={route.from} forUser={route.forUser} /> : <>
         <section className="list" aria-label={t('Tickets')}>
           <div className="head">
             <h1>{data?.queue.name ?? '…'}{data && <span className="count">({data.total})</span>}</h1>

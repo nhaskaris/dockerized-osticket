@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { hasAudit, AuthError, addUserNote, fetchOrgs, fetchUser, saveUser, setUserOrg, userAccount, userAction, type AccountOp, type FieldInfo, type UserPageData } from './api'
+import { hasAudit, ownerExportUrl, AuthError, addUserNote, fetchOrgs, fetchUser, saveUser, setUserOrg, userAccount, userAction, type AccountOp, type FieldInfo, type UserPageData } from './api'
 import { Dialog } from './Actions'
 import { AuditDialog } from './Audit'
 import { t } from './i18n'
@@ -185,6 +185,8 @@ export default function UserPage({ id }: Props) {
         <div className="actions">
           {u.can.manage && !u.account && <button type="button" className="btn" onClick={() => account({ op: 'register' }, t('Account activation e-mail sent'))}>{t('Register')}</button>}
           {u.can.manage && u.account && <button type="button" className="btn" onClick={() => setDialog('account')}>{t('Manage Account')}</button>}
+          <a className="btn" href={`#/new/user/${u.id}`}>{t('New ticket')}</a>
+          {u.tickets.length > 0 && ownerExportUrl('user', u.id) && <a className="btn" href={ownerExportUrl('user', u.id)}>{t('Export tickets')}</a>}
           {u.can.delete && <button type="button" className="btn danger" onClick={() => setDialog('delete')}>{t('Delete User')}</button>}
           <div className="actions-menu">
             <button type="button" className="btn" aria-haspopup="menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>{t('More')} ▾</button>

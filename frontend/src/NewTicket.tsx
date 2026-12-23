@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { AuthError, createTicket, fetchCreateOptions, fetchEntrySeed, fetchOptions, fetchTopicForm, findUsers, type CreateOptions, type EntrySeed, type FieldInfo, type Options } from './api'
+import { AuthError, createTicket, fetchCreateOptions, fetchEntrySeed, fetchOptions, fetchTopicForm, fetchUser, findUsers, type CreateOptions, type EntrySeed, type FieldInfo, type Options } from './api'
 import RichEditor from './RichEditor'
 import { t } from './i18n'
 import { SkPage } from './Skeleton'
@@ -8,7 +8,7 @@ type Hit = { id: number; name: string; email: string }
 const escaped = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\n/g, '<br>')
 const visible = (html: string) => html.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').trim()
 
-export default function NewTicket({ from }: { from?: number }) {
+export default function NewTicket({ from, forUser }: { from?: number; forUser?: number }) {
   const [seed, setSeed] = useState<EntrySeed | null>(null)
   const [co, setCo] = useState<CreateOptions | null>(null)
   const [who, setWho] = useState<Options | null>(null)
@@ -45,6 +45,11 @@ export default function NewTicket({ from }: { from?: number }) {
       if (o.canAssign) fetchOptions().then(setWho).catch(() => {})
     }).catch(fail)
   }, [])
+
+  useEffect(() => {
+    if (!forUser) return
+    fetchUser(forUser).then((u) => { setUser({ id: u.id, name: u.name, email: u.email }); setEmail(u.email); setName(u.name) }).catch(() => {})
+  }, [forUser])
 
   // started from a message: its text, sender and files come with it
   useEffect(() => {

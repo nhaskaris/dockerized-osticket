@@ -391,11 +391,18 @@ def list_queryset(staff, params):
         searching = True
         scope = queues.search_q(staff, criteria)
         keywords = next((c[2] for c in criteria if c[0] == ":keywords"), "")
-    state = params.get("status", None if scope is not None else "open")
+    owner = {}
+    for name, lookup in (("user", "user_id"), ("org", "user__org_id")):
+        if (value := params.get(name)) not in (None, ""):
+            if not str(value).isdigit() or not int(value):
+                raise serializers.ValidationError({name: ["Use an id."]})
+            owner[lookup] = int(value)
+    state = params.get("status", None if scope is not None or owner else "open")
     if state is not None and state not in STATUS:
         raise serializers.ValidationError({"status": ["Use open, closed or any."]})
     # ignoreVisibilityConstraints(): a search (not a queue) lists every ticket for agents with search.all
     qs = all_tickets() if searching and has_perm(staff, "search.all") else visible_queryset(staff)
+    qs = qs.filter(**owner)
     if scope is not None:
         qs = qs.filter(scope)
     if state is not None:

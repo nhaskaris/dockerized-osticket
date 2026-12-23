@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { AuthError, addOrg, addOrgNote, deleteOrgs, fetchOrg, fetchOrgForm, fetchOrgList, orgUsers, saveOrg, type FieldInfo, type OrgList, type OrgPageData } from './api'
+import { ownerExportUrl, AuthError, addOrg, addOrgNote, deleteOrgs, fetchOrg, fetchOrgForm, fetchOrgList, orgUsers, saveOrg, type FieldInfo, type OrgList, type OrgPageData } from './api'
 import { Dialog } from './Actions'
 import { UserPicker } from './Relations'
 import { t } from './i18n'
@@ -243,6 +243,7 @@ export function OrgPage({ id }: { id: number }) {
         <span className="spacer" />
         <div className="actions">
           {o.can.edit && <button type="button" className="btn" onClick={() => setDlg('edit')}>{t('Edit')}</button>}
+          {o.tickets.length > 0 && ownerExportUrl('org', o.id) && <a className="btn" href={ownerExportUrl('org', o.id)}>{t('Export tickets')}</a>}
           {o.can.delete && <button type="button" className="btn danger" onClick={() => setDlg('delete')}>{t('Delete Organization')}</button>}
         </div>
       </header>
