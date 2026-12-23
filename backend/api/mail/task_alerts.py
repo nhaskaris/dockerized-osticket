@@ -10,10 +10,20 @@ from django.conf import settings
 from osticket.models import Email, Staff, Task, Team, ThreadEntry
 
 from .. import tasks
-from . import smtp
-from .alerts import TEAM_NO_ALERTS, alert_sender, available, dept_members, on, team_members
+from . import language, smtp
+from .alerts import TEAM_NO_ALERTS, alert_sender, available, dept_members, in_words, on, team_members
 from .messageid import message_id
-from .notices import NameValue, Raw, company, config, entry_html, full_name, sending_address, template_for
+from .notices import (
+    NameValue,
+    Raw,
+    company,
+    config,
+    dept_name,
+    entry_html,
+    full_name,
+    sending_address,
+    template_for,
+)
 from .render import render
 from .text import html_to_text
 
@@ -30,7 +40,7 @@ def _safely(what: str, task: Task, send) -> None:
         log.exception("%s of task %s not mailed", what, task.pk)
 
 
-def scope(task: Task, actor: Staff) -> dict:
+def scope(task: Task, actor: Staff, lang: str = "") -> dict:
     base = config("helpdesk_url").rstrip("/")
     dept = task.dept
     first = ThreadEntry.objects.filter(thread__object_id=task.pk, thread__object_type=tasks.OBJECT,
@@ -43,7 +53,7 @@ def scope(task: Task, actor: Staff) -> dict:
             "id": task.pk, "number": task.number or "", "title": tasks.title_of(task),
             "description": entry_html(first) if first else Raw(""),
             "staff_link": f"{base}/scp/tasks.php?id={task.pk}",
-            "dept": {"name": dept.name if dept else "",
+            "dept": {"name": dept_name(dept, lang),
                      "manager": {"name": NameValue(full_name(dept.manager) if dept and dept.manager_id else "")}},
         },
     }
@@ -76,11 +86,15 @@ def _deliver(task: Task, code: str, recipients: list, actor: Staff, sender: Emai
     if sender is None or template is None:
         log.error("Alert %s of task %s not mailed: no address or template", code, task.pk)
         return sent
-    base = {**scope(task, actor), **extra}
+    written: dict[str, tuple] = {}
     for staff in recipients:
         if not available(staff) or not staff.email or staff.email in sent or not allowed(staff):
             continue
-        _mail(task, template, sender, base, full_name(staff), staff.email, staff.pk, entry)
+        lang = language.of_staff(staff)
+        if lang not in written:
+            written[lang] = (template_for(task.dept, code, lang) or template, {**scope(task, actor, lang), **in_words(extra, lang)})
+        template_here, base = written[lang]
+        _mail(task, template_here, sender, base, full_name(staff), staff.email, staff.pk, entry)
         sent.add(staff.email)
     return sent
 

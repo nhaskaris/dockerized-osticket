@@ -24,10 +24,11 @@ from osticket.models import (
     TicketCdata,
 )
 
-from .. import files
+from .. import content_i18n, files
+from ..i18n import N_
 from ..profile import signature_pictures
 from ..stock_templates import stock
-from . import smtp
+from . import language, smtp
 from .messageid import access_token, message_id
 from .render import NameValue, Raw, render
 from .secrets import SecretMissing
@@ -51,9 +52,22 @@ def company() -> dict:
     return {name: (value or "") for name, value in rows}
 
 
-def template_for(dept: Department | None, code: str) -> EmailTemplate | None:
+def _in_language(lang: str, group: EmailTemplateGroup) -> EmailTemplateGroup:
+    """The department's set when it is already in this language (or nothing else is), else an active set that is."""
+    wanted = lang.replace("-", "_").lower()
+    base = wanted.split("_")[0]
+    if (group.lang or "").replace("-", "_").lower().split("_")[0] == base:
+        return group
+    others = [g for g in EmailTemplateGroup.objects.filter(isactive=1).order_by("pk")
+              if (g.lang or "").replace("-", "_").lower().split("_")[0] == base]
+    return next((g for g in others if g.lang.replace("-", "_").lower() == wanted), others[0] if others else group)
+
+
+def template_for(dept: Department | None, code: str, lang: str = "") -> EmailTemplate | None:
     group_id = (dept.tpl_id if dept and dept.tpl_id else None) or int(config("default_template_id", "0") or 0)
     group = EmailTemplateGroup.objects.filter(pk=group_id).first()
+    if group is not None and lang:
+        group = _in_language(lang, group)
     if group is None:
         return None
     saved = EmailTemplate.objects.filter(tpl=group, code_name=code).first()
@@ -124,7 +138,11 @@ def full_name(staff: Staff) -> str:
     return " ".join(filter(None, [staff.firstname, staff.lastname])) or staff.username
 
 
-def ticket_scope(ticket: Ticket, owner, staff: Staff, owner_email: str, dept, cdata) -> dict:
+def dept_name(dept, lang: str) -> str:
+    return content_i18n.phrase_in(lang, "dept.name", dept.pk, dept.name) if dept else ""
+
+
+def ticket_scope(ticket: Ticket, owner, staff: Staff, owner_email: str, dept, cdata, lang: str = "") -> dict:
     return {
         "url": config("helpdesk_url").rstrip("/"),
         "company": company(),
@@ -133,8 +151,8 @@ def ticket_scope(ticket: Ticket, owner, staff: Staff, owner_email: str, dept, cd
         "ticket": {
             "id": ticket.pk, "number": ticket.number or "", "subject": (cdata.subject if cdata else "") or "",
             "name": NameValue(owner.name if owner else ""), "email": owner_email,
-            "status": ticket.status.name if ticket.status else "",
-            "dept": {"name": dept.name if dept else "",
+            "status": content_i18n.phrase_in(lang, "status.value", ticket.status.pk, ticket.status.name) if ticket.status else "",
+            "dept": {"name": dept_name(dept, lang),
                      "manager": {"name": NameValue(full_name(dept.manager) if dept and dept.manager_id else "")}},
             "source": ticket.source or "", "staff_link": f"{config('helpdesk_url').rstrip('/')}/scp/tickets.php?id={ticket.pk}",
         },
@@ -187,7 +205,8 @@ def _notify_collaborators(ticket: Ticket, entry: ThreadEntry, signature: str) ->
     thread, dept, owner = entry.thread, ticket.dept, ticket.user
     if owner is None or owner.default_email is None:
         return False
-    sender, template = sending_address(dept), template_for(dept, "ticket.activity.notice")
+    lang = language.of_user(owner.pk) if owner.pk != entry.user_id else ""
+    sender, template = sending_address(dept), template_for(dept, "ticket.activity.notice", lang)
     if sender is None or template is None:
         log.error("Ticket %s: collaborators not told: no sending address or no ticket.activity.notice template", ticket.pk)
         return False
@@ -203,12 +222,12 @@ def _notify_collaborators(ticket: Ticket, entry: ThreadEntry, signature: str) ->
     owner_address = owner.default_email.address.lower()
     greet_owner = owner_address != poster_address and owner_address not in skip
     cdata = TicketCdata.objects.filter(ticket=ticket).first()
-    scope = ticket_scope(ticket, owner, system_actor(), owner.default_email.address, dept, cdata)
+    scope = ticket_scope(ticket, owner, system_actor(), owner.default_email.address, dept, cdata, lang)
     scope.update({
-        "poster": {"name": NameValue((poster.name if poster else "") or "A collaborator")},
+        "poster": {"name": NameValue((poster.name if poster else "") or language.word(lang, N_("A collaborator")))},
         "message": entry_html(entry),
         "signature": Raw(signature),
-        "recipient": {"name": NameValue(owner.name if greet_owner else "Collaborator"),
+        "recipient": {"name": NameValue(owner.name if greet_owner else language.word(lang, N_("Collaborator"))),
                       "ticket_link": ticket_link(ticket, owner, with_token=len(to) + len(cc) == 1)},
     })
     mid = message_id(sender.email, utype="M", user_id=0, entry_id=entry.pk, thread_id=thread.pk)
@@ -268,8 +287,9 @@ def _deliver(ticket: Ticket, thread: Thread, template_code: str, entry: ThreadEn
     if not to:
         return False
     dept = ticket.dept
+    lang = language.of_user(owner.pk)
     sender = sending_address(dept)
-    template = template_for(dept, template_code)
+    template = template_for(dept, template_code, lang)
     if sender is None or template is None:
         log.error("Ticket %s not mailed: no sending address or no %s template", ticket.pk, template_code)
         return False
@@ -278,7 +298,7 @@ def _deliver(ticket: Ticket, thread: Thread, template_code: str, entry: ThreadEn
     if kind == "mine" and config("hide_staff_name", "0") in ("0", ""):
         from_name = full_name(staff)
     elif kind == "dept" and dept and dept.ispublic:
-        from_name = dept.name
+        from_name = dept_name(dept, lang)
     sig = ""
     if signature == "mine":
         sig = staff.signature or ""
@@ -287,7 +307,7 @@ def _deliver(ticket: Ticket, thread: Thread, template_code: str, entry: ThreadEn
     cdata = TicketCdata.objects.filter(ticket=ticket).first()
     has_collabs = bool(cc) or ThreadCollaborator.objects.filter(thread=thread).exists()
     token_ok = (not has_collabs) or (len(to) + len(cc) == 1)
-    scope = ticket_scope(ticket, owner, staff, to[0][1], dept, cdata)
+    scope = ticket_scope(ticket, owner, staff, to[0][1], dept, cdata, lang)
     scope.update({
         "recipient": {"name": NameValue(owner.name), "ticket_link": ticket_link(ticket, owner, with_token=token_ok)},
         "signature": Raw(sig),

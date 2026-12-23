@@ -34,6 +34,7 @@ from osticket.models import (
 
 from . import actions, content_i18n, create, directory, field_files, fields, files, richtext, syslog
 from .actions import core_config
+from .i18n import N_
 from .i18n.current import say, tr
 from .permissions import _perms
 from .problems import Problem
@@ -205,7 +206,7 @@ def post(task: Task, kind: str, text: str, title: str, status: str | None, staff
         set_status(task, status, "", staff)
     _touch(task)
     Draft.objects.filter(namespace=f"task.{'response' if kind == 'response' else 'note'}.{task.pk}", staff_id=staff.pk).delete()
-    send_alert("activity", task, staff, entry, "New Response" if kind == "response" else "New Internal Note", assignee)
+    send_alert("activity", task, staff, entry, N_("New Response") if kind == "response" else N_("New Internal Note"), assignee)
     return entry
 
 

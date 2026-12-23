@@ -328,7 +328,7 @@ def post_entry(ticket: Ticket, kind: str, text: str, title: str, status: TicketS
         elif entry.staff_id:
             webhooks.send("staff.note", ticket, entry)
     if alert:
-        notify_staff("activity", ticket, staff, entry, "New Response" if kind == "response" else "New Internal Note")
+        notify_staff("activity", ticket, staff, entry, N_("New Response") if kind == "response" else N_("New Internal Note"))
     return entry
 
 

@@ -20,7 +20,7 @@ from osticket.models import (
 )
 
 from ..visibility import visible_tickets
-from . import smtp
+from . import language, smtp
 from .messageid import message_id
 from .notices import (
     NameValue,
@@ -91,6 +91,16 @@ def last_respondent(ticket: Ticket) -> Staff | None:
     return entry.staff if entry else None
 
 
+def in_words(extra: dict, lang: str) -> dict:
+    """The alert's own words, such as "New Response", in the reader's language."""
+    label = extra.get("activity")
+    if isinstance(label, str):
+        return {**extra, "activity": language.word(lang, label)}
+    if isinstance(label, dict):
+        return {**extra, "activity": {key: language.word(lang, value) for key, value in label.items()}}
+    return extra
+
+
 def deliver(ticket: Ticket, code: str, recipients: list, actor: Staff, extra: dict, entry: ThreadEntry | None = None,
             skip: set | None = None, sender: Email | None = None) -> int:
     sender, template = sender or alert_sender(), template_for(ticket.dept, code)
@@ -100,20 +110,25 @@ def deliver(ticket: Ticket, code: str, recipients: list, actor: Staff, extra: di
     owner = ticket.user
     owner_email = owner.default_email.address if owner and owner.default_email else ""
     cdata = TicketCdata.objects.filter(ticket=ticket).first()
-    base = ticket_scope(ticket, owner, actor, owner_email, ticket.dept, cdata)
+    written: dict[str, tuple] = {}  # per language: the template and the values all its readers share
     sent = set(skip or ())
     count = 0
     for staff in recipients:
         if not available(staff) or not staff.email or staff.email in sent:
             continue
-        scope = {**base, **extra, "recipient": {"name": NameValue(full_name(staff))}}
-        body = render(template.body, scope, is_html=True)
+        lang = language.of_staff(staff)
+        if lang not in written:
+            written[lang] = (template_for(ticket.dept, code, lang) or template,
+                             {**ticket_scope(ticket, owner, actor, owner_email, ticket.dept, cdata, lang), **in_words(extra, lang)})
+        template_here, base = written[lang]
+        scope = {**base, "recipient": {"name": NameValue(full_name(staff))}}
+        body = render(template_here.body, scope, is_html=True)
         mid = message_id(sender.email, utype="S", user_id=staff.pk, entry_id=entry.pk if entry else 0,
                          thread_id=entry.thread_id if entry else 0)
         message = EmailMessage()
         message["From"] = formataddr((sender.name, sender.email))
         message["To"] = formataddr((full_name(staff), staff.email))
-        message["Subject"] = " ".join(render(template.subject, scope, is_html=False).split())
+        message["Subject"] = " ".join(render(template_here.subject, scope, is_html=False).split())
         message["Date"] = formatdate(localtime=False)
         message["Message-ID"] = f"<{mid}>"
         message["X-Mailer"] = "osTicket Mailer"

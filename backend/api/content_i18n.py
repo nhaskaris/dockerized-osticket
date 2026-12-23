@@ -39,6 +39,17 @@ def phrase(subject: str, object_id: int, original: str) -> str:
     return found.get(tag(subject, object_id), original) if found else original
 
 
+def phrase_in(lang: str, subject: str, object_id: int, original: str) -> str:
+    """The same for a language that is not the request's: an e-mail's."""
+    if not lang:
+        return original
+    wanted = lang.replace("-", "_").lower()
+    base = wanted.split("_")[0]
+    found = {row[0].lower(): row[1] for row in Translation.objects.filter(type="phrase", object_hash=tag(subject, object_id))
+             .values_list("lang", "text") if row[1]}
+    return found.get(wanted) or found.get(base) or next((v for k, v in found.items() if k.split("_")[0] == base), original)
+
+
 def topic_name(topic) -> str:
     return phrase("topic.name", topic.pk, topic.topic)
 

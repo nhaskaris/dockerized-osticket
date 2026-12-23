@@ -6,7 +6,7 @@ from email.utils import formataddr, formatdate, getaddresses
 from osticket.models import Attachment, Email, Ticket, TicketCdata, User
 
 from .. import files, syslog
-from . import alerts, smtp
+from . import alerts, language, smtp
 from .messageid import message_id
 from .notices import (
     ThreadEntry,
@@ -37,12 +37,13 @@ def _send(ticket: Ticket, code: str, recipient: User, entry: ThreadEntry | None,
           response: ThreadEntry | None = None) -> bool:
     dept = ticket.dept
     sender = sending_address(dept) if response else _from_address(ticket)
-    template = template_for(dept, code)
+    lang = language.of_user(recipient.pk)
+    template = template_for(dept, code, lang)
     if sender is None or template is None or recipient.default_email is None:
         return False
     address = recipient.default_email.address
     cdata = TicketCdata.objects.filter(ticket=ticket).first()
-    scope = ticket_scope(ticket, ticket.user, system_actor(), address, dept, cdata)
+    scope = ticket_scope(ticket, ticket.user, system_actor(), address, dept, cdata, lang)
     scope.update({
         "recipient": {"name": NameValue(recipient.name), "ticket_link": ticket_link(ticket, recipient, with_token=True)},
         "signature": Raw((dept.signature or "") if dept and dept.ispublic else ""),
