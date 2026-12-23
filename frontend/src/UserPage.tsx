@@ -1,5 +1,6 @@
+import { FormsDialog } from './RecordForms'
 import { useCallback, useEffect, useState } from 'react'
-import { hasAudit, ownerExportUrl, AuthError, addUserNote, fetchOrgs, fetchUser, saveUser, setUserOrg, userAccount, userAction, type AccountOp, type FieldInfo, type UserPageData } from './api'
+import { canManageForms, hasAudit, ownerExportUrl, AuthError, addUserNote, fetchOrgs, fetchUser, saveUser, setUserOrg, userAccount, userAction, type AccountOp, type FieldInfo, type UserPageData } from './api'
 import { Dialog } from './Actions'
 import { AuditDialog } from './Audit'
 import { t } from './i18n'
@@ -131,6 +132,7 @@ function AccountDialog({ u, onData, onClose }: { u: UserPageData; onData: (d: Us
 
 export default function UserPage({ id }: Props) {
   const [u, setU] = useState<UserPageData | null>(null)
+  const [forms, setForms] = useState(false)
   const [error, setError] = useState('')
   const [note, setNote] = useState('')
   const [tab, setTab] = useState<'tickets' | 'notes'>('tickets')
@@ -187,6 +189,7 @@ export default function UserPage({ id }: Props) {
           {u.can.manage && u.account && <button type="button" className="btn" onClick={() => setDialog('account')}>{t('Manage Account')}</button>}
           <a className="btn" href={`#/new/user/${u.id}`}>{t('New ticket')}</a>
           {u.tickets.length > 0 && ownerExportUrl('user', u.id) && <a className="btn" href={ownerExportUrl('user', u.id)}>{t('Export tickets')}</a>}
+          {u.can.edit && canManageForms() && <button type="button" className="btn" onClick={() => setForms(true)}>{t('Manage Forms')}</button>}
           {u.can.delete && <button type="button" className="btn danger" onClick={() => setDialog('delete')}>{t('Delete User')}</button>}
           <div className="actions-menu">
             <button type="button" className="btn" aria-haspopup="menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>{t('More')} ▾</button>
@@ -202,6 +205,7 @@ export default function UserPage({ id }: Props) {
           </div>
         </div>
       </header>
+      {forms && <FormsDialog kind="users" id={u.id} onClose={() => setForms(false)} onSaved={() => { fetchUser(u.id).then(setU).catch(fail) }} />}
       {msg && <p className="state ok" role="status">{msg}</p>}
       {audit && <AuditDialog scope="user" id={u.id} title={t('Audit Logs')} onClose={() => setAudit(false)} />}
 

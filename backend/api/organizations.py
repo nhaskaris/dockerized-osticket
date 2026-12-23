@@ -162,6 +162,7 @@ def add(values: dict) -> Organization:
 @transaction.atomic
 def update(org: Organization, data: dict) -> None:
     name, rest = _split(data.get("values") or {})
+    rest, _ = directory.save_added("O", org.pk, rest)
     stored = directory.read_values(form_id(), rest, partial=True)
     if name is not None:
         org.name = clean_name(name, org)

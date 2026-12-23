@@ -335,6 +335,13 @@ export const fetchUsers = async (p: { q?: string; page?: number; sort?: string; 
 export const hasAudit = () => auditOn
 export const auditExportUrl = (params: Record<string, string>) =>
   live() ? `/api/v1/audits/export?${new URLSearchParams(params)}` : `${API}?${new URLSearchParams({ r: 'adminauditexport', ...params })}`
+// forms of a record (Django only)
+export type RecordKind = 'tickets' | 'users' | 'organizations'
+export type RecordFormsData = { forms: { id: number; title: string; removable: boolean }[]; available: { id: number; title: string }[] }
+export const canManageForms = () => live()
+export const fetchForms = async (kind: RecordKind, id: number) => (await django<RecordFormsData>('GET', `/${kind}/${id}/forms`))!
+export const saveForms = (kind: RecordKind, id: number, forms: number[]) => django('PUT', `/${kind}/${id}/forms`, { forms })
+
 // every ticket of a user or an organization, open and closed (Django only)
 export const ownerExportUrl = (kind: 'user' | 'org', id: number) => (live() ? `/api/v1/tickets/export?${kind}=${id}` : '')
 export const usersExportUrl = (q: string) => live() ? `/api/v1/users/export${q ? '?q=' + encodeURIComponent(q) : ''}` : `${API}?r=userlist&export=1${q ? '&q=' + encodeURIComponent(q) : ''}`

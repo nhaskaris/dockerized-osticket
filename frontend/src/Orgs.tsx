@@ -1,5 +1,6 @@
+import { FormsDialog } from './RecordForms'
 import { useEffect, useState } from 'react'
-import { ownerExportUrl, AuthError, addOrg, addOrgNote, deleteOrgs, fetchOrg, fetchOrgForm, fetchOrgList, orgUsers, saveOrg, type FieldInfo, type OrgList, type OrgPageData } from './api'
+import { canManageForms, ownerExportUrl, AuthError, addOrg, addOrgNote, deleteOrgs, fetchOrg, fetchOrgForm, fetchOrgList, orgUsers, saveOrg, type FieldInfo, type OrgList, type OrgPageData } from './api'
 import { Dialog } from './Actions'
 import { UserPicker } from './Relations'
 import { t } from './i18n'
@@ -212,6 +213,7 @@ function Settings({ o, onData, onClose }: { o: OrgPageData; onData: (d: OrgPageD
 
 export function OrgPage({ id }: { id: number }) {
   const [o, setO] = useState<OrgPageData | null>(null)
+  const [forms, setForms] = useState(false)
   const [error, setError] = useState('')
   const [tab, setTab] = useState<'users' | 'tickets' | 'notes'>('users')
   const [dlg, setDlg] = useState<'edit' | 'add' | 'delete' | null>(null)
@@ -244,9 +246,11 @@ export function OrgPage({ id }: { id: number }) {
         <div className="actions">
           {o.can.edit && <button type="button" className="btn" onClick={() => setDlg('edit')}>{t('Edit')}</button>}
           {o.tickets.length > 0 && ownerExportUrl('org', o.id) && <a className="btn" href={ownerExportUrl('org', o.id)}>{t('Export tickets')}</a>}
+          {o.can.edit && canManageForms() && <button type="button" className="btn" onClick={() => setForms(true)}>{t('Manage Forms')}</button>}
           {o.can.delete && <button type="button" className="btn danger" onClick={() => setDlg('delete')}>{t('Delete Organization')}</button>}
         </div>
       </header>
+      {forms && <FormsDialog kind="organizations" id={o.id} onClose={() => setForms(false)} onSaved={() => { location.reload() }} />}
       {msgText && <p className="state err" role="alert">{msgText}</p>}
 
       <div className="usergrid">

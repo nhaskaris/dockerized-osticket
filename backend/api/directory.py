@@ -47,7 +47,8 @@ def blank_info(field: FormField) -> dict:
 
 
 def entries(object_type: str, object_id: int, form_type: str):
-    qs = FormEntry.objects.filter(object_type=object_type, object_id=object_id, form__type=form_type)
+    """The record's own form and the custom ("G") ones added to it."""
+    qs = FormEntry.objects.filter(object_type=object_type, object_id=object_id, form__type__in=(form_type, "G"))
     return list(qs.select_related("form").order_by("sort", "pk"))
 
 
@@ -125,6 +126,18 @@ def save_values(object_type: str, object_id: int, form_id: int, values: dict) ->
         entry.updated = timezone.now()
         entry.save()
     return changed
+
+
+def save_added(object_type: str, object_id: int, given: dict) -> tuple[dict, bool]:
+    """Save the submitted values that belong to added forms; returns the rest (the record's own form) and whether
+    anything changed."""
+    rest, changed = dict(given), False
+    for entry in FormEntry.objects.filter(object_type=object_type, object_id=object_id, form__type="G"):
+        keys = {str(f.pk) for f in form_fields(entry.form_id)}
+        mine = {k: rest.pop(k) for k in list(rest) if str(k) in keys}
+        if mine:
+            changed = save_values(object_type, object_id, entry.form_id, read_values(entry.form_id, mine, partial=True)) or changed
+    return rest, changed
 
 
 def delete_entries(object_type: str, object_id: int) -> None:

@@ -194,8 +194,8 @@ def _copy(user: User, stored: dict) -> None:
 @transaction.atomic
 def update(user: User, values: dict) -> None:
     own, rest = _split(values)
+    rest, changed = directory.save_added("U", user.pk, rest)
     stored = directory.read_values(USER_FORM_ID, rest, partial=True)
-    changed = False
     if "email" in own:
         email = clean_email(own["email"])
         if email != email_of(user):
