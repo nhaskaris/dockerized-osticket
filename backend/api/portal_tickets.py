@@ -117,7 +117,7 @@ def _public_department(ticket: Ticket) -> str:
     dept = ticket.dept
     if dept is None or not dept.ispublic:
         dept = Department.objects.filter(pk=int(core("default_dept_id") or 0)).first()
-    return dept.name if dept else ""
+    return content_i18n.dept_name(dept) if dept else ""
 
 
 class Tickets(PortalView):
@@ -212,10 +212,10 @@ def _sections(ticket: Ticket) -> list[dict]:
             if field.type == "files" and info["value"]:
                 base = f"/api/v1/portal/tickets/{ticket.pk}"
                 links = [f'<a href="{f["url"]}">{html.escape(f["name"])}</a>' for f in field_files.with_urls(info, base)["value"]]
-                rows.append({"label": field.label, "html": "<br>".join(links)})
+                rows.append({"label": info["label"], "html": "<br>".join(links)})
             elif info["display"]:
                 shown = str(info["display"])
-                rows.append({"label": field.label, "html": richtext.clean(shown) if field.type == "memo" else html.escape(shown)})
+                rows.append({"label": info["label"], "html": richtext.clean(shown) if field.type == "memo" else html.escape(shown)})
         if rows:
             sections.append({"title": content_i18n.form_title(entry.form), "rows": rows})
     return sections

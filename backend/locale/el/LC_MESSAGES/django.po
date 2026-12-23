@@ -12368,3 +12368,87 @@ msgstr "Άγνωστο ή μη έγκυρο φίλτρο αιτημάτων"
 
 msgid "Unknown or invalid webhook"
 msgstr "Άγνωστο ή μη έγκυρο webhook"
+
+msgid "Access Role"
+msgstr "Ρόλος πρόσβασης"
+
+msgid "Access Type"
+msgstr "Τύπος πρόσβασης"
+
+msgid "Extended"
+msgstr "Εκτεταμένη"
+
+msgid "First Message"
+msgstr "Πρώτο μήνυμα"
+
+msgid "Page %s"
+msgstr "Σελίδα %s"
+
+msgid "Primary"
+msgstr "Κύρια"
+
+msgid "Reopen Count"
+msgstr "Πλήθος επανανοιγμάτων"
+
+msgid "SLA Due Date"
+msgstr "Προθεσμία SLA"
+
+msgid "Task #%s printed by %s on %s"
+msgstr "Εργασία #%s, εκτυπώθηκε από %s στις %s"
+
+msgid "Ticket #%s printed by %s on %s"
+msgstr "Αίτημα #%s, εκτυπώθηκε από %s στις %s"
+
+msgid "Ticket #%s printed on %s"
+msgstr "Αίτημα #%s, εκτυπώθηκε στις %s"
+
+msgid "Ticket Subject"
+msgstr "Θέμα αιτήματος"
+
+msgid "closed"
+msgstr "έκλεισε"
+
+msgid "collab"
+msgstr "συμμετέχοντες"
+
+msgid "created"
+msgstr "δημιουργήθηκε"
+
+msgid "deleted"
+msgstr "διαγράφηκε"
+
+msgid "edited"
+msgstr "τροποποιήθηκε"
+
+msgid "login"
+msgstr "σύνδεση"
+
+msgid "logout"
+msgstr "αποσύνδεση"
+
+msgid "message"
+msgstr "μήνυμα"
+
+msgid "note"
+msgstr "σημείωση"
+
+msgid "overdue"
+msgstr "εκπρόθεσμο"
+
+msgid "referred"
+msgstr "παραπέμφθηκε"
+
+msgid "released"
+msgstr "αποδεσμεύτηκε"
+
+msgid "reopened"
+msgstr "άνοιξε ξανά"
+
+msgid "resent"
+msgstr "στάλθηκε ξανά"
+
+msgid "unlinked"
+msgstr "αποσυνδέθηκε"
+
+msgid "viewed"
+msgstr "προβλήθηκε"

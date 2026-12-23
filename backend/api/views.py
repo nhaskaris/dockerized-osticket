@@ -79,7 +79,7 @@ def me_payload(staff: Staff) -> dict:
         "timezone": staff.timezone or "",
         "display_timezone": staff.timezone or Config.objects.filter(namespace="core", key="default_timezone")
         .values_list("value", flat=True).first() or "UTC",
-        "departments": [{"id": d.pk, "name": d.name} for d in Department.objects.filter(pk__in=depts).order_by("name")],
+        "departments": [{"id": d.pk, "name": content_i18n.dept_name(d)} for d in Department.objects.filter(pk__in=depts).order_by("name")],
         "two_factor": {"enabled": twofa.configured(staff), "setup_required": twofa.needs_setup(staff)},
     }
 
@@ -336,7 +336,7 @@ def ticket_payload(t: Ticket, prio: dict) -> dict:
         "status": {"id": t.status_id, "name": content_i18n.status_name(t.status), "state": t.status.state} if t.status else None,
         "priority": {"id": priority.pk, "name": priority.priority_desc, "color": priority.priority_color}
         if priority else None,
-        "department": {"id": t.dept_id, "name": t.dept.name} if t.dept else None,
+        "department": {"id": t.dept_id, "name": content_i18n.dept_name(t.dept)} if t.dept else None,
         "assignee": person(t.staff),
         "team": {"id": t.team_id, "name": t.team.name} if t.team else None,
         "user": {"id": user.pk, "name": user.name,

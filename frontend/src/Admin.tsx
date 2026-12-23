@@ -7,6 +7,7 @@ import { EXPORTS, save } from './adminData'
 import { live } from './django'
 import { AuditDialog } from './Audit'
 import { t } from './i18n'
+import Translations from './Translations'
 import { SkPage } from './Skeleton'
 
 /* ---------- shared pieces ---------- */
@@ -485,6 +486,7 @@ export function DeptPage({ id }: { id?: number }) {
         <label className="check"><input type="checkbox" checked={v.disable_auto_claim} onChange={(e) => set('disable_auto_claim', e.target.checked)} /> {t('Disable auto claim on response')}</label>
         <label className="check"><input type="checkbox" checked={v.disable_reopen_auto_assign} onChange={(e) => set('disable_reopen_auto_assign', e.target.checked)} /> {t('Disable auto assignment on reopen')}</label>
         <label className="dfield"><span>{t('Department Signature')}</span><textarea rows={4} value={v.signature} onChange={(e) => set('signature', e.target.value)} /></label>
+        {!d.isNew && id && <Translations kind="department" id={id} />}
       </>}
       {tab === 'access' && <>
         <h3>{t('Primary members')}</h3>

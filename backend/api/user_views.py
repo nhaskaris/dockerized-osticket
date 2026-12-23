@@ -10,10 +10,12 @@ from rest_framework.views import APIView
 
 from osticket.models import FormEntry, FormEntryValue, Organization
 
-from . import directory, users
+from . import content_i18n, directory, users
 from .create import USER_FORM_ID
 from .directory import require
 from .exports import delimiter, safe_cell
+from .i18n import N_
+from .i18n.current import tr
 from .problems import Problem
 from .views import Pagination
 
@@ -77,7 +79,7 @@ class UserExport(UserView):
         response["Cache-Control"] = "private, no-store"
         response.write("﻿")
         writer = csv.writer(response, delimiter=delimiter(request))
-        writer.writerow([safe_cell(c) for c in ["Name", "Organization", "Email", *[f.label for f in extra]]])
+        writer.writerow([safe_cell(c) for c in [tr("Name"), tr(N_("Organization")), tr("Email"), *[content_i18n.phrase("field.label", f.pk, f.label) for f in extra]]])
         for row, user in zip(users.rows(staff, found), found, strict=True):
             cells = [row["name"], row["organization"], row["email"], *[answers.get((user.pk, f.pk)) or "" for f in extra]]
             writer.writerow([safe_cell(c) for c in cells])

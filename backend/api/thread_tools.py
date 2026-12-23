@@ -11,7 +11,7 @@ from rest_framework.views import APIView
 
 from osticket.models import Attachment, Department, Draft, Staff, Team, ThreadEntry, ThreadReferral
 
-from . import actions, entries, files, richtext
+from . import actions, content_i18n, entries, files, richtext
 from . import permissions as perm
 from .clientip import client_ip
 from .mail import notices
@@ -27,7 +27,7 @@ TEAM_ACTIVE = 0x1
 def _name(target) -> str:
     if isinstance(target, Staff):
         return " ".join(filter(None, [target.firstname, target.lastname])) or target.username
-    return target.name
+    return content_i18n.dept_name(target) if isinstance(target, Department) else target.name
 
 
 def _referrable(ticket) -> dict[str, list]:

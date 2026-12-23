@@ -16,6 +16,8 @@ from .admin_common import AdminView, BulkInput, each, full_name, validated
 from .auth import fingerprint
 from .directory import invalid
 from .exports import delimiter, safe_cell, stamp
+from .i18n import N_
+from .i18n.current import tr
 from .lookups import Departments
 from .problems import Problem
 
@@ -199,11 +201,11 @@ class DepartmentExport(AdminView):
         roles = dict(Role.objects.values_list("pk", "name"))
         extended = dict(StaffDeptAccess.objects.filter(dept_id=dept.pk).values_list("staff_id", "role_id"))
         agents_in = Staff.objects.filter(pk__in=[*extended, *Staff.objects.filter(dept_id=dept.pk).values_list("pk", flat=True)])
-        rows = [["Name", "Username", "Access Type", "Access Role"]]
+        rows = [[tr(N_("Name")), tr(N_("Username")), tr(N_("Access Type")), tr(N_("Access Role"))]]
         for a in agents_in.order_by("firstname", "lastname", "pk"):
             primary = a.dept_id == dept.pk
             role = a.role_id if primary else extended[a.pk]
-            rows.append([full_name(a), a.username, "Primary" if primary else "Extended", roles.get(role, "")])
+            rows.append([full_name(a), a.username, tr("Primary") if primary else tr("Extended"), roles.get(role, "")])
         return _csv(request, f"Department-{dept.pk}.csv", rows)
 
 
@@ -341,9 +343,9 @@ class AgentExport(AdminView):
         for staff_id, dept_id, role_id in StaffDeptAccess.objects.values_list("staff_id", "dept_id", "role_id"):
             access.setdefault(staff_id, {})[dept_id] = role_id
         columns = sorted(names, key=lambda i: names[i].lower())
-        rows = [["Name", "Username", "Status", "Permissions", "Primary Department", *(names[i] for i in columns)]]
+        rows = [[tr("Name"), tr("Username"), tr("Status"), tr("Permissions"), tr(N_("Primary Department")), *(names[i] for i in columns)]]
         for a in Staff.objects.order_by("firstname", "lastname", "pk"):
             held = {**access.get(a.pk, {}), a.dept_id: a.role_id}
-            rows.append([full_name(a), a.username, agents.status_of(a).title(), ",".join(agents.held(a)),
+            rows.append([full_name(a), a.username, tr(agents.status_of(a).title()), ",".join(agents.held(a)),
                          names.get(a.dept_id, ""), *(roles.get(held.get(i), "") for i in columns)])
         return _csv(request, "Agents.csv", rows)

@@ -1,7 +1,7 @@
 """The language of the request being answered: what the server's own messages are written in."""
 
 import logging
-from contextvars import ContextVar
+from contextvars import ContextVar, copy_context
 
 from django.utils import translation
 
@@ -37,6 +37,12 @@ class LanguageMiddleware:
         finally:
             translation.deactivate()
             _state.reset(token)
+
+
+def keep(items):
+    """A streamed response is written after the request has ended: its rows are still made in the request's language."""
+    context, rows, end = copy_context(), iter(items), object()
+    return iter(lambda: context.run(next, rows, end), end)
 
 
 def tr(text: str) -> str:

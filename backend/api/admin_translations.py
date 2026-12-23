@@ -1,4 +1,4 @@
-"""The Translations section of the help topic, form, list and page screens (CustomDataTranslation)."""
+"""The Translations section of the department, help topic, form, list and page screens (CustomDataTranslation)."""
 
 from django.db import transaction
 from django.utils import timezone
@@ -6,7 +6,17 @@ from django.utils.html import strip_tags
 from rest_framework import serializers
 from rest_framework.response import Response
 
-from osticket.models import Content, Form, FormField, HelpTopic, List, ListItem, TicketStatus, Translation
+from osticket.models import (
+    Content,
+    Department,
+    Form,
+    FormField,
+    HelpTopic,
+    List,
+    ListItem,
+    TicketStatus,
+    Translation,
+)
 
 from . import kb_files, richtext
 from .admin_common import AdminView, validated
@@ -32,6 +42,9 @@ def items(kind: str, pk: int) -> list[dict]:
     if kind == "help-topic":
         topic = _find(HelpTopic, pk)
         return [_item("topic.name", topic.pk, "Name", topic.topic)]
+    if kind == "department":
+        dept = _find(Department, pk)
+        return [_item("dept.name", dept.pk, "Name", dept.name)]
     if kind == "form":
         form = _find(Form, pk)
         out = [_item("form.title", form.pk, "Title", form.title or "")]

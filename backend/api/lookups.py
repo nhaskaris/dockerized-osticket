@@ -7,7 +7,7 @@ from rest_framework.views import APIView
 
 from osticket.models import Department, Staff, StaffDeptAccess, User
 
-from . import actions, create
+from . import actions, content_i18n, create
 from .i18n.current import say
 from .phone import format_phone
 from .problems import Problem
@@ -22,7 +22,7 @@ class Departments(APIView):
     """The departments a ticket can be transferred to (Dept::getDepartments(activeonly))."""
 
     def get(self, request):
-        return Response({"results": [{"id": d.pk, "name": d.name} for d in active_departments()]})
+        return Response({"results": [{"id": d.pk, "name": content_i18n.dept_name(d)} for d in active_departments()]})
 
 
 def searchable(text: str) -> str:
@@ -87,9 +87,9 @@ class AgentDirectory(APIView):
         page = paginator.paginate_queryset(agents.order_by(*[prefix + c for c in columns], "staff_id"), request, view=self)
         response = paginator.get_paginated_response([
             {"id": a.pk, "name": " ".join(filter(None, [a.firstname, a.lastname])) or a.username,
-             "department": a.dept.name if a.dept else "", "email": a.email or "", "phone": format_phone(a.phone),
+             "department": content_i18n.dept_name(a.dept) if a.dept else "", "email": a.email or "", "phone": format_phone(a.phone),
              "ext": a.phone_ext or "", "mobile": format_phone(a.mobile)} for a in page])
         visible = set(department_ids(staff))
         see_all = create._staff_perm(staff, "visibility.departments") or not visible
-        response.data["departments"] = [{"id": d.pk, "name": d.name} for d in active_departments() if see_all or d.pk in visible]
+        response.data["departments"] = [{"id": d.pk, "name": content_i18n.dept_name(d)} for d in active_departments() if see_all or d.pk in visible]
         return response

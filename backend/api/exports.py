@@ -36,10 +36,11 @@ from osticket.models import (
     Ticket,
 )
 
-from . import fields, files, queues, richtext
+from . import content_i18n, fields, files, queues, richtext
 from .actions import FLAG_COMBINE, FLAG_LINKED, FLAG_SEPARATE
 from .entries import shown
-from .i18n.current import say
+from .i18n import N_
+from .i18n.current import keep, say, tr
 from .mail.text import html_to_text
 from .permissions import ticket_permissions
 from .views import list_queryset, priorities
@@ -50,7 +51,10 @@ PAPERS = {"Letter": "Letter", "Legal": "Legal", "A4": "A4", "A3": "A3"}
 SEMICOLON_LANGUAGES = {"bg", "cs", "da", "de", "el", "es", "et", "fi", "fr", "hr", "hu", "id", "it", "lt", "lv", "nb", "nl",
                        "no", "pl", "pt", "ro", "ru", "sk", "sl", "sr", "sv", "tr", "uk", "vi"}
 FORMULA = re.compile(r"\A(?:[\x00-\x20]*[=+\-@]|[\t\r\n])")
-NAMES = {"M": "Message", "R": "Response", "N": "Note"}
+NAMES = {"M": N_("Message"), "R": N_("Response"), "N": N_("Note")}
+EVENTS = (N_("created"), N_("closed"), N_("reopened"), N_("assigned"), N_("released"), N_("transferred"), N_("referred"),
+          N_("edited"), N_("overdue"), N_("merged"), N_("linked"), N_("unlinked"), N_("collab"), N_("deleted"), N_("viewed"),
+          N_("resent"), N_("login"), N_("logout"), N_("message"), N_("note"))
 HEADER_COLOURS = {"M": (195, 217, 255), "R": (255, 224, 179), "N": (255, 255, 224)}
 
 
@@ -89,14 +93,14 @@ def delimiter(request) -> str:
 # ---- CSV of a ticket list -------------------------------------------------------------------------------------
 
 # the export fields of osTicket (path in the queue's export list -> heading), in the order of the standard export
-FIELDS = [("number", "Ticket Number"), ("first_message", "First Message"), ("created", "Date Created"),
-          ("cdata__subject", "Subject"), ("user__name", "From"), ("user__emails__address", "From Email"),
-          ("cdata__priority", "Priority"), ("dept_id", "Department"), ("topic_id", "Help Topic"), ("source", "Source"),
-          ("status__id", "Current Status"), ("lastupdate", "Last Updated"), ("est_duedate", "SLA Due Date"),
-          ("duedate", "Due Date"), ("closed", "Closed Date"), ("isoverdue", "Overdue"), ("merged", "Merged"),
-          ("linked", "Linked"), ("isanswered", "Answered"), ("staff_id", "Agent Assigned"), ("team_id", "Team Assigned"),
-          ("thread_count", "Thread Count"), ("reopen_count", "Reopen Count"), ("attachment_count", "Attachment Count"),
-          ("task_count", "Task Count")]
+FIELDS = [("number", N_("Ticket Number")), ("first_message", N_("First Message")), ("created", N_("Date Created")),
+          ("cdata__subject", N_("Subject")), ("user__name", N_("From")), ("user__emails__address", N_("From Email")),
+          ("cdata__priority", N_("Priority")), ("dept_id", N_("Department")), ("topic_id", N_("Help Topic")), ("source", N_("Source")),
+          ("status__id", N_("Current Status")), ("lastupdate", N_("Last Updated")), ("est_duedate", N_("SLA Due Date")),
+          ("duedate", N_("Due Date")), ("closed", N_("Closed Date")), ("isoverdue", N_("Overdue")), ("merged", N_("Merged")),
+          ("linked", N_("Linked")), ("isanswered", N_("Answered")), ("staff_id", N_("Agent Assigned")), ("team_id", N_("Team Assigned")),
+          ("thread_count", N_("Thread Count")), ("reopen_count", N_("Reopen Count")), ("attachment_count", N_("Attachment Count")),
+          ("task_count", N_("Task Count"))]
 HEADERS = [heading for _, heading in FIELDS]
 
 
@@ -125,7 +129,7 @@ def counts(tickets: list[Ticket]) -> dict[str, dict[int, int | str]]:
 
 
 def yes(value) -> str:
-    return "Yes" if value else "No"
+    return tr("Yes") if value else tr("No")
 
 
 def custom_values(tickets: list[Ticket], paths: list[str]) -> dict[str, dict[int, str]]:
@@ -176,9 +180,9 @@ def csv_rows(tickets: list[Ticket], staff: Staff, paths: list[str] | None = None
             "number": t.number or "", "first_message": extra["first"].get(t.pk, ""), "created": stamp(t.created, staff, True),
             "cdata__subject": (cdata.subject if cdata else "") or "", "user__name": user.name if user else "",
             "user__emails__address": user.default_email.address if user and user.default_email else "",
-            "cdata__priority": priority.priority_desc if priority else "", "dept_id": t.dept.name if t.dept else "",
-            "topic_id": t.topic.topic if t.topic else "", "source": t.source or "",
-            "status__id": t.status.name if t.status else "", "lastupdate": stamp(t.lastupdate, staff, True),
+            "cdata__priority": priority.priority_desc if priority else "", "dept_id": content_i18n.dept_name(t.dept) if t.dept else "",
+            "topic_id": content_i18n.topic_name(t.topic) if t.topic else "", "source": tr(t.source or ""),
+            "status__id": content_i18n.status_name(t.status) if t.status else "", "lastupdate": stamp(t.lastupdate, staff, True),
             "est_duedate": stamp(t.est_duedate, staff, True), "duedate": stamp(t.duedate, staff, True),
             "closed": stamp(t.closed, staff, True), "isoverdue": yes(t.isoverdue),
             "merged": yes(t.flags & (FLAG_COMBINE | FLAG_SEPARATE)), "linked": yes(t.flags & FLAG_LINKED),
@@ -202,7 +206,7 @@ def csv_stream(qs, staff: Staff, sep: str, columns: list[tuple[str, str]] | None
     columns = columns or FIELDS
     paths = [path for path, _ in columns]
     writer = csv.writer(Echo(), delimiter=sep, quoting=csv.QUOTE_MINIMAL)
-    yield "\ufeff" + writer.writerow([safe_cell(heading) for _, heading in columns])
+    yield "\ufeff" + writer.writerow([safe_cell(tr(heading)) for _, heading in columns])
     batch: list[Ticket] = []
     for ticket in qs.iterator(chunk_size=CHUNK):
         batch.append(ticket)
@@ -221,7 +225,7 @@ class TicketExport(APIView):
         staff = request.user.staff
         qs = list_queryset(staff, request.query_params)
         columns = queues.export_columns(staff, int(request.query_params["queue"])) if request.query_params.get("queue", "").isdigit() else None
-        response = StreamingHttpResponse(csv_stream(qs, staff, delimiter(request), columns), content_type="text/csv; charset=utf-8")
+        response = StreamingHttpResponse(keep(csv_stream(qs, staff, delimiter(request), columns)), content_type="text/csv; charset=utf-8")
         response["Content-Disposition"] = f'attachment; filename="Tickets-{datetime.now(UTC):%Y%m%d}.csv"'
         response["X-Content-Type-Options"] = "nosniff"
         response["Cache-Control"] = "private, no-store"
@@ -264,7 +268,7 @@ class TicketPDF(FPDF):
         self.unicode = self._load_fonts()
         self.set_auto_page_break(auto=True, margin=22)
         self.set_margins(15, 28, 15)
-        self.set_title(f"Ticket #{ticket.number}")
+        self.set_title(say("Ticket #%s", ticket.number))
         self.set_creator("osTicket")
         self.add_page()
 
@@ -303,13 +307,16 @@ class TicketPDF(FPDF):
         self.line(15, self.get_y(), self.w - 15, self.get_y())
         self.font("", 8)
         self.cell(0, 8, self.text_of(self.footer_text), align="L")
-        self.cell(0, 8, f"Page {self.page_no()}", align="R")
+        self.cell(0, 8, self.text_of(say("Page %s", self.page_no())), align="R")
 
     def heading(self, text: str, size: int = 14) -> None:
         self.font("B", size)
         self.multi_cell(0, 7, self.text_of(text), new_x="LMARGIN", new_y="NEXT")
 
     def pairs(self, rows: list[tuple[str, str, str, str]]) -> None:
+        self.font("B", 9)
+        labels = [self.get_string_width(self.text_of(row[i])) + 4 for row in rows for i in (0, 2)]
+        width = min(45, max(26, *labels))  # a translated label is often longer than the English one
         for a, av, b, bv in rows:
             y = self.get_y()
             half = (self.w - 30) / 2
@@ -318,9 +325,9 @@ class TicketPDF(FPDF):
                 left = 15 + index * half
                 self.set_xy(left, y)
                 self.font("B", 9)
-                self.cell(26, 6, self.text_of(label), fill=True)
+                self.cell(width, 6, self.text_of(label), fill=True)
                 self.font("", 9)
-                self.cell(half - 26, 6, self.text_of(value)[:60])
+                self.cell(half - width, 6, self.text_of(value)[:60])
             self.set_y(y + 6.5)
 
     def rich(self, html: str, size: int = 10) -> None:
@@ -353,6 +360,8 @@ def thread_entries(thread: Thread | None, with_notes: bool):
 RICH_STYLES = {"a": FontFace(color=(0, 0, 200), emphasis="UNDERLINE")}
 DRAWABLE = {"image/png", "image/jpeg", "image/gif"}
 IMG_TAG = re.compile(r"<img\b[^>]*>", re.I)
+# fpdf2 reads any other link as a place inside the document and refuses to write the file
+LOCAL_HREF = re.compile(r"""\shref\s*=\s*(["'])(?!(?:https?|mailto|tel):).*?\1""", re.I | re.S)
 IMG_SRC = re.compile(r"""\ssrc\s*=\s*(["'])(.*?)\1""", re.I | re.S)
 MAX_IMAGE_PX = 380
 
@@ -382,7 +391,7 @@ def printable_body(body: str, attachment_type: str, object_id: int) -> str:
             return ""
         return f'<img src="data:{file.type};base64,{base64.b64encode(data).decode()}" width="{min(width, MAX_IMAGE_PX)}">'
 
-    return IMG_TAG.sub(picture, richtext.clean(body))
+    return LOCAL_HREF.sub("", IMG_TAG.sub(picture, richtext.clean(body)))
 
 
 def body_text(entry: ThreadEntry) -> str:
@@ -402,7 +411,7 @@ def draw_thread(pdf: TicketPDF, thread: Thread | None, staff: Staff | None, with
     def event_line(event: ThreadEvent) -> None:
         who = event.username or agent_name(event.staff)
         pdf.set_text_color(100, 100, 100)
-        pdf.paragraph(f"{stamp(event.timestamp, staff)}  {event.event.name if event.event else ''}  {who}".strip(), 8)
+        pdf.paragraph(f"{stamp(event.timestamp, staff)}  {tr(event.event.name) if event.event else ''}  {who}".strip(), 8)
         pdf.set_text_color(0, 0, 0)
 
     queue = list(events)
@@ -414,8 +423,8 @@ def draw_thread(pdf: TicketPDF, thread: Thread | None, staff: Staff | None, with
         pdf.font("B", 9)
         poster = (agent_name(entry.staff) if entry.staff else entry.user.name if entry.user else entry.poster) or entry.poster
         if hide_staff and entry.staff_id:
-            poster = "Staff"
-        pdf.multi_cell(0, 6, pdf.text_of(f"{stamp(entry.created, staff)}   {NAMES.get(entry.type, '')}   {poster}   {entry.title or ''}"[:200]),
+            poster = tr("Staff")
+        pdf.multi_cell(0, 6, pdf.text_of(f"{stamp(entry.created, staff)}   {tr(NAMES.get(entry.type, ''))}   {poster}   {entry.title or ''}"[:200]),
                        fill=True, new_x="LMARGIN", new_y="NEXT")
         if entry.format == "html":
             pdf.rich(printable_html(entry), 10)
@@ -431,7 +440,7 @@ def draw_thread(pdf: TicketPDF, thread: Thread | None, staff: Staff | None, with
 
 
 def ticket_pdf(ticket: Ticket, staff: Staff, paper: str, with_notes: bool, with_events: bool) -> bytes:
-    footer = f"Ticket #{ticket.number} printed by {staff.username} on {now_text(staff)}"
+    footer = say("Ticket #%s printed by %s on %s", ticket.number, staff.username, now_text(staff))
     pdf = TicketPDF(ticket, staff, paper, footer)
     cdata = getattr(ticket, "cdata", None)
     user = ticket.user
@@ -440,22 +449,22 @@ def ticket_pdf(ticket: Ticket, staff: Staff, paper: str, with_notes: bool, with_
         priority = prio.get(int(cdata.priority)).priority_desc if cdata and cdata.priority else ""
     except (ValueError, AttributeError):
         priority = ""
-    pdf.heading(f"Ticket #{ticket.number}", 16)
+    pdf.heading(say("Ticket #%s", ticket.number), 16)
     pdf.pairs([
-        ("Status", ticket.status.name if ticket.status else "", "Name", user.name if user else ""),
-        ("Priority", priority, "Email", user.default_email.address if user and user.default_email else ""),
-        ("Department", ticket.dept.name if ticket.dept else "", "Source", ticket.source or ""),
-        ("Created", stamp(ticket.created, staff), "Help Topic", ticket.topic.topic if ticket.topic else ""),
-        ("Assigned To", agent_name(ticket.staff) if ticket.staff else (ticket.team.name if ticket.team else ""),
-         "SLA Plan", ticket.sla.name if ticket.sla else ""),
-        ("Due Date", stamp(ticket.est_duedate, staff), "Last Update", stamp(ticket.lastupdate, staff)),
+        (tr("Status"), content_i18n.status_name(ticket.status) if ticket.status else "", tr("Name"), user.name if user else ""),
+        (tr("Priority"), priority, tr("Email"), user.default_email.address if user and user.default_email else ""),
+        (tr("Department"), content_i18n.dept_name(ticket.dept) if ticket.dept else "", tr("Source"), tr(ticket.source or "")),
+        (tr("Created"), stamp(ticket.created, staff), tr("Help Topic"), content_i18n.topic_name(ticket.topic) if ticket.topic else ""),
+        (tr("Assigned To"), agent_name(ticket.staff) if ticket.staff else (ticket.team.name if ticket.team else ""),
+         tr("SLA Plan"), ticket.sla.name if ticket.sla else ""),
+        (tr("Due Date"), stamp(ticket.est_duedate, staff), tr("Last Update"), stamp(ticket.lastupdate, staff)),
     ])
     for form in fields.listing(ticket, staff, ticket_permissions(staff, ticket))["forms"]:
         pdf.ln(3)
         pdf.heading(form["title"], 11)
         for item in form["fields"]:
             if item["display"] not in ("", None):
-                pdf.pairs([(item["label"][:14], str(item["display"]), "", "")])
+                pdf.pairs([(item["label"][:24], str(item["display"]), "", "")])
     pdf.ln(4)
     pdf.heading((cdata.subject if cdata else "") or "", 13)
     draw_thread(pdf, Thread.objects.filter(object_id=ticket.pk, object_type__in=("T", "C")).first(), staff, with_notes, with_events)
@@ -465,19 +474,19 @@ def ticket_pdf(ticket: Ticket, staff: Staff, paper: str, with_notes: bool, with_
 def requester_pdf(ticket: Ticket, paper: str, department: str, sections: list[tuple[str, list[tuple[str, str]]]],
                   *, hide_staff: bool) -> bytes:
     """What the requester may print: no internal notes, assignment, priority or service plan."""
-    pdf = TicketPDF(ticket, None, paper, f"Ticket #{ticket.number} printed on {now_text()}")
+    pdf = TicketPDF(ticket, None, paper, say("Ticket #%s printed on %s", ticket.number, now_text()))
     cdata, user = getattr(ticket, "cdata", None), ticket.user
-    pdf.heading(f"Ticket #{ticket.number}", 16)
+    pdf.heading(say("Ticket #%s", ticket.number), 16)
     pdf.pairs([
-        ("Status", ticket.status.name if ticket.status else "", "Name", user.name if user else ""),
-        ("Department", department, "Email", user.default_email.address if user and user.default_email else ""),
-        ("Created", stamp(ticket.created), "Help Topic", ticket.topic.topic if ticket.topic else ""),
+        (tr("Status"), content_i18n.status_name(ticket.status) if ticket.status else "", tr("Name"), user.name if user else ""),
+        (tr("Department"), department, tr("Email"), user.default_email.address if user and user.default_email else ""),
+        (tr("Created"), stamp(ticket.created), tr("Help Topic"), content_i18n.topic_name(ticket.topic) if ticket.topic else ""),
     ])
     for title, rows in sections:
         pdf.ln(3)
         pdf.heading(title, 11)
         for label, value in rows:
-            pdf.pairs([(label[:14], value, "", "")])
+            pdf.pairs([(label[:24], value, "", "")])
     pdf.ln(4)
     pdf.heading((cdata.subject if cdata else "") or "", 13)
     draw_thread(pdf, Thread.objects.filter(object_id=ticket.pk, object_type__in=("T", "C")).first(), None, False, False,
@@ -562,11 +571,11 @@ def form_uploads(object_type: str, object_id: int) -> list[Attachment]:
 
 def task_pdf(task: Task, staff: Staff, paper: str, with_notes: bool) -> bytes:
     title = TaskCdata.objects.filter(task=task).values_list("title", flat=True).first() or ""
-    pdf = TicketPDF(task, staff, paper, f"Task #{task.number} printed by {staff.username} on {now_text(staff)}")
-    pdf.heading(f"Task #{task.number}", 16)
-    pdf.pairs([("Status", "Open" if task.flags & 1 else "Closed", "Department", task.dept.name if task.dept else ""),
-               ("Created", stamp(task.created, staff), "Due Date", stamp(task.duedate, staff)),
-               ("Assigned To", agent_name(task.staff) if task.staff else (task.team.name if task.team else ""), "", "")])
+    pdf = TicketPDF(task, staff, paper, say("Task #%s printed by %s on %s", task.number, staff.username, now_text(staff)))
+    pdf.heading(say("Task #%s", task.number), 16)
+    pdf.pairs([(tr("Status"), tr("Open") if task.flags & 1 else tr("Closed"), tr("Department"), content_i18n.dept_name(task.dept) if task.dept else ""),
+               (tr("Created"), stamp(task.created, staff), tr("Due Date"), stamp(task.duedate, staff)),
+               (tr("Assigned To"), agent_name(task.staff) if task.staff else (task.team.name if task.team else ""), "", "")])
     pdf.ln(4)
     pdf.heading(title, 13)
     draw_thread(pdf, Thread.objects.filter(object_id=task.pk, object_type="A").first(), staff, with_notes, False)

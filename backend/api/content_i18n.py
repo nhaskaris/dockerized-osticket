@@ -43,6 +43,10 @@ def topic_name(topic) -> str:
     return phrase("topic.name", topic.pk, topic.topic)
 
 
+def dept_name(dept) -> str:
+    return phrase("dept.name", dept.pk, dept.name)
+
+
 def form_title(form) -> str:
     return phrase("form.title", form.pk, form.title)
 

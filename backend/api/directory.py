@@ -199,7 +199,7 @@ def tickets_of(staff, **filters) -> list[dict]:
         cdata = getattr(t, "cdata", None)
         out.append({"id": t.pk, "number": t.number, "subject": (cdata.subject if cdata else "") or "",
                     "status": content_i18n.status_name(t.status) if t.status else "", "state": t.status.state if t.status else "",
-                    "department": t.dept.name if t.dept else "", "user": t.user.name if t.user else "",
+                    "department": content_i18n.dept_name(t.dept) if t.dept else "", "user": t.user.name if t.user else "",
                     "created": stamp(t.created, staff), "updated": stamp(t.lastupdate or t.updated, staff)})
     return out
 

@@ -28,8 +28,10 @@ from osticket.models import (
     Ticket,
 )
 
-from . import create
+from . import content_i18n, create
 from .exports import agent_name, delimiter, download, safe_cell
+from .i18n import N_
+from .i18n.current import tr
 from .problems import Problem
 from .queues import help_desk_zone
 from .visibility import department_ids
@@ -37,7 +39,7 @@ from .visibility import department_ids
 PERIODS = {"now": "Up to today", "+7 days": "One Week", "+14 days": "Two Weeks", "+1 month": "One Month", "+3 months": "One Quarter"}
 RANGES = (7, 30, 90)
 GROUPS = {"dept": "Department", "topic": "Topics", "staff": "Agent"}
-HEADERS = ["Opened", "Assigned", "Overdue", "Closed", "Reopened", "Deleted", "Service Time", "Response Time"]
+HEADERS = [N_("Opened"), N_("Assigned"), N_("Overdue"), N_("Closed"), N_("Reopened"), N_("Deleted"), N_("Service Time"), N_("Response Time")]
 KPIS = (("created", "Created"), ("closed", "Closed"), ("overdue", "Overdue"), ("reopened", "Reopened"))
 DEPT_ACTIVE, DEPT_ARCHIVED, TOPIC_ACTIVE, TOPIC_ARCHIVED = 0x4, 0x8, 0x1, 0x2
 
@@ -103,7 +105,7 @@ class Report:
     def table(self, group: str) -> dict:
         if group not in GROUPS:
             raise Problem(404, "not-found", "Unknown group")
-        label = {"dept": "Department", "topic": "Help Topic", "staff": "Agent"}[group]
+        label = {"dept": N_("Department"), "topic": N_("Help Topic"), "staff": N_("Agent")}[group]
         columns = [label, *HEADERS]
         base = self.events().filter(thread_type="T")
         key = {"dept": "dept_id", "topic": "topic_id", "staff": "staff_id"}[group]
@@ -133,10 +135,10 @@ class Report:
     def _label(self, group: str, pk: int) -> str:
         if group == "dept":
             d = Department.objects.filter(pk=pk).first()
-            return f"{d.name}{_status_suffix(d.flags, DEPT_ACTIVE, DEPT_ARCHIVED)}" if d else str(pk)
+            return f"{content_i18n.dept_name(d)}{_status_suffix(d.flags, DEPT_ACTIVE, DEPT_ARCHIVED)}" if d else str(pk)
         if group == "topic":
             t = HelpTopic.objects.filter(pk=pk).first()
-            return f"{t.topic}{_status_suffix(t.flags or 0, TOPIC_ACTIVE, TOPIC_ARCHIVED)}" if t else str(pk)
+            return f"{content_i18n.topic_name(t)}{_status_suffix(t.flags or 0, TOPIC_ACTIVE, TOPIC_ARCHIVED)}" if t else str(pk)
         s = Staff.objects.filter(pk=pk).first()
         return agent_name(s) if s else str(pk)
 
@@ -260,7 +262,7 @@ class DashboardExport(APIView):
         data = report_of(request).table(group)
         buffer = io.StringIO()
         writer = csv.writer(buffer, delimiter=delimiter(request))
-        writer.writerow([safe_cell(c) for c in data["columns"]])
+        writer.writerow([safe_cell(tr(c)) for c in data["columns"]])
         for row in data["data"]:
             writer.writerow([safe_cell(c) for c in row])
         stamp = timezone.now().strftime("%Y%m%d")

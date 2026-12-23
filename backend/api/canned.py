@@ -8,7 +8,7 @@ from django.utils.html import escape, strip_tags
 
 from osticket.models import Attachment, CannedResponse, Department, FilterAction, StaffDeptAccess
 
-from . import actions, kb_files, richtext
+from . import actions, content_i18n, kb_files, richtext
 from .directory import invalid
 from .exports import stamp
 from .i18n.current import say
@@ -59,7 +59,7 @@ def rows(staff, ordering: str) -> list[dict]:
         raise Problem(422, "invalid", say('ordering must be one of %s', ', '.join(SORTS)))
     mine = managed_departments(staff)
     found = [c for c in CannedResponse.objects.all() if not c.dept_id or c.dept_id in mine]
-    names = dict(Department.objects.values_list("pk", "name"))
+    names = {d.pk: content_i18n.dept_name(d) for d in Department.objects.all()}
     counts: dict[int, int] = {}
     for owner in Attachment.objects.filter(type="C", inline=0).values_list("object_id", flat=True):
         counts[owner] = counts.get(owner, 0) + 1
@@ -78,7 +78,7 @@ def _as_html(text: str) -> str:
 
 def form(staff, pk: int | None) -> dict:
     mine = managed_departments(staff)
-    out: dict = {"departments": [{"id": d.pk, "name": d.name} for d in Department.objects.filter(pk__in=mine).order_by("name")],
+    out: dict = {"departments": [{"id": d.pk, "name": content_i18n.dept_name(d)} for d in Department.objects.filter(pk__in=mine).order_by("name")],
                  "values": None}
     if pk:
         canned = find(staff, pk)

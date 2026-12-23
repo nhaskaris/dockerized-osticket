@@ -23,10 +23,11 @@ from osticket.models import (
     TicketCdata,
 )
 
-from . import exports, files, from_entry, tasks
+from . import content_i18n, exports, files, from_entry, tasks
 from .clientip import client_ip
 from .entries import shown
-from .i18n.current import say
+from .i18n import N_
+from .i18n.current import say, tr
 from .problems import Problem
 from .thread_tools import EditInput, edit_source, rewrite
 from .ticket_views import MAX_BULK, AssigneeField, visible_ticket
@@ -92,7 +93,7 @@ def row_payload(t: Task, numbers: dict[int, str]) -> dict:
         "title": (cdata.title if cdata else "") or "",
         "open": tasks.is_open(t),
         "overdue": bool(t.flags & tasks.OVERDUE),
-        "department": {"id": t.dept_id, "name": t.dept.name} if t.dept else None,
+        "department": {"id": t.dept_id, "name": content_i18n.dept_name(t.dept)} if t.dept else None,
         "assignee": tasks.assignee_name(t),
         "ticket": {"id": t.object_id, "number": numbers[t.object_id]} if t.object_type == "T" and t.object_id in numbers else None,
         "created": t.created,
@@ -213,12 +214,11 @@ class TaskExport(APIView):
         subjects = dict(TicketCdata.objects.filter(ticket_id__in=list(numbers)).values_list("ticket_id", "subject"))
         out = io.StringIO()
         writer = csv.writer(out, delimiter=exports.delimiter(request))
-        writer.writerow(["Task Number", "Title", "Department", "Status", "Assignee", "Ticket Number", "Ticket Subject",
-                         "Date Created", "Due Date", "Closed Date"])
+        writer.writerow([tr(h) for h in (N_("Task Number"), N_("Title"), N_("Department"), N_("Status"), N_("Assignee"), N_("Ticket Number"), N_("Ticket Subject"), N_("Date Created"), N_("Due Date"), N_("Closed Date"))])
         for t in rows:
             cdata = getattr(t, "cdata", None)
             writer.writerow([exports.safe_cell(v) for v in (
-                t.number, cdata.title if cdata else "", t.dept.name if t.dept else "", "Open" if tasks.is_open(t) else "Closed",
+                t.number, cdata.title if cdata else "", content_i18n.dept_name(t.dept) if t.dept else "", tr("Open") if tasks.is_open(t) else tr("Closed"),
                 tasks.assignee_name(t), numbers.get(t.object_id, "") if t.object_type == "T" else "",
                 subjects.get(t.object_id, "") if t.object_type == "T" else "",
                 exports.stamp(t.created, staff), exports.stamp(t.duedate, staff), exports.stamp(t.closed, staff))])

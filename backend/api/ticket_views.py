@@ -515,7 +515,7 @@ class CreateOptions(APIView):
             "topics": topics,
             "priorities": [{"id": p.pk, "name": p.priority_desc} for p in TicketPriority.objects.order_by("priority_urgency")],
             "sources": [{"key": k, "name": n} for k, n in Ticket.SOURCES],
-            "departments": [{"id": d.pk, "name": d.name} for d in Department.objects.order_by("name") if not d.flags & actions.DEPT_ARCHIVED],
+            "departments": [{"id": d.pk, "name": content_i18n.dept_name(d)} for d in Department.objects.order_by("name") if not d.flags & actions.DEPT_ARCHIVED],
             "defaults": {"topic": int(actions.core_config("default_topic_id", 0) or 0) or None,
                          "priority": int(actions.core_config("default_priority_id", 2) or 2), "source": "Phone"},
             "rich_text": actions.core_flag("enable_richtext", True),
