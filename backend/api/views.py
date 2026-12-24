@@ -505,7 +505,7 @@ def screen_extras(e: ThreadEntry, payload: dict) -> dict:
     body = payload["body"] or ""
     if e.format != "html":
         body = f'<div style="white-space:pre-wrap">{body}</div>'  # text bodies are stored escaped
-    return payload | {"html": richtext.clean(body), "avatar": _picture(e), "edited": bool(e.flags & 0x2)}
+    return payload | {"html": richtext.show(body), "avatar": _picture(e), "edited": bool(e.flags & 0x2)}
 
 
 def screen_entry(e: ThreadEntry, attachments: list[dict], ticket_id: int) -> dict:

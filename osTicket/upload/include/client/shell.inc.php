@@ -27,7 +27,7 @@ function client_app_shell($vars = array()) {
     header(
         "Content-Security-Policy: " .
         "frame-ancestors " . $cfg->getAllowIframes() . "; " .
-        "img-src 'self' data: https://www.gravatar.com http://www.gravatar.com; " .
+        "img-src 'self' data: https://www.gravatar.com http://www.gravatar.com" . ($cfg->allowExternalImages() ? ' https: http:' : '') . "; " .
         "script-src 'self' https://www.google.com https://www.gstatic.com https://www.recaptcha.net https://challenges.cloudflare.com 'unsafe-inline'; " .
         "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; " .
         "font-src 'self' data: https://fonts.gstatic.com; " .

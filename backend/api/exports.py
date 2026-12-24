@@ -58,26 +58,35 @@ EVENTS = (N_("created"), N_("closed"), N_("reopened"), N_("assigned"), N_("relea
 HEADER_COLOURS = {"M": (195, 217, 255), "R": (255, 224, 179), "N": (255, 255, 224)}
 
 
-def stamp(value, staff: Staff | None = None, seconds: bool = False) -> str:
-    """A date as text, in the agent's time zone when they chose one (the database holds UTC)."""
-    if value is None:
-        return ""
+def _local(value, staff: Staff | None):
+    """The database holds UTC; agents who chose a time zone see that one."""
     if value.tzinfo is None:
         value = value.replace(tzinfo=UTC)
     if staff is not None and staff.timezone:
         try:
-            value = value.astimezone(ZoneInfo(staff.timezone))
+            return value.astimezone(ZoneInfo(staff.timezone))
         except (KeyError, ValueError):
             pass
+    return value
+
+
+def stamp(value, staff: Staff | None = None, seconds: bool = False, plain: bool = False) -> str:
+    """A date as text. `seconds` and `plain` (spreadsheets, logs) ignore the custom format of the help desk."""
+    if value is None:
+        return ""
+    value = _local(value, staff)
+    if not (seconds or plain) and formats.chosen().get("datetime"):
+        request = (current.state() or {}).get("request")
+        if text := formats.custom(value, "datetime", formats.locale_of(request)):
+            return text
     return value.strftime("%Y-%m-%d %H:%M:%S" if seconds else "%Y-%m-%d %H:%M")
 
 
 def printed(value, staff: Staff | None = None) -> str:
-    """A date in a printout: in the agent's time zone, written the way the reader writes dates (spreadsheets keep stamp())."""
+    """A date in a printout: written the way the reader writes dates (spreadsheets keep stamp())."""
     if value is None:
         return ""
-    moment = datetime.strptime(stamp(value, staff), "%Y-%m-%d %H:%M")
-    return formats.date_time((current.state() or {}).get("request"), moment)
+    return formats.date_time((current.state() or {}).get("request"), _local(value, staff).replace(second=0, microsecond=0))
 
 
 def now_text(staff: Staff | None = None) -> str:

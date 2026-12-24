@@ -9,7 +9,7 @@ header("Content-Type: text/html; charset=UTF-8");
 header(
     "Content-Security-Policy: " .
     "frame-ancestors " . $cfg->getAllowIframes() . "; " .
-    "img-src 'self' data: https://www.gravatar.com http://www.gravatar.com; " .
+    "img-src 'self' data: https://www.gravatar.com http://www.gravatar.com" . ($cfg->allowExternalImages() ? ' https: http:' : '') . "; " .
     "script-src 'self' " .
         "https://cdn.quilljs.com " .
         "https://cdn.jsdelivr.net " . 

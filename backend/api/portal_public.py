@@ -14,6 +14,7 @@ from rest_framework.response import Response
 from osticket.models import Attachment, Content, Faq, FaqCategory, FaqTopic, File
 
 from . import files, issues, kb, kb_files, richtext
+from .i18n import formats
 from .kb import CATEGORY_TEXT, FAQ_TEXT
 from .mail.notices import company as company_values
 from .mail.text import html_to_text
@@ -68,7 +69,7 @@ def site_pages():
 
 def page_content(page: Content, lang: str, base: str) -> tuple[str, str]:
     text = kb_files.localized(kb_files.tag(PAGE_TEXT, page.pk), lang, {"name": page.name, "body": page.body})
-    return text["name"], kb_files.viewable(text["body"], PAGE_FILES, page.pk, base)
+    return text["name"], richtext.show(kb_files.viewable(text["body"], PAGE_FILES, page.pk, base))
 
 
 def sidebar(request, lang: str) -> dict:
@@ -96,7 +97,7 @@ class Session(PortalView):
             "offline": not online(), "title": core("helpdesk_title") or "Support Ticket System", "company": company,
             "logo": f"{BASE}/logo", "header_color": core("header_color", "#004976"),
             "footer_color": core("footer_color", "#004976"), "csrf": get_token(request._request), "user": user_info(visitor(request)),
-            "language": lang, "languages": kb_files.languages(),
+            "language": lang, "languages": kb_files.languages(), "date_formats": formats.chosen(),
             "nav": {"kb": has_kb(request), "status": issues.is_public(),
                     "open": registration != "disabled" or not login_required},
             "registration": registration, "login_required": login_required,
@@ -206,7 +207,7 @@ class Overview(PortalView):
             subs = [{"id": c.pk, "name": category_text(c, lang)["name"], "count": used.get(c.pk, 0)}
                     for c in visible.values() if c.category_pid_id == category.pk]
             faqs = published().filter(category_id=category.pk).order_by("-ispublished", "question", "pk")[:5]
-            out.append({"id": category.pk, "name": text["name"], "description": richtext.clean(text["description"]),
+            out.append({"id": category.pk, "name": text["name"], "description": richtext.show(text["description"]),
                         "count": used.get(category.pk, 0) + sum(s["count"] for s in subs), "subs": subs,
                         "faqs": [{"id": f.pk, "question": question(f, lang)} for f in faqs]})
         return Response({"categories": out, "topics": topic_choices(published())})
@@ -226,7 +227,7 @@ class Category(PortalView):
         text = category_text(category, lang)
         return Response({
             "id": category.pk, "name": kb.full_names().get(category.pk, ""),
-            "description": richtext.clean(text["description"]),
+            "description": richtext.show(text["description"]),
             "subs": [{"id": c.pk, "name": category_text(c, lang)["name"], "count": used.get(c.pk, 0)}
                      for c in children if c.ispublic],
             "faqs": [{"id": f.pk, "question": question(f, lang), "files": f.pk in with_files}
@@ -272,7 +273,7 @@ class Article(PortalView):
         linked = FaqTopic.objects.filter(faq_id=faq.pk).values_list("topic_id", flat=True)
         return Response({
             "id": faq.pk, "question": text["question"],
-            "html": kb_files.viewable(text["answer"], kb_files.FAQ, faq.pk, base), "updated": faq.updated,
+            "html": richtext.show(kb_files.viewable(text["answer"], kb_files.FAQ, faq.pk, base)), "updated": faq.updated,
             "category": {"id": faq.category_id, "name": kb.full_names().get(faq.category_id, "")},
             "files": [{"name": f["name"], "url": f["url"]} for f in kb_files.listed(kb_files.FAQ, faq.pk, base)],
             "topics": [names[t] for t in linked if t in names], **filters(lang),

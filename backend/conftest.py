@@ -14,6 +14,14 @@ def django_db_setup(django_db_setup, django_db_blocker):
 
 
 @pytest.fixture(autouse=True)
+def no_release_lookup(monkeypatch):
+    """The clean-up jobs look for a newer release; tests do not call out."""
+    from api import admin_system
+
+    monkeypatch.setattr(admin_system, "_fetch", lambda url: (None, "No response"))
+
+
+@pytest.fixture(autouse=True)
 def clear_request_counters():
     """The per-client request limits live in the cache; every test starts with an empty one."""
     from django.core.cache import cache

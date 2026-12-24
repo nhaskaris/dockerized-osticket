@@ -221,7 +221,8 @@ class TaskExport(APIView):
                 t.number, cdata.title if cdata else "", content_i18n.dept_name(t.dept) if t.dept else "", tr("Open") if tasks.is_open(t) else tr("Closed"),
                 tasks.assignee_name(t), numbers.get(t.object_id, "") if t.object_type == "T" else "",
                 subjects.get(t.object_id, "") if t.object_type == "T" else "",
-                exports.stamp(t.created, staff), exports.stamp(t.duedate, staff), exports.stamp(t.closed, staff))])
+                exports.stamp(t.created, staff, plain=True), exports.stamp(t.duedate, staff, plain=True),
+                exports.stamp(t.closed, staff, plain=True))])
         return exports.download(f"Tasks-{datetime.now(UTC):%Y%m%d}.csv", "text/csv; charset=utf-8",
                                 ("\ufeff" + out.getvalue()).encode())
 

@@ -7,7 +7,7 @@ from osticket.models import Config
 
 from . import actions, audit, canned, kb, languages, twofa
 from .directory import has_perm
-from .i18n import resolve
+from .i18n import formats, resolve
 from .permissions import CREATE
 
 # (id, label, the page it replaced, tooltip, permission needed)
@@ -45,6 +45,7 @@ class Shell(APIView):
             "force": bool(request._request.session.get("force_pw")) or twofa.needs_setup(staff),
             "languages": [{"code": c, "name": languages.describe(c)} for c in offered] if len(offered) > 1 else [],
             "language": resolve.for_request(request),
+            "date_formats": formats.chosen(),
             "can_create": any(CREATE in perms for perms in roles),
             "kb_manage": kb.can_manage(staff),
             "kb_canned": actions.core_flag("enable_premade", True) and any(canned.MANAGE in p for p in roles),

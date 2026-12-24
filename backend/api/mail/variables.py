@@ -4,6 +4,7 @@ nothing is read unless the template asks for it."""
 from datetime import UTC
 from zoneinfo import ZoneInfo
 
+from babel import Locale, UnknownLocaleError
 from django.utils import formats, translation
 
 from osticket.models import (
@@ -18,6 +19,7 @@ from osticket.models import (
 )
 
 from .. import content_i18n
+from ..i18n import formats as dates
 from ..phone import format_phone
 from . import language
 from .render import NameValue
@@ -50,7 +52,16 @@ def date(value, lang: str) -> str:
         value = value.astimezone(ZoneInfo(_core("default_timezone") or "UTC"))
     except (KeyError, ValueError):
         pass
-    with translation.override((lang or _core("system_language") or "en").replace("_", "-")):
+    code = lang or _core("system_language") or "en"
+    try:
+        locale = Locale.parse(code.replace("-", "_"))
+    except (ValueError, UnknownLocaleError):
+        locale = Locale("en", "US")
+    if text := dates.custom(value, "datetime", locale):
+        return text
+    with translation.override(code.replace("_", "-")):
+        if dates.chosen()["mode"] == "24":
+            return f"{formats.date_format(value, 'DATE_FORMAT')} {value:%H:%M}"
         return formats.date_format(value, "DATETIME_FORMAT")
 
 

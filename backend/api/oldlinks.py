@@ -78,7 +78,10 @@ def shell(request, script: str, **extra) -> HttpResponse:
     response = HttpResponse(page, content_type="text/html; charset=UTF-8")
     ancestors = " ".join(html.unescape(core("allow_iframes")).replace(",", " ").split()).replace(";", "") or "'self'"
     videos = "".join(f" https://{d} https://www.{d}" for d in richtext.video_domains())
-    response["Content-Security-Policy"] = f"frame-ancestors {ancestors}; {CSP.replace('frame-src', 'frame-src' + videos)}"
+    policy = CSP.replace("frame-src", "frame-src" + videos)
+    if core("allow_external_images") not in ("", "0"):
+        policy = policy.replace("img-src", "img-src https: http:")
+    response["Content-Security-Policy"] = f"frame-ancestors {ancestors}; {policy}"
     response["Content-Language"] = resolve.for_request(request).replace("_", "-")
     response["Cache-Control"] = "no-cache"
     return response

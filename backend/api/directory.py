@@ -207,7 +207,7 @@ def tickets_of(staff, **filters) -> list[dict]:
 def notes_of(staff, ext_id: str) -> list[dict]:
     rows = Note.objects.filter(ext_id=ext_id).select_related("staff").order_by("-created", "-pk")
     return [{"id": n.pk, "poster": " ".join(filter(None, [n.staff.firstname, n.staff.lastname])) if n.staff else "",
-             "body": richtext.clean(n.body or ""), "created": stamp(n.created, staff)} for n in rows]
+             "body": richtext.show(n.body or ""), "created": stamp(n.created, staff)} for n in rows]
 
 
 def add_note(staff, ext_id: str, text: str) -> None:

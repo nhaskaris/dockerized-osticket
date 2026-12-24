@@ -32,6 +32,10 @@ FRAME = {"src", "width", "height", "frameborder", "allowfullscreen", "allow"}
 FRAMES = re.compile(r'<iframe((?:\s+[\w-]+="[^"]*")*)>.*?</iframe>', re.DOTALL)
 
 
+IMAGES = re.compile(r'<img(?:\s+[\w-]+(?:="[^"]*")?)*\s*/?>')
+EXTERNAL = re.compile(r"(https?:|[/\\]{2})", re.IGNORECASE)
+
+
 def video_domains() -> list[str]:
     """The sites a text may embed a frame from: Settings, "Embedded Domain Whitelist"."""
     from osticket.models import Config
@@ -60,6 +64,29 @@ def clean(html: str) -> str:
         link_rel="noopener noreferrer", strip_comments=True, attribute_filter=keep,
     )
     return FRAMES.sub(lambda m: f"<iframe{m[1]}></iframe>" if ' src="' in m[1] else "", out) if domains else out
+
+
+def show(html: str) -> str:
+    """clean() for reading, not for editing: pictures hosted elsewhere are dropped unless "Allow External Images" is
+    on, since loading one tells its host who is reading."""
+    out = clean(html)
+    if "<img" not in out:
+        return out
+    from osticket.models import Config
+
+    held = dict(Config.objects.filter(namespace="core", key__in=("allow_external_images", "helpdesk_url"))
+                .values_list("key", "value"))
+    if held.get("allow_external_images") not in (None, "", "0"):
+        return out
+    own = (held.get("helpdesk_url") or "").rstrip("/")
+
+    def keep(image) -> str:
+        source = re.search(r' src="([^"]*)"', image[0])
+        address = re.sub(r"[\x00-\x20]", "", entities.unescape(source[1])) if source else ""
+        outside = EXTERNAL.match(address) and not (own and address.startswith(own + "/"))
+        return "" if outside else image[0]
+
+    return IMAGES.sub(keep, out)
 
 
 def is_blank(html: str) -> bool:

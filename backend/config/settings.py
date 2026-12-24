@@ -158,6 +158,9 @@ REST_FRAMEWORK = {
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
-    "handlers": {"console": {"class": "logging.StreamHandler"}},
-    "root": {"handlers": ["console"], "level": os.environ.get("DJANGO_LOG_LEVEL", "INFO")},
+    "handlers": {
+        "console": {"class": "logging.StreamHandler"},
+        "database_errors": {"class": "api.errorlog.DatabaseErrorHandler", "level": "ERROR"},
+    },
+    "root": {"handlers": ["console", "database_errors"], "level": os.environ.get("DJANGO_LOG_LEVEL", "INFO")},
 }

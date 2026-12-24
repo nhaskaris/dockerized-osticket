@@ -1,4 +1,5 @@
 import { t } from './i18n'
+import { setFormats, type DateFormats } from './when'
 import { django, hasSession, live, AuthError as DjangoAuthError } from './django'
 import * as dj from './tickets'
 import * as ppl from './people'
@@ -76,12 +77,13 @@ const TAB_NAMES: Record<string, () => [string, string]> = {
   dashboard: () => [t('Dashboard'), t('Agent Dashboard')], users: () => [t('Users'), t('User Directory')], tasks: () => [t('Tasks'), t('Task Queue')],
   tickets: () => [t('Tickets'), t('Ticket Queue')], kbase: () => [t('Knowledgebase'), t('Knowledgebase')], issues: () => [t('Issues'), t('Issues & System Status')],
 }
-type DjShell = Pick<Shell, 'logo' | 'name' | 'admin' | 'force'> & { language: string; nav: Shell['nav']; logo_dark: string; first_name: string; languages: Shell['langs']; can_create: boolean; audit: boolean; kb_manage: boolean; kb_canned: boolean }
+type DjShell = Pick<Shell, 'logo' | 'name' | 'admin' | 'force'> & { language: string; nav: Shell['nav']; logo_dark: string; first_name: string; languages: Shell['langs']; can_create: boolean; audit: boolean; kb_manage: boolean; kb_canned: boolean; date_formats?: DateFormats }
 async function shellData(): Promise<Shell> {
   const d = await django<DjShell>('GET', '/me/shell')
   if (!d) return get<Shell>({ r: 'shell' })
   // the sign-out link and the token of what still runs on PHP come from its own session, while there is one
   const php = await get<Shell>({ r: 'shell' }).catch(() => null)
+  setFormats(d.date_formats)
   return {
     nav: d.nav.map((n) => { const [name, title] = TAB_NAMES[n.id]?.() ?? [n.name, n.title]; return { ...n, name, title, active: n.id === 'tickets' } }),
     logo: d.logo, logoDark: d.logo_dark, name: d.name, firstName: d.first_name, admin: d.admin, force: d.force, langs: d.languages, lang: d.language,

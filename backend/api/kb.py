@@ -130,7 +130,7 @@ def category_row(staff, category: FaqCategory, counts: dict[int, int], names: di
                               {"name": category.name or "", "description": category.description})
     children = FaqCategory.objects.filter(category_pid=category.pk).values_list("pk", flat=True)
     return {"id": category.pk, "name": text["name"], "full_name": names.get(category.pk, ""),
-            "description": richtext.clean(text["description"] or ""),
+            "description": richtext.show(text["description"] or ""),
             "visibility": CATEGORY_VISIBILITY.get(category.ispublic, ""), "public": category.ispublic,
             "articles": counts.get(category.pk, 0) + sum(counts.get(c, 0) for c in children),
             "updated": stamp(category.updated, staff), "parent": category.category_pid_id or None}
@@ -192,7 +192,7 @@ def faq_page(staff, pk: int, lang: str) -> dict:
     linked = FaqTopic.objects.filter(faq_id=faq.pk).values_list("topic_id", flat=True)
     return {
         "id": faq.pk, "question": text["question"],
-        "answer": kb_files.viewable(text["answer"], kb_files.FAQ, faq.pk, faq_base(faq.pk)),
+        "answer": richtext.show(kb_files.viewable(text["answer"], kb_files.FAQ, faq.pk, faq_base(faq.pk))),
         "category": {"id": faq.category_id, "name": full_names().get(faq.category_id, ""),
                      "public": bool(faq.category.ispublic)} if faq.category else None,
         "visibility": VISIBILITY.get(faq.ispublished, ""), "ispublished": faq.ispublished,

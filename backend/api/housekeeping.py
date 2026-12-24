@@ -1,14 +1,17 @@
 """The rest of osTicket's cron.php (class.cron.php): the clean-up jobs that keep the database tidy.
 
-  expired ticket locks, old system logs, old drafts, orphaned files, expired password-reset tokens.
+  expired ticket locks, old system logs, old drafts, orphaned files, expired password-reset tokens,
+  and the look for a newer release (class.updatecheck.php).
 
 Not ported on purpose: PHP session clean-up (the sessions here are signed cookies, nothing is stored), OPTIMIZE TABLE
-(InnoDB does not need it), and the plugin signals of the cron job (the update
-check belongs to the admin area, search indexing to the PHP search). The service health checks of Issues run here.
+(InnoDB does not need it), and the plugin signals of the cron job (search
+indexing belongs to the PHP search). The service health checks of Issues run here.
 Every job is safe to repeat and to run next to the PHP cron.
 """
 
+import json
 import logging
+import time
 from datetime import timedelta
 
 from django.db.models import Exists, OuterRef, Q
@@ -21,6 +24,7 @@ from . import files, issues, syslog
 log = logging.getLogger("api.housekeeping")
 DRAFT_DAYS = 14  # Draft::cleanup(): drafts are kept for two weeks
 ORPHAN_AGE = timedelta(days=1)
+RELEASE_AGE = 43200  # the stored answer is asked for again after 12 hours
 DATABASE_FILES = "D"  # File.bk: the file's bytes are in file_chunk (other backends hold them elsewhere)
 
 
@@ -77,6 +81,22 @@ def purge_orphan_files(now) -> int:
     return File.objects.filter(pk__in=gone).delete()[0] if gone else 0
 
 
+def release_check(now) -> int:
+    """UpdateCheck::onCron(): ask for the latest release, unless switched off or asked recently."""
+    if _core("update_check") == "no":
+        return 0
+    try:
+        checked = json.loads(_core("update_latest") or "{}").get("checked", 0)
+    except (ValueError, AttributeError):
+        checked = 0
+    if time.time() - (checked or 0) < RELEASE_AGE:
+        return 0
+    from . import admin_system
+
+    admin_system.check_for_release()
+    return 0
+
+
 # name -> (job, seconds between two runs when looping). PHP runs most on every 5-minute pass; the daily ones by chance.
 JOBS = {
     "locks": (expired_locks, 300),
@@ -84,6 +104,7 @@ JOBS = {
     "reset-tokens": (purge_reset_tokens, 300),
     "logs": (purge_logs, 86400),
     "files": (purge_orphan_files, 3600),
+    "release": (release_check, 3600),
     "checks": (lambda now: issues.run_due_checks(), 60),  # each service at most every 4 minutes
 }
 

@@ -215,7 +215,7 @@ def _sections(ticket: Ticket) -> list[dict]:
                 rows.append({"label": info["label"], "html": "<br>".join(links)})
             elif info["display"]:
                 shown = str(info["display"])
-                rows.append({"label": info["label"], "html": richtext.clean(shown) if field.type == "memo" else html.escape(shown)})
+                rows.append({"label": info["label"], "html": richtext.show(shown) if field.type == "memo" else html.escape(shown)})
         if rows:
             sections.append({"title": content_i18n.form_title(entry.form), "rows": rows})
     return sections
@@ -232,7 +232,7 @@ def _items(who: Visitor, ticket: Ticket) -> list[dict]:
     for e in entries:
         own = attached.get(e.pk, [])
         body = e.body if e.format == "html" else f'<div style="white-space:pre-wrap">{e.body}</div>'
-        body = richtext.clean(body)
+        body = richtext.show(body)
         if "cid:" in body:
             body = show_inline_images(body, own, ticket.pk).replace(f"/api/v1/tickets/{ticket.pk}/attachments/", f"{base}/attachments/")
         name = "Staff" if e.staff_id and hide else (e.poster or "")
