@@ -1,11 +1,12 @@
 #!/bin/bash
 ###########################################################################
-# osTicket: move a bare-metal install of this fork into the Docker setup
+# osTicket: move an install that runs directly on a server (PHP, no Docker) into the Django Docker setup
 #
 # Run it as root, on the server that runs the bare-metal site, from the clone
 # of this repository (git pull first). The old site keeps running the whole
-# time; the Docker copy runs next to it on 127.0.0.1 only. Nothing is switched
-# over until you run --cutover (and you confirm it).
+# time; the Docker copy runs next to it on 127.0.0.1 only, without sending or
+# fetching mail. Nothing is switched over until you run --cutover (and you
+# confirm it). The new sign-in needs HTTPS: --cutover refuses without it.
 #
 #   ./migrate-to-docker.sh [--check] [WEB_ROOT]      report (default); read-only, except it asks first whether to install a missing Docker
 #   ./migrate-to-docker.sh --start [WEB_ROOT]        backup, build, import, verify
@@ -33,11 +34,13 @@ WARNINGS=0; PROBLEMS=0
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$REPO" || exit 1
 STATE="$REPO/.migrate-state"
-COMPOSE_FILE="$REPO/docker-compose.migrate.yml"
+COMPOSE_FILES="docker-compose.django.yml:docker-compose.migrated.yml"
 ENV_FILE="$REPO/.env"
+. "$REPO/docker/scripts-common.sh"
 UPLOAD="$REPO/osTicket/upload"
 PROJECT="osticket-migrated"
 CONTAINER_ATTACH="/var/www/html/attachments"
+IMAGE="osticket-migrated-backend"
 
 MODE="check"; WEB_ROOT=""; PORT=""; LISTEN_PORT=""; BACKUP_DIR=""; ASSUME_YES=0
 while [ $# -gt 0 ]; do
@@ -139,10 +142,13 @@ dump_old_db() {   # DEST.gz
 }
 
 # ------------------------------------------------------------ Docker side ----
-dc() { docker compose -p "$PROJECT" --env-file "$ENV_FILE" -f "$COMPOSE_FILE" "$@"; }
+dc() { docker compose -p "$PROJECT" --project-directory "$REPO" --env-file "$ENV_FILE" -f "$REPO/docker-compose.django.yml" -f "$REPO/docker-compose.migrated.yml" "$@"; }
 new_sql() {   # SQL → stdout (runs inside the new db container as the osTicket user)
     dc exec -T db sh -c 'mysql -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" -N -B "$MYSQL_DATABASE" -e "$0"' "$1" 2>/dev/null
 }
+sql() { new_sql "$1"; }
+# A shell in a throwaway container with one of the copy's volumes at /v (as root: the volume may be new or owned by others).
+into() { local vol=$1; shift; docker run --rm -i --network none --user 0 -v "${PROJECT}_$vol:/v" --entrypoint sh "$IMAGE" -c "$1"; }
 wait_db() {
     local i
     for i in $(seq 1 60); do
@@ -158,7 +164,6 @@ pick_port() {
     while ! port_free "$p"; do p=$((p + 1)); done
     echo "$p"
 }
-rand() { openssl rand -base64 48 | tr -dc 'A-Za-z0-9' | head -c "${1:-32}"; }
 
 # ------------------------------------------------- installing Docker ----
 docker_ready() { command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1 && docker compose version >/dev/null 2>&1; }
@@ -226,18 +231,21 @@ choose_web_root() {
     else echo "More than one install found:"; echo "$found" | sed 's/^/  /'; die "Pass the one to move: $0 --check <folder>"; fi
 }
 
-# What the Django backend does not take over from the PHP site (the copy built here runs both fine on PHP).
+# What the new backend does not take over from the PHP site as it is.
 note_new_backend() {
-    local f code plugins="" languages=""
-    for f in "$WEB_ROOT"/include/plugins/*.phar; do
-        [ -e "$f" ] && plugins="$plugins $(basename "$f")"
-    done
+    local f code languages=""
     for f in "$WEB_ROOT"/include/i18n/*.phar; do
-        [ -e "$f" ] || continue; code=$(basename "$f" .phar)
+        [ -s "$f" ] || continue; code=$(basename "$f" .phar)
         [ -d "$REPO/backend/locale/$code" ] || languages="$languages $code"
     done
-    [ -n "$plugins" ] && info "• .phar plugins run on the PHP site only:$plugins (the new backend has its own: backend/README.md, Plugins)"
-    [ -n "$languages" ] && info "• Languages the new backend does not come with:$languages (manage.py convert_language_packs turns a pack into one: backend/README.md, Languages)"
+    [ -n "$languages" ] && info "• Languages the new backend does not come with (they are converted):$languages"
+    local plugins; plugins=$(old_sql "SELECT name FROM ${DB_PREFIX}plugin WHERE isactive=1 AND name NOT IN ('Oauth2 Client','LDAP Authentication and Lookup') AND name NOT LIKE '%ile%ystem%' AND name NOT LIKE '%on the filesystem%'" | tr '\n' ',')
+    [ -n "$plugins" ] && warn "Active PHP plugins that do not run any more: ${plugins%,}. Install the new versions afterwards (backend/plugins/)."
+    HELPDESK=$(old_sql "SELECT value FROM ${DB_PREFIX}config WHERE namespace='core' AND \`key\`='helpdesk_url'")
+    local host; host=$(host_of "$HELPDESK")
+    if [ -n "$host" ] && ! is_local_host "$host" && [[ "$HELPDESK" != https://* ]]; then
+        warn "The help desk address is plain HTTP ($HELPDESK). The new sign-in needs HTTPS: --cutover will refuse until there is HTTPS in front."
+    fi
     return 0
 }
 
@@ -246,16 +254,8 @@ preflight() {
     local cfg="$WEB_ROOT/include/ost-config.php"
     info "Web root: $WEB_ROOT"
     [ -f "$cfg" ] && grep -q "OSTINSTALLED',TRUE" "$cfg" || { bad "$cfg missing or not an installed osTicket"; return; }
-    OLD_FORK=$(fork_version "$WEB_ROOT"); NEW_FORK=$(fork_version "$REPO/osTicket/upload")
-    OLD_CORE=$(tree_version "$WEB_ROOT");  NEW_CORE=$(tree_version "$REPO/osTicket/upload")
-    if [ -z "$OLD_FORK" ]; then
-        bad "This is not an install of this fork (no include/fork-version.txt). Move to the fork with ./manual-update.sh first."
-    elif [ "$OLD_FORK" != "$NEW_FORK" ] || [ "$OLD_CORE" != "$NEW_CORE" ]; then
-        bad "Version mismatch: installed fork $OLD_FORK (osTicket $OLD_CORE), this repo $NEW_FORK ($NEW_CORE)."
-        info "Update the old site first (git pull, then ./manual-update.sh), then run this again. A move and an upgrade must not happen together."
-    else
-        ok "Fork $OLD_FORK, osTicket $OLD_CORE: same as this repository"
-    fi
+    OLD_FORK=$(fork_version "$WEB_ROOT"); OLD_CORE=$(tree_version "$WEB_ROOT")
+    ok "osTicket ${OLD_CORE:-unknown}${OLD_FORK:+, fork $OLD_FORK}: the copy's database is upgraded if it needs it, the old one is not touched"
     [ -n "$(get_config_value SECRET_SALT "$cfg")" ] && ok "SECRET_SALT found (it will be kept)" || bad "SECRET_SALT missing in ost-config.php"
 
     head1 "2. Database"
@@ -283,26 +283,13 @@ preflight() {
                if [ -n "$FS_PLUGIN_PATH" ] && [ -d "$FS_PLUGIN_PATH" ]; then
                    ATTACH_SRC="$FS_PLUGIN_PATH"; ok "$c file(s) on disk in $FS_PLUGIN_PATH (copied; the plugin's path will be set to $CONTAINER_ATTACH in the copy)"
                else bad "$c file(s) are stored by the file-system plugin, but its folder ('$FS_PLUGIN_PATH') was not found."; fi ;;
-            *) bad "$c file(s) use the storage backend '$b' (not the database or the file-system plugin). Moving them is not supported; nothing was changed." ;;
+            *) warn "$c file(s) are kept by the storage plugin '$b'. They stay where they are; install and set up the new version of that plugin in the copy (backend/plugins/storage-s3)." ;;
         esac
     done < <(old_sql "SELECT bk, COUNT(*) FROM ${DB_PREFIX}file GROUP BY bk" | tr '\t' ' ')
     [ -z "$ATTACH_SRC" ] && [ -d "$WEB_ROOT/attachments" ] && ATTACH_SRC="$WEB_ROOT/attachments"
     [ -n "$ATTACH_SRC" ] && info "Attachments folder to copy: $ATTACH_SRC ($(find "$ATTACH_SRC" -type f 2>/dev/null | wc -l | tr -d ' ') files, $(du -sh "$ATTACH_SRC" 2>/dev/null | cut -f1))"
-    local bad_plugins; bad_plugins=$(old_sql "SELECT name FROM ${DB_PREFIX}plugin WHERE isactive=1 AND (name LIKE '%torage%' OR name LIKE '%S3%') AND name NOT LIKE '%ile%ystem%'")
-    [ -n "$bad_plugins" ] && bad "An active storage plugin is not supported: $(echo "$bad_plugins" | tr '\n' ',')"
     local plugs; plugs=$(old_sql "SELECT CONCAT(name, IF(isactive=1,' (active)',' (off)')) FROM ${DB_PREFIX}plugin" | tr '\n' ',')
     info "Plugins in the database: ${plugs:-none}"
-    EXTRA_PLUGINS=""
-    local f base
-    if [ -d "$WEB_ROOT/include/plugins" ]; then
-        for f in "$WEB_ROOT"/include/plugins/*; do
-            [ -e "$f" ] || continue; base=$(basename "$f")
-            if [ ! -e "$REPO/osTicket/upload/include/plugins/$base" ] || ! diff -rq "$f" "$REPO/osTicket/upload/include/plugins/$base" >/dev/null 2>&1; then
-                EXTRA_PLUGINS="$EXTRA_PLUGINS $base"
-            fi
-        done
-    fi
-    [ -n "$EXTRA_PLUGINS" ] && ok "Plugin files that are not in the Docker image (will be added): $EXTRA_PLUGINS"
     note_new_backend
 
     head1 "4. This machine"
@@ -319,7 +306,7 @@ preflight() {
     local droot; droot=$(docker info --format '{{.DockerRootDir}}' 2>/dev/null || true)
     if [ -n "$droot" ]; then free=$(df -Pm "$droot" 2>/dev/null | awk 'NR==2{print $4}')
         [ -n "$free" ] && [ "$free" -lt $((need)) ] && warn "Only ${free} MB free where Docker keeps its data ($droot)."; fi
-    if [ -f "$COMPOSE_FILE" ] && [ -z "$(state_get STARTED)" ]; then warn "$COMPOSE_FILE exists from an earlier run; --cleanup removes it."; fi
+    docker volume inspect "${PROJECT}_db_data" >/dev/null 2>&1 && [ -z "$(state_get STARTED)" ] && warn "Volumes of an earlier run exist (${PROJECT}_*); --cleanup removes them."
 
     head1 "5. Things this script does NOT move (you do these yourself)"
     list_outside_things
@@ -336,13 +323,12 @@ list_outside_things() {
     [ -n "$sso" ] && info "• Sign-in plugins: ${sso%,}. The settings are in the database, but an identity provider (e.g. Keycloak) may need the new address as a redirect URI if it changes."
     # cron
     local cr; cr=$( { crontab -l 2>/dev/null; cat /etc/crontab /etc/cron.d/* 2>/dev/null; for u in www-data apache; do crontab -u $u -l 2>/dev/null; done; } | grep -E "cron\.php|api/pipe|osticket|osTicket|ost" | grep -v '^#' | head -5)
-    if [ -n "$cr" ]; then info "• Cron entries for osTicket (they keep running on the OLD site; the Docker copy starts with its cron daemon OFF):"; echo "$cr" | sed 's/^/        /'; fi
+    if [ -n "$cr" ]; then info "• Cron entries for osTicket (remove them at the cutover; the Docker setup has its own background workers):"; echo "$cr" | sed 's/^/        /'; fi
     # mail piping
-    grep -rqsE "api/pipe\.php|pipe\.php" /etc/aliases /etc/postfix /etc/exim4 2>/dev/null && info "• Mail piping to api/pipe.php is configured in the mail server."
+    grep -rqsE "api/pipe\.php|pipe\.php" /etc/aliases /etc/postfix /etc/exim4 2>/dev/null && info "• Mail piping to api/pipe.php is configured: it stops working. Set up IMAP or POP fetching under Admin Panel > Emails."
     # php.ini
-    info "• PHP settings: the image uses the repo's php.ini; the server's own php.ini / pool settings are not copied."
     info "• Anything else on this machine that points at the old site (monitoring, backups, firewall, DNS, TLS certificates)."
-    info "• Mail fetching and alerts inside the Docker copy are LIVE (same settings as the old site). Only use it to look, do not work in it."
+    info "• The Docker copy neither sends nor fetches mail until the cutover. Only use it to look, do not work in it."
 }
 
 report() {
@@ -352,116 +338,41 @@ report() {
 }
 
 # ------------------------------------------------------------------ build ----
-write_assets() {   # the old site's images, extra plugins and language packs go into this clone's (git-ignored) folders, so the normal Dockerfile bakes them in
-    local f
-    if [ -d "$WEB_ROOT/images" ]; then cp -an "$WEB_ROOT/images/." "$UPLOAD/images/" 2>/dev/null || true; fi
-    for f in $EXTRA_PLUGINS; do cp -a "$WEB_ROOT/include/plugins/$f" "$UPLOAD/include/plugins/"; done
-    for f in "$WEB_ROOT"/include/i18n/*.phar; do
-        [ -e "$f" ] || continue
-        cp -f "$f" "$UPLOAD/include/i18n/"
-    done
-    ok "Copied the old site's images, extra plugins and language packs into $UPLOAD (git-ignored folders)"
-}
-
-# The script runs as root (sudo), but the update afterwards ("docker compose up -d --build") is run by the person
-# who called sudo: give that person the generated files (they keep mode 600).
+# The script runs as root (sudo), but the update afterwards (./update.sh) may be run by the person who called sudo:
+# give that person the generated files (they keep mode 600).
 own() {
     [ "$(id -u)" -eq 0 ] && [ -n "${SUDO_USER:-}" ] && [ "$SUDO_USER" != root ] || return 0
     chown "$SUDO_USER:$(id -gn "$SUDO_USER" 2>/dev/null || echo "$SUDO_USER")" "$@" 2>/dev/null || true
 }
 
-write_stack_files() {
-    cat > "$COMPOSE_FILE" <<'EOF'
-# generated by migrate-to-docker.sh: web and database only reachable from this machine (127.0.0.1)
-services:
-  db:
-    image: mysql:8.4
-    restart: unless-stopped
-    command: --mysql-native-password=ON
-    security_opt:
-      - no-new-privileges:true
-    env_file: .env
-    environment:
-      - TZ=${TZ}
-    volumes:
-      - db_data:/var/lib/mysql
-    healthcheck:
-      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
-      interval: 5s
-      timeout: 5s
-      retries: 30
-  web:
-    build: .
-    restart: unless-stopped
-    security_opt:
-      - no-new-privileges:true
-    ports:
-      - "${WEB_BIND:-127.0.0.1}:${WEB_PORT}:80"
-    environment:
-      - TZ=${TZ}
-      # only what the web container reads: not the whole .env, which has the database root password
-      - OST_DB_HOST=${OST_DB_HOST:-}
-      - OST_DB_NAME=${OST_DB_NAME:-}
-      - OST_DB_USER=${OST_DB_USER:-}
-      - OST_DB_PASS=${OST_DB_PASS:-}
-      - OST_DB_PREFIX=${OST_DB_PREFIX:-}
-      - OST_DISABLE_CRON=${OST_DISABLE_CRON:-}
-      - OST_BACKEND_URL=${OST_BACKEND_URL:-}
-      - OST_BACKEND_FORWARDED_PROTO=${OST_BACKEND_FORWARDED_PROTO:-}
-      - OST_NAME=${OST_NAME:-}
-      - OST_EMAIL=${OST_EMAIL:-}
-      - OST_HELPDESK_URL=${OST_HELPDESK_URL:-}
-      - OST_FNAME=${OST_FNAME:-}
-      - OST_LNAME=${OST_LNAME:-}
-      - OST_ADMIN_EMAIL=${OST_ADMIN_EMAIL:-}
-      - OST_USERNAME=${OST_USERNAME:-}
-      - OST_PASSWD=${OST_PASSWD:-}
-      - OST_TIMEZONE=${OST_TIMEZONE:-}
-      - OST_ENABLE_TEST_TICKET_GENERATION=${OST_ENABLE_TEST_TICKET_GENERATION:-}
-      - WEB_PORT=${WEB_PORT:-}
-    volumes:
-      - osticket_config:/var/osticket-config
-      - osticket_attachments:/var/www/html/attachments
-      - osticket_images:/var/www/html/images
-    depends_on:
-      db:
-        condition: service_healthy
-volumes:
-  db_data:
-  osticket_config:
-  osticket_attachments:
-  osticket_images:
-EOF
-    chmod 600 "$COMPOSE_FILE"; own "$COMPOSE_FILE"
-}
-
-write_env() {
+write_env() {   # PORT DBPASS ROOTPASS
     local tz; tz=$(cat /etc/timezone 2>/dev/null || timedatectl show -p Timezone --value 2>/dev/null || echo UTC)
+    local url; url=$(old_sql "SELECT value FROM ${DB_PREFIX}config WHERE namespace='core' AND \`key\`='helpdesk_url'")
     {
-        echo "# written by migrate-to-docker.sh: lets plain 'docker compose up -d --build' work in this folder"
-        echo "COMPOSE_FILE=docker-compose.migrate.yml"
+        echo "# written by migrate-to-docker.sh: lets plain 'docker compose' and ./update.sh work in this folder"
+        echo "COMPOSE_FILE=$COMPOSE_FILES"
         echo "COMPOSE_PROJECT_NAME=$PROJECT"
         echo "TZ=${tz:-UTC}"
+        echo "WEB_BIND=127.0.0.1"
         echo "WEB_PORT=$1"
-        echo "OST_DB_HOST=db"
-        echo "OST_DB_NAME=$DB_NAME"
-        echo "OST_DB_USER=osticket"
-        echo "OST_DB_PASS=$2"
         echo "OST_DB_PREFIX=$DB_PREFIX"
         echo "MYSQL_ROOT_PASSWORD=$3"
         echo "MYSQL_DATABASE=$DB_NAME"
         echo "MYSQL_USER=osticket"
         echo "MYSQL_PASSWORD=$2"
-        echo "# The Docker copy starts without cron until the cutover: remove the next line, then run: docker compose up -d"
-        echo "OST_DISABLE_CRON=1"
+        echo "BACKEND_SECRET_KEY=$(rand 50)"
+        echo "BACKEND_ALLOWED_HOSTS=$(allowed_hosts "$url")"
+        echo "BACKEND_AUTO_INSTALL=0"
+        echo "# no mail is sent or fetched until the cutover"
+        echo "BACKEND_MAIL_ENABLED=0"
     } > "$ENV_FILE"
     chmod 600 "$ENV_FILE"; own "$ENV_FILE"
 }
 
 build_images() {
-    echo "  Building the image (this takes a few minutes the first time)..."
-    dc build -q web >/dev/null || { bad "Building the image failed (see the messages above)"; return 1; }
-    ok "Image built from this repository"
+    echo "  Building the images (this takes a few minutes the first time)..."
+    dc build -q >/dev/null || { bad "Building the images failed (see the messages above)"; return 1; }
+    ok "Images built from this repository"
 }
 
 import_db() {   # DUMP.gz
@@ -471,68 +382,92 @@ import_db() {   # DUMP.gz
     if ! zcat "$1" | LC_ALL=C sed -E 's/DEFINER[[:space:]]*=[[:space:]]*(`[^`]*`|[^[:space:]`@]+)@(`[^`]*`|[^[:space:]`*]+)//g' | dc exec -T db sh -c 'mysql --max-allowed-packet=256M -uroot -p"$MYSQL_ROOT_PASSWORD" "$MYSQL_DATABASE"' 2>"$BACKUP_DIR/import.err"; then
         bad "Import into MySQL 8.4 failed:"; head -5 "$BACKUP_DIR/import.err" | sed 's/^/      /'; return 1
     fi
-    if [ -n "$FS_PLUGIN_PATH" ]; then
-        new_sql "UPDATE ${DB_PREFIX}config SET value='$CONTAINER_ATTACH' WHERE namespace LIKE 'plugin.%' AND \`key\`='uploadpath'" >/dev/null
-        ok "File-system plugin path set to $CONTAINER_ATTACH in the copy"
-    fi
     ok "Database imported into the Docker copy"
 }
 
-write_config() {   # old ost-config.php with only the database settings changed
-    local cfg="$WEB_ROOT/include/ost-config.php" tmp; tmp=$(mktemp); chmod 600 "$tmp"
-    local pass; pass=$(grep '^OST_DB_PASS=' "$ENV_FILE" | cut -d= -f2-)
-    sed -E \
-        -e "s|^([[:space:]]*define\([[:space:]]*'DBHOST'[[:space:]]*,[[:space:]]*)'[^']*'|\1'db'|" \
-        -e "s|^([[:space:]]*define\([[:space:]]*'DBNAME'[[:space:]]*,[[:space:]]*)'[^']*'|\1'$DB_NAME'|" \
-        -e "s|^([[:space:]]*define\([[:space:]]*'DBUSER'[[:space:]]*,[[:space:]]*)'[^']*'|\1'osticket'|" \
-        -e "s|^([[:space:]]*define\([[:space:]]*'DBPASS'[[:space:]]*,[[:space:]]*)'[^']*'|\1'$pass'|" \
-        "$cfg" > "$tmp"
-    grep -q "OSTINSTALLED',TRUE" "$tmp" && grep -q "'DBHOST'[[:space:]]*,[[:space:]]*'db'" "$tmp" || { bad "Could not prepare ost-config.php"; rm -f "$tmp"; return 1; }
-    [ "$(get_config_value SECRET_SALT "$tmp")" = "$(get_config_value SECRET_SALT "$cfg")" ] || { bad "SECRET_SALT changed while preparing the config"; rm -f "$tmp"; return 1; }
-    dc run --rm -T --no-deps --entrypoint sh web -c 'cat > /var/osticket-config/ost-config.php && chown www-data:www-data /var/osticket-config/ost-config.php && chmod 644 /var/osticket-config/ost-config.php' < "$tmp" >/dev/null 2>&1 \
-        || { bad "Could not write the config into the Docker volume"; rm -f "$tmp"; return 1; }
-    rm -f "$tmp"
-    ok "ost-config.php copied (same SECRET_SALT and prefix, new database host and credentials)"
+write_config() {   # the old ost-config.php: the new backend reads SECRET_SALT from it
+    into osticket_config 'cat > /v/ost-config.php && chmod 644 /v/ost-config.php' < "$WEB_ROOT/include/ost-config.php" \
+        || { bad "Could not write ost-config.php into the Docker volume"; return 1; }
+    ok "ost-config.php copied (same SECRET_SALT)"
 }
 
-copy_attachments() {
-    [ -n "$ATTACH_SRC" ] || { info "No attachments folder to copy"; return 0; }
-    dc run --rm -T --no-deps --entrypoint sh web -c "find $CONTAINER_ATTACH -mindepth 1 -delete 2>/dev/null; tar -xf - -C $CONTAINER_ATTACH && chown -R www-data:www-data $CONTAINER_ATTACH" \
-        < <(tar -C "$ATTACH_SRC" -cf - .) >/dev/null 2>&1 || { bad "Copying attachments failed"; return 1; }
-    ok "Attachments copied"
+copy_files() {   # attachments, uploaded images and language packs
+    if [ -n "$ATTACH_SRC" ]; then
+        tar -C "$ATTACH_SRC" -cf - . | into osticket_attachments 'find /v -mindepth 1 -delete; tar -xf - -C /v && chown -R 10001:10001 /v' \
+            || { bad "Copying attachments failed"; return 1; }
+        ok "Attachments copied"
+    else info "No attachments folder to copy"; fi
+    if [ -d "$WEB_ROOT/images" ]; then
+        tar -C "$WEB_ROOT/images" -cf - . | into osticket_images 'tar -xf - -C /v && chown -R 10001:10001 /v && chmod -R a+rX /v' \
+            || { bad "Copying the images failed"; return 1; }
+        ok "Images copied"
+    fi
+    local f code packs; packs=$(mktemp -d)
+    for f in "$WEB_ROOT"/include/i18n/*.phar; do
+        [ -s "$f" ] || continue; code=$(basename "$f" .phar)
+        [ -d "$REPO/backend/locale/$code" ] || cp "$f" "$packs/"
+    done
+    if [ -n "$(ls -A "$packs")" ]; then
+        if docker run --rm --network none --user 0 -e DJANGO_SECRET_KEY=convert -v "$packs:/packs:ro" -v "$REPO/locale:/out" \
+                --entrypoint python "$IMAGE" manage.py convert_language_packs /packs --out /out >/dev/null; then
+            chmod -R a+rX "$REPO/locale"; ok "Language packs converted into $REPO/locale"
+        else warn "Converting the language packs failed (backend/README.md, Languages)"; fi
+    fi
+    rm -rf "$packs"
 }
 
-start_web() {
-    dc up -d web >/dev/null 2>&1 || { bad "Could not start the web container"; return 1; }
-    local i url="http://127.0.0.1:$(grep '^WEB_PORT=' "$ENV_FILE" | cut -d= -f2)/scp/login.php"
-    for i in $(seq 1 45); do curl -fs -o /dev/null "$url" && { ok "The Docker copy answers on $url"; return 0; }; sleep 2; done
-    bad "The Docker copy did not answer at $url. See: cd $REPO && docker compose logs web"; return 1
-}
-
-# ----------------------------------------------------------- verification ----
-verify() {
-    head1 "Verification (old site compared with the Docker copy)"
-    local port; port=$(grep '^WEB_PORT=' "$ENV_FILE" | cut -d= -f2)
-    local t o n
+# the old site's counts are compared before the copy is upgraded and used
+verify_data() {
+    head1 "Verification: data (old site compared with the Docker copy)"
+    local t o n before=$PROBLEMS
     for t in ticket thread thread_entry user staff organization file attachment task config; do
         o=$(old_sql "SELECT COUNT(*) FROM ${DB_PREFIX}$t"); n=$(new_sql "SELECT COUNT(*) FROM ${DB_PREFIX}$t")
         if [ -n "$o" ] && [ "$o" = "$n" ]; then ok "$t: $o rows in both"; else bad "$t: old $o, new ${n:-?}"; fi
     done
-    o=$(old_sql "SELECT value FROM ${DB_PREFIX}config WHERE namespace='core' AND \`key\`='schema_signature'")
-    n=$(new_sql "SELECT value FROM ${DB_PREFIX}config WHERE namespace='core' AND \`key\`='schema_signature'")
-    [ -n "$o" ] && [ "$o" = "$n" ] && ok "database schema signature is the same" || bad "schema signature differs (old '$o', new '${n:-?}')"
     if [ -n "$ATTACH_SRC" ]; then
         o="$(find "$ATTACH_SRC" -type f | wc -l | tr -d ' ') files, $(find "$ATTACH_SRC" -type f -exec cat {} + 2>/dev/null | wc -c | tr -d ' ') bytes"
-        n=$(dc run --rm -T --no-deps --entrypoint sh web -c "echo \"\$(find $CONTAINER_ATTACH -type f | wc -l | tr -d ' ') files, \$(find $CONTAINER_ATTACH -type f -exec cat {} + 2>/dev/null | wc -c | tr -d ' ') bytes\"" 2>/dev/null | tail -1)
+        n=$(into osticket_attachments 'echo "$(find /v -type f | wc -l | tr -d " ") files, $(find /v -type f -exec cat {} + 2>/dev/null | wc -c | tr -d " ") bytes"' </dev/null | tail -1)
         [ "$o" = "$n" ] && ok "attachments: $o in both" || bad "attachments: old $o, new ${n:-?}"
     fi
-    local hdr; hdr=$(curl -fsI "http://127.0.0.1:$port/scp/login.php" 2>/dev/null)
-    [ -n "$hdr" ] && ok "login page answers" || bad "login page does not answer"
-    echo "$hdr" | grep -qi 'x-content-type-options\|x-frame-options' && ok "security headers present" || warn "security headers not seen on the login page"
-    if dc logs web 2>&1 | grep -aE 'PHP (Fatal|Parse) error' >/dev/null; then bad "PHP errors in the container log"; else ok "no PHP fatal errors in the container log"; fi
+    [ "$PROBLEMS" -eq "$before" ]
+}
+
+upgrade_copy() {
+    dc run --rm -T volumes-owner >/dev/null 2>&1 || { bad "Could not hand the upload folders to the backend"; return 1; }
+    dc run --rm -T --no-deps backend python manage.py upgrade --yes || { bad "Upgrading the copy's database failed (see above)"; return 1; }
+    if [ -n "$FS_PLUGIN_PATH" ]; then
+        install_folder_storage || { bad "Could not install the storage plugin for the attachments on disk"; return 1; }
+    fi
+    ok "Database of the copy is ready for the new backend"
+}
+
+start_web() {
+    dc up -d backend web >/dev/null 2>&1 || { bad "Could not start the containers"; return 1; }
+    local i url="http://127.0.0.1:$(env_get WEB_PORT)"
+    for i in $(seq 1 60); do curl -fs -o /dev/null "$url/api/v1/auth/config" && curl -fs -o /dev/null "$url/scp/app/" && { ok "The Docker copy answers on $url"; return 0; }; sleep 2; done
+    bad "The Docker copy did not answer at $url. See: cd $REPO && docker compose logs backend web"; return 1
+}
+
+# ----------------------------------------------------------- verification ----
+verify_site() {
+    head1 "Verification: the site"
+    local port before=$PROBLEMS; port=$(env_get WEB_PORT)
+    local hdr; hdr=$(curl -fsI "http://127.0.0.1:$port/scp/app/" 2>/dev/null)
+    [ -n "$hdr" ] && ok "sign-in page answers" || bad "sign-in page does not answer"
+    echo "$hdr" | grep -qi 'x-content-type-options\|x-frame-options' && ok "security headers present" || warn "security headers not seen on the sign-in page"
+    if dc logs backend 2>&1 | grep -a 'Traceback (most recent call last)' >/dev/null; then bad "Errors in the backend log (docker compose logs backend)"; else ok "no errors in the backend log"; fi
     local pub; pub=$(docker ps --filter "label=com.docker.compose.project=$PROJECT" --format '{{.Names}} {{.Ports}}' | grep -E '0\.0\.0\.0|:::' || true)
     [ -z "$pub" ] && ok "nothing is published on the network (127.0.0.1 only)" || bad "published beyond 127.0.0.1: $pub"
-    [ "$PROBLEMS" -eq 0 ]
+    [ "$PROBLEMS" -eq "$before" ]
+}
+
+# import, config and files, compare, upgrade, start, look at the site
+load_copy() {   # DUMP.gz
+    PROBLEMS=0
+    import_db "$1" && write_config && copy_files || return 1
+    verify_data || return 1
+    upgrade_copy && start_web || return 1
+    verify_site
 }
 
 # ---------------------------------------------------------------- modes ----
@@ -561,26 +496,22 @@ do_start() {
     preflight
     report || exit 1
     echo ""; confirm "Back up the old site and build the Docker copy next to it?" || { echo "Stopped. Nothing was changed."; exit 0; }
-    state_set WEB_ROOT "$WEB_ROOT"; state_set ATTACH_SRC "$ATTACH_SRC"; state_set FS_PLUGIN_PATH "$FS_PLUGIN_PATH"; state_set EXTRA_PLUGINS "$EXTRA_PLUGINS"
+    state_set WEB_ROOT "$WEB_ROOT"; state_set ATTACH_SRC "$ATTACH_SRC"; state_set FS_PLUGIN_PATH "$FS_PLUGIN_PATH"; 
     PROBLEMS=0
     make_backup || exit 1
     local port; port=$(pick_port); state_set PORT "$port"
     head1 "Docker copy"
     write_env "$port" "$(rand 32)" "$(rand 32)"; ok "Credentials generated in $ENV_FILE (0600, not shown)"
-    write_assets; write_stack_files
-    build_images || exit 1
     state_set STARTED 1
+    build_images || exit 1
+    dc up --no-start >/dev/null 2>&1 || { bad "Could not create the containers and volumes"; exit 1; }
     dc up -d db >/dev/null 2>&1 || { bad "Could not start the database container"; exit 1; }
     wait_db || { bad "The database container did not become ready"; exit 1; }
-    import_db "$BACKUP_DIR/database.sql.gz" || exit 1
-    write_config || exit 1
-    copy_attachments || exit 1
-    start_web || exit 1
-    if verify; then
+    if load_copy "$BACKUP_DIR/database.sql.gz"; then
         state_set VERIFIED_START 1
         echo ""; echo -e "${GREEN}${BOLD}The Docker copy matches the old site.${NC}"
         echo "  Look at it through an SSH tunnel:  ssh -L $port:127.0.0.1:$port <this-server>   then  http://127.0.0.1:$port/scp/"
-        echo "  Do not work in it: mail fetching and alerts are live there (cron daemon is off). Data changed on the old site afterwards is brought over with --final-sync."
+        echo "  Do not work in it: data changed on the old site afterwards is brought over with --final-sync, which replaces the copy's. Mail is off there."
         echo "  Next: $0 --final-sync     (cutover checklist is printed at the end)"
     else
         echo -e "\n${RED}${BOLD}The copy does not match. Do not cut over.${NC} The old site was not touched. Fix the problem, or run $0 --cleanup and start again."
@@ -591,7 +522,7 @@ do_start() {
 do_final() {
     [ -z "$(state_get CUTOVER)" ] || die "The Docker site is live (after --cutover). A final sync would overwrite its data with the old site's. Run --rollback first if you really want to go back."
     [ -n "$(state_get STARTED)" ] || die "Nothing to sync: run $0 --start first."
-    WEB_ROOT=$(state_get WEB_ROOT); ATTACH_SRC=$(state_get ATTACH_SRC); FS_PLUGIN_PATH=$(state_get FS_PLUGIN_PATH); EXTRA_PLUGINS=$(state_get EXTRA_PLUGINS)
+    WEB_ROOT=$(state_get WEB_ROOT); ATTACH_SRC=$(state_get ATTACH_SRC); FS_PLUGIN_PATH=$(state_get FS_PLUGIN_PATH)
     BACKUP_DIR=$(state_get BACKUP_DIR); local port; port=$(state_get PORT)
     old_db_setup || die "Cannot read the old database settings"
     local now; now=$(old_sql "SELECT value FROM ${DB_PREFIX}config WHERE namespace='core' AND \`key\`='isonline'")
@@ -606,16 +537,12 @@ do_final() {
     [ -n "$(state_get PREV_ISONLINE)" ] || state_set PREV_ISONLINE "${now:-1}"
     old_sql "UPDATE ${DB_PREFIX}config SET value='0' WHERE namespace='core' AND \`key\`='isonline'" >/dev/null
     ok "Old site is offline for end users (was ${now:-1}). Roll back with: $0 --unfreeze"
-    PROBLEMS=0
     local dump="$BACKUP_DIR/final-$(date +%Y%m%d_%H%M%S).sql.gz"
     dump_old_db "$dump" || exit 1
-    dc stop web >/dev/null 2>&1
+    dc stop web backend >/dev/null 2>&1
     wait_db || { bad "Docker database not ready"; exit 1; }
-    import_db "$dump" || exit 1
-    write_assets; build_images || exit 1
-    copy_attachments || exit 1
-    start_web || exit 1
-    if verify; then
+    build_images || exit 1
+    if load_copy "$dump"; then
         state_set VERIFIED_FINAL 1
         print_checklist "$port"
     else
@@ -626,17 +553,20 @@ do_final() {
 
 print_checklist() {
     local port=$1
-    echo -e "$(cat <<EOF
+    local text; IFS= read -r -d "" text <<EOF
 
 ${BOLD}Cutover${NC}
  1. Check the copy once more:        ssh -L $port:127.0.0.1:$port <this-server>   then open http://127.0.0.1:$port/scp/  (log in, open a ticket and an attachment)
  2. Stop the OLD site's cron / mail fetching for osTicket (crontab entries listed above) if not already done.
- 3. Switch over:   sudo $0 --cutover
-    It stops the old web server and lets the Docker site answer on the port the old site used, so your proxy / DNS / address stay the same.
-    It also turns the Docker copy's cron on. Check the public address afterwards (log in, also through Keycloak).
-    (Manual alternative: point your proxy at http://127.0.0.1:$port, then in $REPO:  sed -i '/^OST_DISABLE_CRON=/d' .env && docker compose up -d)
- 4. The container runs cron.php itself every 5 minutes. Point mail piping at the container, and remove the old cron.php jobs.
- 5. From now on update it like any Docker install, in $REPO:  git pull && docker compose up -d --build
+ 3. Switch over. The new sign-in needs HTTPS.
+    - HTTPS is ended by a proxy on another machine:   sudo $0 --cutover
+      It stops the old web server and lets the Docker site answer on the port the old site used.
+    - HTTPS is ended by the web server on this machine: keep it, make it a reverse proxy to http://127.0.0.1:$port
+      (pass the Host and X-Forwarded-For headers), then in $REPO:
+        printf 'BACKEND_FORWARDED_PROTO=https\\\\nBACKEND_PROXY_HOPS=2\\\\nCOMPOSE_PROFILES=live\\\\n' >> .env
+        sed -i '/^BACKEND_MAIL_ENABLED=/d' .env && docker compose up -d
+ 4. Remove the old cron.php jobs and mail piping. Mail is fetched over IMAP/POP by the mail container.
+ 5. From now on update it with:  cd $REPO && ./update.sh
  6. Keep the old install and the backups ($BACKUP_DIR) for at least a week.
 
 ${BOLD}Rollback (any time before you delete the old install)${NC}
@@ -647,7 +577,7 @@ ${BOLD}Rollback (any time before you delete the old install)${NC}
  4. $0 --cleanup                     (removes the Docker copy; refuses while the Docker site is live)
  Data entered in the Docker copy after the cutover is not in the old site.
 EOF
-)"
+    echo -e "$text"
 }
 
 
@@ -657,8 +587,8 @@ svc() {   # svc ACTION UNIT   (systemd, else sysv service)
     else case "$1" in start|stop) service "$2" "$1" >/dev/null 2>&1 ;; *) return 0 ;; esac; fi
 }
 svc_enabled() { command -v systemctl >/dev/null 2>&1 && [ -d /run/systemd/system ] && systemctl is-enabled "$1" >/dev/null 2>&1; }
-env_set() { grep -v "^$1=" "$ENV_FILE" > "$ENV_FILE.tmp"; echo "$1=$2" >> "$ENV_FILE.tmp"; mv "$ENV_FILE.tmp" "$ENV_FILE"; chmod 600 "$ENV_FILE"; own "$ENV_FILE"; }
-env_del() { grep -v "^$1=" "$ENV_FILE" > "$ENV_FILE.tmp"; mv "$ENV_FILE.tmp" "$ENV_FILE"; chmod 600 "$ENV_FILE"; own "$ENV_FILE"; }
+env_del() { grep -v "^$1=" "$ENV_FILE" > "$ENV_FILE.tmp"; cat "$ENV_FILE.tmp" > "$ENV_FILE"; rm -f "$ENV_FILE.tmp"; }
+WORKERS="mail webhooks overdue housekeeping"
 
 # Reads a curl -i answer for the staff login address: the old (classic) site returns the login page, which says "osTicket";
 # version 3 and later redirects it to the React screens (/scp/app/).
@@ -709,11 +639,17 @@ do_cutover() {
     WEB_ROOT=$(state_get WEB_ROOT); old_db_setup || die "Cannot read the old database settings"
     head1 "Cutover: the Docker site takes over the old site's port"
     find_old_listener || exit 1
-    local old_port; old_port=$(grep '^WEB_PORT=' "$ENV_FILE" | cut -d= -f2)
+    local old_port; old_port=$(env_get WEB_PORT)
+    local url host; url=$(old_sql "SELECT value FROM ${DB_PREFIX}config WHERE namespace='core' AND \`key\`='helpdesk_url'"); host=$(host_of "$url")
     # HTTPS terminated by this machine's web server would be lost
     if [ "$CUT_PORT" != 443 ] && serves_https_here; then
-        bad "This machine's web server also answers HTTPS (port 443) for the site. The Docker site speaks plain HTTP only, so the secure address would stop working."
-        info "Put a TLS proxy in front (or on the other machine) first, or point it at http://127.0.0.1:$old_port yourself and skip --cutover."; exit 1
+        bad "This machine's web server ends HTTPS (port 443) for the site: stopping it would take HTTPS away."
+        info "Keep it and make it a reverse proxy to http://127.0.0.1:$old_port instead of --cutover (steps printed by --final-sync)."; exit 1
+    fi
+    if ! is_local_host "$host" && [[ "$url" != https://* ]]; then
+        bad "The help desk address is plain HTTP ($url). Sign-in on the new stack works only over HTTPS, so nothing was switched."
+        info "Put HTTPS in front (a reverse proxy with a certificate), set the address to https:// under Admin Panel > Settings > System"
+        info "on the old site, run --final-sync again, then --cutover."; exit 1
     fi
     ok "The old site is served by '$CUT_UNIT' on ${CUT_BIND}:${CUT_PORT}"
     [ -n "$(state_get VERIFIED_FINAL)" ] || warn "No --final-sync was done: data changed on the old site since --start is NOT in the Docker copy."
@@ -722,7 +658,7 @@ do_cutover() {
     echo "  This will:"
     echo "    1. stop and disable '$CUT_UNIT' (it stops EVERY site it serves: ${others:-no other sites found})"
     echo "    2. start the Docker site on ${CUT_BIND}:${CUT_PORT} (the address the old site used; proxies and DNS stay as they are)"
-    echo "    3. turn on cron / mail fetching in the Docker copy"
+    echo "    3. start the background workers and mail in the Docker copy"
     echo "  If the Docker site does not answer, step 1 is undone automatically. Undo later with: $0 --rollback"
     [ "$ASSUME_YES" -eq 1 ] || { read -r -p "  Type CUTOVER to continue: " a; [ "$a" = "CUTOVER" ] || { echo "Stopped. Nothing was changed."; exit 0; }; }
 
@@ -733,30 +669,34 @@ do_cutover() {
     if ss -ltnH 2>/dev/null | awk '{print $4}' | grep -Eq "[:.]$CUT_PORT\$"; then
         bad "Port $CUT_PORT is still in use after stopping $CUT_UNIT (another process?). Restoring."; svc start "$CUT_UNIT"; exit 1
     fi
-    env_set WEB_PORT "$CUT_PORT"; env_set WEB_BIND "$CUT_BIND"; env_del OST_DISABLE_CRON
-    if ! dc up -d web >/dev/null 2>&1 || ! wait_site "$CUT_PORT"; then
+    env_set WEB_PORT "$CUT_PORT"; env_set WEB_BIND "$CUT_BIND"
+    if ! is_local_host "$host"; then env_set BACKEND_FORWARDED_PROTO https; env_set BACKEND_PROXY_HOPS 2; fi
+    if ! dc up -d backend web >/dev/null 2>&1 || ! wait_site "$CUT_PORT"; then
         bad "The Docker site does not answer on port $CUT_PORT. Undoing the cutover."
-        dc stop web >/dev/null 2>&1; cp -p "$ENV_FILE.pre-cutover" "$ENV_FILE"; svc start "$CUT_UNIT"; dc up -d web >/dev/null 2>&1
+        dc stop web >/dev/null 2>&1; cp -p "$ENV_FILE.pre-cutover" "$ENV_FILE"; svc start "$CUT_UNIT"; dc up -d backend web >/dev/null 2>&1
         state_set CUT_PORT ""; exit 1
     fi
     [ "$was_enabled" -eq 1 ] && svc disable "$CUT_UNIT"
     # a --final-sync leaves the old site's "offline" flag in the copy: restore the setting the site had before
     local prev; prev=$(state_get PREV_ISONLINE)
     [ -n "$prev" ] && { new_sql "UPDATE ${DB_PREFIX}config SET value='$prev' WHERE namespace='core' AND \`key\`='isonline'" >/dev/null; ok "Site online/offline setting restored in the Docker copy (isonline=$prev)"; }
-    dc exec -T web true >/dev/null 2>&1 && ok "Cron daemon is running in the Docker copy"
+    env_set COMPOSE_PROFILES live; env_del BACKEND_MAIL_ENABLED
+    dc up -d >/dev/null 2>&1 && ok "Background workers and mail are on in the Docker copy" || warn "The background workers did not start: cd $REPO && docker compose up -d"
     systemctl is-enabled docker >/dev/null 2>&1 || warn "The docker service is not enabled at boot: run 'systemctl enable docker' so the site comes back after a reboot."
     state_set CUTOVER 1
     ok "The Docker site now answers on ${CUT_BIND}:${CUT_PORT}"
     echo -e "$(cat <<MSG
 
 ${BOLD}Done. Check it now${NC}
-  • open the public address, log in (Keycloak too), open a ticket and an attachment
+  • open the public address, log in, open a ticket and an attachment
   • send a test reply and check that mail arrives; check that incoming mail creates a ticket
-  • move any mail piping of the old site to the container, and remove its cron.php jobs (the container runs its own)
-  • update later with:  cd $REPO && git pull && docker compose up -d --build
+  • remove the cron.php jobs and mail piping of the old site (mail is fetched over IMAP/POP by the mail container)
+  • update later with:  cd $REPO && ./update.sh
   • undo everything:   $0 --rollback   (data entered in the Docker site since now stays only there)
 MSG
 )"
+    head1 "Also"
+    switch_notes "$url" "$DB_PREFIX"
 }
 
 serves_https_here() {
@@ -768,16 +708,17 @@ serves_https_here() {
 do_rollback() {
     [ -n "$(state_get CUTOVER)" ] || die "No cutover to undo."
     local unit port old; unit=$(state_get CUT_UNIT); port=$(state_get CUT_PORT); old=$(state_get CUT_OLD_PORT)
-    echo "  This stops the Docker site, starts '$unit' again on port $port, and turns the Docker copy's cron off."
+    echo "  This stops the Docker site, starts '$unit' again on port $port, and turns the Docker copy's workers and mail off."
     echo "  Data entered in the Docker site since the cutover stays only in the Docker copy (it is not copied back)."
     [ "$ASSUME_YES" -eq 1 ] || { read -r -p "  Type ROLLBACK to continue: " a; [ "$a" = "ROLLBACK" ] || { echo "Stopped."; exit 0; }; }
-    dc stop web >/dev/null 2>&1
-    env_set WEB_PORT "$old"; env_set WEB_BIND 127.0.0.1; env_set OST_DISABLE_CRON 1
+    dc stop web backend $WORKERS >/dev/null 2>&1
+    env_set WEB_PORT "$old"; env_set WEB_BIND 127.0.0.1; env_set BACKEND_MAIL_ENABLED 0
+    env_del COMPOSE_PROFILES; env_del BACKEND_FORWARDED_PROTO; env_del BACKEND_PROXY_HOPS
     svc start "$unit"; [ "$(state_get CUT_WAS_ENABLED)" = 1 ] && svc enable "$unit"
-    dc up -d web >/dev/null 2>&1
+    dc up -d backend web >/dev/null 2>&1
     state_set CUTOVER ""
     WEB_ROOT=$(state_get WEB_ROOT); old_db_setup >/dev/null 2>&1 && serves_site "$port" && ok "The old site answers on port $port again" || warn "Check that $unit is running and the old site answers on port $port."
-    ok "The Docker copy is back on 127.0.0.1:$old with cron off. Remove it with $0 --cleanup if you no longer need it."
+    ok "The Docker copy is back on 127.0.0.1:$old with mail off. Remove it with $0 --cleanup if you no longer need it."
 }
 
 do_unfreeze() {
@@ -793,9 +734,9 @@ do_cleanup() {
     echo "This removes the Docker copy this script created (containers, volumes, images, generated files)."
     echo "It never touches the backups or the old install."
     confirm "Remove the Docker copy?" || exit 0
-    if [ -f "$COMPOSE_FILE" ]; then dc down -v --remove-orphans >/dev/null 2>&1 && ok "Containers and volumes removed"; fi
-    docker images -q "${PROJECT}-web" 2>/dev/null | xargs -r docker rmi >/dev/null 2>&1 || true
-    rm -f "$COMPOSE_FILE" "$ENV_FILE"
+    if [ -f "$ENV_FILE" ]; then COMPOSE_PROFILES=live dc down -v --remove-orphans >/dev/null 2>&1 && ok "Containers and volumes removed"; fi
+    docker rmi "$IMAGE" osticket-migrated-web >/dev/null 2>&1 || true
+    rm -f "$ENV_FILE" "$ENV_FILE.pre-cutover"
     [ -n "$(state_get PREV_ISONLINE)" ] && warn "The old site is still frozen: run $0 --unfreeze"
     local b; b=$(state_get BACKUP_DIR); rm -f "$STATE"
     ok "Done."; [ -n "$b" ] && info "Backups kept in $b"

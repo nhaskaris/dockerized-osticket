@@ -70,7 +70,7 @@ services:
     security_opt:
       - no-new-privileges:true
     ports:
-      - "${DB_BIND:-127.0.0.1}:${DB_PORT}:3306"
+      - "${DB_BIND:-127.0.0.1}:${DB_PORT:-3306}:3306"
     environment:
       - TZ=${TZ}
     env_file: .env
@@ -145,7 +145,7 @@ services:
     depends_on:
       - backend
     ports:
-      - "${WEB_PORT:-8080}:8080"
+      - "${WEB_BIND:+${WEB_BIND}:}${WEB_PORT:-8080}:8080"
     environment:
       - TZ=${TZ}
       # "https" when visitors reach the site over TLS ended in front of this container

@@ -147,6 +147,26 @@ class Plugins(AdminView):
             "replaces_version": current["manifest"]["version"] if current else None})
 
 
+def register(plugin_id: str, digest: str, found: dict) -> dict:
+    """Write the unpacked code of this digest into the registry; a newer version keeps the one before it."""
+    handlers = found["handlers"]
+    with transaction.atomic():
+        code = {"manifest": found["manifest"], "digest": digest, "handlers": handlers, "failures": 0, "error": ""}
+        if plugin_id in plugins.all_rows():
+            def change(row):
+                if row["digest"] != code["digest"]:
+                    dropped = (row.get("previous") or {}).get("digest")
+                    row["previous"] = {k: row[k] for k in ("manifest", "digest", "handlers")}
+                    if dropped and dropped != code["digest"]:
+                        shutil.rmtree(plugins.directory(plugin_id, dropped), ignore_errors=True)
+                row.update(code)
+
+            return plugins.update(plugin_id, change)
+        row = code | {"enabled": False, "instances": {}, "next": 1, "previous": None}
+        Config.objects.create(namespace=plugins.NAMESPACE, key=plugin_id, value=json.dumps(row), updated=timezone.now())
+        return row
+
+
 class InstallInput(serializers.Serializer):
     token = serializers.CharField(max_length=24)
     password = serializers.CharField(max_length=128, trim_whitespace=False)
@@ -171,22 +191,7 @@ class Install(AdminView):
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.move(folder, target)
         shutil.rmtree(folder, ignore_errors=True)
-        handlers = found["handlers"]
-        with transaction.atomic():
-            code = {"manifest": manifest, "digest": data["token"], "handlers": handlers, "failures": 0, "error": ""}
-            if plugin_id in plugins.all_rows():
-                def change(row):
-                    if row["digest"] != code["digest"]:
-                        dropped = (row.get("previous") or {}).get("digest")
-                        row["previous"] = {k: row[k] for k in ("manifest", "digest", "handlers")}
-                        if dropped and dropped != code["digest"]:
-                            shutil.rmtree(plugins.directory(plugin_id, dropped), ignore_errors=True)
-                    row.update(code)
-
-                row = plugins.update(plugin_id, change)
-            else:
-                row = code | {"enabled": False, "instances": {}, "next": 1, "previous": None}
-                Config.objects.create(namespace=plugins.NAMESPACE, key=plugin_id, value=json.dumps(row), updated=timezone.now())
+        row = register(plugin_id, data["token"], found)
         return Response(detail(plugin_id, row), status=201)
 
 

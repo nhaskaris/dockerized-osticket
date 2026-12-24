@@ -41,6 +41,10 @@ The sign-in cookies are marked Secure: open the site over **HTTPS** (TLS ended i
 `BACKEND_FORWARDED_PROTO=https` and `BACKEND_PROXY_HOPS=2`), or on `localhost` for a try. An existing database may
 need `manage.py upgrade` first (below). A new, empty one is installed at start-up (next section).
 
+To switch a site that already runs in Docker, `./update.sh` does the backup, the settings, the database upgrade and the
+start (top-level README, "Updating with `update.sh`"). `python manage.py plugin <folder>` installs one of the plugins in
+`backend/plugins/` from the command line.
+
 ## A first install, without PHP
 
 `python manage.py install` sets up an empty database: the tables and starting data of a fresh osTicket, then the name,
