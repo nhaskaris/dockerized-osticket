@@ -1,5 +1,5 @@
-# On top of docker-compose.django.yml for a site that migrate-to-docker.sh moved from a server:
-# .env has COMPOSE_FILE=docker-compose.django.yml:docker-compose.migrated.yml and COMPOSE_PROJECT_NAME=osticket-migrated.
+# On top of docker-compose.yml for a site that migrate-to-docker.sh moved from a server:
+# .env has COMPOSE_FILE=docker-compose.yml:docker-compose.migrated.yml and COMPOSE_PROJECT_NAME=osticket-migrated.
 # The fixed container names are dropped so another osTicket can run on the same machine, the database is not published,
 # and the background workers (which send and fetch mail) start only with COMPOSE_PROFILES=live, set at the cutover.
 x-worker: &worker

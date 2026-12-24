@@ -1,14 +1,14 @@
-# Publishes a GitHub Release whenever osTicket/upload/include/fork-version.txt changes.
+# Publishes a GitHub Release whenever fork-version.txt changes.
 # To ship a release: edit that file (e.g. 2.1.0), commit, push. The release is named v<version>,
-# its notes list the commit messages since the previous release (grouped as New / Fixes / Other), and a zip of
-# osTicket/upload is attached (with the React screens built into scp/app). Nothing happens if that release already exists.
+# its notes list the commit messages since the previous release (grouped as New / Fixes / Other). Nothing happens
+# if that release already exists.
 name: Release
 
 on:
   push:
     branches: [v2, main]
     paths:
-      - osTicket/upload/include/fork-version.txt
+      - fork-version.txt
   workflow_dispatch:
 
 permissions:
@@ -29,7 +29,7 @@ jobs:
       - name: Read version
         id: v
         run: |
-          version=$(tr -d '[:space:]' < osTicket/upload/include/fork-version.txt)
+          version=$(tr -d '[:space:]' < fork-version.txt)
           if ! echo "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$'; then
             echo "::error::fork-version.txt must look like 2.1.0 (got '$version')"; exit 1
           fi
@@ -77,32 +77,6 @@ jobs:
             gh release edit "$TAG" --notes-file notes.md
           fi
 
-      - uses: actions/setup-node@v4
-        if: steps.exists.outputs.skip != 'true'
-        with:
-          node-version: 24
-          cache: npm
-          cache-dependency-path: frontend/package-lock.json
-
-      # The React screens are not committed (scp/app is git-ignored): build them for the zip.
-      - name: Build the React screens
-        if: steps.exists.outputs.skip != 'true'
-        working-directory: frontend
-        run: |
-          npm ci
-          npm run build
-          test -f ../osTicket/upload/scp/app/index.html
-
-      - name: Package the helpdesk files
-        if: steps.exists.outputs.skip != 'true'
-        run: |
-          dir="osticket-${{ steps.v.outputs.tag }}"
-          mkdir "$dir"
-          git archive HEAD:osTicket/upload | tar -x -C "$dir"
-          mkdir -p "$dir/scp/app"
-          cp -R osTicket/upload/scp/app/. "$dir/scp/app/"
-          zip -qr "$dir.zip" "$dir"
-
       - name: Create the release
         if: steps.exists.outputs.skip != 'true'
         env:
@@ -111,5 +85,5 @@ jobs:
           flags=""
           # a version like 2.1.0-beta.1 is published as a pre-release (the update notice ignores those)
           case "${{ steps.v.outputs.version }}" in *-*) flags="--prerelease" ;; esac
-          gh release create "${{ steps.v.outputs.tag }}" "osticket-${{ steps.v.outputs.tag }}.zip" \
+          gh release create "${{ steps.v.outputs.tag }}" \
             --target "$GITHUB_SHA" --title "${{ steps.v.outputs.tag }}" --notes-file notes.md $flags

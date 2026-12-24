@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { t } from './i18n'
-import { ApiError, get, go, post, url, setCsrf, here, resetInfo, type FormField, type Group } from './capi'
+import { ApiError, get, go, post, url, here, resetInfo, type FormField, type Group } from './capi'
 import { Html } from './Html'
 import { useChallenge } from './Challenge'
 import { Errors, Field, Link, Raw, Spinner, startValues, useNotify, useSession } from './PortalUi'
@@ -83,7 +83,6 @@ export function Login() {
     e.preventDefault(); setBusy(true); setError('')
     try {
       const r = await post<{ redirect: string; csrf: string }>('login', { luser: user, lpasswd: pass, challenge: check.token(), ...extras(form.current, ['luser', 'lpasswd']) })
-      setCsrf(r.csrf)
       location.href = r.redirect
     } catch (x) {
       if (x instanceof ApiError) { setError(x.message); setReset(true) } else setError(t('Something went wrong'))

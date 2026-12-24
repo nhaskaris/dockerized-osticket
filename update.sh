@@ -6,7 +6,7 @@
 #   ./update.sh --no-pull     the same with the code as it is now
 #   ./update.sh --check       say what would happen; changes nothing
 #
-# A site that still runs the PHP web container is switched to the Django stack (docker-compose.django.yml).
+# A site that still runs the PHP web container is switched to this stack (docker-compose.yml).
 # Options: --backup-dir DIR, --yes (do not ask), --help
 ###########################################################################
 set -uo pipefail
@@ -40,14 +40,15 @@ docker compose version >/dev/null 2>&1 && docker info >/dev/null 2>&1 || die "Do
 command -v openssl >/dev/null 2>&1 || die "openssl is required"
 
 # ----------------------------------------------------- what runs here ----
-SWITCH=0; LIVE=1; COMPOSE_WANTED="docker-compose.django.yml"
+SWITCH=0; LIVE=1; COMPOSE_WANTED="docker-compose.yml"
+MIGRATED="docker-compose.yml:docker-compose.migrated.yml"
 case "$(env_get COMPOSE_FILE)" in
-    ""|docker-compose.yml|docker-compose.yml:docker-compose.backend.yml) SWITCH=1 ;;
-    docker-compose.django.yml) ;;
-    docker-compose.django.yml:docker-compose.migrated.yml)
-        COMPOSE_WANTED=$(env_get COMPOSE_FILE); [ "$(env_get COMPOSE_PROFILES)" = live ] || LIVE=0 ;;
+    ""|docker-compose.yml|docker-compose.django.yml) ;;
+    docker-compose.yml:docker-compose.backend.yml) SWITCH=1 ;;
+    "$MIGRATED"|docker-compose.django.yml:docker-compose.migrated.yml)
+        COMPOSE_WANTED=$MIGRATED; [ "$(env_get COMPOSE_PROFILES)" = live ] || LIVE=0 ;;
     docker-compose.migrate.yml)
-        SWITCH=1; COMPOSE_WANTED="docker-compose.django.yml:docker-compose.migrated.yml"; [ "$(env_get OST_DISABLE_CRON)" = 1 ] && LIVE=0 ;;
+        SWITCH=1; COMPOSE_WANTED=$MIGRATED; [ "$(env_get OST_DISABLE_CRON)" = 1 ] && LIVE=0 ;;
     *) die "COMPOSE_FILE in .env is '$(env_get COMPOSE_FILE)', which this script does not know. Update it by hand (backend/README.md)." ;;
 esac
 
@@ -63,6 +64,13 @@ PROJECT=$(dc config 2>/dev/null | sed -n 's/^name: //p')
 [ -n "$PROJECT" ] || { dc config >/dev/null; die "Docker Compose cannot read the settings (see above)."; }
 docker volume inspect "${PROJECT}_db_data" >/dev/null 2>&1 || die "No database volume '${PROJECT}_db_data': there is no site here to update. First install: backend/README.md."
 
+# The PHP web container listens on 80, ours on 8080; without one, only this stack has the volume of the built screens.
+on_php() {
+    local web; web=$(docker ps -aq --filter "label=com.docker.compose.project=$PROJECT" --filter label=com.docker.compose.service=web | head -1)
+    if [ -n "$web" ]; then docker inspect -f '{{json .Config.ExposedPorts}}' "$web" | grep -q '"80/tcp"'
+    else ! docker volume inspect "${PROJECT}_osticket_app_web" >/dev/null 2>&1; fi
+}
+on_php && SWITCH=1
 wait_db() {
     local i
     for i in $(seq 1 60); do sql "SELECT 1" >/dev/null && return 0; sleep 2; done
@@ -115,7 +123,7 @@ if [ "$SWITCH" = 1 ]; then
     if [[ "$URL" == https://* ]] && ! is_local_host "$HOST" && [ -z "$(env_get BACKEND_FORWARDED_PROTO)" ]; then
         env_set BACKEND_FORWARDED_PROTO https; env_set BACKEND_PROXY_HOPS 2
     fi
-    if [ "$COMPOSE_WANTED" != docker-compose.django.yml ]; then
+    if [ "$COMPOSE_WANTED" != docker-compose.yml ]; then
         [ -n "$(env_get WEB_BIND)" ] || env_set WEB_BIND 127.0.0.1
         [ "$LIVE" = 1 ] && env_set COMPOSE_PROFILES live || env_set BACKEND_MAIL_ENABLED 0
     fi
@@ -124,7 +132,7 @@ fi
 head1 "Building the images (the site keeps running)"
 dc build -q >/dev/null || { cp "$BACKUP_DIR/env" "$ENV_FILE"; die "Building failed (see above). The site is unchanged."; }
 ok "Built"
-IMAGE=osticket-backend; [ "$COMPOSE_WANTED" != docker-compose.django.yml ] && IMAGE=osticket-migrated-backend
+IMAGE=osticket-backend; [ "$COMPOSE_WANTED" != docker-compose.yml ] && IMAGE=osticket-migrated-backend
 
 head1 "Backup → $BACKUP_DIR"
 ( umask 077; dc exec -T db sh -c 'mysqldump -uroot -p"$MYSQL_ROOT_PASSWORD" --single-transaction --routines --triggers --no-tablespaces "$MYSQL_DATABASE"' 2>/dev/null | gzip > "$BACKUP_DIR/database.sql.gz" ) \

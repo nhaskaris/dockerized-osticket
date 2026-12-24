@@ -25,7 +25,7 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y gcc pkg-config default-libmysqlclient-dev
       - run: pip install --require-hashes -r requirements.txt -r requirements-dev.txt
       - run: ruff check .
-      - run: bandit -q -r config core osticket api tools -c pyproject.toml
+      - run: bandit -q -r config core osticket api -c pyproject.toml
       # CVE-2026-137940: pillow's ImageMath, which nothing here uses, and no fixed release yet. Drop the exception then.
       - run: pip-audit -r requirements.txt --require-hashes --disable-pip --ignore-vuln CVE-2026-137940
       - run: python -m pytest -q

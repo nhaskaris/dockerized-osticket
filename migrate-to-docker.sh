@@ -34,10 +34,9 @@ WARNINGS=0; PROBLEMS=0
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$REPO" || exit 1
 STATE="$REPO/.migrate-state"
-COMPOSE_FILES="docker-compose.django.yml:docker-compose.migrated.yml"
+COMPOSE_FILES="docker-compose.yml:docker-compose.migrated.yml"
 ENV_FILE="$REPO/.env"
 . "$REPO/docker/scripts-common.sh"
-UPLOAD="$REPO/osTicket/upload"
 PROJECT="osticket-migrated"
 CONTAINER_ATTACH="/var/www/html/attachments"
 IMAGE="osticket-migrated-backend"
@@ -99,7 +98,6 @@ find_installs() {
         for d in "${dirs[@]}"; do find "$d" -maxdepth 5 -path '*/include/ost-config.php' 2>/dev/null; done
     } | sed 's#/include/ost-config.php$##' | while read -r c; do
         c=$(cd "$c" 2>/dev/null && pwd) || continue
-        [ "$c" = "$REPO/osTicket/upload" ] && continue
         echo "$c"
     done | sort -u
 }
@@ -142,7 +140,7 @@ dump_old_db() {   # DEST.gz
 }
 
 # ------------------------------------------------------------ Docker side ----
-dc() { docker compose -p "$PROJECT" --project-directory "$REPO" --env-file "$ENV_FILE" -f "$REPO/docker-compose.django.yml" -f "$REPO/docker-compose.migrated.yml" "$@"; }
+dc() { docker compose -p "$PROJECT" --project-directory "$REPO" --env-file "$ENV_FILE" -f "$REPO/docker-compose.yml" -f "$REPO/docker-compose.migrated.yml" "$@"; }
 new_sql() {   # SQL → stdout (runs inside the new db container as the osTicket user)
     dc exec -T db sh -c 'mysql -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" -N -B "$MYSQL_DATABASE" -e "$0"' "$1" 2>/dev/null
 }

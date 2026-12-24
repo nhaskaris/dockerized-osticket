@@ -58,10 +58,9 @@ export function state(d: DjSummary): TicketState {
   }
 }
 
-export async function ticket(id: number, audit: boolean): Promise<Ticket | undefined> {
+export async function ticket(id: number, audit: boolean): Promise<Ticket> {
   await agentZone()
   const d = await django<DjTicket>('GET', `/tickets/${id}`)
-  if (!d) return undefined
   const thread = [...d.thread.entries.map((e) => entry(id, e)), ...(d.thread.events ?? []).map(event)]
     .sort((a, b) => a.ts - b.ts || Number(b.type === 'event') - Number(a.type === 'event') || Math.abs(a.id) - Math.abs(b.id))
   return {
@@ -75,10 +74,9 @@ export async function ticket(id: number, audit: boolean): Promise<Ticket | undef
 
 const DATE_COLUMNS = ['created', 'lastupdate', 'est-duedate', 'duedate', 'closed']
 
-export async function table(query: URLSearchParams): Promise<TicketList | undefined> {
+export async function table(query: URLSearchParams): Promise<TicketList> {
   await agentZone()
   const d = await django<TicketList>('GET', '/tickets/table?' + query)
-  if (!d) return undefined
   const dates = d.columns.map((c) => DATE_COLUMNS.includes(c.kind))
   const search = d.queue.id === 0
   const words = query.get('q')
@@ -90,9 +88,9 @@ export async function table(query: URLSearchParams): Promise<TicketList | undefi
 }
 
 type DjOptions = { statuses: Options['statuses']; agents: Named[]; teams: Named[] }
-export async function options(id?: number): Promise<Options | undefined> {
+export async function options(id?: number): Promise<Options> {
   const d = await django<DjOptions>('GET', id ? `/tickets/${id}/options` : '/tickets/options')
-  return d && {
+  return {
     statuses: d.statuses,
     agents: d.agents.map((a) => ({ key: `staff:${a.id}`, name: a.name })),
     teams: d.teams.map((a) => ({ key: `team:${a.id}`, name: a.name })),
@@ -167,9 +165,9 @@ export async function post(p: PostPayload, files: File[]): Promise<Entry> {
   return entry(p.id, d.entry)
 }
 
-export async function replyOptions(id: number): Promise<ReplyOptions | undefined> {
+export async function replyOptions(id: number): Promise<ReplyOptions> {
   const d = await django<{ rich_text: boolean; canned: ReplyOptions['canned']; signatures: ReplyOptions['signatures']; default_signature: string }>('GET', `/tickets/${id}/reply-options`)
-  return d && { richText: d.rich_text, canned: d.canned, signatures: d.signatures, defaultSignature: d.default_signature }
+  return { richText: d.rich_text, canned: d.canned, signatures: d.signatures, defaultSignature: d.default_signature }
 }
 
 // ---- fields
@@ -191,10 +189,10 @@ export function field(f: FieldInfo): FieldInfo {
 }
 const fieldsData = (d: FieldsData): FieldsData => ({ head: d.head.map(field), core: d.core.map(field), forms: d.forms.map((g) => ({ title: g.title, fields: g.fields.map(field) })) })
 
-export async function fields(id: number): Promise<FieldsData | undefined> {
+export async function fields(id: number): Promise<FieldsData> {
   await agentZone()
   const d = await django<FieldsData>('GET', `/tickets/${id}/fields`)
-  return d && fieldsData(d)
+  return fieldsData(d)
 }
 
 export async function saveField(id: number, key: string, value: unknown, comments: string): Promise<{ ok: boolean }> {
@@ -215,10 +213,10 @@ export async function answered(id: number, value: boolean): Promise<TicketState>
 // ---- people and relations
 
 type DjRelations = Omit<Relations, 'collaborators'> & { collaborators: { user: { id: number; name: string; email: string | null }; active: boolean }[] }
-export async function relations(id: number): Promise<Relations | undefined> {
+export async function relations(id: number): Promise<Relations> {
   await agentZone()
   const d = await django<DjRelations>('GET', `/tickets/${id}/relations`)
-  return d && {
+  return {
     ...d,
     collaborators: d.collaborators.map((c) => ({ id: c.user.id, name: c.user.name, email: c.user.email ?? '', active: c.active })),
     tasks: d.tasks.map((k) => ({ ...k, due: k.due ? when(k.due) : null })),
@@ -245,9 +243,9 @@ export async function merge(id: number, mode: string, numbers: string[], partici
 
 // ---- opening a ticket
 
-export async function createOptions(): Promise<CreateOptions | undefined> {
+export async function createOptions(): Promise<CreateOptions> {
   const d = await django<{ topics: Named[]; priorities: Named[]; sources: CreateOptions['sources']; departments: Named[]; defaults: { topic: number | null; priority: number; source: string }; rich_text: boolean; can_assign: boolean }>('GET', '/tickets/create-options')
-  return d && {
+  return {
     topics: d.topics, priorities: d.priorities, sources: d.sources, depts: d.departments,
     defaults: { topicId: d.defaults.topic ?? 0, priority: d.defaults.priority, source: d.defaults.source },
     richText: d.rich_text, canAssign: d.can_assign, csrf: '',
@@ -256,9 +254,9 @@ export async function createOptions(): Promise<CreateOptions | undefined> {
 
 export const entrySeed = async (id: number) => django<EntrySeed>('GET', `/thread-entries/${id}/seed`)
 
-export async function topicForm(id: number): Promise<{ title: string; fields: FieldInfo[] }[] | undefined> {
+export async function topicForm(id: number): Promise<{ title: string; fields: FieldInfo[] }[]> {
   const d = await django<{ groups: { title: string; fields: FieldInfo[] }[] }>('GET', `/help-topics/${id}/form`)
-  return d && d.groups.map((g) => ({ title: g.title, fields: g.fields.filter((f) => (f.kind as string) !== 'files') })).filter((g) => g.fields.length)
+  return d.groups.map((g) => ({ title: g.title, fields: g.fields.filter((f) => (f.kind as string) !== 'files') })).filter((g) => g.fields.length)
 }
 
 export async function create(p: CreatePayload, files: File[]): Promise<{ id: number; number: string }> {

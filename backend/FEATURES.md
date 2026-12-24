@@ -1,6 +1,6 @@
-# Django port: what is done, what is left, and how it compares with PHP
+# What the backend does
 
-Checked against the code on 2026-12-23. Read this first when picking the work up again. **`legacy/ported.yaml` says which PHP routes are already ported (do not read their PHP again) and which are todo**; refresh it with `python manage.py ported_routes --write [--todo]` (a test fails if it is stale). Details are in `README.md`; routes are in `api/urls.py`.
+What the backend does, area by area, and what is left. Details are in `README.md`; the routes are in `api/urls.py`.
 
 ```
 /api/v1  (Django 5.2 + DRF, managed=False models on the osTicket tables, problem+json errors)
@@ -119,13 +119,13 @@ Checked against the code on 2026-12-23. Read this first when picking the work up
   of the status list.
 - Custom forms and the property fields of lists (`/forms`): add, change and remove fields, and the settings of each
   field (`/forms/{formId}/fields/{id}/configuration`: visible, required, editable, help text, per-type options). A
-  field with answers is only taken off its form. The PHP panel's flat search table is not rebuilt when fields change.
+  field with answers is only taken off its form.
 - Queue editor (`/queues`, `/queues/form`, `/queues/preview`, `/queues/bulk`, column and sort definitions). Only criteria
   the ticket search can evaluate are offered; others already in a queue are kept. Dates typed into custom fields cannot
   be searched.
 - Issues and system status (`/issues`): issues, their updates, services with health checks (run by the housekeeping
-  worker), subscriber mails and the public-page switch. The links in those mails and the heartbeat address still point
-  at the PHP `status.php`, until the public status page is ported.
+  worker), subscriber mails and the public-page switch. The links in those mails and the heartbeat address use
+  `status.php`, which `api/oldlinks.py` answers.
 - Logos and login backdrops (`/settings/logo`): upload, choose which one each place uses, delete.
 - Business hour and holiday schedules (`/schedules`, entries, clone, `/schedules/{id}/diagnostic`).
 - Administrators only: agents, teams, roles and departments (list, view, add, edit, bulk actions), CSV export of agents and
@@ -139,65 +139,19 @@ Checked against the code on 2026-12-23. Read this first when picking the work up
 
 ## Left to do
 
-**A. Needed before PHP can be removed**
-1. External API (`/api/...` with an API key): create a ticket, list, read, reply, assign, attachments, help topics,
-   departments, teams (`osTicket/upload/api/http.php`). Django manages the keys but answers none of these.
-2. The remote cron address (`api/cron.php`). The workers cover what cron does. Mail piping (`api/pipe.php`,
-   `/api/tickets.email`) is dropped: mail comes in over IMAP/POP fetching.
-3. A new installation: the database is still created by PHP's `setup/`, which `docker-entrypoint.sh` calls.
-4. Database upgrades: the models are `managed = False` and nothing in Django changes an existing schema.
-5. Command-line tools (`manage.php`: agent, user, organization, export, import, list, upgrade ...): decide which are
-   still wanted.
-6. Settings screens for LDAP and OAuth2. Signing in works from the settings already in the database, but they can no
-   longer be changed: the old plugin screens are gone and no new plugin replaces them.
-7. Public addresses: the PHP page names, the mail links, the logos and avatars answer from Django
-   (`api/oldlinks.py`, off until the switch: `BACKEND_PAGES=1`). Still on PHP: `file.php` (its links expire after a
-   day), the print link of a ticket and the portal's translations fallback. At the switch the images, styles and built
-   screens in `osTicket/upload` must keep being served, and `SECRET_SALT` kept, or old ticket links stop working.
-8. The switch itself: workers on by default, PHP fallbacks removed from the React code, PHP removed.
+- An OpenAPI description of `/api/v1`, with a test against drift, and consistent error codes.
+- A private certificate authority for the LDAP server is not checked or documented.
 
-**B. Missing features**
-- `openapi.yaml` with a test against drift, and consistent error codes.
+**Differences from the PHP osTicket**
+- Blocked external images cannot be loaded for one message.
+- The API for other programs takes JSON only, no XML.
+- The site is served at the root of its address, not in a subfolder.
+- Mail piping is not supported: mail is fetched over IMAP/POP.
+- Two-factor sign-in is required of every agent unless `BACKEND_REQUIRE_2FA=0`.
+- Keyword search uses `LIKE`, not osTicket's search index.
 
-**C. Differs from PHP**
-- Keyword search uses `LIKE` and orders by where it matched, not osTicket's search index.
-- Some audit descriptions are shorter (a settings change shows the setting's name, not its label).
-- Overdue tasks are flagged and alerted (PHP never did); tasks more than a day late are flagged without mail.
-- Plugin setting labels show in English on Greek screens; some server error texts may too (not checked).
-
-**D. Not tested**
-- In a browser: password reset, forced password change, a new plugin version and roll-back, portal registration and
-  access links, a visual pass of the portal, LDAP and OAuth2 against a real provider.
+**Not tested**
+- In a browser: password reset, forced password change, portal registration and access links, single sign-on against a
+  real provider.
 - A large or migrated database, and a database time zone other than UTC.
-- No tool resets agents locked out of the PHP panel after an Argon2 rollback (matters only if PHP is used again).
-
-## Comparison with the PHP panel on `main` (2026-12-23)
-
-Compared by reading code: the settings, permissions, e-mail templates, scheduled jobs and the agent panel's AJAX actions.
-Not compared screen by screen in two running panels.
-
-**Security settings the admin screens save** (access list, session binding and limits, password expiry, sign-in alerts,
-the "mark answered" and "release" permissions): applied by Django (`api/security.py`, `api/throttle.py`).
-
-**Agent features:** nothing from the comparison is missing. Done since: referrals, editing and resending a ticket entry,
-autosaved drafts (`api/thread_tools.py`), bulk transfer, delete, merge and link, searching all tickets with `search.all`,
-a ticket or task from a message (`api/from_entry.py`), editing task entries, a user's new ticket, exporting the tickets
-of a user or organization, adding and removing forms (`api/record_forms.py`), upload fields on users, organizations and
-tasks, and importing users from LDAP (`api/ldap_auth.py`).
-
-**Missing admin features**
-- [x] Add and edit ticket and task number sequences (`api/admin_manage.py`, `/sequences`; Manage > Number Sequences).
-- [x] Translations of help topics, forms, lists, ticket statuses and pages (`api/admin_translations.py`,
-      `api/content_i18n.py`), stored as PHP stores them. Not translated: exports, PDFs, e-mails and department names.
-- [ ] LDAP and OAuth2 settings (A6 above).
-
-**E-mail:** people in To and Cc join as collaborators, the mail's priority header, a filter's canned auto-reply
-(`ticket.autoreply`, with its files) and the DNS check of addresses (`api/mail/domain.py`; it lets an address through
-when DNS cannot be reached) work as settings say. Task entries have no re-send: PHP
-mails only the task's collaborators, and no screen adds any to a task.
-
-**Differences that are probably fine** (decide): password rules come from Django and the password-policy plugin, not the
-`*_passwd_policy` settings; new files go to the storage plugin ticked for it, not `default_storage_bk`, so that box must
-be ticked when a site moves over; date and time format settings were not checked.
-
-**Also still open:** the external API, installer, upgrader and command line (A1-A5).
+- Importing a user from a directory, and S3 attachments through the help desk.

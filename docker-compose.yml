@@ -1,3 +1,65 @@
+# The help desk: database, Django backend, its background workers and a small web server.
+#   docker compose up -d --build
+# Settings in .env: see README.md and backend/README.md.
+x-backend: &backend
+  build: ./backend
+  image: osticket-backend
+  restart: always
+  depends_on:
+    db:
+      condition: service_started
+    volumes-owner:
+      condition: service_completed_successfully
+  environment: &backend-env
+    DJANGO_SECRET_KEY: ${BACKEND_SECRET_KEY:?set BACKEND_SECRET_KEY in .env}
+    DJANGO_ALLOWED_HOSTS: ${BACKEND_ALLOWED_HOSTS:-localhost,127.0.0.1}
+    DJANGO_BEHIND_PROXY: "1"
+    # proxies in a row: 1 = only the web container; 2 when TLS is ended by another proxy in front of it
+    DJANGO_PROXY_HOPS: ${BACKEND_PROXY_HOPS:-1}
+    DJANGO_SSL_REDIRECT: ${BACKEND_SSL_REDIRECT:-0}
+    DJANGO_CSRF_TRUSTED_ORIGINS: ${BACKEND_CSRF_TRUSTED_ORIGINS:-}
+    OST_ARGON2_PASSWORDS: ${BACKEND_ARGON2_PASSWORDS:-1}
+    # 1 = every agent needs two-factor; 0 = the admin setting decides
+    BACKEND_REQUIRE_2FA: ${BACKEND_REQUIRE_2FA:-1}
+    OST_MAIL_ENABLED: ${BACKEND_MAIL_ENABLED:-1}
+    OST_ROOT_PATH: ""
+    OST_ASSETS_DIR: /assets
+    OST_APP_DIR: /app-build
+    OST_PLUGINS_ENABLED: ${BACKEND_PLUGINS_ENABLED:-1}
+    OST_EXTRA_LOCALE_DIR: /locale-extra
+    DB_HOST: db
+    DB_NAME: ${MYSQL_DATABASE}
+    DB_USER: ${MYSQL_USER:?set MYSQL_USER in .env}
+    DB_PASSWORD: ${MYSQL_PASSWORD:?set MYSQL_PASSWORD in .env}
+    OST_TABLE_PREFIX: ${OST_DB_PREFIX:-ost_}
+    # a site that came from PHP keeps this in ost-config.php (the osticket_config volume)
+    OST_SECRET_SALT: ${OST_SECRET_SALT:-}
+    TZ: ${TZ}
+  volumes:
+    - osticket_config:/var/osticket-config:ro
+    - ./locale:/locale-extra:ro
+    - osticket_images:/assets
+    - osticket_plugins:/plugins
+    # where the PHP site kept attachments on disk, for the storage-fs plugin
+    - osticket_attachments:/var/www/html/attachments
+    - osticket_app_web:/app-build:ro
+    - ./fork-version.txt:/fork-version.txt:ro
+  read_only: true
+  tmpfs:
+    - /tmp
+  cap_drop:
+    - ALL
+  security_opt:
+    - no-new-privileges:true
+
+# the workers start once the backend is up: by then a new database is installed and has all its tables
+x-worker: &worker
+  <<: *backend
+  healthcheck: {disable: true}
+  depends_on:
+    backend:
+      condition: service_healthy
+
 services:
   db:
     image: mysql:8.4
@@ -7,55 +69,98 @@ services:
     security_opt:
       - no-new-privileges:true
     ports:
-      - "${DB_BIND:-127.0.0.1}:${DB_PORT}:3306"
+      - "${DB_BIND:-127.0.0.1}:${DB_PORT:-3306}:3306"
     environment:
       - TZ=${TZ}
     env_file: .env
     volumes:
       - db_data:/var/lib/mysql
 
-  web:
-    build: .
-    container_name: osticket-web
-    restart: always
+  # hands the upload folders (owned by PHP's user on an existing site) to the backend's user, then exits
+  volumes-owner:
+    build: ./backend
+    image: osticket-backend
+    user: "0"
+    network_mode: none
+    command: ["chown", "-R", "10001:10001", "/assets", "/var/www/html/attachments"]
+    healthcheck: {disable: true}
+    volumes:
+      - osticket_images:/assets
+      - osticket_attachments:/var/www/html/attachments
+    read_only: true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
     security_opt:
       - no-new-privileges:true
+
+  backend:
+    <<: *backend
+    container_name: osticket-backend
+    environment:
+      <<: *backend-env
+      OST_AUTO_INSTALL: "${BACKEND_AUTO_INSTALL:-1}"
+      OST_NAME: ${OST_NAME:-}
+      OST_HELPDESK_URL: ${OST_HELPDESK_URL:-}
+      OST_EMAIL: ${OST_EMAIL:-}
+      OST_FNAME: ${OST_FNAME:-}
+      OST_LNAME: ${OST_LNAME:-}
+      OST_ADMIN_EMAIL: ${OST_ADMIN_EMAIL:-}
+      OST_USERNAME: ${OST_USERNAME:-}
+      OST_PASSWD: ${OST_PASSWD:-}
+      OST_TIMEZONE: ${OST_TIMEZONE:-}
+      WEB_PORT: ${WEB_PORT:-}
+
+  # the jobs of PHP's cron.php, each a loop around a management command
+  mail:
+    <<: *worker
+    container_name: osticket-mail
+    command: ["python", "manage.py", "fetch_mail", "--loop", "${BACKEND_MAIL_SECONDS:-60}"]
+
+  webhooks:
+    <<: *worker
+    container_name: osticket-webhooks
+    command: ["python", "manage.py", "process_webhooks", "--loop", "60"]
+
+  overdue:
+    <<: *worker
+    container_name: osticket-overdue
+    command: ["python", "manage.py", "check_overdue", "--loop", "300"]
+
+  housekeeping:
+    <<: *worker
+    container_name: osticket-housekeeping
+    command: ["python", "manage.py", "housekeeping", "--loop"]
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    image: osticket-web-static
+    container_name: osticket-web
+    restart: always
+    depends_on:
+      - backend
     ports:
-      - "${WEB_PORT}:80"
+      - "${WEB_BIND:+${WEB_BIND}:}${WEB_PORT:-8080}:8080"
     environment:
       - TZ=${TZ}
-      # only what the web container reads: not the whole .env, which has the database root password
-      - OST_DB_HOST=${OST_DB_HOST:-}
-      - OST_DB_NAME=${OST_DB_NAME:-}
-      - OST_DB_USER=${OST_DB_USER:-}
-      - OST_DB_PASS=${OST_DB_PASS:-}
-      - OST_DB_PREFIX=${OST_DB_PREFIX:-}
-      - OST_DISABLE_CRON=${OST_DISABLE_CRON:-}
-      - OST_BACKEND_URL=${OST_BACKEND_URL:-}
-      - OST_BACKEND_FORWARDED_PROTO=${OST_BACKEND_FORWARDED_PROTO:-}
-      - OST_NAME=${OST_NAME:-}
-      - OST_EMAIL=${OST_EMAIL:-}
-      - OST_HELPDESK_URL=${OST_HELPDESK_URL:-}
-      - OST_FNAME=${OST_FNAME:-}
-      - OST_LNAME=${OST_LNAME:-}
-      - OST_ADMIN_EMAIL=${OST_ADMIN_EMAIL:-}
-      - OST_USERNAME=${OST_USERNAME:-}
-      - OST_PASSWD=${OST_PASSWD:-}
-      - OST_TIMEZONE=${OST_TIMEZONE:-}
-      - OST_ENABLE_TEST_TICKET_GENERATION=${OST_ENABLE_TEST_TICKET_GENERATION:-}
-      - WEB_PORT=${WEB_PORT:-}
+      # "https" when visitors reach the site over TLS ended in front of this container
+      - OST_FORWARDED_PROTO=${BACKEND_FORWARDED_PROTO:-}
     volumes:
-      # Persist the generated ost-config.php
-      - osticket_config:/var/osticket-config
-      # Persist uploaded attachments
-      - osticket_attachments:/var/www/html/attachments
-      # Persist the images uploaded with the Asset Manager
-      - osticket_images:/var/www/html/images
-    depends_on:
-      - db
+      - osticket_images:/srv/uploads/images
+      - osticket_app_web:/opt/osticket-app
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
 
 volumes:
   db_data:
   osticket_config:
   osticket_attachments:
   osticket_images:
+  osticket_plugins:
+  osticket_app_web:

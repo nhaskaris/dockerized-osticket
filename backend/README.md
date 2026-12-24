@@ -1,65 +1,44 @@
 # osTicket backend (Django)
 
-The new backend that will replace the PHP code behind the React screens, one area at a time. It reads and
-writes the same MySQL 8.4 database osTicket uses. This folder is only the skeleton so far: health checks,
-secure settings, tests and a hardened container. Nothing of the running site depends on it.
-
-## Run it next to the site
-
-Add to `.env`:
-
-```
-BACKEND_SECRET_KEY=<a long random string>     # python3 -c "import secrets;print(secrets.token_urlsafe(64))"
-```
-
-It connects to the database with the same user as PHP (`MYSQL_USER` / `MYSQL_PASSWORD`), so an existing installation
-needs nothing else. The one table osTicket's setup does not make, `ost_audit`, is created when the container starts.
+The backend of the help desk. It reads and writes the database osTicket uses (MySQL 8.4), so the data of an existing
+osTicket site works as it is. The whole site is `docker-compose.yml` at the top of the repository: the database, this
+backend, four background workers (mail fetching, webhooks, overdue tickets, clean-up jobs with the update check) and a
+small nginx that serves the built screens and static files.
 
 ```bash
-docker compose -f docker-compose.yml -f docker-compose.backend.yml up -d --build backend
-curl http://127.0.0.1:8000/healthz     # {"status": "ok"}
-curl http://127.0.0.1:8000/readyz      # {"status": "ok"} when the database answers
+docker compose up -d --build
+curl http://localhost:8080/api/v1/auth/config
 ```
 
-## Running without PHP
+## Settings
 
-`docker-compose.django.yml` is the whole site without PHP: the database, this backend, the four background workers
-(mail fetching, webhooks, overdue tickets, clean-up jobs with the update check) and a small nginx that serves the built
-screens and static files. It uses the same database and volumes as `docker-compose.yml`, so it takes its place:
+`.env.template` lists them. Besides the database passwords:
 
-```bash
-docker compose -f docker-compose.django.yml up -d --build --remove-orphans
-```
-
-`.env` needs what the PHP site had, plus:
-
-- `BACKEND_SECRET_KEY` (see above);
-- `OST_SECRET_SALT` only when there is no `ost-config.php` from a PHP install in the config volume;
+- `BACKEND_SECRET_KEY`: a long random string;
+- `OST_SECRET_SALT`, only when there is no `ost-config.php` from a PHP install in the config volume;
 - `BACKEND_ALLOWED_HOSTS`: the names the site is opened with (default `localhost,127.0.0.1`).
 
 The sign-in cookies are marked Secure: open the site over **HTTPS** (TLS ended in front of the web container, with
-`BACKEND_FORWARDED_PROTO=https` and `BACKEND_PROXY_HOPS=2`), or on `localhost` for a try. An existing database may
-need `manage.py upgrade` first (below). A new, empty one is installed at start-up (next section).
+`BACKEND_FORWARDED_PROTO=https` and `BACKEND_PROXY_HOPS=2`; a wrong hop count lets one visitor pretend to be another for
+the sign-in limits), or on `localhost` for a try. `BACKEND_CSRF_TRUSTED_ORIGINS` is needed only if the site is reached
+under several names.
 
-To switch a site that already runs in Docker, `./update.sh` does the backup, the settings, the database upgrade and the
-start (top-level README, "Updating with `update.sh`"). `python manage.py plugin <folder>` installs one of the plugins in
+To switch a site that ran the PHP container, `./update.sh` does the backup, the settings, the database upgrade and the
+start (top-level README, "Updating"). `python manage.py plugin <folder>` installs one of the plugins in
 `backend/plugins/` from the command line.
 
-## A first install, without PHP
+## A first install
 
-`python manage.py install` sets up an empty database: the tables and starting data of a fresh osTicket, then the name,
-addresses and first administrator from the `OST_*` variables of `.env`. A database that already has osTicket is never
-touched. `docker-compose.django.yml` runs it at start-up (`BACKEND_AUTO_INSTALL=0` turns that off). It needs:
+`python manage.py install` sets up an empty database: the tables and starting data, then the name, addresses and first
+administrator from the `OST_*` variables of `.env`. A database that already has osTicket is never touched. The compose
+file runs it at start-up (`BACKEND_AUTO_INSTALL=0` turns that off). It needs:
 
 - `OST_USERNAME` (not `admin`) and `OST_PASSWD` (12 characters or more);
 - `OST_SECRET_SALT`, a long random text that must never change: stored mail passwords are locked with it;
 - `OST_HELPDESK_URL`, `OST_EMAIL`, `OST_ADMIN_EMAIL`, `OST_NAME`, `OST_TIMEZONE` as wanted.
 
-Beside the PHP web container (`docker-compose.backend.yml`) it is off: PHP's installer does the same job on an empty
-database.
-
-`api/install/seed.sql` is what gets loaded. It is a dump of PHP's own installer, not written by hand; after a schema change
-make it again with `dev/seed.sh <web image>`.
+`api/install/seed.sql` is what gets loaded. It started as a dump of osTicket's own installer; a change of the schema now
+goes into it and into an upgrade step (`api/upgrade/`).
 
 ## Upgrading an older osTicket (1.6 on)
 
@@ -67,8 +46,8 @@ Point the backend at the old database (`OST_TABLE_PREFIX` as the old site's, `OS
 `SECRET_SALT` in its `ost-config.php`), **back the database up**, then:
 
 ```sh
-docker compose -f docker-compose.yml -f docker-compose.backend.yml exec backend python manage.py upgrade        # says what it would do
-docker compose -f docker-compose.yml -f docker-compose.backend.yml exec backend python manage.py upgrade --yes
+docker compose exec backend python manage.py upgrade        # says what it would do
+docker compose exec backend python manage.py upgrade --yes
 ```
 
 The steps cannot be undone: after a failure restore the backup, fix the cause and run it again. Read what it prints at
@@ -87,7 +66,7 @@ Old PHP plugins do not run here (see Plugins). The patches and data steps are PH
 (79 tables, one module per area: `people`, `tickets`, `forms`, `tasks`, `knowledge`, `mail`, `queues`, `system`,
 `issues`), so the backend reads and writes the same database as the PHP site.
 
-- Every model is `managed = False`: Django never creates or alters these tables, the PHP site owns the schema.
+- Every model is `managed = False`: Django never creates or alters these tables; `manage.py install` and `upgrade` do.
   A test fails if a migration appears for them.
 - Table names are written without the prefix; `OST_TABLE_PREFIX` (default `ost_`) adds it, so a site migrated with
   another prefix works.
@@ -96,7 +75,7 @@ Old PHP plugins do not run here (see Plugins). The patches and data steps are PH
   unassigned with `staff_id=0`, not `staff__isnull=True`.
 - `tests/fixtures/osticket-schema.sql` is a `mysqldump --no-data` of an installed osTicket; `tests/test_osticket_schema.py`
   checks every model column against it (name, kind, length, NULL, primary key) without a database.
-  Regenerate it from a real install when the PHP schema changes.
+  Regenerate it from a real install when the schema changes.
 - Rows can point at nothing (`0`) or at a deleted row, because there are no foreign keys. Every relation is a
   `LegacyForeignKey`, which joins with LEFT JOIN, so `select_related` never drops such rows. Only members of a
   composite primary key (Django forbids `null` there) are plain relations.
@@ -123,20 +102,13 @@ Built so far, following `docs/rest-api.md` (errors are `application/problem+json
   the write the sign-in still works and the old hash stays. A new password (`PUT /me/password`) is always Argon2id,
   checked with Django's validators (12 characters at least, not a common or all-numeric one, not like the user
   name), and ends the agent's other sessions. Argon2 hashes with settings weaker than today's are renewed the same
-  way. Nothing else is written (no `lastlogin`). Other formats (old MD5, phpass portable) are refused. Agents with two-factor, an external sign-in (LDAP, SSO) or a forced password change get a
-  `403 sign-in-not-supported` and keep using the classic panel for now.
+  way. Nothing else is written (no `lastlogin`). Other formats (old MD5, phpass portable) are refused.
 - **Session**: a signed cookie (`ost_api_session`, HttpOnly, Secure, SameSite=Lax) that holds only the agent id, the
   sign-in time and a fingerprint of the password hash. Every request reads the agent again, so a changed password or a
   locked account ends the session at once; it lasts 8 hours idle and 24 hours at most. There is no session table;
   the price is that a copy of a cookie taken before sign-out stays valid
   until then (a server-side session table can replace this later without changing the routes).
-- **Argon2 and the PHP panel** (matters while both run, and for a rollback to the PHP site): the hash is stored as the standard `$argon2id$v=19$...` string (not with Django's
-  own `argon2` prefix), and `osTicket/upload/include/class.passwd.php` reads it with PHP's `password_verify()`, so an
-  agent whose hash was upgraded still signs in on the classic panel; a password changed there is written as bcrypt
-  again and upgraded at the next sign-in here. The switch is `OST_ARGON2_PASSWORDS` (compose: `BACKEND_ARGON2_PASSWORDS`,
-  on there; off in the code). **Going back to an older web image after agents signed in here locks those agents out
-  of the PHP panel** (their hash is Argon2 and that PHP cannot read it); then set a new password on them in the
-  database or keep the new image. Hashing needs about 100 MiB of memory per sign-in.
+- Hashing needs about 100 MiB of memory per sign-in (`OST_ARGON2_PASSWORDS`, compose: `BACKEND_ARGON2_PASSWORDS`, on).
 - **CSRF**: unsafe requests (and the sign-in) need the `X-CSRFToken` header with the token from `auth/config`.
 - **Failed sign-ins** are counted in osTicket's `config` table (namespace `security.login.api.staff.*`), with the
   limits from Admin Panel > Settings > Access, shared by all workers. If that table cannot be written the sign-in
@@ -148,30 +120,22 @@ Built so far, following `docs/rest-api.md` (errors are `application/problem+json
 - **Not done yet in these routes**: attachments and events in the conversation, custom form fields, queues and
   saved searches, the `can` object, sanitising the HTML of a message (it is returned as stored).
 
-### Background jobs (the cron.php of the PHP site)
+### Background jobs
 
-osTicket's `cron.php` does ten things. Here they are management commands, run as their own containers (compose profile
-`workers`, one loop each, same image, no port, the same read-only hardening):
+What osTicket's `cron.php` did, as management commands in their own containers (one loop each, same image, no port, the
+same read-only hardening):
 
-| PHP job | Here | Container |
+| Job | Command | Container |
 |---|---|---|
 | mail fetcher | `manage.py fetch_mail --loop 60` | `osticket-mail` (`BACKEND_MAIL_SECONDS`) |
-| webhook retries (cron signal) | `manage.py process_webhooks --loop 60` | `osticket-webhooks` |
-| ticket monitor: overdue | `manage.py check_overdue --loop 300` | `osticket-overdue` |
-| ticket monitor: expired locks, purge drafts, purge old system logs, clean password-reset tokens, orphaned files | `manage.py housekeeping --loop` (`api/housekeeping.py`; each job at its own pace: locks and tokens 5 min, drafts and files hourly, logs daily; `housekeeping drafts files` runs just those once) | `osticket-housekeeping` |
-
-Start them with `BACKEND_DISABLE_PHP_CRON=1 docker compose -f docker-compose.yml -f docker-compose.backend.yml --profile workers up -d --build`.
-**The PHP cron must be off while they run** (`BACKEND_DISABLE_PHP_CRON=1` sets `OST_DISABLE_CRON=1` on the web container):
-two fetchers on one mailbox can open a ticket twice. Without the profile nothing changes: the PHP cron keeps doing everything.
+| webhook retries | `manage.py process_webhooks --loop 60` | `osticket-webhooks` |
+| overdue tickets | `manage.py check_overdue --loop 300` | `osticket-overdue` |
+| expired locks, drafts, old system logs, password-reset tokens, orphaned files, update check | `manage.py housekeeping --loop` (`api/housekeeping.py`; `housekeeping drafts files` runs just those once) | `osticket-housekeeping` |
 
 - Purges: system log entries older than *Log retention* (months, 0 = keep) from the settings; drafts not touched for 14 days
   with their attachment rows; password-reset tokens older than the reset window; ticket files nothing refers to after a day,
   only those stored in the database (a file in another storage backend is left and counted in the log, because deleting
   its row would leave the bytes behind).
-- **Not ported, on purpose**: PHP session clean-up (sessions here are signed cookies, nothing is stored); `OPTIMIZE TABLE`
-  (InnoDB does not need it); the plugin signals of the cron job: service health checks (issues
-  area), update check (admin area), search indexing (PHP search), and the creation of missing custom-form data tables
-  (`ensureCdataTables`, not ported). The first two come with the issues and admin areas.
 
 ### Second factor, forgotten password, translations (`api/twofa.py`, `signin.py`, `translations.py`)
 
@@ -186,10 +150,10 @@ two fetchers on one mailbox can open a ticket twice. Without the profile nothing
   second factor is passed. A mailed code is kept in the cookie only as a keyed hash. The TOTP is RFC 6238 (SHA-1, 6 digits,
   30 s, one step either side), no extra package.
   Still `403 sign-in-not-supported`: a 2FA method that is not set up, an unknown one, and *Require 2FA for agents* with no method
-  chosen (set it up on the classic panel first). Setting 2FA up and resetting it are not ported.
+  chosen (set it up first; see below).
 - **Forgotten password**: `POST /auth/password-resets {username}` (username or e-mail) always answers **202**, whether or not the
   account exists, takes about 1.4-1.65 s like the PHP, writes a `pwreset` row (the 48-character token, the agent's id) and mails the
-  `pwreset-staff` template (`%{reset_link}` is `<helpdesk url>/scp/pwreset.php?token=...`, the PHP page that forwards to the React
+  `pwreset-staff` template (`%{reset_link}` is `<helpdesk url>/scp/pwreset.php?token=...`, which forwards to the React
   reset screen), and puts a warning in the system log. Nothing is sent for unknown, inactive, password-less or LDAP/SSO agents.
   Counted per account and address (too many requests: 429). `PUT /auth/password-resets/{token} {username, new_password}` checks the
   token (right agent, newer than *Password reset window*), applies the password rules, stores the new hash, deletes every reset
@@ -223,7 +187,7 @@ the uploaded images out first (see the main README).
     `GET|POST /tickets/{id}/collaborators`, `DELETE /tickets/{id}/collaborators/{user}`, `PATCH` with `is_overdue: true`
     (department manager only).
   - `POST /tickets/{id}/merge` (`mode` `combine|separate|link`, `tickets` = numbers, `participants`, `close_children_status`)
-    and `DELETE /tickets/{id}/merge` (unlink). Existing groups can be re-organised as in the classic panel: more tickets
+    and `DELETE /tickets/{id}/merge` (unlink). Existing groups can be re-organised as in osTicket: more tickets
     added to a parent, a linked ticket moved to another parent, a link group turned into a merge (children carried over),
     and a merged group switched between combine and separate (send `tickets: []`). A merged child cannot be moved, a
     merged group cannot become links, and a child cannot lead a group (422).
@@ -276,7 +240,7 @@ the uploaded images out first (see the main README).
   - **Required on close**: fields marked so (and not switched off for the ticket by its help topic) must have a value
     before a ticket can be closed; the ticket answer has `close_blocker` (the reason, or null).
   - **Staff alerts** (`api/mail/alerts.py`), sent from the alert address with the department's `*.alert` templates and the
-    recipient rules and *Alerts* settings of the classic panel: new ticket (`ticket.alert`: department members while
+    recipient rules and *Alerts* settings of osTicket: new ticket (`ticket.alert`: department members while
     unassigned, manager, account manager, admin), assignment (`assigned.alert`: the agent, or the team's members or lead;
     not for a claim), transfer (`transfer.alert`: assignee or department members, manager) and activity on a new note or
     reply (`note.alert`: last respondent, assignee and team, manager; never the poster). They go out after the change is
@@ -322,29 +286,13 @@ the uploaded images out first (see the main README).
   as default, the enabled languages, paper sizes, time zones). `PATCH /me/profile` changes the fields sent and leaves the
   rest; the result is the new profile. 422 lists what is wrong per field (the same rules as `Staff::updateProfile()`:
   names required, a valid email that is not a system email or another agent's, phones of 7 to 16 digits, "my signature"
-  needs a signature). The signature is sanitised like a reply. The password has its own route (`PUT /me/password`), and
-  two-factor settings stay on the classic panel for now.
+  needs a signature). The signature is sanitised like a reply. The password has its own route (`PUT /me/password`).
 - `PUT /me/avatar` draws a new random avatar (a new code in the `extra` JSON of the staff row, as the PHP does). It
   works only when Admin Panel > Settings > Agent avatar source is the built-in one; with Gravatar it answers 409.
   The picture itself is still served by `avatar.php` of the PHP site (set `OST_ROOT_PATH` if osTicket is not at `/`).
 - Phone numbers are stored the way `Format::phone()` does: 7 digits as `555-1234`, 10 as `(555) 123-4567`, anything else as
   typed. The language picker lists `{code, name}` such as `Ελληνικά (Greek, Modern)` or `Português - BR (Portuguese)`; the names
   are osTicket's own `langs.php`, copied to `api/langs.json` (the PHP shows the same without its `intl` extension).
-
-### Half and half: the React screens on this backend
-
-`frontend/src/django.ts` is the client of `/api/v1`. The sign-in screen signs in to PHP as before and then, with the same
-password, to Django (a mailed 2FA code is asked again by Django; if it does not match, or the agent signs in through
-LDAP/SSO, there is simply no Django session). Every moved call first asks Django and, **without a Django session, uses the
-PHP route** as it did; a 401 from Django does the same. `localStorage.setItem('ost.api', 'php')` turns the Django calls off
-in one browser. Moved so far (`react: moved` in `legacy/ported.yaml`): translations, queues, counts, advanced-search options,
-saved searches, departments, user lookup, dashboard (+ export), agent directory, and My Profile (read, save, password,
-avatar; the locale list and the "hide staff name" setting still come from the PHP route).
-
-Not moved yet, because the Django answer is not a drop-in for what the screen draws: the ticket list (the screen shows the
-queue's own columns as text cells, which Django does not render yet), the ticket page (its thread has event lines, formatted
-dates and avatars that `GET /tickets/{id}` does not give), and everything that returns the ticket page's state (replies,
-status/assignee changes, transfer, people, merge, fields, create). Those need the matching Django additions first.
 
 ### Two-factor authentication: mandatory, set up and reset (`api/twofa.py`, `twofa_views.py`)
 
@@ -479,30 +427,11 @@ fetch frequency) as a second process next to the backend.
 - Not sent yet: auto-replies, collaborator notices, staff alerts (new note, assignment, transfer), attachments and
   inline images, per-recipient copies; the recipients choice is not stored on the entry (`thread_entry.recipients`).
 
-### Behind the web container (the reverse proxy)
+### The old addresses
 
-Plan: **everything is ported before this goes to production**; there is no period with PHP and Django side by side
-for real users. The proxy is therefore a development and testing aid, not the way production will run: it lets one
-site answer both while routes are being ported, and lets the new routes be compared with the old ones on the same
-data. `docker-compose.backend.yml` puts the backend behind the web container: Apache sends `/api/v1/...` to the
-backend and every other address stays with PHP. The web container's entrypoint writes the proxy rules only when
-`OST_BACKEND_URL` is set (it must look like `http://backend:8000`), and strips any `X-Forwarded-Proto` and `Proxy`
-header a visitor sent. Set in `.env`:
-
-- `BACKEND_ALLOWED_HOSTS`: the site's host name, as visitors type it (the proxy keeps the `Host` header).
-- `BACKEND_FORWARDED_PROTO=https` when TLS is ended in front of the web container (otherwise it is derived from the
-  connection); with such a proxy in front also `BACKEND_PROXY_HOPS=2`, so the client address is read from the right
-  place in `X-Forwarded-For`. A wrong value here lets one visitor pretend to be another for the sign-in limits.
-- `BACKEND_CSRF_TRUSTED_ORIGINS` only if the site is reached under several names.
-
-**The old addresses.** `BACKEND_PAGES=1` also sends the addresses of the PHP pages to the backend (`api/oldlinks.py`):
-the portal's pages (`index.php`, `view.php`, `status.php`, `kb/...`), the agents' old pages (redirected to `scp/app/`),
-the logos and avatars. It is off by default, because people signed in through PHP are not signed in to Django.
-
-Consequences of "port first, then switch": the backend's sign-in is the only sign-in in production, so no bridge to
-PHP sessions is needed; agents get their Argon2 hash at their first sign-in after the switch, and the PHP change that
-reads Argon2 (`class.passwd.php`) only matters while both run during development, or if the switch has to be rolled
-back to the PHP site.
+`api/oldlinks.py` answers the addresses of the PHP pages, so bookmarks and links in mails already sent keep working: the
+portal's pages (`index.php`, `view.php`, `status.php`, `kb/...`), the agents' old pages (redirected to `scp/app/`), the
+logos and avatars.
 
 ## Users and organizations
 
@@ -510,7 +439,7 @@ back to the PHP site.
 `organization_views.py`. Routes: `/users` (list, add, `/export`, `/import`, `/form`), `/users/{id}` (read, edit, delete),
 `/users/{id}/account` (POST register, PUT edit, PATCH lock), `/password-reset`, `/activation`, `/organization`, `/notes`;
 `/organizations` (list, add, `/lookup`, `/form`), `/organizations/{id}` (read, edit, delete), `/users`, `/notes`.
-Bulk actions of the PHP screen are one request per user. The access mails link to the PHP portal's `pwreset.php`.
+Bulk actions of the PHP screen are one request per user. The access mails link to `pwreset.php`, which the portal answers.
 
 ## Knowledge base and canned responses
 
@@ -523,29 +452,15 @@ as `cid:<key>` becomes an inline picture. `?lang=` picks a translation.
 
 ```bash
 pip install --require-hashes -r requirements.txt -r requirements-dev.txt
-ruff check . && bandit -q -r config core osticket api tools -c pyproject.toml
+ruff check . && bandit -q -r config core osticket api -c pyproject.toml
 pip-audit -r requirements.txt --require-hashes --disable-pip
 python -m pytest
 ```
 
 ## The API
 
-The new API is a proper REST API, not a copy of the PHP routes. **`docs/rest-api.md`** holds the rules every
-endpoint follows (resources and verbs, pagination, errors as problem+json, sessions and CSRF, files, conflicts).
-
-Today's PHP API is kept as an inventory so nothing is forgotten:
-
-- `legacy/legacy-api.yaml` lists the 188 routes the React screens call (155 staff panel, 6 sign-in, 27 customer
-  portal), each with the PHP address it replaces (`x-legacy`). 13 of them are reviewed against the code and the
-  frontend types (`x-reviewed: true`, and `x-verified` says whether a real answer of the running site was
-  compared); the rest were generated by reading the PHP, so names are right and types are not confirmed.
-  Read the code before relying on one.
-- `legacy/rest-map.yaml` says where each of the 188 goes in the REST API, or why it is retired.
-- `tests/test_legacy_inventory.py` fails when a PHP route, or a route the frontend calls, is missing from the
-  inventory; `tests/test_rest_map.py` fails when a route has no place in the map or a path breaks the rules
-  (verbs in paths, wrong namespace). `tools/extract_routes.py` is the reading aid behind the first test.
-- Once the Django code exists, `openapi.yaml` is generated from it and the legacy files go away with the last
-  PHP route.
+**`docs/rest-api.md`** holds the rules every endpoint follows (resources and verbs, pagination, errors as problem+json,
+sessions and CSRF, files, conflicts). The routes are in `api/urls.py`.
 
 ## The API for other programs (`api/external/`)
 
@@ -620,8 +535,7 @@ The request limits count per worker process (three of them), not across all.
 - **Single sign-on** (`api/sso.py`): the OAuth2/OpenID Connect plugin's providers for agents. `GET /auth/external` lists them,
   `/auth/external/{id}/start` redirects (state + PKCE), `/auth/external/{id}/callback` signs in the active agent whose username
   (or email) matches what the provider returns. Nothing is created. Register `<host>/api/v1/auth/external/{id}/callback` at the
-  provider. Two-factor rules are the same as the password sign-in. The React sign-in still uses the PHP buttons: a Django-only
-  session is not enough while the other screens still need PHP, so that switch waits for the rest of the port.
+  provider. Two-factor rules are the same as the password sign-in.
 - **LDAP** (`api/ldap_auth.py`, `ldap3`): agents whose `backend` is `ldap` are checked against the directories of Admin →
   Settings → LDAP (`api/admin_ldap.py`, `/api/v1/ldap`). They are stored where the "LDAP Authentication and Lookup" plugin
   stored them (`servers`/`domain`, `tls`, `bind_dn`/`bind_pw`, `search_base`, `schema` `msad`/`2307`/auto), so an existing
@@ -629,13 +543,6 @@ The request limits count per worker process (three of them), not across all.
   password of the search account has to be typed again when the server or the account changes. As in the plugin: bind as the DN from the schema, else find the user with the search account and bind
   as that DN. `DOMAIN\\user` works. The plugin's DNS SRV discovery is not ported (the domain is used as the host). Tried against OpenLDAP
   (plain, StartTLS and ldaps); not against Active Directory. Nothing is created: the agent must exist here.
-- **Handoff to the classic panel** (`GET /auth/handoff`, PHP `signin-api.php?r=handoff`): the React sign-in now signs in to Django
-  only (password, LDAP, single sign-on, second factor, forced password change, two-factor setup) and then asks PHP to open its own
-  session. PHP calls Django from the web container with the browser's own `ost_api_session` cookie; Django names the agent only
-  when nothing is pending. PHP then logs that agent in without a second PHP code. The handoff checks the PHP bot check for the password
-  form only when Django's own plugin did not already (`bot_checked`).
-  Without a Django session (backend down, an agent Django cannot sign in) the old PHP password sign-in is used.
-  Sign-in, its texts (`GET /auth/config`) and logout also work with no PHP at all: the handoff is then skipped.
 
 ## Plugins
 

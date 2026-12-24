@@ -23,10 +23,10 @@ const category = (c: DjCategory): KbCategory => ({
 })
 const faqRow = (r: KbFaqRow): KbFaqRow => ({ ...r, visibility: seen(r.visibility) })
 
-export async function home(p: { cid?: number; q?: string; topic?: number }): Promise<KbData | undefined> {
+export async function home(p: { cid?: number; q?: string; topic?: number }): Promise<KbData> {
   const q = new URLSearchParams(Object.entries({ category: p.cid, q: p.q, topic: p.topic }).filter(([, v]) => v).map(([k, v]) => [k, String(v)]))
   const d = await django<Omit<KbData, 'categories' | 'category' | 'faqs' | 'recent'> & { categories?: DjCategory[]; category?: DjCategory; articles?: KbFaqRow[]; recent?: KbFaqRow[] }>('GET', '/kb?' + q)
-  return d && {
+  return {
     mode: d.mode, can: d.can, filters: d.filters, csrf: '',
     categories: d.categories?.map(category), category: d.category && category(d.category), faqs: d.articles?.map(faqRow), recent: d.recent?.map(faqRow),
   }
@@ -40,9 +40,9 @@ const faqPage = (d: DjFaq): FaqPage => {
   return { ...rest, html: answer, visibility: seen(d.visibility), attachments: d.attachments.map((a) => ({ id: a.id, fileId: a.file, name: a.name, size: a.size, url: a.url })), csrf: '' }
 }
 
-export async function faq(id: number): Promise<FaqPage | undefined> {
+export async function faq(id: number): Promise<FaqPage> {
   const d = await django<DjFaq>('GET', `/kb/faqs/${id}`)
-  return d && faqPage(d)
+  return faqPage(d)
 }
 
 type DjFaqForm = {
@@ -50,10 +50,10 @@ type DjFaqForm = {
   values: { id: number; question: string; answer: string; notes: string; category: number; visibility: number; topics: number[]; files: DjFile[]; translations: Trans<{ question: string; answer: string }> } | null
 }
 
-export async function faqForm(id?: number): Promise<FaqForm | undefined> {
+export async function faqForm(id?: number): Promise<FaqForm> {
   const d = await django<DjFaqForm>('GET', `/kb/faqs/form${id ? `?id=${id}` : ''}`)
   const v = d?.values
-  return d && {
+  return {
     categories: d.categories.map((c) => ({ id: c.id, name: c.name.replace(/\((Public|Private)\)$/, (_m, w: string) => `(${seen(w)})`) })),
     topics: d.topics, langs: langs(d.languages),
     values: v ? { id: v.id, question: v.question, answer: v.answer, notes: v.notes, category_id: v.category, ispublished: v.visibility, topics: v.topics, files: kept(v.files), trans: v.translations } : null,
@@ -82,11 +82,11 @@ export async function faqAct(id: number, action: 'publish' | 'unpublish' | 'dele
 
 const CAT_SORTS: Record<string, string> = { type: 'visibility', faqs: 'articles' }
 
-export async function categories(p: { sort?: string; dir?: string }): Promise<{ rows: CatRow[]; sort: string; dir: 'asc' | 'desc'; csrf: string } | undefined> {
+export async function categories(p: { sort?: string; dir?: string }): Promise<{ rows: CatRow[]; sort: string; dir: 'asc' | 'desc'; csrf: string }> {
   const sort = p.sort || 'name'
   const dir = p.dir === 'desc' ? 'desc' : 'asc'
   const d = await django<{ results: DjCategory[] }>('GET', `/kb/categories?ordering=${dir === 'desc' ? '-' : ''}${CAT_SORTS[sort] ?? sort}`)
-  return d && { rows: d.results.map(category), sort, dir, csrf: '' }
+  return { rows: d.results.map(category), sort, dir, csrf: '' }
 }
 
 type DjCatForm = {
@@ -94,10 +94,10 @@ type DjCatForm = {
   values: { id: number; name: string; visibility: number; parent: number | null; description: string; notes: string; translations: Trans<{ name: string; description: string }> } | null
 }
 
-export async function categoryForm(id?: number): Promise<CatForm | undefined> {
+export async function categoryForm(id?: number): Promise<CatForm> {
   const d = await django<DjCatForm>('GET', id ? `/kb/categories/${id}` : '/kb/categories/form')
   const v = d?.values
-  return d && {
+  return {
     parents: d.parents, langs: langs(d.languages),
     values: v ? { id: v.id, name: v.name, ispublic: v.visibility, pid: v.parent ?? 0, description: v.description, notes: v.notes, trans: v.translations } : null,
   }
@@ -128,11 +128,11 @@ export async function categoriesAct(action: 'public' | 'private' | 'delete', ids
 
 const CANNED_SORTS: Record<string, string> = { dept: 'department' }
 
-export async function cannedList(p: { sort?: string; dir?: string }): Promise<{ rows: CannedRow[]; sort: string; dir: 'asc' | 'desc'; csrf: string } | undefined> {
+export async function cannedList(p: { sort?: string; dir?: string }): Promise<{ rows: CannedRow[]; sort: string; dir: 'asc' | 'desc'; csrf: string }> {
   const sort = p.sort || 'title'
   const dir = p.dir === 'desc' ? 'desc' : 'asc'
   const d = await django<{ results: CannedRow[] }>('GET', `/canned-responses?ordering=${dir === 'desc' ? '-' : ''}${CANNED_SORTS[sort] ?? sort}`)
-  return d && {
+  return {
     rows: d.results.map((r) => ({ ...r, department: r.department === 'All Departments' ? t('All Departments') : r.department })),
     sort, dir, csrf: '',
   }
@@ -140,10 +140,10 @@ export async function cannedList(p: { sort?: string; dir?: string }): Promise<{ 
 
 type DjCanned = { departments: { id: number; name: string }[]; values: { id: number; title: string; response: string; notes: string; enabled: boolean; department: number | null; files: DjFile[] } | null }
 
-export async function cannedForm(id?: number): Promise<CannedForm | undefined> {
+export async function cannedForm(id?: number): Promise<CannedForm> {
   const d = await django<DjCanned>('GET', id ? `/canned-responses/${id}` : '/canned-responses/form')
   const v = d?.values
-  return d && {
+  return {
     depts: d.departments,
     values: v ? { id: v.id, title: v.title, response: v.response, notes: v.notes, isenabled: Number(v.enabled), dept_id: v.department ?? 0, files: kept(v.files) } : null,
   }

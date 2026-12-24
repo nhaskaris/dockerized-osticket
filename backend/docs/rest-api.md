@@ -1,14 +1,11 @@
 # The REST API of the Django backend
 
-The PHP API (188 routes, see `legacy/legacy-api.yaml`) was built around the screens: one route per button
-(`adminagentsave`, `adminagentmass`, `taskact`). The Django backend does not copy it. It exposes resources with the
-standard HTTP verbs, and the React screens move to it one group at a time (`legacy/rest-map.yaml` says where each
-old route goes). This page is the set of rules every endpoint follows; change a rule here first, then in code.
+It exposes resources with the standard HTTP verbs. This page is the set of rules every endpoint follows; change a rule here first, then in code.
 
 ## Resources and verbs
 
 - **Nouns, plural, kebab-case, under `/api/v1`**: `/tickets`, `/tickets/{id}/entries`, `/help-topics`. No verbs in
-  paths and no `save`, `list`, `mass`, `act`, `add` (a test checks this).
+  paths and no `save`, `list`, `mass`, `act`, `add`.
 - **GET** reads (never changes anything), **POST** creates, **PATCH** changes some fields, **PUT** replaces a
   whole sub-resource that has no other state (a password, an avatar, a setting group), **DELETE** removes.
 - **Changing state is changing a field**: closing a ticket is `PATCH /tickets/{id} {"status": 3}`, assigning is
@@ -69,16 +66,3 @@ person may not see and get `404`), `404` not found or not visible, `409` state c
 - Staff passwords stay bcrypt-checked so agents keep their passwords; new hashes are Argon2.
 - Every endpoint declares its permission class; the default is "signed in" and an endpoint that is public says so.
 - Throttling per client on sign-in, password reset and ticket creation.
-
-## The OpenAPI file
-
-`openapi.yaml` is **generated from the code** (drf-spectacular) and committed, and a test fails when the
-generated file differs from the committed one, so every change to the API shows up in review. The hand-written
-`legacy/legacy-api.yaml` is the inventory of what exists today and goes away when the last route has moved.
-
-## Moving from the PHP routes
-
-The frontend keeps one function per call in `api.ts` and `capi.ts`. A screen group moves like this: the Django
-endpoints for it are built and tested, `api.ts` for that group is pointed at them (adapting dates and the error
-shape once, in one place), and the old routes of the group are deleted from the PHP. Until then a reverse proxy
-sends the old addresses to PHP and `/api/v1` to Django. `legacy/rest-map.yaml` is the checklist.

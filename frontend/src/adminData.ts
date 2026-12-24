@@ -1,6 +1,5 @@
-// The admin screens' routes answered by /api/v1. read() and write() return undefined for a route that is not moved yet
-// (and without a Django session), so that the PHP route serves it.
-import { django, hasSession } from './django'
+// The admin screens' routes and the /api/v1 calls that answer them.
+import { django } from './django'
 import { t, num } from './i18n'
 import { when } from './when'
 import { agentZone } from './tickets'
@@ -219,19 +218,17 @@ const ERROR_NAMES: Record<string, Record<string, string>> = {
 }
 
 export async function read(route: string, p: Params): Promise<unknown> {
-  const run = READ[route]
-  if (route.startsWith('manage')) return (await hasSession()) ? manage.read(route, p) : undefined
-  return route in READ && (await hasSession()) ? run!(p) : undefined
+  if (route.startsWith('manage')) return manage.read(route, p)
+  return READ[route]?.(p)
 }
 
 export async function write(route: string, body: unknown): Promise<Saved | undefined> {
-  const run = WRITE[route]
-  if (route.startsWith('manage')) return (await hasSession()) ? (manage.write(route, body as Any) as Promise<Saved | undefined>) : undefined
-  return route in WRITE && (await hasSession()) ? run!(body as Any) : undefined
+  if (route.startsWith('manage')) return manage.write(route, body as Any) as Promise<Saved | undefined>
+  return WRITE[route]?.(body as Any)
 }
 
 export async function writeForm(route: string, body: unknown, files: File[]): Promise<unknown> {
-  return (await hasSession()) ? manage.writeForm(route, body as Any, files) : undefined
+  return manage.writeForm(route, body as Any, files)
 }
 
 /** A form's save: the errors of its fields come back under the names the form uses. */

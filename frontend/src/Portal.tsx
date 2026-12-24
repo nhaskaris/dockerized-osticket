@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { t } from './i18n'
-import { ApiError, get, go, here, OST, setCsrf, url, type Session } from './capi'
+import { ApiError, get, go, here, OST, url, type Session } from './capi'
 import { Link, Raw, SessionCtx, Spinner, Toasts, useLoc } from './PortalUi'
 import { Login, Lookup, PwReset, Register, Profile, EmailChange } from './PortalAuth'
 import { Faq, KbCategory, KbHome, KbSearch } from './PortalKb'
@@ -205,7 +205,6 @@ function Shell() {
   const [failed, setFailed] = useState('')
   useEffect(() => {
     get<Session>('session').then((x) => {
-      setCsrf(x.csrf)
       document.documentElement.style.setProperty('--header-bg', x.headerColor)
       document.documentElement.style.setProperty('--footer-bg', x.footerColor)
       if (x.lang) document.documentElement.lang = x.lang.replace('_', '-')

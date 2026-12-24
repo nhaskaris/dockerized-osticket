@@ -1,4 +1,4 @@
-# The web server of the Django-only site (docker-compose.django.yml): the built screens and static files from disk,
+# The web server of the site: the built screens and static files from disk,
 # everything else from the backend. Filled in by the nginx image from the environment.
 map "${OST_FORWARDED_PROTO}" $ost_proto {
     ""      $scheme;
@@ -16,12 +16,6 @@ server {
 
     location = /healthz { return 404; }
     location = /readyz { return 404; }
-
-    # the screens still try the PHP routes when there is no sign-in; 401 sends them to the sign-in screen
-    location ~ ^/(scp/app-api|scp/signin-api|client-api)\.php$ {
-        default_type application/json;
-        return 401 '{"message":"Not signed in"}';
-    }
 
     location = /scp/app { return 301 /scp/app/; }
     location ^~ /scp/app/assets/ {

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Dialog } from './Actions'
-import { enabled, twoFactorConfirm, twoFactorOff, twoFactorStart, twoFactorStatus, type TwoFactor, type TwoFactorStart } from './django'
+import { twoFactorConfirm, twoFactorOff, twoFactorStart, twoFactorStatus, type TwoFactor, type TwoFactorStart } from './django'
 import { AuthError, changeAvatar, changePassword, fetchDirectory, fetchProfile, saveProfile, type DirPage, type Profile as ProfileData, type ProfileValues } from './api'
 import RichEditor from './RichEditor'
 import { t } from './i18n'
@@ -152,7 +152,7 @@ function TwoFactorBox() {
   useEffect(() => { load() }, [])
   if (st === undefined) return null
   if (!st) { // no Django session (signed in before it existed, or an account Django cannot sign in): a new sign-in creates it
-    return enabled() ? <><h3>{t('Two-factor authentication')}</h3><p className="muted">{t('To set up two-factor authentication, sign out and sign in again.')}</p></> : null
+    return <><h3>{t('Two-factor authentication')}</h3><p className="muted">{t('To set up two-factor authentication, sign out and sign in again.')}</p></>
   }
   const run = async (fn: () => Promise<void>) => { setBusy(true); setErr(''); try { await fn() } catch (e) { setErr(msg(e)) } setBusy(false) }
   const names = { authenticator: t('Authenticator app'), email: t('Email') }

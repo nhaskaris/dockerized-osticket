@@ -1,12 +1,12 @@
 import { t } from './i18n'
 import { setFormats, type DateFormats } from './when'
-import { django, hasSession, live, AuthError as DjangoAuthError } from './django'
+import { django, AuthError as DjangoAuthError } from './django'
 import * as dj from './tickets'
 import * as ppl from './people'
 import * as kb from './kbData'
 import * as iss from './issueData'
 import * as adm from './adminData'
-// Talks to osTicket's scp/app-api.php with the agent's own session cookie.
+// What the agent screens read and change, over /api/v1.
 
 export type QueueNode = { id: number; name: string; hint: string; private: boolean; children: QueueNode[] }
 export type Shell = {
@@ -18,7 +18,6 @@ export type Shell = {
   admin: boolean
   audit?: boolean // the Help Desk Audit plugin is on and the agent is an admin
   force?: boolean // the agent must change their password first: only My Profile may be used
-  logout: string
   langs?: { code: string; name: string }[] // the languages to choose from (only when there is more than one)
   lang?: string
   canCreate: boolean
@@ -52,25 +51,9 @@ export type TicketList = {
 export const AuthError = DjangoAuthError
 export type AuthError = DjangoAuthError
 
-const API = '/scp/app-api.php'
-
-async function get<T>(params: Record<string, string | number | undefined>): Promise<T> {
-  const q = new URLSearchParams()
-  for (const [k, v] of Object.entries(params)) if (v !== undefined && v !== '') q.set(k, String(v))
-  const res = await fetch(`${API}?${q}`, { credentials: 'same-origin', headers: { Accept: 'application/json' } })
-  if (res.status === 401) throw new AuthError('Session expired')
-  if (!res.ok) {
-    const body = (await res.json().catch(() => null)) as { message?: string; error?: string } | null
-    if (res.status === 409 && body?.error === 'upgrade' && !location.hash.startsWith('#/upgrade')) location.hash = '#/upgrade' // an upgrade is pending: only the wizard works
-    throw new Error(body?.message || t('Request failed (%s)', res.status))
-  }
-  return res.json() as Promise<T>
-}
-
 export const fetchCounts = async (fresh = false): Promise<Record<string, string>> => {
   const d = await django<{ counts: Record<string, number | null> }>('GET', '/queues/counts' + (fresh ? '?fresh=1' : ''))
-  if (d) return Object.fromEntries(Object.entries(d.counts).map(([k, v]) => [k, v === null ? '' : String(v)]))
-  return (await get<{ counts: Record<string, string> }>({ r: 'counts', fresh: fresh ? 1 : undefined })).counts
+  return Object.fromEntries(Object.entries(d.counts).map(([k, v]) => [k, v === null ? '' : String(v)]))
 }
 let auditOn = false
 const TAB_NAMES: Record<string, () => [string, string]> = {
@@ -80,15 +63,12 @@ const TAB_NAMES: Record<string, () => [string, string]> = {
 type DjShell = Pick<Shell, 'logo' | 'name' | 'admin' | 'force'> & { language: string; nav: Shell['nav']; logo_dark: string; first_name: string; languages: Shell['langs']; can_create: boolean; audit: boolean; kb_manage: boolean; kb_canned: boolean; date_formats?: DateFormats }
 async function shellData(): Promise<Shell> {
   const d = await django<DjShell>('GET', '/me/shell')
-  if (!d) return get<Shell>({ r: 'shell' })
-  // the sign-out link and the token of what still runs on PHP come from its own session, while there is one
-  const php = await get<Shell>({ r: 'shell' }).catch(() => null)
   setFormats(d.date_formats)
   return {
     nav: d.nav.map((n) => { const [name, title] = TAB_NAMES[n.id]?.() ?? [n.name, n.title]; return { ...n, name, title, active: n.id === 'tickets' } }),
     logo: d.logo, logoDark: d.logo_dark, name: d.name, firstName: d.first_name, admin: d.admin, force: d.force, langs: d.languages, lang: d.language,
     canCreate: d.can_create, kbManage: d.kb_manage, kbCanned: d.kb_canned,
-    audit: d.audit, logout: php?.logout ?? '', csrf: php?.csrf ?? 'session',
+    audit: d.audit, csrf: '',
   }
 }
 export const fetchShell = () => shellData().then((shell) => {
@@ -97,10 +77,10 @@ export const fetchShell = () => shellData().then((shell) => {
   return shell
 })
 export type SavedSearch = { id: number; name: string }
-export const fetchQueueData = async () => (await django<{ queues: QueueNode[]; saved: SavedSearch[] }>('GET', '/queues')) ?? get<{ queues: QueueNode[]; saved: SavedSearch[] }>({ r: 'queues' })
+export const fetchQueueData = async () => (await django<{ queues: QueueNode[]; saved: SavedSearch[] }>('GET', '/queues'))
 export const fetchTickets = async (p: { queue?: number; page?: number; sort?: string; dir?: number; q?: string; adv?: string }): Promise<TicketList> => {
   const q = new URLSearchParams(Object.entries({ queue: p.queue, page: p.page, sort: p.sort, dir: p.dir, q: p.q, adv: p.adv }).filter(([, v]) => v !== undefined && v !== '').map(([k, v]) => [k, String(v)]))
-  return (await dj.table(q)) ?? get<TicketList>({ r: 'tickets', queue: p.queue, p: p.page, sort: p.sort, dir: p.dir, q: p.q, adv: p.adv })
+  return (await dj.table(q))
 }
 
 /* ---- advanced search ---- */
@@ -113,7 +93,6 @@ export type Adv = {
 type DjangoChoices = Record<'statuses' | 'departments' | 'topics' | 'priorities' | 'sources' | 'agents' | 'teams' | 'periods', { id: number | string; name: string }[]>
 export const fetchSearchChoices = async (): Promise<SearchChoices> => {
   const d = await django<DjangoChoices>('GET', '/tickets/search-options')
-  if (!d) return get<SearchChoices>({ r: 'searchopts' })
   const pick = (l: DjangoChoices[keyof DjangoChoices]) => l.map((c) => ({ id: String(c.id), name: c.name }))
   return { statuses: pick(d.statuses), depts: pick(d.departments), topics: pick(d.topics), priorities: pick(d.priorities), sources: pick(d.sources), agents: pick(d.agents), teams: pick(d.teams), periods: pick(d.periods) }
 }
@@ -163,26 +142,26 @@ export type Options = {
   agents: { key: string; name: string }[]
   teams: { key: string; name: string }[]
 }
-export const fetchOptions = async (id?: number) => (await dj.options(id)) ?? get<Options>({ r: 'options', id })
+export const fetchOptions = async (id?: number) => (await dj.options(id))
 export type TaskPage = {
   id: number; number: string; title: string; open: boolean; status: string; department: string | null; assignee: string | null
   deptId: number; assigned: boolean; mine: boolean
   created: string; due: string | null; closed: string | null; overdue: boolean; ticket: { id: number; number: string } | null
   thread: Entry[]; can: { reply: boolean; close: boolean; reopen: boolean; assign: boolean; edit: boolean; transfer: boolean; delete: boolean }; csrf: string
 }
-export const fetchTask = async (id: number) => (await ppl.task(id)) ?? get<TaskPage>({ r: 'task', id })
-export const createTask = async (csrf: string, p: { ticket?: number; title: string; description: string; deptId?: number; assignee?: string; duedate?: string; from_entry?: number }) =>
-  (await hasSession()) ? ppl.taskCreate(p) : send<{ ok: boolean; id: number }>('taskcreate', csrf, p)
-export const postTask = async (csrf: string, p: { id: number; kind: 'reply' | 'note'; text: string; status?: 'open' | 'closed' }) =>
-  (await hasSession()) ? ppl.taskPost(p) : (await send<{ task: TaskPage }>('taskpost', csrf, p)).task
-export const actTask = async (csrf: string, p: { id: number; action: 'close' | 'reopen' | 'assign' | 'claim' | 'transfer'; assignee?: string; deptId?: number; refer?: boolean; comments?: string }) =>
-  (await hasSession()) ? ppl.taskAct(p) : (await send<{ task: TaskPage }>('taskact', csrf, p)).task
-export const deleteTask = async (csrf: string, id: number, comments = '') => (await hasSession()) ? ppl.taskDelete(id, comments) : send<{ ok: boolean }>('taskact', csrf, { id, action: 'delete', comments })
-export const fetchTaskFields = async (id: number) => (await ppl.taskFields(id)) ?? get<{ groups: { title: string; fields: FieldInfo[] }[] }>({ r: 'taskfields', id })
-export const saveTaskFields = async (csrf: string, id: number, values: Record<string, string | string[]>, note: string) =>
-  (await hasSession()) ? ppl.taskSetFields(id, values, note) : (await send<{ task: TaskPage }>('taskset', csrf, { id, values, note })).task
-export const taskPrintUrl = (id: number, psize = '') => live() ? `/api/v1/tasks/${id}/print${psize ? `?psize=${psize}` : ''}` : `${API}?r=taskprint&id=${id}` + (psize ? `&psize=${psize}` : '')
-export const fetchTicket = async (id: number) => (await dj.ticket(id, auditOn)) ?? get<Ticket>({ r: 'ticket', id })
+export const fetchTask = async (id: number) => (await ppl.task(id))
+export const createTask = async (_csrf: string, p: { ticket?: number; title: string; description: string; deptId?: number; assignee?: string; duedate?: string; from_entry?: number }) =>
+  ppl.taskCreate(p)
+export const postTask = async (_csrf: string, p: { id: number; kind: 'reply' | 'note'; text: string; status?: 'open' | 'closed' }) =>
+  ppl.taskPost(p)
+export const actTask = async (_csrf: string, p: { id: number; action: 'close' | 'reopen' | 'assign' | 'claim' | 'transfer'; assignee?: string; deptId?: number; refer?: boolean; comments?: string }) =>
+  ppl.taskAct(p)
+export const deleteTask = async (_csrf: string, id: number, comments = '') => ppl.taskDelete(id, comments)
+export const fetchTaskFields = async (id: number) => (await ppl.taskFields(id))
+export const saveTaskFields = async (_csrf: string, id: number, values: Record<string, string | string[]>, note: string) =>
+  ppl.taskSetFields(id, values, note)
+export const taskPrintUrl = (id: number, psize = '') => `/api/v1/tasks/${id}/print${psize ? `?psize=${psize}` : ''}`
+export const fetchTicket = async (id: number) => (await dj.ticket(id, auditOn))
 
 export type PostPayload = {
   id: number
@@ -200,53 +179,27 @@ export type ReplyOptions = {
   signatures: { mine: string; dept: string }
   defaultSignature: string
 }
-export const fetchReplyOptions = async (id: number) => (await dj.replyOptions(id)) ?? get<ReplyOptions>({ r: 'replyopts', id })
-export const fetchCanned = async (id: number, cid: number) => (await django<{ html: string; text: string }>('GET', `/tickets/${id}/canned-responses/${cid}`)) ?? get<{ html: string; text: string }>({ r: 'canned', id, cid })
+export const fetchReplyOptions = async (id: number) => (await dj.replyOptions(id))
+export const fetchCanned = async (id: number, cid: number) => (await django<{ html: string; text: string }>('GET', `/tickets/${id}/canned-responses/${cid}`))
 
-// Posting needs the CSRF token the ticket response handed us (same rule as the classic panel).
-export async function send<T>(route: string, csrf: string, payload: unknown): Promise<T> {
-  const res = await fetch(`${API}?r=${route}`, {
-    method: 'POST',
-    credentials: 'same-origin',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-CSRFToken': csrf },
-    body: JSON.stringify(payload),
-  })
-  if (res.status === 401) throw new AuthError('Session expired')
-  const body = (await res.json().catch(() => null)) as (T & { message?: string }) | null
-  if (!res.ok || !body) throw new Error(body?.message || t('Request failed (%s)', res.status))
-  return body
+export const postEntry = async (_csrf: string, payload: PostPayload, files: File[] = []): Promise<Entry> => {
+  return dj.post(payload, files)
 }
 
-export const postEntry = async (csrf: string, payload: PostPayload, files: File[] = []): Promise<Entry> => {
-  if (await hasSession()) return dj.post(payload, files)
-  if (!files.length) return (await send<{ entry: Entry }>('post', csrf, payload)).entry
-  // files go as a form: the fields travel as one JSON string
-  const form = new FormData()
-  form.set('payload', JSON.stringify(payload))
-  files.forEach((f) => form.append('files[]', f))
-  const res = await fetch(`${API}?r=post`, { method: 'POST', credentials: 'same-origin', headers: { Accept: 'application/json', 'X-CSRFToken': csrf }, body: form })
-  if (res.status === 401) throw new AuthError('Session expired')
-  const body = (await res.json().catch(() => null)) as { entry?: Entry; message?: string } | null
-  if (!res.ok || !body?.entry) throw new Error(body?.message || t('Request failed (%s)', res.status))
-  return body.entry
-}
-
-export const ticketPrintUrl = (id: number, notes: boolean) =>
-  live() ? `/api/v1/tickets/${id}/print?events=1${notes ? '&notes=1' : ''}` : `${API}?r=print&id=${id}${notes ? '&notes=1' : ''}`
-export const ticketZipUrl = (id: number) => (live() ? `/api/v1/tickets/${id}/archive?notes=1` : `${API}?r=zip&id=${id}&notes=1`)
+export const ticketPrintUrl = (id: number, notes: boolean) => `/api/v1/tickets/${id}/print?events=1${notes ? '&notes=1' : ''}`
+export const ticketZipUrl = (id: number) => `/api/v1/tickets/${id}/archive?notes=1`
 export const ticketsExportUrl = (queue: number | undefined, q: string | undefined, adv: string | undefined) => {
   const set = (o: Record<string, string>) => new URLSearchParams(Object.entries(o).filter(([, v]) => v)).toString()
-  if (!live()) return `${API}?` + set({ r: 'export', queue: q || adv ? '' : String(queue ?? ''), q: q ?? '', adv: adv ?? '' })
   const search = q ? JSON.stringify({ keywords: q }) : adv ?? ''
   return '/api/v1/tickets/export?' + set({ queue: search ? '' : String(queue ?? ''), adv: search })
 }
 
-export const changeTicket = async (csrf: string, id: number, field: 'status' | 'assignee', value: string) =>
-  (await hasSession()) ? dj.changeOne(id, field, value) : send<TicketState>('change', csrf, { id, field, value })
+export const changeTicket = async (_csrf: string, id: number, field: 'status' | 'assignee', value: string) =>
+  dj.changeOne(id, field, value)
 
 export type BulkResult = { ok: boolean; done: number; failed: { id: number; number: string; message: string }[] }
-export const bulkChange = async (csrf: string, ids: number[], field: 'status' | 'assignee', value: string) =>
-  (await hasSession()) ? dj.changeMany(ids, field, value) : send<BulkResult>('bulk', csrf, { ids, field, value })
+export const bulkChange = async (_csrf: string, ids: number[], field: 'status' | 'assignee', value: string) =>
+  dj.changeMany(ids, field, value)
 
 export type FieldInfo = {
   key: string; label: string; kind: 'text' | 'memo' | 'bool' | 'choice' | 'date' | 'file' | 'other'
@@ -255,16 +208,15 @@ export type FieldInfo = {
   held?: { id: number; name: string; url: string }[]
 }
 export type FieldsData = { head: FieldInfo[]; core: FieldInfo[]; forms: { title: string; fields: FieldInfo[] }[] }
-export const fetchFields = async (id: number) => (await dj.fields(id)) ?? get<FieldsData>({ r: 'fields', id })
-export const saveField = async (csrf: string, id: number, field: string, value: unknown, comments = '') =>
-  (await hasSession()) ? dj.saveField(id, field, value, comments) : send<{ ok: boolean }>('field', csrf, { id, field, value, comments })
+export const fetchFields = async (id: number) => (await dj.fields(id))
+export const saveField = async (_csrf: string, id: number, field: string, value: unknown, comments = '') =>
+  dj.saveField(id, field, value, comments)
 
 export const fetchDepts = async (): Promise<{ id: number; name: string }[]> =>
-  (await django<{ results: { id: number; name: string }[] }>('GET', '/departments'))?.results ?? (await get<{ depts: { id: number; name: string }[] }>({ r: 'depts' })).depts
+  (await django<{ results: { id: number; name: string }[] }>('GET', '/departments'))?.results
 export type ActPayload = { id: number; action: 'transfer' | 'answered' | 'unanswered' | 'delete'; deptId?: number; comments?: string; refer?: boolean }
 type Acted = Partial<TicketState> & { department?: string | null; deleted?: boolean }
-export const actOnTicket = async (csrf: string, p: ActPayload): Promise<Acted> => {
-  if (!(await hasSession())) return send<Acted>('act', csrf, p)
+export const actOnTicket = async (_csrf: string, p: ActPayload): Promise<Acted> => {
   if (p.action === 'transfer') return dj.transfer(p.id, p.deptId ?? 0, p.comments ?? '', !!p.refer)
   if (p.action !== 'delete') return dj.answered(p.id, p.action === 'answered')
   await django('DELETE', `/tickets/${p.id}`)
@@ -284,7 +236,7 @@ export type CreateOptions = {
   canAssign: boolean
   csrf: string
 }
-export const fetchCreateOptions = async () => (await dj.createOptions()) ?? get<CreateOptions>({ r: 'createopts' })
+export const fetchCreateOptions = async () => (await dj.createOptions())
 export type TicketRow = { id: number; number: string; subject: string; user: string; type: string }
 export type Relations = {
   collaborators: { id: number; name: string; email: string; active: boolean }[]
@@ -293,16 +245,15 @@ export type Relations = {
   banned: boolean
   can: { edit: boolean; merge: boolean; link: boolean; ban: boolean; overdue: boolean; task: boolean }
 }
-export const fetchRelations = async (id: number) => (await dj.relations(id)) ?? get<Relations>({ r: 'relations', id })
+export const fetchRelations = async (id: number) => (await dj.relations(id))
 export type PeopleOp = 'owner' | 'addcc' | 'delcc' | 'ban' | 'unban' | 'overdue'
-export const changePeople = async (csrf: string, id: number, op: PeopleOp, extra: { userId?: number; collabId?: number } = {}) =>
-  (await hasSession()) ? dj.people(id, op, extra) : send<{ ticket: TicketState } & Relations>('people', csrf, { id, op, ...extra })
-export const mergeTickets = async (csrf: string, id: number, mode: 'combine' | 'separate' | 'link' | 'unlink', numbers: string[] = [], participants = false) =>
-  (await hasSession()) ? dj.merge(id, mode, numbers, participants) : send<Relations>('merge', csrf, { id, mode, numbers, participants })
+export const changePeople = async (_csrf: string, id: number, op: PeopleOp, extra: { userId?: number; collabId?: number } = {}) =>
+  dj.people(id, op, extra)
+export const mergeTickets = async (_csrf: string, id: number, mode: 'combine' | 'separate' | 'link' | 'unlink', numbers: string[] = [], participants = false) =>
+  dj.merge(id, mode, numbers, participants)
 
 export const findUsers = async (q: string): Promise<{ id: number; name: string; email: string }[]> =>
-  (await django<{ results: { id: number; name: string; email: string }[] }>('GET', '/users/lookup?q=' + encodeURIComponent(q)))?.results ??
-  (await get<{ users: { id: number; name: string; email: string }[] }>({ r: 'users', q })).users
+  (await django<{ results: { id: number; name: string; email: string }[] }>('GET', '/users/lookup?q=' + encodeURIComponent(q)))?.results
 export type CreatePayload = {
   uid?: number; email: string; name: string; topicId: number; deptId?: number; priority: number; source: string
   subject: string; text: string; html?: string; assignee?: string; notify: boolean; note?: string
@@ -312,20 +263,11 @@ export type EntrySeed = {
   format: 'html' | 'text'; body: string; text: string; user: { id: number; name: string; email: string } | null
   files: { id: number; name: string; size: number }[]
 }
-export const fetchEntrySeed = async (id: number) => (await hasSession()) ? dj.entrySeed(id) : undefined
-export const createTicket = async (csrf: string, payload: CreatePayload, files: File[] = []): Promise<{ id: number; number: string }> => {
-  if (await hasSession()) return dj.create(payload, files)
-  if (!files.length) return send<{ id: number; number: string }>('create', csrf, payload)
-  const form = new FormData()
-  form.set('payload', JSON.stringify(payload))
-  files.forEach((f) => form.append('files[]', f))
-  const res = await fetch(`${API}?r=create`, { method: 'POST', credentials: 'same-origin', headers: { Accept: 'application/json', 'X-CSRFToken': csrf }, body: form })
-  if (res.status === 401) throw new AuthError('Session expired')
-  const body = (await res.json().catch(() => null)) as { id?: number; number?: string; message?: string } | null
-  if (!res.ok || body?.id === undefined) throw new Error(body?.message || t('Request failed (%s)', res.status))
-  return { id: body.id, number: body.number ?? '' }
+export const fetchEntrySeed = async (id: number) => dj.entrySeed(id)
+export const createTicket = async (_csrf: string, payload: CreatePayload, files: File[] = []): Promise<{ id: number; number: string }> => {
+  return dj.create(payload, files)
 }
-export const fetchTopicForm = async (id: number) => (await dj.topicForm(id)) ?? (await get<{ groups: { title: string; fields: FieldInfo[] }[] }>({ r: 'topicform', id })).groups
+export const fetchTopicForm = async (id: number) => (await dj.topicForm(id))
 
 /* ---- user directory ---- */
 export type UserRow = { id: number; name: string; email: string; status: string; locked: boolean; registered: boolean; tickets: number; created: string; updated: string }
@@ -334,41 +276,29 @@ export type UserList = {
   can: { create: boolean; edit: boolean; manage: boolean; delete: boolean; registration: boolean }
 }
 export const fetchUsers = async (p: { q?: string; page?: number; sort?: string; dir?: string }) =>
-  (await ppl.userList(p)) ?? get<UserList>({ r: 'userlist', q: p.q, p: p.page, sort: p.sort, dir: p.dir })
+  (await ppl.userList(p))
 export const hasAudit = () => auditOn
-export const auditExportUrl = (params: Record<string, string>) =>
-  live() ? `/api/v1/audits/export?${new URLSearchParams(params)}` : `${API}?${new URLSearchParams({ r: 'adminauditexport', ...params })}`
-// forms of a record (Django only)
+export const auditExportUrl = (params: Record<string, string>) => `/api/v1/audits/export?${new URLSearchParams(params)}`
+// forms of a record
 export type RecordKind = 'tickets' | 'users' | 'organizations'
 export type RecordFormsData = { forms: { id: number; title: string; removable: boolean }[]; available: { id: number; title: string }[] }
-export const canManageForms = () => live()
 export const fetchForms = async (kind: RecordKind, id: number) => (await django<RecordFormsData>('GET', `/${kind}/${id}/forms`))!
 export const saveForms = (kind: RecordKind, id: number, forms: number[]) => django('PUT', `/${kind}/${id}/forms`, { forms })
 
-// every ticket of a user or an organization, open and closed (Django only)
-export const ownerExportUrl = (kind: 'user' | 'org', id: number) => (live() ? `/api/v1/tickets/export?${kind}=${id}` : '')
-export const usersExportUrl = (q: string) => live() ? `/api/v1/users/export${q ? '?q=' + encodeURIComponent(q) : ''}` : `${API}?r=userlist&export=1${q ? '&q=' + encodeURIComponent(q) : ''}`
+// every ticket of a user or an organization, open and closed
+export const ownerExportUrl = (kind: 'user' | 'org', id: number) => `/api/v1/tickets/export?${kind}=${id}`
+export const usersExportUrl = (q: string) => `/api/v1/users/export${q ? '?q=' + encodeURIComponent(q) : ''}`
 export type UserAction = 'lock' | 'unlock' | 'reset' | 'register' | 'setorg' | 'delete'
-export const userAction = async (csrf: string, action: UserAction, ids: number[], extra: { orgId?: number; deleteTickets?: boolean } = {}) =>
-  (await hasSession()) ? ppl.userAct(action, ids, extra) : send<{ ok: boolean; done: number; failed: number }>('useract', csrf, { action, ids, ...extra })
-export const fetchOrgs = async () => (await ppl.orgNames()) ?? (await get<{ orgs: { id: number; name: string }[] }>({ r: 'orgs' })).orgs
-export const addUser = async (csrf: string, u: { name: string; email: string; phone?: string; notes?: string }) =>
-  (await hasSession()) ? ppl.userAdd(u) : send<{ ok: boolean; id: number; name: string }>('useradd', csrf, u)
+export const userAction = async (_csrf: string, action: UserAction, ids: number[], extra: { orgId?: number; deleteTickets?: boolean } = {}) =>
+  ppl.userAct(action, ids, extra)
+export const fetchOrgs = async () => (await ppl.orgNames())
+export const addUser = async (_csrf: string, u: { name: string; email: string; phone?: string; notes?: string }) =>
+  ppl.userAdd(u)
 export type DirectoryPeople = { available: boolean; results: { name: string; email: string; exists: boolean }[] }
-export const searchDirectory = async (q: string) => (await hasSession())
-  ? django<DirectoryPeople>('GET', `/users/directory?q=${encodeURIComponent(q)}`) : undefined
+export const searchDirectory = async (q: string) => django<DirectoryPeople>('GET', `/users/directory?q=${encodeURIComponent(q)}`)
 export const importFromDirectory = (email: string) => django<{ id: number }>('POST', '/users/directory', { email })
-export const importUsers = async (csrf: string, pasted: string, file?: File | null): Promise<number> => {
-  if (await hasSession()) return ppl.userImport(pasted, file)
-  if (!file) return (await send<{ count: number }>('userimport', csrf, { pasted })).count
-  const form = new FormData()
-  form.set('payload', JSON.stringify({ pasted }))
-  form.set('import', file)
-  const res = await fetch(`${API}?r=userimport`, { method: 'POST', credentials: 'same-origin', headers: { Accept: 'application/json', 'X-CSRFToken': csrf }, body: form })
-  if (res.status === 401) throw new AuthError('Session expired')
-  const body = (await res.json().catch(() => null)) as { count?: number; message?: string } | null
-  if (!res.ok || body?.count === undefined) throw new Error(body?.message || t('Request failed (%s)', res.status))
-  return body.count
+export const importUsers = async (_csrf: string, pasted: string, file?: File | null): Promise<number> => {
+  return ppl.userImport(pasted, file)
 }
 
 /* ---- one user ---- */
@@ -382,22 +312,22 @@ export type UserPageData = {
   can: { create: boolean; edit: boolean; manage: boolean; delete: boolean; registration: boolean; note: boolean }
   csrf: string
 }
-export const fetchUser = async (id: number) => (await ppl.user(id)) ?? get<UserPageData>({ r: 'user', id })
-export const saveUser = async (csrf: string, id: number, values: Record<string, unknown>) => (await hasSession()) ? ppl.userSave(id, values) : send<UserPageData>('userset', csrf, { id, values })
+export const fetchUser = async (id: number) => (await ppl.user(id))
+export const saveUser = async (_csrf: string, id: number, values: Record<string, unknown>) => ppl.userSave(id, values)
 export type AccountOp = { op: 'register' | 'reset' | 'activation' } | { op: 'update'; username: string; password: string; locked: boolean; pwreset: boolean; forbidPw: boolean }
-export const userAccount = async (csrf: string, id: number, o: AccountOp) => (await hasSession()) ? ppl.userAccount(id, o) : send<UserPageData>('useraccount', csrf, { id, ...o })
-export const setUserOrg = async (csrf: string, id: number, orgId: number) => (await hasSession()) ? ppl.userSetOrg(id, orgId) : send<UserPageData>('userorg', csrf, { id, orgId })
-export const addUserNote = async (csrf: string, id: number, note: string) => (await hasSession()) ? ppl.userNote(id, note) : send<UserPageData>('usernote', csrf, { id, note })
+export const userAccount = async (_csrf: string, id: number, o: AccountOp) => ppl.userAccount(id, o)
+export const setUserOrg = async (_csrf: string, id: number, orgId: number) => ppl.userSetOrg(id, orgId)
+export const addUserNote = async (_csrf: string, id: number, note: string) => ppl.userNote(id, note)
 
 /* ---- organizations ---- */
 export type OrgRow = { id: number; name: string; users: number; created: string; updated: string }
 export type OrgPerms = { create: boolean; edit: boolean; delete: boolean; addUser: boolean }
 export type OrgList = { rows: OrgRow[]; total: number; page: number; pageSize: number; sort: string; dir: 'asc' | 'desc'; can: OrgPerms; csrf: string }
 export const fetchOrgList = async (p: { q?: string; page?: number; sort?: string; dir?: string }) =>
-  (await ppl.orgList(p)) ?? get<OrgList>({ r: 'orglist', q: p.q, p: p.page, sort: p.sort, dir: p.dir })
-export const fetchOrgForm = async () => (await ppl.orgForm()) ?? get<{ groups: { title: string; fields: FieldInfo[] }[] }>({ r: 'orgnew' })
-export const addOrg = async (csrf: string, values: Record<string, unknown>) => (await hasSession()) ? ppl.orgAdd(values) : send<{ ok: boolean; id: number }>('orgadd', csrf, { values })
-export const deleteOrgs = async (csrf: string, ids: number[]) => (await hasSession()) ? ppl.orgDelete(ids) : send<{ ok: boolean; done: number; failed: number }>('orgact', csrf, { action: 'delete', ids })
+  (await ppl.orgList(p))
+export const fetchOrgForm = async () => (await ppl.orgForm())
+export const addOrg = async (_csrf: string, values: Record<string, unknown>) => ppl.orgAdd(values)
+export const deleteOrgs = async (_csrf: string, ids: number[]) => ppl.orgDelete(ids)
 export type OrgPageData = {
   id: number; name: string; manager: string; managerKey: string; domain: string
   collabAll: boolean; collabPrimary: boolean; assignManager: boolean; sharing: '' | 'sharing-primary' | 'sharing-all'
@@ -408,18 +338,18 @@ export type OrgPageData = {
   agents: { key: string; name: string }[]; teams: { key: string; name: string }[]
   can: OrgPerms; csrf: string
 }
-export const fetchOrg = async (id: number) => (await ppl.org(id)) ?? get<OrgPageData>({ r: 'org', id })
+export const fetchOrg = async (id: number) => (await ppl.org(id))
 export type OrgSettings = { values: Record<string, unknown>; domain: string; manager: string; collabAll: boolean; collabPrimary: boolean; assignManager: boolean; sharing: string; contacts: number[] }
-export const saveOrg = async (csrf: string, id: number, s: OrgSettings) => (await hasSession()) ? ppl.orgSave(id, s) : send<OrgPageData>('orgset', csrf, { id, ...s })
-export const orgUsers = async (csrf: string, id: number, o: { op: 'add'; userId: number } | { op: 'remove'; userIds: number[] }) => (await hasSession()) ? ppl.orgMembers(id, o) : send<OrgPageData>('orgusers', csrf, { id, ...o })
-export const addOrgNote = async (csrf: string, id: number, note: string) => (await hasSession()) ? ppl.orgNote(id, note) : send<OrgPageData>('orgnote', csrf, { id, note })
+export const saveOrg = async (_csrf: string, id: number, s: OrgSettings) => ppl.orgSave(id, s)
+export const orgUsers = async (_csrf: string, id: number, o: { op: 'add'; userId: number } | { op: 'remove'; userIds: number[] }) => ppl.orgMembers(id, o)
+export const addOrgNote = async (_csrf: string, id: number, note: string) => ppl.orgNote(id, note)
 
-export const saveSearch = async (csrf: string, name: string, adv: Adv): Promise<{ ok: boolean; id: number }> => {
+export const saveSearch = async (_csrf: string, name: string, adv: Adv): Promise<{ ok: boolean; id: number }> => {
   const d = await django<{ id: number }>('POST', '/saved-searches', { name, adv })
-  return d ? { ok: true, id: d.id } : send<{ ok: boolean; id: number }>('savesearch', csrf, { name, adv })
+  return { ok: true, id: d.id }
 }
-export const deleteSearch = async (csrf: string, id: number): Promise<{ ok: boolean }> =>
-  (await django<null>('DELETE', '/saved-searches/' + id)) === undefined ? send<{ ok: boolean }>('delsearch', csrf, { id }) : { ok: true }
+export const deleteSearch = async (_csrf: string, id: number): Promise<{ ok: boolean }> =>
+  { await django('DELETE', '/saved-searches/' + id); return { ok: true } }
 
 /* ---- the task list ---- */
 export type TaskRow = {
@@ -431,11 +361,10 @@ export type TaskList = {
   stats: { open: number; assigned: number; overdue: number; closed: number }; can: { delete: boolean; assign: boolean; transfer: boolean; create: boolean }; csrf: string
 }
 export const fetchTaskList = async (p: { queue?: string; q?: string; page?: number; sort?: string; dir?: string }) =>
-  (await ppl.taskList(p)) ?? get<TaskList>({ r: 'tasklist', queue: p.queue, q: p.q, p: p.page, sort: p.sort, dir: p.dir })
-export const taskListExportUrl = (queue: string, q: string, sort: string, dir: string) =>
-  live() ? ppl.taskExportUrl(queue, q, sort, dir) : `${API}?` + new URLSearchParams({ r: 'tasklist', export: '1', queue, sort, dir, ...(q ? { q } : {}) }).toString()
-export const actTaskBulk = async (csrf: string, p: { action: 'assign' | 'delete' | 'transfer'; ids: number[]; assignee?: string; deptId?: number }) =>
-  (await hasSession()) ? ppl.taskBulk(p) : send<{ ok: boolean; done: number; failed: number }>('taskbulk', csrf, p)
+  (await ppl.taskList(p))
+export const taskListExportUrl = (queue: string, q: string, sort: string, dir: string) => ppl.taskExportUrl(queue, q, sort, dir)
+export const actTaskBulk = async (_csrf: string, p: { action: 'assign' | 'delete' | 'transfer'; ids: number[]; assignee?: string; deptId?: number }) =>
+  ppl.taskBulk(p)
 
 /* ---- knowledge base ---- */
 export type KbCategory = { id: number; name: string; fullName: string; type: string; public: number; faqs: number; updated: string; parent: number; description?: string; children?: KbCategory[]; top?: { id: number; question: string }[] }
@@ -446,14 +375,14 @@ export type KbData = {
   categories?: KbCategory[]; category?: KbCategory; faqs?: KbFaqRow[]; recent?: KbFaqRow[]
 }
 export const fetchKb = async (p: { cid?: number; q?: string; topic?: number }) =>
-  (await kb.home(p)) ?? get<KbData>({ r: 'kb', cid: p.cid, q: p.q, topic: p.topic })
+  (await kb.home(p))
 export type FaqPage = {
   id: number; question: string; html: string; category: { id: number; name: string; public: boolean } | null; visibility: string; ispublished: number; published: boolean
   updated: string; attachments: { id: number; fileId: number; name: string; size: number; url: string }[]; topics: { id: number; name: string }[]; can: { manage: boolean }; csrf: string
 }
 export const fetchFaq = async (id: number) =>
-  (await kb.faq(id)) ?? get<FaqPage>({ r: 'faq', id })
-export const faqPrintUrl = (id: number) => live() ? `/api/v1/kb/faqs/${id}/print` : `${API}?r=faqprint&id=${id}`
+  (await kb.faq(id))
+export const faqPrintUrl = (id: number) => `/api/v1/kb/faqs/${id}/print`
 export type Langs = { primary: string; others: { code: string; name: string }[] }
 export type FileKeep = { fileId: number; name: string; size: number }
 export type FaqForm = {
@@ -461,42 +390,31 @@ export type FaqForm = {
   values: { trans: Record<string, { question: string; answer: string }>; id: number; question: string; answer: string; notes: string; category_id: number; ispublished: number; topics: number[]; files: FileKeep[] } | null
 }
 export const fetchFaqForm = async (id?: number) =>
-  (await kb.faqForm(id)) ?? get<FaqForm>({ r: 'faqform', id })
-// a form with files: the fields travel as one JSON string, the files as files[]
-async function sendForm<T>(route: string, csrf: string, payload: unknown, files: File[]): Promise<T> {
-  const form = new FormData()
-  form.set('payload', JSON.stringify(payload))
-  files.forEach((f) => form.append('files[]', f))
-  const res = await fetch(`${API}?r=${route}`, { method: 'POST', credentials: 'same-origin', headers: { Accept: 'application/json', 'X-CSRFToken': csrf }, body: form })
-  if (res.status === 401) throw new AuthError('Session expired')
-  const body = (await res.json().catch(() => null)) as (T & { message?: string }) | null
-  if (!res.ok || !body) throw new Error(body?.message || t('Request failed (%s)', res.status))
-  return body
-}
-export const saveFaq = async (csrf: string, p: { id?: number; question: string; answer: string; notes: string; category_id: number; ispublished: number; topics: number[]; keep: number[]; trans: Record<string, { question: string; answer: string }> }, files: File[]) =>
-  (await hasSession()) ? kb.saveFaq(p, files) : sendForm<{ ok: boolean; id: number }>('faqsave', csrf, p, files)
-export const faqAct = async (csrf: string, id: number, action: 'publish' | 'unpublish' | 'delete') =>
-  (await hasSession()) ? kb.faqAct(id, action) : send<{ ok: boolean; deleted?: boolean; category?: number; faq?: FaqPage }>('faqact', csrf, { id, action })
+  (await kb.faqForm(id))
+export const saveFaq = async (_csrf: string, p: { id?: number; question: string; answer: string; notes: string; category_id: number; ispublished: number; topics: number[]; keep: number[]; trans: Record<string, { question: string; answer: string }> }, files: File[]) =>
+  kb.saveFaq(p, files)
+export const faqAct = async (_csrf: string, id: number, action: 'publish' | 'unpublish' | 'delete') =>
+  kb.faqAct(id, action)
 export type CatRow = KbCategory
 export const fetchCats = async (p: { sort?: string; dir?: string }) =>
-  (await kb.categories(p)) ?? get<{ rows: CatRow[]; sort: string; dir: 'asc' | 'desc'; csrf: string }>({ r: 'catlist', sort: p.sort, dir: p.dir })
+  (await kb.categories(p))
 export type CatForm = { parents: { id: number; name: string }[]; langs: Langs; values: { trans: Record<string, { name: string; description: string }>; id: number; name: string; ispublic: number; pid: number; description: string; notes: string } | null }
 export const fetchCat = async (id?: number) =>
-  (await kb.categoryForm(id)) ?? get<CatForm>({ r: 'cat', id })
-export const saveCat = async (csrf: string, p: { id?: number; name: string; ispublic: number; pid: number; description: string; notes: string; trans: Record<string, { name: string; description: string }> }) =>
-  (await hasSession()) ? kb.saveCategory(p) : send<{ ok: boolean; id: number }>('catsave', csrf, p)
-export const catAct = async (csrf: string, action: 'public' | 'private' | 'delete', ids: number[]) =>
-  (await hasSession()) ? kb.categoriesAct(action, ids) : send<{ ok: boolean; done: number; failed: number }>('catact', csrf, { action, ids })
+  (await kb.categoryForm(id))
+export const saveCat = async (_csrf: string, p: { id?: number; name: string; ispublic: number; pid: number; description: string; notes: string; trans: Record<string, { name: string; description: string }> }) =>
+  kb.saveCategory(p)
+export const catAct = async (_csrf: string, action: 'public' | 'private' | 'delete', ids: number[]) =>
+  kb.categoriesAct(action, ids)
 export type CannedRow = { id: number; title: string; enabled: boolean; department: string; files: number; updated: string }
 export const fetchCannedList = async (p: { sort?: string; dir?: string }) =>
-  (await kb.cannedList(p)) ?? get<{ rows: CannedRow[]; sort: string; dir: 'asc' | 'desc'; csrf: string }>({ r: 'cannedlist', sort: p.sort, dir: p.dir })
+  (await kb.cannedList(p))
 export type CannedForm = { depts: { id: number; name: string }[]; values: { id: number; title: string; response: string; notes: string; isenabled: number; dept_id: number; files: FileKeep[] } | null }
 export const fetchCannedForm = async (id?: number) =>
-  (await kb.cannedForm(id)) ?? get<CannedForm>({ r: 'cannedget', id })
-export const saveCanned = async (csrf: string, p: { id?: number; title: string; response: string; notes: string; isenabled: number; dept_id: number; keep: number[] }, files: File[]) =>
-  (await hasSession()) ? kb.saveCanned(p, files) : sendForm<{ ok: boolean; id: number }>('cannedsave', csrf, p, files)
-export const cannedAct = async (csrf: string, action: 'enable' | 'disable' | 'delete', ids: number[]) =>
-  (await hasSession()) ? kb.cannedAct(action, ids) : send<{ ok: boolean; done: number; failed: number }>('cannedact', csrf, { action, ids })
+  (await kb.cannedForm(id))
+export const saveCanned = async (_csrf: string, p: { id?: number; title: string; response: string; notes: string; isenabled: number; dept_id: number; keep: number[] }, files: File[]) =>
+  kb.saveCanned(p, files)
+export const cannedAct = async (_csrf: string, action: 'enable' | 'disable' | 'delete', ids: number[]) =>
+  kb.cannedAct(action, ids)
 
 /* ---- dashboard ---- */
 export type DashMetrics = { created: number; closed: number; sla_total: number; sla: number | null; resp: number | null; reopen: number | null }
@@ -513,11 +431,10 @@ export type Dash = {
 }
 export const fetchDashboard = async (p: { start?: string; period?: string; range?: number }): Promise<Dash> => {
   const q = new URLSearchParams(Object.entries({ start: p.start, period: p.period, range: p.range }).filter(([, v]) => v !== undefined && v !== '').map(([k, v]) => [k, String(v)]))
-  return (await django<Dash>('GET', '/dashboard?' + q)) ?? get<Dash>({ r: 'dashboard', start: p.start || undefined, period: p.period, range: p.range })
+  return (await django<Dash>('GET', '/dashboard?' + q))
 }
 export const dashExportUrl = (group: string, start: string, period: string) =>
-  live() ? `/api/v1/dashboard/export?group=${encodeURIComponent(group)}&start=${encodeURIComponent(start)}&period=${encodeURIComponent(period)}`
-    : `${API}?r=dashexport&group=${encodeURIComponent(group)}&start=${encodeURIComponent(start)}&period=${encodeURIComponent(period)}`
+  `/api/v1/dashboard/export?group=${encodeURIComponent(group)}&start=${encodeURIComponent(start)}&period=${encodeURIComponent(period)}`
 
 /* ---- agent directory and my profile ---- */
 export type DirRow = { id: number; name: string; dept: string; email: string; phone: string; ext: string; mobile: string }
@@ -525,7 +442,6 @@ export type DirPage = { rows: DirRow[]; total: number; page: number; pageSize: n
 export const fetchDirectory = async (p: { q?: string; did?: number; sort?: string; dir?: string; page?: number }): Promise<DirPage> => {
   const q = new URLSearchParams(Object.entries({ q: p.q, dept: p.did || '', sort: p.sort, dir: p.dir, page: p.page }).filter(([, v]) => v !== undefined && v !== '').map(([k, v]) => [k, String(v)]))
   const d = await django<{ count: number; results: { id: number; name: string; department: string; email: string; phone: string; ext: string; mobile: string }[]; departments?: { id: number; name: string }[] }>('GET', '/directory/agents?' + q)
-  if (!d) return get<DirPage>({ r: 'directory', q: p.q || undefined, did: p.did || undefined, sort: p.sort, dir: p.dir, p: p.page })
   return {
     rows: d.results.map((a) => ({ id: a.id, name: a.name, dept: a.department, email: a.email, phone: a.phone, ext: a.ext, mobile: a.mobile })),
     total: d.count, page: p.page ?? 1, pageSize: 25, q: p.q ?? '', did: p.did ?? 0, sort: p.sort ?? 'name', dir: p.dir === 'desc' ? 'desc' : 'asc', depts: d.departments ?? [],
@@ -563,7 +479,6 @@ const PROFILE_KEYS: Record<string, string> = {
 }
 export const fetchProfile = async (): Promise<Profile> => {
   const d = await django<DjProfile & { options: DjOptions }>('GET', '/me/profile')
-  if (!d) return get<Profile>({ r: 'profile' })
   const o = d.options
   let notice = ''
   if (d.must_change_password) notice = t('Hi %s - You must change your password to continue!', d.firstname)
@@ -574,8 +489,7 @@ export const fetchProfile = async (): Promise<Profile> => {
     systemPageSize: o.system_page_size, hideStaffName: o.hide_staff_name, forcePasswd: d.must_change_password, notice, csrf: 'session',
   }
 }
-export const saveProfile = async (csrf: string, p: Partial<ProfileValues> & { avatar_code?: string }): Promise<{ ok: boolean; values: ProfileValues }> => {
-  if (!live()) return send<{ ok: boolean; values: ProfileValues }>('profilesave', csrf, p)
+export const saveProfile = async (_csrf: string, p: Partial<ProfileValues> & { avatar_code?: string }): Promise<{ ok: boolean; values: ProfileValues }> => {
   const body: Record<string, unknown> = {}
   for (const [k, v] of Object.entries(p)) if (k !== 'avatar_code' && !['id', 'username', 'backend', 'passwd', 'avatar', 'avatarChangeable'].includes(k)) body[PROFILE_KEYS[k] ?? k] = k === 'default_ticket_queue_id' && !v ? null : v
   if (p.signature !== undefined) {
@@ -586,14 +500,12 @@ export const saveProfile = async (csrf: string, p: Partial<ProfileValues> & { av
   const d = await django<DjProfile>('PATCH', '/me/profile', body)
   return { ok: true, values: profileValues(d!) }
 }
-export const changePassword = async (csrf: string, p: { current: string; passwd1: string; passwd2: string }): Promise<{ ok: boolean }> => {
-  if (!live()) return send<{ ok: boolean }>('profilepasswd', csrf, p)
+export const changePassword = async (_csrf: string, p: { current: string; passwd1: string; passwd2: string }): Promise<{ ok: boolean }> => {
   if (p.passwd1 !== p.passwd2) throw new Error(t('Passwords do not match'))
   await django<null>('PUT', '/me/password', { current_password: p.current, new_password: p.passwd1 })
   return { ok: true }
 }
-export const changeAvatar = async (csrf: string): Promise<{ ok: boolean; code: string; avatar: string }> => {
-  if (!live()) return send<{ ok: boolean; code: string; avatar: string }>('profileavatar', csrf, {})
+export const changeAvatar = async (_csrf: string): Promise<{ ok: boolean; code: string; avatar: string }> => {
   const d = await django<{ url: string }>('PUT', '/me/avatar')
   return { ok: true, code: '', avatar: d!.url }
 }
@@ -606,39 +518,39 @@ export type IssueList = {
   public?: boolean; subscribers?: { confirmed: number; pending: number; addresses: number }; lastMail?: { ok: boolean; time: string; error: string } | null
 }
 export const fetchIssues = async () =>
-  (await iss.list()) ?? get<IssueList>({ r: 'issues' })
+  (await iss.list())
 export type IssueUpdate = { id: number; staff: string; created: string; stage: string | null; stageLabel: string; public: boolean; body: string; canTouch: boolean }
 export type IssueDetail = { issue: IssueRow & { description: string; created: string; by: string; resolved: string }; updates: IssueUpdate[]; admin: boolean; csrf: string }
 export const fetchIssue = async (id: number) =>
-  (await iss.issue(id)) ?? get<IssueDetail>({ r: 'issue', id })
-export const saveIssue = async (csrf: string, p: { id?: number; title: string; description?: string; severity: string; services: number[] }) =>
-  (await hasSession()) ? iss.save(p) : send<{ ok: boolean; id: number }>('issuesave', csrf, p)
-export const postIssueUpdate = async (csrf: string, p: { id: number; body: string; stage: string; is_public: boolean }) =>
-  (await hasSession()) ? iss.update(p) : send<{ ok: boolean }>('issueupdate', csrf, p)
-export const editIssueUpdate = async (csrf: string, p: { uid: number; body: string; is_public: boolean }) =>
-  (await hasSession()) ? iss.editUpdate(p) : send<{ ok: boolean }>('issueupdateedit', csrf, p)
-export const deleteIssueUpdate = async (csrf: string, uid: number) =>
-  (await hasSession()) ? iss.deleteUpdate(uid) : send<{ ok: boolean }>('issueupdatedel', csrf, { uid })
-export const deleteIssue = async (csrf: string, id: number) =>
-  (await hasSession()) ? iss.remove(id) : send<{ ok: boolean }>('issuedelete', csrf, { id })
-export const setIssueVisibility = async (csrf: string, pub: boolean) =>
-  (await hasSession()) ? iss.visibility(pub) : send<{ ok: boolean; public: boolean }>('issuevis', csrf, { public: pub })
-export const issueMailTest = async (csrf: string) =>
-  (await hasSession()) ? iss.mailTest() : send<{ ok: boolean; message: string }>('issuenotifytest', csrf, {})
+  (await iss.issue(id))
+export const saveIssue = async (_csrf: string, p: { id?: number; title: string; description?: string; severity: string; services: number[] }) =>
+  iss.save(p)
+export const postIssueUpdate = async (_csrf: string, p: { id: number; body: string; stage: string; is_public: boolean }) =>
+  iss.update(p)
+export const editIssueUpdate = async (_csrf: string, p: { uid: number; body: string; is_public: boolean }) =>
+  iss.editUpdate(p)
+export const deleteIssueUpdate = async (_csrf: string, uid: number) =>
+  iss.deleteUpdate(uid)
+export const deleteIssue = async (_csrf: string, id: number) =>
+  iss.remove(id)
+export const setIssueVisibility = async (_csrf: string, pub: boolean) =>
+  iss.visibility(pub)
+export const issueMailTest = async (_csrf: string) =>
+  iss.mailTest()
 export type SvcRow = {
   id: number; name: string; description: string; state: string; stateLabel: string
   check: { type: string; target: string; expect: string; auto: boolean; ok: boolean | null; msg: string; last: string; autoDown: boolean; beatUrl: string }
 }
 export type SvcList = { rows: SvcRow[]; admin: boolean; states: IssueOpt[]; checkTypes: IssueOpt[]; csrf: string }
 export const fetchIssueServices = async () =>
-  (await iss.services()) ?? get<SvcList>({ r: 'issueservices' })
-export const issueServiceAct = async (csrf: string, p: Record<string, unknown>) =>
-  (await hasSession()) ? iss.serviceAct(p) : send<{ ok: boolean }>('issueservice', csrf, p)
+  (await iss.services())
+export const issueServiceAct = async (_csrf: string, p: Record<string, unknown>) =>
+  iss.serviceAct(p)
 
 /* ---- admin panel: agents, teams, roles, departments ---- */
 export const adminGet = async <T,>(r: string, params: Record<string, string | number | undefined> = {}) =>
-  ((await adm.read(r, params)) as T | undefined) ?? get<T>({ r, ...params })
-export const adminSendForm = async <T = { ok: boolean; message?: string }>(r: string, csrf: string, payload: unknown, files: File[]) =>
-  ((await adm.writeForm(r, payload, files)) as T | undefined) ?? sendForm<T>(r, csrf, payload, files)
-export const adminSend = async <T = { ok: boolean; id?: number; message?: string; warn?: string }>(r: string, csrf: string, payload: unknown) =>
-  ((await adm.write(r, payload)) as T | undefined) ?? send<T>(r, csrf, payload)
+  (await adm.read(r, params)) as T
+export const adminSendForm = async <T = { ok: boolean; message?: string }>(r: string, _csrf: string, payload: unknown, files: File[]) =>
+  (await adm.writeForm(r, payload, files)) as T
+export const adminSend = async <T = { ok: boolean; id?: number; message?: string; warn?: string }>(r: string, _csrf: string, payload: unknown) =>
+  (await adm.write(r, payload)) as T

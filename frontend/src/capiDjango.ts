@@ -263,12 +263,3 @@ export function get<T>(route: string, params: Params): Promise<T> {
   return run ? (run(params) as Promise<T>) : Promise.reject(new ApiError(404, t('Page Not Found')))
 }
 export const post = <T,>(route: string, data: unknown, files: File[]): Promise<T> => POST[route]!(data, files) as Promise<T>
-
-/** Django answers, unless the visitor's session is one only the PHP holds (an access link, say) or PHP was asked for. */
-export async function usable(phpUser: () => Promise<boolean>): Promise<boolean> {
-  if (localStorage.getItem('ost.api') === 'php') return false
-  try {
-    const d = await call('GET', '/session')
-    return !!d.user || !(await phpUser())
-  } catch { return false }
-}

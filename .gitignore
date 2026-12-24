@@ -1,38 +1,13 @@
 *.env
-*ost-config.php
-osTicket/upload/setup_disabled_*
-osTicket/upload/include/ost-config.php
-osTicket/upload/attachments/*
-!osTicket/upload/attachments/.gitkeep
-
-# Ignore included languages
-osTicket/upload/include/i18n/*
-
-# Ignore images and other assets
-osTicket/upload/images/*
-!osTicket/upload/images/.htaccess
 
 # macOS Finder metadata
 .DS_Store
 
-# Plugins placed for the image are local only;
-# keep osTicket's own files tracked
-osTicket/upload/include/plugins/*
-!osTicket/upload/include/plugins/.keep
-!osTicket/upload/include/plugins/updates.pem
-
 # migrate-to-docker.sh working files (generated on the server)
-/docker-compose.migrate.yml
 /.migrate-state
 
-# plugin files copied from an old install by migrate-to-docker.sh
-osTicket/upload/include/plugins/*
-!osTicket/upload/include/plugins/.keep
-!osTicket/upload/include/plugins/updates.pem
-
-# React staff screens: built by the release workflow (frontend/ -> scp/app/)
 frontend/node_modules
-osTicket/upload/scp/app/
+frontend/dist/
 frontend/public/strings.json
 __pycache__/
 *.pyc

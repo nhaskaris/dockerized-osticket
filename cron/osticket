@@ -1,2 +1,0 @@
-# osTicket scheduled tasks (mail fetching, overdue tickets, clean-up, webhook retries); off with OST_DISABLE_CRON=1
-*/5 * * * * root flock -n /tmp/osticket-cron.lock /usr/sbin/runuser -u www-data -- /usr/local/bin/php -d error_reporting=24575 /var/www/html/api/cron.php > /proc/1/fd/2 2>&1

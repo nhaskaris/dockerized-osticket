@@ -21,12 +21,12 @@ type DjRow = {
 type DjTask = DjRow & { assigned: boolean; mine: boolean; can: TaskPage['can']; thread: { entries: DjEntry[] } }
 const TASK_SORTS: Record<string, string> = { dept: 'department' }
 
-export async function taskList(p: { queue?: string; q?: string; page?: number; sort?: string; dir?: string }): Promise<TaskList | undefined> {
+export async function taskList(p: { queue?: string; q?: string; page?: number; sort?: string; dir?: string }): Promise<TaskList> {
   await agentZone()
   const sort = p.sort || 'created'
   const dir = p.dir === 'asc' ? 'asc' : 'desc'
   const d = await django<Paged<DjRow> & { queue: string; stats: TaskList['stats']; can: TaskList['can'] }>('GET', '/tasks?' + query({ queue: p.queue, q: p.q, page: p.page, ordering: order(TASK_SORTS[sort] ?? sort, dir) }))
-  return d && {
+  return {
     rows: d.results.map((r) => ({
       ...r, department: r.department?.name ?? '', created: when(r.created), updated: when(r.updated),
       due: r.due ? when(r.due) : null, closed: r.closed ? when(r.closed) : null,
@@ -47,10 +47,10 @@ function taskPage(d: DjTask): TaskPage {
   }
 }
 
-export async function task(id: number): Promise<TaskPage | undefined> {
+export async function task(id: number): Promise<TaskPage> {
   await agentZone()
   const d = await django<DjTask>('GET', `/tasks/${id}`)
-  return d && taskPage(d)
+  return taskPage(d)
 }
 
 export async function taskCreate(p: { ticket?: number; title: string; description: string; deptId?: number; assignee?: string; duedate?: string; from_entry?: number }) {
@@ -87,9 +87,9 @@ export async function taskDelete(id: number, comments: string) {
   return { ok: true }
 }
 
-export async function taskFields(id: number): Promise<{ groups: { title: string; fields: FieldInfo[] }[] } | undefined> {
+export async function taskFields(id: number): Promise<{ groups: { title: string; fields: FieldInfo[] }[] }> {
   const d = await django<{ groups: { title: string; fields: FieldInfo[] }[] }>('GET', `/tasks/${id}/fields`)
-  return d && { groups: groups(d.groups) }
+  return { groups: groups(d.groups) }
 }
 
 export async function taskSetFields(id: number, values: Record<string, string | string[]>, note: string): Promise<TaskPage> {
@@ -108,11 +108,11 @@ export async function taskBulk(p: { action: 'assign' | 'delete' | 'transfer'; id
 type DjUserRow = UserList['rows'][number]
 const USER_SORTS: Record<string, string> = { create: 'created', update: 'updated' }
 
-export async function userList(p: { q?: string; page?: number; sort?: string; dir?: string }): Promise<UserList | undefined> {
+export async function userList(p: { q?: string; page?: number; sort?: string; dir?: string }): Promise<UserList> {
   const sort = p.sort || 'name'
   const dir = p.dir === 'desc' ? 'desc' : 'asc'
   const d = await django<Paged<DjUserRow> & { can: UserList['can'] }>('GET', '/users?' + query({ q: p.q, page: p.page, ordering: order(USER_SORTS[sort] ?? sort, dir) }))
-  return d && { rows: d.results, total: d.count, page: p.page ?? 1, pageSize: PAGE, sort, dir, can: d.can, csrf: '' }
+  return { rows: d.results, total: d.count, page: p.page ?? 1, pageSize: PAGE, sort, dir, can: d.can, csrf: '' }
 }
 
 type DjNote = { id: number; poster: string; body: string; created: string }
@@ -133,9 +133,9 @@ function userPage(d: DjUser): UserPageData {
   }
 }
 
-export async function user(id: number): Promise<UserPageData | undefined> {
+export async function user(id: number): Promise<UserPageData> {
   const d = await django<DjUser>('GET', `/users/${id}`)
-  return d && userPage(d)
+  return userPage(d)
 }
 const userNow = async (id: number) => (await user(id))!
 
@@ -200,11 +200,11 @@ const ORG_SORTS: Record<string, string> = { create: 'created', update: 'updated'
 type DjOrgCan = { create: boolean; edit: boolean; delete: boolean; add_user: boolean }
 const orgCan = (c: DjOrgCan) => ({ create: c.create, edit: c.edit, delete: c.delete, addUser: c.add_user })
 
-export async function orgList(p: { q?: string; page?: number; sort?: string; dir?: string }): Promise<OrgList | undefined> {
+export async function orgList(p: { q?: string; page?: number; sort?: string; dir?: string }): Promise<OrgList> {
   const sort = p.sort || 'name'
   const dir = p.dir === 'desc' ? 'desc' : 'asc'
   const d = await django<Paged<OrgList['rows'][number]> & { can: DjOrgCan }>('GET', '/organizations?' + query({ q: p.q, page: p.page, ordering: order(ORG_SORTS[sort] ?? sort, dir) }))
-  return d && { rows: d.results, total: d.count, page: p.page ?? 1, pageSize: PAGE, sort, dir, can: orgCan(d.can), csrf: '' }
+  return { rows: d.results, total: d.count, page: p.page ?? 1, pageSize: PAGE, sort, dir, can: orgCan(d.can), csrf: '' }
 }
 
 type DjOrg = {
@@ -224,15 +224,15 @@ async function orgPage(d: DjOrg): Promise<OrgPageData> {
   }
 }
 
-export async function org(id: number): Promise<OrgPageData | undefined> {
+export async function org(id: number): Promise<OrgPageData> {
   const d = await django<DjOrg>('GET', `/organizations/${id}`)
-  return d && orgPage(d)
+  return orgPage(d)
 }
 const orgNow = async (id: number) => (await org(id))!
 
 export async function orgForm() {
   const d = await django<{ fields: FieldInfo[] }>('GET', '/organizations/form')
-  return d && { groups: [{ title: t('Organization Information'), fields: d.fields.map(field) }] }
+  return { groups: [{ title: t('Organization Information'), fields: d.fields.map(field) }] }
 }
 
 export async function orgAdd(values: Record<string, unknown>) {

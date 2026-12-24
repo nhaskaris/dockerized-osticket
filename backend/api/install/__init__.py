@@ -1,4 +1,4 @@
-"""A first install: the tables and starting data of a fresh osTicket (seed.sql, written by dev/seed.sh from PHP's own
+"""A first install: the tables and starting data of a fresh osTicket (seed.sql, first dumped from osTicket's own
 installer), then the site's own name, addresses and first administrator, as PHP's setup/ did."""
 
 import os

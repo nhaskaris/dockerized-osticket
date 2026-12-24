@@ -7,10 +7,9 @@ What the staff table holds
     password_verify() (include/class.passwd.php) and that function only knows the standard form.
 Anything else (old MD5, phpass `$P$`, empty) is refused, which fails closed.
 
-With OST_ARGON2_PASSWORDS off (the default of the code, on in docker-compose.backend.yml) nothing is upgraded and a
-changed password is written as bcrypt `$2y$`, which every PHP version can read. Turn it on only when the web
-container runs the PHP that understands Argon2, and know that going back to an older web image then locks out the
-agents who signed in here in the meantime.
+With OST_ARGON2_PASSWORDS off (the default of the code, on in docker-compose.yml) nothing is upgraded and a changed
+password is written as bcrypt `$2y$`. With it on, going back to an older PHP site locks out the agents who signed in
+here in the meantime.
 """
 
 import logging

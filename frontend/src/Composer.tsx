@@ -2,7 +2,6 @@ import { t, fileSize } from './i18n'
 import { useEffect, useRef, useState } from 'react'
 import { postEntry, fetchCanned, fetchOptions, fetchReplyOptions, AuthError, type Entry, type Options, type ReplyOptions, type Ticket } from './api'
 import RichEditor from './RichEditor'
-import { live } from './django'
 import { draft, saveDraft, type DraftKind } from './tickets'
 
 type Kind = 'reply' | 'note'
@@ -44,7 +43,6 @@ export default function Composer({ ticket, onPosted }: { ticket: Ticket; onPoste
   const box: DraftKind = kind === 'reply' ? 'response' : 'note'
 
   useEffect(() => {
-    if (!live()) return
     let on = true
     const order: DraftKind[] = ticket.can.reply ? ['response', 'note'] : ['note']
     Promise.all(order.map((k) => draft(ticket.id, k))).then((found) => {
@@ -58,7 +56,7 @@ export default function Composer({ ticket, onPosted }: { ticket: Ticket; onPoste
   }, [ticket.id, ticket.can.reply])
 
   useEffect(() => {
-    if (!typed.current || !live()) return
+    if (!typed.current) return
     pending.current = window.setTimeout(() => {
       saveDraft(ticket.id, box, text).then(() => setSaved(!!text)).catch(() => {})
     }, 1500)

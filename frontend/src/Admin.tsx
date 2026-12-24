@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react'
 import { Dialog } from './Actions'
 import { hasAudit, adminGet, adminSend, AuthError } from './api'
 import { EXPORTS, save } from './adminData'
-import { live } from './django'
 import { AuditDialog } from './Audit'
 import { t } from './i18n'
 import Translations from './Translations'
@@ -181,7 +180,7 @@ export function AgentList() {
   const [err, setErr] = useState('')
   return (
     <AdminList<AgentRow> title={t('Agents')} route="adminagents" mass="adminagentmass" newHref="#/admin/agents/new" newLabel={t('Add New Agent')} rowHref={(r) => `#/admin/agents/${r.id}`}
-      empty={t('No agents found')} exportHref={live() ? EXPORTS.agents : '/scp/app-api.php?r=adminagentexport'} canPick={() => true}
+      empty={t('No agents found')} exportHref={EXPORTS.agents} canPick={() => true}
       cols={[
         { key: 'name', label: t('Name'), sort: 'name', cell: (r) => r.name },
         { key: 'user', label: t('Username'), sort: 'username', cell: (r) => r.username },

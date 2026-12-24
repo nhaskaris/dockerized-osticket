@@ -24,13 +24,13 @@ const row = (r: DjRow): IssueRow => ({
   stage: r.stage, stageLabel: seen(STAGE[r.stage] ?? r.stage), services: r.services, updated: when(r.updated),
 })
 
-export async function list(): Promise<IssueList | undefined> {
+export async function list(): Promise<IssueList> {
   await agentZone()
   const d = await django<{
     overall: IssueList['overall']; results: DjRow[]; services: IssueList['services']; options: { severity: IssueOpt[]; stage: IssueOpt[] }
     public?: boolean; subscribers?: IssueList['subscribers']; last_mail?: IssueList['lastMail']
   }>('GET', '/issues')
-  return d && {
+  return {
     overall: d.overall, rows: d.results.map(row), services: d.services, admin: await isAdmin(), severities: options(d.options.severity),
     stages: options(d.options.stage), csrf: '', public: d.public, subscribers: d.subscribers,
     lastMail: d.last_mail && { ...d.last_mail, time: when(new Date(Number(d.last_mail.time) * 1000).toISOString()) },
@@ -40,13 +40,12 @@ export async function list(): Promise<IssueList | undefined> {
 // the update routes are under their issue; the screen only names the update
 const issueOf = new Map<number, number>()
 
-export async function issue(id: number): Promise<IssueDetail | undefined> {
+export async function issue(id: number): Promise<IssueDetail> {
   await agentZone()
   const d = await django<DjRow & {
     description: string; created: string; by: string; resolved: string | null
     updates: { id: number; staff: string; created: string; stage: string | null; public: boolean; body: string; can_edit: boolean }[]
   }>('GET', `/issues/${id}`)
-  if (!d) return undefined
   d.updates.forEach((u) => issueOf.set(u.id, id))
   return {
     issue: { ...row(d), description: d.description, created: when(d.created), by: seen(d.by), resolved: d.resolved ? when(d.resolved) : '' },
@@ -102,10 +101,10 @@ const service = (s: DjService): SvcRow => ({
   },
 })
 
-export async function services(): Promise<SvcList | undefined> {
+export async function services(): Promise<SvcList> {
   await agentZone()
   const d = await django<{ results: DjService[]; options: { state: IssueOpt[]; check_type: IssueOpt[] } }>('GET', '/issues/services')
-  return d && { rows: d.results.map(service), admin: await isAdmin(), states: options(d.options.state), checkTypes: options(d.options.check_type), csrf: '' }
+  return { rows: d.results.map(service), admin: await isAdmin(), states: options(d.options.state), checkTypes: options(d.options.check_type), csrf: '' }
 }
 
 export async function serviceAct(p: Record<string, unknown>) {

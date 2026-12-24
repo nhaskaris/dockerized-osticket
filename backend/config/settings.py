@@ -84,8 +84,8 @@ OST_STRINGS_FILE = os.environ.get("OST_STRINGS_FILE", "")
 # the site's /images/ folder, shared with the web container (Asset Manager); empty = not available
 OST_ASSETS_DIR = os.environ.get("OST_ASSETS_DIR", "")
 # the built screens (client.html for the old portal addresses) and the images shipped with the code
-OST_APP_DIR = os.environ.get("OST_APP_DIR", str(BASE_DIR.parent / "osTicket/upload/scp/app"))
-OST_IMAGES_DIR = str(BASE_DIR.parent / "osTicket/upload/images")
+OST_APP_DIR = os.environ.get("OST_APP_DIR", str(BASE_DIR.parent / "frontend/dist"))
+OST_IMAGES_DIR = str(BASE_DIR.parent / "static/images")
 OST_VERSION_FILE = os.environ.get("OST_VERSION_FILE", "/fork-version.txt")
 OST_TABLE_PREFIX = os.environ.get("OST_TABLE_PREFIX", "ost_")
 _root = os.environ.get("OST_ROOT_PATH", "").strip("/")
@@ -98,9 +98,7 @@ AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
     {"NAME": "api.plugins.PasswordCheck"},
 ]
-# Agent passwords are written as Argon2id (api/passwords.py) once this is on. The PHP panel must then be the
-# version that reads Argon2 (it is, in this repository), so docker-compose.backend.yml turns it on and the
-# code itself defaults to off.
+# Agent passwords are written as Argon2id (api/passwords.py) once this is on; docker-compose.yml turns it on.
 ARGON2_PASSWORDS = env_bool("OST_ARGON2_PASSWORDS", False)
 PASSWORD_HASHERS = [
     "django.contrib.auth.hashers.Argon2PasswordHasher",

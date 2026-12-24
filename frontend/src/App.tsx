@@ -2,7 +2,6 @@ import Ldap from './Ldap'
 import Plugins from './Plugins'
 import { ManageForm, ManageList, type Sub } from './Manage'
 import { QueueEditor } from './QueueEdit'
-import { Upgrader } from './Upgrade'
 import { AuditLogs } from './Audit'
 import { Assets } from './Assets'
 import { AgentList, AgentPage, DeptList, DeptPage, LogList, RoleList, RolePage, SystemInfo, TeamList, TeamPage } from './Admin'
@@ -20,11 +19,10 @@ import { Directory, MyProfile } from './Profile'
 import AdvSearch from './AdvSearch'
 import { Dialog } from './Actions'
 import { django, signOut } from './django'
-import { AuthError, send, bulkChange, ticketsExportUrl, fetchCounts, fetchOptions, fetchQueueData, deleteSearch, saveSearch, type Adv, type SavedSearch, fetchShell, fetchTickets, type Options, type QueueNode, type Shell, type Row, type TicketList } from './api'
+import { AuthError, bulkChange, ticketsExportUrl, fetchCounts, fetchOptions, fetchQueueData, deleteSearch, saveSearch, type Adv, type SavedSearch, fetchShell, fetchTickets, type Options, type QueueNode, type Shell, type Row, type TicketList } from './api'
 import { t, tn } from './i18n'
 import TicketPage from './TicketPage'
 import { BulkMore } from './TicketTools'
-import { live } from './django'
 import { SkCards } from './Skeleton'
 
 export function applyTheme(set?: string) {
@@ -177,7 +175,7 @@ function Rail({ shell, onTheme, section, sub, admin }: { shell: Shell | null; on
   const [wide, setWide] = useState(() => (localStorage.getItem('st-rail') || (innerWidth >= 1181 ? 'wide' : 'narrow')) === 'wide')
   const [menu, setMenu] = useState(false)
   // the choice is kept on the agent's profile; the page reloads so every text comes back in that language
-  const onLang = (code: string) => { if (shell) django('PATCH', '/me', { language: code }).then((r) => (r === undefined ? send('langset', shell.csrf, { lang: code }) : r)).then(() => location.reload()).catch(() => undefined) }
+  const onLang = (code: string) => { if (shell) django('PATCH', '/me', { language: code }).then(() => location.reload()).catch(() => undefined) }
   useEffect(() => { document.documentElement.dataset.rail = wide ? 'wide' : 'narrow' }, [wide])
   useEffect(() => {
     if (!menu) return
@@ -273,7 +271,7 @@ function Rail({ shell, onTheme, section, sub, admin }: { shell: Shell | null; on
                   </div>
                 )}
                 <a role="menuitem" href="#/profile"><Icon d={USER} /> {t('Profile')}</a>
-                <a role="menuitem" href={shell.logout || '#/'} onClick={(e) => { e.preventDefault(); void signOut(shell.logout) }}><Icon d={LOGOUT} /> {t('Log Out')}</a>
+                <a role="menuitem" href="#/" onClick={(e) => { e.preventDefault(); void signOut() }}><Icon d={LOGOUT} /> {t('Log Out')}</a>
               </div>
             )}
           </li>
@@ -452,13 +450,13 @@ function BulkBar({ count, total, csrf, ids, rows, onAll, onClear, onDone }: { co
           )}
         </>
       )}
-      {live() && <BulkMore rows={rows} disabled={busy || !count} onDone={onDone} onGone={onClear} say={setMsg} />}
+      <BulkMore rows={rows} disabled={busy || !count} onDone={onDone} onGone={onClear} say={setMsg} />
       {msg && <span className="bulkmsg" role="status">{msg}</span>}
     </div>
   )
 }
 
-function MainApp() {
+export default function App() {
   const route = useRoute()
   const [shell, setShell] = useState<Shell | null>(null)
   const [queues, setQueues] = useState<QueueNode[]>([])
@@ -624,11 +622,4 @@ function MainApp() {
       )}
     </div>
   )
-}
-
-// while an upgrade is pending the whole panel is locked and only the upgrade wizard is shown
-export default function App() {
-  const [hash, setHash] = useState(location.hash)
-  useEffect(() => { const f = () => setHash(location.hash); window.addEventListener('hashchange', f); return () => window.removeEventListener('hashchange', f) }, [])
-  return hash.startsWith('#/upgrade') ? <Upgrader /> : <MainApp />
 }

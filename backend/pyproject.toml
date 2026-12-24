@@ -14,7 +14,6 @@ select = ["E", "F", "I", "B", "S", "DJ", "UP"]
 "plugins/*" = ["E501", "S310"]
 "conftest.py" = ["E501"]
 "osticket/*" = ["E501", "DJ001"]  # existing tables: their columns are nullable, their comments long
-"tools/*" = ["E501"]          # reading aids with long regular expressions
 
 [tool.bandit]
 exclude_dirs = ["tests", ".venv"]

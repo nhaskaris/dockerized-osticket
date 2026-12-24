@@ -1,17 +1,13 @@
 import type { ChallengeInfo } from './Challenge'
-// The Django backend (/api/v1) next to scp/app-api.php. A screen asks `django(...)` first for the routes that are ported
-// (see backend/legacy/ported.yaml); without a Django session (an agent who signs in through LDAP/SSO, an email code that
-// did not match, a backend that is down) the call returns `undefined` and the caller uses the PHP route as before.
+// The calls to the backend (/api/v1).
 export class AuthError extends Error {}
 
 const BASE = '/api/v1'
-const OFF_KEY = 'ost.api' // localStorage 'php' switches the Django calls off in this browser (a way back while both exist)
 
 let session: boolean | null = null // is there a Django session? null = not asked yet
 let asking: Promise<boolean> | null = null
 
 const cookie = (name: string) => document.cookie.split('; ').find((c) => c.startsWith(name + '='))?.slice(name.length + 1) ?? ''
-export const enabled = () => localStorage.getItem(OFF_KEY) !== 'php'
 
 type Problem = { detail?: string; title?: string; code?: string; errors?: Record<string, string[]> }
 
@@ -30,9 +26,8 @@ async function problem(res: Response): Promise<Error> {
   return Object.assign(new Error(detail || `Request failed (${res.status})`), { status: res.status, errors: p?.errors })
 }
 
-// the CSRF cookie and whether the agent has a Django session (one GET, remembered; a 401 later forgets it)
-export function hasSession(): Promise<boolean> {
-  if (!enabled()) return Promise.resolve(false)
+// the CSRF cookie and whether the agent is signed in (one GET, remembered; a 401 later forgets it)
+function hasSession(): Promise<boolean> {
   if (session !== null) return Promise.resolve(session)
   asking ??= raw('GET', '/auth/config')
     .then(async (r) => (r.ok ? ((await r.json()) as { signed_in: boolean }).signed_in : false))
@@ -41,30 +36,26 @@ export function hasSession(): Promise<boolean> {
     .finally(() => { asking = null })
   return asking
 }
-export const live = () => session === true // is there a Django session (known after the first call)
-export const forget = () => { session = null }
 
-/** Call a Django route. `undefined` = there is no Django session: use the PHP route. Errors are the server's own message. */
-export async function django<T>(method: string, path: string, body?: unknown): Promise<T | undefined> {
-  if (!(await hasSession())) return undefined
+/** Call a route of the backend. AuthError = not signed in (or not fully: a second factor is to be set up). */
+export async function django<T>(method: string, path: string, body?: unknown): Promise<T> {
+  if (!(await hasSession())) throw new AuthError('Session expired')
   const res = await raw(method, path, body)
-  if (res.status === 401) { session = false; return undefined }
+  if (res.status === 401) { session = false; throw new AuthError('Session expired') }
   if (res.status === 403) {
     const type = String((await res.clone().json().catch(() => null))?.type ?? '')
-    // an account Django cannot sign in, or one that must set up two-factor authentication first: PHP serves the screen meanwhile
-    if (type.endsWith('/sign-in-not-supported') || type.endsWith('/two-factor-setup-required')) return undefined
+    if (type.endsWith('/sign-in-not-supported') || type.endsWith('/two-factor-setup-required')) throw new AuthError('Session expired')
   }
   if (!res.ok) throw await problem(res)
   const text = await res.text() // 204, and some 201/202 answers, have no body
   return (text ? JSON.parse(text) : null) as T
 }
 
-// ---- signing in (the sign-in screen signs in to PHP, then here with the same password) -------------------------
+// ---- signing in -----------------------------------------------------------------
 
 export type DjangoSignIn = 'ok' | 'code' | { error: string }
-/** Sign in to Django. 'code' = a second factor is asked: answer it with `djangoCode`. Never throws: PHP stays the way in. */
+/** Sign in to Django. 'code' = a second factor is asked: answer it with `djangoCode`. Never throws. */
 export async function djangoSignIn(username: string, password: string, challenge = ''): Promise<DjangoSignIn> {
-  if (!enabled()) return { error: '' }
   try {
     await raw('GET', '/auth/config') // sets the CSRF cookie
     const res = await raw('POST', '/auth/sessions', { username, password, challenge })
@@ -79,9 +70,8 @@ export async function djangoCode(token: string): Promise<boolean> {
     return res.status === 201
   } catch { return false }
 }
-/** Forgotten password. `false` = the Django backend is not there: use the PHP route. Errors are the server's message. */
+/** Forgotten password. `false` = the backend is not there. Errors are the server's message. */
 async function reset(method: string, path: string, body: unknown): Promise<boolean> {
-  if (!enabled()) return false
   const res = await raw('GET', '/auth/config').then(() => raw(method, path, body)).catch(() => null)
   if (!res || res.status === 404 || res.status >= 502) return false
   if (!res.ok) throw await problem(res)
@@ -91,10 +81,9 @@ export const djangoResetMail = (username: string, challenge = '') => reset('POST
 export const djangoResetPassword = (token: string, username: string, password: string) =>
   reset('PUT', `/auth/password-resets/${encodeURIComponent(token)}`, { username, new_password: password })
 
-/** The single sign-on providers the Django backend offers for agents (empty when it has none or cannot be reached). */
+/** The single sign-on providers offered to agents (empty when it has none or cannot be reached). */
 export type SsoProvider = { id: number; name: string; start: string }
 export async function djangoProviders(): Promise<SsoProvider[]> {
-  if (!enabled()) return []
   try {
     const res = await raw('GET', '/auth/external')
     return res.ok ? ((await res.json()) as { providers?: SsoProvider[] }).providers ?? [] : []
@@ -102,7 +91,6 @@ export async function djangoProviders(): Promise<SsoProvider[]> {
 }
 /** The bot checks the enabled plugins ask for, and on which forms. */
 export async function djangoChallenges(): Promise<ChallengeInfo[]> {
-  if (!enabled()) return []
   try {
     const res = await raw('GET', '/auth/challenges')
     return res.ok ? ((await res.json()) as { challenges?: ChallengeInfo[] }).challenges ?? [] : []
@@ -110,9 +98,8 @@ export async function djangoChallenges(): Promise<ChallengeInfo[]> {
 }
 
 export type SignInScreen = { signed_in: boolean; title: string; banner: string; company: string; allow_reset: boolean; logo: string }
-/** What the sign-in screen shows; `null` when the Django backend is not there. */
+/** What the sign-in screen shows; `null` when the backend is not there. */
 export async function djangoScreen(): Promise<SignInScreen | null> {
-  if (!enabled()) return null
   try {
     const res = await raw('GET', '/auth/config')
     return res.ok ? ((await res.json()) as SignInScreen) : null
@@ -127,18 +114,12 @@ export function enter(url: string): void {
   location.reload()
 }
 
-/** `php` is the classic panel's sign-out link, when it has a session for this agent too. */
-export async function signOut(php: string): Promise<void> {
-  await djangoSignOut()
-  if (php) location.href = php
-  else enter('/scp/app/#/login')
-}
-
-export async function djangoSignOut(): Promise<void> {
+export async function signOut(): Promise<void> {
   session = null
-  try { // keepalive: the page is leaving for the PHP sign-out
+  try { // keepalive: the page is leaving
     await fetch(BASE + '/auth/sessions/current', { method: 'DELETE', credentials: 'same-origin', keepalive: true, headers: { 'X-CSRFToken': decodeURIComponent(cookie('csrftoken')) } })
-  } catch { /* the PHP sign-out goes on */ }
+  } catch { /* the session runs out by itself */ }
+  enter('/scp/app/#/login')
 }
 
 // ---- two-factor authentication of the agent (My Profile) ---------------------------------------------------------
@@ -160,7 +141,7 @@ export const twoFactorStart = (method: 'email' | 'authenticator', password: stri
 export const twoFactorConfirm = (code: string) => twoFactor<TwoFactor>('PUT', { code })
 export const twoFactorOff = (password: string) => twoFactor<null>('DELETE', { password })
 
-/** Must the agent change the password before anything else? (a session Django limited to that; PHP has its own rule) */
+/** Must the agent change the password before anything else? (the server limits the session to that) */
 export async function passwordChangeRequired(): Promise<boolean> {
   try { return (await django<{ password_change_required?: boolean }>('GET', '/me'))?.password_change_required === true } catch { return false }
 }

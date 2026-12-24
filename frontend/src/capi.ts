@@ -1,9 +1,6 @@
-// The support portal's side of the conversation with the server (customers, not agents): the Django backend's
-// /api/v1/portal, else client-api.php.
+// The support portal's side of the conversation with the server (customers, not agents): /api/v1/portal.
 import * as dj from './capiDjango'
 export const OST = (window as unknown as { OST: { root: string; page: string; slug?: string } }).OST
-const API = (OST.root || '/') + 'client-api.php'
-
 export class ApiError extends Error {
   status: number
   errors: Record<string, string>
@@ -14,38 +11,9 @@ export class ApiError extends Error {
   }
 }
 
-let csrf = ''
-export const setCsrf = (t: string) => { csrf = t }
-
-async function send<T>(route: string, init: RequestInit): Promise<T> {
-  const res = await fetch(`${API}?r=${route}`, { credentials: 'same-origin', cache: 'no-store', ...init, headers: { Accept: 'application/json', ...(init.headers ?? {}), ...(init.method === 'POST' ? { 'X-CSRFToken': csrf } : {}) } })
-  let body: Record<string, unknown> = {}
-  try { body = await res.json() } catch { /* not JSON */ }
-  if (typeof body.csrf === 'string') csrf = body.csrf
-  if (!res.ok) throw new ApiError(res.status, (body.message as string) || res.statusText, (body.errors as Record<string, string>) ?? {})
-  return body as T
-}
-
-let django: Promise<boolean> | null = null
-export const onDjango = () => (django ??= dj.usable(() => send<{ user: unknown }>('session', {}).then((s) => !!s.user, () => false)))
-
-export const resetInfo = async (token: string) => ((await onDjango()) ? dj.resetInfo(token) : { needsPassword: false })
-
-export const get = async <T,>(route: string, params: Record<string, string | number | undefined> = {}): Promise<T> => {
-  if (await onDjango()) return dj.get<T>(route, params)
-  const q = Object.entries(params).filter(([, v]) => v !== undefined && v !== '').map(([k, v]) => `&${k}=${encodeURIComponent(String(v))}`).join('')
-  return send<T>(route + q, {})
-}
-
-// files travel as multipart: the data as one JSON part, the files next to it
-export async function post<T>(route: string, data: Record<string, unknown>, files: File[] = []): Promise<T> {
-  if (await onDjango()) return dj.post<T>(route, data, files)
-  if (!files.length) return send<T>(route, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
-  const form = new FormData()
-  form.append('data', JSON.stringify(data))
-  for (const f of files) form.append('files[]', f)
-  return send<T>(route, { method: 'POST', body: form })
-}
+export const resetInfo = (token: string) => dj.resetInfo(token)
+export const get = <T,>(route: string, params: Record<string, string | number | undefined> = {}) => dj.get<T>(route, params)
+export const post = <T,>(route: string, data: Record<string, unknown>, files: File[] = []) => dj.post<T>(route, data, files)
 
 export type Choice = { key: string; name: string }
 export type FormField = {

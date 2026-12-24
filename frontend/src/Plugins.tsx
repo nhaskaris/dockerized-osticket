@@ -1,9 +1,8 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useState, type FormEvent } from 'react'
 import { Loading, Notice, useLoad } from './Admin'
 import { Dialog } from './Actions'
-import { django, hasSession } from './django'
+import { django } from './django'
 import { t } from './i18n'
-import { ManageForm, ManageList } from './Manage'
 
 /* Admin > Manage > Plugins. Plugins of the Django backend are .zip files; without a Django session the classic list is shown. */
 
@@ -53,10 +52,6 @@ const words = (): Record<string, string> => ({
 })
 
 export default function Plugins({ id }: { id?: string }) {
-  const [onBackend, setOnBackend] = useState<boolean | null>(null)
-  useEffect(() => { void hasSession().then(setOnBackend) }, [])
-  if (onBackend === null) return <Loading error="" />
-  if (!onBackend) return Number(id) || id === 'new' ? <ManageForm res="plugin" id={Number(id) || undefined} /> : <ManageList res="plugin" />
   return id ? <PluginPage id={id} /> : <PluginList />
 }
 
