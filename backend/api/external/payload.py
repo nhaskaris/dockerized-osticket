@@ -1,4 +1,4 @@
-"""Reading a JSON request the way osTicket's ApiJsonDataParser does."""
+"""Reading a request the way osTicket's ApiJsonDataParser does; XML arrives here in the same shape (xmlformat.py)."""
 
 import base64
 import binascii

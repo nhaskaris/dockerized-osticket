@@ -3,7 +3,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from api.external import auth, payload
+from api.admin_filters import Filters
+from api.external import auth, catalog, payload, xmlformat
 from api.management.commands import _cli, file, user
 from api.problems import Problem
 
@@ -73,3 +74,79 @@ def test_moving_a_file_keeps_the_old_copy_when_the_new_one_reads_back_wrong(monk
     with pytest.raises(file.CommandError):
         file.move(file.File(pk=1, key="k", bk="D"), "F")
     assert removed == []
+
+
+def test_an_xml_ticket_reads_like_the_json_one(monkeypatch):
+    monkeypatch.setattr(payload.files, "max_size", lambda: 1000)
+    monkeypatch.setattr(payload.files, "allowed", lambda name, mime: True)
+    sent = xmlformat.parse(b"""<?xml version="1.0" encoding="UTF-8"?>
+<ticket alert="false" autorespond="true" source="API">
+  <name>Angry User</name><email>a@b.gr</email><subject>\xce\x94\xce\xbf\xce\xba\xce\xb9\xce\xbc\xce\xae</subject>
+  <phone>318</phone><topicId>2</topicId>
+  <message type="text/html"><![CDATA[<b>Hi</b>]]></message>
+  <attachments>
+    <file name="a.txt" type="text/plain"><![CDATA[ hello ]]></file>
+    <file name="b.bin" type="image/gif" encoding="base64">
+      YWJj
+      ZGVm
+    </file>
+  </attachments>
+</ticket>""")
+    assert (sent["alert"], sent["autorespond"], sent["source"], sent["topicId"]) == (False, True, "API", "2")
+    assert (sent["subject"], sent["phone"]) == ("Δοκιμή", "318")
+    assert payload.message(sent["message"]) == ("<b>Hi</b>", "html")
+    assert payload.message(xmlformat.parse(b"<t><message>data:,x</message></t>")["message"]) == ("data:,x", "text")
+    assert payload.attachments(sent["attachments"]) == [("a.txt", "text/plain", b"hello"), ("b.bin", "image/gif", b"abcdef")]
+
+
+def test_xml_lists_and_nested_settings():
+    sent = xmlformat.parse(b"""<filter><name>n</name>
+      <rules><rule><what>subject</what><how>contains</how><val>x</val></rule></rules>
+      <actions><action type="email"><configuration><recipients>a@b.gr</recipients></configuration></action></actions>
+    </filter>""")
+    assert sent["rules"] == [{"what": "subject", "how": "contains", "val": "x"}]
+    assert sent["actions"] == [{"type": "email", "configuration": {"recipients": "a@b.gr"}}]
+    values = xmlformat.parse(b'<l update_existing="0"><values><value>a</value><value project_id="P1"/></values></l>')
+    assert values == {"update_existing": False, "values": ["a", {"project_id": "P1"}]}
+
+
+@pytest.mark.parametrize("sent", [
+    b'<!DOCTYPE t [<!ENTITY a "aaaa">]><t><name>&a;</name></t>',
+    b'<!DOCTYPE t SYSTEM "file:///etc/passwd"><t/>',
+    b"<t>" * 20 + b"</t>" * 20,
+    b"<t><name></t>",
+    b"",
+])
+def test_dangerous_or_broken_xml_is_refused(sent):
+    with pytest.raises(Problem) as refused:
+        xmlformat.parse(sent)
+    assert refused.value.status_code == 400
+
+
+def test_xml_answers_escape_their_text():
+    out = xmlformat.render({"total": 1, "tickets": [{"subject": "<a> & \x00b", "team": None, "open": True}], "1 bad": "x"})
+    assert out.decode().split("\n", 1)[1] == (
+        "<response><total>1</total><tickets><ticket><subject>&lt;a&gt; &amp; b</subject><team></team><open>true</open>"
+        '</ticket></tickets><item name="1 bad">x</item></response>')
+
+
+@pytest.mark.parametrize(("path", "headers", "answer"), [
+    ("/api/tickets/topics.xml", {}, "application/problem+xml"),
+    ("/api/tickets/topics", {"HTTP_ACCEPT": "application/xml"}, "application/problem+xml"),
+    ("/api/tickets/topics.json", {"HTTP_ACCEPT": "application/xml"}, "application/problem+json"),
+    ("/api/http.php/tickets.xml", {}, "application/problem+xml"),
+])
+def test_the_path_or_the_accept_header_picks_the_format(client, path, headers, answer):
+    call = client.post if path.endswith("tickets.xml") else client.get
+    response = call(path, secure=True, **headers)
+    assert (response.status_code, response["Content-Type"]) == (401, answer)
+
+
+def test_an_xml_filter_passes_the_admin_screens_validation():
+    sent = xmlformat.parse(b"""<filter><name>n</name><isactive>false</isactive><execorder>5</execorder>
+      <rules><rule><what>subject</what><how>contains</how><val>x</val></rule></rules>
+      <actions><action type="reject"/></actions></filter>""")
+    checked = Filters.Input(data=catalog._as_admin(sent, new=True))
+    assert checked.is_valid(), checked.errors
+    assert (checked.validated_data["is_active"], checked.validated_data["order"]) == (False, 5)
+    assert checked.validated_data["rules"][0]["field"] == "subject"

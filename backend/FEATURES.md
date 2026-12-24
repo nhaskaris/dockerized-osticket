@@ -144,7 +144,6 @@ What the backend does, area by area, and what is left. Details are in `README.md
 
 **Differences from the PHP osTicket**
 - Blocked external images cannot be loaded for one message.
-- The API for other programs takes JSON only, no XML.
 - The site is served at the root of its address, not in a subfolder.
 - Mail piping is not supported: mail is fetched over IMAP/POP.
 - Two-factor sign-in is required of every agent unless `BACKEND_REQUIRE_2FA=0`.

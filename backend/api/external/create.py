@@ -1,4 +1,4 @@
-"""POST /api/tickets.json: Ticket::create() for a program (origin "API")."""
+"""POST /api/tickets.json or .xml: Ticket::create() for a program (origin "API")."""
 
 from django.db import transaction
 from django.utils import timezone

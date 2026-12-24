@@ -465,7 +465,8 @@ sessions and CSRF, files, conflicts). The routes are in `api/urls.py`.
 ## The API for other programs (`api/external/`)
 
 The addresses osTicket's `api/http.php` answered (also with `http.php/` in front), with the API keys of Admin → Manage →
-API keys sent as `X-API-Key`. JSON only; errors are problem+json like the rest of the backend.
+API keys sent as `X-API-Key`. JSON or XML: a path ending in `.json` or `.xml` decides, else `Content-Type` and `Accept`
+(JSON when neither says). Errors are problem+json like the rest of the backend, or problem+xml.
 
 | request | permission of the key |
 |---|---|
@@ -482,7 +483,26 @@ Differences from PHP:
 - A reply needs `staffId`: it is written by that agent. The agent's role is not checked, as before.
 - A key limited to departments or help topics is limited on every ticket request, not only on creation: other tickets are
   "not found", and a reply cannot move a ticket outside the limits.
-- No XML, and no `tickets.email` (e-mail is read over IMAP).
+- No `tickets.email` (e-mail is read over IMAP).
+- Answers to a read have an XML form too (PHP had none).
+
+A new ticket in XML, as osTicket took it (`POST /api/tickets.xml`):
+
+```xml
+<ticket alert="true" autorespond="true" source="API">
+  <name>Angry User</name>
+  <email>user@example.com</email>
+  <subject>Printer on fire</subject>
+  <message type="text/html"><![CDATA[<b>Help</b>]]></message>
+  <attachments>
+    <file name="log.txt" type="text/plain"><![CDATA[first line]]></file>
+    <file name="pic.gif" type="image/gif" encoding="base64">R0lGODdh</file>
+  </attachments>
+</ticket>
+```
+
+Elsewhere the element names are the JSON field names, and lists repeat a child: `<rules><rule>…</rule></rules>`,
+`<values><value>…</value></values>`. A document type declaration (`<!DOCTYPE`) is refused.
 
 `manage.py ensure_tables` (run at start-up) adds the API key columns and the service status tables that PHP only made when
 first used.

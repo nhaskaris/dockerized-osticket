@@ -7,7 +7,9 @@ import time
 
 from django.db.models import F, Q
 from django.utils import timezone
+from rest_framework.parsers import JSONParser
 from rest_framework.permissions import AllowAny
+from rest_framework.renderers import JSONRenderer
 from rest_framework.throttling import AnonRateThrottle
 from rest_framework.views import APIView
 
@@ -15,7 +17,8 @@ from osticket.models import ApiKey, Ticket
 
 from ..clientip import client_ip
 from ..i18n import N_
-from ..problems import Problem
+from ..problems import CONTENT_TYPE, Problem
+from . import xmlformat
 
 SWITCHES = {"create": "can_create_tickets", "reply": "can_reply_tickets", "cron": "can_exec_cron"}
 
@@ -113,3 +116,13 @@ class KeyView(APIView):
     authentication_classes: list = []
     permission_classes = [AllowAny]
     throttle_classes = [Throttle]
+    parser_classes = [JSONParser, xmlformat.XMLParser, xmlformat.TextXMLParser]
+    renderer_classes = [JSONRenderer, xmlformat.XMLRenderer]
+    content_negotiation_class = xmlformat.Negotiation
+
+    def finalize_response(self, request, response, *args, **kwargs):
+        response = super().finalize_response(request, response, *args, **kwargs)
+        if isinstance(getattr(response, "accepted_renderer", None), xmlformat.XMLRenderer):
+            if getattr(response, "content_type", None) == CONTENT_TYPE:
+                response.content_type = "application/problem+xml"
+        return response
