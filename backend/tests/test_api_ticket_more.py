@@ -4,6 +4,7 @@ import pytest
 from rest_framework.test import APIClient
 
 from osticket.models import (
+    Config,
     Event,
     Role,
     Thread,
@@ -265,6 +266,8 @@ def test_new_ticket_validation_and_permission(w):
     v = login(Staff.objects.get(username="viewer"))
     assert v.get("/api/v1/tickets/create-options").status_code == 403
     assert c.get("/api/v1/tickets/create-options").json()["topics"][0]["name"] == "Printing"
+    Config.objects.update_or_create(namespace="core", key="default_help_topic", defaults={"value": str(t.pk), "updated": f.NOW})
+    assert c.get("/api/v1/tickets/create-options").json()["defaults"]["topic"] == t.pk
 
 
 def test_deleting_a_merged_child_and_then_the_parent(w):
