@@ -62,6 +62,20 @@ export BACKEND_SECRET_KEY="${NEW_KEY:-$(env_get BACKEND_SECRET_KEY)}"
 
 PROJECT=$(dc config 2>/dev/null | sed -n 's/^name: //p')
 [ -n "$PROJECT" ] || { dc config >/dev/null; die "Docker Compose cannot read the settings (see above)."; }
+
+# A site started with another project name (docker compose -p) has its data under that name, not the folder's.
+db_projects() {
+    docker ps "$@" --filter "label=com.docker.compose.project.working_dir=$REPO" --filter label=com.docker.compose.service=db \
+        --format '{{.Label "com.docker.compose.project"}}' | sort -u
+}
+PIN=""
+RUNS_AS=$(db_projects); [ -n "$RUNS_AS" ] || RUNS_AS=$(db_projects -a)
+if [ -n "$RUNS_AS" ] && ! grep -qx "$PROJECT" <<< "$RUNS_AS"; then
+    [ "$(wc -l <<< "$RUNS_AS")" -eq 1 ] && [ -z "$(env_get COMPOSE_PROJECT_NAME)${COMPOSE_PROJECT_NAME:-}" ] \
+        || die "The containers of this folder run as project $(echo $RUNS_AS), but the settings say $PROJECT.
+Set COMPOSE_PROJECT_NAME in .env to the one that holds your data and run this again. Nothing was changed."
+    PIN=$RUNS_AS; PROJECT=$PIN; export COMPOSE_PROJECT_NAME=$PIN
+fi
 docker volume inspect "${PROJECT}_db_data" >/dev/null 2>&1 || die "No database volume '${PROJECT}_db_data': there is no site here to update. First install: backend/README.md."
 
 # The PHP web container listens on 80, ours on 8080; without one, only this stack has the volume of the built screens.
@@ -83,6 +97,7 @@ URL=$(sql "SELECT value FROM ${PREFIX}config WHERE namespace='core' AND \`key\`=
 
 head1 "This install"
 ok "Project $PROJECT, address ${URL:-unknown}"
+[ -z "$PIN" ] || warn "The site was started under this project name, not the folder's: it is kept, as COMPOSE_PROJECT_NAME in .env."
 [ "$SWITCH" = 1 ] && ok "Still on PHP: it will be switched to the Django stack" || ok "Already on the Django stack"
 HOST=$(host_of "$URL")
 if [ -n "$HOST" ] && ! is_local_host "$HOST" && [[ "$URL" != https://* ]] && [ "$(env_get BACKEND_FORWARDED_PROTO)" != https ]; then
@@ -105,6 +120,7 @@ if [ "$PULL" = 1 ]; then
     before=$(cat "$0" "$REPO/docker/scripts-common.sh" | openssl dgst -sha256)
     git pull --ff-only || die "git pull failed (see above). Sort it out, or run with --no-pull."
     if [ "$before" != "$(cat "$0" "$REPO/docker/scripts-common.sh" | openssl dgst -sha256)" ]; then
+        [ -z "$PIN" ] || unset COMPOSE_PROJECT_NAME
         exec "$0" ${ARGS[@]+"${ARGS[@]}"} --no-pull --yes
     fi
 fi
@@ -114,8 +130,11 @@ BACKUP_DIR=${BACKUP_DIR:-$HOME/osticket-backup-$(date +%Y%m%d_%H%M%S)}
 ( umask 077; mkdir -p "$BACKUP_DIR" ) || die "Cannot create $BACKUP_DIR"
 chmod 700 "$BACKUP_DIR"
 cp "$ENV_FILE" "$BACKUP_DIR/env"; chmod 600 "$BACKUP_DIR/env"
+# also in the copy, so that going back finds the same volumes
+[ -z "$PIN" ] || printf '\nCOMPOSE_PROJECT_NAME=%s\n' "$PIN" >> "$BACKUP_DIR/env"
 
 # ------------------------------------------------------------- settings ----
+[ -z "$PIN" ] || env_set COMPOSE_PROJECT_NAME "$PIN"
 [ -n "$NEW_KEY" ] && env_set BACKEND_SECRET_KEY "$NEW_KEY"
 [ -n "$(env_get BACKEND_ALLOWED_HOSTS)" ] || env_set BACKEND_ALLOWED_HOSTS "$(allowed_hosts "$URL")"
 if [ "$SWITCH" = 1 ]; then
