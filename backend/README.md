@@ -39,19 +39,20 @@ docker compose -f docker-compose.django.yml up -d --build --remove-orphans
 
 The sign-in cookies are marked Secure: open the site over **HTTPS** (TLS ended in front of the web container, with
 `BACKEND_FORWARDED_PROTO=https` and `BACKEND_PROXY_HOPS=2`), or on `localhost` for a try. An existing database may
-need `manage.py upgrade` first (below). A new, empty one is installed with `BACKEND_AUTO_INSTALL=1` (next section).
+need `manage.py upgrade` first (below). A new, empty one is installed at start-up (next section).
 
 ## A first install, without PHP
 
 `python manage.py install` sets up an empty database: the tables and starting data of a fresh osTicket, then the name,
 addresses and first administrator from the `OST_*` variables of `.env`. A database that already has osTicket is never
-touched. With `BACKEND_AUTO_INSTALL=1` the backend runs it at start-up. It needs:
+touched. `docker-compose.django.yml` runs it at start-up (`BACKEND_AUTO_INSTALL=0` turns that off). It needs:
 
 - `OST_USERNAME` (not `admin`) and `OST_PASSWD` (12 characters or more);
 - `OST_SECRET_SALT`, a long random text that must never change: stored mail passwords are locked with it;
 - `OST_HELPDESK_URL`, `OST_EMAIL`, `OST_ADMIN_EMAIL`, `OST_NAME`, `OST_TIMEZONE` as wanted.
 
-Leave it off while the PHP web container runs next to the backend: PHP's installer does the same job on an empty database.
+Beside the PHP web container (`docker-compose.backend.yml`) it is off: PHP's installer does the same job on an empty
+database.
 
 `api/install/seed.sql` is what gets loaded. It is a dump of PHP's own installer, not written by hand; after a schema change
 make it again with `dev/seed.sh <web image>`.

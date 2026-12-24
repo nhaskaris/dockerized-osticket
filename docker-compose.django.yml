@@ -102,7 +102,7 @@ services:
     container_name: osticket-backend
     environment:
       <<: *backend-env
-      OST_AUTO_INSTALL: "${BACKEND_AUTO_INSTALL:-0}"
+      OST_AUTO_INSTALL: "${BACKEND_AUTO_INSTALL:-1}"
       OST_NAME: ${OST_NAME:-}
       OST_HELPDESK_URL: ${OST_HELPDESK_URL:-}
       OST_EMAIL: ${OST_EMAIL:-}
