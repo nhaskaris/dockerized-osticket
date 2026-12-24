@@ -1,5 +1,5 @@
 """What the patches leave different from a fresh install and the backend cannot work with (PHP's upgrader leaves it so
-too): missing tables and columns, columns stricter or narrower than today's, and the webhook table in its first shape."""
+too): missing tables and columns, and columns stricter or narrower than today's."""
 
 import re
 
@@ -29,23 +29,12 @@ def _looser(now: dict, wanted: str) -> bool:
     return bool(old and new and int(new[1]) > int(old[1]))
 
 
-def webhooks() -> None:
-    """The 1.18.5 patches made `event` and `is_active`; every version of the code reads `status`."""
-    if "is_active" not in sql.columns("webhook"):
-        return
-    if "status" not in sql.columns("webhook"):
-        sql.run("ALTER TABLE {webhook} ADD `status` tinyint unsigned NOT NULL DEFAULT 1 AFTER `id`")
-    sql.run("UPDATE {webhook} SET `status`=`is_active`")
-    sql.run("ALTER TABLE {webhook} DROP `is_active`, DROP `event`")
-
-
 def misshapen() -> bool:
     """True for a database already at the newest version, as PHP left it, that the backend still cannot use fully."""
-    return "is_active" in sql.columns("webhook") or "extra" not in sql.columns("thread_entry")
+    return "extra" not in sql.columns("thread_entry")
 
 
 def align() -> None:
-    webhooks()
     for name, (create, wanted) in fresh().items():
         if not sql.exists(name):
             sql.run_text(create)

@@ -20,7 +20,7 @@ from ..passwords import hash_new
 
 SEED = Path(__file__).with_name("seed.sql")
 # of the schema in seed.sql (upgrader/streams/core.sig); written last, so it also marks a finished install
-SCHEMA_SIGNATURE = "56ca55c713cc1a3db43a23036408f74d"
+SCHEMA_SIGNATURE = "a0797b1b0e2e0b2bfa02c6386cc2538a"
 REFUSED_NAMES = {"admin", "admins", "username", "osticket"}
 
 

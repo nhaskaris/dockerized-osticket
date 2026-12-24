@@ -5,7 +5,7 @@
  */
 
 -- 1. Add the new event columns (Defaulting to 0/False)
-ALTER TABLE `ost_webhook` 
+ALTER TABLE `%TABLE_PREFIX%webhook` 
     ADD COLUMN `timeout` int(11) unsigned NOT NULL DEFAULT '0',  
     ADD COLUMN `event_new_ticket` tinyint(1) unsigned NOT NULL DEFAULT '0' AFTER `timeout`,  
     ADD COLUMN `event_ticket_closed` tinyint(1) unsigned NOT NULL DEFAULT '0' AFTER `event_new_ticket`,  
