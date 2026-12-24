@@ -28,7 +28,7 @@ from .. import content_i18n, files
 from ..i18n import N_
 from ..profile import signature_pictures
 from ..stock_templates import stock
-from . import language, smtp
+from . import language, smtp, variables
 from .messageid import access_token, message_id
 from .render import NameValue, Raw, render
 from .secrets import SecretMissing
@@ -143,18 +143,21 @@ def dept_name(dept, lang: str) -> str:
 
 
 def ticket_scope(ticket: Ticket, owner, staff: Staff, owner_email: str, dept, cdata, lang: str = "") -> dict:
+    base = config("helpdesk_url").rstrip("/")
     return {
-        "url": config("helpdesk_url").rstrip("/"),
+        "url": base,
         "company": company(),
         "staff": {"name": NameValue(full_name(staff)), "email": staff.email or "", "phone": staff.phone or ""},
         "poster": {"name": NameValue(full_name(staff))},
         "ticket": {
+            **variables.answers(ticket),
+            **variables.ticket(ticket, owner, cdata, base, lang),
             "id": ticket.pk, "number": ticket.number or "", "subject": (cdata.subject if cdata else "") or "",
             "name": NameValue(owner.name if owner else ""), "email": owner_email,
             "status": content_i18n.phrase_in(lang, "status.value", ticket.status.pk, ticket.status.name) if ticket.status else "",
             "dept": {"name": dept_name(dept, lang),
                      "manager": {"name": NameValue(full_name(dept.manager) if dept and dept.manager_id else "")}},
-            "source": ticket.source or "", "staff_link": f"{config('helpdesk_url').rstrip('/')}/scp/tickets.php?id={ticket.pk}",
+            "source": ticket.source or "", "staff_link": f"{base}/scp/tickets.php?id={ticket.pk}",
         },
     }
 

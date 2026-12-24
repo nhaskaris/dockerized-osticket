@@ -266,7 +266,7 @@ class ReplyOptions(APIView):
         staff = request.user.staff
         ticket = visible_ticket(staff, ticket_id)
         canned = []
-        if actions.core_flag("enable_canned_responses", True):
+        if actions.core_flag("enable_premade", True):
             canned = [{"id": c.pk, "title": c.title}
                       for c in CannedResponse.objects.filter(isenabled=1, dept_id__in=[0, ticket.dept_id]).order_by("title")]
         dept: Department | None = ticket.dept
@@ -402,7 +402,7 @@ class CannedResponseText(APIView):
         staff = request.user.staff
         ticket = visible_ticket(staff, ticket_id)
         canned = CannedResponse.objects.filter(pk=canned_id, isenabled=1, dept_id__in=[0, ticket.dept_id]).first()
-        if canned is None or not actions.core_flag("enable_canned_responses", True):
+        if canned is None or not actions.core_flag("enable_premade", True):
             raise Problem(404, "not-found", "No such premade reply")
         owner = ticket.user
         email = owner.default_email.address if owner and owner.default_email else ""

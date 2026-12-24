@@ -19,7 +19,7 @@ from rest_framework.request import Request
 
 from osticket.models import File, IssueSubscriber, Service, Staff, Ticket
 
-from . import files
+from . import files, richtext
 from .i18n import resolve
 from .portal import core, online, sign_in, sign_out, switched_on, visitor
 from .portal_account import _ticket_token
@@ -77,7 +77,8 @@ def shell(request, script: str, **extra) -> HttpResponse:
     page = re.sub(r"</head>", lambda _: head + "</head>", page, count=1, flags=re.I)
     response = HttpResponse(page, content_type="text/html; charset=UTF-8")
     ancestors = " ".join(html.unescape(core("allow_iframes")).replace(",", " ").split()).replace(";", "") or "'self'"
-    response["Content-Security-Policy"] = f"frame-ancestors {ancestors}; {CSP}"
+    videos = "".join(f" https://{d} https://www.{d}" for d in richtext.video_domains())
+    response["Content-Security-Policy"] = f"frame-ancestors {ancestors}; {CSP.replace('frame-src', 'frame-src' + videos)}"
     response["Content-Language"] = resolve.for_request(request).replace("_", "-")
     response["Cache-Control"] = "no-cache"
     return response

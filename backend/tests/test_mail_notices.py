@@ -7,10 +7,16 @@ from django.core.management import call_command
 
 from api import overdue
 from api.mail import autoreply, intake, notices
+from api.mail.render import render
 from osticket.models import (
     Config,
     EmailTemplate,
     Event,
+    Form,
+    FormEntry,
+    FormEntryValue,
+    FormField,
+    HelpTopic,
     Sla,
     Syslog,
     ThreadCollaborator,
@@ -300,3 +306,22 @@ def test_the_log_level_decides_what_is_written(limit):
     intake.process(raw("karen@example.org", "Second", "again", "<l1@client.test>"), limit["email_id"])
     assert not Syslog.objects.exists()
     assert Config.objects.get(key="log_level").value == "1"
+
+
+def test_a_template_can_use_the_tickets_date_topic_priority_assignee_and_form_fields(late):
+    w = late
+    topic = HelpTopic.objects.create(topic="Network", flags=2, sort=1, ispublic=1, noautoresp=0, status_id=0, priority_id=0, dept_id=0, not_selectable=0, staff_id=0, team_id=0, sla_id=0, page_id=0, sequence_id=0, created=f.NOW, updated=f.NOW)
+    form = Form.objects.create(type="G", flags=0, title="More", created=f.NOW, updated=f.NOW)
+    room = FormField.objects.create(form=form, type="text", label="Room", name="Room", flags=0, sort=1, created=f.NOW, updated=f.NOW)
+    entry = FormEntry.objects.create(form=form, object_id=w["t"].pk, object_type="T", sort=1, created=f.NOW, updated=f.NOW)
+    FormEntryValue.objects.create(entry=entry, field=room, value="B12")
+    w["t"].topic, w["t"].staff = topic, w["bob"]
+    w["t"].save()
+    Config.objects.update_or_create(namespace="core", key="default_timezone", defaults={"value": "Europe/Athens", "updated": f.NOW})
+    ticket = Ticket.objects.get(pk=w["t"].pk)
+    scope = notices.ticket_scope(ticket, ticket.user, w["bob"], "a@example.com", ticket.dept, None)
+    text = render("%{ticket.create_date}|%{ticket.topic}|%{ticket.topic.name}|%{ticket.staff.name.first}|%{ticket.assigned}"
+                  "|%{ticket.room}|%{ticket.dept.name}|%{ticket.close_date}|%{ticket.priority}", scope, is_html=False)
+    created, *rest = text.split("|")
+    assert str(ticket.created.year) in created
+    assert rest == ["Network", "Network", "Bob", "Bob Agent", "B12", ticket.dept.name, "", ""]

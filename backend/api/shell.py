@@ -47,5 +47,5 @@ class Shell(APIView):
             "language": resolve.for_request(request),
             "can_create": any(CREATE in perms for perms in roles),
             "kb_manage": kb.can_manage(staff),
-            "kb_canned": actions.core_flag("enable_canned_responses", True) and any(canned.MANAGE in p for p in roles),
+            "kb_canned": actions.core_flag("enable_premade", True) and any(canned.MANAGE in p for p in roles),
         })

@@ -35,7 +35,7 @@ def managed_departments(staff) -> set[int]:
 
 
 def require(staff) -> None:
-    if not actions.core_flag("enable_canned_responses", True) or not any(MANAGE in p for p in _roles(staff).values()):
+    if not actions.core_flag("enable_premade", True) or not any(MANAGE in p for p in _roles(staff).values()):
         raise Problem(403, "forbidden", "Action denied. Contact admin for access")
 
 
