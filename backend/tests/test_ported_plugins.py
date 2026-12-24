@@ -246,3 +246,16 @@ def test_a_custom_list_field_is_saved_and_shown(w):
     assert made.status_code == 201, made.data
     shown = json.dumps(w["c"].get(f"/api/v1/tickets/{made.data['id']}/fields").data)
     assert "B12" in shown
+
+
+def test_s3_asks_for_the_object_under_its_bucket(monkeypatch):
+    s3 = module("storage-s3")
+    asked = []
+
+    def answer(request, timeout):
+        asked.append(request.full_url)
+        return io.BytesIO(b"ok")
+
+    monkeypatch.setattr(s3.urllib.request, "urlopen", answer)
+    s3.S3().read("abc", "", {"bucket": "files", "folder": "/att/", "endpoint": "https://host:9000/"})
+    assert asked == ["https://host:9000/files/att/abc"]

@@ -38,7 +38,7 @@ def send(method, key, attrs, settings, data=b""):
     endpoint = (settings.get("endpoint") or f"https://s3.{region}.amazonaws.com").rstrip("/")
     if not endpoint.startswith(("https://", "http://")):
         raise ValueError("The service address must start with https://")
-    path = urllib.parse.quote("/".join(filter(None, ["", bucket, folder, key])), safe="/-_.~")
+    path = urllib.parse.quote("/" + "/".join(filter(None, [bucket, folder, key])), safe="/-_.~")
     when = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
     digest = hashlib.sha256(data).hexdigest()
     headers = {"host": urllib.parse.urlsplit(endpoint).netloc, "x-amz-content-sha256": digest, "x-amz-date": when}

@@ -53,7 +53,8 @@ from osticket.models import (
 )
 
 from . import content_i18n
-from .i18n.current import say
+from .i18n import N_
+from .i18n.current import say, tr
 from .problems import Problem
 from .visibility import team_ids, visible_tickets
 
@@ -69,8 +70,8 @@ TICKET_MERGED = 0x1 | 0x2  # combined or separate threads
 ENTRY_HIDDEN = 0x4
 
 # the line osTicket's own queues carry under their name (queue ids of a standard install)
-HINTS = {1: "All open tickets", 3: "Waiting for the customer", 4: "Past their due date",
-         5: "Assigned to you or your teams", 6: "Assigned to you", 7: "Assigned to your teams", 8: "Resolved and closed"}
+HINTS = {1: N_("All open tickets"), 3: N_("Waiting for the customer"), 4: N_("Past their due date"),
+         5: N_("Assigned to you or your teams"), 6: N_("Assigned to you"), 7: N_("Assigned to your teams"), 8: N_("Resolved and closed")}
 
 PERIODS = {"td": "Today", "yd": "Yesterday", "tw": "This Week", "tm": "This Month", "tq": "This Quarter",
            "ty": "This Year", "lw": "Last Week", "lm": "Last Month", "lq": "Last Quarter", "ly": "Last Year"}
@@ -108,7 +109,7 @@ def tree(staff) -> list[dict]:
 
     def node(q: Queue) -> dict:
         private = not q.flags & FLAG_QUEUE and bool(q.staff_id)
-        return {"id": q.pk, "name": display_title(q), "hint": "" if private else HINTS.get(q.pk, ""), "private": private,
+        return {"id": q.pk, "name": display_title(q), "hint": "" if private else tr(HINTS.get(q.pk, "")), "private": private,
                 "children": [node(c) for c in children.get(q.pk, [])]}
 
     return [node(q) for q in children.get(0, []) if q.flags & FLAG_QUEUE]

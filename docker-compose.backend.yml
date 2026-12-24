@@ -28,6 +28,8 @@ x-backend-base: &backend
       # Argon2id for agent passwords (old bcrypt ones are upgraded at the next sign-in). The web container of this
       # repository reads them; an older web image cannot, so leave this at 1 once agents have signed in here.
       OST_ARGON2_PASSWORDS: ${BACKEND_ARGON2_PASSWORDS:-1}
+    # 1 = every agent needs two-factor; 0 = the admin setting decides
+    BACKEND_REQUIRE_2FA: ${BACKEND_REQUIRE_2FA:-1}
       OST_MAIL_ENABLED: ${BACKEND_MAIL_ENABLED:-1}
       OST_ROOT_PATH: ${BACKEND_ROOT_PATH:-}
       OST_ASSETS_DIR: /assets

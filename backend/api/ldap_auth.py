@@ -113,10 +113,9 @@ def _schema(values: dict[str, str], conn) -> str:
     wanted = choice(values.get("schema")) or "auto"
     if wanted in SCHEMAS:
         return wanted
-    caps = []
-    if conn.server.info and conn.server.info.other:
-        caps = conn.server.info.other.get("supportedCapabilities", [])
-    return "msad" if AD_CAPABILITY in caps else "2307"
+    info = conn.server.info
+    caps = (info.raw or {}).get("supportedCapabilities", []) if info else []  # ldap3 leaves it out of info.other
+    return "msad" if AD_CAPABILITY.encode() in caps or AD_CAPABILITY in caps else "2307"
 
 
 def _bind_as(values, host, port, ssl, dn: str, password: str) -> bool:
@@ -241,7 +240,7 @@ def check(values: dict[str, str], username: str = "", password: str = "") -> lis
         try:
             name = _schema(values, conn)
             person = SCHEMAS[name]["lookup"].split("({attr}")[0].removeprefix("(&")
-            conn.search(_search_base(values), person, SUBTREE, size_limit=5, attributes=[])
+            conn.search(_search_base(values), f"(&{person})", SUBTREE, size_limit=5, attributes=[])
             count = len(conn.entries)
             step(count > 0, say("Found people under %s", _search_base(values)) if count
                  else say("Found nobody under %s: check the search base and the type of directory", _search_base(values)))

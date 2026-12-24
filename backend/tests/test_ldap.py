@@ -1,3 +1,5 @@
+from types import SimpleNamespace
+
 import pytest
 from django.utils import timezone
 from ldap3 import MOCK_SYNC, Connection
@@ -114,3 +116,15 @@ def test_a_user_is_found_in_the_directory_and_imported(directory):
     assert api.get("/api/v1/users/directory?q=sam").json()["results"][0]["exists"]
     assert api.post("/api/v1/users/directory", {"email": "sam@example.com"}, format="json").status_code == 422
     assert api.post("/api/v1/users/directory", {"email": "no@example.com"}, format="json").status_code == 422
+
+
+@pytest.mark.parametrize("raw, schema", [({"supportedCapabilities": [b"1.2.840.113556.1.4.800"]}, "msad"), ({}, "2307")])
+def test_active_directory_is_recognised_by_its_capabilities(raw, schema):
+    conn = SimpleNamespace(server=SimpleNamespace(info=SimpleNamespace(raw=raw, other={})))
+    assert ldap_auth._schema({"schema": "auto"}, conn) == schema
+
+
+def test_the_test_button_searches_active_directory_with_a_valid_filter(directory, monkeypatch):
+    monkeypatch.setattr(ldap_auth, "_schema", lambda values, conn: "msad")
+    steps = ldap_auth.check({"servers": "ldap.example.com", "search_base": BASE, "bind_dn": f"cn=search,{BASE}", "bind_pw": "searchpw"})
+    assert not any("filter" in s["text"] for s in steps)
