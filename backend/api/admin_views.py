@@ -279,7 +279,7 @@ class Agents(AdminView):
         local = not data.get("backend") or data["backend"] == "local"
         with transaction.atomic():
             agent = agents.save(None, data)
-            if password:
+            if password and local:  # the directory keeps the password of the others
                 agents.set_password(agent, password, must_change)
         out = agents.form(request.user.staff, agent.pk)
         if not password and local:

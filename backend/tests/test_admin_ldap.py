@@ -67,3 +67,12 @@ def test_choices_stored_by_php_are_read():
     assert ldap_auth.choice('{"msad":"Microsoft Active Directory"}') == "msad"
     assert ldap_auth.choice("2307") == "2307"
     assert ldap_auth.choice(None) == ""
+
+
+@pytest.mark.parametrize(("attributes", "name"), [
+    ({"givenName": ["Anna"], "sn": ["Test"], "cn": ["x"]}, "Anna Test"),
+    ({"sn": ["Deep"], "cn": ["Bill Deep"]}, "Bill Deep"),
+    ({"sn": ["Deep"]}, "Deep"),
+])
+def test_a_directory_entry_is_named_in_full(attributes, name):
+    assert ldap_auth._person(SimpleNamespace(entry_attributes_as_dict=attributes))["name"] == name

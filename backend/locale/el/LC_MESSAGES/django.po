@@ -12667,3 +12667,6 @@ msgstr "Χρήση StartTLS"
 
 msgid "Without this check anyone between this server and the directory can read the passwords."
 msgstr "Χωρίς αυτόν τον έλεγχο, όποιος βρίσκεται ανάμεσα στον διακομιστή και τον κατάλογο μπορεί να διαβάσει τους κωδικούς."
+
+msgid "This agent signs in with their directory password."
+msgstr "Ο εκπρόσωπος συνδέεται με τον κωδικό του στον κατάλογο."

@@ -260,7 +260,8 @@ export function AgentPage({ id }: { id?: number }) {
   const set = <K extends keyof typeof v>(k: K, x: (typeof v)[K]) => setV((c) => (c ? { ...c, [k]: x } : c))
   const text = (k: 'firstname' | 'lastname' | 'email' | 'phone' | 'phone_ext' | 'mobile' | 'username', label: string, type = 'text') => (
     <label className={'dfield' + (k === 'email' ? ' wide' : '')}><span>{label}</span><input type={type} value={v[k]} onChange={(e) => set(k, e.target.value)} /><Fe e={f.fe[k]} /></label>)
-  const save = () => f.save({ ...v, passwd1: p1, passwd2: p2, change_passwd: force })
+  const external = !!v.backend && v.backend !== 'local'
+  const save = () => f.save({ ...v, passwd1: external ? '' : p1, passwd2: external ? '' : p2, change_passwd: !external && force })
   const usedTeams = v.teams.map((x) => x.id)
   const usedDepts = v.access.map((x) => x.id)
   async function setPass(welcome: boolean) {
@@ -281,7 +282,7 @@ export function AgentPage({ id }: { id?: number }) {
         <h3 className="fgroup">{t('Sign-in')}</h3>
         {text('username', t('Username'))}
         {d.backends.length > 0 && <label className="dfield"><span>{t('Authentication Backend')}</span><select value={v.backend} onChange={(e) => set('backend', e.target.value)}><option value="">{t('Use any available backend')}</option>{d.backends.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}</select></label>}
-        {d.isNew ? (
+        {d.isNew && external ? <p className="muted">{t('This agent signs in with their directory password.')}</p> : d.isNew ? (
           <fieldset className="dfield"><legend>{t('Password')}</legend>
             <p className="muted">{t('Leave the password empty to email the agent a link to choose their own.')}</p>
             <input type="password" autoComplete="new-password" value={p1} placeholder={t('Password')} onChange={(e) => setP1(e.target.value)} /><Fe e={f.fe.passwd1} />

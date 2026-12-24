@@ -181,8 +181,9 @@ def _first(entry, name: str) -> str:
 
 
 def _person(entry) -> dict:
-    full = " ".join(filter(None, [_first(entry, "givenName"), _first(entry, "sn")]))
-    return {"name": full or _first(entry, "displayName") or _first(entry, "cn"), "email": _first(entry, "mail"),
+    given, last = _first(entry, "givenName"), _first(entry, "sn")
+    name = f"{given} {last}" if given and last else _first(entry, "displayName") or _first(entry, "cn") or given or last
+    return {"name": name, "email": _first(entry, "mail"),
             "phone": _first(entry, "telephoneNumber")}
 
 
