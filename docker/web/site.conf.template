@@ -1,0 +1,64 @@
+# The web server of the Django-only site (docker-compose.django.yml): the built screens and static files from disk,
+# everything else from the backend. Filled in by the nginx image from the environment.
+map "${OST_FORWARDED_PROTO}" $ost_proto {
+    ""      $scheme;
+    default "${OST_FORWARDED_PROTO}";
+}
+
+server {
+    listen 8080;
+    server_tokens off;
+    client_max_body_size 100m;
+    absolute_redirect off;
+    root /srv/site;
+    # asked again every 30 s, so a recreated backend container is found
+    resolver 127.0.0.11 valid=30s;
+
+    location = /healthz { return 404; }
+    location = /readyz { return 404; }
+
+    # the screens still try the PHP routes when there is no sign-in; 401 sends them to the sign-in screen
+    location ~ ^/(scp/app-api|scp/signin-api|client-api)\.php$ {
+        default_type application/json;
+        return 401 '{"message":"Not signed in"}';
+    }
+
+    location = /scp/app { return 301 /scp/app/; }
+    location ^~ /scp/app/assets/ {
+        add_header Cache-Control "public, max-age=31536000, immutable";
+        add_header X-Content-Type-Options nosniff;
+    }
+    location ^~ /scp/app/ {
+        index index.html;
+        add_header Cache-Control no-cache;
+        add_header X-Content-Type-Options nosniff;
+        add_header X-Frame-Options SAMEORIGIN;
+        add_header Referrer-Policy strict-origin-when-cross-origin;
+        add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()";
+    }
+
+    location ^~ /css/ { add_header X-Content-Type-Options nosniff; }
+    location ^~ /assets/ { add_header X-Content-Type-Options nosniff; }
+    location ^~ /scp/images/ { add_header X-Content-Type-Options nosniff; }
+
+    # uploads of the Asset Manager first, then the pictures of this version
+    location ^~ /images/ {
+        root /srv/uploads;
+        add_header X-Content-Type-Options nosniff;
+        add_header Content-Security-Policy "default-src 'none'; style-src 'unsafe-inline'; sandbox";
+        try_files $uri @bundled;
+    }
+    location @bundled {
+        add_header X-Content-Type-Options nosniff;
+    }
+
+    location / {
+        set $backend http://backend:8000;
+        proxy_pass $backend;
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $ost_proto;
+        proxy_set_header Proxy "";
+        proxy_read_timeout 60s;
+    }
+}

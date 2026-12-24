@@ -1,0 +1,23 @@
+# The web server of the Django-only site: the React screens and the static files. No PHP.
+FROM node:24-alpine AS frontend
+WORKDIR /src/frontend
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci
+COPY frontend/ ./
+RUN mkdir -p /src/osTicket/upload && npm run build
+
+FROM nginxinc/nginx-unprivileged:1.30-alpine
+USER root
+COPY osTicket/upload/css /srv/site/css
+COPY osTicket/upload/assets /srv/site/assets
+COPY osTicket/upload/images /srv/site/images
+COPY osTicket/upload/scp/images /srv/site/scp/images
+COPY --from=frontend /src/osTicket/upload/scp/app /srv/site/scp/app
+# the two volumes take their first content and owner from here: uploads belong to the backend (10001)
+RUN install -d -o 101 -g 101 /opt/osticket-app \
+    && install -d /srv/uploads && cp -a /srv/site/images /srv/uploads/images \
+    && chown -R 10001:10001 /srv/uploads/images && chmod -R a+rX /srv
+COPY docker/web/site.conf.template /etc/nginx/templates/default.conf.template
+COPY --chmod=0755 docker/web/30-portal.sh /docker-entrypoint.d/30-portal.sh
+USER 101
+EXPOSE 8080

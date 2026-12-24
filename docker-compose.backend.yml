@@ -1,8 +1,7 @@
 # The background jobs of osTicket's cron.php, in Django (profile "workers", off by default): mail fetching, webhook
 # retries, the overdue check and the clean-up jobs. The PHP site runs its own cron daemon in the web container, and the two
 # must not both fetch mail: start the workers only together with BACKEND_DISABLE_PHP_CRON=1 (see backend/README.md), which
-# switches the PHP cron off. Until every route is ported the PHP cron still does work not ported yet (service health checks,
-# update check), so this is for the cutover and for trying it. Start them with:
+# switches the PHP cron off. The site without PHP (docker-compose.django.yml) runs them by default. Here, start them with:
 #   BACKEND_DISABLE_PHP_CRON=1 docker compose -f docker-compose.yml -f docker-compose.backend.yml --profile workers up -d --build
 
 # The new Django backend, next to the existing site. Not part of docker-compose.yml on purpose: nothing of

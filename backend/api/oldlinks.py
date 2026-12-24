@@ -260,14 +260,37 @@ def avatar(request):
 APP = "scp/app/"
 
 
+# the classic agent pages and the screen that replaced each (as the PHP files forwarded them)
+SCREENS = {
+    "apikeys": "admin/manage/apikey", "audits": "admin/audits", "banlist": "admin/manage/ban", "canned": "kb/canned",
+    "categories": "kb/categories", "dashboard": "dashboard", "departments": "admin/departments", "directory": "directory",
+    "emails": "admin/manage/email", "emailsettings": "admin/manage/setemails", "filters": "admin/manage/filter",
+    "forms": "admin/manage/form", "helptopics": "admin/manage/topic", "issues": "issues", "lists": "admin/manage/list",
+    "logs": "admin/logs", "pages": "admin/manage/page", "plugins": "admin/manage/plugin", "queues": "admin/manage/settickets",
+    "roles": "admin/roles", "schedules": "admin/manage/schedule", "slas": "admin/manage/sla", "staff": "admin/agents",
+    "system": "admin/system", "teams": "admin/teams", "templates": "admin/manage/tplset",
+}
+SETTINGS = {"pages": "setpages", "system": "setsystem", "tickets": "settickets", "tasks": "settasks", "agents": "setagents",
+            "users": "setusers", "kb": "setkb", "webhooks": "webhook"}
+
+
 @require_safe
 def staff_app(request, **_):
     return go(APP)
 
 
 @require_safe
+def staff_screen(request, page: str):
+    if page in ("admin", "settings"):
+        return go(f"{APP}#/admin/manage/{SETTINGS.get(request.GET.get('t', ''), 'setsystem')}")
+    record = number(request, "id") if page in ("canned", "categories") else 0
+    return go(f"{APP}#/{SCREENS[page]}" + (f"/{record}" if record else ""))
+
+
+@require_safe
 def staff_login(request):
-    return go(f"{APP}#/login")
+    result = request.GET.get("sso", "")  # where the single sign-on comes back to
+    return go(f"{APP}?sso={quote(result, safe='')}#/login" if result else f"{APP}#/login")
 
 
 @require_safe
@@ -339,6 +362,5 @@ urlpatterns = [
     re_path(r"^scp/(?:kb|faq)\.php$", staff_kb),
     re_path(r"^scp/profile\.php$", lambda request: go(f"{APP}#/profile")),
     re_path(r"^scp/(?:index\.php)?$", staff_app),
-    # the other classic agent pages: the app has its own menu
-    re_path(r"^scp/(?:admin|apikeys|audits|banlist|canned|categories|dashboard|departments|directory|emails|emailsettings|filters|forms|helptopics|issues|lists|logs|pages|plugins|queues|roles|schedules|settings|slas|staff|system|teams|templates)\.php$", staff_app),
+    re_path(rf"^scp/(?P<page>admin|settings|{'|'.join(SCREENS)})\.php$", staff_screen),
 ]

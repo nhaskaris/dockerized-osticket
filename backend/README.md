@@ -21,6 +21,26 @@ curl http://127.0.0.1:8000/healthz     # {"status": "ok"}
 curl http://127.0.0.1:8000/readyz      # {"status": "ok"} when the database answers
 ```
 
+## Running without PHP
+
+`docker-compose.django.yml` is the whole site without PHP: the database, this backend, the four background workers
+(mail fetching, webhooks, overdue tickets, clean-up jobs with the update check) and a small nginx that serves the built
+screens and static files. It uses the same database and volumes as `docker-compose.yml`, so it takes its place:
+
+```bash
+docker compose -f docker-compose.django.yml up -d --build --remove-orphans
+```
+
+`.env` needs what the PHP site had, plus:
+
+- `BACKEND_SECRET_KEY` (see above);
+- `OST_SECRET_SALT` only when there is no `ost-config.php` from a PHP install in the config volume;
+- `BACKEND_ALLOWED_HOSTS`: the names the site is opened with (default `localhost,127.0.0.1`).
+
+The sign-in cookies are marked Secure: open the site over **HTTPS** (TLS ended in front of the web container, with
+`BACKEND_FORWARDED_PROTO=https` and `BACKEND_PROXY_HOPS=2`), or on `localhost` for a try. An existing database may
+need `manage.py upgrade` first (below). A new, empty one is installed with `BACKEND_AUTO_INSTALL=1` (next section).
+
 ## A first install, without PHP
 
 `python manage.py install` sets up an empty database: the tables and starting data of a fresh osTicket, then the name,

@@ -71,7 +71,11 @@ def test_status_links(site):
 
 @pytest.mark.parametrize(("old", "new"), [
     ("/scp/", "/scp/app/"),
-    ("/scp/settings.php?t=pages", "/scp/app/"),
+    ("/scp/settings.php?t=pages", "/scp/app/#/admin/manage/setpages"),
+    ("/scp/admin.php", "/scp/app/#/admin/manage/setsystem"),
+    ("/scp/teams.php", "/scp/app/#/admin/teams"),
+    ("/scp/canned.php?id=4", "/scp/app/#/kb/canned/4"),
+    ("/scp/login.php?sso=ok", "/scp/app/?sso=ok#/login"),
     ("/scp/login.php", "/scp/app/#/login"),
     ("/scp/pwreset.php?token=ab/c", "/scp/app/#/reset/ab%2Fc"),
     ("/scp/tickets.php?id=12", "/scp/app/#/ticket/12"),
