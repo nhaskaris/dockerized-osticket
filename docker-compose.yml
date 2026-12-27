@@ -1,3 +1,9 @@
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: 10m
+    max-file: "5"
+
 services:
   db:
     image: mysql:8.4
@@ -6,13 +12,23 @@ services:
     command: --mysql-native-password=ON
     security_opt:
       - no-new-privileges:true
-    ports:
-      - "${DB_BIND:-127.0.0.1}:${DB_PORT}:3306"
     environment:
       - TZ=${TZ}
-    env_file: .env
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD:-}
+      - MYSQL_DATABASE=${MYSQL_DATABASE:-}
+      - MYSQL_USER=${MYSQL_USER:-}
+      - MYSQL_PASSWORD=${MYSQL_PASSWORD:-}
     volumes:
       - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+    networks:
+      - backend
+    logging: *logging
 
   web:
     build: .
@@ -21,7 +37,8 @@ services:
     security_opt:
       - no-new-privileges:true
     ports:
-      - "${WEB_PORT}:80"
+      # WEB_BIND (optional): the one address to listen on, e.g. the one your proxy reaches
+      - "${WEB_BIND:+${WEB_BIND}:}${WEB_PORT}:80"
     environment:
       - TZ=${TZ}
       # only what the web container reads: not the whole .env, which has the database root password
@@ -50,7 +67,24 @@ services:
       # Persist the images uploaded with the Asset Manager
       - osticket_images:/var/www/html/images
     depends_on:
-      - db
+      db:
+        condition: service_healthy
+    healthcheck:
+      # a static file: no PHP session is created by the check
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://127.0.0.1/css/redactor.css"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+    networks:
+      - default
+      - backend
+    logging: *logging
+
+networks:
+  # the database is reachable only by the web container and has no way out
+  backend:
+    internal: true
 
 volumes:
   db_data:

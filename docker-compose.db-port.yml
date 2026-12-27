@@ -1,0 +1,10 @@
+# Opt-in: reach the database from this machine (backups or tools run outside Docker).
+#   docker compose -f docker-compose.yml -f docker-compose.db-port.yml up -d
+# or set COMPOSE_FILE=docker-compose.yml:docker-compose.db-port.yml in .env
+services:
+  db:
+    ports:
+      - "${DB_BIND:-127.0.0.1}:${DB_PORT:-3306}:3306"
+    networks:
+      - default
+      - backend

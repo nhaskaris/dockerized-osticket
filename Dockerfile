@@ -52,6 +52,8 @@ RUN a2enmod rewrite
 RUN a2enmod headers
 COPY apache/zz-osticket-security.conf /etc/apache2/conf-available/zz-osticket-security.conf
 RUN a2enconf zz-osticket-security
+COPY apache/zz-osticket-logs.conf /etc/apache2/conf-available/zz-osticket-logs.conf
+RUN a2enconf zz-osticket-logs
 
 # Configure Apache to allow .htaccess overrides
 RUN sed -i '/<Directory \/var\/www\/>/,/<\/Directory>/{s/AllowOverride None/AllowOverride All/}' /etc/apache2/apache2.conf

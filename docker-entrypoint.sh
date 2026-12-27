@@ -78,7 +78,7 @@ MSG
     chmod 0666 "$CONFIG_FILE"
     
     # 4. Start Apache in background to handle the install request
-    apache2-foreground &
+    env -u OST_PASSWD -u OST_DB_PASS apache2-foreground &
     APACHE_PID=$!
     
     # Wait for Apache to be ready to accept the curl request
@@ -142,5 +142,6 @@ else
     fi
     chown -R www-data:www-data /var/www/html
     echo "Starting Apache..."
+    unset OST_PASSWD OST_DB_PASS
     exec apache2-foreground
 fi
