@@ -142,12 +142,14 @@ MSG
     chmod 0644 "$CONFIG_FILE"
     chown -R www-data:www-data /var/www/html/attachments /var/www/html/images
     
+    php /usr/local/lib/osticket/set-trusted-proxies.php "$CONFIG_FILE"
     unset OST_PASSWD OST_DB_PASS
     echo "Starting Apache..."
     exec apache2-foreground
 else
     echo "osTicket already installed."
     chown -R www-data:www-data /var/www/html/attachments /var/www/html/images
+    php /usr/local/lib/osticket/set-trusted-proxies.php "$CONFIG_FILE"
     echo "Starting Apache..."
     unset OST_PASSWD OST_DB_PASS
     exec apache2-foreground

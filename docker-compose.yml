@@ -59,6 +59,7 @@ services:
     environment:
       - TZ=${TZ}
       # only what the web container reads: not the whole .env, which has the database root password
+      - OST_TRUSTED_PROXIES=${TRUSTED_PROXIES:-}
       - OST_DB_HOST=${OST_DB_HOST:-}
       - OST_DB_NAME=${OST_DB_NAME:-}
       - OST_DB_USER=${OST_DB_USER:-}

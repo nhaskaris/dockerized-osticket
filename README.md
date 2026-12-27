@@ -72,6 +72,9 @@ names the settings it gets. If you added your own variables to `.env` for the we
 - Each container is limited in memory and processes (web 2 GB, database 1.5 GB, 300 processes each), so one of them
   cannot take the whole server down. Change them in `.env` with `WEB_MEM_LIMIT`, `DB_MEM_LIMIT`, `WEB_PIDS_LIMIT` and
   `DB_PIDS_LIMIT`.
+- Behind a reverse proxy, set `TRUSTED_PROXIES` in `.env` to the address it connects from (IP or CIDR, comma
+  separated), then `docker compose up -d`. The proxy must set `X-Forwarded-For` and replace `X-Forwarded-Proto`.
+  Removing the setting later does not clear it from `ost-config.php`.
 - After the first install, delete `OST_PASSWD` and `OST_PASSWD2` from `.env`: only the installer needs them.
 
 **Installs moved with `migrate-to-docker.sh`** use `docker-compose.migrate.yml` (their `.env` names it), so the same
