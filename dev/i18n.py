@@ -81,7 +81,8 @@ def base_keys(lang='el'):
     """Keys already in the official pack (read through PHP in the web container)."""
     phar = os.path.join(ROOT, 'languages', lang + '.phar')
     web = os.environ.get('WEB_CONTAINER', 'osticket-web')
-    subprocess.run(['docker', 'cp', phar, web + ':/tmp/i18n-base.phar'], check=True, capture_output=True)
+    with open(phar, 'rb') as fh:
+        subprocess.run(['docker', 'exec', '-i', web, 'sh', '-c', 'cat > /tmp/i18n-base.phar'], stdin=fh, check=True, capture_output=True)
     r = subprocess.run(['docker', 'exec', web, 'php', '-r',
         'echo json_encode(array_keys(include "phar:///tmp/i18n-base.phar/LC_MESSAGES/messages.mo.php"));'],
         check=True, capture_output=True, text=True)

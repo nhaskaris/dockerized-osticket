@@ -54,6 +54,8 @@ COPY apache/zz-osticket-security.conf /etc/apache2/conf-available/zz-osticket-se
 RUN a2enconf zz-osticket-security
 COPY apache/zz-osticket-logs.conf /etc/apache2/conf-available/zz-osticket-logs.conf
 RUN a2enconf zz-osticket-logs
+COPY apache/zz-osticket-uploads.conf /etc/apache2/conf-available/zz-osticket-uploads.conf
+RUN a2enconf zz-osticket-uploads
 
 # Configure Apache to allow .htaccess overrides
 RUN sed -i '/<Directory \/var\/www\/>/,/<\/Directory>/{s/AllowOverride None/AllowOverride All/}' /etc/apache2/apache2.conf
@@ -80,6 +82,9 @@ COPY --from=frontend --chown=www-data:www-data /src/osTicket/upload/scp/app/ /va
 
 # The bundled images, to refresh the volume mounted over images/ (see docker-entrypoint.sh)
 RUN cp -a /var/www/html/images /opt/osticket-images
+
+# The installer is kept out of the web root; docker-entrypoint.sh copies it in only to install
+RUN mv /var/www/html/setup /opt/osticket-setup && mkdir /var/www/html/setup
 
 # Keep ost-config.php on a volume so the install survives container recreation
 RUN mkdir -p /var/osticket-config \

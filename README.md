@@ -67,6 +67,11 @@ names the settings it gets. If you added your own variables to `.env` for the we
 - `WEB_BIND` in `.env` makes the web port listen on one address only (default: all).
 - Apache logs the path without its query string, and no Referer, so login codes and tokens stay out of the logs.
 - Container logs are kept up to 5 files of 10 MB.
+- Both containers are read-only: they can write only to their volumes and to in-memory `/tmp` and `/run`, so a flaw
+  in the web app cannot change its code. To change a file in the image, rebuild it (`docker compose up -d --build`).
+- Each container is limited in memory and processes (web 2 GB, database 1.5 GB, 300 processes each), so one of them
+  cannot take the whole server down. Change them in `.env` with `WEB_MEM_LIMIT`, `DB_MEM_LIMIT`, `WEB_PIDS_LIMIT` and
+  `DB_PIDS_LIMIT`.
 - After the first install, delete `OST_PASSWD` and `OST_PASSWD2` from `.env`: only the installer needs them.
 
 **Installs moved with `migrate-to-docker.sh`** use `docker-compose.migrate.yml` (their `.env` names it), so the same
