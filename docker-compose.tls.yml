@@ -1,0 +1,28 @@
+# Optional: HTTPS from the reverse proxy to this server (TLS 1.3). Needs certs/server.crt and certs/server.key.
+# Add it in .env, after the file you already use:
+#   COMPOSE_FILE=docker-compose.yml:docker-compose.tls.yml
+# The HTTP port stays open, so the proxy can be switched over first; docker-compose.tls-only.yml then closes it.
+services:
+  web:
+    ports:
+      # TLS_BIND (optional): the one address to listen on
+      - "${TLS_BIND:+${TLS_BIND}:}${TLS_PORT:-443}:443"
+    volumes:
+      - type: bind
+        source: ./apache/osticket-tls.conf
+        target: /etc/apache2/conf-enabled/zz-osticket-tls.conf
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./certs/server.crt
+        target: /etc/apache2/certs/server.crt
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./certs/server.key
+        target: /etc/apache2/certs/server.key
+        read_only: true
+        bind:
+          create_host_path: false

@@ -77,6 +77,25 @@ names the settings it gets. If you added your own variables to `.env` for the we
   Removing the setting later does not clear it from `ost-config.php`.
 - After the first install, delete `OST_PASSWD` and `OST_PASSWD2` from `.env`: only the installer needs them.
 
+**HTTPS between the reverse proxy and this server** (optional, TLS 1.3). Put the certificate and key in `certs/`; for a
+self-signed one, with your site's name:
+
+```bash
+mkdir -p certs && openssl req -x509 -newkey rsa:3072 -nodes -days 730 -keyout certs/server.key -out certs/server.crt -subj "/CN=helpdesk.example.com" -addext "subjectAltName=DNS:helpdesk.example.com"
+chmod 600 certs/server.key
+```
+
+1. Add `docker-compose.tls.yml` to `.env`: `COMPOSE_FILE=docker-compose.yml:docker-compose.tls.yml` (a migrated install:
+   `docker-compose.migrate.yml:docker-compose.tls.yml`), then `docker compose up -d`. Port 443 (`TLS_PORT`) now serves
+   HTTPS; the HTTP port keeps working.
+2. Give the proxy a copy of `server.crt` (never the key) and have it connect over HTTPS and verify it. For nginx:
+   `proxy_pass https://SERVER:443;` `proxy_ssl_protocols TLSv1.3;` `proxy_ssl_verify on;`
+   `proxy_ssl_trusted_certificate /path/server.crt;` `proxy_ssl_name helpdesk.example.com;`
+3. When the site works through the proxy, add `:docker-compose.tls-only.yml` at the end of `COMPOSE_FILE` and run
+   `docker compose up -d`. The HTTP port is closed (Docker Compose 2.24.4 or later).
+
+After renewing the certificate, run `docker compose up -d --force-recreate web`.
+
 **Installs moved with `migrate-to-docker.sh`** use `docker-compose.migrate.yml` (their `.env` names it), so the same
 `git pull && docker compose up -d --build` updates them. Keep local changes in `.env` or in an extra file added to
 `COMPOSE_FILE`: an older install has its own generated copy of the file, which the first pull replaces. If that copy

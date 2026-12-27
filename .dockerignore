@@ -6,3 +6,4 @@ osTicket/upload/setup_disabled_*
 osTicket/upload/attachments/*
 **/node_modules
 osTicket/upload/scp/app
+certs

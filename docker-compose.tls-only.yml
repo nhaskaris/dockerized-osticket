@@ -1,0 +1,6 @@
+# Closes the HTTP port once the proxy uses HTTPS. Needs Docker Compose 2.24.4 or later. Goes last:
+#   COMPOSE_FILE=docker-compose.yml:docker-compose.tls.yml:docker-compose.tls-only.yml
+services:
+  web:
+    ports: !override
+      - "${TLS_BIND:+${TLS_BIND}:}${TLS_PORT:-443}:443"
