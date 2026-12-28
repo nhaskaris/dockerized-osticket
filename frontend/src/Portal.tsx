@@ -45,7 +45,7 @@ function Frame({ s, active, children }: { s: Session; active: string; children: 
             {u && u.guest && <li><a href={u.logout}>{t('Sign Out')}</a></li>}
             {s.langs.map((l) => {
               const [lang, loc] = l.code.split('_')
-              return <li key={l.code} className="lang"><a className={`flag flag-${(loc || lang).toLowerCase()}`} href={langLink(l.code)} title={l.name}>&nbsp;</a></li>
+              return <li key={l.code} className="lang"><a className={`flag flag-${(loc || (lang === 'el' ? 'gr' : lang)).toLowerCase()}`} href={langLink(l.code)} title={l.name}>&nbsp;</a></li>
             })}
           </ul>
         </nav>
