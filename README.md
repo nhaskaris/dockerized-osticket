@@ -17,6 +17,9 @@ dockerized-osticket
 cp .env.template .env && chmod 600 .env && db=$(openssl rand -hex 16) && sed -i.bak -e "s/^OST_DB_PASS=$/OST_DB_PASS=$db/" -e "s/^MYSQL_PASSWORD=$/MYSQL_PASSWORD=$db/" -e "s/^MYSQL_ROOT_PASSWORD=$/MYSQL_ROOT_PASSWORD=$(openssl rand -hex 16)/" -e "s/^OST_PASSWD=$/OST_PASSWD=$(openssl rand -hex 12)/" .env && rm .env.bak && grep -E '^OST_(USERNAME|PASSWD)=' .env
 ```
 
+- **Who can reach it:** a new `.env` has `WEB_BIND=127.0.0.1`, so the site answers only on the server itself. Before
+  others use it, set `WEB_BIND` to the address your proxy connects to, or `0.0.0.0` for every address.
+
 - **Build & run:**
 
 ```bash
@@ -71,7 +74,8 @@ names the settings it gets. If you added your own variables to `.env` for the we
   tool or backup job that connects from the server itself, add `docker-compose.db-port.yml`:
   `docker compose -f docker-compose.yml -f docker-compose.db-port.yml up -d` (or set
   `COMPOSE_FILE=docker-compose.yml:docker-compose.db-port.yml` in `.env`). `docker compose exec db ...` needs nothing.
-- `WEB_BIND` in `.env` makes the web port listen on one address only (default: all).
+- `WEB_BIND` in `.env` makes the web port listen on one address only. Without the line it listens on all, as before;
+  `.env.template` sets `127.0.0.1` for new installs.
 - Apache logs the path without its query string, and no Referer, so login codes and tokens stay out of the logs.
 - Container logs are kept up to 5 files of 10 MB.
 - Both containers are read-only: they can write only to their volumes and to in-memory `/tmp` and `/run`, so a flaw
