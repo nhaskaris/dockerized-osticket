@@ -139,6 +139,11 @@ class Form {
                 if ($field->errors() && (!$include || $include($field)))
                     $this->_errors[$field->get('id')] = $field->errors();
         }
+        // FormField::addError() reports here directly, without the filter
+        if ($include)
+            foreach ($this->getFields() as $field)
+                if (isset($this->_errors[$field->get('id')]) && !$include($field))
+                    unset($this->_errors[$field->get('id')]);
         return !$this->_errors;
     }
 

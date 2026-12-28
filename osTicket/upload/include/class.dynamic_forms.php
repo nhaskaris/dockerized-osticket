@@ -1026,6 +1026,10 @@ class DynamicFormEntry extends VerySimpleModel {
         return $this->_errors;
     }
 
+    // FormField::addError() also reports to its form; isValid() reads the fields' own errors
+    function addError($message, $index=false) {
+    }
+
     function getTitle() {
         return $this->form->getTitle();
     }
