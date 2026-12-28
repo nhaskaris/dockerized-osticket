@@ -59,10 +59,10 @@ if ($route === 'adminlogmass') {
 if ($route === 'adminsystem' || $route === 'adminsystemcheck') {
     require_once(INCLUDE_DIR.'class.updatecheck.php');
     if ($route === 'adminsystemcheck') { ad_post(); UpdateCheck::check(true); }
-    $commit = GIT_VERSION != '$git' ? GIT_VERSION : (@shell_exec('git rev-parse HEAD | cut -b 1-8') ?: '?');
+    $commit = GIT_VERSION != '$git' ? GIT_VERSION : ((function_exists('shell_exec') ? @shell_exec('git rev-parse HEAD | cut -b 1-8') : '') ?: '?');
     $lv = $ost->getLatestVersion('core', MAJOR_VERSION);
     $tv = THIS_VERSION;
-    $gv = (GIT_VERSION == '$git') ? substr((string) @shell_exec('git rev-parse HEAD'), 0, 7) : GIT_VERSION;
+    $gv = (GIT_VERSION == '$git') ? substr((string) (function_exists('shell_exec') ? @shell_exec('git rev-parse HEAD') : ''), 0, 7) : GIT_VERSION;
     $upToDate = $lv && ($tv[0] == 'v' ? version_compare($tv, $lv, '>=') : $lv == $gv);
     $ext = array('gd' => array('gdlib', __('Used for image manipulation and PDF printing')), 'iconv' => array('iconv', __('Useful for email processing')), 'imap' => array('imap', __('Useful for email processing')),
         'ctype' => array('ctype', __('Required for email fetching')), 'xml' => array('xml', __('XML API')), 'dom' => array('xml-dom', __('Used for HTML email processing')),

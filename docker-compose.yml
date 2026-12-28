@@ -12,6 +12,15 @@ services:
     command: --mysql-native-password=ON
     security_opt:
       - no-new-privileges:true
+    # what MySQL's start script needs to prepare the data folder and switch to the mysql user
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID
     mem_limit: ${DB_MEM_LIMIT:-1536m}
     pids_limit: ${DB_PIDS_LIMIT:-300}
     # nothing in the container is writable except the volumes and these
@@ -43,6 +52,17 @@ services:
     restart: always
     security_opt:
       - no-new-privileges:true
+    # root only starts things: it keeps just what that needs
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN             # hand the upload volumes to the web user
+      - DAC_OVERRIDE      # write into volume folders it does not own
+      - FOWNER            # keep modes and times on the web user's files
+      - SETGID            # Apache, cron and the installer switch to the web user
+      - SETUID
+      - KILL              # stop processes that run as the web user
+      - NET_BIND_SERVICE  # ports 80 and 443
     mem_limit: ${WEB_MEM_LIMIT:-2g}
     pids_limit: ${WEB_PIDS_LIMIT:-300}
     # the code is read-only: a flaw in the web app cannot change it

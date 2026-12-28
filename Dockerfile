@@ -73,6 +73,7 @@ RUN chmod +x /usr/local/bin/docker-entrypoint.sh
 
 # Copy PHP configuration
 COPY php.ini /usr/local/etc/php/
+COPY php-docker.ini /usr/local/etc/php/conf.d/zz-osticket.ini
 
 # Bake osTicket into the image (dev overrides this with a bind mount, see docker-compose.dev.yml)
 COPY --chown=www-data:www-data osTicket/upload/ /var/www/html/

@@ -69,6 +69,8 @@ names the settings it gets. If you added your own variables to `.env` for the we
 - Container logs are kept up to 5 files of 10 MB.
 - Both containers are read-only: they can write only to their volumes and to in-memory `/tmp` and `/run`, so a flaw
   in the web app cannot change its code. To change a file in the image, rebuild it (`docker compose up -d --build`).
+- PHP cannot run system commands and opens files only in the app, its config and `/tmp` (`php-docker.ini`).
+- Both containers drop all Linux capabilities except the few their start-up needs.
 - Each container is limited in memory and processes (web 2 GB, database 1.5 GB, 300 processes each), so one of them
   cannot take the whole server down. Change them in `.env` with `WEB_MEM_LIMIT`, `DB_MEM_LIMIT`, `WEB_PIDS_LIMIT` and
   `DB_PIDS_LIMIT`.
