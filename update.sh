@@ -42,7 +42,10 @@ command -v openssl >/dev/null 2>&1 || die "openssl is required"
 # ----------------------------------------------------- what runs here ----
 SWITCH=0; LIVE=1; COMPOSE_WANTED="docker-compose.yml"
 MIGRATED="docker-compose.yml:docker-compose.migrated.yml"
-case "$(env_get COMPOSE_FILE)" in
+# the optional HTTPS files stay on top of the list
+CURRENT=$(env_get COMPOSE_FILE); TLS=""
+case "$CURRENT" in *:docker-compose.tls.yml*) TLS=":docker-compose.tls.yml${CURRENT#*:docker-compose.tls.yml}"; CURRENT=${CURRENT%%:docker-compose.tls.yml*} ;; esac
+case "$CURRENT" in
     ""|docker-compose.yml|docker-compose.django.yml) ;;
     docker-compose.yml:docker-compose.backend.yml) SWITCH=1 ;;
     "$MIGRATED"|docker-compose.django.yml:docker-compose.migrated.yml)
@@ -51,6 +54,7 @@ case "$(env_get COMPOSE_FILE)" in
         SWITCH=1; COMPOSE_WANTED=$MIGRATED; [ "$(env_get OST_DISABLE_CRON)" = 1 ] && LIVE=0 ;;
     *) die "COMPOSE_FILE in .env is '$(env_get COMPOSE_FILE)', which this script does not know. Update it by hand (backend/README.md)." ;;
 esac
+COMPOSE_WANTED="$COMPOSE_WANTED$TLS"
 
 FILES=(); IFS=: read -r -a names <<< "$COMPOSE_WANTED"; for f in "${names[@]}"; do FILES+=(-f "$REPO/$f"); done
 dc() { docker compose --progress quiet --project-directory "$REPO" --env-file "$ENV_FILE" "${FILES[@]}" "$@"; }
@@ -189,15 +193,14 @@ fi
 dc up -d --remove-orphans >/dev/null || failed "Could not start the new containers."
 
 head1 "Checking"
-PORT=$(env_get WEB_PORT); PORT=${PORT:-8080}; BIND=$(env_get WEB_BIND)
-case "$BIND" in ""|0.0.0.0) BIND=127.0.0.1 ;; esac
-BASE="http://$BIND:$PORT"
+# asked inside the web container: the HTTP port may be closed to the server (docker-compose.tls-only.yml)
+get() { dc exec -T web wget -q -O /dev/null --header "Host: localhost" "http://127.0.0.1:8080$1" 2>/dev/null; }
 good=0
 for i in $(seq 1 60); do
-    curl -fs -o /dev/null -H "Host: localhost" "$BASE/api/v1/auth/config" && curl -fs -o /dev/null -H "Host: localhost" "$BASE/scp/app/" && { good=1; break; }
+    get /api/v1/portal/session && get /scp/app/client.html && { good=1; break; }
     sleep 2
 done
-[ "$good" = 1 ] || failed "The site does not answer on $BASE. See: docker compose logs backend web"
+[ "$good" = 1 ] || failed "The site does not answer. See: docker compose logs backend web"
 ok "The site answers"
 [ "$LIVE" = 1 ] || warn "This copy has not been cut over: its background workers stay off."
 

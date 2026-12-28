@@ -192,6 +192,9 @@ services:
       - TZ=${TZ}
       # "https" when visitors reach the site over TLS ended in front of this container
       - OST_FORWARDED_PROTO=${BACKEND_FORWARDED_PROTO:-}
+      # optional, see "Optional settings" in README.md
+      - OST_TRUSTED_PROXIES=${TRUSTED_PROXIES:-}
+      - OST_STAFF_ALLOWED_IPS=${STAFF_ALLOWED_IPS:-}
     volumes:
       - osticket_images:/srv/uploads/images
       - osticket_app_web:/opt/osticket-app

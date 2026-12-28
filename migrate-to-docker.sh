@@ -442,7 +442,7 @@ upgrade_copy() {
 start_web() {
     dc up -d backend web >/dev/null 2>&1 || { bad "Could not start the containers"; return 1; }
     local i url="http://127.0.0.1:$(env_get WEB_PORT)"
-    for i in $(seq 1 60); do curl -fs -o /dev/null "$url/api/v1/auth/config" && curl -fs -o /dev/null "$url/scp/app/" && { ok "The Docker copy answers on $url"; return 0; }; sleep 2; done
+    for i in $(seq 1 60); do curl -fs -o /dev/null "$url/api/v1/portal/session" && curl -fs -o /dev/null "$url/scp/app/client.html" && { ok "The Docker copy answers on $url"; return 0; }; sleep 2; done
     bad "The Docker copy did not answer at $url. See: cd $REPO && docker compose logs backend web"; return 1
 }
 
@@ -450,9 +450,9 @@ start_web() {
 verify_site() {
     head1 "Verification: the site"
     local port before=$PROBLEMS; port=$(env_get WEB_PORT)
-    local hdr; hdr=$(curl -fsI "http://127.0.0.1:$port/scp/app/" 2>/dev/null)
-    [ -n "$hdr" ] && ok "sign-in page answers" || bad "sign-in page does not answer"
-    echo "$hdr" | grep -qi 'x-content-type-options\|x-frame-options' && ok "security headers present" || warn "security headers not seen on the sign-in page"
+    local hdr; hdr=$(curl -fsI "http://127.0.0.1:$port/scp/app/client.html" 2>/dev/null)
+    [ -n "$hdr" ] && ok "the screens answer" || bad "the screens do not answer"
+    echo "$hdr" | grep -qi 'x-content-type-options\|x-frame-options' && ok "security headers present" || warn "security headers not seen on the screens"
     if dc logs backend 2>&1 | grep -a 'Traceback (most recent call last)' >/dev/null; then bad "Errors in the backend log (docker compose logs backend)"; else ok "no errors in the backend log"; fi
     local pub; pub=$(docker ps --filter "label=com.docker.compose.project=$PROJECT" --format '{{.Names}} {{.Ports}}' | grep -E '0\.0\.0\.0|:::' || true)
     [ -z "$pub" ] && ok "nothing is published on the network (127.0.0.1 only)" || bad "published beyond 127.0.0.1: $pub"

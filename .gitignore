@@ -1,5 +1,8 @@
 *.env
 
+# the TLS certificate and key of this server
+/certs/
+
 # macOS Finder metadata
 .DS_Store
 

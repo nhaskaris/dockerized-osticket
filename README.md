@@ -37,6 +37,68 @@ before others use the site. The containers are read-only, keep only the Linux ca
 process limits (`DB_MEM_LIMIT`, `BACKEND_MEM_LIMIT`, `WORKER_MEM_LIMIT`, `WEB_MEM_LIMIT`) and capped logs without
 query strings.
 
+### Optional settings
+
+These go in `.env`. Nothing here is required. Apply a change with `docker compose up -d` (a plain `restart` does not
+read `.env` again).
+
+| Setting | Default | What it does |
+|---|---|---|
+| `TRUSTED_PROXIES` | none | The reverse proxy whose headers are believed |
+| `STAFF_ALLOWED_IPS` | everyone | Who may open the staff side |
+| `COMPOSE_FILE` | `docker-compose.yml` | Adds optional parts, such as HTTPS below |
+
+**Behind a reverse proxy: `TRUSTED_PROXIES`.** Every request reaches this server from the proxy. The proxy writes the
+visitor's address in `X-Forwarded-For`, but anyone can send that header, so list the addresses the proxy connects
+**from** (IP or CIDR range, comma separated):
+
+```bash
+TRUSTED_PROXIES=10.0.0.5
+```
+
+- The logs, sign-in limits, bans and `STAFF_ALLOWED_IPS` then use the visitor's address.
+- HTTPS is recognised from the proxy's `X-Forwarded-Proto`, so `BACKEND_PROXY_HOPS` and `BACKEND_FORWARDED_PROTO` are
+  not needed. The proxy must set both headers; for nginx: `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;`
+  and `proxy_set_header X-Forwarded-Proto $scheme;`
+- A mistake in the value is reported in `docker compose logs web` and the setting is not applied.
+
+**Limiting the staff side: `STAFF_ALLOWED_IPS`.** The web server answers "403 Forbidden" on `/scp` and the staff API
+(`/api/v1`) to every address that is not in the list:
+
+```bash
+STAFF_ALLOWED_IPS=10.20.30.0/24,192.0.2.15/32
+```
+
+- `/24` is a whole network (here 10.20.30.0 to 10.20.30.255); `/32`, or no ending, is one address. IPv6 works too.
+- The public site and its API (`/api/v1/portal`) stay open. So does `/scp/app/assets/`, which the public pages use.
+- The API for other programs (`/api`, with API keys) is not affected.
+- **Behind a proxy, set `TRUSTED_PROXIES` first.** Otherwise every visitor has the proxy's address.
+- A mistake in the list closes the staff side to everyone, and `docker compose logs web` says which entry is wrong.
+
+**HTTPS between the reverse proxy and this server** (TLS 1.3). Put the certificate and key in `certs/`; for a
+self-signed one, with your site's name:
+
+```bash
+mkdir -p certs && openssl req -x509 -newkey rsa:3072 -nodes -days 730 -keyout certs/server.key -out certs/server.crt -subj "/CN=helpdesk.example.com" -addext "subjectAltName=DNS:helpdesk.example.com"
+```
+
+The web server does not run as root, so the key must belong to its user:
+
+```bash
+sudo chown 101:101 certs/server.key && sudo chmod 400 certs/server.key
+```
+
+1. Add the file to `.env`: `COMPOSE_FILE=docker-compose.yml:docker-compose.tls.yml` (a migrated install:
+   `docker-compose.yml:docker-compose.migrated.yml:docker-compose.tls.yml`), then `docker compose up -d`. Port 443
+   (`TLS_PORT`) now serves HTTPS; the HTTP port keeps working.
+2. Give the proxy a copy of `server.crt` (never the key) and have it connect over HTTPS and verify it. For nginx:
+   `proxy_pass https://SERVER:443;` `proxy_ssl_protocols TLSv1.3;` `proxy_ssl_verify on;`
+   `proxy_ssl_trusted_certificate /path/server.crt;` `proxy_ssl_name helpdesk.example.com;`
+3. When the site works through the proxy, add `:docker-compose.tls-only.yml` at the end of `COMPOSE_FILE` and run
+   `docker compose up -d`. The HTTP port is closed (Docker Compose 2.24.4 or later).
+
+After renewing the certificate, run `docker compose up -d --force-recreate web`. `update.sh` keeps both files.
+
 ## Updating
 
 In the clone:
