@@ -90,7 +90,8 @@
 #main-nav li.lang a {
     padding: 0 !important;
     width: 16px !important;
-    height: 12px !important;
+    height: 11px !important;
+    border-radius: 0 !important;
     display: block !important;
     overflow: hidden;
 }

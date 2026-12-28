@@ -49,7 +49,7 @@ export type Group = { title: string; fields: FormField[] }
 export type Session = {
   offline: boolean; title: string; company: string; logo: string; headerColor: string; footerColor: string; csrf: string
   user: null | { name: string; email: string; guest: boolean; ticketId: number; tickets: number; mustChangePassword: boolean; logout: string }
-  lang: string; rtl: boolean; langs: { code: string; name: string }[]
+  lang: string; rtl: boolean; langs: { code: string; name: string; flag: string }[]
   nav: { kb: boolean; status: boolean; open: boolean }
   registration: string; registrationOpen: boolean; loginRequired: boolean; allowReset: boolean; verifyEmail: boolean; poweredBy: string
 }

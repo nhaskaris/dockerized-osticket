@@ -258,7 +258,8 @@ if ($route === 'session') {
     $langs = array();
     $current = Internationalization::getCurrentLanguage();
     foreach ((array) Internationalization::getConfiguredSystemLanguages() as $code => $info)
-        $langs[] = array('code' => (string) $code, 'name' => (string) Internationalization::getLanguageDescription($code));
+        $langs[] = array('code' => (string) $code, 'name' => (string) Internationalization::getLanguageDescription($code),
+            'flag' => (string) @$info['flag']);
     $info = $current ? Internationalization::getLanguageInfo($current) : null;
     cl_json(array(
         'offline' => defined('CLIENT_OFFLINE'),
