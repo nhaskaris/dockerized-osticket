@@ -167,6 +167,13 @@ for v in osticket_config osticket_attachments osticket_images osticket_plugins; 
         || { cp "$BACKUP_DIR/env" "$ENV_FILE"; die "Backing up $v failed. The site is unchanged."; }
     ok "$v"
 done
+# The PHP stack has no update.sh, so this code was fetched by hand first: going back needs the last commit that had PHP.
+if [ "$SWITCH" = 1 ] && ! git cat-file -e HEAD:osTicket/upload/main.inc.php 2>/dev/null; then
+    OLD_REV=""
+    for rev in $(git reflog -50 --format=%h 2>/dev/null); do
+        git cat-file -e "$rev:osTicket/upload/main.inc.php" 2>/dev/null && { OLD_REV=$rev; break; }
+    done
+fi
 cat > "$BACKUP_DIR/RESTORE.txt" <<TXT
 To go back to what ran before this update, in $REPO:
   docker compose down --remove-orphans            (never add -v: that deletes the data)
