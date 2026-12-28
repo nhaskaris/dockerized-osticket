@@ -56,6 +56,9 @@ COPY apache/zz-osticket-logs.conf /etc/apache2/conf-available/zz-osticket-logs.c
 RUN a2enconf zz-osticket-logs
 COPY apache/zz-osticket-uploads.conf /etc/apache2/conf-available/zz-osticket-uploads.conf
 RUN a2enconf zz-osticket-uploads
+RUN a2enmod remoteip
+COPY apache/zz-osticket-access.conf /etc/apache2/conf-available/zz-osticket-access.conf
+RUN a2enconf zz-osticket-access
 
 # Configure Apache to allow .htaccess overrides
 RUN sed -i '/<Directory \/var\/www\/>/,/<\/Directory>/{s/AllowOverride None/AllowOverride All/}' /etc/apache2/apache2.conf
@@ -68,7 +71,7 @@ COPY --chmod=0644 cron/osticket /etc/cron.d/osticket
 
 # Permissions and entrypoint
 COPY docker-entrypoint.sh /usr/local/bin/
-COPY docker/set-trusted-proxies.php /usr/local/lib/osticket/
+COPY docker/addresses.php docker/check-addresses.php docker/set-trusted-proxies.php /usr/local/lib/osticket/
 RUN chmod +x /usr/local/bin/docker-entrypoint.sh
 
 # Copy PHP configuration

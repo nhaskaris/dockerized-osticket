@@ -1,21 +1,19 @@
 <?php
 // Docker only: writes TRUSTED_PROXIES from .env into ost-config.php. Nothing else in the file changes.
-$list = preg_split('/[\s,]+/', (string) getenv('OST_TRUSTED_PROXIES'), -1, PREG_SPLIT_NO_EMPTY);
-if (!$list)
-    exit(0);
+require __DIR__ . '/addresses.php';
 
 function stop($why) {
     fwrite(STDERR, "TRUSTED_PROXIES not applied: $why\n");
     exit(0);
 }
 
-foreach ($list as $entry) {
-    [$ip, $bits] = explode('/', $entry, 2) + [1 => null];
-    $max = filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6) ? 128 : 32;
-    if (!filter_var($ip, FILTER_VALIDATE_IP)
-            || ($bits !== null && (!ctype_digit($bits) || $bits < 1 || $bits > $max)))
-        stop("'$entry' is not an IP address or CIDR range");
+try {
+    $list = address_list(getenv('OST_TRUSTED_PROXIES'));
+} catch (InvalidArgumentException $e) {
+    stop($e->getMessage());
 }
+if (!$list)
+    exit(0);
 
 $file = realpath($argv[1]) ?: stop('there is no ost-config.php');
 $old = file_get_contents($file);

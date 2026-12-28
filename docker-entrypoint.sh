@@ -36,6 +36,29 @@ database_has_install() {
     '
 }
 
+# Applies the .env settings about addresses, then becomes Apache
+start_apache() {
+    local options=()
+    php /usr/local/lib/osticket/set-trusted-proxies.php "$CONFIG_FILE"
+    export OST_APACHE_PROXIES="" OST_APACHE_STAFF=""
+    if [ -n "${OST_TRUSTED_PROXIES:-}" ] \
+            && OST_APACHE_PROXIES=$(php /usr/local/lib/osticket/check-addresses.php OST_TRUSTED_PROXIES 2>/dev/null); then
+        options+=(-DOstProxy)
+    fi
+    if [ -n "${OST_STAFF_ALLOWED_IPS:-}" ]; then
+        if OST_APACHE_STAFF=$(php /usr/local/lib/osticket/check-addresses.php OST_STAFF_ALLOWED_IPS); then
+            options+=(-DOstStaff)
+            echo "Staff pages (/scp) only from: $OST_APACHE_STAFF"
+        else
+            options+=(-DOstStaffClosed)
+            echo "Staff pages (/scp) are closed to everyone until STAFF_ALLOWED_IPS is corrected in .env"
+        fi
+    fi
+    unset OST_PASSWD OST_DB_PASS
+    echo "Starting Apache..."
+    exec apache2-foreground "${options[@]}"
+}
+
 # 3. Prepare for Installation
 CONFIG_FILE="/var/www/html/include/ost-config.php"
 SAMPLE_FILE="/var/www/html/include/ost-sampleconfig.php"
@@ -150,15 +173,9 @@ MSG
     chmod 0644 "$CONFIG_FILE"
     chown -R www-data:www-data /var/www/html/attachments /var/www/html/images
     
-    php /usr/local/lib/osticket/set-trusted-proxies.php "$CONFIG_FILE"
-    unset OST_PASSWD OST_DB_PASS
-    echo "Starting Apache..."
-    exec apache2-foreground
+    start_apache
 else
     echo "osTicket already installed."
     chown -R www-data:www-data /var/www/html/attachments /var/www/html/images
-    php /usr/local/lib/osticket/set-trusted-proxies.php "$CONFIG_FILE"
-    echo "Starting Apache..."
-    unset OST_PASSWD OST_DB_PASS
-    exec apache2-foreground
+    start_apache
 fi
