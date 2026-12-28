@@ -577,7 +577,8 @@ Handlers run inside the request (or worker loop) that caused the event, so keep 
 
 ### Ported plugins (`plugins/`)
 
-The PHP plugins rewritten for this format. Pack one with `python -m osticket_plugin pack plugins/<id>` and upload the zip.
+The PHP plugins rewritten for this format. Each has its zip next to its folder, `plugins/<id>.zip`: download it and upload
+it under Admin Panel > Plugins. After changing a plugin, pack it again with `python -m osticket_plugin pack plugins/<id>`.
 
 | Plugin | Notes |
 |---|---|
