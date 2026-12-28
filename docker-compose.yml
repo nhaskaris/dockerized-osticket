@@ -1,13 +1,19 @@
 # The help desk: database, Django backend, its background workers and a small web server.
 #   docker compose up -d --build
 # Settings in .env: see README.md and backend/README.md.
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: 10m
+    max-file: "5"
+
 x-backend: &backend
   build: ./backend
   image: osticket-backend
   restart: always
   depends_on:
     db:
-      condition: service_started
+      condition: service_healthy
     volumes-owner:
       condition: service_completed_successfully
   environment: &backend-env
@@ -46,15 +52,23 @@ x-backend: &backend
     - ./fork-version.txt:/fork-version.txt:ro
   read_only: true
   tmpfs:
-    - /tmp
+    - /tmp:size=256m
   cap_drop:
     - ALL
   security_opt:
     - no-new-privileges:true
+  mem_limit: ${BACKEND_MEM_LIMIT:-1g}
+  pids_limit: 200
+  networks:
+    - default
+    - backend
+  logging: *logging
 
 # the workers start once the backend is up: by then a new database is installed and has all its tables
 x-worker: &worker
   <<: *backend
+  mem_limit: ${WORKER_MEM_LIMIT:-512m}
+  pids_limit: 100
   healthcheck: {disable: true}
   depends_on:
     backend:
@@ -65,16 +79,44 @@ services:
     image: mysql:8.4
     container_name: osticket-db
     restart: always
+    # refuses to create a new database with a default password, then runs the image's own start script
+    entrypoint: ["bash", "/usr/local/bin/check-new-db.sh"]
     command: --mysql-native-password=ON
     security_opt:
       - no-new-privileges:true
-    ports:
-      - "${DB_BIND:-127.0.0.1}:${DB_PORT:-3306}:3306"
+    # what MySQL's start script needs to prepare the data folder and switch to the mysql user
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID
+    mem_limit: ${DB_MEM_LIMIT:-1536m}
+    pids_limit: ${DB_PIDS_LIMIT:-300}
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m
+      - /run/mysqld:size=16m
     environment:
       - TZ=${TZ}
-    env_file: .env
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD:-}
+      - MYSQL_DATABASE=${MYSQL_DATABASE:-}
+      - MYSQL_USER=${MYSQL_USER:-}
+      - MYSQL_PASSWORD=${MYSQL_PASSWORD:-}
     volumes:
       - db_data:/var/lib/mysql
+      - ./docker/check-new-db.sh:/usr/local/bin/check-new-db.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+    networks:
+      - backend
+    logging: *logging
 
   # hands the upload folders (owned by PHP's user on an existing site) to the backend's user, then exits
   volumes-owner:
@@ -95,6 +137,7 @@ services:
       - DAC_OVERRIDE
     security_opt:
       - no-new-privileges:true
+    logging: *logging
 
   backend:
     <<: *backend
@@ -152,10 +195,29 @@ services:
     volumes:
       - osticket_images:/srv/uploads/images
       - osticket_app_web:/opt/osticket-app
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m
+      # the image writes its site configuration here at start
+      - /etc/nginx/conf.d:size=1m,uid=101,gid=101
     cap_drop:
       - ALL
     security_opt:
       - no-new-privileges:true
+    mem_limit: ${WEB_MEM_LIMIT:-256m}
+    pids_limit: 100
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/scp/app/client.html"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    logging: *logging
+
+networks:
+  # the database is reachable only by the backend and its workers, and has no way out
+  backend:
+    internal: true
 
 volumes:
   db_data:

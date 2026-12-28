@@ -1,0 +1,9 @@
+# Optional: publishes the database on the server, for a tool or backup job that connects from outside Docker:
+#   docker compose -f docker-compose.yml -f docker-compose.db-port.yml up -d
+services:
+  db:
+    ports:
+      - "${DB_BIND:-127.0.0.1}:${DB_PORT:-3306}:3306"
+    networks:
+      - default
+      - backend

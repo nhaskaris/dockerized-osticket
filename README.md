@@ -30,6 +30,13 @@ docker compose logs -f
 docker compose down
 ```
 
+**Security defaults.** The database is not published on the server and has no internet access (add
+`docker-compose.db-port.yml` if a tool on the server must connect). A new database is not created with an empty or
+default password. A new `.env` has `WEB_BIND=127.0.0.1`: set it to the address your proxy connects to, or `0.0.0.0`,
+before others use the site. The containers are read-only, keep only the Linux capabilities they need, have memory and
+process limits (`DB_MEM_LIMIT`, `BACKEND_MEM_LIMIT`, `WORKER_MEM_LIMIT`, `WEB_MEM_LIMIT`) and capped logs without
+query strings.
+
 ## Updating
 
 In the clone:
