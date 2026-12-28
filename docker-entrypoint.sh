@@ -70,6 +70,14 @@ MSG
         exec tail -f /dev/null
     fi
 
+    for name in OST_PASSWD OST_DB_PASS; do
+        case "${!name}" in
+            password|'superadmin!')
+                echo "osTicket is not installed: $name in .env is a well known default. Set your own, then run: docker compose up -d"
+                exec tail -f /dev/null ;;
+        esac
+    done
+
     echo "osTicket not installed. Preparing for automatic installation..."
     [ -f /var/www/html/setup/install.php ] || cp -a /opt/osticket-setup/. /var/www/html/setup/
     

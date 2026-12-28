@@ -9,6 +9,8 @@ services:
     image: mysql:8.4
     container_name: osticket-db
     restart: always
+    # refuses to create a new database with a default password, then runs the image's own start script
+    entrypoint: ["bash", "/usr/local/bin/check-new-db.sh"]
     command: --mysql-native-password=ON
     security_opt:
       - no-new-privileges:true
@@ -36,6 +38,7 @@ services:
       - MYSQL_PASSWORD=${MYSQL_PASSWORD:-}
     volumes:
       - db_data:/var/lib/mysql
+      - ./docker/check-new-db.sh:/usr/local/bin/check-new-db.sh:ro
     healthcheck:
       test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
       interval: 5s

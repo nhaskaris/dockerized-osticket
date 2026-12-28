@@ -10,6 +10,13 @@ dockerized-osticket
 ### Docker Installation
 
 - **Prerequisites:** Docker and Docker Compose (v2) installed.
+- **Set the passwords** (new installs only). This copies the template and fills in random ones, then shows the
+  administrator's sign-in. A new install does not start with empty or default passwords.
+
+```bash
+cp .env.template .env && chmod 600 .env && db=$(openssl rand -hex 16) && sed -i.bak -e "s/^OST_DB_PASS=$/OST_DB_PASS=$db/" -e "s/^MYSQL_PASSWORD=$/MYSQL_PASSWORD=$db/" -e "s/^MYSQL_ROOT_PASSWORD=$/MYSQL_ROOT_PASSWORD=$(openssl rand -hex 16)/" -e "s/^OST_PASSWD=$/OST_PASSWD=$(openssl rand -hex 12)/" .env && rm .env.bak && grep -E '^OST_(USERNAME|PASSWD)=' .env
+```
+
 - **Build & run:**
 
 ```bash
@@ -77,7 +84,7 @@ names the settings it gets. If you added your own variables to `.env` for the we
 - Behind a reverse proxy, set `TRUSTED_PROXIES` in `.env` to the address it connects from (IP or CIDR, comma
   separated), then `docker compose up -d`. The proxy must set `X-Forwarded-For` and replace `X-Forwarded-Proto`.
   Removing the setting later does not clear it from `ost-config.php`.
-- After the first install, delete `OST_PASSWD` and `OST_PASSWD2` from `.env`: only the installer needs them.
+- After the first install, delete `OST_PASSWD` from `.env`: only the installer needs them.
 
 **HTTPS between the reverse proxy and this server** (optional, TLS 1.3). Put the certificate and key in `certs/`; for a
 self-signed one, with your site's name:
