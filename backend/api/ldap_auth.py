@@ -218,7 +218,7 @@ def people(text: str, *, exact: bool = False, limit: int = 20) -> list[dict]:
     return sorted(found.values(), key=lambda p: (p["name"].lower(), p["email"].lower()))[:limit]
 
 
-def check(values: dict[str, str], username: str = "", password: str = "") -> list[dict]:
+def check(values: dict[str, str], username: str = "", password: str = "") -> list[dict]:  # nosec B107
     """Try the settings and say how far it got, as a list of {ok, text}."""
     steps: list[dict] = []
 

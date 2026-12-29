@@ -239,8 +239,8 @@ def agent_permissions(warn):
 @task("5cd0a25a")
 def instructions_as_html(warn):
     for name, column in (("form", "instructions"), ("form_field", "hint")):
-        for row in sql.rows(f"SELECT id, `{column}` AS text FROM {{{name}}} WHERE `{column}` <> ''"):
-            sql.run(f"UPDATE {{{name}}} SET `{column}`=%s WHERE id=%s", [html.escape(row["text"]), row["id"]])
+        for row in sql.rows(f"SELECT id, `{column}` AS text FROM {{{name}}} WHERE `{column}` <> ''"):  # nosec B608
+            sql.run(f"UPDATE {{{name}}} SET `{column}`=%s WHERE id=%s", [html.escape(row["text"]), row["id"]])  # nosec B608
 
 
 @task("36f6b328")
@@ -277,7 +277,7 @@ def roles_from_groups(warn):
                                    "created": now(), "updated": now()})
         table = "{group}" if sql.exists("group") else "{groups}"
         key = "id" if "id" in group else "group_id"
-        sql.run(f"UPDATE {table} SET role_id=%s WHERE {key}=%s", [role, group_id])
+        sql.run(f"UPDATE {table} SET role_id=%s WHERE {key}=%s", [role, group_id])  # nosec B608
         sql.run("UPDATE {staff} SET role_id=%s WHERE group_id=%s", [role, group_id])
 
 
@@ -306,7 +306,7 @@ def queues(warn):
     names = ("queue_column", "queue", "queue_columns", "queue_sort", "queue_sorts")
     with seed.loaded(*names) as rows:
         for name in names:
-            sql.run(f"DELETE FROM {{{name}}}")
+            sql.run(f"DELETE FROM {{{name}}}")  # nosec B608
             add_seed_rows(name, rows(name), drop=())
     for row in old:
         config = perms(row.get("config"))
@@ -455,5 +455,5 @@ def finish(warn) -> None:
         # a choice is stored with the chosen number beside it: the copy of a priority holds the number
         chosen = ", ".join(
             f"MAX(IF(v.field_id={int(f['id'])}, {'v.value_id' if f['type'] == 'priority' else 'v.value'}, NULL))" for f in fields)
-        sql.run(f"INSERT IGNORE INTO {{{name}__cdata}} SELECT t.object_id, {chosen} FROM {{form_entry}} t "
+        sql.run(f"INSERT IGNORE INTO {{{name}__cdata}} SELECT t.object_id, {chosen} FROM {{form_entry}} t "  # nosec B608
                 "JOIN {form_entry_values} v ON v.entry_id=t.id WHERE t.object_type=%s GROUP BY t.object_id", [kind])

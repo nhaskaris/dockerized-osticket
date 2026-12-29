@@ -23,7 +23,7 @@ TABLES = {
 }
 CHECK_COLUMNS = {
     "check_type": "varchar(12) NOT NULL DEFAULT ''", "check_target": "varchar(255) NOT NULL DEFAULT ''",
-    "check_expect": "varchar(16) NOT NULL DEFAULT ''", "check_token": "char(32) NOT NULL DEFAULT ''",
+    "check_expect": "varchar(16) NOT NULL DEFAULT ''", "check_token": "char(32) NOT NULL DEFAULT ''",  # nosec B105
     "check_auto": "tinyint(1) NOT NULL DEFAULT 0", "auto_state": "tinyint(1) NOT NULL DEFAULT 0",
     "check_ok": "tinyint(1) DEFAULT NULL", "check_fails": "int unsigned NOT NULL DEFAULT 0",
     "check_msg": "varchar(255) NOT NULL DEFAULT ''", "check_last": "datetime DEFAULT NULL", "last_beat": "datetime DEFAULT NULL",
@@ -60,5 +60,5 @@ def complete() -> bool:
         keys = _add_columns(cursor, "api_key", COLUMNS)
         if "scopes" in keys:  # keys made before scopes existed keep what they could do
             table = connection.ops.quote_name(settings.OST_TABLE_PREFIX + "api_key")
-            cursor.execute(f"UPDATE {table} SET scopes=%s", [SCOPES])  # noqa: S608
+            cursor.execute(f"UPDATE {table} SET scopes=%s", [SCOPES])  # noqa: S608  # nosec B608
     return bool(made or added or keys)

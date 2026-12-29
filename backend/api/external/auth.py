@@ -42,7 +42,7 @@ def _matches(rule: str, ip: str) -> bool:
 
 def allows_address(key: ApiKey, ip: str) -> bool:
     rules = [key.ipaddr, *(key.extra_ips or "").split()]
-    return not key.ipaddr or key.ipaddr == "0.0.0.0" or any(_matches(rule.strip(","), ip) for rule in rules)  # noqa: S104 - means any address
+    return not key.ipaddr or key.ipaddr == "0.0.0.0" or any(_matches(rule.strip(","), ip) for rule in rules)  # noqa: S104 - means any address  # nosec B104
 
 
 def find(sent: str) -> ApiKey | None:

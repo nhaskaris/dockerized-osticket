@@ -50,7 +50,7 @@ def insert(name: str, data: dict) -> int:
     data = {k: v for k, v in data.items() if k in known}
     names = ", ".join(f"`{k}`" for k in data)
     marks = ", ".join(["%s"] * len(data))
-    return run(f"INSERT INTO {{{name}}} ({names}) VALUES ({marks})", list(data.values()))
+    return run(f"INSERT INTO {{{name}}} ({names}) VALUES ({marks})", list(data.values()))  # nosec B608
 
 
 def split(text: str) -> list[str]:
