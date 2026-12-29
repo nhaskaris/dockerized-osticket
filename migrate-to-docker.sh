@@ -121,14 +121,23 @@ old_db_setup() {   # sets DB_NAME DB_PREFIX and OLD_DEFAULTS
 old_sql() { "$MYSQL_BIN" --defaults-extra-file="$OLD_DEFAULTS" -N -B "$DB_NAME" -e "$1" 2>/dev/null; }
 trap '[ -n "$OLD_DEFAULTS" ] && rm -f "$OLD_DEFAULTS"' EXIT
 
+# The old site keeps working, so the copy is compared with its row counts from just before and just after the dump.
+COUNTED="ticket thread thread_entry user staff organization file attachment task config"
+count_rows() {   # FILE: one "table rows" line per table
+    local t; : > "$1"
+    for t in $COUNTED; do echo "$t $(old_sql "SELECT COUNT(*) FROM ${DB_PREFIX}$t")" >> "$1"; done
+}
+
 dump_old_db() {   # DEST.gz
     local out="${1%.gz}" okd=1 extra
+    count_rows "$1.before"
     for extra in "--no-tablespaces" ""; do
         if "$DUMP_BIN" --defaults-extra-file="$OLD_DEFAULTS" --single-transaction --routines --triggers $extra "$DB_NAME" > "$out" 2>"$out.err"; then okd=0; break; fi
     done
     if [ $okd -ne 0 ] || ! tail -c 300 "$out" | grep -q "Dump completed"; then
         bad "Database dump failed:"; sed 's/^/      /' "$out.err" | head -5; rm -f "$out" "$out.err"; return 1
     fi
+    count_rows "$1.after"
     rm -f "$out.err"; gzip -f "$out"; chmod 600 "$1"
     gzip -t "$1" || { bad "The dump is not a valid gzip file"; return 1; }
     if zcat "$1" | grep -i 'utf8mb4_uca1400\|utf8mb3_uca1400' >/dev/null; then
@@ -415,12 +424,15 @@ copy_files() {   # attachments, uploaded images and language packs
 }
 
 # the old site's counts are compared before the copy is upgraded and used
-verify_data() {
+verify_data() {   # DUMP.gz
     head1 "Verification: data (old site compared with the Docker copy)"
-    local t o n before=$PROBLEMS
-    for t in ticket thread thread_entry user staff organization file attachment task config; do
-        o=$(old_sql "SELECT COUNT(*) FROM ${DB_PREFIX}$t"); n=$(new_sql "SELECT COUNT(*) FROM ${DB_PREFIX}$t")
-        if [ -n "$o" ] && [ "$o" = "$n" ]; then ok "$t: $o rows in both"; else bad "$t: old $o, new ${n:-?}"; fi
+    local t a b n before=$PROBLEMS
+    for t in $COUNTED; do
+        a=$(awk -v t="$t" '$1==t{print $2}' "$1.before"); b=$(awk -v t="$t" '$1==t{print $2}' "$1.after")
+        n=$(new_sql "SELECT COUNT(*) FROM ${DB_PREFIX}$t")
+        if [ -z "$a" ] || [ -z "$b" ] || [ -z "$n" ]; then bad "$t: old ${a:-?}, new ${n:-?}"
+        elif [ "$n" -ge "$((a < b ? a : b))" ] && [ "$n" -le "$((a > b ? a : b))" ]; then ok "$t: $n rows in both"
+        else bad "$t: old $a, new $n"; fi
     done
     if [ -n "$ATTACH_SRC" ]; then
         o="$(find "$ATTACH_SRC" -type f | wc -l | tr -d ' ') files, $(find "$ATTACH_SRC" -type f -exec cat {} + 2>/dev/null | wc -c | tr -d ' ') bytes"
@@ -463,7 +475,7 @@ verify_site() {
 load_copy() {   # DUMP.gz
     PROBLEMS=0
     import_db "$1" && write_config && copy_files || return 1
-    verify_data || return 1
+    verify_data "$1" || return 1
     upgrade_copy && start_web || return 1
     verify_site
 }
@@ -716,6 +728,7 @@ do_rollback() {
     dc up -d backend web >/dev/null 2>&1
     state_set CUTOVER ""
     WEB_ROOT=$(state_get WEB_ROOT); old_db_setup >/dev/null 2>&1 && serves_site "$port" && ok "The old site answers on port $port again" || warn "Check that $unit is running and the old site answers on port $port."
+    [ -z "$(state_get PREV_ISONLINE)" ] || warn "The old site is still offline for end users (from --final-sync). Put it back online: $0 --unfreeze"
     ok "The Docker copy is back on 127.0.0.1:$old with mail off. Remove it with $0 --cleanup if you no longer need it."
 }
 
