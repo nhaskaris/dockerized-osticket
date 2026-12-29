@@ -461,7 +461,7 @@ fieldset.multi legend { font-size: 13px; color: var(--muted); padding: 0; margin
 .dash-seg { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 6px; overflow: hidden; }
 .dash-seg button { background: var(--card); color: var(--text); border: 0; padding: 5px 12px; cursor: pointer; font: inherit; }
 .dash-seg button.on { background: var(--primary-solid); color: #fff; }
-.dash-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 12px; margin-bottom: 12px; align-items: start; }
+.dash-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 12px; margin-bottom: 12px; align-items: start; }
 /* a long list (many agents) scrolls inside its card instead of stretching its neighbours */
 .dash-scroll { max-height: 320px; overflow: auto; padding-right: 6px; }
 .dash-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 12px; box-shadow: var(--shadow); }
@@ -736,3 +736,15 @@ html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-mo
 .kbcrumbs { margin: 0 0 6px; font-size: 13px; color: var(--muted); }
 .kbcrumbs i { font-style: normal; }
 @container (max-width: 980px) { .kbmain { grid-template-columns: 1fr; } .kbside { position: static; } }
+
+/* task window controls */
+.taskview select, .taskcomposer textarea { font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--border-strong); border-radius: 6px; padding: 7px 10px; }
+.taskview .send { border: 0; border-radius: 6px; padding: 8px 18px; background: var(--primary-solid); color: #fff; font-weight: 600; cursor: pointer; }
+.taskview .send:disabled { opacity: .5; cursor: default; }
+
+/* phones: a wide list scrolls inside its own box instead of widening the page */
+@media (max-width: 700px) {
+  .users { min-width: 0; max-width: 100%; }
+  .users .utable { display: block; overflow-x: auto; }
+  .usershead, .usershead .headact { flex-wrap: wrap; }
+}
