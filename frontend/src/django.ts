@@ -1,5 +1,4 @@
 import type { ChallengeInfo } from './Challenge'
-import { send } from './send'
 // The calls to the backend (/api/v1).
 export class AuthError extends Error {}
 
@@ -18,7 +17,7 @@ async function raw(method: string, path: string, body?: unknown, extra: Record<s
   if (body instanceof FormData) payload = body
   else if (body !== undefined) { headers['Content-Type'] = 'application/json'; payload = JSON.stringify(body) }
   if (method !== 'GET') headers['X-CSRFToken'] = decodeURIComponent(cookie('csrftoken'))
-  return send(BASE + path, { method, credentials: 'same-origin', headers, body: payload, cache: 'no-store' })
+  return fetch(BASE + path, { method, credentials: 'same-origin', headers, body: payload, cache: 'no-store' })
 }
 
 async function problem(res: Response): Promise<Error> {
@@ -118,7 +117,7 @@ export function enter(url: string): void {
 export async function signOut(): Promise<void> {
   session = null
   try { // keepalive: the page is leaving
-    await send(BASE + '/auth/sessions/current', { method: 'DELETE', credentials: 'same-origin', keepalive: true, headers: { 'X-CSRFToken': decodeURIComponent(cookie('csrftoken')) } })
+    await fetch(BASE + '/auth/sessions/current', { method: 'DELETE', credentials: 'same-origin', keepalive: true, headers: { 'X-CSRFToken': decodeURIComponent(cookie('csrftoken')) } })
   } catch { /* the session runs out by itself */ }
   enter('/scp/app/#/login')
 }

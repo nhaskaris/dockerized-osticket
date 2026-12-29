@@ -1,6 +1,5 @@
 // The support portal's routes on /api/v1/portal, answering in the shapes the portal screens read.
 import { t } from './i18n'
-import { send } from './send'
 import { setFormats, written } from './when'
 import { ApiError, url, type FormField, type Group, type Session } from './capi'
 
@@ -15,7 +14,7 @@ const cookie = (name: string) => decodeURIComponent(document.cookie.split('; ').
 
 export async function call(method: string, path: string, body?: unknown): Promise<Any> {
   const form = body instanceof FormData
-  const res = await send(BASE + path, {
+  const res = await fetch(BASE + path, {
     method, credentials: 'same-origin', cache: 'no-store',
     headers: { Accept: 'application/json', ...(body !== undefined && !form ? { 'Content-Type': 'application/json' } : {}), ...(method === 'GET' ? {} : { 'X-CSRFToken': cookie('csrftoken') }) },
     body: body === undefined ? undefined : form ? body : JSON.stringify(body),
