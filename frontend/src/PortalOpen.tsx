@@ -159,10 +159,12 @@ export function OpenTicket() {
           </div>
         </div>
         {!sess.user && check.widget}
-        <div className="form-actions" style={{ marginTop: 20 }}>
-          <button type="submit" className="btn-primary" disabled={busy || !topic}>{t('Create Ticket')}</button>{' '}
-          <button type="reset" className="btn-secondary" onClick={() => { setHtml(''); setFiles([]); setTopic(0); setPath([]); setSearch(''); setErrors({}); setMessage('') }}>{t('Reset')}</button>
-        </div>
+        {busy ? <div className="sendbar" role="progressbar" aria-label={t('Working…')} /> : (
+          <div className="form-actions" style={{ marginTop: 20 }}>
+            <button type="submit" className="btn-primary" disabled={!topic}>{t('Create Ticket')}</button>{' '}
+            <button type="reset" className="btn-secondary" onClick={() => { setHtml(''); setFiles([]); setTopic(0); setPath([]); setSearch(''); setErrors({}); setMessage('') }}>{t('Reset')}</button>
+          </div>
+        )}
       </form>
     </div>
   )
