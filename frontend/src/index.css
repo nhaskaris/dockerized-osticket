@@ -473,6 +473,10 @@ fieldset.multi legend { font-size: 13px; color: var(--muted); padding: 0; margin
 .dash-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 12px; box-shadow: var(--shadow); }
 .dash-grid2 .dash-card { margin-bottom: 0; }
 .dash-card h2 { margin: 0 0 10px; font-size: 15px; }
+.dash-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
+.dash-head h2 { margin: 0; }
+.dash-head a.btn { text-decoration: none; cursor: pointer; }
+.dash-head a.btn:hover { border-color: var(--primary); background: var(--hover); }
 /* dashboard loading skeleton */
 .sk { display: block; border-radius: 6px; background: linear-gradient(90deg, var(--border) 25%, var(--hover) 50%, var(--border) 75%); background-size: 200% 100%; animation: sk-shimmer 1.3s ease-in-out infinite; }
 .sk-line { height: 12px; margin: 10px 0; } .sk-title { height: 14px; margin: 2px 0 14px; } .sk-big { height: 28px; width: 50%; margin: 12px 0; } .sk-chart { height: 180px; }
@@ -499,8 +503,33 @@ fieldset.multi legend { font-size: 13px; color: var(--muted); padding: 0; margin
 .dash-agents th, .dash-agents td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--line); }
 .dash-agents thead th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
 .chart-legend { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
-.linechart { width: 100%; height: auto; } .linechart text { fill: var(--muted); font-size: 11px; stroke: none; }
+.chart-legend .btn { min-height: 34px; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease, background-color .15s ease, opacity .15s ease; }
+.chart-legend .btn:hover { transform: translateY(-2px); border-color: var(--primary); background: var(--hover); box-shadow: 0 4px 10px rgba(15, 23, 42, .16); }
+.chart-legend .btn:active { transform: translateY(0) scale(.96); box-shadow: none; }
+.chart-legend .btn[aria-pressed="false"] { opacity: .55; border-style: dashed; }
+.chart-legend .btn[aria-pressed="false"] .key { background: transparent !important; }
+.chart-legend .btn b { margin-inline-start: 4px; color: var(--muted); font-weight: 600; }
+.chart-bulk { display: inline-flex; gap: 6px; margin-inline-start: auto; }
+.chart-legend .key, .chart-tip .key { display: inline-block; width: 10px; height: 10px; border: 2px solid currentColor; border-radius: 2px; background: currentColor; }
+.chart-legend .key.dashed, .chart-tip .key.dashed { border-style: dashed; background: transparent; }
+.chart-area { position: relative; border-radius: 6px; }
+.chart-area:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.linechart { width: 100%; height: auto; display: block; touch-action: pan-y; cursor: crosshair; } .linechart text { fill: var(--muted); font-size: 11px; stroke: none; }
 .linechart .grid { stroke: var(--line); stroke-width: 1; }
+.linechart .guide { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.linechart .series { stroke-width: 2; transition: opacity .2s ease; }
+.linechart .series.dim { opacity: .15; }
+.linechart .series.focus { stroke-width: 3.5; }
+.linechart .series.off { opacity: 0; }
+.linechart circle { transition: r .12s ease; }
+.chart-tip { position: absolute; top: 6px; z-index: 5; display: grid; gap: 3px; min-width: 130px; margin-left: 12px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--text); box-shadow: 0 8px 24px rgba(15, 23, 42, .2); font-size: 12.5px; pointer-events: none; white-space: nowrap; transition: left .08s ease; }
+.chart-tip.flip { transform: translateX(-100%); margin-left: -12px; }
+.chart-tip > span { display: flex; align-items: center; gap: 6px; }
+.chart-tip b { margin-inline-start: auto; padding-inline-start: 10px; }
+@media (prefers-reduced-motion: reduce) {
+  .chart-legend .btn, .linechart .series, .linechart circle, .chart-tip { transition: none; }
+  .chart-legend .btn:hover, .chart-legend .btn:active { transform: none; }
+}
 
 /* ---- appearance: colour presets, high contrast, reduced motion (set from My Profile) ---- */
 html[data-preset="emerald"] { --primary: #047857; --primary-solid: #047857; --navy-active: #047857; --sel: #ecfdf5; --sel2: #d1fae5; --hover: #f0fdf9; }
