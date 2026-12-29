@@ -1349,6 +1349,8 @@ if ($route === 'manageemailauth' || $route === 'managesaveemailauth') {
         app_json(array('title' => (string) (Email::getSupportedSMTPAuthTypes()[$auth] ?? $auth), 'notice' => (string) ($form->getNotice() ?: ''), 'fields' => array_map(function ($f) { if ($f['k'] === 'passwd') $f['type'] = 'password'; return $f; }, fb_fields($form)), 'values' => fb_values($form), 'csrf' => $ost->getCSRFToken()));
     $errors = array();
     $src = fb_source($form, isset($in['values']) && is_array($in['values']) ? $in['values'] : array());
+    // an empty password box keeps the stored one
+    if (isset($src['passwd']) && $src['passwd'] === '') unset($src['passwd']);
     $_POST = $src;
     $account = Email::lookup((int) mg_s($in, 'id'))->getAuthAccount(mg_s($in, 'type'));
     $form = $account->getAuthConfigForm($auth, $src);

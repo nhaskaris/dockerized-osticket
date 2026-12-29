@@ -658,7 +658,7 @@ class EmailAccount extends VerySimpleModel {
     }
 
     public function getAuthConfigForm($auth, $vars=false) {
-        if (!isset($this->form) || strcmp($auth, $this->getAuthBk())) {
+        if (!isset($this->form) || $vars || strcmp($auth, $this->getAuthBk())) {
             list($type, $provider) = explode(':', $auth);
             switch ($type) {
                 case 'oauth2':
