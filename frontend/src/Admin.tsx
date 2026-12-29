@@ -572,10 +572,19 @@ export function SystemInfo() {
         {block(t('PHP Settings'), data.settings.map(([k, ok, note]) => <tr key={k}><td><code>{k}</code></td><td>{mark(ok)} <span className="muted">{note}</span></td></tr>))}
         {block(t('Database Information and Usage'), data.database.map(([k, v]) => <tr key={k}><td>{k}</td><td>{v}</td></tr>))}
       </table>
-      <h2>{t('Installed Language Packs')}</h2>
-      {data.languages.map((l) => (
-        <div key={l.code} className="dfield"><strong>{l.name}</strong>{l.language && <> — {l.language}</>}
-          <div className="muted"><code>{l.code}</code> — {l.path}{l.version && <><br />{t('Version')}: {l.version}, {t('for version %s', l.forVersion)}<br />{t('Built')}: {l.built}</>}</div></div>))}
+      <h2>{t('Installed Language Packs')} <span className="muted">({data.languages.length})</span></h2>
+      <ul className="langpacks">
+        {data.languages.map((l) => {
+          // "Ελληνικά (Greek)": the own name first, the English one under it
+          const [, own, english] = l.name.match(/^(.*?)\s*\((.*)\)$/) ?? [null, l.name, '']
+          return (
+            <li key={l.code} title={l.path}>
+              <span className="lp-name"><strong>{own}</strong>{english && <span>{english}</span>}</span>
+              <code>{l.code}</code>
+              {l.version && <small>{t('Version')}: {l.version}, {t('for version %s', l.forVersion)} · {t('Built')}: {l.built}</small>}
+            </li>)
+        })}
+      </ul>
     </div>
   )
 }

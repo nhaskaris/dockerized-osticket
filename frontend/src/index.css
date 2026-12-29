@@ -812,3 +812,10 @@ html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-mo
   .dash-kpi, .dash-card, .spark polyline, .hb-fill, .vb-bar, .linechart { animation: none; transition: none; }
   .dash-kpi:hover { transform: none; }
 }
+/* installed language packs: a compact grid instead of one tall column */
+.langpacks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 8px; }
+.langpacks li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); }
+.lp-name { display: grid; min-width: 0; overflow-wrap: anywhere; }
+.lp-name span, .langpacks small { color: var(--muted); font-size: 12.5px; }
+.langpacks code { padding: 2px 7px; border: 1px solid var(--border-strong); border-radius: 6px; color: var(--muted); font-size: 12px; }
+.langpacks small { flex-basis: 100%; }
