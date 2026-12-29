@@ -10,6 +10,8 @@ from .fields import CLIENT_EDIT, CLIENT_REQUIRED, CLIENT_VIEW, ENABLED, EXT_STOR
 from .i18n.current import say
 
 OWN = ("name", "email")
+# not inputs; the last two are left by the PHP captcha plugins (the captcha here is not a form field)
+HIDDEN = ("thread", "file", "turnstile", "recaptcha")
 
 
 def _with_time(field: FormField) -> bool:
@@ -21,7 +23,7 @@ def _with_time(field: FormField) -> bool:
 
 def shown(form_id: int) -> list[FormField]:
     return [f for f in directory.form_fields(form_id)
-            if (f.flags or 0) & ENABLED and f.flags & CLIENT_VIEW and f.type not in ("thread", "file")]
+            if (f.flags or 0) & ENABLED and f.flags & CLIENT_VIEW and f.type not in HIDDEN]
 
 
 def required(field: FormField) -> bool:
