@@ -65,3 +65,16 @@ def staff_session_alive(request) -> bool:
     session["seen"] = int(now)
     session.set_expiry(idle)
     return True
+
+
+class MethodOverrideMiddleware:
+    """PUT, PATCH and DELETE sent as POST, for proxies that refuse them. CSRF is checked as for any of the three."""
+
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        wanted = request.META.get("HTTP_X_HTTP_METHOD_OVERRIDE")
+        if request.method == "POST" and wanted in ("PUT", "PATCH", "DELETE"):
+            request.method = request.META["REQUEST_METHOD"] = wanted
+        return self.get_response(request)
