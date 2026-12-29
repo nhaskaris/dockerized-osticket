@@ -114,22 +114,25 @@ def extra_of(staff: Staff) -> dict:
     return value if isinstance(value, dict) else {}
 
 
-def avatar_source() -> tuple[str, str]:
-    raw = Config.objects.filter(namespace="core", key="agent_avatar").values_list("value", flat=True).first()
+def avatar_source(setting: str = "agent_avatar") -> tuple[str, str]:
+    raw = Config.objects.filter(namespace="core", key=setting).values_list("value", flat=True).first()
     source, _, mode = (raw or "gravatar.mm").partition(".")
     return source, mode
 
 
-def avatar_url(staff: Staff) -> str:
-    source, mode = avatar_source()
-    email = (staff.email or "").lower()
+def picture_url(setting: str, email: str, code: str = "") -> str:
+    source, mode = avatar_source(setting)
+    email = email.lower()
     if source == "gravatar":
         return f"https://www.gravatar.com/avatar/{hashlib.md5(email.encode(), usedforsecurity=False).hexdigest()}?s=80&d={mode}"
     if source == "local":
-        code = extra_of(staff).get("avatar") or email
-        uid = hashlib.md5(str(code).encode(), usedforsecurity=False).hexdigest()
+        uid = hashlib.md5((code or email).encode(), usedforsecurity=False).hexdigest()
         return f"{settings.OST_ROOT_PATH}avatar.php?uid={uid}&mode={mode or 'ateam'}"
     return ""  # another avatar source (a plugin): the classic panel draws it
+
+
+def avatar_url(staff: Staff) -> str:
+    return picture_url("agent_avatar", staff.email or "", str(extra_of(staff).get("avatar") or ""))
 
 
 def system_page_size() -> int:

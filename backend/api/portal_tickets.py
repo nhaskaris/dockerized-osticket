@@ -51,7 +51,9 @@ from .organizations import PRIMARY_CONTACT, SHARE_ALL, SHARE_PRIMARY
 from .portal import PortalView, Visitor, core, require_visitor, switched_on
 from .portal_fields import CLIENT_EDIT, CLIENT_VIEW
 from .problems import Problem
+from .profile import avatar_url, picture_url
 from .queues import keyword_rank
+from .users import email_of
 from .views import attachments_of, show_inline_images
 
 PAGE_SIZE = 25
@@ -221,6 +223,17 @@ def _sections(ticket: Ticket) -> list[dict]:
     return sections
 
 
+def _avatar(entry, name: str) -> str | None:
+    if not switched_on("enable_avatars", "1"):
+        return None
+    if entry.staff_id and entry.staff:
+        # a picture made from the agent's address would name them where names are hidden
+        return (picture_url("agent_avatar", "") if switched_on("hide_staff_name") else avatar_url(entry.staff)) or None
+    if entry.user_id and entry.user:
+        return picture_url("client_avatar", email_of(entry.user)) or None
+    return picture_url("client_avatar", name) or None
+
+
 def _items(who: Visitor, ticket: Ticket) -> list[dict]:
     thread = actions.thread_of(ticket)
     base = f"/api/v1/portal/tickets/{ticket.pk}"
@@ -239,7 +252,7 @@ def _items(who: Visitor, ticket: Ticket) -> list[dict]:
         items.append({
             "kind": "entry", "id": e.pk, "type": {"M": "message", "R": "response", "N": "note"}.get(e.type, e.type),
             "who": name, "mine": e.user_id == who.user.pk, "title": e.title or "", "created": e.created,
-            "edited": bool(e.flags & 0x2), "html": body,
+            "edited": bool(e.flags & 0x2), "html": body, "avatar": _avatar(e, name),
             "files": [{"name": a["name"], "size": a["size"], "url": f"{base}/attachments/{a['id']}"} for a in own if not a["inline"]],
         })
     events = ThreadEvent.objects.filter(thread=thread, event__name__in=EVENTS).select_related("event").order_by("pk")

@@ -83,7 +83,7 @@ document.addEventListener('click', (e) => {
 const ticketPage = (d: Any) => ({
   id: d.id, number: d.number, subject: d.subject, status: d.status, state: d.state, dept: d.department, created: dateTime(d.created),
   name: d.name, email: d.email, phone: d.phone, sections: d.sections,
-  thread: d.thread.map((e: Any) => (e.kind === 'event' ? { ...e, created: dateTime(e.created) } : { ...e, avatar: null, created: dateTime(e.created) })),
+  thread: d.thread.map((e: Any) => (e.kind === 'event' ? { ...e, created: dateTime(e.created) } : { ...e, created: dateTime(e.created) })),
   canReply: d.can_reply, reopens: d.reopens, closedFinal: d.closed_final, mergedInto: d.merged_into, canEdit: d.can_edit,
   pdf: `${BASE}/tickets/${d.id}/print`, richText: d.rich_text, offerAccount: d.offer_account,
   files: { enabled: true, max: d.files.max, types: d.files.types },

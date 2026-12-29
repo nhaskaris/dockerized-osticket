@@ -117,7 +117,7 @@ function ThreadEntry({ e }: { e: Entry }) {
     <div className={`thread-entry ${e.type}${e.avatar ? ' avatar' : ''}`}>
       <div className="thread-meta-column">
         <div className="avatar-stack">
-          {e.avatar ? <img className="avatar" alt="" src={e.avatar} width={64} height={64} /> : <img className="avatar" alt="" src={url('images/avatar-sprite-ateam.png')} width={64} height={64} />}
+          {e.avatar ? <img className="avatar" alt="" src={e.avatar} width={64} height={64} /> : <img className="avatar" alt="" src={url('images/mystery-oscar.png')} width={64} height={64} />}
         </div>
         <div className="meta-stack">
           <div className="name-time"><b>{e.who}</b><div className="thread-time"><time>{e.created}</time></div></div>
