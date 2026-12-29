@@ -19,7 +19,7 @@ from rest_framework.request import Request
 
 from osticket.models import File, IssueSubscriber, Service, Staff, Ticket
 
-from . import files, richtext
+from . import files, issues, richtext
 from .i18n import resolve
 from .portal import core, online, sign_in, sign_out, switched_on, visitor
 from .portal_account import _ticket_token
@@ -178,7 +178,7 @@ def system_status(request):
             {"type": "notice", "text": "You have been unsubscribed."} if ok else
             {"type": "error", "text": "This link is no longer valid. You may already be unsubscribed."})
         return go("status.php")
-    if not switched_on("status_public"):
+    if not issues.is_public():
         return HttpResponseNotFound("Page not found", content_type="text/plain")
     if action == "confirm":
         found = IssueSubscriber.objects.filter(token=token) if valid else IssueSubscriber.objects.none()
