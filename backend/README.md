@@ -80,7 +80,7 @@ Old PHP plugins do not run here (see Plugins). The patches and data steps are PH
   `LegacyForeignKey`, which joins with LEFT JOIN, so `select_related` never drops such rows. Only members of a
   composite primary key (Django forbids `null` there) are plain relations.
 - Dates are read as UTC (`USE_TZ`). On the test install the database and PHP both run in UTC; a site whose
-  database time zone differs would need `TIME_ZONE` set to it. Not yet checked on a real migrated site.
+  database time zone differs would need `TIME_ZONE` set to it. Both real sites' databases run in UTC.
 
 ## The first routes (`api/`)
 
