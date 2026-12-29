@@ -309,6 +309,8 @@ export default function TicketPage({ id, embedded = false }: { id: number; embed
               onPosted={(e) => {
                 setT({ ...tk, thread: [...tk.thread, e] })
                 setOpen({ ...open, [e.id]: true })
+                // a reply can change the status too: reload the ticket, the list and the counts
+                announceChange()
               }}
             />
           </section>
