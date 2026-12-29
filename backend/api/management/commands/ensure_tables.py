@@ -1,7 +1,8 @@
+from django.conf import settings
 from django.core.management.base import BaseCommand
 from django.db import DatabaseError
 
-from api import audit
+from api import audit, install
 from api.external import schema
 
 
@@ -9,6 +10,12 @@ class Command(BaseCommand):
     help = "Create the tables the backend uses and the setup of osTicket does not make (ost_audit), and the columns it adds to others."
 
     def handle(self, *args, **options):
+        try:
+            # tables made in a database that is not installed yet would stop the installer on the next start
+            if f"{settings.OST_TABLE_PREFIX}config" not in install.tables():
+                return
+        except DatabaseError:
+            pass
         try:
             if audit.create_table():
                 self.stdout.write("Created the audit table.")
