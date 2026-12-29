@@ -73,7 +73,7 @@ export default function RichEditor({ initial, onChange, placeholder, disabled, l
   }
 
   const btn = (title: string, content: React.ReactNode, onClick: () => void, cls = '') => (
-    <button type="button" className={cls} title={title} aria-label={title} disabled={disabled || (source && cls !== 'src')}
+    <button type="button" className={cls} title={title} aria-label={title} disabled={disabled || (source && !cls.startsWith('src'))}
       onMouseDown={(e) => e.preventDefault()} onClick={onClick}>{content}</button>
   )
   const pick = (title: string, value: string, items: { label: string; value: string }[], onPick: (v: string) => void) => (
