@@ -137,6 +137,8 @@ function cl_kind($f) {
     if ($f instanceof BooleanField) return 'bool';
     if ($f instanceof ThreadEntryField) return 'message';
     if ($f instanceof FileUploadField) return 'file';
+    // the Turnstile plugin's field: the page draws Cloudflare's widget
+    if ($f instanceof TurnstileField) return 'turnstile';
     if ($f instanceof TextareaField) return 'memo';
     if ($f instanceof DatetimeField) return 'date';
     if ($f instanceof ChoiceField) return 'choice';
@@ -180,7 +182,7 @@ function cl_field($f, $value = null, $error = '') {
         'time' => $time,
         'value' => $value,
         'error' => $error,
-    );
+    ) + ($kind === 'turnstile' ? array('sitekey' => (string) TurnstileField::$cf_site_key) : array());
 }
 
 // the fields of a list of forms a person fills in; the ticket form's built-in fields are drawn by the page itself

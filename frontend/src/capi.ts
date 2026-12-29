@@ -41,9 +41,9 @@ export function post<T>(route: string, data: Record<string, unknown>, files: Fil
 export type Choice = { key: string; name: string }
 export type FormField = {
   id: string; name: string; label: string; hint: string
-  kind: 'text' | 'memo' | 'bool' | 'date' | 'choice' | 'file' | 'message'
+  kind: 'text' | 'memo' | 'bool' | 'date' | 'choice' | 'file' | 'message' | 'turnstile'
   required: boolean; choices: Choice[]; multi: boolean; time: boolean
-  value: string | boolean | string[]; error: string; locked?: boolean
+  value: string | boolean | string[]; error: string; locked?: boolean; sitekey?: string
 }
 export type Group = { title: string; fields: FormField[] }
 export type Session = {

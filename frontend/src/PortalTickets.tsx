@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { t } from './i18n'
 import { ApiError, get, go, post, url, type Group } from './capi'
-import { Attach, Errors, Field, Link, Message, Raw, Spinner, startValues, useNotify, useSession } from './PortalUi'
+import { Attach, Errors, Field, Link, Message, Raw, Spinner, botCheck, resetBotCheck, startValues, useNotify, useSession } from './PortalUi'
 
 // ---- the list of a person's tickets
 type Row = { id: number; number: string; date: string; status: string; state: string; subject: string; dept: string; unread: boolean; collab: boolean }
@@ -262,10 +262,11 @@ export function TicketEdit({ id }: { id: number }) {
   const save = async (e: FormEvent) => {
     e.preventDefault(); setBusy(true); setErrors({}); setMessage('')
     try {
-      await post('ticketedit', { id, fields: vals })
+      await post('ticketedit', { id, fields: vals, ...botCheck(d.groups.flatMap((g) => g.fields), vals) })
       notify('ok', t('Ticket updated'))
       go(url(`tickets.php?id=${id}`))
     } catch (x) {
+      resetBotCheck()
       if (x instanceof ApiError) { setErrors(x.errors); setMessage(x.message) } else setMessage(t('Something went wrong'))
     } finally { setBusy(false) }
   }

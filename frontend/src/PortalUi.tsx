@@ -62,6 +62,39 @@ export function Errors({ errors, message }: { errors?: Record<string, string>; m
 }
 
 // ---- one form field of a ticket, user or profile form
+type TurnstileApi = { render: (el: HTMLElement, o: Record<string, unknown>) => string; remove: (id: string) => void; reset: () => void }
+const turnstileApi = () => (window as unknown as { turnstile?: TurnstileApi }).turnstile
+
+function Turnstile({ sitekey, onToken }: { sitekey: string; onToken: (t: string) => void }) {
+  const box = useRef<HTMLDivElement>(null)
+  const token = useRef(onToken)
+  token.current = onToken
+  useEffect(() => {
+    let id = '', timer = 0
+    if (!document.querySelector('script[src*="/turnstile/v0/api.js"]')) {
+      const s = document.createElement('script')
+      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
+      s.async = true
+      document.head.appendChild(s)
+    }
+    const draw = () => {
+      const api = turnstileApi()
+      if (!api || !box.current) { timer = window.setTimeout(draw, 100); return }
+      id = api.render(box.current, { sitekey, callback: (v: string) => token.current(v), 'expired-callback': () => token.current('') })
+    }
+    draw()
+    return () => { clearTimeout(timer); if (id) turnstileApi()?.remove(id) }
+  }, [sitekey])
+  return <div ref={box} />
+}
+
+// what a Turnstile field adds to a request; a token works once, so reset after a refusal
+export function botCheck(fields: FormField[], vals: Record<string, unknown>): Record<string, string> {
+  const f = fields.find((x) => x.kind === 'turnstile')
+  return f ? { 'cf-turnstile-response': String(vals[f.id] ?? '') } : {}
+}
+export const resetBotCheck = () => turnstileApi()?.reset()
+
 const toLocal = (v: string) => v.replace(' ', 'T')
 const fromLocal = (v: string) => v.replace('T', ' ')
 
@@ -69,7 +102,9 @@ export function Field({ f, value, onChange, error }: { f: FormField; value: stri
   const id = `f${f.id}`
   const err = error || f.error
   let input: ReactNode
-  if (f.kind === 'bool')
+  if (f.kind === 'turnstile')
+    input = <Turnstile sitekey={f.sitekey ?? ''} onToken={onChange} />
+  else if (f.kind === 'bool')
     input = <label className="checkline"><input type="checkbox" id={id} checked={!!value} onChange={(e) => onChange(e.target.checked)} /> {f.label}</label>
   else if (f.kind === 'memo')
     input = <textarea id={id} className="form-control" rows={5} value={String(value ?? '')} onChange={(e) => onChange(e.target.value)} />

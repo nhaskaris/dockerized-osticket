@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { t } from './i18n'
 import { ApiError, get, go, post, url, setCsrf, here, type FormField, type Group } from './capi'
 import { Html } from './Html'
-import { Errors, Field, Link, Raw, Spinner, startValues, useNotify, useSession } from './PortalUi'
+import { Errors, Field, Link, Raw, Spinner, botCheck, resetBotCheck, startValues, useNotify, useSession } from './PortalUi'
 
 // the extra inputs a bot check adds to a form (its answer), sent along with the typed ones
 const extras = (form: HTMLFormElement | null, skip: string[]) => {
@@ -164,11 +164,12 @@ export function Register() {
   const submit = async (e: FormEvent) => {
     e.preventDefault(); setBusy(true); setErrors({}); setMessage('')
     try {
-      const body = { do: d.import ? 'import' : 'create', import_token: d.import?.token, timezone: zone, fields: { ...vals, ...Object.fromEntries(d.fields.filter((f) => ['email', 'name', 'phone'].includes(f.name)).map((f) => [f.name, vals[f.id]])) } }
+      const body = { do: d.import ? 'import' : 'create', import_token: d.import?.token, timezone: zone, fields: { ...vals, ...Object.fromEntries(d.fields.filter((f) => ['email', 'name', 'phone'].includes(f.name)).map((f) => [f.name, vals[f.id]])) }, ...botCheck(d.fields, vals) }
       const r = await post<{ ok?: boolean; redirect?: string; title: string; html: string }>('register', body)
       if (r.redirect) { location.href = r.redirect; return }
       setDone({ title: r.title, html: r.html })
     } catch (x) {
+      resetBotCheck()
       if (x instanceof ApiError) { setErrors(x.errors); setMessage(x.message) } else setMessage(t('Something went wrong'))
     } finally { setBusy(false) }
   }
@@ -228,10 +229,11 @@ export function Profile({ forced }: { forced?: boolean }) {
     e.preventDefault(); setBusy(true); setErrors({}); setMessage('')
     try {
       const named = Object.fromEntries(d.groups.flatMap((g) => g.fields).filter((f) => ['email', 'name', 'phone'].includes(f.name)).map((f) => [f.name, vals[f.id]]))
-      await post('profile', { fields: { ...vals, ...named }, timezone: zone, lang, ...pw })
+      await post('profile', { fields: { ...vals, ...named }, timezone: zone, lang, ...pw, ...botCheck(d.groups.flatMap((g) => g.fields), vals) })
       notify('ok', t('Profile updated'))
       location.href = url('tickets.php')
     } catch (x) {
+      resetBotCheck()
       if (x instanceof ApiError) { setErrors(x.errors); setMessage(x.message) } else setMessage(t('Something went wrong'))
     } finally { setBusy(false) }
   }

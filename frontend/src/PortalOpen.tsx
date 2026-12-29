@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { t } from './i18n'
 import { ApiError, get, go, post, url, type FormField, type Group } from './capi'
-import { Attach, Errors, Field, Message, Raw, Spinner, startValues, useNotify, useSession } from './PortalUi'
+import { Attach, Errors, Field, Message, Raw, Spinner, botCheck, resetBotCheck, startValues, useNotify, useSession } from './PortalUi'
 
 type Info = {
   topics: { id: number; name: string }[]; need: null | 'login' | 'lookup'; contact: FormField[]; captcha: boolean; richText: boolean
@@ -77,7 +77,7 @@ export function OpenTicket() {
     for (const f of [...info.contact, ...(form?.subject ? [form.subject] : [])])
       if (['email', 'name', 'phone', 'subject'].includes(f.name)) fields[f.name] = String(vals[f.id] ?? '')
     try {
-      const r = await post<{ id: number; signedIn: boolean; thanks?: string }>('open', { topicId: topic, fields, [info.richText ? 'html' : 'text']: html, captcha }, files)
+      const r = await post<{ id: number; signedIn: boolean; thanks?: string }>('open', { topicId: topic, fields, [info.richText ? 'html' : 'text']: html, captcha, ...botCheck([...info.contact, ...(form?.groups.flatMap((g) => g.fields) ?? [])], vals) }, files)
       if (r.signedIn) { go(url(`tickets.php?id=${r.id}`)); return }
       setDone(r.thanks ?? '')
       window.scrollTo(0, 0)
@@ -86,6 +86,7 @@ export function OpenTicket() {
         // errors come keyed by field id or name: show them at the fields
         setErrors(x.errors); setMessage(x.message)
         setCaptchaN(captchaN + 1)
+        resetBotCheck()
       } else setMessage(t('Something went wrong'))
     } finally { setBusy(false) }
   }
