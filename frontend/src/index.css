@@ -450,10 +450,10 @@ fieldset.multi legend { font-size: 13px; color: var(--muted); padding: 0; margin
 .taskcomposer .row, .taskview .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 
 /* ---- dashboard ---- */
-.dash { max-width: 1200px; }
+.dash { max-width: 1200px; container: dash / inline-size; }
 .dash-form { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 16px; }
 .dash-form input, .dash-form select { padding: 6px 8px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--card); color: var(--text); font: inherit; }
-.dash-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.dash-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
 .dash-kpi { --kpi: #3b62d6; background: var(--card); border: 1px solid var(--border); border-inline-start: 4px solid var(--kpi); border-radius: var(--radius); padding: 12px 14px; box-shadow: var(--shadow); }
 .dash-kpi.kpi-green { --kpi: #16a34a; } .dash-kpi.kpi-red { --kpi: #dc2626; } .dash-kpi.kpi-amber { --kpi: #d97706; }
 .kpi-label { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
@@ -467,11 +467,15 @@ fieldset.multi legend { font-size: 13px; color: var(--muted); padding: 0; margin
 .dash-seg { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 6px; overflow: hidden; }
 .dash-seg button { background: var(--card); color: var(--text); border: 0; padding: 5px 12px; cursor: pointer; font: inherit; }
 .dash-seg button.on { background: var(--primary-solid); color: #fff; }
-.dash-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 12px; margin-bottom: 12px; align-items: start; }
+.dash-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
+@container dash (max-width: 880px) { .dash-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container dash (max-width: 700px) { .dash-grid2 { grid-template-columns: minmax(0, 1fr); } }
+@container dash (max-width: 420px) { .dash-kpis { grid-template-columns: minmax(0, 1fr); } }
 /* a long list (many agents) scrolls inside its card instead of stretching its neighbours */
 .dash-scroll { max-height: 320px; overflow: auto; padding-inline-end: 6px; }
 .dash-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 12px; box-shadow: var(--shadow); }
-.dash-grid2 .dash-card { margin-bottom: 0; }
+.dash-grid2 .dash-card { margin-bottom: 0; display: flex; flex-direction: column; }
+.dash-grid2 .dash-card .vbars { flex: 1; min-height: 140px; }
 .dash-card h2 { margin: 0 0 10px; font-size: 15px; }
 .dash-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
 .dash-head h2 { margin: 0; }
@@ -885,4 +889,29 @@ html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-mo
   .users { min-width: 0; max-width: 100%; }
   .users .utable { display: block; overflow-x: auto; }
   .usershead, .usershead .headact { flex-wrap: wrap; }
+}
+/* dashboard motion: cards rise in, bars grow and the small lines draw themselves */
+.dash-kpi, .dash-card { animation: dash-rise .35s ease-out backwards; }
+.dash-kpi:nth-child(2), .dash-grid2 .dash-card:nth-child(2) { animation-delay: .05s; }
+.dash-kpi:nth-child(3), .dash-grid2 .dash-card:nth-child(3) { animation-delay: .1s; }
+.dash-kpi:nth-child(4), .dash-grid2 .dash-card:nth-child(4) { animation-delay: .15s; }
+.dash-kpi { transition: transform .15s ease, box-shadow .15s ease; }
+.dash-kpi:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(15, 23, 42, .14); }
+.spark polyline { stroke-dasharray: 1; animation: dash-draw .9s ease-out .15s backwards; }
+.hb-fill { transform-origin: left; transition: width .4s ease, filter .15s ease; animation: dash-grow-x .6s cubic-bezier(.2, .7, .3, 1) .15s backwards; }
+[dir='rtl'] .hb-fill { transform-origin: right; }
+.hbar { margin: 2px -6px; padding: 4px 6px; border-radius: 6px; transition: background-color .15s ease; }
+.hbar:hover { background: var(--hover); } .hbar:hover .hb-fill { filter: brightness(1.15); }
+.vb-bar { transform-origin: bottom; transition: height .4s ease, filter .15s ease; animation: dash-grow-y .6s cubic-bezier(.2, .7, .3, 1) .15s backwards; }
+.vb { border-radius: 6px; transition: background-color .15s ease; }
+.vb:hover { background: var(--hover); } .vb:hover .vb-bar { filter: brightness(1.15); }
+.linechart { animation: dash-fade .6s ease-out .15s backwards; }
+@keyframes dash-rise { from { opacity: 0; transform: translateY(8px); } }
+@keyframes dash-draw { from { stroke-dashoffset: 1; } }
+@keyframes dash-grow-x { from { transform: scaleX(0); } }
+@keyframes dash-grow-y { from { transform: scaleY(0); } }
+@keyframes dash-fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .dash-kpi, .dash-card, .spark polyline, .hb-fill, .vb-bar, .linechart { animation: none; transition: none; }
+  .dash-kpi:hover { transform: none; }
 }
