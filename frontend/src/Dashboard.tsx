@@ -15,7 +15,7 @@ function Spark({ values }: { values: number[] }) {
   if (n < 2) return <svg className="spark" viewBox={`0 0 ${w} ${h}`} aria-hidden="true"><line x1="0" y1={h - 2} x2={w} y2={h - 2} /></svg>
   const max = Math.max(1, ...values)
   const pts = values.map((v, i) => `${(i * (w - 2)) / (n - 1) + 1},${h - 3 - (v / max) * (h - 8)}`).join(' ')
-  return <svg className="spark" viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" aria-hidden="true"><polyline points={pts} /></svg>
+  return <svg className="spark" viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" aria-hidden="true"><polyline points={pts} pathLength="1" /></svg>
 }
 
 // change against the previous period; lowerBetter flips good and bad
@@ -32,7 +32,7 @@ function Bars({ rows, empty }: { rows: { name: string; n: number; cls: string; n
   const max = Math.max(1, ...rows.map((r) => r.n + (r.n2 ?? 0)))
   if (!rows.length) return <p className="dash-sub">{empty}</p>
   return <>{rows.map((r, i) => (
-    <div className="hbar" key={i}><span className="hb-name">{r.name}</span>
+    <div className="hbar" key={i} title={r.n2 === undefined ? `${r.name}: ${r.n}` : `${r.name}: ${r.n} + ${r.n2}`}><span className="hb-name">{r.name}</span>
       <span className="hb-track"><span className={'hb-fill ' + r.cls} style={{ width: `${Math.round((100 * r.n) / max)}%` }} />{r.n2 !== undefined && <span className="hb-fill st-closed" style={{ width: `${Math.round((100 * r.n2) / max)}%` }} />}</span>
       <span className="hb-val">{r.n + (r.n2 ?? 0)}</span></div>
   ))}</>
@@ -187,9 +187,10 @@ export function Dashboard() {
           </div>
           <div className="dash-grid2">
             <div className="dash-card"><h2>{t('Tickets by status')}</h2><Bars empty={t('No tickets yet.')} rows={d.statuses.map((s) => ({ name: s.name, n: s.n, cls: 'st-' + s.state }))} /></div>
+            <div className="dash-card"><h2>{t('Tickets by channel')}</h2><Bars empty={t('No tickets created in the last %d days.', d.range)} rows={d.sources.map((s) => ({ name: s.name, n: s.n, cls: 'st-open' }))} /></div>
             <div className="dash-card"><h2>{t('SLA breaches by weekday')}</h2>
               <div className="vbars" role="img" aria-label={d.weekday.map(([n, v]) => `${n} ${v}`).join(', ')}>
-                {d.weekday.map(([n, v]) => { const mx = Math.max(1, ...d.weekday.map((w) => w[1])); return <div className="vb" key={n}><span className="vb-val">{v}</span><span className="vb-bar" style={{ height: v ? `${Math.max(4, Math.round((70 * v) / mx))}%` : 0 }} /><span className="vb-lbl">{n}</span></div> })}
+                {d.weekday.map(([n, v]) => { const mx = Math.max(1, ...d.weekday.map((w) => w[1])); return <div className="vb" key={n} title={`${n}: ${v}`}><span className="vb-val">{v}</span><span className="vb-bar" style={{ height: v ? `${Math.max(4, Math.round((70 * v) / mx))}%` : 0 }} /><span className="vb-lbl">{n}</span></div> })}
               </div>
               <p className="dash-sub">{t('Overdue events in the last %d days.', d.range)}</p>
             </div>
@@ -197,7 +198,6 @@ export function Dashboard() {
               <div className="dash-scroll"><Bars empty="" rows={d.agents.map((a) => ({ name: a.name, n: a.open, n2: a.closed, cls: 'st-open' }))} /></div>
               <p className="dash-sub"><span className="key st-open" /> {t('Open now')} &nbsp; <span className="key st-closed" /> {t('Closed in last %d days', d.range)}</p>
             </div>
-            <div className="dash-card"><h2>{t('Tickets by channel')}</h2><Bars empty={t('No tickets created in the last %d days.', d.range)} rows={d.sources.map((s) => ({ name: s.name, n: s.n, cls: 'st-open' }))} /></div>
           </div>
           <div className="dash-card"><h2>{t('Agent performance')}</h2>
             <div className="dash-tablewrap"><table className="dash-agents">
