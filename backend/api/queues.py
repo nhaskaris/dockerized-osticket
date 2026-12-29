@@ -134,7 +134,8 @@ def _own_criteria(queue: Queue) -> list:
         data = json.loads(queue.config) if queue.config else {}
     except ValueError:
         raise Unsupported("unreadable configuration") from None
-    items = data.get("criteria", []) if isinstance(data, dict) else []
+    # the built-in queues store the bare list
+    items = data.get("criteria", []) if isinstance(data, dict) else data
     if not isinstance(items, list):
         raise Unsupported("unreadable configuration")
     return items

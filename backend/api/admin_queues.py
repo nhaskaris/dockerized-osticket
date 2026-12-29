@@ -274,7 +274,8 @@ def data_sources() -> dict[str, str]:
 
 
 def stored(queue: Queue | None) -> dict:
-    data = load(queue.config if queue else None, {})
+    config = queue.config if queue else None
+    data = load(config, {}) or {"criteria": load(config, [])}  # the built-in queues store the bare list
     return {"criteria": [c for c in data.get("criteria", []) if isinstance(c, list) and len(c) == 3],
             "conditions": [c for c in data.get("conditions", []) if isinstance(c, dict)
                            and isinstance(c.get("crit"), list) and len(c["crit"]) == 3]}

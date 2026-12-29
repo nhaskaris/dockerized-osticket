@@ -6,6 +6,7 @@ from django.db.models import Q
 from django.utils import timezone
 
 from api import exports, queues
+from api.admin_queues import stored
 from osticket.models import (
     Department,
     Form,
@@ -89,6 +90,15 @@ def test_a_queue_lists_its_tickets_and_children_inherit_the_parents_criteria(wor
     assert numbers(c.get(f"/api/v1/tickets?queue={late.pk}")) == {world["late"].number}
     assert c.get("/api/v1/tickets?queue=999999").status_code == 404
     assert c.get("/api/v1/tickets?queue=abc").status_code == 422
+
+
+def test_a_filter_stored_as_a_bare_list_is_applied_as_the_built_in_open_queue_is(world):
+    parent = queue("Open", [state("Open", "open")])
+    parent.config = json.dumps([state("Open", "open")])
+    parent.save()
+    c = login(world["ann"])
+    assert world["done"].number not in numbers(c.get(f"/api/v1/tickets?queue={parent.pk}"))
+    assert stored(parent)["criteria"] == [state("Open", "open")]
 
 
 def test_assignee_queues_and_periods(world):
