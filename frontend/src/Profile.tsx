@@ -193,6 +193,19 @@ function TwoFactorBox() {
 }
 
 /* ---- my profile ---- */
+// a titled block: the title sits beside its fields on wide screens
+const Card = ({ title, children }: { title?: string; children: React.ReactNode }) => (
+  <section className={'pf-card' + (title ? '' : ' plain')}>
+    {title && <h2>{title}</h2>}
+    <div className="pf-grid">{children}</div>
+  </section>
+)
+const TAB_ICONS = {
+  account: <><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /></>,
+  appearance: <><circle cx="12" cy="12" r="9" /><circle cx="8.5" cy="10" r="1" /><circle cx="12" cy="7.5" r="1" /><circle cx="15.5" cy="10" r="1" /></>,
+  preferences: <path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h10M18 18h2M14 4v4M6 10v4M14 16v4" />,
+  signature: <path d="M3 17c3-6 6-9 8-7s-3 8 0 8 4-5 6-4-1 4 4 2M3 21h18" />,
+}
 type Tab = 'account' | 'appearance' | 'preferences' | 'signature'
 export function MyProfile({ onTheme }: { onTheme: (v: string) => void }) {
   const [data, setData] = useState<ProfileData | null>(null)
@@ -225,65 +238,92 @@ export function MyProfile({ onTheme }: { onTheme: (v: string) => void }) {
   )
   const tabs: [Tab, string][] = [['account', t('Account')], ['appearance', t('Appearance')], ['preferences', t('Preferences')], ['signature', t('Signature')]]
   const sys = '— ' + t('System Default') + ' —'
+  const initials = [v.firstname, v.lastname].map((x) => x.trim().charAt(0)).join('').toUpperCase()
   return (
     <div className="users profile">
       <div className="usershead"><h1>{t('My Account Profile')}</h1></div>
+      <div className="pf-hero">
+        {v.avatar ? <img className="pf-avatar" src={v.avatar} alt="" /> : <span className="pf-avatar" aria-hidden="true">{initials}</span>}
+        <div className="pf-who">
+          <strong>{v.firstname} {v.lastname}</strong>
+          <span>{v.username} · {v.email}</span>
+          {v.onvacation && <span className="badge warn">{t('Vacation Mode')}</span>}
+        </div>
+        {v.avatarChangeable && <button type="button" className="btn" onClick={async () => { try { const r = await changeAvatar(data.csrf); setAvatarCode(r.code); set('avatar', r.avatar) } catch (e) { fail(e, setErr) } }}>↻ {t('Change')}</button>}
+      </div>
       {data.notice && <div className="state" role="status">{data.notice}</div>}
       {err && <div className="state err" role="alert">{err}</div>}
       {note && <div className="state ok" role="status">{note}</div>}
-      <div className="row" role="tablist">{tabs.map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={tab === k} className={'btn' + (tab === k ? ' on' : '')} onClick={() => setTab(k)}>{l}</button>)}</div>
-      <div className="kbform">
+      <div className="pf-tabs" role="tablist">{tabs.map(([k, l]) => (
+        <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{TAB_ICONS[k]}</svg>{l}
+        </button>))}
+      </div>
+      <div className="pf-body" key={tab}>
         {tab === 'account' && (
           <>
-            <div className="dfield">
-              {v.avatar && <img src={v.avatar} alt="" width={80} height={80} style={{ borderRadius: '50%' }} />}
-              {v.avatarChangeable && <button type="button" className="btn" onClick={async () => { try { const r = await changeAvatar(data.csrf); setAvatarCode(r.code); set('avatar', r.avatar) } catch (e) { fail(e, setErr) } }}>↻ {t('Change')}</button>}
-            </div>
-            {text('firstname', t('First Name'))}{text('lastname', t('Last Name'))}{text('email', t('Email Address'), 'email')}
-            {text('phone', t('Phone Number'), 'tel')}{text('phone_ext', t('Ext'))}{text('mobile', t('Mobile Number'), 'tel')}
-            <h3>{t('Authentication')}</h3>
-            {v.backend && <p><strong>{t('Backend')}:</strong> {v.backend}</p>}
-            <p><strong>{t('Username')}:</strong> {v.username}</p>
-            {v.passwd && <p><button type="button" className="btn" onClick={() => setPw(true)}>⟳ {t('Change Password')}</button></p>}
-            <TwoFactorBox />
-            <h3>{t('Status and Settings')}</h3>
-            <label className="check"><input type="checkbox" checked={v.onvacation} onChange={(e) => set('onvacation', e.target.checked)} /> {t('Vacation Mode')}</label>
+            <Card title={t('Contact Information')}>
+              {text('firstname', t('First Name'))}{text('lastname', t('Last Name'))}
+              <div className="pf-wide">{text('email', t('Email Address'), 'email')}</div>
+              {text('phone', t('Phone Number'), 'tel')}{text('phone_ext', t('Ext'))}{text('mobile', t('Mobile Number'), 'tel')}
+            </Card>
+            <Card title={t('Authentication')}>
+              <dl className="pf-facts pf-wide">
+                {v.backend && <><dt>{t('Backend')}</dt><dd>{v.backend}</dd></>}
+                <dt>{t('Username')}</dt><dd>{v.username}</dd>
+              </dl>
+              {v.passwd && <div className="pf-wide"><button type="button" className="btn" onClick={() => setPw(true)}>⟳ {t('Change Password')}</button></div>}
+              <div className="pf-wide"><TwoFactorBox /></div>
+            </Card>
+            <Card title={t('Status and Settings')}>
+              <div className="appr-toggle pf-wide">
+                <span><strong id="lbl-vacation">{t('Vacation Mode')}</strong></span>
+                <button type="button" className="appr-switch" role="switch" aria-checked={v.onvacation} aria-labelledby="lbl-vacation" onClick={() => set('onvacation', !v.onvacation)} />
+              </div>
+            </Card>
           </>
         )}
-        {tab === 'appearance' && <Appearance onTheme={onTheme} />}
+        {tab === 'appearance' && <Card><div className="pf-wide"><Appearance onTheme={onTheme} /></div></Card>}
         {tab === 'preferences' && (
           <>
-            {sel('max_page_size', t('Maximum Page size'), [[0, '— ' + t('System Default') + ' —'], ...Array.from({ length: 10 }, (_, i) => [(i + 1) * 5, t('show %s records', (i + 1) * 5)] as [number, string])])}
-            {sel('auto_refresh_rate', t('Auto Refresh Rate'), [[0, '— ' + t('Disabled') + ' —'], ...[...Array(30).keys()].map((n) => n + 1).filter((n) => n <= 10 || n % 2 === 0).map((n) => [n, n === 1 ? t('Every minute') : t('Every %d minutes', n)] as [number, string])], t('Tickets page refresh rate in minutes.'))}
-            {sel('default_from_name', t('Default From Name'), [['email', t('Email Address Name')], ['dept', t('Department Name (%s)', t('if public'))], ...(data.hideStaffName ? [] : [['mine', t('My Name')] as [string, string]]), ['', sys]], t('From name to use when replying to a thread'))}
-            {sel('default_ticket_queue_id', t('Default Ticket Queue'), [[0, '— ' + t('system default') + ' —'], ...data.queues.map((q) => [q.id, q.name] as [number, string])])}
-            {sel('thread_view_order', t('Thread View Order'), [['desc', t('Descending')], ['asc', t('Ascending')], ['', sys]], t('The order of thread entries'))}
-            {sel('default_signature_type', t('Default Signature'), [['none', '— ' + t('None') + ' —'], ['mine', t('My Signature')], ['dept', t('Department Signature (%s)', t('if set'))]], t('This can be selected when replying to a thread'))}
-            {sel('default_paper_size', t('Default Paper Size'), [['none', '— ' + t('None') + ' —'], ...data.papers.map((p) => [p.value, p.label] as [string, string])], t('Paper size used when printing tickets to PDF'))}
-            {sel('reply_redirect', t('Reply Redirect'), [['Queue', t('Queue')], ['Ticket', t('Ticket')]], t('Redirect URL used after replying to a ticket.'))}
-            {sel('img_att_view', t('Image Attachment View'), [['download', t('Download')], ['inline', t('Inline')]], t('Open image attachments in new tab or directly download. (CTRL + Right Click)'))}
-            {sel('editor_spacing', t('Editor Spacing'), [['double', t('Double')], ['single', t('Single')]], t('Set the editor spacing to Single or Double when pressing Enter.'))}
-            <h3>{t('Localization')}</h3>
-            <div className="dfield"><span>{t('Time Zone')}</span>
+            <Card title={t('Tickets')}>
+              {sel('max_page_size', t('Maximum Page size'), [[0, '— ' + t('System Default') + ' —'], ...Array.from({ length: 10 }, (_, i) => [(i + 1) * 5, t('show %s records', (i + 1) * 5)] as [number, string])])}
+              {sel('auto_refresh_rate', t('Auto Refresh Rate'), [[0, '— ' + t('Disabled') + ' —'], ...[...Array(30).keys()].map((n) => n + 1).filter((n) => n <= 10 || n % 2 === 0).map((n) => [n, n === 1 ? t('Every minute') : t('Every %d minutes', n)] as [number, string])], t('Tickets page refresh rate in minutes.'))}
+              {sel('default_ticket_queue_id', t('Default Ticket Queue'), [[0, '— ' + t('system default') + ' —'], ...data.queues.map((q) => [q.id, q.name] as [number, string])])}
+              {sel('thread_view_order', t('Thread View Order'), [['desc', t('Descending')], ['asc', t('Ascending')], ['', sys]], t('The order of thread entries'))}
+              {sel('reply_redirect', t('Reply Redirect'), [['Queue', t('Queue')], ['Ticket', t('Ticket')]], t('Redirect URL used after replying to a ticket.'))}
+              {sel('img_att_view', t('Image Attachment View'), [['download', t('Download')], ['inline', t('Inline')]], t('Open image attachments in new tab or directly download. (CTRL + Right Click)'))}
+            </Card>
+            <Card title={t('Replies')}>
+              {sel('default_from_name', t('Default From Name'), [['email', t('Email Address Name')], ['dept', t('Department Name (%s)', t('if public'))], ...(data.hideStaffName ? [] : [['mine', t('My Name')] as [string, string]]), ['', sys]], t('From name to use when replying to a thread'))}
+              {sel('default_signature_type', t('Default Signature'), [['none', '— ' + t('None') + ' —'], ['mine', t('My Signature')], ['dept', t('Department Signature (%s)', t('if set'))]], t('This can be selected when replying to a thread'))}
+              {sel('editor_spacing', t('Editor Spacing'), [['double', t('Double')], ['single', t('Single')]], t('Set the editor spacing to Single or Double when pressing Enter.'))}
+              {sel('default_paper_size', t('Default Paper Size'), [['none', '— ' + t('None') + ' —'], ...data.papers.map((p) => [p.value, p.label] as [string, string])], t('Paper size used when printing tickets to PDF'))}
+            </Card>
+            <Card title={t('Localization')}>
+              <div className="dfield"><span>{t('Time Zone')}</span>
               <select value={v.timezone} onChange={(e) => set('timezone', e.target.value)}>
                 <option value="">{t('System Default')}</option>
                 {data.zones.map((z) => <option key={z.value} value={z.value}>{z.label}</option>)}
               </select>
               <button type="button" className="btn" onClick={() => set('timezone', Intl.DateTimeFormat().resolvedOptions().timeZone)}>{t('Auto Detect')}</button>
             </div>
-            {sel('datetime_format', t('Time Format'), [['relative', t('Relative Time')], ['', sys]])}
-            {data.langs.length > 0 && sel('lang', t('Preferred Language'), [['', '— ' + t('Use Browser Preference') + ' —'], ...data.langs.map((l) => [l.code, l.name] as [string, string])])}
-            {data.locales.length > 0 && sel('locale', t('Preferred Locale'), [['', t('Use Language Preference')], ...data.locales.map((l) => [l.code, l.name] as [string, string])])}
+              {sel('datetime_format', t('Time Format'), [['relative', t('Relative Time')], ['', sys]])}
+              {data.langs.length > 0 && sel('lang', t('Preferred Language'), [['', '— ' + t('Use Browser Preference') + ' —'], ...data.langs.map((l) => [l.code, l.name] as [string, string])])}
+              {data.locales.length > 0 && sel('locale', t('Preferred Locale'), [['', t('Use Language Preference')], ...data.locales.map((l) => [l.code, l.name] as [string, string])])}
+            </Card>
           </>
         )}
         {tab === 'signature' && (
-          <div className="dfield"><span>{t('Signature')}</span>
-            <small className="muted">{t('Optional signature used on outgoing emails.')} {t('Signature is made available as a choice, on ticket reply.')}</small>
-            <RichEditor initial={v.signature} onChange={(h) => setV((cur) => (cur ? { ...cur, signature: h } : cur))} placeholder={t('Signature')} label={t('Signature')} />
-          </div>
+          <Card title={t('Signature')}>
+            <div className="dfield pf-wide">
+              <small className="muted">{t('Optional signature used on outgoing emails.')} {t('Signature is made available as a choice, on ticket reply.')}</small>
+              <RichEditor initial={v.signature} onChange={(h) => setV((cur) => (cur ? { ...cur, signature: h } : cur))} placeholder={t('Signature')} label={t('Signature')} />
+            </div>
+          </Card>
         )}
         {tab !== 'appearance' && (
-          <div className="dfoot"><button type="button" className="send" disabled={busy} onClick={save}>{busy ? t('Working…') : t('Save Changes')}</button></div>
+          <div className="pf-save"><button type="button" className="send" disabled={busy} onClick={save}>{busy ? t('Working…') : t('Save Changes')}</button></div>
         )}
       </div>
       {pw && <PasswordDialog csrf={data.csrf} onClose={() => setPw(false)} onDone={() => { setPw(false); setNote(t('Successfully updated')) }} />}

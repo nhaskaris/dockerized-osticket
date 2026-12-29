@@ -922,3 +922,35 @@ html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-mo
 .lp-name span, .langpacks small { color: var(--muted); font-size: 12.5px; }
 .langpacks code { padding: 2px 7px; border: 1px solid var(--border-strong); border-radius: 6px; color: var(--muted); font-size: 12px; }
 .langpacks small { flex-basis: 100%; }
+/* my profile: who you are on top, then titled cards */
+.users.profile { max-width: 1000px; }
+.pf-hero { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 18px 20px; margin-bottom: 14px; border: 1px solid var(--border); border-radius: 14px; background: linear-gradient(120deg, var(--sel), var(--card) 65%); box-shadow: var(--shadow); }
+.pf-avatar { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; object-fit: cover; flex: none; background: var(--primary-solid); color: #fff; font-size: 24px; font-weight: 700; border: 3px solid var(--card); box-shadow: 0 2px 8px rgba(15, 23, 42, .18); }
+.pf-who { display: grid; gap: 3px; flex: 1; min-width: 180px; justify-items: start; overflow-wrap: anywhere; }
+.pf-who strong { font-size: 19px; }
+.pf-who > span { color: var(--muted); font-size: 13.5px; }
+.pf-who > .badge { font-size: 12px; }
+.pf-tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; margin-bottom: 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+.pf-tabs button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex: 1 1 130px; min-height: 40px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font: inherit; font-weight: 600; cursor: pointer; transition: background-color .15s ease, color .15s ease; }
+.pf-tabs button:hover { background: var(--hover); color: var(--primary); }
+.pf-tabs button[aria-selected="true"] { background: var(--primary-solid); color: #fff; }
+.pf-tabs svg { width: 17px; height: 17px; }
+.pf-body { container: pf / inline-size; animation: pf-in .25s ease-out; }
+.pf-card { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 16px 24px; padding: 20px; margin-bottom: 14px; border: 1px solid var(--border); border-radius: 14px; background: var(--card); box-shadow: var(--shadow); }
+.pf-card.plain { grid-template-columns: minmax(0, 1fr); }
+.pf-card > h2 { margin: 0; font-size: 15px; }
+.pf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 18px; align-content: start; align-items: end; }
+.pf-grid .dfield { min-width: 0; }
+.pf-grid .dfield input, .pf-grid .dfield select { min-height: 40px; }
+.pf-grid .dfield input:focus, .pf-grid .dfield select:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+.pf-wide { grid-column: 1 / -1; min-width: 0; }
+.pf-facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 18px; margin: 0 0 10px; }
+.pf-facts dt { color: var(--muted); } .pf-facts dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.pf-grid .appr { max-width: none; padding: 0; }
+.pf-grid h3 { margin: 14px 0 8px; font-size: 14px; }
+.pf-save { position: sticky; bottom: 10px; z-index: 4; display: flex; justify-content: flex-end; padding: 10px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); box-shadow: 0 6px 20px rgba(15, 23, 42, .14); }
+@container pf (max-width: 620px) { .pf-card { grid-template-columns: minmax(0, 1fr); padding: 16px; } .pf-grid { grid-template-columns: minmax(0, 1fr); } }
+@keyframes pf-in { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .pf-body { animation: none; } .pf-tabs button { transition: none; } }
+.pf-save .send { border: 0; border-radius: 8px; min-height: 40px; padding: 8px 22px; background: var(--primary-solid); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.pf-save .send:disabled { opacity: .5; cursor: default; }
