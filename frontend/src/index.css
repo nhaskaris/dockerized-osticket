@@ -42,8 +42,9 @@ button { font: inherit; color: inherit; }
 .nav-user-menu { position: absolute; inset-inline-start: calc(100% + 6px); bottom: 0; z-index: 600; width: 220px; padding: 6px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); box-shadow: 0 8px 24px rgba(15, 23, 42, .25); text-align: start; }
 .nav-user-menu .who { padding: 8px 10px 10px; margin-bottom: 4px; border-bottom: 1px solid var(--border); color: var(--text); font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .nav-user-menu .theme { display: flex; gap: 4px; padding: 4px 6px 8px; }
-.rail .nav-user-menu .theme button { width: auto; flex: 1; flex-direction: row; justify-content: center; padding: 6px; border: 1px solid var(--border-strong); background: var(--card); color: var(--muted); }
+.rail .nav-user-menu .theme button { width: auto; flex: 1; flex-direction: row; justify-content: center; padding: 6px; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--card); color: var(--muted); }
 .rail .nav-user-menu .theme button:hover { background: var(--hover); color: var(--primary); }
+.rail .nav-user-menu .theme button.on { background: var(--primary-solid); border-color: var(--primary-solid); color: #fff; }
 .nav-user-menu .langs { display: flex; gap: 4px; padding: 0 6px 8px; flex-wrap: wrap; }
 .rail .nav-user-menu .langs button { width: auto; flex: 1; flex-direction: row; justify-content: center; padding: 6px 8px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--card); color: var(--muted); font-size: 12.5px; white-space: nowrap; }
 .rail .nav-user-menu .langs button:hover { background: var(--hover); color: var(--primary); }
@@ -136,10 +137,15 @@ button { font: inherit; color: inherit; }
 /* narrower screens: the list and the pane take turns */
 @container (max-width: 1150px) { .content:has(> .body:not(.usersbody):not(.creating)) { height: auto; } .body:not(.usersbody):not(.creating) { overflow: visible; grid-template-rows: none; } .body:not(.usersbody):not(.creating) > .views { position: sticky; max-height: none; overflow: visible; } .body:not(.usersbody):not(.creating) > .list, .body:not(.usersbody):not(.creating) > .pane { max-height: none; overflow: visible; } .body { grid-template-columns: 230px minmax(0, 1fr); } .list { position: static; max-height: none; overflow: visible; } .pane { grid-column: 2; position: static; max-height: none; } .shell:not(.reading) .pane { display: none; } .shell.reading .list { display: none; } .shell.reading .pane .back { display: block; } }
 @container (max-width: 760px) { .body { grid-template-columns: 1fr; } .views, .pane { grid-column: 1; position: static; } .body:not(.usersbody):not(.creating) > .views { position: static; } .shell.reading .views { display: none; } .subbar { flex-wrap: wrap; } }
+/* the collapsed side menu scrolls, which would cut off the user menu */
+@media (min-width: 761px) {
+  :root:not([data-rail='wide']) .nav-user-menu { position: fixed; inset-inline-start: calc(var(--rail-w) + 4px); bottom: 12px; }
+}
+
 /* phones: the sidebar becomes a strip across the top */
 @media (max-width: 760px) {
   .content { margin-inline-start: 0; }
-  .rail, :root[data-rail='wide'] .rail { position: static; width: auto; padding: 6px; }
+  .rail, :root[data-rail='wide'] .rail { position: static; width: auto; padding: 6px; overflow: visible; }
   .rail ul { flex-direction: row; flex-wrap: wrap; gap: 2px; }
   .rail li { flex: 1 1 56px; }
   .rail li.collapse, .rail li.new, :root[data-rail='wide'] .rail li.new { display: none; }

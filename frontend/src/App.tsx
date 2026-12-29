@@ -14,7 +14,7 @@ import TaskList from './TaskList'
 import { CannedList, Categories, FaqEdit, FaqView, KbBrowse } from './Kb'
 import { Dashboard } from './Dashboard'
 import { IssueForm, IssueListPage, IssuePage, Services } from './Issues'
-import { setPref } from './theme'
+import { getPref, setPref } from './theme'
 import { Directory, MyProfile } from './Profile'
 import AdvSearch from './AdvSearch'
 import { Dialog } from './Actions'
@@ -259,9 +259,9 @@ function Rail({ shell, onTheme, section, sub, admin }: { shell: Shell | null; on
               <div className="nav-user-menu" role="menu">
                 <div className="who">{shell.name}</div>
                 <div className="theme" role="group" aria-label={t('Theme')}>
-                  <button type="button" onClick={() => onTheme('light')} title={t('Light')} aria-label={t('Light')}><Icon d={SUN} /></button>
-                  <button type="button" onClick={() => onTheme('dark')} title={t('Dark')} aria-label={t('Dark')}><Icon d={MOON} /></button>
-                  <button type="button" onClick={() => onTheme('system')} title={t('System')} aria-label={t('System')}><Icon d={DESKTOP} /></button>
+                  {([['light', t('Light'), SUN], ['dark', t('Dark'), MOON], ['system', t('System'), DESKTOP]] as const).map(([value, label, icon]) => (
+                    <button key={value} type="button" className={getPref('st-theme', 'system') === value ? 'on' : ''} aria-pressed={getPref('st-theme', 'system') === value} onClick={() => onTheme(value)} title={label} aria-label={label}><Icon d={icon} /></button>
+                  ))}
                 </div>
                 {shell.langs && shell.langs.length > 1 && (
                   <div className="langs" role="group" aria-label={t('Language')}>
