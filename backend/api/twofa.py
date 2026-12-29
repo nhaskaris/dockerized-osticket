@@ -55,10 +55,7 @@ def _stored(staff: Staff, key: str):
 
 
 def required() -> bool:
-    """Is two-factor authentication mandatory for agents? Always, unless BACKEND_REQUIRE_2FA=0 and the admin setting
-    (Admin Panel > Settings > Agents > Multifactor Authentication) is off."""
-    if settings.REQUIRE_AGENT_2FA:
-        return True
+    """Off unless the admin setting (Admin Panel > Settings > Agents > Multifactor Authentication) is on."""
     value = Config.objects.filter(namespace="core", key="require_agent_2fa").values_list("value", flat=True).first()
     return (value or "") not in ("", "0")
 

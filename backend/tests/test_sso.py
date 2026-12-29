@@ -7,6 +7,7 @@ from rest_framework.test import APIClient
 from api import sso
 from osticket.models import Config, Plugin, PluginInstance
 from tests import factories as f
+from tests.test_signin import require_2fa
 
 pytestmark = pytest.mark.django_db
 ID = {"sub": "1", "email": "sam@example.com"}
@@ -119,7 +120,7 @@ def test_an_agent_with_two_factor_is_asked_for_the_code(provider):
 
 
 def test_a_required_but_missing_second_factor_limits_the_session_to_its_setup(provider, settings):
-    settings.REQUIRE_AGENT_2FA = True
+    require_2fa(True)
     f.staff("sam", f.dept(), email="sam@example.com")
     c = APIClient()
     _, q = begin(c, provider)

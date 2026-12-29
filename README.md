@@ -119,8 +119,8 @@ A site that still runs the PHP web container is **switched to this stack** the f
 time: the script adds `BACKEND_SECRET_KEY` and `BACKEND_ALLOWED_HOSTS` to `.env`. Before you run it:
 
 - the sign-in needs **HTTPS** (or a `localhost` address); for a plain-HTTP help desk address the script stops;
-- take note of what it prints at the end: the new single sign-on callback address, PHP plugins to install again, and
-  two-factor sign-in, which is required for every agent unless `BACKEND_REQUIRE_2FA=0` is in `.env`.
+- take note of what it prints at the end: the new single sign-on callback address, and PHP plugins to install again.
+  Two-factor sign-in is off until an agent turns it on under My Profile (to require it: Admin Panel > Settings > Agents).
 
 `RESTORE.txt` in the backup folder says how to go back.
 

@@ -31,6 +31,6 @@ switch_notes() {   # SITE_URL TABLE_PREFIX
     fi
     local plugins; plugins=$(sql "SELECT name FROM ${p}plugin WHERE isactive=1 AND name NOT IN ('Oauth2 Client','LDAP Authentication and Lookup') AND name NOT LIKE '%ile%ystem%' AND name NOT LIKE '%on the filesystem%'" | tr '\n' ',')
     [ -n "$plugins" ] && echo "  • PHP plugins do not run any more: ${plugins%,}. Install the new versions under Admin Panel > Plugins (backend/plugins/)."
-    echo "  • Two-factor sign-in is required for every agent. To let the admin setting decide, as before: BACKEND_REQUIRE_2FA=0 in .env."
+    echo "  • Two-factor sign-in is off unless an agent turns it on under My Profile. To require it: Admin Panel > Settings > Agents."
     echo "  • Mail piping and cron jobs of the old site are not used any more: mail is fetched over IMAP/POP by the mail container."
 }

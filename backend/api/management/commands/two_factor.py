@@ -22,7 +22,7 @@ class Command(BaseCommand):
     def handle(self, *args, action, value, **options):
         if action == "status":
             self.stdout.write(f"Required: {'yes' if twofa.required() else 'no'} "
-                              f"(BACKEND_REQUIRE_2FA and the admin setting)")
+                              f"(the admin setting)")
             for staff in Staff.objects.filter(isactive=1).order_by("username"):
                 method = twofa.METHODS.get(twofa.backend_id(staff)) if twofa.configured(staff) else None
                 self.stdout.write(f"  {staff.username:<24} {method or '-'}")

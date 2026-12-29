@@ -954,3 +954,6 @@ html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-mo
 @media (prefers-reduced-motion: reduce) { .pf-body { animation: none; } .pf-tabs button { transition: none; } }
 .pf-save .send { border: 0; border-radius: 8px; min-height: 40px; padding: 8px 22px; background: var(--primary-solid); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
 .pf-save .send:disabled { opacity: .5; cursor: default; }
+.pf-inline { display: flex; flex-wrap: wrap; gap: 8px; }
+.dfield .pf-inline input { flex: 1 1 220px; width: auto; }
+.pf-inline .btn:disabled { opacity: .5; cursor: default; }

@@ -146,7 +146,7 @@ What the backend does, area by area, and what is left. Details are in `README.md
 - Blocked external images cannot be loaded for one message.
 - The site is served at the root of its address, not in a subfolder.
 - Mail piping is not supported: mail is fetched over IMAP/POP.
-- Two-factor sign-in is required of every agent unless `BACKEND_REQUIRE_2FA=0`.
+- Two-factor sign-in is off unless an agent turns it on under My Profile, or the admin setting requires it.
 - Keyword search uses `LIKE`, not osTicket's search index.
 
 **Not tested**

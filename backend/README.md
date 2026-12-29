@@ -294,13 +294,13 @@ the uploaded images out first (see the main README).
   typed. The language picker lists `{code, name}` such as `Ελληνικά (Greek, Modern)` or `Português - BR (Portuguese)`; the names
   are osTicket's own `langs.php`, copied to `api/langs.json` (the PHP shows the same without its `intl` extension).
 
-### Two-factor authentication: mandatory, set up and reset (`api/twofa.py`, `twofa_views.py`)
+### Two-factor authentication: optional, set up and reset (`api/twofa.py`, `twofa_views.py`)
 
-- **Mandatory**: `BACKEND_REQUIRE_2FA` (default `1`) makes it required for every agent; with `0` the admin setting "Require agents
-  to turn on 2FA" decides. An agent who has none (or never finished choosing) signs in with the password and gets a session
-  that may only set it up: every other route answers `403 two-factor-setup-required` until it is done (`GET /me` and
-  `/me/two-factor` still work; `/me` shows `two_factor: {enabled, setup_required}`). To make the PHP panel require it as well,
-  run `python manage.py two_factor require on` (it writes that admin setting).
+- **Off by default**: each agent turns it on or off under My Profile. The admin setting "Require agents to turn on 2FA"
+  (or `python manage.py two_factor require on`, which writes it) makes it required: an agent who has none (or never
+  finished choosing) then signs in with the password and gets a session that may only set it up. Every other route answers
+  `403 two-factor-setup-required` until it is done (`GET /me` and `/me/two-factor` still work; `/me` shows
+  `two_factor: {enabled, setup_required}`).
 - `GET /me/two-factor` (state, methods, `required`), `POST /me/two-factor {method: authenticator|email, password}` (the
   password is asked again; gives `{secret, otpauth_uri}` for the app, or mails a code) and `PUT /me/two-factor {code}` to
   confirm: only then is anything saved (`default_2fa` and the backend's row, as the PHP does), and the agent's **other sessions

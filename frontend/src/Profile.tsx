@@ -145,6 +145,7 @@ function TwoFactorBox() {
   const [start, setStart] = useState<TwoFactorStart | null>(null)
   const [method, setMethod] = useState<'authenticator' | 'email'>('authenticator')
   const [password, setPassword] = useState('')
+  const [offPassword, setOffPassword] = useState('')
   const [code, setCode] = useState('')
   const [err, setErr] = useState('')
   const [busy, setBusy] = useState(false)
@@ -162,10 +163,15 @@ function TwoFactorBox() {
       {st.setup_required && <div className="state err" role="alert">{t('Two-factor authentication is required. Set it up to continue.')}</div>}
       {err && <div className="state err" role="alert">{err}</div>}
       {st.enabled && !start && (
-        <p>{t('On')}: <strong>{st.method ? names[st.method] : ''}</strong>{' '}
-          {!st.required && <button type="button" className="btn" disabled={busy || !password} onClick={() => run(async () => { await twoFactorOff(password); setPassword(''); await load() })}>{t('Turn off')}</button>}
-          {!st.required && <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder={t('Password')} aria-label={t('Password')} autoComplete="current-password" />}
-        </p>
+        <div className="dfield">
+          <p>{t('On')}: <strong>{st.method ? names[st.method] : ''}</strong></p>
+          {!st.required && (
+            <div className="pf-inline">
+              <input type="password" value={offPassword} onChange={(e) => setOffPassword(e.target.value)} placeholder={t('Your password')} aria-label={t('Your password')} autoComplete="current-password" />
+              <button type="button" className="btn" disabled={busy || !offPassword} onClick={() => run(async () => { await twoFactorOff(offPassword); setOffPassword(''); await load() })}>{t('Turn off')}</button>
+            </div>
+          )}
+        </div>
       )}
       {!start && (
         <div className="dfield">

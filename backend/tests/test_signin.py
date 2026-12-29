@@ -36,6 +36,10 @@ def set_config(namespace, key, value):
     Config.objects.update_or_create(namespace=namespace, key=key, defaults={"value": value, "updated": timezone.now()})
 
 
+def require_2fa(on):
+    set_config("core", "require_agent_2fa", "1" if on else "0")
+
+
 def templates():
     Content.objects.create(isactive=1, type="email2fa-staff", name="Your code", body="Hi %{staff.name.first}, code: %{otp} at %{url}",
                            notes="", created=f.NOW, updated=f.NOW)
@@ -318,7 +322,7 @@ def signed_in(world):
 
 
 def test_a_required_second_factor_limits_a_new_session_to_setting_it_up(world, settings):
-    settings.REQUIRE_AGENT_2FA = True
+    require_2fa(True)
     c = anonymous()
     r = sign_in(c)
     assert r.status_code == 201 and r.json()["two_factor"] == {"enabled": False, "setup_required": True}
@@ -330,7 +334,7 @@ def test_a_required_second_factor_limits_a_new_session_to_setting_it_up(world, s
 
 
 def test_the_authenticator_is_set_up_with_the_password_and_a_right_code(world, settings):
-    settings.REQUIRE_AGENT_2FA = True
+    require_2fa(True)
     c = csrf_client = anonymous()
     sign_in(c)
     csrf(c)
@@ -379,10 +383,10 @@ def test_it_can_be_turned_off_only_where_it_is_not_required(world, settings):
     csrf(c)
     c.post("/api/v1/auth/sessions/two-factor", {"token": twofa.totp(SECRET, int(time.time() // 30))}, format="json")
     csrf(c)  # the token changes when the sign-in completes
-    settings.REQUIRE_AGENT_2FA = True
+    require_2fa(True)
     refused = c.delete(ME2FA, {"password": f.PASSWORD}, format="json")
     assert refused.status_code == 403 and refused.json()["type"].endswith("/two-factor-required")
-    settings.REQUIRE_AGENT_2FA = False
+    require_2fa(False)
     assert c.delete(ME2FA, {"password": "nope"}, format="json").status_code == 422
     assert c.delete(ME2FA, {"password": f.PASSWORD}, format="json").status_code == 204
     assert not Config.objects.filter(namespace=f"staff.{world['sam'].pk}", key__in=["default_2fa", twofa.APP]).exists()
@@ -476,7 +480,7 @@ def test_the_handoff_names_the_signed_in_agent_only_when_nothing_is_pending(worl
     assert c2.get("/api/v1/auth/handoff").status_code == 403  # the password must be changed first
     # an agent still to set up two-factor
     Staff.objects.filter(pk=world["sam"].pk).update(change_passwd=False)
-    settings.REQUIRE_AGENT_2FA = True
+    require_2fa(True)
     c3 = anonymous()
     sign_in(c3)
     assert c3.get("/api/v1/auth/handoff").status_code == 403
