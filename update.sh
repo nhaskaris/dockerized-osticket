@@ -129,6 +129,8 @@ if [ "$PULL" = 1 ]; then
     fi
 fi
 
+readable_sources || die "Cannot make the code readable for the containers (see above). Nothing was changed."
+
 # -------------------------------------------------------------- backup ----
 BACKUP_DIR=${BACKUP_DIR:-$HOME/osticket-backup-$(date +%Y%m%d_%H%M%S)}
 ( umask 077; mkdir -p "$BACKUP_DIR" ) || die "Cannot create $BACKUP_DIR"

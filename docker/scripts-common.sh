@@ -15,6 +15,12 @@ allowed_hosts() {   # helpdesk_url -> the value for BACKEND_ALLOWED_HOSTS
     if [ -z "$host" ] || is_local_host "$host"; then echo "localhost,127.0.0.1"; else echo "$host,localhost,127.0.0.1"; fi
 }
 
+readable_sources() {   # the containers run without root: a strict umask on the host must not hide the code from them
+    (cd "$REPO" && git ls-files >/dev/null 2>&1) || return 0
+    (cd "$REPO" && git ls-files -z | xargs -0 chmod go+rX &&
+        git ls-files | awk -F/ '{p=""; for (i=1; i<NF; i++) { p=p (i>1?"/":"") $i; print p }}' | sort -u | tr '\n' '\0' | xargs -0 chmod go+rx)
+}
+
 # Attachments kept in a folder by the PHP plugin: the new backend reads them with its storage-fs plugin.
 install_folder_storage() {
     dc run --rm -T --no-deps -v "$REPO/backend/plugins/storage-fs:/bundled/storage-fs:ro" backend \

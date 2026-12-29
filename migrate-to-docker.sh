@@ -452,6 +452,7 @@ upgrade_copy() {
 }
 
 start_web() {
+    readable_sources || { bad "Cannot make the code readable for the containers"; return 1; }
     dc up -d backend web >/dev/null 2>&1 || { bad "Could not start the containers"; return 1; }
     local i url="http://127.0.0.1:$(env_get WEB_PORT)"
     for i in $(seq 1 60); do curl -fs -o /dev/null "$url/api/v1/portal/session" && curl -fs -o /dev/null "$url/scp/app/client.html" && { ok "The Docker copy answers on $url"; return 0; }; sleep 2; done
