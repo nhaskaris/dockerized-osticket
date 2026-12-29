@@ -197,6 +197,10 @@ dc run --rm -T --no-deps backend python manage.py upgrade --yes || failed "The d
 if [ "$(sql "SELECT COUNT(*) FROM ${PREFIX}file WHERE bk='F'")" != 0 ]; then
     install_folder_storage || failed "Attachments are kept in a folder and the storage plugin could not be installed."
 fi
+if [ "$SWITCH" = 1 ]; then
+    dc run --rm -T --no-deps -v "$REPO/backend/plugins:/bundled:ro" backend python manage.py carry_plugins /bundled \
+        || warn "The plugin settings could not be carried over: set the plugins up under Admin Panel > Plugins."
+fi
 dc up -d --remove-orphans >/dev/null || failed "Could not start the new containers."
 
 head1 "Checking"

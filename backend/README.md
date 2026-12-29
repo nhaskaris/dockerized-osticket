@@ -583,14 +583,13 @@ it under Admin Panel > Plugins. After changing a plugin, pack it again with `pyt
 | Plugin | Notes |
 |---|---|
 | `audit` | records sign-ins, changes and views in `ost_audit` (created at start-up where it is missing); Admin > Audit Logs and the histories of tickets, agents and users read it, with CSV export |
-| `password-policy` | can only be stricter than the built-in rules (12 characters and more) |
 | `passthru` | the proxy must send the user name and a shared secret; `POST auth/sessions/passthru` or `portal/sessions/passthru` |
 | `turnstile`, `recaptcha` | one setting per form: agent and user sign-in, guest ticket, registration, password reset (both sides), status subscription. The React screens read `GET auth/challenges` and send the answer as `challenge`. If both are enabled, only one passes: use one. |
 | `storage-fs` | the folder must be mounted into the backend container (it runs read-only) |
 | `storage-s3` | keys and folders as the PHP plugin wrote them |
 | `project-head-sync` | the e-mail text is a setting |
 
-2FA, LDAP and OAuth2 / single sign-on are built in and need no plugin.
+2FA, LDAP, OAuth2 / single sign-on and the password rules (12 characters and more) are built in and need no plugin.
 
 ## Languages
 

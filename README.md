@@ -122,6 +122,11 @@ time: the script adds `BACKEND_SECRET_KEY` and `BACKEND_ALLOWED_HOSTS` to `.env`
 - take note of what it prints at the end: the new single sign-on callback address, and PHP plugins to install again.
   Two-factor sign-in is off until an agent turns it on under My Profile (to require it: Admin Panel > Settings > Agents).
 
+The switch also installs the new versions of the Turnstile, audit and project head sync plugins that
+were in use, with their settings. Check them under **Admin Panel > Plugins** afterwards; the project head e-mail is the
+plugin's own text, not the old activity notice template. The password policy plugin is not needed: the rules (12 characters
+and more) are built in.
+
 `RESTORE.txt` in the backup folder says how to go back.
 
 A site installed directly on a server (no Docker) moves with `migrate-to-docker.sh` (below).

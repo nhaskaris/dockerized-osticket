@@ -8,7 +8,11 @@ def enabled() -> list[str]:
     values = dict(Config.objects.filter(namespace="core", key__in=("system_language", "secondary_langs"))
                   .values_list("key", "value"))
     codes = [values.get("system_language") or "en_US", *(values.get("secondary_langs") or "").split(",")]
-    return list({_plain(c): c.strip() for c in reversed(codes) if c.strip()}.values())[::-1]
+    found: dict[str, str] = {}
+    for code in (c.strip() for c in codes):
+        if code:
+            found.setdefault(_plain(code), code)  # a secondary list may repeat the default, which stays first
+    return list(found.values())
 
 
 def _plain(code: str) -> str:

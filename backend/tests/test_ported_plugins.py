@@ -6,8 +6,6 @@ import zipfile
 from pathlib import Path
 
 import pytest
-from django.contrib.auth.password_validation import validate_password
-from django.core.exceptions import ValidationError
 from django.db import connection
 from django.utils import timezone
 from rest_framework.test import APIClient
@@ -35,22 +33,8 @@ def test_every_plugin_is_well_formed(name):
     assert loading.handlers(module(name))
 
 
-def test_all_eight_are_there():
-    assert NAMES == ["audit", "passthru", "password-policy", "project-head-sync", "recaptcha", "storage-fs", "storage-s3",
-                     "turnstile"]
-
-
-def test_password_rules():
-    policy = module("password-policy")
-    settings = {"length": 12, "maxlength": 20, "classes": "3", "entropy": "0", "expires": "30", "onlogin": False}
-    assert policy.problem("Abcdefgh1234", settings) is None
-    assert "short" in policy.problem("Ab1", settings)
-    assert "long" in policy.problem("Abcdefgh1234" * 2, settings)
-    assert "complexity" in policy.problem("abcdefghijklmn", settings)
-    assert "strong" in policy.problem("Abcdefgh1234", settings | {"entropy": "108"})
-    old = plugins.SignedIn("agent", "a", "Abcdefgh1234", 31, settings=settings)
-    policy.after_sign_in(old)
-    assert old.new_password_required
+def test_all_seven_are_there():
+    assert NAMES == ["audit", "passthru", "project-head-sync", "recaptcha", "storage-fs", "storage-s3", "turnstile"]
 
 
 def test_captcha_refuses_without_a_passing_answer(monkeypatch):
@@ -137,13 +121,6 @@ def w(topic, settings, tmp_path):  # noqa: F811
     admin = f.staff("boss", topic.dept, isadmin=True, role=role(ALL))
     agent = f.staff("ann", topic.dept, role=role(ALL))
     return dict(c=login(admin), topic=topic, agent=agent, admin=admin, karen=f.end_user())
-
-
-@pytest.mark.django_db
-def test_password_policy_is_asked_wherever_a_password_is_set(w):
-    install(w["c"], "password-policy", {"length": 30, "maxlength": 128, "classes": "0", "entropy": "0"})
-    with pytest.raises(ValidationError, match="at least 30"):
-        validate_password("Correct-horse-9-battery")
 
 
 @pytest.mark.django_db

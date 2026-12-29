@@ -29,7 +29,7 @@ switch_notes() {   # SITE_URL TABLE_PREFIX
         echo "  • Single sign-on: add the new callback address at the provider (Keycloak: Valid redirect URIs):"
         local i; for i in $ids; do echo "      agents: $url/api/v1/auth/external/$i/callback"; echo "      users:  $url/api/v1/portal/auth/$i/callback"; done
     fi
-    local plugins; plugins=$(sql "SELECT name FROM ${p}plugin WHERE isactive=1 AND name NOT IN ('Oauth2 Client','LDAP Authentication and Lookup') AND name NOT LIKE '%ile%ystem%' AND name NOT LIKE '%on the filesystem%'" | tr '\n' ',')
+    local plugins; plugins=$(sql "SELECT name FROM ${p}plugin WHERE isactive=1 AND name NOT IN ('Oauth2 Client','LDAP Authentication and Lookup') AND name NOT IN ('Cloudflare Turnstile','Help Desk Audit','Password Management Policies','Project Head Collaborator Sync') AND name NOT LIKE '%ile%ystem%' AND name NOT LIKE '%on the filesystem%'" | tr '\n' ',')
     [ -n "$plugins" ] && echo "  • PHP plugins do not run any more: ${plugins%,}. Install the new versions under Admin Panel > Plugins (backend/plugins/)."
     echo "  • Two-factor sign-in is off unless an agent turns it on under My Profile. To require it: Admin Panel > Settings > Agents."
     echo "  • Mail piping and cron jobs of the old site are not used any more: mail is fetched over IMAP/POP by the mail container."
