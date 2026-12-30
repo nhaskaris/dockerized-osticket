@@ -134,8 +134,8 @@ A site installed directly on a server (no Docker) moves with `migrate-to-docker.
 ## Plugins
 
 PHP plugins do not run here. The new versions are in [`backend/plugins`](backend/plugins): download the `.zip` you need
-(on GitHub: open the file, then **Download raw file**), upload it under **Admin Panel > Plugins**, confirm with your
-password, add an instance, fill in its settings and enable it. Which is which: [backend/README.md](backend/README.md#plugins).
+(on GitHub: open the file, then **Download raw file**), upload it under **Admin Panel > Plugins**, press **Install**,
+add an instance, fill in its settings and enable it. Which is which: [backend/README.md](backend/README.md#plugins).
 `turnstile` and `recaptcha` do the same job, so enable only one. Single sign-on, LDAP and two-factor sign-in are built in.
 
 ## Moving a server install to Docker

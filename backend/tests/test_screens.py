@@ -54,6 +54,7 @@ def test_text_is_shown_once_escaped_and_a_field_reason_is_a_note(w):
 
 def test_an_edit_line_says_what_changed(w):
     at = f"/api/v1/tickets/{w['ticket']}"
+    Event.objects.get_or_create(name="edited")
     assert w["c"].patch(f"{at}/fields/source", {"value": "Web"}, format="json").status_code == 200
     line = " ".join(e["html"] for e in w["c"].get(at).json()["thread"]["events"])  # the fixture's dates set the order
     assert "edited this — Ticket Source: " in line and "<strong>Web</strong>" in line

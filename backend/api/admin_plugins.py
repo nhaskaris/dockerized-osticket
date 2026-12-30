@@ -1,4 +1,4 @@
-"""Admin > Manage > Plugins: upload a .zip, confirm it with your password, add instances and switch them on."""
+"""Admin > Manage > Plugins: upload a .zip, install it, add instances and switch them on."""
 
 import hashlib
 import io
@@ -22,11 +22,10 @@ from rest_framework.response import Response
 from osticket.models import Config
 from osticket_plugin import describe, kit
 
-from . import ldap_auth, plugins
+from . import plugins
 from .admin_common import AdminView, validated
 from .directory import invalid
 from .i18n.current import say
-from .passwords import verify
 from .problems import Problem
 
 MAX_ZIP = 5 * 1024 * 1024
@@ -169,18 +168,12 @@ def register(plugin_id: str, digest: str, found: dict) -> dict:
 
 class InstallInput(serializers.Serializer):
     token = serializers.CharField(max_length=24)
-    password = serializers.CharField(max_length=128, trim_whitespace=False)
 
 
 class Install(AdminView):
     def post(self, request, plugin_id: str):
         _allowed()
         data = validated(InstallInput, request)
-        staff = request.user.staff
-        ok = ldap_auth.verify(staff.username, data["password"]) if ldap_auth.is_ldap(staff) \
-            else verify(data["password"], staff.passwd).ok
-        if not ok:
-            raise invalid("password", "Invalid current password!")
         folder = staged(data["token"])
         found = inspect(folder)
         manifest = found["manifest"]

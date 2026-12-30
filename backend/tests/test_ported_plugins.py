@@ -106,7 +106,7 @@ def install(client, name, values=None):
     out.name = f"{name}.zip"
     staged = client.post("/api/v1/plugins", {"file": out}, format="multipart")
     assert staged.status_code == 200, staged.data
-    installed = client.post(f"/api/v1/plugins/{name}/install", {"token": staged.data["token"], "password": PASSWORD},
+    installed = client.post(f"/api/v1/plugins/{name}/install", {"token": staged.data["token"]},
                             format="json")
     assert installed.status_code == 201, installed.data
     made = client.post(f"/api/v1/plugins/{name}/instances", {"name": "one", "enabled": True, "settings": values or {}},

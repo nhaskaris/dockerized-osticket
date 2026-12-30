@@ -567,7 +567,7 @@ The request limits count per worker process (three of them), not across all.
 ## Plugins
 
 Plugins are `.zip` files with `plugin.json` and `plugin.py`, written against `osticket_plugin/`. An administrator uploads
-one (`POST /api/v1/plugins`), confirms it with their password (`.../{id}/install`), adds an instance and enables it.
+one (`POST /api/v1/plugins`), installs it (`.../{id}/install`), adds an instance and enables it.
 No restart is needed. `GET /api/v1/plugins/starter-kit?template=ticket-action|notification|check&id=&name=` gives a
 working one with `AGENTS.md` for a coding agent and tests that run without a help desk.
 

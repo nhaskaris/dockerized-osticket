@@ -33,7 +33,7 @@ def zipped(files: dict) -> SimpleUploadedFile:
 def install(w, files, plugin_id="my-plugin"):
     preview = w["c"].post("/api/v1/plugins", {"file": zipped(files)}, format="multipart")
     assert preview.status_code == 200, preview.content
-    r = w["c"].post(f"/api/v1/plugins/{plugin_id}/install", {"token": preview.json()["token"], "password": PASSWORD}, format="json")
+    r = w["c"].post(f"/api/v1/plugins/{plugin_id}/install", {"token": preview.json()["token"]}, format="json")
     assert r.status_code == 201, r.content
     return r.json()
 
@@ -111,8 +111,8 @@ def test_who_may_install_and_what_is_refused(w):
     assert login(w["agent"]).get("/api/v1/plugins").status_code == 403
     files = kit.files("check", "my-plugin", "Words")
     preview = w["c"].post("/api/v1/plugins", {"file": zipped(files)}, format="multipart").json()
-    wrong = w["c"].post("/api/v1/plugins/my-plugin/install", {"token": preview["token"], "password": "nope"}, format="json")
-    assert wrong.status_code == 422 and not Config.objects.filter(namespace="pyplugins").exists()
+    other = w["c"].post("/api/v1/plugins/another/install", {"token": preview["token"]}, format="json")
+    assert other.status_code == 422 and not Config.objects.filter(namespace="pyplugins").exists()
     for bad in ({"plugin.py": "x = 1"}, {**files, "../out.py": "x"}, {**files, "plugin.py": "def ("},
                 {**files, "plugin.py": "x = 1"}):
         r = w["c"].post("/api/v1/plugins", {"file": zipped(bad)}, format="multipart")
