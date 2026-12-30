@@ -12676,3 +12676,6 @@ msgstr "Δεν γίνεται δεκτή δήλωση τύπου εγγράφο�
 
 msgid "The XML could not be read"
 msgstr "Το XML δεν μπόρεσε να διαβαστεί"
+
+msgid "That account cannot sign in here. Contact the help desk."
+msgstr "Αυτός ο λογαριασμός δεν μπορεί να συνδεθεί εδώ. Επικοινωνήστε με το γραφείο υποστήριξης."

@@ -159,7 +159,7 @@ const GET: Record<string, (p: Params) => Promise<Any>> = {
   logininfo: async () => {
     const d = await call('GET', '/sessions/config')
     const escape = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`)
-    return { title: d.title, body: d.html, message: '', challenge: '', lookupOnly: d.lookup_only, external: d.external.map((x: Any) => `<a href="${escape(x.start)}">${escape(t('Sign in with %s', x.name))}</a>`) }
+    return { title: d.title, body: d.html, message: '', challenge: '', lookupOnly: d.lookup_only, external: d.external.map((x: Any) => `<a class="external-sign-in" href="${escape(x.start)}"><div class="external-auth-box"><span class="external-auth-name">${escape(t('Sign in with %s', x.name))}</span></div></a>`) }
   },
   register: async () => {
     const s = await call('GET', '/session')

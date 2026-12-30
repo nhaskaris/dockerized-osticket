@@ -65,14 +65,17 @@ def _register(username: str, email: str, name: str) -> UserAccount:
 
 def account_of_claims(values: dict, info: dict) -> UserAccount | None:
     if info.get("email_verified") in (False, "false"):
+        log.warning("single sign-on: the provider says the address is not verified")
         return None  # an address the provider has not checked proves nothing about whose account it is
     username = _attribute(info, values, "attr_username", "email")
     if not username:
+        log.warning("single sign-on: no username claim, only %s", ", ".join(sorted(info)))
         return None
     if account := _account_for(username):
         return account
     email = _attribute(info, values, "attr_email", "email") or username
     if core("client_registration", "public") == "disabled":
+        log.warning("single sign-on: no account for that address and registration is disabled")
         return None
     name = " ".join(filter(None, (_attribute(info, values, "attr_givenname", "given_name"),
                                   _attribute(info, values, "attr_surname", "family_name")))) or username

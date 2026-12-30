@@ -73,6 +73,7 @@ export function Login() {
   const [user, setUser] = useState(q.get('e') ?? '')
   const [pass, setPass] = useState('')
   const [error, setError] = useState('')
+  const [sso] = useState(() => new URLSearchParams(location.search).get('sso'))
   const [reset, setReset] = useState(false)
   const [busy, setBusy] = useState(false)
   const form = useRef<HTMLFormElement>(null)
@@ -95,7 +96,7 @@ export function Login() {
       <div className="form-header-main"><h1><Raw html={info.title} /></h1><Raw html={info.body} /></div>
       <div className="auth-card">
         <form id="clientLogin" ref={form} onSubmit={submit}>
-          {error && <div className="error-banner">{error}</div>}
+          {(error || sso === 'denied' || sso === 'error') && <div className="error-banner" role="alert">{error || (sso === 'denied' ? t('That account cannot sign in here. Contact the help desk.') : t('Single sign-on failed. Try again.'))}</div>}
           <div className="input-group">
             <label htmlFor="username">{t('Email or Username')}</label>
             <input id="username" placeholder="name@example.com" type="text" name="luser" value={user} onChange={(e) => setUser(e.target.value)} className="nowarn" autoComplete="username" />
