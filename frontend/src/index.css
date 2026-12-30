@@ -418,6 +418,16 @@ button { font: inherit; color: inherit; }
 .rail li.active ul.sub a:hover { background: var(--navy-hover); color: #fff; }
 .rail li.active ul.sub li.on a { background: var(--navy-hover); color: #fff; font-weight: 600; }
 :root[data-rail='narrow'] .rail ul.sub { display: none; }
+/* submenus beside the narrow menu; the wrapper's padding keeps the pointer inside while it crosses the gap */
+.rail-fly { position: fixed; z-index: 600; padding-inline-start: 8px; }
+.rail-fly > div { min-width: 200px; max-width: 280px; max-height: calc(100vh - 16px); overflow-y: auto; padding: 6px; border-radius: var(--radius); background: var(--navy); box-shadow: 0 8px 24px rgba(15, 23, 42, .35); }
+.rail-fly strong { display: block; padding: 6px 10px 8px; margin-bottom: 4px; border-bottom: 1px solid rgba(199, 212, 238, .25); color: #fff; font-size: 13px; text-align: start; }
+.rail .rail-fly ul { flex-direction: column; flex-wrap: nowrap; }
+.rail .rail-fly li { flex: none; }
+.rail .rail-fly li a { flex-direction: row; justify-content: flex-start; padding: 8px 10px; background: transparent; color: var(--on-navy); font-size: 13px; font-weight: 500; text-align: start; }
+.rail .rail-fly li a:hover { background: var(--navy-hover); color: #fff; }
+.rail .rail-fly li.on a { background: var(--navy-active); color: #fff; font-weight: 600; }
+@media (max-width: 760px) { .rail-fly { padding: 4px 0 0; } .rail ul.sub { display: none; } }
 .filelist { list-style: none; margin: 6px 0 0; padding: 0; }
 .filelist li { padding: 2px 0; }
 

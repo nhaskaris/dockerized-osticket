@@ -6,7 +6,7 @@ import { QueueEditor } from './QueueEdit'
 import { AuditLogs } from './Audit'
 import { Assets } from './Assets'
 import { AgentList, AgentPage, DeptList, DeptPage, LogList, RoleList, RolePage, SystemInfo, TeamList, TeamPage } from './Admin'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import NewTicket from './NewTicket'
 import Users from './Users'
 import UserPage from './UserPage'
@@ -185,9 +185,53 @@ function Rail({ shell, onTheme, section, sub, admin }: { shell: Shell | null; on
     addEventListener('click', close)
     return () => removeEventListener('click', close)
   }, [menu])
+  // the narrow menu (and the phone strip) has no room for submenus, so they open beside the icon
+  const [fly, setFly] = useState<{ key: string; style: CSSProperties } | null>(null)
+  const tapped = useRef(false)
+  const openFly = (key: string, el: Element, rows: number) => {
+    const phone = innerWidth <= 760
+    if (wide && !phone) return
+    const r = el.getBoundingClientRect()
+    setFly({ key, style: phone
+      ? { top: r.bottom, left: Math.max(8, Math.min(r.left, innerWidth - 240)) }
+      : { top: Math.max(8, Math.min(r.top, innerHeight - rows * 36 - 56)), insetInlineStart: document.dir === 'rtl' ? innerWidth - r.left : r.right } })
+  }
+  useEffect(() => {
+    if (!fly) return
+    const close = () => setFly(null)
+    const outside = (e: Event) => { if (!(e.target as Element).closest('.has-fly')) close() }
+    const escape = (e: KeyboardEvent) => { if (e.key === 'Escape') close() }
+    addEventListener('pointerdown', outside); addEventListener('keydown', escape); addEventListener('hashchange', close)
+    return () => { removeEventListener('pointerdown', outside); removeEventListener('keydown', escape); removeEventListener('hashchange', close) }
+  }, [fly])
+  const item = (key: string, on: boolean, name: string, title: string, href: string, icon: string, subs: { key: string; href: string; name: string; on: boolean }[]) => {
+    const open = fly?.key === key
+    const links = subs.map((x) => <li key={x.key} className={x.on ? 'on' : ''}><a href={x.href} aria-current={x.on ? 'page' : undefined} onClick={() => setFly(null)}><span>{x.name}</span></a></li>)
+    return (
+      <li key={key} className={(on ? 'active' : '') + (subs.length ? ' has-fly' : '')}
+        onMouseEnter={(e) => subs.length && openFly(key, e.currentTarget, subs.length)} onMouseLeave={() => setFly(null)}
+        onFocus={(e) => subs.length && openFly(key, e.currentTarget, subs.length)}
+        onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setFly(null) }}>
+        <a href={href} title={subs.length && !wide ? undefined : title} aria-current={on ? 'page' : undefined}
+          onPointerDown={(e) => { tapped.current = e.pointerType === 'touch' && !open && subs.length > 0 && (!wide || innerWidth <= 760) }}
+          onClick={(e) => { if (tapped.current) { e.preventDefault(); tapped.current = false; openFly(key, e.currentTarget.parentElement!, subs.length) } }}>
+          <Icon d={icon} size={20} /><span>{name}</span>
+        </a>
+        {on && subs.length > 0 && <ul className="sub">{links}</ul>}
+        {open && <div className="rail-fly" style={fly.style}><div><strong>{name}</strong><ul>{links}</ul></div></div>}
+      </li>
+    )
+  }
+  const subsOf = (id: string): { key: string; href: string; name: string; on: boolean }[] => {
+    const rows: [string, string, string, unknown?][] = id === 'kbase' ? (shell?.kbManage || shell?.kbCanned ? [['faqs', '#/kb', t('FAQs')], ['cats', '#/kb/categories', t('Categories'), shell.kbManage], ['canned', '#/kb/canned', t('Canned Responses'), shell.kbCanned]] : [])
+      : id === 'dashboard' ? [['dash', '#/dashboard', t('Dashboard')], ['dir', '#/directory', t('Agent Directory')], ['profile', '#/profile', t('My Profile')]]
+      : id === 'issues' ? [['issuelist', '#/issues', t('Issues')], ['services', '#/issues/services', t('Services')]]
+      : id === 'users' ? [['users', '#/users', t('Users')], ['orgs', '#/orgs', t('Organizations')]] : []
+    return rows.filter((r) => r.length < 4 || r[3]).map(([key, href, name]) => ({ key, href, name, on: section === id && sub === key }))
+  }
   const toggle = () => { const next = !wide; localStorage.setItem('st-rail', next ? 'wide' : 'narrow'); setWide(next) }
   return (
-    <nav className="rail" aria-label={t('Menu')}>
+    <nav className="rail" aria-label={t('Menu')} onScroll={() => setFly(null)}>
       <ul>
         {admin ? (
           <li className="switch"><a href="/scp/index.php" title={t('Switch to the Agent Panel')}><Icon d={NAV_ICONS.tickets!} size={20} /><span>{t('Agent Panel')}</span></a></li>
@@ -196,55 +240,15 @@ function Rail({ shell, onTheme, section, sub, admin }: { shell: Shell | null; on
         )}
         {admin && ADMIN_TABS(!!shell?.audit).map((tab) => {
           const on = tab.key === 'dashboard' ? ['logs', 'system', 'audits'].includes(admin) : tab.key === 'emails' ? MAIL.includes(admin) : tab.key === 'settings' ? SET.includes(admin) : tab.key === 'manage' ? admin.startsWith('manage:') && !MAIL.includes(admin) && !SET.includes(admin) : tab.key === 'assets' ? admin === 'assets' : admin.startsWith('agent') || (tab.key === 'staff' && ['teams', 'roles', 'departments'].includes(admin))
-          return (
-            <li key={tab.key} className={on ? 'active' : ''}>
-              <a href={tab.href} title={tab.name} aria-current={on ? 'page' : undefined}><Icon d={NAV_ICONS[tab.icon] ?? NAV_ICONS.dot!} size={20} /><span>{tab.name}</span></a>
-              {on && tab.subs && (
-                <ul className="sub">
-                  {tab.subs.map(([k, name, href]) => (
-                    <li key={k} className={admin === k ? 'on' : ''}><a href={href} aria-current={admin === k ? 'page' : undefined}><span>{name}</span></a></li>
-                  ))}
-                </ul>
-              )}
-            </li>
-          )
+          return item(tab.key, on, tab.name, tab.name, tab.href, NAV_ICONS[tab.icon] ?? NAV_ICONS.dot!,
+            (tab.subs ?? []).map(([k, name, href]) => ({ key: k, name, href, on: admin === k })))
         })}
         {!admin && shell?.canCreate && (
           <li className="new"><a href="#/new" title={t('Open a New Ticket')}><Icon d={PLUS} size={18} /><span>{t('New Ticket')}</span></a></li>
         )}
-        {!admin && shell?.nav.map((n) => (
-          <li key={n.id} className={n.id === section ? 'active' : ''}>
-            <a href={n.id === 'tickets' ? '#/' : n.id === 'users' ? '#/users' : n.id === 'tasks' ? '#/tasks' : n.id === 'kbase' ? '#/kb' : n.id === 'dashboard' ? '#/dashboard' : n.id === 'issues' ? '#/issues' : '/scp/' + n.href} title={n.title} aria-current={n.id === section ? 'page' : undefined}>
-              <Icon d={NAV_ICONS[n.id] ?? NAV_ICONS.dot!} size={20} /><span>{n.name}</span>
-            </a>
-            {n.id === 'kbase' && n.id === section && (shell?.kbManage || shell?.kbCanned) && (
-              <ul className="sub">
-                <li className={sub === 'faqs' ? 'on' : ''}><a href="#/kb" aria-current={sub === 'faqs' ? 'page' : undefined}><span>{t('FAQs')}</span></a></li>
-                {shell?.kbManage && <li className={sub === 'cats' ? 'on' : ''}><a href="#/kb/categories" aria-current={sub === 'cats' ? 'page' : undefined}><span>{t('Categories')}</span></a></li>}
-                {shell?.kbCanned && <li className={sub === 'canned' ? 'on' : ''}><a href="#/kb/canned" aria-current={sub === 'canned' ? 'page' : undefined}><span>{t('Canned Responses')}</span></a></li>}
-              </ul>
-            )}
-            {n.id === 'dashboard' && n.id === section && (
-              <ul className="sub">
-                <li className={sub === 'dash' ? 'on' : ''}><a href="#/dashboard" aria-current={sub === 'dash' ? 'page' : undefined}><span>{t('Dashboard')}</span></a></li>
-                <li className={sub === 'dir' ? 'on' : ''}><a href="#/directory" aria-current={sub === 'dir' ? 'page' : undefined}><span>{t('Agent Directory')}</span></a></li>
-                <li className={sub === 'profile' ? 'on' : ''}><a href="#/profile" aria-current={sub === 'profile' ? 'page' : undefined}><span>{t('My Profile')}</span></a></li>
-              </ul>
-            )}
-            {n.id === 'issues' && n.id === section && (
-              <ul className="sub">
-                <li className={sub === 'issuelist' ? 'on' : ''}><a href="#/issues" aria-current={sub === 'issuelist' ? 'page' : undefined}><span>{t('Issues')}</span></a></li>
-                <li className={sub === 'services' ? 'on' : ''}><a href="#/issues/services" aria-current={sub === 'services' ? 'page' : undefined}><span>{t('Services')}</span></a></li>
-              </ul>
-            )}
-            {n.id === 'users' && n.id === section && (
-              <ul className="sub">
-                <li className={sub === 'users' ? 'on' : ''}><a href="#/users" aria-current={sub === 'users' ? 'page' : undefined}><span>{t('Users')}</span></a></li>
-                <li className={sub === 'orgs' ? 'on' : ''}><a href="#/orgs" aria-current={sub === 'orgs' ? 'page' : undefined}><span>{t('Organizations')}</span></a></li>
-              </ul>
-            )}
-          </li>
-        ))}
+        {!admin && shell?.nav.map((n) => item(n.id, n.id === section, n.name, n.title,
+          n.id === 'tickets' ? '#/' : n.id === 'users' ? '#/users' : n.id === 'tasks' ? '#/tasks' : n.id === 'kbase' ? '#/kb' : n.id === 'dashboard' ? '#/dashboard' : n.id === 'issues' ? '#/issues' : '/scp/' + n.href,
+          NAV_ICONS[n.id] ?? NAV_ICONS.dot!, subsOf(n.id)))}
         <li className="collapse">
           <button type="button" onClick={toggle}>
             <Icon d={wide ? 'M15 18l-6-6 6-6' : 'M9 18l6-6-6-6'} size={18} />
