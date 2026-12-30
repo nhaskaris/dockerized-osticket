@@ -13,6 +13,7 @@ from . import (
     admin_queues,
     admin_schedules,
     admin_settings,
+    admin_sso,
     admin_topics,  # noqa: F401 - registers its resource
     admin_translations,
     admin_views,
@@ -144,6 +145,8 @@ urlpatterns = [
     path("lists/<int:pk>/items/sort", admin_lists.ListItemsSort.as_view(), name="list-items-sort"),
     path("lists/<int:pk>/items/import", admin_lists.ListItemsImport.as_view(), name="list-items-import"),
     path("lists/<int:pk>/items/<int:item_id>", admin_lists.ListItemDetail.as_view(), name="list-item"),
+    path("sign-on", admin_sso.Providers.as_view(), name="sign-on"),
+    path("sign-on/<int:pk>", admin_sso.Provider.as_view(), name="sign-on-provider"),
     path("ldap", admin_ldap.Directories.as_view(), name="ldap"),
     path("ldap/test", admin_ldap.Test.as_view(), name="ldap-test"),
     path("ldap/<int:pk>", admin_ldap.Directory.as_view(), name="ldap-directory"),

@@ -12679,3 +12679,84 @@ msgstr "Το XML δεν μπόρεσε να διαβαστεί"
 
 msgid "That account cannot sign in here. Contact the help desk."
 msgstr "Αυτός ο λογαριασμός δεν μπορεί να συνδεθεί εδώ. Επικοινωνήστε με το γραφείο υποστήριξης."
+
+msgid "Add a provider"
+msgstr "Προσθήκη παρόχου"
+
+msgid "Addresses the provider must allow"
+msgstr "Διευθύνσεις που πρέπει να επιτρέπει ο πάροχος"
+
+msgid "Agents and users"
+msgstr "Χειριστές και χρήστες"
+
+msgid "Agents only"
+msgstr "Μόνο χειριστές"
+
+msgid "Authorization address"
+msgstr "Διεύθυνση εξουσιοδότησης"
+
+msgid "Client ID"
+msgstr "Αναγνωριστικό εφαρμογής (Client ID)"
+
+msgid "Client secret"
+msgstr "Μυστικό εφαρμογής (Client secret)"
+
+msgid "Delete this sign-in provider?"
+msgstr "Να διαγραφεί αυτός ο πάροχος σύνδεσης;"
+
+msgid "Email attribute"
+msgstr "Πεδίο email"
+
+msgid "Enter an address that starts with https://"
+msgstr "Δώστε μια διεύθυνση που αρχίζει με https://"
+
+msgid "Enter the client secret"
+msgstr "Δώστε το μυστικό της εφαρμογής"
+
+msgid "Enter the client secret again: the token address changed"
+msgstr "Δώστε ξανά το μυστικό της εφαρμογής: άλλαξε η διεύθυνση token"
+
+msgid "First name attribute"
+msgstr "Πεδίο ονόματος"
+
+msgid "Last name attribute"
+msgstr "Πεδίο επωνύμου"
+
+msgid "Leave empty to keep the stored secret."
+msgstr "Αφήστε το κενό για να μείνει το αποθηκευμένο μυστικό."
+
+msgid "New provider"
+msgstr "Νέος πάροχος"
+
+msgid "Refuse users whose email the provider has not verified"
+msgstr "Απόρριψη χρηστών των οποίων το email δεν έχει επαληθεύσει ο πάροχος"
+
+msgid "Scopes"
+msgstr "Εύρη πρόσβασης (scopes)"
+
+msgid "Shown on the sign-in button."
+msgstr "Εμφανίζεται στο κουμπί σύνδεσης."
+
+msgid "Sign in through an OAuth2 or OpenID Connect provider such as Keycloak."
+msgstr "Σύνδεση μέσω παρόχου OAuth2 ή OpenID Connect, όπως το Keycloak."
+
+msgid "Single sign-on"
+msgstr "Ενιαία σύνδεση"
+
+msgid "Token address"
+msgstr "Διεύθυνση token"
+
+msgid "User information address"
+msgstr "Διεύθυνση στοιχείων χρήστη"
+
+msgid "Username attribute"
+msgstr "Πεδίο ονόματος χρήστη"
+
+msgid "Users only"
+msgstr "Μόνο χρήστες"
+
+msgid "Who signs in with it"
+msgstr "Ποιοι συνδέονται με αυτόν"
+
+msgid "Without this check anyone who can set an email address at the provider can sign in as that user."
+msgstr "Χωρίς αυτόν τον έλεγχο, όποιος μπορεί να ορίσει διεύθυνση email στον πάροχο μπορεί να συνδεθεί ως ο αντίστοιχος χρήστης."

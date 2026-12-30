@@ -71,9 +71,10 @@ def test_single_sign_on_finds_or_registers():
     made = portal_sso.account_of_claims(values, {"email": "new@example.com", "given_name": "New", "family_name": "Person"})
     assert made.status == 1 and made.user.name == "New Person"
     assert portal_sso.account_of_claims(values, {"email": "x@example.com", "email_verified": False}) is None
+    assert portal_sso.account_of_claims({**values, "verify_email": "0"}, {"email": "x@example.com", "email_verified": False})
     config(client_registration="disabled")
     assert portal_sso.account_of_claims(values, {"email": "y@example.com"}) is None
-    assert User.objects.count() == 2 and UserAccount.objects.count() == 2
+    assert User.objects.count() == 3 and UserAccount.objects.count() == 3
 
 
 def test_sso_without_providers():

@@ -64,7 +64,7 @@ def _register(username: str, email: str, name: str) -> UserAccount:
 
 
 def account_of_claims(values: dict, info: dict) -> UserAccount | None:
-    if info.get("email_verified") in (False, "false"):
+    if values.get("verify_email") != "0" and info.get("email_verified") in (False, "false"):
         log.warning("single sign-on: the provider says the address is not verified")
         return None  # an address the provider has not checked proves nothing about whose account it is
     username = _attribute(info, values, "attr_username", "email")
