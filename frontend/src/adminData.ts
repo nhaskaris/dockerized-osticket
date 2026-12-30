@@ -40,13 +40,15 @@ const perms = (groups: Any[]) => groups.map((g) => ({ group: t(g.group), perms: 
 
 // ---- agents
 
+const plain = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase() // accents and case do not count
+
 async function agents(p: Params) {
   const [rows, form] = await Promise.all([
     list(`/agents?${ordering(p, { dept: 'department', login: 'last_login' })}&department=${p.did ?? ''}&team=${p.tid ?? ''}`),
     api('GET', '/agents/form'),
   ])
   return {
-    ...paged(rows.map((a) => ({
+    ...paged(rows.filter((a) => plain(`${a.name} ${a.username}`).includes(plain(String(p.q ?? '')).trim())).map((a) => ({
       id: a.id, name: a.name, username: a.username, active: a.status === 'active', vacation: a.vacation, admin: a.admin, deptId: a.department_id,
       dept: a.department, created: a.created, login: a.last_login ?? '', self: a.self,
     })), p),

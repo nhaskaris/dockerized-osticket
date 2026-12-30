@@ -656,7 +656,7 @@ html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-mo
 .admin .kbform h3 { margin: 18px 0 6px; font-size: 15px; }
 .admin .kbform .utable { margin-bottom: 10px; }
 .admin .kbform select { font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--border-strong); border-radius: 6px; padding: 7px 9px; }
-.admin .row select { padding: 6px 9px; font: inherit; background: var(--card); color: var(--text); border: 1px solid var(--border-strong); border-radius: 6px; }
+.admin .row input[type=search], .admin .row select { padding: 6px 9px; font: inherit; background: var(--card); color: var(--text); border: 1px solid var(--border-strong); border-radius: 6px; }
 .admin .check { display: flex; gap: 8px; align-items: flex-start; margin: 6px 0; }
 .admperms fieldset { border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; }
 .admperms legend { font-weight: 600; padding: 0 6px; }

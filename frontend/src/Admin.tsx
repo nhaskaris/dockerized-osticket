@@ -66,7 +66,7 @@ function AdminList<R extends { id: number }>({ title, route, mass, cols, acts, n
   rowHref?: (r: R) => string; empty: string; exportHref?: string; children?: (d: ListData<R>, reload: () => void, say: (n: { message?: string; warn?: string }) => void) => React.ReactNode
 }) {
   const [p, setP] = useState<Record<string, string>>({ page: '1', ...(params ?? {}) })
-  const { data, error, reload } = useLoad<ListData<R>>(() => adminGet<ListData<R>>(route, { p: p.page, sort: p.sort, order: p.order, did: p.did, tid: p.tid, res: p.res, type: p.type, startDate: p.startDate, endDate: p.endDate }), [route, JSON.stringify(p)])
+  const { data, error, reload } = useLoad<ListData<R>>(() => adminGet<ListData<R>>(route, { p: p.page, q: p.q, sort: p.sort, order: p.order, did: p.did, tid: p.tid, res: p.res, type: p.type, startDate: p.startDate, endDate: p.endDate }), [route, JSON.stringify(p)])
   const [sel, setSel] = useState<number[]>([])
   const [err, setErr] = useState('')
   const [note, setNote] = useState('')
@@ -195,6 +195,7 @@ export function AgentList() {
         { id: 'delete', label: t('Delete'), ask: t('Delete the selected agents? This cannot be undone.'), danger: true },
       ]}
       filters={(set, p, d) => <>
+        <input type="search" value={p.q ?? ''} onChange={(e) => set('q', e.target.value)} placeholder={t('Search')} aria-label={t('Search')} autoComplete="off" />
         <select aria-label={t('Department')} value={p.did ?? ''} onChange={(e) => set('did', e.target.value)}><option value="">{t('All Departments')}</option>{(d as AgentList).depts.map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}</select>
         <select aria-label={t('Team')} value={p.tid ?? ''} onChange={(e) => set('tid', e.target.value)}><option value="">{t('All Teams')}</option>{(d as AgentList).teams.map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}</select>
         <button type="button" className="btn" onClick={() => setMode('perms')}>{t('Reset permissions')}</button>
