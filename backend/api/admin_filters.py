@@ -60,7 +60,7 @@ ACTIONS = {
 def match_fields() -> dict[str, str]:
     forms = dict(Form.objects.filter(type__in=("U", "T", "G")).values_list("pk", "title"))
     fields = FormField.objects.filter(form_id__in=forms).exclude(type__in=("break", "info")).order_by("form_id", "sort")
-    return MATCH_FIELDS | {f"field.{f.pk}": f"{forms[f.form_id]} / {f.label}" for f in fields}
+    return MATCH_FIELDS | {"topicId": N_("Help Topic")} | {f"field.{f.pk}": f"{forms[f.form_id]} / {f.label}" for f in fields}
 
 
 def pattern(value: str) -> str:

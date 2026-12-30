@@ -330,7 +330,8 @@ def _open(inc: Incoming, email_id: int | None) -> Result:
     what = {"name": name, "email": address, "subject": subject, "body": (inc.body or "").strip(), "reply-to": inc.reply_to,
             "reply-to-name": inc.reply_to_name, "addressee": inc.addressee}
     try:
-        outcome = filters.evaluate(what, address, target="Email", email_id=email_id)
+        to = Email.objects.filter(pk=email_id).first() if email_id else None
+        outcome = filters.evaluate(what, address, target="Email", email_id=email_id, topic_id=to.topic_id if to else None)
     except Problem as exc:
         if exc.status_code == 403:
             raise Denied(f"Ticket rejected ({address}) by a filter") from exc

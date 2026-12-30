@@ -251,7 +251,7 @@ def _create(request, user: User, topic: HelpTopic, subject: str, body: str, rich
         for field, text in create._form_values(form, given, off.get(form.pk, ()), client=True):
             if field.type != "files":
                 seen[f"field.{field.pk}"] = text
-    outcome = filters.evaluate(seen, address)
+    outcome = filters.evaluate(seen, address, topic_id=topic.pk)
     values = outcome.values
     limit = int(config("max_open_tickets", "0") or 0)
     if limit and Ticket.objects.filter(user=user, status__state="open").count() >= limit:

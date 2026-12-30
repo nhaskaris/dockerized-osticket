@@ -2,7 +2,7 @@ import json
 import re
 from dataclasses import dataclass, field
 
-from osticket.models import Filter, FilterAction, FilterRule
+from osticket.models import Filter, FilterAction, FilterRule, FormEntryValue, FormField, UserEmail
 
 from . import banlist
 from .problems import Problem
@@ -72,6 +72,26 @@ def matches(flt: Filter, rules: list[FilterRule], what: dict) -> bool:
     return result
 
 
+def _complete(what: dict, address: str, topic_id: int | None) -> dict:
+    """What the rules can name, as in the PHP: the help topic, the user's and organization's details, the built-in fields."""
+    from .create import org_for_domain
+
+    seen = dict(what)
+    if topic_id:
+        seen["topicId"] = str(topic_id)
+    found = UserEmail.objects.filter(address__iexact=address).select_related("user").first() if address else None
+    org_id = (found.user.org_id if found else None) or getattr(org_for_domain(address), "pk", None)
+    for kind, owner in (("U", found.user_id if found else None), ("O", org_id)):
+        if owner:
+            for row in FormEntryValue.objects.filter(entry__object_type=kind, entry__object_id=owner):
+                seen.setdefault(f"field.{row.field_id}", row.value or "")
+    columns = {"name": "name", "email": "email", "subject": "subject", "message": "body"}
+    for pk, name in FormField.objects.filter(form__type__in=("U", "T"), name__in=columns).values_list("pk", "name"):
+        if columns[name] in what:
+            seen[f"field.{pk}"] = what[columns[name]]
+    return seen
+
+
 def _config(action: FilterAction) -> dict:
     try:
         data = json.loads(action.configuration or "{}")
@@ -80,11 +100,13 @@ def _config(action: FilterAction) -> dict:
     return data if isinstance(data, dict) else {}
 
 
-def evaluate(what: dict, address: str, *, target: str = "Web", email_id: int | None = None) -> Outcome:
+def evaluate(what: dict, address: str, *, target: str = "Web", email_id: int | None = None,
+             topic_id: int | None = None) -> Outcome:
     from osticket.models import Department, HelpTopic
 
     if banlist.is_banned(address):
         raise Problem(403, "rejected", "This help desk is for use by authorized users only")
+    seen = _complete(what, address, topic_id)
     out = Outcome()
     candidates = Filter.objects.filter(isactive=1, target__in=("Any", target))
     if email_id:
@@ -93,7 +115,7 @@ def evaluate(what: dict, address: str, *, target: str = "Web", email_id: int | N
         if flt.name == banlist.NAME:
             continue  # handled above, and it only has a "reject" action
         rules = list(FilterRule.objects.filter(filter=flt, isactive=1).order_by("pk"))
-        if not matches(flt, rules, what):
+        if not matches(flt, rules, seen):
             continue
         actions = list(FilterAction.objects.filter(filter=flt).order_by("sort", "pk"))
         out.matched.append((flt, actions))
@@ -130,7 +152,7 @@ def evaluate(what: dict, address: str, *, target: str = "Web", email_id: int | N
                     changed = {**what, "email": wanted}
                     if what.get("reply-to-name"):
                         changed["name"] = what["reply-to-name"]
-                    again = evaluate(changed, wanted, target=target, email_id=email_id)
+                    again = evaluate(changed, wanted, target=target, email_id=email_id, topic_id=topic_id)
                     again.values["email"], again.values["name"] = wanted, changed.get("name", "")
                     return again
         if flt.stop_onmatch:

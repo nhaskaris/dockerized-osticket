@@ -314,7 +314,7 @@ def _create(staff: Staff, data: dict, ip: str) -> Ticket:
         for fld, text in _form_values(form, given, off.get(form.pk, ())):
             if fld.type != "files":
                 seen[f"field.{fld.pk}"] = text
-    outcome = filters.evaluate(seen, address)
+    outcome = filters.evaluate(seen, address, topic_id=topic.pk)
     values = outcome.values
     if "topic" in values and values["topic"] != topic.pk:
         topic = HelpTopic.objects.get(pk=values["topic"])

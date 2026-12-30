@@ -101,7 +101,7 @@ def create_ticket(key: ApiKey, request) -> Ticket:
     for pk, column in FormField.objects.filter(name__in=("name", "email", "subject"), form__type__in=("U", "T")).values_list("pk", "name"):
         seen[f"field.{pk}"] = seen[column]
     seen |= {f"field.{pk}": str(value) for pk, value in given.items()}
-    outcome = filters.evaluate(seen, email, target="API")
+    outcome = filters.evaluate(seen, email, target="API", topic_id=topic.pk if topic else None)
     values = outcome.values
     if values.get("topic"):
         topic = HelpTopic.objects.filter(pk=values["topic"]).first() or topic
