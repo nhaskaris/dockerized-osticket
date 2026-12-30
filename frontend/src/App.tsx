@@ -408,6 +408,43 @@ function Card({ row, cols, selected, queue, search, adv, checked, onCheck }: { r
   )
 }
 
+/** The list view: one line per ticket, with the queue's own columns. */
+function Table({ data, open, queue, search, adv, picked, onPick }: { data: TicketList; open?: number; queue?: number; search?: string; adv?: string; picked: number[]; onPick: (ids: number[]) => void }) {
+  const all = data.rows.length > 0 && data.rows.every((r) => picked.includes(r.id))
+  return (
+    <div className="ttable">
+      <table className="utable">
+        <thead><tr>
+          <th className="ck"><input type="checkbox" aria-label={t('Select all')} checked={all} onChange={() => onPick(all ? [] : data.rows.map((r) => r.id))} /></th>
+          {data.columns.map((c) => <th key={c.id}>{c.heading}</th>)}
+        </tr></thead>
+        <tbody>
+          {data.rows.map((r) => {
+            const href = link({ queue, search, adv, ticket: r.id })
+            return (
+              <tr key={r.id} className={r.id === open || picked.includes(r.id) ? 'on' : ''}>
+                <td className="ck"><input type="checkbox" checked={picked.includes(r.id)} onChange={() => onPick(picked.includes(r.id) ? picked.filter((x) => x !== r.id) : [...picked, r.id])} aria-label={t('Select ticket %s', r.number)} /></td>
+                {data.columns.map((c, i) => {
+                  const v = r.cells[i] ?? ''
+                  if (c.kind.includes('number')) return <td key={c.id} className="nowrap"><a href={href}><strong>{r.number}</strong></a></td>
+                  if (c.kind.includes('subject')) return (
+                    <td key={c.id} className="subjcell">
+                      {r.overdue && <span className="od" title={t('Overdue')}><Icon d={CLOCK} size={14} /></span>} <a href={href}>{r.subject}</a>
+                      {r.threads > 1 && <span className="meta"> <Icon d={CHAT} size={14} /> {r.threads}</span>}
+                      {r.attachments > 0 && <span className="meta"> <Icon d={CLIP} size={14} /> {r.attachments}</span>}
+                    </td>
+                  )
+                  return <td key={c.id} className={c.kind.includes('lastupdate') ? 'nowrap' : undefined}>{v && c.kind.includes('priority') ? <b className={'pill ' + v.toLowerCase().replace(/[^a-z]+/g, '')}>{v}</b> : v}</td>
+                })}
+              </tr>
+            )
+          })}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
 function BulkBar({ count, total, csrf, ids, rows, onAll, onClear, onDone }: { count: number; total: number; csrf: string; ids: number[]; rows: Row[]; onAll: () => void; onClear: () => void; onDone: () => void }) {
   const [opts, setOpts] = useState<Options | null>(null)
   const [busy, setBusy] = useState(false)
@@ -473,6 +510,8 @@ export default function App() {
   const [saved, setSaved] = useState<SavedSearch[]>([])
   const [dlg, setDlg] = useState<'adv' | 'save' | null>(null)
   const [compact, setCompact] = useState(() => localStorage.getItem('st-density') === 'compact')
+  const [table, setTable] = useState(() => localStorage.getItem('st-layout') === 'list')
+  const layout = (list: boolean) => { localStorage.setItem('st-layout', list ? 'list' : 'cards'); setTable(list) }
   const [saveName, setSaveName] = useState('')
   const [saveError, setSaveError] = useState('')
   const advObj: Adv = (() => { try { return route.adv ? (JSON.parse(route.adv) as Adv) : {} } catch { return {} } })()
@@ -551,7 +590,7 @@ export default function App() {
         route.kb.view === 'cats' ? <Categories edit={route.kb.id} /> :
         route.kb.view === 'canned' ? <CannedList edit={route.kb.id} /> :
         <KbBrowse cid={route.kb.id} key={route.kb.id ?? 0} />}</div></div> : route.tasks ? <div className="body usersbody"><div className="dirmain"><TaskList queue={route.tq ?? 'open'} task={route.task} /></div></div> : route.orgs || route.users ? <div className="body usersbody"><div className="dirmain">{route.orgs ? (route.org ? <OrgPage id={route.org} /> : <OrgList />) : route.user ? <UserPage id={route.user} /> : <Users />}</div></div> :
-      <div className={'body' + (route.create ? ' creating' : '')}>
+      <div className={'body' + (route.create ? ' creating' : table ? ' listview' : '')}>
         <Views queues={queues} counts={counts} current={route.search || route.adv || route.create ? undefined : queue} saved={saved} onAdvanced={() => setDlg('adv')}
           onDeleteSaved={async (id) => { if (!shell) return; try { await deleteSearch(shell.csrf, id); setSaved((l) => l.filter((x) => x.id !== id)); if (wanted === id) location.hash = '#/' } catch (e) { fail(e) } }} />
         {route.create ? <NewTicket key={`${route.from ?? 0}-${route.forUser ?? 0}`} from={route.from} forUser={route.forUser} /> : <>
@@ -561,6 +600,10 @@ export default function App() {
             <span className="spacer" />
             {route.adv && shell && <button type="button" className="btn" onClick={() => { setSaveName(''); setSaveError(''); setDlg('save') }}>{t('Save search')}</button>}
             {route.adv && <button type="button" className="btn" onClick={() => setDlg('adv')}>{t('Edit search')}</button>}
+            <span className="viewswitch" role="group" aria-label={t('View')}>
+              <button type="button" className="btn" aria-pressed={!table} onClick={() => layout(false)}>{t('Cards')}</button>
+              <button type="button" className="btn" aria-pressed={table} onClick={() => layout(true)}>{t('List')}</button>
+            </span>
             <button type="button" className="btn dens" onClick={toggleDensity} aria-pressed={compact} title={t('Density')}>{compact ? t('Comfortable') : t('Compact')}</button>
             {data && data.total > 0 && <a className="btn" href={ticketsExportUrl(queue, route.search, route.adv)}>{t('Export')}</a>}
             {data && <FiltersMenu sorts={data.sorts} onSort={(s) => { setData(null); setPage(1); setSort(s) }} />}
@@ -573,12 +616,13 @@ export default function App() {
           {error && <div className="state err">{error}</div>}
           {!data && !error && <SkCards />}
           {data && !data.rows.length && <div className="state">{t('Query returned 0 results.')}</div>}
-          <div className={'cards' + (compact ? ' compact' : '')}>
+          {table && data && data.rows.length > 0 && <div className={compact ? 'compact' : undefined}><Table data={data} open={open} queue={queue} search={route.search} adv={route.adv} picked={picked} onPick={setPicked} /></div>}
+          {!table && <div className={'cards' + (compact ? ' compact' : '')}>
             {data?.rows.map((r) => (
               <Card key={r.id} row={r} cols={data.columns} selected={r.id === open} queue={queue} search={route.search} adv={route.adv}
                 checked={picked.includes(r.id)} onCheck={() => setPicked(picked.includes(r.id) ? picked.filter((x) => x !== r.id) : [...picked, r.id])} />
             ))}
-          </div>
+          </div>}
           {data && (
             <div className="foot">
               <span>{data.total ? t('%1$s–%2$s of %3$s', (data.page - 1) * data.pageSize + 1, Math.min(data.total, data.page * data.pageSize), data.total) : ''}</span>

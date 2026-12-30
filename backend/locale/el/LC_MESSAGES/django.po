@@ -12760,3 +12760,6 @@ msgstr "Ποιοι συνδέονται με αυτόν"
 
 msgid "Without this check anyone who can set an email address at the provider can sign in as that user."
 msgstr "Χωρίς αυτόν τον έλεγχο, όποιος μπορεί να ορίσει διεύθυνση email στον πάροχο μπορεί να συνδεθεί ως ο αντίστοιχος χρήστης."
+
+msgid "Cards"
+msgstr "Κάρτες"

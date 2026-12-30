@@ -957,3 +957,23 @@ html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-mo
 .pf-inline { display: flex; flex-wrap: wrap; gap: 8px; }
 .dfield .pf-inline input { flex: 1 1 220px; width: auto; }
 .pf-inline .btn:disabled { opacity: .5; cursor: default; }
+
+/* tickets: cards beside the ticket, or a full-width list */
+.viewswitch { display: inline-flex; }
+.viewswitch .btn { border-radius: 0; }
+.viewswitch .btn:first-child { border-start-start-radius: 8px; border-end-start-radius: 8px; }
+.viewswitch .btn:last-child { border-start-end-radius: 8px; border-end-end-radius: 8px; margin-inline-start: -1px; }
+.viewswitch .btn[aria-pressed='true'] { background: var(--primary-solid); border-color: var(--primary-solid); color: #fff; }
+.ttable { overflow-x: auto; padding: 0 12px 12px; }
+.ttable .nowrap { white-space: nowrap; }
+.ttable .subjcell { min-width: 180px; }
+.ttable .utable th, .ttable .utable td { padding-inline: 8px; }
+.ttable .meta { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.ttable .od { color: #dc2626; }
+.compact .ttable td { padding-block: 5px; }
+.body.listview { grid-template-columns: 250px minmax(0, 1fr); }
+.body.listview > .pane { display: none; }
+.shell.reading .body.listview > .list { display: none; }
+.shell.reading .body.listview > .pane { display: block; }
+.shell.reading .body.listview > .pane .panebar .back { display: inline; }
+@container (max-width: 760px) { .body.listview { grid-template-columns: 1fr; } }
