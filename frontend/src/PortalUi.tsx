@@ -50,11 +50,14 @@ export const Spinner = () => <div className="pspin" role="status" aria-label={t(
 // text the server wrote (page content, an answer): it is already cleaned there
 export const Raw = ({ html, className }: { html: string; className?: string }) => <div className={className} dangerouslySetInnerHTML={{ __html: html }} />
 
+// the button that was pressed is far below the banner
+const reveal = (el: HTMLElement | null) => el?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+
 export function Errors({ errors, message }: { errors?: Record<string, string>; message?: string }) {
   const list = Object.values(errors ?? {}).filter(Boolean)
   if (!message && !list.length) return null
   return (
-    <div className="error-banner" role="alert">
+    <div className="error-banner" role="alert" ref={reveal}>
       <i className="icon-warning-sign" /> <strong>{message || t('Please correct the following errors:')}</strong>
       {list.length > 0 && list.join(' ') !== message && <ul>{[...new Set(list)].filter((m) => m !== message).map((m) => <li key={m}>{m}</li>)}</ul>}
     </div>

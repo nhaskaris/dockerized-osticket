@@ -48,7 +48,7 @@ export function OpenTicket() {
       setForm(x)
       // what was typed stays when the topic changes
       setVals((v) => ({ ...startValues([...x.groups.flatMap((g) => g.fields), ...(x.subject ? [x.subject] : [])]), ...v }))
-    }).catch((e) => setMessage(e.message))
+    }).catch((e) => { if (live) { setForm(null); setMessage(e.message) } })
     return () => { live = false }
   }, [topic])
 
@@ -74,8 +74,10 @@ export function OpenTicket() {
   const q = search.trim().toLowerCase()
   const cards = q ? info.topics.filter((x) => x.name.toLowerCase().includes(q)) : level
   const hasChildren = (name: string) => info.topics.some((x) => x.name.startsWith(name + SEP))
+  // moving to another category drops the chosen topic and its form; what was typed stays
+  const browse = (next: string[]) => { setPath(next); setTopic(0); setErrors({}); setMessage('') }
   const pick = (x: { id: number; name: string }) => {
-    if (hasChildren(x.name)) { setPath(x.name.split(SEP)); setSearch(''); return }
+    if (hasChildren(x.name)) { browse(x.name.split(SEP)); setSearch(''); return }
     setTopic(x.id)
   }
   const set = (k: string, v: string | boolean | string[]) => setVals((p) => ({ ...p, [k]: v }))
@@ -126,8 +128,8 @@ export function OpenTicket() {
             </div>
             {!q && (
               <div id="topic-breadcrumb" className="breadcrumb-nav">
-                <span className={`breadcrumb-item${path.length ? '' : ' active'}`} onClick={() => setPath([])}>{t('All Categories')}</span>
-                {path.map((p, i) => <span key={p + i} className={`breadcrumb-item${i === path.length - 1 ? ' active' : ''}`} onClick={() => setPath(path.slice(0, i + 1))}> / {p}</span>)}
+                <span className={`breadcrumb-item${path.length ? '' : ' active'}`} onClick={() => browse([])}>{t('All Categories')}</span>
+                {path.map((p, i) => <span key={p + i} className={`breadcrumb-item${i === path.length - 1 ? ' active' : ''}`} onClick={() => browse(path.slice(0, i + 1))}> / {p}</span>)}
               </div>
             )}
             <div id="topic-cards-container" className="topic-grid">
@@ -151,7 +153,7 @@ export function OpenTicket() {
                 </div>
                 {info.files.enabled && <Attach files={files} setFiles={setFiles} max={info.files.max} types={info.files.types} />}
                 {form.groups.map((g) => (
-                  <div key={g.title} className="form-section">
+                  <div key={g.fields[0]?.id ?? g.title} className="form-section">
                     <h3>{g.title}</h3>
                     {g.fields.map((f) => <Field key={f.id} f={f} value={vals[f.id]} error={err(f)} onChange={(v) => set(f.id, v)} />)}
                   </div>

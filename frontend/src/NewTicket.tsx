@@ -138,7 +138,7 @@ export default function NewTicket({ from, forUser }: { from?: number; forUser?: 
         </fieldset>
 
         {groups.map((g) => (
-          <fieldset key={g.title}>
+          <fieldset key={g.fields[0]?.key ?? g.title}>
             <legend>{g.title}</legend>
             {g.fields.map((f) => {
               const v = extra[f.key]
