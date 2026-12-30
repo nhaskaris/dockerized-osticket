@@ -977,3 +977,5 @@ html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-mo
 .shell.reading .body.listview > .pane { display: block; }
 .shell.reading .body.listview > .pane .panebar .back { display: inline; }
 @container (max-width: 760px) { .body.listview { grid-template-columns: 1fr; } }
+.list .head { flex-wrap: wrap; row-gap: 8px; }
+.list .head h1, .list .head .menu > button { white-space: nowrap; }

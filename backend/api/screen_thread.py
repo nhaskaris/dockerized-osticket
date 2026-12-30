@@ -3,8 +3,23 @@
 import hashlib
 import html
 import json
+from datetime import UTC, datetime
+from zoneinfo import ZoneInfo
 
-from osticket.models import Department, Staff, Team, ThreadEvent, TicketStatus, User
+from django.utils.html import strip_tags
+
+from osticket.models import (
+    Config,
+    Department,
+    FormField,
+    HelpTopic,
+    Sla,
+    Staff,
+    Team,
+    ThreadEvent,
+    TicketStatus,
+    User,
+)
 
 from .profile import avatar_source, avatar_url
 
@@ -50,6 +65,65 @@ def _lookup(model, value, field: str) -> str:
     return str(getattr(row, field)) if row else str(value or "")
 
 
+BUILTIN = {"topic_id": "Help Topic", "sla_id": "SLA Plan", "source": "Ticket Source", "duedate": "Due Date"}
+LOOKUPS = {"topic_id": (HelpTopic, "topic"), "sla_id": (Sla, "name")}
+
+
+def _due(value) -> str:
+    """A due date is logged in UTC; it is shown in the help desk's time zone."""
+    try:
+        when = datetime.strptime(str(value), "%Y-%m-%d %H:%M:%S").replace(tzinfo=UTC)
+        zone = Config.objects.filter(namespace="core", key="default_timezone").values_list("value", flat=True).first()
+        return when.astimezone(ZoneInfo(zone or "UTC")).strftime("%Y-%m-%d %H:%M")
+    except (ValueError, KeyError):
+        return str(value)
+
+
+def _shown(key: str, field, value) -> str:
+    """One side of a change as text."""
+    if value in (None, "", []):
+        return "—"
+    if key in LOOKUPS:
+        return _lookup(LOOKUPS[key][0], value, LOOKUPS[key][1])
+    if key == "duedate":
+        return _due(value)
+    if isinstance(value, list):  # [name, id]
+        value = value[0] if len(value) == 2 else ", ".join(map(str, value))
+    if field is not None and field.type == "bool":
+        return "Yes" if str(value) == "1" else "No"
+    if isinstance(value, str) and value.startswith("{"):  # a choice, stored as {"key":"name"}
+        try:
+            value = json.loads(value)
+        except ValueError:
+            pass
+    if isinstance(value, dict):
+        value = ", ".join(map(str, value.values()))
+    text = " ".join(html.unescape(strip_tags(str(value))).split())
+    return text[:80] + "…" if len(text) > 80 else text or "—"
+
+
+def _changes(data: dict) -> list[str]:
+    """What an edit changed, "Label: old → new" for each; the values are escaped."""
+    fields = data.get("fields") if isinstance(data.get("fields"), dict) else {}
+    found = {str(f.pk): f for f in FormField.objects.filter(pk__in=[int(k) for k in fields if str(k).isdigit()])}
+    out = []
+    for key, pair in [*((k, data[k]) for k in BUILTIN if k in data), *fields.items()]:
+        if not (isinstance(pair, list) and len(pair) == 2):
+            continue
+        old, new = pair
+        if new is None and isinstance(old, list):  # osTicket logged this for a priority that had not changed
+            continue
+        field = found.get(str(key))
+        label = BUILTIN.get(key) or (field.label if field else str(key))
+        if field is not None and field.type == "files":
+            out.append(f"{html.escape(label)} changed")
+            continue
+        before, after = _shown(key, field, old), _shown(key, field, new)
+        if before != after:
+            out.append(f"{html.escape(label)}: {html.escape(before)} → <strong>{html.escape(after)}</strong>")
+    return out
+
+
 def describe(event: ThreadEvent, who: str) -> str:
     """HTML of one line; every name in it is escaped."""
     kind, data = event.event.name if event.event else "", _data(event)
@@ -82,6 +156,8 @@ def describe(event: ThreadEvent, who: str) -> str:
             return f"{by} changed ownership to {b(_lookup(User, data['owner'], 'name'))}"
         if "status" in data:
             return f"{by} changed the status to {b(_lookup(TicketStatus, data['status'], 'name'))}"
+        if changes := _changes(data):
+            return f"{by} edited this — {'; '.join(changes)}"
     if kind == "closed" and "status" in data:
         return f"{by} closed this with status {b(_lookup(TicketStatus, data['status'], 'name'))}"
     if kind in ("merged", "linked", "unlinked"):
