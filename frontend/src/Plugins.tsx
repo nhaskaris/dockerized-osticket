@@ -154,12 +154,10 @@ function Confirm({ title, text, onClose, onYes }: { title: string; text: string;
   )
 }
 
-/* choose a .zip, read what it is, confirm with your password */
+/* choose a .zip, read what it is, install it */
 function Upload() {
   const [found, setFound] = useState<Preview | null>(null)
-  const [password, setPassword] = useState('')
   const [err, setErr] = useState('')
-  const [passwordErr, setPasswordErr] = useState('')
   const [busy, setBusy] = useState(false)
   async function send(file: File) {
     setErr(''); setFound(null); setBusy(true)
@@ -171,14 +169,12 @@ function Upload() {
   async function install(e: FormEvent) {
     e.preventDefault()
     if (!found) return
-    setErr(''); setPasswordErr(''); setBusy(true)
+    setErr(''); setBusy(true)
     try {
-      await api('POST', `/plugins/${found.id}/install`, { token: found.token, password })
+      await api('POST', `/plugins/${found.id}/install`, { token: found.token })
       location.hash = `${BASE}/${found.id}`
     } catch (x) {
-      const fields = (x as { errors?: Record<string, string[]> }).errors
-      if (fields?.password) setPasswordErr(t(fields.password[0]))
-      else setErr((x as Error).message)
+      setErr((x as Error).message)
       setBusy(false)
     }
   }
@@ -195,10 +191,6 @@ function Upload() {
         <Reacts list={found.reacts_to} />
         {found.replaces_version && <p className="muted">{t('Replaces version %s. Its settings are kept.', found.replaces_version)}</p>}
         <p className="muted">{t('A plugin runs on the server and can read ticket data. Install only code you trust.')}</p>
-        <label className="dfield"><span>{t('Your password')}</span>
-          <input type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
-          {passwordErr && <small className="error" role="alert">{passwordErr}</small>}
-        </label>
         <div className="dfoot"><button type="submit" className="send" disabled={busy}>{busy ? t('Working…') : t('Install')}</button></div>
       </form>}
     </>
