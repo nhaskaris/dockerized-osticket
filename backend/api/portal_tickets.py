@@ -278,7 +278,6 @@ def page_of(who: Visitor, ticket: Ticket) -> dict:
             for _, f, v in _edit_fields(ticket)] if ticket.user_id == who.user.pk else []
     merged, final = _merged_away(ticket), _closed_for_good(ticket)
     owner = ticket.user
-    allowed = [p.strip() for p in core("allowed_filetypes").replace("\n", ",").split(",") if p.strip()]
     return {
         "id": ticket.pk, "number": ticket.number, "subject": (cdata.subject if cdata else "") or "",
         "status": content_i18n.status_name(ticket.status), "state": "closed" if ticket.status.state == "closed" else "open",
@@ -288,7 +287,7 @@ def page_of(who: Visitor, ticket: Ticket) -> dict:
         "can_reply": not final and not merged, "reopens": ticket.status.state == "closed" and not final,
         "closed_final": final, "merged_into": merged,
         "can_edit": bool(edit), "edit_fields": edit,
-        "files": {"max": files.max_size(), "types": allowed}, "rich_text": switched_on("enable_richtext", "1"),
+        "files": {"max": files.max_size(), "types": files.allowed_types()}, "rich_text": switched_on("enable_richtext", "1"),
         "phone": _phone(owner),
         "offer_account": who.guest and core("client_registration", "public") in ("public", "auto"),
     }

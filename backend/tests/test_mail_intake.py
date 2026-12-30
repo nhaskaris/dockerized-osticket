@@ -354,7 +354,7 @@ def test_a_picture_shown_by_the_body_is_an_inline_attachment_the_agent_can_see(d
     assert signed_in(w["ann"]).get(f"/api/v1/tickets/{w['t'].pk}/attachments/{att.pk}").content == PNG
 
 
-def test_a_picture_the_body_does_not_show_or_that_is_not_a_safe_image_stays_an_ordinary_file(desk):
+def test_a_picture_is_inline_only_where_shown_and_a_refused_file_is_named_in_the_message(desk):
     from osticket.models import Attachment
     w = desk
     msg = html_mail(cid="unused")
@@ -364,7 +364,8 @@ def test_a_picture_the_body_does_not_show_or_that_is_not_a_safe_image_stays_an_o
     msg.get_payload()[1].add_related(svg, "image", "svg+xml", cid="<other>", filename="a.svg")
     result = intake.process(msg.as_bytes(), w["email_id"])
     rows = {a.name or a.file.name: a.inline for a in Attachment.objects.filter(object_id=result.entry.pk, type="H").select_related("file")}
-    assert rows["shot.png"] == 1 and rows["a.svg"] == 0  # an SVG is never shown inline
+    assert rows["shot.png"] == 1 and "a.svg" not in rows
+    assert "a.svg" in ThreadEntry.objects.get(pk=result.entry.pk).body
 
 
 def test_the_quoted_reply_is_cut_at_the_separator_when_the_setting_is_on(desk):

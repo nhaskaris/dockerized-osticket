@@ -219,7 +219,7 @@ def test_unsaved_messages_show_and_send_the_stock_text(w, settings, tmp_path):
 
 
 def test_pictures_in_a_page_are_kept_and_shown(w, settings):
-    png = SimpleUploadedFile("dot.png", b"\\x89PNG\\r\\n\\x1a\\n" + b"0" * 20, content_type="image/png")
+    png = SimpleUploadedFile("dot.png", b"\x89PNG\r\n\x1a\n" + b"0" * 20, content_type="image/png")
     token = w["c"].post("/api/v1/uploads", {"file": png}).json()["results"][0]
     key = File.objects.get().key
     out = add(w, "pages", {"name": "Pic", "body": f'<p>Logo <img src="cid:{key}"></p>', "new_files": [token["token"]]})

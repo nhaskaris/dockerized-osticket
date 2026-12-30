@@ -31,6 +31,7 @@ from osticket.models import (
 from .. import actions, banlist, create, files, filters, merge, plugins, richtext, syslog, tasks, webhooks
 from .. import permissions as perm
 from .. import sla as sla_module
+from ..i18n.current import say
 from ..problems import Problem
 from . import autoreply, notices
 from .alerts import can_see
@@ -208,12 +209,13 @@ def _store_files(entry: ThreadEntry, inc: Incoming) -> None:
     """Keep the mail's attachments. A picture the HTML body shows by Content-ID is stored as an *inline* attachment (not a
     file in the list) and the body points at the stored file's key, as the PHP does (Thread::addEntry)."""
     shown = {m.group(3).strip().lower() for m in CID_IMAGE.finditer(entry.body or "")} if entry.format == "html" else set()
-    stored, inline, keys = [], set(), {}
+    stored, inline, keys, refused = [], set(), {}, []
     for item in inc.attachments:
         try:
             file = files.store(item.name, item.data, item.mime)
         except Problem as exc:
             log.warning("Attachment %s of %s skipped: %s", item.name, inc.mid, exc.detail)
+            refused.append(item.name)
             continue
         stored.append(file)
         if item.cid and item.cid.lower() in shown and file.type in files.INLINE_IMAGES:
@@ -223,6 +225,10 @@ def _store_files(entry: ThreadEntry, inc: Incoming) -> None:
     if keys:
         entry.body = CID_IMAGE.sub(
             lambda m: f"{m.group(1)}{m.group(2)}cid:{keys.get(m.group(3).strip().lower(), m.group(3))}{m.group(2)}", entry.body)
+    if refused:  # whoever reads the ticket should know that something was sent and is not here
+        line = say('Attachments that were not accepted: %s', ", ".join(refused))
+        entry.body += f"<p><em>{html.escape(line)}</em></p>" if entry.format == "html" else f"\n\n{line}"
+    if keys or refused:
         entry.save()
 
 

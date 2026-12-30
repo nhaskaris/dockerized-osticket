@@ -48,6 +48,7 @@ from . import sla as sla_module
 from .admin_common import validated
 from .create import USER_FORM_ID, org_for_domain
 from .directory import invalid
+from .i18n.current import say
 from .kb import topic_names
 from .mail import autoreply
 from .mail.notices import company, config, system_actor
@@ -111,7 +112,7 @@ def _check_captcha(request, given: str) -> None:
 
 
 def _file_rules() -> dict:
-    return {"max": files.max_size(), "types": [p.strip() for p in core("allowed_filetypes").replace("\n", ",").split(",") if p.strip()]}
+    return {"max": files.max_size(), "types": files.allowed_types()}
 
 
 class Options(PortalView):
@@ -141,6 +142,17 @@ def _public_topic(topic_id) -> HelpTopic:
     return topic
 
 
+def _subject(topic: HelpTopic) -> tuple[bool, FormField | None]:
+    """A topic may switch off the ticket form's summary; a field named "subject" on its own form then takes its place."""
+    off = create.disabled_fields(topic)
+    main = Form.objects.filter(type="T").order_by("pk").first()
+    if main is None or not FormField.objects.filter(form=main, name="subject", pk__in=off.get(main.pk, [])).exists():
+        return False, None
+    return True, next((field for form in create.topic_forms(topic) for field in portal_fields.shown(form.pk)
+                       if field.name == "subject" and field.pk not in off.get(form.pk, [])
+                       and field.flags & portal_fields.CLIENT_EDIT), None)
+
+
 class TopicForm(PortalView):
     """The fields a help topic adds; subject and message are answered separately, the page draws them itself."""
 
@@ -162,6 +174,8 @@ class TopicForm(PortalView):
             if listed:
                 groups.append({"title": content_i18n.form_title(form),
                                "instructions": richtext.clean(content_i18n.form_instructions(form)), "fields": listed})
+        if own := _subject(topic)[1]:
+            core_fields["subject"] = portal_fields.info(own)
         return Response({"groups": groups, **core_fields})
 
 
@@ -216,8 +230,16 @@ def open_ticket(request) -> Response:
     topic = next((t for t in public_topics() if t.pk == data["topic_id"]), None)
     if topic is None:
         raise invalid("topic_id", "Select a Help Topic")
-    if not data["subject"].strip():
+    replaced, own = _subject(topic)
+    subject = data["subject"].strip()
+    if own:
+        if not subject and portal_fields.required(own):
+            raise invalid(str(own.pk), say('%s is required', content_i18n.phrase('field.label', own.pk, own.label)))
+        given = given | {str(own.pk): subject}
+    elif not subject and not replaced:
         raise invalid("subject", "Issue Summary is required")
+    # as osTicket does: a ticket without a summary is named after its help topic
+    subject = subject or webhooks.topic_name(topic)[:255]
     rich = bool(data["html"]) and switched_on("enable_richtext", "1")
     body = richtext.clean(data["html"]) if rich else actions.plain_body(data["text"])
     if (richtext.is_blank(body) if rich else not body) and not sent:
@@ -233,7 +255,7 @@ def open_ticket(request) -> Response:
     with transaction.atomic(), webhooks.held():
         user = who.user if who else _guest_user(email, name, contact)
         given = given | _field_uploads(request, topic)
-        ticket = _create(request, user, topic, data["subject"].strip(), body, rich, given, sent)
+        ticket = _create(request, user, topic, subject, body, rich, given, sent)
     out = {"id": ticket.pk, "number": ticket.number, "signed_in": who is not None}
     if who is None:
         out["thanks"] = _thanks(request, ticket)

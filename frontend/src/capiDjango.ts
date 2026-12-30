@@ -22,7 +22,8 @@ export async function call(method: string, path: string, body?: unknown): Promis
   const data = res.status === 204 ? {} : await res.json().catch(() => null)
   if (!res.ok || data === null) {
     const errors = Object.fromEntries(Object.entries((data?.errors ?? {}) as Record<string, string[] | string>).map(([k, v]) => [k, ([] as string[]).concat(v).join(' ')]))
-    throw new ApiError(res.status, t(data?.detail ?? res.statusText), errors)
+    // a proxy in front of the site answers with its own page, without a text for the visitor
+    throw new ApiError(res.status, data?.detail ? t(data.detail) : t('The server refused the request (error %s). If you attached a file, its type may be blocked.', String(res.status)), errors)
   }
   return data
 }

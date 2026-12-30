@@ -12763,3 +12763,12 @@ msgstr "Χωρίς αυτόν τον έλεγχο, όποιος μπορεί ν�
 
 msgid "Cards"
 msgstr "Κάρτες"
+
+msgid "The server refused the request (error %s). If you attached a file, its type may be blocked."
+msgstr "Ο διακομιστής απέρριψε το αίτημα (σφάλμα %s). Αν επισυνάψατε αρχείο, ίσως ο τύπος του δεν επιτρέπεται."
+
+msgid "%s: the content does not match the file type"
+msgstr "%s: το περιεχόμενο δεν αντιστοιχεί στον τύπο του αρχείου"
+
+msgid "Attachments that were not accepted: %s"
+msgstr "Συνημμένα που δεν έγιναν δεκτά: %s"

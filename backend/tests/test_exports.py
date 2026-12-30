@@ -105,9 +105,9 @@ def test_the_pdf_text_has_the_ticket_and_notes_only_when_asked(world, monkeypatc
 def test_zip_has_the_pdf_attachments_and_tasks(world):
     t = world["t"]
     entry = ThreadEntry.objects.get(thread=world["thread"])
-    for name in ("report.txt", "report.txt", "../evil.sh"):
+    for name in ("report.txt", "report.txt", "../evil.txt"):
         Attachment.objects.create(object_id=entry.pk, type="H", file=store(name.rsplit("/")[-1], name.encode()), name=name, inline=0, lang=None)
-    Attachment.objects.create(object_id=entry.pk, type="H", file=store("logo.png", b"png"), name="logo.png", inline=1, lang=None)
+    Attachment.objects.create(object_id=entry.pk, type="H", file=store("logo.png", b"\x89PNG"), name="logo.png", inline=1, lang=None)
     task = Task.objects.create(object_id=t.pk, object_type="T", number="TSK1", flags=1, dept=world["dept"], created=f.NOW, updated=f.NOW)
     TaskCdata.objects.create(task=task, title="Fix it")
     task_thread = Thread.objects.create(object_id=task.pk, object_type="A", created=f.NOW)
@@ -118,7 +118,7 @@ def test_zip_has_the_pdf_attachments_and_tasks(world):
     assert r.status_code == 200 and r["Content-Type"] == "application/zip" and f"ticket-{t.number}.zip" in r["Content-Disposition"]
     names = zipfile.ZipFile(io.BytesIO(r.content)).namelist()
     assert f"{t.number}.pdf" in names and f"{t.number}/report.txt" in names and f"{t.number}/report (2).txt" in names
-    assert f"{t.number}/evil.sh" in names and not any("logo" in n or ".." in n for n in names) and not any("tasks" in n for n in names)
+    assert f"{t.number}/evil.txt" in names and not any("logo" in n or ".." in n for n in names) and not any("tasks" in n for n in names)
     full = zipfile.ZipFile(io.BytesIO(c.get(url(t, "/archive?tasks=1&notes=1")).content))
     assert f"{t.number}/tasks/TSK1.pdf" in full.namelist()
     assert full.read(f"{t.number}/report.txt") == b"report.txt"
@@ -134,13 +134,13 @@ def test_zip_has_the_files_uploaded_to_custom_form_fields(world):
     form = Form.objects.create(type="U", flags=1, title="Extra", instructions="", notes="", created=f.NOW, updated=f.NOW)
     field = FormField.objects.create(form=form, type="files", label="Proof", name="proof", sort=1, created=f.NOW, updated=f.NOW)
     entry = FormEntry.objects.create(form=form, object_type="T", object_id=t.pk, sort=1, created=f.NOW, updated=f.NOW)
-    mine, other = store("proof.pdf", b"mine"), store("not-listed.pdf", b"other")
+    mine, other = store("proof.txt", b"mine"), store("not-listed.txt", b"other")
     key = zlib.crc32(f"E{field.pk}{entry.pk}".encode())
     for file in (mine, other):
         Attachment.objects.create(object_id=key, type="E", file=file, name=file.name, inline=0, lang=None)
-    FormEntryValue.objects.create(entry=entry, field=field, value=json.dumps({str(mine.pk): "proof.pdf"}))
+    FormEntryValue.objects.create(entry=entry, field=field, value=json.dumps({str(mine.pk): "proof.txt"}))
     zipped = zipfile.ZipFile(io.BytesIO(login(world["ann"]).get(url(t, "/archive")).content))
-    assert zipped.read(f"{t.number}/proof.pdf") == b"mine" and f"{t.number}/not-listed.pdf" not in zipped.namelist()
+    assert zipped.read(f"{t.number}/proof.txt") == b"mine" and f"{t.number}/not-listed.txt" not in zipped.namelist()
 
 
 def test_helpers():

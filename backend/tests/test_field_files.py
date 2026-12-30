@@ -40,7 +40,7 @@ def test_an_agent_fills_changes_and_downloads_an_upload_field(topic):  # noqa: F
     c = login(ann)
     karen = f.end_user()
     data = {"user": karen.pk, "topic": topic.pk, "subject": "x", "text": "y"}
-    wrong = c.post("/api/v1/tickets", data | {"fields": {str(field.pk): [token(c, "a.exe", b"MZ", "application/x-msdownload")]}},
+    wrong = c.post("/api/v1/tickets", data | {"fields": {str(field.pk): [token(c, "a.txt", b"x", "text/plain")]}},
                    format="json")
     assert wrong.status_code == 422, wrong.content
     r = c.post("/api/v1/tickets", data | {"fields": {str(field.pk): [token(c)]}}, format="json")

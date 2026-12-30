@@ -39,13 +39,53 @@ def key_and_signature(data: bytes) -> tuple[str, str]:
     return _url_safe(key), _url_safe(sig)
 
 
+# accepted when the site has no list of its own ("allowed_filetypes")
+DEFAULT_TYPES = (
+    ".pdf .doc .docx .xls .xlsx .ppt .pptx .odt .ods .odp .rtf .txt .log .csv .xml .json .conf .cfg "
+    ".png .jpg .jpeg .gif .bmp .webp .tif .tiff .heic .mp3 .mp4 .mov .zip .rar .7z .gz .pcap .pcapng "
+    ".eml .msg .ics .vcf .p7s .asc .sig .cer .crt .pem image/png image/jpeg image/gif message/rfc822"
+).split()
+# refused whatever the list says, also inside a name such as "invoice.php.pdf"
+DANGEROUS = frozenset(
+    "php php3 php4 php5 php7 php8 phtml phar asp aspx jsp cgi exe dll msi scr bat cmd ps1 vbs vbe js jse wsf wsh "
+    "hta jar lnk reg sh apk html htm xhtml svg".split())
+
+_ZIP, _OLE = (b"PK",), (b"\xd0\xcf\x11\xe0",)
+_IMAGE = (b"\x89PNG", b"\xff\xd8\xff", b"GIF8", b"BM", b"RIFF", b"II*\x00", b"MM\x00*")
+# how a file of each kind begins; a picture under another picture's ending is common and harmless
+SIGNATURES = {
+    **dict.fromkeys("png jpg jpeg gif bmp webp tif tiff".split(), _IMAGE),
+    **dict.fromkeys("docx xlsx pptx odt ods odp zip".split(), _ZIP + _OLE),  # OLE: a password protected document
+    **dict.fromkeys("doc xls ppt msg".split(), _OLE + _ZIP + (b"{\\rtf", b"<?xml")),
+    "rtf": (b"{\\rtf",), "rar": (b"Rar!",), "7z": (b"7z\xbc\xaf",), "gz": (b"\x1f\x8b",),
+}
+_MACH_O = (b"\xcf\xfa\xed\xfe", b"\xce\xfa\xed\xfe")
+
+
+def allowed_types() -> list[str]:
+    listed = [p.strip().lower() for p in _cfg("allowed_filetypes").replace("\n", ",").split(",") if p.strip()]
+    return listed or DEFAULT_TYPES
+
+
 def allowed(name: str, mime: str) -> bool:
-    """The admin's list of allowed types (".pdf, .doc, image/*"); an empty list allows every file."""
-    patterns = [p.strip().lower() for p in _cfg("allowed_filetypes").replace("\n", ",").split(",") if p.strip()]
-    if not patterns:
-        return True
-    name = name.lower()
-    return any(fnmatch.fnmatch(name, f"*{p}") if p.startswith(".") else fnmatch.fnmatch(mime.lower(), p) for p in patterns)
+    """The admin's list of allowed types (".pdf, .doc, image/*"), after the endings that are never accepted."""
+    name = name.lower().rstrip(". ")
+    endings = [e.strip() for e in name.split(".")[1:]]
+    # "com" is a program only at the end: elsewhere it is a domain name
+    if "\u202e" in name or DANGEROUS.intersection(endings) or endings[-1:] == ["com"]:
+        return False
+    return any(fnmatch.fnmatch(name, f"*{p}") if p.startswith(".") else fnmatch.fnmatch(mime.lower(), p)
+               for p in allowed_types())
+
+
+def content_fits(name: str, data: bytes) -> bool:
+    """False for a program under any name, and for a file that does not begin as its ending says."""
+    if data.startswith((b"\x7fELF", *_MACH_O)) or (data.startswith(b"MZ") and b"\x00" in data[:64]):
+        return False
+    ending = name.lower().rstrip(". ").rpartition(".")[2]
+    if ending == "pdf":
+        return b"%PDF" in data[:1024]
+    return ending not in SIGNATURES or data.startswith(SIGNATURES[ending])
 
 
 def store(name: str, data: bytes, mime: str | None = None) -> File:
@@ -59,6 +99,8 @@ def store(name: str, data: bytes, mime: str | None = None) -> File:
     mime = (mime or mimetypes.guess_type(name)[0] or "application/octet-stream").lower()[:255]
     if not allowed(name, mime):
         raise Problem(422, "type-not-allowed", say('%s: this file type is not allowed', name))
+    if not content_fits(name, data):
+        raise Problem(422, "type-not-allowed", say('%s: the content does not match the file type', name))
     key, sig = key_and_signature(data)
     if existing := File.objects.filter(signature=sig, size=len(data)).first():
         existing.sent_as = name  # the same content under another name: the attachment keeps this one

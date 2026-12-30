@@ -1,9 +1,20 @@
+import json
+
 import pytest
 from django.core.files.uploadedfile import SimpleUploadedFile
 from rest_framework.test import APIClient
 
 from api.portal_open import CAPTCHA_SESSION, _captcha_digest
-from osticket.models import Form, FormField, HelpTopic, ThreadEntry, Ticket, TicketCdata
+from osticket.models import (
+    Form,
+    FormEntryValue,
+    FormField,
+    HelpTopic,
+    HelpTopicForm,
+    ThreadEntry,
+    Ticket,
+    TicketCdata,
+)
 from tests import factories as f
 from tests.test_portal_account import config, person
 from tests.test_portal_tickets import signed
@@ -64,3 +75,25 @@ def test_login_required_and_private_topics(topic):
     config(clients_only="1")
     assert c.post("/api/v1/portal/tickets", body(topic, name="G", email="g@example.com"), format="json").status_code == 401
     assert FormField.objects.count() == 0
+
+
+def test_a_topic_form_subject_replaces_the_switched_off_summary(topic):
+    config(client_max_logins="20")
+    main = Form.objects.get(type="T")
+    own = Form.objects.create(type="G", title="Accounts", instructions="", notes="", flags=0, created=f.NOW, updated=f.NOW)
+    base = dict(type="text", sort=1, hint="", configuration="", created=f.NOW, updated=f.NOW)
+    summary = FormField.objects.create(form=main, name="subject", label="Issue Summary", flags=0x77731, **base)
+    mine = FormField.objects.create(form=own, name="subject", label="Θέμα", flags=13057, **base)
+    HelpTopicForm.objects.create(topic=topic, form=main, sort=1, extra=json.dumps({"disable": [summary.pk]}))
+    HelpTopicForm.objects.create(topic=topic, form=own, sort=2, extra='{"disable":[]}')
+    person("a@example.com")
+    c = signed("a@example.com")
+    assert c.get(f"/api/v1/portal/help-topics/{topic.pk}/form").json()["subject"]["label"] == "Θέμα"
+
+    out = c.post("/api/v1/portal/tickets", body(topic, subject="Twenty accounts"), format="json")
+    assert out.status_code == 201, out.content
+    assert TicketCdata.objects.get(ticket_id=out.json()["id"]).subject == "Twenty accounts"
+    assert FormEntryValue.objects.get(entry__object_id=out.json()["id"], field=mine).value == "Twenty accounts"
+
+    out = c.post("/api/v1/portal/tickets", body(topic, subject=""), format="json")
+    assert TicketCdata.objects.get(ticket_id=out.json()["id"]).subject == "General"
