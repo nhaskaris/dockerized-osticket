@@ -28,7 +28,7 @@ export function OpenTicket() {
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [message, setMessage] = useState('')
   const [busy, setBusy] = useState(false)
-  const [done, setDone] = useState<string | null>(null)
+  const [done, setDone] = useState<{ number: string; html: string } | null>(null)
   const notify = useNotify()
   const check = useChallenge('guest_ticket')
 
@@ -56,7 +56,18 @@ export function OpenTicket() {
   if (message && !info) return <div className="msg-page"><p>{message}</p></div>
   if (!info) return <Spinner />
   if (done !== null)
-    return <div className="thanks"><Raw className="thread-body" html={done || `<p>${t('Support ticket request created')}</p>`} /></div>
+    return (
+      <div className="thanks" ref={(el) => { if (el) document.body.scrollTo({ top: 0, behavior: 'instant' }) }}>
+        <svg className="thanks-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+        <h1 role="status">{t('Support ticket request created')}</h1>
+        {done.number && <p className="thanks-number">{t('Ticket Number')}<strong>{done.number}</strong></p>}
+        {done.html && <Raw className="thanks-body thread-body" html={done.html} />}
+        <div className="thanks-actions">
+          <a className="btn-primary" href={url('view.php')}>{t('Check Ticket Status')}</a>
+          <a className="btn-secondary" href={url('open.php')}>{t('Open a New Ticket')}</a>
+        </div>
+      </div>
+    )
 
   // the help topics are a tree: "Parent / Child"
   const level = info.topics.filter((x) => (path.length ? x.name.startsWith(path.join(SEP) + SEP) && x.name.split(SEP).length === path.length + 1 : !x.name.includes(SEP)))
@@ -79,10 +90,9 @@ export function OpenTicket() {
     for (const f of [...info.contact, ...(form?.subject ? [form.subject] : [])])
       if (['email', 'name', 'phone', 'subject'].includes(f.name)) fields[f.name] = String(vals[f.id] ?? '')
     try {
-      const r = await post<{ id: number; signedIn: boolean; thanks?: string }>('open', { topicId: topic, fields, contactIds: info.contact.map((f) => f.id), [info.richText ? 'html' : 'text']: html, captcha, challenge: check.token() }, files)
+      const r = await post<{ id: number; number: string; signedIn: boolean; thanks?: string }>('open', { topicId: topic, fields, contactIds: info.contact.map((f) => f.id), [info.richText ? 'html' : 'text']: html, captcha, challenge: check.token() }, files)
       if (r.signedIn) { go(url(`tickets.php?id=${r.id}`)); return }
-      setDone(r.thanks ?? '')
-      window.scrollTo(0, 0)
+      setDone({ number: r.number, html: r.thanks ?? '' })
     } catch (x) {
       if (x instanceof ApiError) {
         // errors come keyed by field id or name: show them at the fields

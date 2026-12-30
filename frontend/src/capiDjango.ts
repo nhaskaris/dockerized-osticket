@@ -198,7 +198,7 @@ async function open(data: Any, files: File[]) {
   else body.text = data.text ?? ''
   try {
     const d = await call('POST', '/tickets', withFiles(body, files))
-    return { id: d.id, signedIn: d.signed_in, thanks: d.thanks }
+    return { id: d.id, number: d.number, signedIn: d.signed_in, thanks: d.thanks }
   } catch (e) {
     if (e instanceof ApiError) {
       const subject = known.find((f) => f.name === 'subject')
